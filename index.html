@@ -15,8 +15,8 @@
   <meta name="description" content="Culture Atlas: who funds cultural institutions across the world, with the sources." />
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=214">
-  <script src="assets/config.js?v=214"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=215">
+  <script src="assets/config.js?v=215"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -9769,9 +9769,9 @@ return maplibregl$1;
 
     if ('serviceWorker' in navigator) {
       // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-      const ATLAS_RELEASE = 'culture-atlas-v214';
+      const ATLAS_RELEASE = 'culture-atlas-v215';
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=214').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=215').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11392,7 +11392,7 @@ return maplibregl$1;
         return rows.length ? `<ul class="list-disc pl-5 t-lead">${rows.join('')}</ul>` : '';
       };
       const item = (title, meta, body, urls) => `
-        <div class="record-card is-unverified space-y-1_5">
+        <div class="record-card space-y-1_5">
           <div class="kicker no-indent">${escapeHtml(title)}</div>
           ${meta ? `<div class="kicker no-indent">${meta.html || escapeHtml(meta)}</div>` : ''}
           ${body}
@@ -11442,10 +11442,10 @@ return maplibregl$1;
       }
       const accounts = ((inst.gossip_data || {}).accounts || []).map(a => {
         const urls = (a.sources || []).map(x => x && x.url).filter(u => typeof u === 'string' && (u.startsWith('http://') || u.startsWith('https://')));
-        return `<div class="record-card is-unverified account-report-card space-y-1_5">
+        return `<div class="record-card account-report-card space-y-1_5">
           <div class="kicker no-indent">${escapeHtml(`${a.id}, ${a.scope}`)}</div>
           <span class="unverified-platform-tag">Unverified platform sentiment</span>
-          ${list(...(a.fields || []).map(f => li(f[0] + ': ', f[1]))).replace('<ul ', '<ul role="list" ')}
+          ${list(...(a.fields || []).map(f => li(f[0] + ': ', f[1])))}
           ${urls.length ? `<div class="account-source-links">${urls.map(u => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(host(u))}${externalIcon}</a>`).join('')}</div>` : ''}
         </div>`;
       });
@@ -18789,9 +18789,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=214"></script>
-<script src="assets/layers.js?v=214"></script>
-<script src="assets/hq-detail.js?v=214"></script>
-<script src="assets/bubbles.js?v=214" defer></script>
+<script src="assets/typeset.js?v=215"></script>
+<script src="assets/layers.js?v=215"></script>
+<script src="assets/hq-detail.js?v=215"></script>
+<script src="assets/bubbles.js?v=215" defer></script>
 </body>
 </html>
