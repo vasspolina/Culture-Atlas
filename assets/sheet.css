@@ -2968,3 +2968,40 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     body.chat-input-mode-active #workInputCard :is(#noteAutoCorrect,#noteAck){-webkit-appearance:auto!important;appearance:auto!important}
   }
 }
+
+/* ==== THE RECORD'S HEAD AND THE FUNDERS UNDER IT, SET (user, 28 Nov 2026: "Design this", on the phone's Details page with
+   Bishop Museum's Money only list) ====
+   The tier and the city stood 28px in from the title's edge, as if they were a quotation; the funders' rule touched the
+   summary's last line; "Money only" read as one more line of the text; and each funder's name, its sentence and its source
+   ran together as three underlined or plain lines with no step between one funder and the next.
+   The address, price and website under the actions sat 28px in as well and touched the Overview under them.
+   Now: the tier and the city, and the address lines, start on the title's edge, a step under it, in the secondary grey. The funders stand 24px
+   under the summary on their rule; the section's name is a grey caption 12px over the first funder; each funder is a
+   block, 20px from the next, its name in ink (underlined only under the pointer, where it turns the sheet's blue), its
+   sentence 4px under it, and its source a grey line under that. The grey is 62% ink: on white 6.2:1, on the dark
+   sheet's #151412 6.4:1. Sizes stay the sheet's own. */
+@layer sheet{
+  :root{--sh-ink-2:color-mix(in srgb,var(--sh-ink) 62%,var(--sh-paper))}
+  :root:root:root #dossier-bottom-sheet :is(#dossier-sheet-meta,.gm-rating):not(#ia1):not(#ia2):not(#ia3){padding-left:0!important;color:var(--sh-ink-2)!important}
+  :root:root:root #dossier-bottom-sheet .gm-rating:not(#ia1):not(#ia2):not(#ia3){margin-top:8px!important}
+
+  /* The address, the price and the website under the actions: on the text's edge in the grey, 24px clear of the Overview. */
+  :root:root:root #dossier-bottom-sheet .gm-info:not(#ia1):not(#ia2):not(#ia3){margin:0 0 24px!important;color:var(--sh-ink-2)!important}
+  :root:root:root #dossier-bottom-sheet .gm-info li:not(#ia1):not(#ia2):not(#ia3){padding-left:0!important}
+  :root:root:root #dossier-bottom-sheet .gm-info a:not(#ia1):not(#ia2):not(#ia3){color:inherit!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important}
+
+  :root:root:root .influence-part:not(#ia1):not(#ia2):not(#ia3){margin-top:24px!important;padding-top:16px!important;border-top:1px solid var(--sh-rule)!important}
+  :root:root:root .influence-part .d-row:not(#ia1):not(#ia2):not(#ia3)+.d-row{margin-top:24px!important}
+  :root:root:root .influence-part .d-row-head:not(#ia1):not(#ia2):not(#ia3){margin:0 0 12px!important;padding:0!important;border:0!important}
+  :root:root:root .influence-part .d-row-title:not(#ia1):not(#ia2):not(#ia3){color:var(--sh-ink-2)!important;font-style:normal!important}
+  :root:root:root .influence-part .influence-kind:not(#ia1):not(#ia2):not(#ia3){margin:0!important}
+  :root:root:root .influence-part .influence-list:not(#ia1):not(#ia2):not(#ia3){margin:4px 0 0!important}
+  :root:root:root .influence-part .influence-list:not(#ia1):not(#ia2):not(#ia3)+.influence-kind{margin-top:20px!important}
+  :root:root:root .influence-part .influence-entry:not(#ia1):not(#ia2):not(#ia3){margin:0!important}
+  :root:root:root .influence-part .influence-entry:not(#ia1):not(#ia2):not(#ia3)+.influence-entry{margin-top:12px!important}
+  :root:root:root .influence-part .influence-funder-link:not(#ia1):not(#ia2):not(#ia3){color:var(--sh-ink)!important;text-decoration:none!important}
+  :root:root:root .influence-part .influence-funder-link:not(#ia1):not(#ia2):not(#ia3):is(:hover,:focus-visible){color:var(--sh-hover)!important;text-decoration:underline!important;text-underline-offset:3px!important}
+  :root:root:root .influence-part .influence-meta:not(#ia1):not(#ia2):not(#ia3){margin:2px 0 0!important;color:var(--sh-ink-2)!important}
+  :root:root:root .influence-part .influence-meta a:not(#ia1):not(#ia2):not(#ia3){color:var(--sh-ink-2)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important}
+  :root:root:root .influence-part .influence-meta a:not(#ia1):not(#ia2):not(#ia3):hover{color:var(--sh-hover)!important}
+}
