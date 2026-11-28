@@ -5040,12 +5040,22 @@ body.chat-input-mode-active #workInputCard.is-file-over{outline:1.5px dashed cur
 /* MONEY MODE's way out (assets/layers.js, moneyExitBtn; user, 16 Nov 2026: "money map missing exit mode"): a pill at the
    foot of the map, shown whenever the money map is on. Ink on paper with an ink edge, so it reads in both themes. */
 #moneyExitBtn{display:none}
-:root.atlas-money-on #moneyExitBtn{display:inline-flex;align-items:center;gap:.4em;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:46;
+:root.atlas-money-on #moneyExitBtn{display:inline-flex;align-items:center;gap:.4em;position:absolute;left:50%;bottom:var(--money-exit-lift,28px);transform:translateX(-50%);z-index:46;
   min-height:44px;padding:0 20px;border:1px solid var(--ink,#000);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#000);
   font:400 16px/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.01em;cursor:pointer;white-space:nowrap}
 :root.atlas-money-on #moneyExitBtn:is(:hover,:focus-visible){background:var(--ink,#000);color:var(--paper,#fff)}
 :root.atlas-money-on #moneyExitBtn:focus-visible{outline:2px solid var(--ink,#000);outline-offset:3px}
-@media (max-width:767px){ :root.atlas-money-on #moneyExitBtn{bottom:calc(16px + env(safe-area-inset-bottom,0px))} }
+/* Where the chat dock covers the map's foot (a phone), assets/layers.js sets --money-exit-lift so the pill stands over the dock,
+   never on Share information (user, 28 Nov 2026: "The button on bottom overlaps fix"). */
+@media (max-width:767px){ :root.atlas-money-on #moneyExitBtn{bottom:var(--money-exit-lift,calc(16px + env(safe-area-inset-bottom,0px)))} }
+/* The sheet's button resets (@layer sheet in assets/sheet.css, whose !important outranks any unlayered rule) took the pill's
+   paper, edge and round ends, so its words stood bare over the map's dots. In the same layer, by its id, the sheet's own
+   paper and ink give them back, in both themes (28 Nov 2026). */
+@layer sheet{
+  :root.atlas-money-on #moneyExitBtn{background:var(--sh-paper,var(--paper,#fff))!important;color:var(--sh-ink,var(--ink,#000))!important;
+    border:1px solid var(--sh-ink,var(--ink,#000))!important;border-radius:999px!important;padding:0 20px!important}
+  :root.atlas-money-on #moneyExitBtn:is(:hover,:focus-visible){background:var(--sh-ink,var(--ink,#000))!important;color:var(--sh-paper,var(--paper,#fff))!important}
+}
 
 /* Tab suggestions in the chat box (assets/tab-suggest.js, 17 Nov 2026). A copy of the box laid over it: the typed text is
    invisible, the rest of the suggestion shows after the caret in the secondary ink (58% of ink clears 4.5:1 on paper in

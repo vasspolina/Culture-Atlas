@@ -996,8 +996,9 @@
   window.atlasExitMoney = exitMoney;
   // The way out shows for the old layer and for Influence mode, which is the money map now.
   const moneyOn = () => !!L.money || !!(window.isInfluenceModeActive && window.isInfluenceModeActive());
+  let moneyExitPlace = null;
   function moneyExitBtn() {
-    if (document.getElementById('moneyExitBtn')) return;
+    if (document.getElementById('moneyExitBtn')) { if (moneyExitPlace) moneyExitPlace(); return; }
     const host = document.getElementById('globeViewport'); if (!host) return;
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'moneyExitBtn';
@@ -1005,6 +1006,31 @@
     b.title = 'Leave the influence map and show every museum again (Esc)';
     b.addEventListener('click', exitMoney);
     host.appendChild(b);
+    // On a phone the map runs on under the chat dock, so a fixed distance from the map's foot put the pill on top of
+    // Share information (user, 28 Nov 2026: "The button on bottom overlaps fix"). The pill stands 12px over whatever part
+    // of the dock covers the map's foot, and keeps the CSS distance where nothing does.
+    const place = () => {
+      // The phone's map dock (#mobileStickyInputBar, with its own Share information) and the desktop's chat dock.
+      const gv = host.getBoundingClientRect();
+      let lift = 0;
+      ['mobileStickyInputBar', 'workBottomDock'].forEach(id => {
+        const dock = document.getElementById(id); if (!dock) return;
+        const d = dock.getBoundingClientRect();
+        if (d.height > 0 && d.width > 0 && d.left < gv.right - 1 && d.right > gv.left + 1 && d.top < gv.bottom && d.bottom > gv.top + 1) lift = Math.max(lift, Math.round(gv.bottom - d.top + 12));
+      });
+      const v = lift ? lift + 'px' : '';
+      if (b.style.getPropertyValue('--money-exit-lift') !== v) {
+        if (v) b.style.setProperty('--money-exit-lift', v); else b.style.removeProperty('--money-exit-lift');
+      }
+    };
+    place();
+    window.addEventListener('resize', place);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', place);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(place);
+      ['mobileStickyInputBar', 'workBottomDock'].forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); });
+    }
+    moneyExitPlace = place;
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || !moneyOn()) return;
       const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
