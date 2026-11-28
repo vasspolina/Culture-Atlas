@@ -2919,3 +2919,52 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   .custom-inst-pin[data-closed]:not(#sh-x):not(#sh-y)::after{content:""!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;pointer-events:none!important;
     width:22px!important;height:22px!important;background:linear-gradient(45deg,transparent calc(50% - 2.5px),var(--sh-paper) calc(50% - 2.5px),var(--sh-paper) calc(50% - 1px),var(--sh-ink) calc(50% - 1px),var(--sh-ink) calc(50% + 1px),var(--sh-paper) calc(50% + 1px),var(--sh-paper) calc(50% + 2.5px),transparent calc(50% + 2.5px)),linear-gradient(-45deg,transparent calc(50% - 2.5px),var(--sh-paper) calc(50% - 2.5px),var(--sh-paper) calc(50% - 1px),var(--sh-ink) calc(50% - 1px),var(--sh-ink) calc(50% + 1px),var(--sh-paper) calc(50% + 1px),var(--sh-paper) calc(50% + 2.5px),transparent calc(50% + 2.5px))!important}
 }
+
+/* ==== SHARE INFORMATION, ONE FORM (user, 28 Nov 2026: "Design this", on the phone's note form) ====
+   The note form had four looks: "Tell it in the chat" touched the label under it; Your note was a grey rounded slab beside
+   two outlined boxes, its words stopping 91px short of the edge (room kept for a Send button the note form does not show
+   there); the two checkboxes were a yellow fill and a blue outline; Attach and Dictate ran together as loose words.
+   Now: every field the same outlined box (1px, 8px corners, the paper, 11px 14px inside), labels 8px over their fields
+   and fields 24px apart, the way to the chat a full-width pill 24px over the first label, Attach and Dictate outlined
+   pills 8px apart, both checkboxes one 20px box in the form's green, filled green with a paper tick when checked.
+   The green (--sh-green) and the serif are kept. Contrast: #3e6826 on white 6.5:1, dark #9fd0a6 on #151412 10:1. */
+@layer sheet{
+  /* The way to the chat: a pill across the form, its words centred, the first label 24px under it. */
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteFormIntro .nf-to-chat:not(#nf1):not(#nf2):not(#nf3):not(#nf4){display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;margin:0 0 24px!important;padding:0 20px!important;
+    border:1px solid var(--sh-green)!important;border-radius:999px!important;background:transparent!important;color:var(--sh-green)!important;text-align:center!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteFormIntro .nf-to-chat:not(#nf1):not(#nf2):not(#nf3):not(#nf4):is(:hover,:focus-visible){background:var(--sh-green)!important;color:var(--sh-paper)!important}
+
+  /* Labels 8px over their fields; fields 24px apart. */
+  :root:root:root:root body.chat-input-mode-active #workInputCard :is(.nf-field>span,#noteInputLabel):not(#nf1):not(#nf2):not(#nf3):not(#nf4){display:block!important;margin:0 0 8px!important;padding:0!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard .nf-field:not([hidden]):not(#nf1):not(#nf2):not(#nf3):not(#nf4){display:block!important;margin:0 0 24px!important}
+
+  /* Your note is the same box as the fields above it, still 120px tall and growing as it is written. */
+  :root:root:root:root body.chat-input-mode-active #workBottomDock #workInputCard #workInput:not(#nf1):not(#nf2):not(#nf3):not(#nf4){box-sizing:border-box!important;width:100%!important;min-height:120px!important;padding:11px 14px!important;
+    border:1px solid var(--sh-box-line,currentColor)!important;border-radius:8px!important;background:var(--sh-paper)!important;box-shadow:none!important}
+  :root:root:root:root body.chat-input-mode-active #workBottomDock #workInputCard #workInput:not(#nf1):not(#nf2):not(#nf3):not(#nf4):focus{border-color:var(--sh-green)!important;outline:none!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteInstitution:not(#nf1):not(#nf2):not(#nf3):not(#nf4):focus,
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteAuthor:not(#nf1):not(#nf2):not(#nf3):not(#nf4):focus{border-color:var(--sh-green)!important;outline:none!important}
+
+  /* The writing aids: the spelling line, then Attach and Dictate as outlined pills, 12px under the box and 12px apart. */
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteAidsRow:not(#nf1):not(#nf2):not(#nf3):not(#nf4){display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;margin:12px 0 0!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteAidsRow .note-aid-btns:not(#nf1):not(#nf2):not(#nf3):not(#nf4){display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteAidsRow :is(#noteAttachBtn,#noteDictateBtn):not([hidden]):not(#nf1):not(#nf2):not(#nf3):not(#nf4){display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:0 20px!important;
+    border:1px solid var(--sh-green)!important;border-radius:999px!important;background:transparent!important;color:var(--sh-green)!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteAidsRow :is(#noteAttachBtn,#noteDictateBtn):not(#nf1):not(#nf2):not(#nf3):not(#nf4) svg{width:18px!important;height:18px!important;flex:none!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteAidsRow :is(#noteAttachBtn,#noteDictateBtn):not(#nf1):not(#nf2):not(#nf3):not(#nf4):is(:hover,:focus-visible,[aria-pressed="true"],.is-listening){background:var(--sh-green)!important;color:var(--sh-paper)!important}
+
+  /* Both checkboxes one box: 20px, 1px green edge, 4px corners; checked, green with a paper tick. */
+  :root:root:root:root body.chat-input-mode-active #workInputCard :is(#noteAutoCorrect,#noteAck):not(#nf1):not(#nf2):not(#nf3):not(#nf4){-webkit-appearance:none!important;appearance:none!important;flex:none!important;width:20px!important;height:20px!important;margin:0!important;
+    border:1px solid var(--sh-green)!important;border-radius:4px!important;background:transparent center/14px 14px no-repeat!important;box-shadow:none!important;cursor:pointer!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard :is(#noteAutoCorrect,#noteAck):checked:not(#nf1):not(#nf2):not(#nf3):not(#nf4){background-color:var(--sh-green)!important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12 10 17 19 7'/%3E%3C/svg%3E")!important}
+  :root[data-theme="dark"]:root:root:root body.chat-input-mode-active #workInputCard :is(#noteAutoCorrect,#noteAck):checked:not(#nf1):not(#nf2):not(#nf3):not(#nf4){
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151412' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12 10 17 19 7'/%3E%3C/svg%3E")!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard :is(#noteAutoCorrect,#noteAck):focus-visible:not(#nf1):not(#nf2):not(#nf3):not(#nf4){outline:2px solid var(--sh-green)!important;outline-offset:2px!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard :is(.nf-aid,.nf-check):not(#nf1):not(#nf2):not(#nf3):not(#nf4){display:flex!important;align-items:flex-start!important;gap:12px!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard :is(.nf-aid,.nf-check)>input:not(#nf1):not(#nf2):not(#nf3):not(#nf4){margin-top:calc((1lh - 20px) / 2)!important}
+  :root:root:root:root body.chat-input-mode-active #workInputCard #noteAckRow:not(#nf1):not(#nf2):not(#nf3):not(#nf4){margin:24px 0 0!important}
+  @media (forced-colors:active){
+    body.chat-input-mode-active #workInputCard :is(#noteAutoCorrect,#noteAck){-webkit-appearance:auto!important;appearance:auto!important}
+  }
+}
