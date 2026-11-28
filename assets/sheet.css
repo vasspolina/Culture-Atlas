@@ -3005,3 +3005,14 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root:root:root .influence-part .influence-meta a:not(#ia1):not(#ia2):not(#ia3){color:var(--sh-ink-2)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important}
   :root:root:root .influence-part .influence-meta a:not(#ia1):not(#ia2):not(#ia3):hover{color:var(--sh-hover)!important}
 }
+
+/* ==== THE MAP PUT AWAY UNDER THE RECORD OPENED FROM THE CHAT (user, 28 Nov 2026: "Details window still getting stuck on
+   scroll on mobile") ====
+   The record from the chat covers the whole screen, but the globe, its card layer and the street map stayed drawn under
+   it, so an iPhone kept compositing them beneath a page that was being scrolled. While the page is open they are hidden
+   (still laid out, so the map is where it was on the way back). */
+@layer sheet{
+@media (max-width:767px){
+  :root.gm-from-chat #globeViewport :is(#globeCanvas,#globeCardCanvas,#cityMapContainer,.gm-alert-mark):not(#ia1):not(#ia2){visibility:hidden!important}
+}
+}

@@ -672,7 +672,9 @@
         sheet.scrollTop = 0;
         if (PHONE() && !sheet.classList.contains('hidden')) requestAnimationFrame(() => setDetent(detent === 'full' ? 'full' : openAt(), false));
       }).observe(name, { childList: true, characterData: true, subtree: true });
-      window.addEventListener('resize', () => { if (PHONE() && !sheet.classList.contains('hidden')) setDetent(detent, false); });
+      // Not for the record opened from the chat: its page is pinned to the screen by its own rules, and setting the height
+      // again restyled the page while it was being scrolled, which on an iPhone stops the scroll (28 Nov 2026).
+      window.addEventListener('resize', () => { if (PHONE() && !viaChat && !sheet.classList.contains('hidden')) setDetent(detent, false); });
       // While at peek, a record that fills in after it opened (a funder's record waits for assets/hq.json) is measured again.
       let remeasure = 0;
       const body = $('dossier-sheet-scrollable-body');
@@ -780,8 +782,18 @@
           under = Math.round(window.innerHeight - (vv.offsetTop + vv.height));
           if (under < 1 || under > window.innerHeight * 0.25) under = 0;
         }
-        if (under) root.style.setProperty('--gm-under', under + 'px'); else root.style.removeProperty('--gm-under');
+        // Written only when it changes, and never while the record is scrolling: moving the page's foot under a finger or
+        // a flick changes the scroller's size, and an iPhone then drops the scroll ("details window still getting stuck on
+        // scroll on mobile", 28 Nov 2026). The value waits for the scroll to settle.
+        const want = under ? under + 'px' : '';
+        if (want === root.style.getPropertyValue('--gm-under')) return;
+        if (performance.now() - lastSheetScroll < 300 || sheetTouched) { clearTimeout(underLater); underLater = setTimeout(fitUnder, 320); return; }
+        if (want) root.style.setProperty('--gm-under', want); else root.style.removeProperty('--gm-under');
       }
+      let lastSheetScroll = -1e9, sheetTouched = false, underLater = 0;
+      sheet.addEventListener('scroll', () => { lastSheetScroll = performance.now(); }, { passive: true });
+      sheet.addEventListener('touchstart', () => { sheetTouched = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach((t) => sheet.addEventListener(t, () => { sheetTouched = false; lastSheetScroll = performance.now(); }, { passive: true }));
       if (window.visualViewport) window.visualViewport.addEventListener('resize', fitUnder);
       window.addEventListener('resize', fitUnder);
       function showPage() {
