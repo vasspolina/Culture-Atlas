@@ -54,14 +54,16 @@
   // another column"): no second wording for the influence, and no note under a ledger row's heading. assets/influence.json
   // keeps its own labels and these win. "Its name on something" became "Its name on a building, room or prize" (user, 19 Nov 2026).
   const CAME = { name: 'Its name on a building, room or prize', seat: 'A board seat', programme: 'A show or programme it paid for',
-    building: 'A building or endowment', access: 'Events and benefits', silence: 'Secrecy', licence: 'Statements about its image',
-    tax: 'A tax break', money: 'Gifts with nothing stated in return', status: 'Honours and titles' };
+    building: 'A building or endowment', access: 'Galas and perks', silence: 'Secrecy', licence: 'An image clean-up',
+    tax: 'A tax break', money: 'Money only', status: 'Honours and standing' };
   const label = k => { if (CAME[k]) return CAME[k]; const x = DATA && DATA.kinds.find(q => q.key === k); return x ? x.label : k; };
-  // The ledger's title and its rows' titles are plain labels (user, 28 Nov 2026: "look for sentenses slogans and make them
-  // normal", and of the section titles: yes). It was "What came with the money", then "What influence the sponsorship
-  // buys" (27 Nov 2026); "Money only" is "Gifts with nothing stated in return", "An image clean-up" is "Statements about its
-  // image", "When a museum said no" is "Museums that ended the tie", "Where the money comes from" is "Source of the money".
-  const TITLE = 'What the funder got';
+  // The ledger's title (user, 27 Nov 2026: "rename it nto What influence does museum sponsorship buy or similar"); it was
+  // "What came with the money". On 28 Nov 2026 the row titles were made plain labels ("What the funder got", "Museums
+  // that ended the tie" ...) and the user put eleven of them back the same day, shown the list: "actually keep these".
+  // They stay as they are here and in assets/hq-detail.js: this title, Money only, An image clean-up, Galas and perks,
+  // Honours and standing, When a museum said no, Where the money comes from, Giving to museums, What art it backs,
+  // Political giving, Funds alongside.
+  const TITLE = 'What influence the sponsorship buys';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
   // The order a ledger lists kinds: what was bought first, money alone last.
   const ORDER = ['name', 'seat', 'status', 'programme', 'building', 'access', 'silence', 'licence', 'tax', 'money'];
@@ -899,7 +901,7 @@
   // The sender's side, from data/influence_senders.json: what the money is made from, what else it pays for, and what the
   // sources say happened to the money after a space said no. Each fact carries its own source, read on its page.
   const FACT_ROWS = [
-    ['harm', 'Source of the money', null],
+    ['harm', 'Where the money comes from', null],
     ['scale', 'Size of its business', 'in one year']
   ];
   // Lobbying and politics facts are no longer drawn in the record (user, 17 Nov 2026: "only keep relevant info to cultural
@@ -932,7 +934,7 @@
     if (a.ended.length) inner += `<p class="no-indent"><span class="lead-in">Museums that ended it.</span> ${names(a.ended, endYearOf)}</p>`;
     if (a.kept.length) inner += `<p class="no-indent"><span class="lead-in">Gifts since ${esc(a.first)}.</span> ${names(a.kept, yearOf)}</p>`;
     if (told.length) inner += `<p class="no-indent"><span class="lead-in">Afterwards.</span></p><ul class="d-row-list influence-list">${told.map(factLine).join('')}</ul>`;
-    return row('Museums that ended the tie', '', inner);
+    return row('When a museum said no', '', inner);
   }
 
   // What it gives culture, with the largest gift the atlas entries state and that gift's source. The lobbying and political
@@ -942,7 +944,7 @@
     const c = fig(f).culture || {}, src = c.largest_gift && c.largest_gift.source;
     const n = cultureSpaces(f);
     const body = `Gives to ${n} ${n === 1 ? 'museum' : 'museums'}.${c.largest_gift ? ` The largest gift is ${c.largest_gift.text}.` : ''}`;
-    return row('Museums it funds', '', `<ul class="d-row-list influence-list"><li class="influence-entry"><p class="no-indent">${esc(body)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li></ul>`);
+    return row('Giving to museums', '', `<ul class="d-row-list influence-list"><li class="influence-entry"><p class="no-indent">${esc(body)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li></ul>`);
   }
 
   // What it spent lobbying the US government and the EU, back on the record (user, 28 Nov 2026: "add us and eu lobbying
@@ -1014,7 +1016,7 @@
     // A US personal figure counts only gifts where the donor reported the company or foundation as employer, so it can be
     // a floor; the row says so instead of letting a small sum read as the whole.
     const floor = q && (q.people || []).length ? '<p class="no-indent influence-meta">US personal figures count only gifts where the donor reported their company or foundation as employer, so a total can be lower than what the person gave.</p>' : '';
-    return lis ? row('Political donations', '', `<ul class="d-row-list influence-list">${lis}</ul>${floor}`) : '';
+    return lis ? row('Political giving', '', `<ul class="d-row-list influence-list">${lis}</ul>${floor}`) : '';
   }
 
   // What the records say its lobbying or political money did at a space, measure by measure, each with its source.
@@ -1063,7 +1065,7 @@
     const parts = ART_KEYS.filter(k => g.has(k)).map(k => `${artLabel(k).toLowerCase()} ${g.get(k).length}`);
     NOT_ART.filter(k => g.has(k)).forEach(k => parts.push(`${artLabel(k).toLowerCase()} ${g.get(k).length}`));
     if (g.has('none')) parts.push(`not stated ${g.get('none').length}`);
-    return parts.length ? `Kinds of art it funds: ${parts.join(', ')}.` : '';
+    return parts.length ? `What art it backs: ${parts.join(', ')}.` : '';
   }
   const ART_SHOWN = 8;
   function artNames(list) {
@@ -1079,7 +1081,7 @@
     // Every art under its own name: books, music, design and the rest each get a line, as the periods do.
     let lis = [...ART_KEYS, ...NOT_ART].filter(k => g.has(k)).map(k => line(artLabel(k), g.get(k), artSpan(k))).join('');
     if (g.has('none')) lis += line('Not stated', g.get('none'), 'the atlas does not yet say what these show');
-    return row('Kinds of art it funds', '', `<ul class="d-row-list influence-list">${lis}</ul>`);
+    return row('What art it backs', '', `<ul class="d-row-list influence-list">${lis}</ul>`);
   }
   // A funder from the funding maps alone has no ledger, but its museums still say what they show.
   function artPart(f) {
@@ -1087,7 +1089,7 @@
     const el = document.createElement('div');
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
-    el.setAttribute('aria-label', 'Kinds of art it funds');
+    el.setAttribute('aria-label', 'What art it backs');
     el.innerHTML = html;
     return el;
   }
@@ -1117,7 +1119,7 @@
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
     const c = cameRows(f);
-    el.setAttribute('aria-label', c.came ? TITLE : 'Museums it funds');
+    el.setAttribute('aria-label', c.came ? TITLE : 'Giving to museums');
     let html = c.came;
     html += compareRow(f);
     html += artRow(f);
