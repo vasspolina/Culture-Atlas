@@ -1221,9 +1221,12 @@
         if (head && head.parentElement) head.after(part); else box.prepend(part);
       });
       const pane = document.getElementById('dossier-sheet-verified-pane');
-      if (pane && !pane.querySelector('.influence-part')) {
+      // The part goes after the summary, which stands outside the pane in the sheet's title block, so both are looked in:
+      // looking in the pane alone added the part again on every rebuild (28 Nov 2026, two Money only lists on Bishop Museum).
+      const summary = document.getElementById('dossier-sheet-summary');
+      const sumBox = summary && summary.parentElement;
+      if (pane && !pane.querySelector('.influence-part') && !(sumBox && sumBox.querySelector(':scope > .influence-part'))) {
         const part = spacePart(g('selectedInstitution'));
-        const summary = document.getElementById('dossier-sheet-summary');
         if (part) { if (summary) summary.after(part); else pane.prepend(part); }
       }
     } finally { busy = false; }
