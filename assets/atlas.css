@@ -5051,10 +5051,17 @@ body.chat-input-mode-active #workInputCard.is-file-over{outline:1.5px dashed cur
 /* The sheet's button resets (@layer sheet in assets/sheet.css, whose !important outranks any unlayered rule) took the pill's
    paper, edge and round ends, so its words stood bare over the map's dots. In the same layer, by its id, the sheet's own
    paper and ink give them back, in both themes (28 Nov 2026). */
+/* Set as one of the map's filter pills (user, 29 Nov 2026, "design this", on the 21px words crammed into a 27px black pill):
+   the pills' size, line and padding, an ink edge, a drawn cross, and the pills' grey on hover in place of the black inversion.
+   It stands 12px under the pills' last row. */
 @layer sheet{
   :root.atlas-money-on #moneyExitBtn{background:var(--sh-paper,var(--paper,#fff))!important;color:var(--sh-ink,var(--ink,#000))!important;
-    border:1px solid var(--sh-ink,var(--ink,#000))!important;border-radius:999px!important;padding:0 20px!important}
-  :root.atlas-money-on #moneyExitBtn:is(:hover,:focus-visible){background:var(--sh-ink,var(--ink,#000))!important;color:var(--sh-paper,var(--paper,#fff))!important}
+    border:1px solid var(--sh-ink,var(--ink,#000))!important;border-radius:999px!important;min-height:0!important;height:auto!important;
+    padding:.18em .8em .22em .7em!important;gap:.45em!important;font-size:calc(var(--sh-s,21px) * .85)!important;line-height:1.25!important;
+    letter-spacing:0!important;box-shadow:0 1px 6px rgba(0,0,0,.08)!important}
+  :root.atlas-money-on #moneyExitBtn svg{width:.62em;height:.62em;flex:none;display:block}
+  :root.atlas-money-on #moneyExitBtn:hover{background:var(--sh-pill,#ececec)!important;color:var(--sh-ink,var(--ink,#000))!important}
+  :root.atlas-money-on #moneyExitBtn:focus-visible{background:var(--sh-pill,#ececec)!important;outline:2px solid var(--sh-ink,#000)!important;outline-offset:2px!important}
 }
 
 /* Tab suggestions in the chat box (assets/tab-suggest.js, 17 Nov 2026). A copy of the box laid over it: the typed text is
