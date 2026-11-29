@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=935"></script>
+  <script src="assets/load-image-data.js?v=938"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -78,15 +78,15 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=935">
-  <link rel="stylesheet" href="assets/sheet.css?v=937">
-  <script src="assets/config.js?v=935"></script>
-  <script src="assets/analytics.js?v=935"></script>
-  <script src="assets/subtopic.js?v=935"></script>
-  <script src="assets/names.js?v=935"></script>
-  <script src="assets/grounding.js?v=935"></script>
-  <script src="assets/repeats.js?v=935"></script>
-  <script src="assets/intro-narration.js?v=935"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=938">
+  <link rel="stylesheet" href="assets/sheet.css?v=938">
+  <script src="assets/config.js?v=938"></script>
+  <script src="assets/analytics.js?v=938"></script>
+  <script src="assets/subtopic.js?v=938"></script>
+  <script src="assets/names.js?v=938"></script>
+  <script src="assets/grounding.js?v=938"></script>
+  <script src="assets/repeats.js?v=938"></script>
+  <script src="assets/intro-narration.js?v=938"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -151,7 +151,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=935"></script>
+  <script src="assets/load-image.js?v=938"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1182,8 +1182,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=935"></script>
-  <script src="assets/money-ids.js?v=935"></script>
+  <script src="assets/institutions.js?v=938"></script>
+  <script src="assets/money-ids.js?v=938"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -8154,7 +8154,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
             </p>
           </div>
           <div class="pt-2 flex flex-col items-center gap-2">
-            <span class="meta">Explore Featured Museums</span>
+            <span class="meta">Museums to start with</span>
             <div class="flex items-center justify-center gap-2 flex-wrap">
               <button type="button" onclick="atlasSelectInst('Tate Modern');" class="px-3 py-1_5 t-strong">
                 Tate Modern
@@ -8185,7 +8185,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       setWorkspaceTab('chat');
       const input = document.getElementById('workInput');
       if (input) {
-        input.value = `Tell me about the funding architecture and curatorial independence of ${inst.name}.`;
+        input.value = `Who funds ${inst.name}, and how independent is its programme from them?`;
         input.focus();
       }
     }
@@ -8290,7 +8290,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         if (text.includes('reddit')) reddit++; else platform++;
       });
       const parts = [reddit ? `${reddit} Reddit ${reddit === 1 ? 'thread' : 'threads'}` : '', platform ? `${platform} employee-platform ${platform === 1 ? 'account' : 'accounts'}` : ''].filter(Boolean);
-      return `${parts.join(', ')}, as retained by the research. Not verified findings.`;
+      return `${parts.join(', ')}, collected by the research and not checked.`;
     }
 
     // What the record holds, as the slabs inside the shell. Only categories with material are listed.
@@ -11035,11 +11035,11 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v937';
+    const ATLAS_RELEASE = 'culture-atlas-v938';
     const ATLAS_SETTLE_MS = 20000;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=937').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=938').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -13378,7 +13378,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       const lis = theory && vc.quotes ? vc.quotes.map(critiqueQuoteLi) : [proseLi('', e(vc.summary || ''))];
       if (vc.historical_impact) lis.push(proseLi(theory ? 'What it says about this museum:' : 'What followed:', e(vc.historical_impact)));
       if (vc.citation) lis.push(proseLi('Source:', e(vc.citation)));
-      const img = theory || !vc.image ? '' : `<img class="d-row-media" src="${e(vc.image)}" alt="${e(vc.artwork_title || 'Visual Critique')}">`;
+      const img = theory || !vc.image ? '' : `<img class="d-row-media" src="${e(vc.image)}" alt="${e(vc.artwork_title || 'Visual critique')}">`;
       const next = vcs.length > 1 ? `<button type="button" onclick="window.cycleDossierVisualCritique();" class="record-action d-row-action">Next critique, ${(vcIdx + 1) % vcs.length + 1} of ${vcs.length}</button>` : '';
       return proseRow(title || (theory ? 'Criticism' : e(vc.strategy || 'Critique')), sub, lis, { after: img + next });
     }
@@ -14340,7 +14340,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         const vcSummary = document.getElementById('floatingCardVcSummary');
         const vcCitation = document.getElementById('floatingCardVcCitation');
 
-        if (vcBadge) vcBadge.textContent = (vc.kind === 'theory' ? 'Criticism' : vc.strategy) || 'Visual Critique';
+        if (vcBadge) vcBadge.textContent = (vc.kind === 'theory' ? 'Criticism' : vc.strategy) || 'Visual critique';
         if (vcCountBadge) {
           if (vcs.length > 1) {
             vcCountBadge.textContent = `${idx + 1} of ${vcs.length}`;
@@ -14355,7 +14355,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         if (vcArtist) vcArtist.textContent = vc.artist_designer || vc.artist || 'Artist / Designer';
         if (vcArtwork) vcArtwork.textContent = `"${vc.artwork_title || vc.artwork || ''}" (${vc.year || ''})`;
         if (vcMedium) {
-          vcMedium.textContent = vc.medium_format || 'Institutional Critique';
+          vcMedium.textContent = vc.medium_format || 'Institutional critique';
           vcMedium.style.display = vc.medium_format ? 'inline-block' : 'none';
         }
         if (vcCredits) {
@@ -14364,7 +14364,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         if (vcImg) {
           if (vc.image) {
             vcImg.src = vc.image;
-            vcImg.alt = vc.artwork_title || vc.artwork || 'Visual Critique';
+            vcImg.alt = vc.artwork_title || vc.artwork || 'Visual critique';
             vcImg.style.display = '';
           } else {
             vcImg.removeAttribute('src');
@@ -14480,7 +14480,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       const mAnchoredInput = document.getElementById('mobileAnchoredSearchInput');
 
       if (mTitle) mTitle.textContent = inst.name;
-      if (mCity) mCity.textContent = inst.city || inst.country || 'Global Network';
+      if (mCity) mCity.textContent = inst.city || inst.country || 'Worldwide';
       if (mQuickInput) mQuickInput.placeholder = `Ask about ${inst.name}…`;
       if (mAnchoredInput) mAnchoredInput.placeholder = `Ask about ${inst.name}…`;
 
@@ -15950,7 +15950,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
               if (Array.isArray(data.Results)) {
                 data.Results.forEach(r => {
                   if (r && r.FirstURL && !r.FirstURL.includes('wikipedia.org')) {
-                    links.push({ title: r.Text || 'Official Website', url: r.FirstURL });
+                    links.push({ title: r.Text || 'Official website', url: r.FirstURL });
                   }
                 });
               }
@@ -18248,7 +18248,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
             </div>
             <div class="flex flex-col sm-flex-row sm-items-center justify-between gap-2 pt-2 rule-t">
               <span>Or paste the key (<code class="meta">sk-ant-…</code>, <code class="meta">sk-…</code> or <code class="meta">AIza…</code>) into the chat.</span>
-              <button onclick="openSettingsModal()" class="px-3 py-1 shrink-0">Open Settings</button>
+              <button onclick="openSettingsModal()" class="px-3 py-1 shrink-0">Open settings</button>
             </div>
           </div>
         `);
@@ -18307,7 +18307,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const countU = ALL_INSTITUTIONS.filter(i => i.tier !== 'A' && i.tier !== 'B').length;
       const guidance = () => answer(`<p>Ask about a museum by name, or about a city or a country. I only answer from this atlas: who funds a museum, what has been reported about it, opening hours and prices, and the sources.</p><p>${countA} museums have a source outside the museum, ${countB} are flagged, with the reason, and ${countU} are not checked yet.</p>`);
       const listOf = (items, title, gossip) => {
-        if (!items.length) { answer('<p>None found.</p>', undefined, false); return; }
+        if (!items.length) { answer('<p>No museum on the atlas matches.</p>', undefined, false); return; }
         const st = { items, gossip: !!gossip, offset: 0, title };
         answer(`<p>${title}</p>${renderListPage(st)}`, window.atlasListMore ? ['Show more', ...followFor(true)].slice(0, 3) : followFor(true), !!gossip);
       };
@@ -18349,7 +18349,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
                   duration: (typeof queryAI !== 'undefined' && queryAI.lastDuration) || 3,
                   mode: getChatModeConfig(query),
                   thought: thoughtText,
-                  step: 'Live AI Reasoning'
+                  step: 'How the model reasoned'
                 };
               }
               // Answers carry no note about what they were written from, in Gossip mode or out of it; the sources of the
@@ -18622,7 +18622,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       }
       if (!explicit && asks(/epstein/)) {
         const here = ALL_INSTITUTIONS.filter(i => ((i.epstein_records || []).length || (i.flags || []).includes('Epstein-linked')) && inScope(i, place));
-        listOf(here, `Museums${pl ? ' in ' + escapeHtml(pl) : ''} linked to Epstein.:`, true);
+        listOf(here, `Museums${pl ? ' in ' + escapeHtml(pl) : ''} linked to Epstein:`, true);
         return;
       }
       if (!explicit && asks(/wikileaks|cablegate|embassy cable/)) { listOf(ALL_INSTITUTIONS.filter(i => (i.wikileaks_records || []).length), 'Museums named in a WikiLeaks document:', true); return; }
@@ -19718,7 +19718,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       // Update Input Card Mode Toggle Button
       const modeToggleBtn = document.getElementById('inputModeToggleBtn');
       if (modeToggleBtn) {
-        modeToggleBtn.innerHTML = '<span class="flex items-center gap-1_5"><span>Return to Chat</span></span>';
+        modeToggleBtn.innerHTML = '<span class="flex items-center gap-1_5"><span>Back to the chat</span></span>';
         modeToggleBtn.className = 'py-1 meta flex items-center';
         modeToggleBtn.title = 'Back to the general chat';
       }
@@ -19913,7 +19913,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (!quiet) {
         appendCuratorMessage(`
           <div>
-            <p class="no-indent">Returned to chat. How can I help you explore museums?</p>
+            <p class="no-indent">Back in the chat. Ask about a museum, a city or a funder.</p>
             <div class="curator-followups mt-3 flex flex-col items-start gap-1">
               <button type="button" class="curator-followup-pill text-left py-1" onclick="window.enterChatInputMode('whistleblower')">Whistleblower note</button>
             </div>
@@ -23205,25 +23205,25 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=935"></script>
-<script src="assets/note-aids.js?v=935" defer></script>
-<script src="assets/place-list.js?v=935" defer></script>
-<script src="assets/chat-share.js?v=935" defer></script>
-<script src="assets/note-files.js?v=935" defer></script>
-<script src="assets/funding-views.js?v=935"></script>
-<script src="assets/years.js?v=935"></script>
-<script src="assets/layers.js?v=935"></script>
-<script src="assets/critique-gallery-data.js?v=935"></script>
-<script src="assets/critique-captions.js?v=935"></script>
-<script src="assets/critique-gallery.js?v=935"></script>
-<script src="assets/hq-detail.js?v=935"></script>
-<script src="assets/influence-mode.js?v=936"></script>
-<script src="assets/bubbles.js?v=935" defer></script>
-<script src="assets/phone-maps.js?v=937"></script>
-<script src="assets/desktop-maps.js?v=935"></script>
-<script src="assets/chat-resize.js?v=935"></script>
-<script src="assets/frame-refusers.js?v=935"></script>
-<script src="assets/link-pane.js?v=935"></script>
-<script src="assets/tab-suggest.js?v=935"></script>
+<script src="assets/typeset.js?v=938"></script>
+<script src="assets/note-aids.js?v=938" defer></script>
+<script src="assets/place-list.js?v=938" defer></script>
+<script src="assets/chat-share.js?v=938" defer></script>
+<script src="assets/note-files.js?v=938" defer></script>
+<script src="assets/funding-views.js?v=938"></script>
+<script src="assets/years.js?v=938"></script>
+<script src="assets/layers.js?v=938"></script>
+<script src="assets/critique-gallery-data.js?v=938"></script>
+<script src="assets/critique-captions.js?v=938"></script>
+<script src="assets/critique-gallery.js?v=938"></script>
+<script src="assets/hq-detail.js?v=938"></script>
+<script src="assets/influence-mode.js?v=938"></script>
+<script src="assets/bubbles.js?v=938" defer></script>
+<script src="assets/phone-maps.js?v=938"></script>
+<script src="assets/desktop-maps.js?v=938"></script>
+<script src="assets/chat-resize.js?v=938"></script>
+<script src="assets/frame-refusers.js?v=938"></script>
+<script src="assets/link-pane.js?v=938"></script>
+<script src="assets/tab-suggest.js?v=938"></script>
 </body>
 </html>
