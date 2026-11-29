@@ -306,6 +306,11 @@ def cut_unsaid_sentence(s, press=False):
     out = []
     for i, p in enumerate(parts):
         if unsaid(p, press):
+            if i + 1 < len(parts):   # "Kommersant does not say X; it names Y" -> "Kommersant names Y"
+                subj = re.match(rf"^((?:[Tt]he |[Ii]ts |[A-Z])[^,;()]{{0,60}}?)\s+(?:(?:do(?:es)?|did) not|(?:gave|gives?|names?|shows?|states?|says?|describe[sd]?|lists?) (?:no|nothing)\b)", p)
+                if subj and not re.match(r"(?:No|None|Has|Have|There)\b", subj.group(1)) and len(subj.group(1).split()) <= 8:
+                    parts[i + 1] = re.sub(r"^(?:it|they) (?=(?:names|describes|shows|lists|links|points|says|gives|covers|concerns|mentions|calls|reports|adds|quotes|cites|dates|puts|name|describe|show|list|say|give|cover|mention|call|report|cite)\b)",
+                                          lambda m: derefer(subj.group(1)) + ' ', parts[i + 1])
             if i == 0 and len(parts) > 1:   # "The concerns are that no accounts are published ..., and that a mortgage ..."
                 lead = re.match(r"^(.*?\b(?:is|are|was|were) that )", p)
                 if lead and re.match(r"(?:and|but) that ", parts[1]):
