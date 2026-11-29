@@ -3,8 +3,10 @@
 
 A deep-research run of 29 Nov 2026 with three-vote adversarial checking kept eleven findings: BP at six UK institutions,
 Equinor and Adani Green Energy at the Science Museum, the Sackler name taken off seven museums, and the Royal Commission
-for AlUla with the Centre Pompidou. Arms, finance and tech, tobacco, gambling and other state deals had no claim that
-survived, so nothing is entered for them. The rows are in data/research_attach/influence_funders_<date>.json: the record
+for AlUla with the Centre Pompidou. A second run the same day (file suffix b) kept twelve on arms, finance, states and
+gambling: Kanders at the Whitney, Raytheon and the Adani-Elbit link at the Science Museum, Leonardo at MAXXI, Koch at the
+Met and Lincoln Center, Leon Black at MoMA, the UAE at the Louvre Abu Dhabi and the Louvre, Qatar Museums at the Met and
+Denise Coates at the Courtauld. Names with no claim that survived either run are not entered. The rows are in data/research_attach/influence_funders_<date>.json: the record
 id, the funder, its type, the kind of influence, the years, current or ended, a short clause for the funding line, the
 full point for the Details card, and its sources. Where the stated reason and the campaigners' account differ, the point
 gives both; where an announcement and an end date differ, it gives both.
@@ -15,7 +17,8 @@ uncut), adds the sources to `sources` and field_sources.funding, adds
 any `add_flags`, and adds `add_link` to funder_links in the form the records use ({funder, institutions}, the count the
 other records already show for that funder). A funder named at fewer than three records gets no link, as in
 tools/attach_research.py. Re-running changes nothing. Then tools/clean_data.py (which grades) and tools/embed_data.py run.
-Usage: python3 tools/attach_influence_funders.py [data/research_attach/influence_funders_2026-11-29.json] [--dry]
+Usage: python3 tools/attach_influence_funders.py [data/research_attach/influence_funders_2026-11-29b.json] [--dry]
+(with no file it applies the first run's rows)
 """
 import json
 import subprocess
@@ -26,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if a != '--dry']
 dry = '--dry' in sys.argv
 src = Path(args[0]) if args else ROOT / 'data' / 'research_attach' / 'influence_funders_2026-11-29.json'
-date = src.stem.rsplit('_', 1)[-1]
+date = src.stem.rsplit('_', 1)[-1][:10]
 rows = json.load(open(src, encoding='utf-8'))
 path = ROOT / 'institutions.json'
 records = json.load(open(path, encoding='utf-8'))
@@ -34,7 +37,10 @@ by_id = {r['id']: r for r in records}
 
 OUTLETS = {'theartnewspaper.com': 'The Art Newspaper', 'bp.com': 'BP', 'hyperallergic.com': 'Hyperallergic',
            'artnotoil.org.uk': 'Art Not Oil', 'en.wikipedia.org': 'Wikipedia', 'metmuseum.org': 'The Met',
-           'centrepompidou.fr': 'Centre Pompidou'}
+           'centrepompidou.fr': 'Centre Pompidou', 'raytheon.co.uk': 'Raytheon UK', 'bylinetimes.com': 'Byline Times',
+           'adani.com': 'Adani', 'leonardo.com': 'Leonardo', 'qna.org.qa': 'Qatar News Agency',
+           'lincolncenter.org': 'Lincoln Center', 'nycballet.com': 'New York City Ballet',
+           'culture.gouv.fr': 'French Ministry of Culture', 'senat.fr': 'French Senate', 'courtauld.ac.uk': 'The Courtauld'}
 
 
 def outlets(urls):
