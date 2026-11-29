@@ -450,7 +450,7 @@ window.CRITIQUE_GALLERY = {
      "artist": "Rietlanden Women’s Office",
      "project": "MsHeresies 2 — Useful Work Versus Useless Toil",
      "type": "Graphic design / publication",
-     "credit": "Rietlanden Women’s Office — Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
+     "credit": "Rietlanden Women’s Office – Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
      "source": "https://www.walkerart.org/reader/msheresies-rietlanden-womens-office/"
     },
     {
@@ -463,7 +463,7 @@ window.CRITIQUE_GALLERY = {
      "artist": "Rietlanden Women’s Office",
      "project": "MsHeresies 2 — Useful Work Versus Useless Toil",
      "type": "Graphic design / publication",
-     "credit": "Rietlanden Women’s Office — Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
+     "credit": "Rietlanden Women’s Office – Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
      "source": "https://www.walkerart.org/reader/msheresies-rietlanden-womens-office/"
     },
     {
@@ -476,7 +476,7 @@ window.CRITIQUE_GALLERY = {
      "artist": "Rietlanden Women’s Office",
      "project": "MsHeresies 2 — Useful Work Versus Useless Toil",
      "type": "Graphic design / publication",
-     "credit": "Rietlanden Women’s Office — Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
+     "credit": "Rietlanden Women’s Office – Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
      "source": "https://www.walkerart.org/reader/msheresies-rietlanden-womens-office/"
     }
    ]
@@ -495,7 +495,7 @@ window.CRITIQUE_GALLERY = {
      "artist": "Rietlanden Women’s Office",
      "project": "Banners for Heresies",
      "type": "Graphic design / publication",
-     "credit": "Rietlanden Women’s Office — Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
+     "credit": "Rietlanden Women’s Office – Johanna Ehde and Elisabeth Rafstedt. Image via the linked studio or institution.",
      "source": "https://www.museum-folkwang.de/de/presse/rietlanden-womens-office-rwo-museum-folkwang-zeigt-ab-23-mai-neue-ausstellung-der-reihe-6-12"
     }
    ]
