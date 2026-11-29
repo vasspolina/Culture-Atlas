@@ -331,11 +331,12 @@
       // listed: the "Also written" row is gone (user, 28 Nov 2026: "whats this", then "remove it").
       // `sn` is the profile's short name (tools/build_hq.py): one more spelling the records can use for this funder.
       const names = hq().names(e).concat(e.sn && !hq().names(e).some(n => n.toLowerCase() === e.sn.toLowerCase()) ? [e.sn] : []);
-      // The profile: what the funder is, where its money comes from, what it gives to culture, each a sentence from a
+      // The profile: what the funder is ('Who this is' on a person's page: user, 29 Nov 2026, a title says what is under it; a person's
+      // office is an org record with kindLabel 'Individual donor', tools/build_hq.py), where its money comes from, what it gives to culture, each a sentence from a
       // source opened for it, with those sources under them; then the dated facts the influence study read.
       if (pf) {
         const said = [pf.what, pf.arts].filter(Boolean);
-        if (said.length) rows.append(row('hqWhatT', 'What it is', '', h('div', { class: 'hq-prose' }, said.map(t => h('p', { class: 'no-indent', text: t })))));
+        if (said.length) rows.append(row('hqWhatT', e.kind === 'person' || e.kindLabel === 'Individual donor' ? 'Who this is' : 'What it is', '', h('div', { class: 'hq-prose' }, said.map(t => h('p', { class: 'no-indent', text: t })))));
         if (pf.money) rows.append(row('hqMoneyT', 'Where the money comes from', '', h('div', { class: 'hq-prose' }, h('p', { class: 'no-indent', text: pf.money }))));
         if (pf.facts && pf.facts.length) rows.append(row('hqFactsT', 'On record', '', listOf(pf.facts, f => h('li', { class: 'hq-fact' },
           h('span', { text: f.t }), f.d || f.s ? h('span', { class: 'hq-s' }, f.d ? f.d : '', f.d && f.s ? ' – ' : '', f.s ? link(f.s) : '') : null), LIST_SHOWN)));
