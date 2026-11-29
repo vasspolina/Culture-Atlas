@@ -1002,7 +1002,7 @@
     const host = document.getElementById('globeViewport'); if (!host) return;
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'moneyExitBtn';
-    b.innerHTML = '<span aria-hidden="true">×</span> Exit influence map';
+    b.innerHTML = '<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Exit influence map';
     b.title = 'Leave the influence map and show every museum again (Esc)';
     b.addEventListener('click', exitMoney);
     host.appendChild(b);
@@ -1018,6 +1018,12 @@
         const d = dock.getBoundingClientRect();
         if (d.height > 0 && d.width > 0 && d.left < gv.right - 1 && d.right > gv.left + 1 && d.top < gv.bottom && d.bottom > gv.top + 1) lift = Math.max(lift, Math.round(gv.bottom - d.top + 12));
       });
+      // Where the filter pills sit at the map's foot, the pill stands 12px under their last row (29 Nov 2026).
+      const chips = document.getElementById('gmdChips');
+      if (!lift && chips && b.offsetHeight) {
+        const c = chips.getBoundingClientRect();
+        if (c.height > 0 && c.bottom > gv.bottom - 160 && c.bottom <= gv.bottom) lift = Math.max(8, Math.round(gv.bottom - c.bottom - 12 - b.offsetHeight));
+      }
       const v = lift ? lift + 'px' : '';
       if (b.style.getPropertyValue('--money-exit-lift') !== v) {
         if (v) b.style.setProperty('--money-exit-lift', v); else b.style.removeProperty('--money-exit-lift');
