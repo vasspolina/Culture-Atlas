@@ -3017,6 +3017,13 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 }
 }
 
+/* The suggested questions in their colours (user, 30 Nov 2026: "color prompts"), so they read apart from the typed intro
+   above them. The --sp colours are atlas.css's (light and dark); this layer's colour:inherit reset hid them. */
+@layer sheet{
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n):not(#sh-x){color:var(--sp,var(--ink))!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n):not(#sh-x):hover{color:var(--sh-hover)!important}
+}
+
 /* The first screen's search for a museum, space or funder by name (assets/first-search.js; user, 30 Nov 2026). It is set
    as the sheet sets a field: the text size, a 1px rule under it, no box; the results are a list of lines, each with its
    kind in the small size and its place or reach after it. */
