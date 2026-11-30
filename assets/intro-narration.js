@@ -10,27 +10,65 @@
 (function () {
   'use strict';
 
-  var LINES = [
-    'Leaving it on the table looks up who funds museums.',
-    'Each record names the funders it can source, from public money, companies and foundations, and links every fact to where it comes from.',
-    'Each museum has a grade from A to F for how much of its funding is documented.',
-    'Some cultural spaces have little or no record online.',
-    'A record can begin with something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago.',
-    'If you know one that is missing from the map, click Share information to tell us about it.',
-    'Ask below about a museum, a city or a funder.'
+  // Several intros, one per load in turn (user, 30 Nov 2026: "add more text options introducing atlas main concept for
+  // intros on load"). Each says what the atlas does from a different side: the funders, the sources, the grades, the
+  // flags, the spaces with little record. The even ones carry the flyer line (user, 30 Nov 2026: "atlas can begin with
+  // something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago"; "load every
+  // second time on this text as well"), which is also in the share form's first question (assets/chat-share.js). The
+  // count is kept in localStorage; without storage the first intro is shown. Every intro ends on the same last line.
+  // The grade lines follow "How grades work" in index.html (A and B: public funding, nothing flagged; D: one flagged
+  // funder; F: two or more, or one and a protest), not "how much is documented", which the first intro said before.
+  // The undertone that a gap in the record is not a place without history, and the invitation to add to the atlas, are
+  // from 18 Nov 2026, put as plain sentences on 28 Nov 2026 ("look for sentenses slogans and make them normal").
+  var ASK = 'Ask below about a museum, a city or a funder.';
+  var FLYER = 'A record can begin with something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago.';
+  var INTROS = [
+    [
+      'Leaving it on the table looks up who funds museums.',
+      'Each record names the funders it can source, from public money, companies and foundations, and links every fact to where it comes from.',
+      'Each museum has a grade from A to F for how open its funding is and whether any funder is flagged.',
+      'Some cultural spaces have little or no record online.',
+      FLYER,
+      'If you know one that is missing from the map, click Share information to tell us about it.'
+    ],
+    [
+      'Museums are paid for by governments, companies, foundations and private donors.',
+      'Leaving it on the table lists who pays for each one, as far as public sources show.',
+      'Every funder named links to the annual report, accounts or press release it comes from.',
+      'A grade from A to F shows how open a museum\u2019s funding is and whether any funder is flagged.'
+    ],
+    [
+      'Leaving it on the table maps who funds museums, and keeps the smaller spaces too: artist-run rooms, project spaces and galleries that have closed.',
+      'Many of them left almost nothing online.',
+      FLYER,
+      'If you know one, click Share information to tell us about it.'
+    ],
+    [
+      'Leaving it on the table shows where museum money comes from.',
+      'Some are flagged for the source of that money: fossil fuels, arms, tobacco, opioids, gambling, prisons or sanctions.',
+      'Each flag links to the source that shows it.',
+      'Other museums are marked clean, or unverified where the record is too thin to say.'
+    ],
+    [
+      'Leaving it on the table looks up who pays for museums and cultural spaces.',
+      'Large museums publish annual reports. Small spaces often leave only a few posts or a poster.',
+      FLYER,
+      'If you have something like that, click Share information. The editor reads every note before it goes on the atlas.'
+    ],
+    [
+      'Each museum on this map has a grade from A to F.',
+      'An A means its funders and amounts are public and none is flagged. A B means the funders are public but the amounts are not.',
+      'A D has one flagged funder, such as an oil, arms, tobacco or gambling firm. An F has two or more, or one and a protest.',
+      'Every fact links to where it comes from.'
+    ]
   ];
-  // The fourth and fifth lines (user, 18 Nov 2026; reworded as "Undocumented history" the same day, then as a full sentence on 28 Nov 2026: "look for sentenses slogans and make them normal"): the undertone that a gap in the record is not a place without history, and the
-  // invitation to add to the atlas. It is the same undertone the Share information form opens with. The flyer line between
-  // them (user, 30 Nov 2026: "atlas can begin with something much smaller, like a flyer kept by the person who ran a space
-  // that closed twenty years ago"), also in the form's first question (assets/chat-share.js). It is typed on every second
-  // load (user, 30 Nov 2026: "load every second time on this text as well"): a first visit has it, the next load does not,
-  // and so on, kept in localStorage. Without storage it is always there.
-  var FLYER = 4;
+  var turn = 0;
   try {
-    var flyerOff = localStorage.getItem('atlas-intro-flyer') === '0';
-    localStorage.setItem('atlas-intro-flyer', flyerOff ? '1' : '0');
-    if (flyerOff) LINES.splice(FLYER, 1);
+    turn = (parseInt(localStorage.getItem('atlas-intro-n'), 10) || 0) % INTROS.length;
+    localStorage.setItem('atlas-intro-n', String(turn + 1));
+    localStorage.removeItem('atlas-intro-flyer');   // the flyer-only count this replaced
   } catch (e) {}
+  var LINES = INTROS[turn].concat([ASK]);
   var CHAR_MS = 22;      // about 45 characters a second: quick enough to read along, slow enough to be seen typing
   var PAUSE_MS = 420;    // a breath between sentences
 
