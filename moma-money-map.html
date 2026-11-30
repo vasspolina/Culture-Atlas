@@ -524,8 +524,9 @@ function paint(){
 // fit the whole chain, names included, in the window
 function fit(animate){ const sv=svg.node(), w=sv.clientWidth, h=sv.clientHeight; if(!w||!h) return;
   let bx=null; try{ bx=vp.node().getBBox(); }catch(e){} if(!bx||!bx.width) return;
-  const pad=w<700?8:24, ttl=document.getElementById('ttl'), top=pad+(ttl?ttl.offsetHeight*.55:0), k=Math.min((w-2*pad)/bx.width,(h-top-pad)/bx.height);
-  const tr=d3.zoomIdentity.translate(w/2-(bx.x+bx.width/2)*k, top+(h-top-pad)/2-(bx.y+bx.height/2)*k).scale(k);
+  // MoMA (x 0) on the page's middle, under the centred title, with room for the wider side on both
+  const pad=w<700?8:24, ttl=document.getElementById('ttl'), top=pad+(ttl?ttl.offsetHeight*.55:0), half=Math.max(-bx.x,bx.x+bx.width), k=Math.min((w-2*pad)/(2*half),(h-top-pad)/bx.height);
+  const tr=d3.zoomIdentity.translate(w/2, top+(h-top-pad)/2-(bx.y+bx.height/2)*k).scale(k);
   (animate?svg.transition().duration(600):svg).call(zoom.transform,tr); }
 function drawChain(){ linkSel.attr('d',tiePath); nodeSel.attr('transform',d=>`translate(${d.x.toFixed(1)},${d.y.toFixed(1)})`); radial(nameSel,true,d=>DOTR(d)+6); radial(noteSel,false,d=>DOTR(d)+6); momaName.attr('y',Rb*.3+29); }
 function relayout(){ place(); drawChain(); placeNames(); spreadWords(); fit(); }
