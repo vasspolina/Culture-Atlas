@@ -49,8 +49,8 @@ jobs:
           cp -r assets fonts _site/
           touch _site/.nojekyll
           # The custom domain. gh-pages is rebuilt from scratch on every deploy, so the CNAME file is written here
-          # or GitHub drops the domain on the next push. Merge only once leavingitonatable.com's DNS points at Pages.
-          echo leavingitonatable.com > _site/CNAME
+          # or GitHub drops the domain on the next push. Merge only once leavingitonthetable.com's DNS points at Pages.
+          echo leavingitonthetable.com > _site/CNAME
           test -s _site/index.html
 
       - name: Push _site to gh-pages
