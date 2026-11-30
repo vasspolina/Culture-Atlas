@@ -1330,14 +1330,18 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 /* The alert marks on the map are an upright "!" in a ring, both the sheet's blue (user, 11 Nov 2026: "Fix: upright ! in a
    ring", then "make them blue color"). The sheet takes the border off every button and sets its text italic, which had left
    a bare slanted "!" by the pin; here the ring is back, 1.5px on paper, and the mark stands upright in its middle. */
+/* The ring is --sh-mark: a dark bright blue on light, a bright green on dark, and the disc is 24px, up from 20 (user,
+   30 Nov 2026: "make this bright green color on dark and dark bright blue on light, you can make them slightly bigger"). */
+:root{--sh-mark:#0038ff}
+:root[data-theme="dark"]{--sh-mark:#39ff5a}
 /* An alert on the map is a solid black disc in a lavender ring, centred on its space's dot (user, 30 Nov 2026:
    "design this", on two hollow blue rings with a thin "!" over the dots, then "design it like this", on a black disc
    in a lavender square). The "!" stays in the button's name, not on the disc. */
-.gm-alert-mark:not(#sh-x):not(#sh-y){display:flex!important;align-items:center!important;justify-content:center!important;left:-10px!important;top:-10px!important;
-  width:20px!important;height:20px!important;min-height:20px!important;padding:0!important;border:4px solid #9d88d8!important;border-radius:50%!important;
-  background:#000!important;color:#9d88d8!important;box-shadow:none!important;box-sizing:border-box!important;text-align:center!important}
+.gm-alert-mark:not(#sh-x):not(#sh-y){display:flex!important;align-items:center!important;justify-content:center!important;left:-12px!important;top:-12px!important;
+  width:24px!important;height:24px!important;min-height:24px!important;padding:0!important;border:4px solid var(--sh-mark)!important;border-radius:50%!important;
+  background:#000!important;color:var(--sh-mark)!important;box-shadow:none!important;box-sizing:border-box!important;text-align:center!important}
 .gm-alert-mark:not(#sh-x):not(#sh-y) span{display:none!important}
-.gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible){background:#9d88d8!important;border-color:#000!important;outline:0!important}
+.gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible){background:var(--sh-mark)!important;border-color:#000!important;outline:0!important}
 .gm-alert-mark:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-outline)!important;outline-offset:2px!important}
 
 /* ---- the phone's filters and question box as on the desktop (user, 11 Nov 2026: "filters and chat need to match
@@ -1958,7 +1962,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 :root:root:root[data-theme="dark"] :is(#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn.is-on),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action,#layersControl #layersBtn[aria-expanded="true"],#gmChips .gm-filter-chip[aria-pressed="true"],#mapColourKey .mck-row[aria-pressed="true"]):not(#dk1):not(#dk2):not(#dk3):not(#dk4) *{color:inherit!important}
 :root:root:root[data-theme="dark"] :is(#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn.is-on),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action):not(#dk1):not(#dk2):not(#dk3):not(#dk4):is(:hover,:focus-visible){background:var(--sh-pill-hover)!important;color:#fff!important}
 :root:root:root[data-theme="dark"] :is(#workBottomDock #curatorVoiceToggleBtn[aria-pressed="true"],#gmChips .gm-filter-chip[aria-pressed="true"],#mapColourKey .mck-row[aria-pressed="true"],#layersControl #layersBtn[aria-expanded="true"]):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-pill)!important;color:var(--sh-hover)!important;border-color:var(--sh-hover)!important}
-:root:root:root[data-theme="dark"] .gm-alert-mark:not(#dk1):not(#dk2):not(#dk3):not(#dk4):is(:hover,:focus-visible){background:#9d88d8!important;border-color:#000!important}
+:root:root:root[data-theme="dark"] .gm-alert-mark:not(#dk1):not(#dk2):not(#dk3):not(#dk4):is(:hover,:focus-visible){background:var(--sh-mark)!important;border-color:#000!important}
 }
 
 /* ---- The "N places here" picker over a crowded spot (assets/hq-detail.js, openChooser). 16 Nov 2026 it was set as a
