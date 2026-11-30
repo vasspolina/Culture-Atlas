@@ -13,7 +13,7 @@
   // The homepage's line under its heading, "Who funds the cultural spaces you visit?" (user, 30 Nov 2026). It took the
   // place of six sentences on what a record holds, the grades and the Share information form.
   var LINES = [
-    'Follow a sponsor across museums and independent spaces, see what it received in return, or add a document or memory from a place you know.'
+    'Follow a sponsor across museums and independent spaces, see what it received in return, or add a document or memory from a place you\u00a0know.'
   ];
   var CHAR_MS = 22;      // about 45 characters a second: quick enough to read along, slow enough to be seen typing
   var PAUSE_MS = 420;    // a breath between sentences
