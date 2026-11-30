@@ -11,10 +11,27 @@
   'use strict';
 
   // The homepage's line under its heading, "Who funds the cultural spaces you visit?" (user, 30 Nov 2026). It took the
-  // place of six sentences on what a record holds, the grades and the Share information form.
-  var LINES = [
-    'Follow a sponsor across museums and independent spaces, see what it received in return, or add a document or memory from a place you\u00a0know.'
+  // place of six sentences on what a record holds, the grades and the Share information form. Five more lines in the same
+  // form take turns with it, one per load (user, 30 Nov 2026: "add more text options introducing atlas main concept for
+  // intros on load"), each on one side of the atlas: the funders, the flyer, the grades, the search, the spaces with little
+  // record. The flyer line is the user's (30 Nov 2026), also in the share form's first question (assets/chat-share.js).
+  // The grade line follows "How grades work" in index.html. The count is kept in localStorage; without storage the first
+  // line is shown. The last two words of each line are joined by a no-break space, as the first one was.
+  var INTROS = [
+    'Follow a sponsor across museums and independent spaces, see what it received in return, or add a document or memory from a place you know.',
+    'See which companies, foundations and governments pay for the museums on this map, with a source for every funder.',
+    'A record can begin with something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago.',
+    'Each museum has a grade from A to F: A and B when its funding is public and nothing is flagged, D and F when oil, arms, tobacco or gambling money is in it.',
+    'Look up a museum, a city or a funder, and see who paid for what.',
+    'Spaces that closed or left little online belong here too: add a flyer, a photo or what you remember.'
   ];
+  var turn = 0;
+  try {
+    turn = (parseInt(localStorage.getItem('atlas-intro-n'), 10) || 0) % INTROS.length;
+    localStorage.setItem('atlas-intro-n', String(turn + 1));
+    localStorage.removeItem('atlas-intro-flyer');   // an earlier count on the branch this came from
+  } catch (e) {}
+  var LINES = [INTROS[turn]];
   var CHAR_MS = 22;      // about 45 characters a second: quick enough to read along, slow enough to be seen typing
   var PAUSE_MS = 420;    // a breath between sentences
 
