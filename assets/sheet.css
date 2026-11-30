@@ -1061,7 +1061,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 #mapColourKey .mck-row[data-grade="B"]:hover,#mapColourKey .mck-row[data-grade="B"]:hover *{color:var(--tier-b,#b000b0)!important}
 #mapColourKey .mck-row[data-grade="U"]:hover,#mapColourKey .mck-row[data-grade="U"]:hover *{color:var(--tier-u,#7a7000)!important}
 
-/* Filters as pills, after abcdinamo.com's head buttons (user, 11 Nov 2026: "do filters like this but keep text color coded"):
+/* Filters as pills (user, 11 Nov 2026: "do filters like this but keep text color coded"):
    a light grey pill, no outline, fully rounded; text keeps its colour; on = the pill filled with that colour, text in paper. */
 :root{--sh-pill:#e8e8e8;--sh-pill-hover:#d9d9d9}
 :root[data-theme="dark"]{--sh-pill:#2b2b2b;--sh-pill-hover:#3a3a3a}
@@ -1104,7 +1104,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #gmStoryStrip{display:none!important}
 }
 
-/* Buttons (not filters, not the arrow) are ink pills with paper text, after abcdinamo.com's Login button (user, 11 Nov
+/* Buttons (not filters, not the arrow) are ink pills with paper text (user, 11 Nov
    2026: "make buttons look like this, buttons not filters", "exept arrow one"). The arrow Send stays the blue square.
    Voice on is the hover blue. In dark mode ink and paper swap, so they are paper pills with ink text. */
 #workBottomDock :is(#chatShareBtn, #curatorVoiceToggleBtn, #workSendBtn.is-on), :is(#desktopDossierRecordBody, #detailBody, #dossier-sheet-scrollable-body, #dossier-bottom-sheet, #globeViewport, body) .record-action-row .record-action{border:1px solid var(--sh-ink)!important;border-radius:999px!important;background:var(--sh-ink)!important;color:var(--sh-paper)!important;outline:0!important}
@@ -1156,8 +1156,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd.chat-wide{--sh-foot:var(--sh-bar)}
 }
 
-/* A record's action buttons are small grey pills with ink text, after abcdinamo.com's "Forgot your password?" and
-   "Register" (user, 11 Nov 2026: "make these smaller and like this"). Supersedes the ink pills of release 652 for them.
+/* A record's action buttons are small grey pills with ink text (user, 11 Nov 2026: "make these smaller and like this"). Supersedes the ink pills of release 652 for them.
    Their ground is the stone of the bars, not grey (user, 11 Nov 2026: "make these this color", a swatch of the head bar);
    hover darkens it 15% toward the ink. */
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:not(#sh-x){font-size:calc(var(--sh-s) * .8)!important;line-height:1.2!important;min-height:0!important;padding:.3em .65em!important;border:0!important;border-radius:999px!important;background:var(--sh-stone)!important;color:var(--sh-ink)!important;outline:0!important}
@@ -1170,8 +1169,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 :root:not([data-theme="dark"]) body.gossip-mode-active :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport) .record-action-row .record-action:not(#sh-x){background:#cfcfba!important}
 :root:not([data-theme="dark"]) body.gossip-mode-active :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport) .record-action-row .record-action:not(#sh-x):is(:hover,:focus-visible){background:#a9a998!important}
 
-/* The question box is a grey pill with a small darker pill inside at its right, after abcdinamo.com's "ABC Schengen /
-   Explore" bar (user, 11 Nov 2026: "chat can look like this"). Send reads "Ask" in that small pill; this supersedes the
+/* The question box is a grey pill with a small darker pill inside at its right (user, 11 Nov 2026: "chat can look like this"). Send reads "Ask" in that small pill; this supersedes the
    blue arrow square of release 633 for the chat (the note to the editor keeps Send for review). */
 #workBottomDock #workInputCard #workInput{border:0!important;border-radius:calc(var(--sh-lead) / 2 + 14px)!important;background:var(--sh-pill)!important;outline:0!important;
   padding:12px calc(4.2em + 12px) 12px 18px!important;min-height:calc(2 * var(--sh-lead) + 24px)!important;resize:none!important}
@@ -1188,8 +1186,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 /* An open report (the feed) covers the index column: it stood under the places, reports and key (z-index 44-45). */
 @media (min-width:768px){ :root.gmd body #gmFeed:not([hidden]){z-index:49!important} }
 
-/* ---- the filters as result filters (user, 11 Nov 2026: "filters need to look like this", a screenshot
-   of "All results (280)", "Typeface (102)"...) ---- Paper pills with a 1px ink outline, compact (no counts: user, 11 Nov 2026, "numbers not needed");
+/* ---- the filters as result filters (user, 11 Nov 2026) ---- Paper pills with a 1px ink outline, compact (no counts: user, 11 Nov 2026, "numbers not needed");
    on = an ink pill with paper text. The words keep their colours (the user asked twice to keep the text colour-coded).
    Supersedes the grey pills of release 648. */
 @media (min-width:768px){
@@ -1206,8 +1203,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #mapColourKey .mck-pill::after{content:none!important}
 }
 
-/* ---- the question box works like Claude's (user, 11 Nov 2026: "make voice inside chat, chat need to expand and work
-   like claude chat UI UX") ---- One rounded grey box: the text on top, growing with what is typed (assets/desktop-maps.js
+/* ---- the question box (user, 11 Nov 2026: "make voice inside chat, chat need to expand") ---- One rounded grey box: the text on top, growing with what is typed (assets/desktop-maps.js
    growInput), and under it, inside the box, Voice at the left and Ask at the right, both small pills. Voice on is the
    hover blue. Supersedes the pill field of release 658 and Voice's place under the box. */
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)){grid-template-columns:auto 1fr auto!important;grid-template-areas:"field field field" "voice . send"!important;row-gap:10px!important;column-gap:8px!important;
@@ -1238,8 +1234,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
     height:42px!important;min-height:0!important;margin:0!important;padding:0 1em!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;z-index:2!important}
 }
 
-/* A question in the chat is a speech bubble, as in Claude's chat (user, 11 Nov 2026: "turn this into speaking buble like
-   here in claude"): at the right, as wide as its text up to 85% of the column, a soft grey box with rounded corners,
+/* A question in the chat is a speech bubble (user, 11 Nov 2026: "turn this into speaking buble"): at the right, as wide as its text up to 85% of the column, a soft grey box with rounded corners,
    text left-aligned. Supersedes the centred stone band. */
 #curatorMessages>.justify-end,#curatorMessages>div:has(>.user-bubble){display:flex!important;justify-content:flex-end!important;margin:var(--sh-s-lh) 0!important;padding:0!important}
 #curatorMessages .user-bubble.user-bubble{display:block!important;width:auto!important;max-width:85%!important;min-height:0!important;margin:0!important;padding:10px 16px!important;
@@ -1292,8 +1287,8 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
   :root.gmd #shReports:not([hidden]){bottom:calc(var(--sh-foot) + 1px + var(--sh-pad))!important}
 }
 
-/* The question box is white with a thin grey outline and a slight shadow, as in Claude's chat (user, 11 Nov 2026:
-   "delete grey background and add grey outline with slight shadow like claude"). The outline darkens while typing.
+/* The question box is white with a thin grey outline and a slight shadow (user, 11 Nov 2026:
+   "delete grey background and add grey outline with slight shadow"). The outline darkens while typing.
    Voice and Ask keep their grey pills. Supersedes the grey fill above. */
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)){background:var(--sh-paper)!important;border:1px solid var(--sh-box-line)!important;
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.06)!important}
@@ -1428,7 +1423,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 }
 }
 
-/* The phone chat's composer, set as the Claude app sets its own (user, 12 Nov 2026: "optimize chat like Claude"): one rounded
+/* The phone chat's composer (user, 12 Nov 2026: "optimize chat"): one rounded
    box, the question on top across its whole width, and under it a row with a round icon on the left (Voice, read answers
    aloud, a speaker; filled when on) and a round send button on the right, an up arrow in the ink, quiet while the box is
    empty. The words "Voice" and "Ask" stay in the markup for a screen reader; only the eye gets the icons. Phone only. */
@@ -1472,7 +1467,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 :root.gmd #shReports .sh-report .sh-report-meta:not(#sh-x){color:var(--sh-violet)!important}
 :root.gmd #shReports .sh-report:hover .sh-report-meta:not(#sh-x){color:var(--sh-hover)!important}
 
-/* ---- Closing and opening the index column, as Claude's sidebar (user, 13 Nov 2026; assets/desktop-maps.js, setCol). A
+/* ---- Closing and opening the index column, as a sidebar (user, 13 Nov 2026; assets/desktop-maps.js, setCol). A
    cross at the column's top right in the head bar closes it; a sidebar mark at the head bar's left opens it. Closed, the
    column is 0 wide, so the map, which starts at --sh-col, takes the width, and everything the column holds is hidden. ---- */
 .sh-col-toggle{display:none}
@@ -2218,10 +2213,10 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 :is(#curatorMessages,#curatorDrawerLiveStream) .influence-chat>ul>li:has(>ul)+li{margin-top:var(--sh-s-lh)!important}
 }
 
-/* ==== THE CHAT WINDOW, SET AS AN iOS SHEET (user, 17 Nov 2026: "implement this top window treatment and window shape plus
-   interaction", after three screenshots of the iPhone's Settings, Billing and Edit Subscription sheets) ====
+/* ==== THE CHAT WINDOW, SET AS A SHEET (user, 17 Nov 2026: "implement this top window treatment and window shape plus
+   interaction") ====
    On a phone the chat is a window raised over the map: 32px corners at the top, a hairline round it and a soft shadow, so
-   it reads as a sheet laid on the page and not as more of the page. It slides up when it opens (the iOS sheet curve,
+   it reads as a sheet laid on the page and not as more of the page. It slides up when it opens (an ease-out curve,
    .42s) and is pulled down to close, as before (attachPullToClose in index.html).
    Its head is no longer a bar with a rule under it. Round buttons float over the top of the conversation, the cross at the
    left and the ⋮ menu at the right, each a 44px circle with a hairline ring, with the title (the Chat and Details tabs)
@@ -2398,8 +2393,7 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
      the row of top buttons too, which were left standing over its top edge, and the head's cross and tabs clear the status bar. */
   :root.gm-from-chat #gmTopBtns:not(#sh-x):not(#sh-y):not(#sh-z){display:none!important}
 
-  /* Museum details as iOS tabs (user, 19 Nov 2026: "the content toggle do not need background, use apple ui to make it into
-     tabs on mobile"): four equal labels on the sheet's own paper, no stone ground and no boxes round them, a hairline under
+  /* Museum details as tabs on the phone (user, 19 Nov 2026): four equal labels on the sheet's own paper, no stone ground and no boxes round them, a hairline under
      the row, the open one in the system blue, upright so the labels do not change width, with a 2px bar under it. */
   #dossier-bottom-sheet .gm-tabs:not(#sh-x):not(#sh-y):not(#sh-z){height:44px!important;padding:0 8px!important;gap:0!important;justify-content:space-between!important;
     background:var(--sh-paper)!important;border:0!important;border-bottom:.5px solid color-mix(in srgb,var(--sh-rule) 55%,transparent)!important;overflow:hidden!important}
@@ -2432,9 +2426,8 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 :root[data-theme="dark"] body.gossip-mode-active :is(#curatorIntelligenceColumn,#curator-chat-drawer){--paper:#000050}
 :root:not([data-theme="dark"]) body.gossip-mode-active #globeViewport{background:#ffeff1!important}
 
-/* ---- the street map close in, set like a printed gallery map (user, 18 Nov 2026, after Fraser Muggeridge studio's Bloomsbury
-   Art Galleries map; the map layers are the poster_ layers in index.html, the marks the "STREET MAP CLOSE IN" block
-   in atlas.css). From zoom 13 (#cityMapContainer.street-poster) each space's name is a speech bubble as on that map: ink, with
+/* ---- the street map close in, set like a printed gallery map (user, 18 Nov 2026; the map layers are the poster_ layers in index.html, the marks the "STREET MAP CLOSE IN" block
+   in atlas.css). From zoom 13 (#cityMapContainer.street-poster) each space's name is a speech bubble: ink, with
    the name in the atlas's own face, Atlas Serif, in the paper's colour (user, 18 Nov 2026: "change font to cultural atlas main
    typeface"; Jokker Bold before), and a tail down to the space's mark; its corners are rounded (user, 18 Nov
    2026: "make bubles like this but with rounded corners"). It replaces, close in only, the plain name with no strip of 16 Nov; further out the names stay as they were. The open space's bubble keeps its grade under
