@@ -109,8 +109,11 @@
       // No icon before the words (user, 16 Nov 2026: "delete chat icon next to text in chat"): the box was led by a speech mark.
       // The desktop's prompt, word for word (user, 16 Nov 2026: "chat window says ask the atlas but it should say same as on
       // desktop"); it was "Ask the atlas". The box's name also says it finds places.
-      input.setAttribute('aria-label', 'Ask about a museum, a city or a funder, or type a name to find it on the map');
-      input.setAttribute('placeholder', 'Ask about a museum, a city or a funder…');
+      // "a city" is out of the prompt (user, 30 Nov 2026: the first search field "also asks for a city"); a city's name
+      // still finds the city.
+      input.setAttribute('aria-label', 'Ask about a museum or a funder, or type a name to open its record');
+      input.setAttribute('placeholder', 'Ask about a museum or a funder…');
+      input.addEventListener('focus', () => { if (window.atlasLoadFunders) window.atlasLoadFunders(); });
 
       // Finding: a space's or a city's name on its own goes to the map (the record opens, or the map flies to the city)
       // instead of the chat. It is a find only when it has no question mark, is six words or fewer and names exactly one
@@ -143,6 +146,16 @@
       function find(e) {
         if (!PHONE() || !root.classList.contains('gm-map')) return;
         const hit = findOnMap(input.value);
+        // A funder's whole name opens its record (assets/first-search.js), as a space's name opens the space's.
+        const funder = !hit && !/\?/.test(input.value) && window.atlasFindFunder ? window.atlasFindFunder(input.value) : null;
+        if (funder) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          input.value = '';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          try { input.blur(); } catch (_) {}
+          funder.open();
+          return;
+        }
         if (!hit) return;
         e.preventDefault(); e.stopImmediatePropagation();
         input.value = '';

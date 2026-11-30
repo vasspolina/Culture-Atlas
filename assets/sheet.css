@@ -3016,3 +3016,26 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root.gm-from-chat #globeViewport :is(#globeCanvas,#globeCardCanvas,#cityMapContainer,.gm-alert-mark):not(#ia1):not(#ia2){visibility:hidden!important}
 }
 }
+
+/* The first screen's search for a museum, space or funder by name (assets/first-search.js; user, 30 Nov 2026). It is set
+   as the sheet sets a field: the text size, a 1px rule under it, no box; the results are a list of lines, each with its
+   kind in the small size and its place or reach after it. */
+@layer sheet{
+  .first-search{position:relative!important;display:block!important;width:100%!important;max-width:36em!important;margin:0 0 1.2em!important;text-align:left!important}
+  .first-search input{display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:.35em 0!important;border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;font-size:var(--fs-m)!important;color:var(--ink)!important;-webkit-appearance:none!important;appearance:none!important}
+  .first-search input::placeholder{color:var(--ink)!important;opacity:.55!important}
+  .first-search input:focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px!important}
+  .first-search-list{position:static!important;margin:0!important;padding:.25em 0!important;list-style:none!important;background:var(--paper,var(--bg,#fff))!important;border-bottom:1px solid var(--ink)!important;max-height:22em!important;overflow:auto!important}
+  .first-search-list[hidden]{display:none!important}
+  .first-search-opt{display:grid!important;grid-template-columns:4.5em 1fr!important;column-gap:.6em!important;padding:.35em 0!important;margin:0!important;cursor:pointer!important;font-size:var(--fs-m)!important;line-height:1.3!important;color:var(--ink)!important}
+  .first-search-opt::before{content:none!important}
+  .first-search-opt[aria-selected="true"], .first-search-opt[aria-selected="true"] *{color:var(--ink)!important;font-style:normal!important;background:none!important}
+  .first-search-opt[aria-selected="true"] .fs-label{text-decoration:underline!important;text-underline-offset:.2em!important}
+  .first-search-opt .fs-label, .first-search-opt .fs-sub, .first-search-opt .fs-kind{text-decoration:none!important;font-style:normal!important}
+  .first-search-opt .fs-kind{grid-row:1 / span 2!important;font-size:var(--fs-s,.8em)!important;opacity:.7!important;padding-top:.15em!important}
+  .first-search-opt .fs-sub{grid-column:2!important;font-size:var(--fs-s,.8em)!important;opacity:.7!important}
+  .first-search-none{margin:.4em 0 0!important;padding:0!important;text-indent:0!important;font-size:var(--fs-s,.8em)!important;color:var(--ink)!important}
+  .first-search-none:empty{display:none!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1{text-align:left!important;margin:0 0 .5em!important;max-width:none!important;width:auto!important;cursor:default!important;text-decoration:none!important}
+  .hq-panel li.is-cited > .hq-link .hq-l, #hqPanel li.is-cited > .hq-link .hq-l{text-decoration:underline!important;text-underline-offset:.2em!important}
+}

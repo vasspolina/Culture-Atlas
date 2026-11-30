@@ -1251,6 +1251,24 @@
     const f = funderOf(key); if (!f) return null;
     return f.office || { key: f.key, kind: 'org', k: f.kind, n: f.name, c: '', co: '', noOffice: true, spaces: reachOfKeys(f.keys).n };
   };
+  // Every funder the funding lines name, once each, for the first screen's search (assets/first-search.js): the key its
+  // record opens by, its name, its kind and how many spaces name it. Keys the map groups together are one funder.
+  // Built once, after the funding maps are in; empty before.
+  let FUNDER_LIST = null;
+  hq.funderList = () => {
+    if (FUNDER_LIST) return FUNDER_LIST;
+    if (!keyIndex) return [];
+    const byKey = new Map();
+    keyIndex.forEach((_, key) => {
+      const f = funderOf(key); if (!f) return;
+      const head = (f.office && f.office.key) || (f.top && f.top.keys[0]) || key;
+      let x = byKey.get(head);
+      if (!x) { x = { key: head, name: f.office ? f.office.n : f.name, k: f.office ? f.office.k : f.kind, ids: new Set() }; byKey.set(head, x); }
+      (keyIndex.get(key) || []).forEach(id => x.ids.add(id));
+    });
+    FUNDER_LIST = [...byKey.values()].filter(x => x.name).map(x => ({ key: x.key, name: x.name, k: x.k, n: x.ids.size }));
+    return FUNDER_LIST;
+  };
   // THE MONEY MAP IS INFLUENCE MODE (user, 17 Nov 2026: "Influence mode is now money map. Combine the research. Make money map
   // go into influence mode"). The mode (assets/influence-mode.js) draws every private funder with a head office on record,
   // not only the ones whose ledgers are read by hand. These two give it the funding maps' side: the spaces a funder key is

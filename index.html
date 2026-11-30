@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=948"></script>
+  <script src="assets/load-image-data.js?v=950"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230046ff'/%3E%3Crect x='6' y='6' width='9' height='20' fill='%23000'/%3E%3Crect x='17' y='6' width='9' height='20' fill='%23ff6119'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfcfba'/%3E%3Ctext x='16' y='26' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='29' fill='%23000'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
   <link rel="manifest" href="manifest.json?v=450">
   <meta name="mobile-web-app-capable" content="yes" />
@@ -78,15 +78,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=948">
-  <link rel="stylesheet" href="assets/sheet.css?v=948">
-  <script src="assets/config.js?v=948"></script>
-  <script src="assets/analytics.js?v=948"></script>
-  <script src="assets/subtopic.js?v=948"></script>
-  <script src="assets/names.js?v=948"></script>
-  <script src="assets/grounding.js?v=948"></script>
-  <script src="assets/repeats.js?v=948"></script>
-  <script src="assets/intro-narration.js?v=948"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=950">
+  <link rel="stylesheet" href="assets/sheet.css?v=950">
+  <script src="assets/config.js?v=950"></script>
+  <script src="assets/analytics.js?v=950"></script>
+  <script src="assets/subtopic.js?v=950"></script>
+  <script src="assets/names.js?v=950"></script>
+  <script src="assets/grounding.js?v=950"></script>
+  <script src="assets/repeats.js?v=950"></script>
+  <script src="assets/intro-narration.js?v=950"></script>
+  <script src="assets/first-search.js?v=950"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -151,7 +152,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=948"></script>
+  <script src="assets/load-image.js?v=950"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -587,7 +588,7 @@ return maplibregl$1;
         <!-- Chat Transcript Message Area -->
         <div class="flex-1 overflow-y-auto p-4 space-y-3" id="curatorDrawerChatBody">
           <div id="curatorDrawerGreeting">
-            <h1 id="curatorDrawerHeroTitle"></h1>
+            <h1 id="curatorDrawerHeroTitle">Who funds the cultural spaces you visit?</h1>
             <div id="curatorDrawerStarterPrompts" class="starter-prompts"></div>
           </div>
           <!-- Chat info on a phone: the same text as under the composer on a desktop. -->
@@ -714,7 +715,7 @@ return maplibregl$1;
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </button>
-          <input id="mobileAnchoredSearchInput" type="text" placeholder="Ask about a museum, a city or a funder…" class="flex-1 min-h-_44px" />
+          <input id="mobileAnchoredSearchInput" type="text" placeholder="Ask about a museum or a funder…" class="flex-1 min-h-_44px" />
           <button id="mobileAnchoredSearchSubmitBtn" type="button" class="w-9 h-9 flex items-center justify-center shrink-0 min-h-_44px min-w-_44px" title="Send">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
@@ -849,7 +850,7 @@ return maplibregl$1;
             
             <!-- Hero Greeting (Stitch title style) -->
             <div id="curatorHeroGreeting" class="curator-message-wrap w-full flex flex-col items-center justify-center text-center py-6">
-              <h1 id="curatorHeroTitle">Who funds this museum?</h1>
+              <h1 id="curatorHeroTitle">Who funds the cultural spaces you visit?</h1>
               <div id="curatorStarterPrompts" class="starter-prompts"></div>
             </div>
 
@@ -908,7 +909,7 @@ return maplibregl$1;
                 <label id="noteInputLabel" for="workInput">Your note</label>
                 <!-- Files attached to the note, as chips above the box (assets/note-files.js). -->
                 <ul id="noteFileList" aria-label="Attached files" hidden></ul>
-                <textarea id="workInput" rows="2" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ask about a museum, a city or a funder…" class="w-full resize-none min-h-_60px max-h-36 custom-scrollbar"></textarea>
+                <textarea id="workInput" rows="2" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ask about a museum or a funder…" class="w-full resize-none min-h-_60px max-h-36 custom-scrollbar"></textarea>
                 <!-- Writing aids, shown only while a note is written (assets/note-aids.js). Nothing is sent anywhere to check the text. -->
                 <p id="noteAidsRow">
                   <label class="nf-aid" title="Backspace straight after a correction puts your spelling back"><input type="checkbox" id="noteAutoCorrect"><span>Correct spelling as I type</span></label>
@@ -1018,7 +1019,7 @@ return maplibregl$1;
   <div class="z-40 rule-t px-3 py-2 flex md-hidden flex-col gap-1_5 shrink-0" data-purpose="ai-chat-input-bar" id="mobileStickyInputBar">
     <!-- Composer card, laid out like the Claude app: text on top, controls in a row inside the card -->
     <div id="mobileComposerCard" class="relative">
-      <textarea class="w-full" id="chat-input" rows="1" placeholder="Ask about a museum, a city or a funder…"></textarea>
+      <textarea class="w-full" id="chat-input" rows="1" placeholder="Ask about a museum or a funder…"></textarea>
       <div id="mobileComposerActions">
         <button id="mobileStickyShareBtn" type="button" onclick="window.toggleChatShare()" title="Add what you know, or what the atlas is missing">Share information</button>
         <span class="flex-1"></span>
@@ -1182,8 +1183,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=948"></script>
-  <script src="assets/money-ids.js?v=948"></script>
+  <script src="assets/institutions.js?v=950"></script>
+  <script src="assets/money-ids.js?v=950"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11035,11 +11036,11 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v948';
+    const ATLAS_RELEASE = 'culture-atlas-v950';
     const ATLAS_SETTLE_MS = 20000;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=948').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=950').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -14181,6 +14182,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     function deselectInstitution() {
       if (typeof window.atlasHqClose === 'function') window.atlasHqClose();   // a funder's record in the Details tab gives way to the space
       selectedInstitution = null;
+      document.dispatchEvent(new CustomEvent('atlas:record'));   // the address bar follows (assets/permalinks.js)
       syncStreetDropPin();
       document.querySelectorAll('.custom-inst-pin.popup-active').forEach(p => p.classList.remove('popup-active'));
       if (typeof renderStarterPrompts === 'function') renderStarterPrompts();
@@ -14239,6 +14241,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       gossipOnSelect(inst);
       if (typeof XRAY !== 'undefined' && XRAY.inst && XRAY.inst !== inst && typeof hideBuildingXray === 'function') hideBuildingXray();
       selectedInstitution = inst;
+      document.dispatchEvent(new CustomEvent('atlas:record'));   // the address bar follows (assets/permalinks.js)
       // The street map's badge for this space is drawn as selected, as the globe draws its own.
       document.querySelectorAll('.custom-inst-pin').forEach(p => p.classList.toggle('popup-active', p.getAttribute('data-name') === inst.name));
       syncStreetDropPin();
@@ -17841,13 +17844,14 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         hero.className = 'curator-message-wrap w-full flex flex-col py-6';
         hero.setAttribute('data-speech', 'Leaving it on the table.');
         hero.innerHTML = `
-          <h1 id="curatorHeroTitle">${escapeHtml(HERO_TITLE)}</h1>
+          <h1 id="curatorHeroTitle">${escapeHtml(HOME_TITLE)}</h1>
           <div id="curatorStarterPrompts" class="starter-prompts"></div>
         `;
         contentWrap.insertBefore(hero, curatorMessages);
       }
       // The narration goes in before the question list is laid out, so the list is fitted under its full height.
       if (typeof window.atlasNarrateIntro === 'function') window.atlasNarrateIntro();
+      if (typeof window.atlasFirstSearch === 'function') window.atlasFirstSearch();   // find a museum, space or funder by name
       renderStarterPrompts();
     }
 
@@ -19889,7 +19893,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         workInput.rows = 2;
         workInput.classList.remove('min-h-_110px', 'sm-min-h-_130px', 'max-h-60', 'is-good');
         workInput.classList.add('min-h-_34px', 'sm-min-h-_42px', 'max-h-36');
-        workInput.placeholder = 'Ask about a museum, a city or a funder…';
+        workInput.placeholder = 'Ask about a museum or a funder…';
       }
 
       // 9. Restore suggestions and hero greeting
@@ -19912,7 +19916,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (!quiet) {
         appendCuratorMessage(`
           <div>
-            <p class="no-indent">Back in the chat. Ask about a museum, a city or a funder.</p>
+            <p class="no-indent">Back in the chat. Ask about a museum or a funder.</p>
             <div class="curator-followups mt-3 flex flex-col items-start gap-1">
               <button type="button" class="curator-followup-pill text-left py-1" onclick="window.enterChatInputMode('whistleblower')">Whistleblower note</button>
             </div>
@@ -21210,9 +21214,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // Starter prompts for an empty chat: questions about money, influence and controversy, never visitor questions. Every one is a
     // question the offline answers answer from the records, and the examples are picked at random from the records that hold the fact,
     // so nothing is promised that the data does not hold. With a space selected the prompts are about that space.
-    // The chat title is one of four, picked on each load.
-    const HERO_TITLES = ['Who funds this museum?', 'Who’s behind this museum?', 'What should I know about this museum?', 'What’s the story behind this museum?'];
-    const HERO_TITLE = HERO_TITLES[Math.floor(Math.random() * HERO_TITLES.length)];
+    // The first screen's heading (user, 30 Nov 2026), with the line under it in assets/intro-narration.js.
+    const HOME_TITLE = 'Who funds the cultural spaces you visit?';
     // The chip guard, kept cheap: findMentionedInst costs about 6 ms when a question names a record and about 145 ms when it names
     // none (a fuzzy pass over every name), so candidates are screened against a lowercase index of every name and alias first, and the
     // real matcher is run only on the questions that are emitted. The empty-chat list is built once per load.
@@ -21239,24 +21242,6 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // Does the chat read this question as being about this record?
     const resolvesTo = (text, inst) => { try { const hit = findMentionedInst(text); return !!hit && (hit.id === inst.id || hit.name === inst.name); } catch (e) { return false; } };
     const shuffledList = (arr) => arr.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
-    // The title is a question the records can answer, about one space, never "this cultural institution" with none in
-    // view (user's correction, 18 Oct 2026). With a space selected it asks about that space; otherwise it asks who funds
-    // one funded, source-cited space with a short name, picked once per load so the title does not change under the reader.
-    let heroPick = null;
-    function heroQuestion(list) {
-      const sel = typeof selectedInstitution !== 'undefined' ? selectedInstitution : null;
-      if (sel) {
-        const own = [`Who funds ${sel.name}?`, `What is reported about ${sel.name}?`].find(q => resolvesTo(q, sel));
-        return own || list[0] || HERO_TITLE;
-      }
-      if (!heroPick) {
-        const funded = ALL_INSTITUTIONS.filter(i => i.tier === 'A' && i.funding);
-        const short = funded.filter(i => i.name.length <= 26);
-        const hit = shuffledList(short.length ? short : funded).find(i => resolvesTo(`Who funds ${i.name}?`, i));
-        heroPick = hit ? `Who funds ${hit.name}?` : HERO_TITLE;
-      }
-      return heroPick;
-    }
     function starterPromptList() {
       const registry = (typeof ALL_CITIES_REGISTRY !== 'undefined' ? ALL_CITIES_REGISTRY : []).filter(c => c && c.name);
       const registryName = (city) => { const c = city && registry.find(r => matchC(r.name, city)); return c ? c.name : ''; };
@@ -21620,16 +21605,17 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       let list = [];
       try { list = questionCloud(); } catch (e) { list = []; }
       if (!list.length) { try { list = starterPromptList().map(q => ({ q, tier: 'U', inst: null })); } catch (e) { list = []; } }
-      let title = HERO_TITLE;
-      try { title = heroQuestion(list.map(x => x.q)); } catch (e) {}
+      // The first screen's heading says what the atlas is for (user, 30 Nov 2026). It replaced "Ask Clio" (or Iris), and it
+      // is a heading, not a question the chat is asked: the questions are the list under it.
+      const title = HOME_TITLE;
       ['curatorHeroTitle', 'curatorDrawerHeroTitle'].forEach(id => {
         const t = document.getElementById(id);
         if (t && t.dataset.t !== title) {
           t.dataset.t = title;
-          t.dataset.query = title;
-          t.setAttribute('role', 'button');
-          t.setAttribute('tabindex', '0');
-          t.textContent = noBreakHyphens(title);
+          delete t.dataset.query;
+          t.removeAttribute('role');
+          t.removeAttribute('tabindex');
+          t.textContent = title;
         }
       });
       const desk = document.getElementById('curatorStarterPrompts');
@@ -23204,25 +23190,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=948"></script>
-<script src="assets/note-aids.js?v=948" defer></script>
-<script src="assets/place-list.js?v=948" defer></script>
-<script src="assets/chat-share.js?v=948" defer></script>
-<script src="assets/note-files.js?v=948" defer></script>
-<script src="assets/funding-views.js?v=948"></script>
-<script src="assets/years.js?v=948"></script>
-<script src="assets/layers.js?v=948"></script>
-<script src="assets/critique-gallery-data.js?v=948"></script>
-<script src="assets/critique-captions.js?v=948"></script>
-<script src="assets/critique-gallery.js?v=948"></script>
-<script src="assets/hq-detail.js?v=948"></script>
-<script src="assets/influence-mode.js?v=948"></script>
-<script src="assets/bubbles.js?v=948" defer></script>
-<script src="assets/phone-maps.js?v=948"></script>
-<script src="assets/desktop-maps.js?v=948"></script>
-<script src="assets/chat-resize.js?v=948"></script>
-<script src="assets/frame-refusers.js?v=948"></script>
-<script src="assets/link-pane.js?v=948"></script>
-<script src="assets/tab-suggest.js?v=948"></script>
+<script src="assets/typeset.js?v=950"></script>
+<script src="assets/note-aids.js?v=950" defer></script>
+<script src="assets/place-list.js?v=950" defer></script>
+<script src="assets/chat-share.js?v=950" defer></script>
+<script src="assets/note-files.js?v=950" defer></script>
+<script src="assets/funding-views.js?v=950"></script>
+<script src="assets/years.js?v=950"></script>
+<script src="assets/layers.js?v=950"></script>
+<script src="assets/critique-gallery-data.js?v=950"></script>
+<script src="assets/critique-captions.js?v=950"></script>
+<script src="assets/critique-gallery.js?v=950"></script>
+<script src="assets/hq-detail.js?v=950"></script>
+<script src="assets/influence-mode.js?v=950"></script>
+<script src="assets/bubbles.js?v=950" defer></script>
+<script src="assets/phone-maps.js?v=950"></script>
+<script src="assets/desktop-maps.js?v=950"></script>
+<script src="assets/chat-resize.js?v=950"></script>
+<script src="assets/frame-refusers.js?v=950"></script>
+<script src="assets/link-pane.js?v=950"></script>
+<script src="assets/tab-suggest.js?v=950"></script>
+<script src="assets/permalinks.js?v=950"></script>
 </body>
 </html>

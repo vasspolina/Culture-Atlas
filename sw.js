@@ -1,5 +1,5 @@
 // Culture Atlas Service Worker (network-first for the page, same-origin cache only)
-const CACHE_NAME = 'culture-atlas-v948';
+const CACHE_NAME = 'culture-atlas-v950';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -38,6 +38,8 @@ const ASSETS_TO_CACHE = [
   './assets/analytics.js',
   './assets/typeset.js',
   './assets/intro-narration.js',
+  './assets/first-search.js',
+  './assets/permalinks.js',
   './assets/note-aids.js',
   './assets/note-files.js',
   './assets/place-list.js',
@@ -114,8 +116,10 @@ self.addEventListener('fetch', (event) => {
       fetch(event.request.url, { cache: 'no-cache' }).then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();
+          // One copy per page, whatever record its address names (?space=, ?funder=: assets/permalinks.js), so a visit
+          // to many records does not store the page once for each.
           caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
+            cache.put(url.origin + url.pathname, responseToCache);
           });
         }
         return networkResponse;
