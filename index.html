@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=949"></script>
+  <script src="assets/load-image-data.js?v=950"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -35,8 +35,8 @@
   </script>
   <script>
     // A new colour for the head bar and the filter pills on every load (user, 16 Nov 2026: "make atlas top and filters
-    // change color on load pick light colors from displaay.net/typefaces", then "make same for dark mode with dark colors").
-    // The light set is the pale grounds of the type cards on displaay.net/typefaces; ink #000 reads on every one (10:1 or
+    // change color on load pick light colors", then "make same for dark mode with dark colors").
+    // The light set is pale grounds; ink #000 reads on every one (10:1 or
     // better). The dark set is that page's own dark grounds (#000455, #a2124c, #1e2ffe) and its mid colours taken half way
     // to black; the dark ink #e6e1d7 reads on every one at 5.5:1 or better. Bar and pills never get the same colour.
     // assets/sheet.css ("COLOUR ON LOAD") picks the light or the dark pair by the theme, so a theme switch keeps them.
@@ -78,16 +78,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=949">
-  <link rel="stylesheet" href="assets/sheet.css?v=949">
-  <script src="assets/config.js?v=949"></script>
-  <script src="assets/analytics.js?v=949"></script>
-  <script src="assets/subtopic.js?v=949"></script>
-  <script src="assets/names.js?v=949"></script>
-  <script src="assets/grounding.js?v=949"></script>
-  <script src="assets/repeats.js?v=949"></script>
-  <script src="assets/intro-narration.js?v=949"></script>
-  <script src="assets/first-search.js?v=949"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=950">
+  <link rel="stylesheet" href="assets/sheet.css?v=950">
+  <script src="assets/config.js?v=950"></script>
+  <script src="assets/analytics.js?v=950"></script>
+  <script src="assets/subtopic.js?v=950"></script>
+  <script src="assets/names.js?v=950"></script>
+  <script src="assets/grounding.js?v=950"></script>
+  <script src="assets/repeats.js?v=950"></script>
+  <script src="assets/intro-narration.js?v=950"></script>
+  <script src="assets/first-search.js?v=950"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -152,7 +152,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=949"></script>
+  <script src="assets/load-image.js?v=950"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1183,8 +1183,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=949"></script>
-  <script src="assets/money-ids.js?v=949"></script>
+  <script src="assets/institutions.js?v=950"></script>
+  <script src="assets/money-ids.js?v=950"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7675,7 +7675,7 @@ return maplibregl$1;
       let layers = [];
       try { layers = (map.getStyle() || {}).layers || []; } catch (e) { return; }
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      // Gossip mode: Displaay's lime with black lines; on the dark theme a dark green with lime lines (user, 4 Nov 2026).
+      // Gossip mode: lime with black lines; on the dark theme a dark green with lime lines (user, 4 Nov 2026).
       // THE SHEET: the sheet's paper and its grey rule (#787878), in both themes.
       // Gossip mode's ground is pink #ffeff1 on the light theme and navy #000050 on the dark (user, 18 Nov 2026: "make gossip
       // mode whole background on light this color", "and this for dark mode"; beige #cfcfba and green #1e4d2b until then).
@@ -9190,7 +9190,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       // State Synchronization: Automatically align active entity state and dossier to target city.
       // Runs after the pins are on the map, with the camera held still: entering a city shows the
       // whole city (the fitBounds above), not the first institution's building.
-      // A city no longer opens its first space's record (user, 11 Nov 2026: "make map work similar to Google Maps"): it opens
+      // A city no longer opens its first space's record (user, 11 Nov 2026): it opens
       // the city's own place sheet (assets/hq-detail.js, atlasPlaceOpen), with its spaces listed, and a space's record opens
       // when that space is tapped. A space already open in this city keeps its record. Zooming in past the globe enters a
       // city without opening anything, as zooming a maps app does not open a place.
@@ -11019,7 +11019,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       `;
     }
 
-    // One colour per kind of space, from Displaay's colour tokens (displaay.net, user 4 Nov 2026): menthol clean, magenta flagged,
+    // One colour per kind of space, (user 4 Nov 2026): menthol clean, magenta flagged,
     // yellow unverified. The dot, its name's type and the name's outline all take it. On the light theme each is darkened to
     // 5:1 or better on white (user, 4 Nov 2026), so the names stay readable.
     // assets/atlas.css carries the same values as --tier-a, --tier-b and --tier-u for the city map and the Layers key.
@@ -11036,11 +11036,11 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v949';
+    const ATLAS_RELEASE = 'culture-atlas-v950';
     const ATLAS_SETTLE_MS = 20000;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=949').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=950').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11641,8 +11641,8 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     // Every name on the map is given whole (user, 16 Nov 2026: the layer names "get cut short"); the label boxes clash-test
     // at their real width, so a long name that has no room is left out rather than cut.
     const atlasLabelName = (name) => name;
-    // The hover card's description is set in Serrif Light, as Displaay sets the info text on displaay.net/typeface/cassette.
-    // 21px on a 24px line, Displaay's own size for it (user, 4 Nov 2026: "make the hover card description bigger"; it was 18px).
+    // The hover card's description is set in Serrif Light.
+    // 21px on a 24px line (user, 4 Nov 2026: "make the hover card description bigger"; it was 18px).
     // A card is read, so it takes the page's text size: 21px on a 24px line (user, 10 Nov 2026). The map's names stay at 15px.
     const ATLAS_CARD_DESC_FONT = '400 21px ' + ATLAS_SERIF;
     const ATLAS_CARD_LABEL_FONT = '400 21px ' + ATLAS_SERIF;
@@ -12808,7 +12808,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         deferredPills.forEach(p => { ctx.save(); ctx.globalAlpha = p[5]; drawPillLabel(p[0], p[1], p[2], p[3], p[4], p[6]); ctx.restore(); });
         // The money map's mode: a wash over the map and the funders' names, over everything else (assets/layers.js, MONEY MODE).
         if (window.atlasLayersDrawLate) window.atlasLayersDrawLate(ctx, G_GROUND);
-        // No hover cards on the map (user, 11 Nov 2026: "make it work similar to Google Maps ... the info shows in sheet not like
+        // No hover cards on the map (user, 11 Nov 2026: "the info shows in sheet not like
         // on hover, delete hovers"). The city slip, the space's card and the tip over a layer mark used to open under the
         // pointer; what they said is now in the sheet that a click or tap opens (a space's record, or a city's place sheet,
         // assets/place-sheet.js). The hover still sets the pointer cursor and lifts the label under it, nothing more.
@@ -13160,7 +13160,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       return cache.get(inst);
     }
     // The record page's Visiting and Highlight, set as rows like the rest of Details.
-    // Set like the font foundry's footer columns (user, 26 Oct 2026): each fact is a small grey capital label with its words under it, no bullet and
+    // Set as footer columns (user, 26 Oct 2026): each fact is a small grey capital label with its words under it, no bullet and
     // no bold, the facts in two columns beside the row title.
     function visitingRowsHtml(rows) {
       const items = (rows || []).filter(x => x && x[1]).map(([k, v]) => `<div class="visit-item"><dt>${escapeHtml(k)}</dt><dd>${v}</dd></div>`);
@@ -13407,7 +13407,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     function critiqueQuoteLine(q) {
       return `${quotedText(q.text)} ${q.author}, ${q.title}, ${[q.publication, q.date].filter(Boolean).join(', ')}.`;
     }
-    // Whistleblower reviews, set out like the reviews on a Google Maps place and shown under the record they are about.
+    // Whistleblower reviews, set out as a list of reviews and shown under the record they are about.
     // They come from the report API (server/), one request per place, approved reviews only, and are written only with
     // the form on the note screen (Share information). Nothing is kept in this browser. A review has no rating.
     let dossierInst = null;
@@ -13627,10 +13627,9 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       }).join(' ');
     }
     // Reported items. Each one carries the sources recorded for it. None is independently verified.
-    // The reported items as the chat sets them, after displaay.net/about (user, 4 Nov 2026: "gossip mode typeset as
-    // displaay.net/about"): each item is a row under a 1px rule, its name, date and sources as a small uppercase label in the
+    // The reported items as the chat sets them (user, 4 Nov 2026): each item is a row under a 1px rule, its name, date and sources as a small uppercase label in the
     // left third, what is said as large, tight lead text in the other two thirds; each group ("Related reporting") a large
-    // heading over its rows. On a narrow chat the label sits above the text, as Displaay's own phone layout does. The chat and,
+    // heading over its rows. On a narrow chat the label sits above the text, as on a phone layout. The chat and,
     // in Gossip mode, the phone's Record tab are regrouped; the desktop Details page keeps documentedRecordHtml's markup.
     function chatReportingHtml(html) {
       if (!html) return html;
@@ -13645,7 +13644,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
           const head = ch.classList.contains('kicker') || (!!ch.querySelector('.kicker') && !ch.querySelector('p'));
           const sources = ch.classList.contains('account-source-links')
             || (ch.tagName === 'DIV' && ch.classList.contains('no-indent') && !!ch.querySelector('a') && !ch.querySelector('p'));
-          // In the narrow label column the sources go one to a line, as Displaay's lists do, so a comma never starts a line.
+          // In the narrow label column the sources go one to a line, so a comma never starts a line.
           if (sources) { [...ch.childNodes].forEach(n => { if (n.nodeType === 3 && /^[\s,]*$/.test(n.textContent)) n.remove(); }); ch.classList.add('dp-sources'); }
           (head || sources ? side : main).appendChild(ch);
         });
@@ -23191,26 +23190,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=949"></script>
-<script src="assets/note-aids.js?v=949" defer></script>
-<script src="assets/place-list.js?v=949" defer></script>
-<script src="assets/chat-share.js?v=949" defer></script>
-<script src="assets/note-files.js?v=949" defer></script>
-<script src="assets/funding-views.js?v=949"></script>
-<script src="assets/years.js?v=949"></script>
-<script src="assets/layers.js?v=949"></script>
-<script src="assets/critique-gallery-data.js?v=949"></script>
-<script src="assets/critique-captions.js?v=949"></script>
-<script src="assets/critique-gallery.js?v=949"></script>
-<script src="assets/hq-detail.js?v=949"></script>
-<script src="assets/influence-mode.js?v=949"></script>
-<script src="assets/bubbles.js?v=949" defer></script>
-<script src="assets/phone-maps.js?v=949"></script>
-<script src="assets/desktop-maps.js?v=949"></script>
-<script src="assets/chat-resize.js?v=949"></script>
-<script src="assets/frame-refusers.js?v=949"></script>
-<script src="assets/link-pane.js?v=949"></script>
-<script src="assets/tab-suggest.js?v=949"></script>
-<script src="assets/permalinks.js?v=949"></script>
+<script src="assets/typeset.js?v=950"></script>
+<script src="assets/note-aids.js?v=950" defer></script>
+<script src="assets/place-list.js?v=950" defer></script>
+<script src="assets/chat-share.js?v=950" defer></script>
+<script src="assets/note-files.js?v=950" defer></script>
+<script src="assets/funding-views.js?v=950"></script>
+<script src="assets/years.js?v=950"></script>
+<script src="assets/layers.js?v=950"></script>
+<script src="assets/critique-gallery-data.js?v=950"></script>
+<script src="assets/critique-captions.js?v=950"></script>
+<script src="assets/critique-gallery.js?v=950"></script>
+<script src="assets/hq-detail.js?v=950"></script>
+<script src="assets/influence-mode.js?v=950"></script>
+<script src="assets/bubbles.js?v=950" defer></script>
+<script src="assets/phone-maps.js?v=950"></script>
+<script src="assets/desktop-maps.js?v=950"></script>
+<script src="assets/chat-resize.js?v=950"></script>
+<script src="assets/frame-refusers.js?v=950"></script>
+<script src="assets/link-pane.js?v=950"></script>
+<script src="assets/tab-suggest.js?v=950"></script>
+<script src="assets/permalinks.js?v=950"></script>
 </body>
 </html>

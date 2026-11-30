@@ -889,7 +889,7 @@
       syncToggles();
     }
 
-    // ---- The record as a maps app's place card (user, 3 Nov 2026: "make it look like Google Maps when it pulls info") ----
+    // ---- The record as a maps app's place card (user, 3 Nov 2026) ----
     // Under the name, a rating line: the funding grade as the words "Grade B" in its colour, where a place card has stars.
     // The actions are pills of words, the first one filled. Then tabs (Overview, Funding, Record, Sources) with the
     // open one underlined, and on Overview the visiting facts as rows: address, hours, admission, website. No icons on the
@@ -1187,7 +1187,7 @@
         let status = '';
         try { status = typeof tierName === 'function' ? tierName(inst) : ''; } catch (_) { status = ''; }
         if (g) {
-          // The grade as Google Maps writes a place's standing ("Open" in green, "Closed" in red): the words
+          // The grade as a maps app writes a place's standing ("Open" in green, "Closed" in red): the words
           // "Grade F" in the grade's colour, and nothing after them. No letter in a circle (user, 7 Nov 2026: "Don't do F in
           // circles on mobile. Just say grade F"), and no phrase from the grade's label after a dot ("One flagged funder":
           // user, 9 Nov 2026, "do not add phrases like 1 flagged funder, this is slop"). What the grade means is the i
@@ -1258,7 +1258,7 @@
       fill();
     }
 
-    // ---- The map's gestures and buttons, as a maps app's (user, 3 Nov 2026: "make it interactive like Google Maps") ----
+    // ---- The map's gestures and buttons, as a maps app's (user, 3 Nov 2026) ----
     // The globe already turns with one finger (with momentum), zooms with two about the point between them, and zooms in
     // on a double click. On a phone this adds: a double tap zooms in where it lands (phones do not all send a double
     // click), a tap with two fingers zooms out, panning the map lowers a half-open record to its peek so the map is free,
@@ -1617,11 +1617,11 @@
       };
       const monthsText = (t) => String(t || '').replace(/\d{4}-\d{2}(?:-\d{2})?/g, (m) => dateText(m));
       let list = [];
-      // The feed is set as the Info block on displaay.net/typeface/documan (user, 5 Nov 2026: "layout needs to be similar to
+      // The feed is set as an info block (user, 5 Nov 2026: "layout needs to be similar to
       // this and use serif font, delete slop like icons, greyed out text etc, badges"). A 4px ink rule and a large plain title;
       // each part of a report under a small uppercase label with a 1px rule beneath it; the headline and the words in Serrif;
       // the facts as key and value lines, the key hung in a column. No icons, no pills, no status colours, no grey type: the
-      // status is a line in the facts, said in words. Ink and paper only. The look is "TOP STORY: DISPLAAY INFO" in atlas.css.
+      // status is a line in the facts, said in words. Ink and paper only. The look is "TOP STORY: INFO BLOCK" in atlas.css.
       const row = (k, v) => v ? '<div class="ts-row"><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>' : '';
       function card(x, poster, alert) {
         const i = list.indexOf(x);

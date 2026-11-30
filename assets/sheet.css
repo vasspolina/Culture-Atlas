@@ -42,7 +42,7 @@
   /* The bars and bands are lime #e2f86c and the pale stone is grey #cfcfba, both sampled from the three swatches the user
      sent (11 Nov 2026: "use these colors for atlas instead of beige": lime, white, grey). Supersedes the sand #e3d198. */
   --sh-paper:#fff; --sh-ink:#000; --sh-stone:#e2f86c; --sh-stone-2:#cfcfba; --sh-rule:#787878;
-  /* What the pointer is on turns blue: the blue of the star on the "mesmarize" poster, sampled from the picture the user
+  /* What the pointer is on turns blue: a blue sampled from a picture the user
      sent (10 Nov 2026: "make hover this blue color"). Pale stone, --sh-stone-2, stays for
      the selection and the scrollbar. */
   --sh-hover:#59a0f1;
@@ -983,7 +983,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #shTagline .pt-label{font-size:11px!important;line-height:1!important;font-style:italic!important;margin:0!important;white-space:nowrap!important}
 }
 
-/* ---- the map's top right after the "mesmarize" poster (user, 10 Nov 2026: "need to look like this") ----
+/* ---- the map's top right, set as a poster's corner (user, 10 Nov 2026) ----
    Its proportions in Times, the block 0.7 of the poster's size: the first line 24px with its joining word at 14px and
    its figure at 13px; the paragraph 15 on 19, its first line stepped in from the right by a sixth of the block; "with"
    13px italic; the names 34px set on a 31px line, each with its tag 10px italic at its top left. Underlines thin and low,
@@ -1457,7 +1457,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 }
 
 @layer sheet{
-/* ---- The reports' meta line in dark violet (user, 13 Nov 2026: "color in dark violet like from displaay fonts web", on
+/* ---- The reports' meta line in dark violet (user, 13 Nov 2026: "color in dark violet", on
    "7 weeks ago, Trafó House of Contemporary Arts"). #4b1fb3 is 10.6:1 on the white paper; #bba4ff in dark is 8.9:1 on
    #151412. Hover still turns it --sh-hover. ---- */
 :root{--sh-violet:#4b1fb3}
@@ -1895,10 +1895,10 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
   }
 }
 
-/* ==== COLOUR ON LOAD (user, 16 Nov 2026: "make atlas top and filters change color on load pick light colors from
-   displaay.net/typefaces", "make same for dark mode with dark colors") ====
+/* ==== COLOUR ON LOAD (user, 16 Nov 2026: "make atlas top and filters change color on load pick light colors",
+   "make same for dark mode with dark colors") ====
    The head bar and the filter pills take a colour picked on each load by the script after the theme script in index.html:
-   --sh-top-l / --sh-chip-l from displaay.net's pale grounds for the light sheet, --sh-top-d / --sh-chip-d from its dark
+   --sh-top-l / --sh-chip-l from a set of pale grounds for the light sheet, --sh-top-d / --sh-chip-d from a set of dark
    grounds for the dark one. Pages without the script keep the stone bar and paper pills. The foot bar stays stone; the
    filter that is on stays the ink pill.
    On a coloured pill the colour-coded words fell to 2 to 3.5:1 (measured on every pair), so the words are in ink there (5.5:1
