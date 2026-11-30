@@ -507,7 +507,8 @@ const visibleEl=d=>{ let v=true; nodeSel.each(function(n){ if(n===d&&this.style.
 function placeBubbles(){
   putBubble(pbub,SEL,SEL?`${esc(SEL.label)}<small>${SEL.id==='moma'?'New York':SEL.cats.map(c=>CAT[c].label).join(', ')}</small>`:'');
   if(SEL&&SEL.id!=='moma') pbub.style.setProperty('--code',CAT[primary(SEL)].text); else pbub.style.setProperty('--code','var(--ink)');
-  putBubble(bub,HOV&&HOV!==SEL?HOV:null,HOV?esc(HOV.label):''); }
+  putBubble(bub,HOV&&HOV!==SEL?HOV:null,HOV?esc(HOV.label):'');
+  momaName.attr('display',(SEL&&SEL.id==='moma')||(HOV&&HOV.id==='moma')?'none':null); }   // its name once, in the bubble while one is up
 function placeNames(){ noteSel.text(noteText); nameSel.attr('display',function(d){ return visibleEl(d)?null:'none'; }); noteSel.attr('display',d=>visibleEl(d)?null:'none'); placeBubbles(); }
 
 function nearOf(n){ const s=new Set([n.id]); links.forEach(l=>{ if(l.source.id===n.id) s.add(l.target.id); if(l.target.id===n.id) s.add(l.source.id); }); return s; }
