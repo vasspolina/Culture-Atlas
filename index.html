@@ -12860,7 +12860,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         barPx = Math.max(30, Math.min(140, barPx));
 
         const hudX = 24;
-        const hudY = height - 28;
+        // The scale stands above the map's chips and their notes where they reach its corner, so "500 m" never sits on
+        // the By year note's words (user, 30 Nov 2026: "fix this").
+        let hudY = height - 28;
+        const hudChips = document.getElementById('gmdChips');
+        if (hudChips && hudChips.getClientRects().length) {
+          const cr = hudChips.getBoundingClientRect(), vr = canvas.getBoundingClientRect();
+          if (cr.height && cr.left - vr.left < hudX + 200 && cr.top - vr.top < height) hudY = Math.min(hudY, cr.top - vr.top - 16);
+        }
 
         // Scale bar line & ticks
         ctx.strokeStyle = G_LINE;
@@ -23226,5 +23233,25 @@ FORMATTING & DOSSIER PRESENTATION RULES:
 <script src="assets/link-pane.js?v=959"></script>
 <script src="assets/tab-suggest.js?v=959"></script>
 <script src="assets/permalinks.js?v=959"></script>
+<script>
+  // How far the map's chips and their notes reach up from the map's foot, as --sh-chips-clear, so the street map's
+  // scale stands above them (user, 30 Nov 2026: "fix this", on "0 m" sitting on the Grade D chip).
+  (function () {
+    const set = () => {
+      const c = document.getElementById('gmdChips'), v = document.getElementById('globeViewport');
+      if (!c || !v) return;
+      const cr = c.getBoundingClientRect(), vr = v.getBoundingClientRect();
+      const clear = c.getClientRects().length && cr.height ? Math.max(0, vr.bottom - cr.top) + 16 : 80;
+      document.documentElement.style.setProperty('--sh-chips-clear', Math.round(clear) + 'px');
+    };
+    const start = () => {
+      const c = document.getElementById('gmdChips');
+      if (c && 'ResizeObserver' in window) new ResizeObserver(set).observe(c);
+      window.addEventListener('resize', set);
+      set();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
 </body>
 </html>

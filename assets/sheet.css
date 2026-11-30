@@ -3074,3 +3074,5 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}
   :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts):not(#sh-x) .starter-prompt{margin:0 0 .5em!important;line-height:1.25!important;text-wrap:pretty!important;max-width:34em!important}
 }
+/* The street map's scale stands above the chips and their notes (user, 30 Nov 2026: "fix this"; height set in index.html). */
+@layer sheet{:root.gmd #cityMapContainer.street-poster .maplibregl-ctrl-bottom-left{bottom:var(--sh-chips-clear,80px)!important}}
