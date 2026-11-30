@@ -274,10 +274,13 @@
     });
     return h('div', null, ul, more);
   }
+  // The space whose record is open beside this one (index.html's selectedInstitution), so a funder opened from a space's
+  // funding line, or from a link to that funding relationship (assets/permalinks.js), lists that space first and marks it.
+  const openSpaceId = () => { try { const s = (0, eval)('selectedInstitution'); return s && s.id ? s.id : null; } catch (_) { return null; } };
   const spaceRow = s => {
     const b = h('button', { type: 'button', class: 'hq-link' }, h('span', { class: 'hq-l', text: s.rec.n }), h('span', { class: 'hq-s', text: s.rec.c || '' }));
     b.addEventListener('click', () => hq().flyToSpace(s.rec));
-    const li = h('li', null, b);
+    const li = h('li', { 'data-space': s.rec.id, class: s.rec.id === openSpaceId() ? 'is-cited' : null }, b);
     // The tie as the space's own record words it: a person's line from the files, a funder's sentence from the funding line.
     if (s.text) li.append(h('p', { class: 'hq-note', text: s.text }));
     return li;
@@ -342,7 +345,10 @@
           h('span', { text: f.t }), f.d || f.s ? h('span', { class: 'hq-s' }, f.d ? f.d : '', f.d && f.s ? ' – ' : '', f.s ? link(f.s) : '') : null), LIST_SHOWN)));
         if (pf.src && pf.src.length) rows.append(row('hqSrcT', 'Sources', '', h('ul', { class: 'd-row-list hq-src' }, pf.src.map(u => h('li', null, link(u))))));
       }
+      const cite = openSpaceId();
       const sp = hq().spaces(e).map(s => (s.text || e.kind !== 'org') ? s : Object.assign({}, s, { text: giftLines(s.rec, names) })), rel = hq().related(e);
+      const at = cite ? sp.findIndex(s => s.rec.id === cite) : -1;
+      if (at > 0) sp.unshift(sp.splice(at, 1)[0]);
       const group = (id, title, list, build) => { if (list.length) rows.append(row(id, title, '', listOf(list, build, LIST_SHOWN))); };
       // The row's title is the relation, not a count ("Funds 1 space": user, 9 Nov 2026, "Slop"); the list under it is the count.
       group('hqConnSpaces', e.kind === 'org' ? 'Funds' : 'Named on', sp, spaceRow);
@@ -369,6 +375,7 @@
     p.focus({ preventScroll: true });
     if (!hq().loaded()) hq().ready(() => { if (openFor === e) fill(e); });
     if (!PROFILES && e.kind === 'org') loadProfiles(() => { if (openFor === e) fill(e); });
+    document.dispatchEvent(new CustomEvent('atlas:record'));   // the address bar follows (assets/permalinks.js)
   }
   function closeRecord(restore) {
     if (!panel || panel.hidden) return;
@@ -379,6 +386,7 @@
     if (window.atlasPlacePin) { window.atlasPlacePin = null; if (window.atlasDropPinRefresh) window.atlasDropPinRefresh(); }
     if (restore && openFrom && openFrom.isConnected) openFrom.focus();
     openFrom = null;
+    document.dispatchEvent(new CustomEvent('atlas:record'));
   }
   // ---- A city's place sheet ----
   // A tap on a city opens its sheet, as a maps app opens a place's (user, 11 Nov 2026: "when a place or pin drops the info
@@ -440,6 +448,8 @@
   window.atlasHqClose = () => closeRecord(false);
   // A click on a funding line (assets/layers.js) opens the line's funder here, with or without a mapped office.
   window.atlasHqOpen = e => openRecord(e, null);
+  // The funder whose record is open, by key, for its permanent link (assets/permalinks.js). A person's office or a city has none.
+  window.atlasHqOpenKey = () => (panel && !panel.hidden && openFor && openFor.kind === 'org' && openFor.key) || null;
   // Escape closes the list first, then the record, and does not also clear the space or city the page has selected.
   document.addEventListener('keydown', ev => {
     if (ev.key !== 'Escape') return;
