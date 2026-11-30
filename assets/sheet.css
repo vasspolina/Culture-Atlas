@@ -3045,7 +3045,8 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
    sheet's `.curator-message-wrap > div` rule zeroed its margin, so the questions sat on the search's rule. The questions
    share one rhythm, a little under the line height, so they read as one list. */
 @layer sheet{
-  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x){text-wrap:balance!important;max-width:18em!important;margin:0 0 .45em!important}
+  /* The heading's lines 20% closer than the large size's line (user, 30 Nov 2026: "line height 20% less"). */
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x){text-wrap:balance!important;max-width:18em!important;margin:0 0 .45em!important;line-height:calc(var(--sh-l-lh) * .8)!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-narration:not(#sh-x){max-width:34em!important;margin:0 0 1.1em!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-line:not(#sh-x){margin:0!important;text-wrap:pretty!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}
