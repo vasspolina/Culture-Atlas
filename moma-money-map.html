@@ -71,16 +71,18 @@ svg#map text.lbl{fill:var(--ink);stroke:var(--paper);stroke-width:3px;stroke-lin
 #setl li{white-space:nowrap}
 .u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
 #mast h1 small{font-size:var(--s)}
-#mast .avec{margin:calc(var(--s-lh) / 2) 0 0;white-space:nowrap}
+#mast .avec{margin:calc(var(--s-lh) / 2) 0 0;white-space:nowrap;text-align:left;width:max-content;margin-left:auto;padding-left:calc(2.3em + .6em);padding-right:0}
 #mast.short .avec{display:none}
 #mast.short h1,#mast.short #setl{display:none}
-#cats{margin:calc(var(--s-lh) / 4) 0 0;padding:0;list-style:none;pointer-events:auto;text-align:right;width:max-content}
+#cats{margin:calc(var(--s-lh) / 4) 0 0 auto;padding:0;list-style:none;pointer-events:auto;text-align:left;width:max-content}
 #cats li{margin:0}
-#cats button{display:inline-flex;align-items:baseline;gap:.3em;margin:0;padding:0;border:0;background:none;cursor:pointer;font-size:var(--s);line-height:var(--lead);white-space:nowrap;text-align:left;color:var(--ink)}
+#cats button{display:grid;grid-template-columns:1em 1.3em auto;column-gap:.3em;align-items:baseline;margin:0;padding:0;border:0;background:none;cursor:pointer;font-size:var(--s);line-height:var(--lead);white-space:nowrap;text-align:left;color:var(--ink)}
 #cats .n{color:var(--ink)}
 #cats button{font-size:var(--s);line-height:1.2}
 #cats .w{color:var(--tx)}
-#cats svg{width:.66em;height:.66em;overflow:visible;align-self:baseline;flex:none}
+#cats svg{width:.66em;height:.66em;overflow:visible;align-self:baseline;justify-self:start}
+#cats .n{text-align:right;font-variant-numeric:tabular-nums lining-nums}
+#cats li.hd{display:grid;grid-template-columns:1em 1.3em auto;column-gap:.3em;margin:0 0 calc(var(--s-lh) / 4);font-size:var(--s);line-height:1.2;white-space:nowrap}
 #cats button:hover .w{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 #cats button[aria-pressed="true"] .w{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 #cats.some button[aria-pressed="false"]{opacity:.38}
@@ -138,7 +140,7 @@ tr[data-node]:hover td{color:var(--hover)}
 </div>
 <div id="stage">
   <svg id="map" role="img" aria-label="Network map of MoMA's government, pharmaceutical and right-wing funding ties"></svg>
-  <div id="mast"><h1>MoMA Influence Map <small>2016–2025</small></h1><ul id="setl"><li style="padding-right:1.25em"><i>The Museum of Modern Art</i></li><li style="padding-right:2.5em">11 West 53 Street, New York</li><li style="padding-right:3.75em">Donor lists FY2016–FY2025</li><li style="padding-right:5em">IRS, bond and FEC records</li></ul><p class="avec"><i>showing</i></p><ul id="cats" aria-label="Show only"></ul></div>
+  <div id="mast"><h1>MoMA Influence Map <small>2016–2025</small></h1><ul id="setl"><li style="padding-right:1.25em"><i>The Museum of Modern Art</i></li><li style="padding-right:2.5em">11 West 53 Street, New York</li><li style="padding-right:3.75em">Donor lists FY2016–FY2025</li><li style="padding-right:5em">IRS, bond and FEC records</li></ul><ul id="cats" aria-label="Show only"></ul></div>
 
   <div id="sheet"><div class="trow"><button id="tab" class="pill" type="button"></button><span class="grip" aria-hidden="true"></span><div id="zoom"><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button><button class="pill" id="zfit">Fit</button></div></div><div id="info" aria-live="polite"></div></div>
 </div>
@@ -556,9 +558,9 @@ function renderCats(){
   const cnt=c=>N.filter(d=>d.id!=='moma'&&primary(d)===c).length;
   const order=['right','epstein','gov','pharma','protest','hist','other'].sort((a,b)=>cnt(a)-cnt(b));
   catsEl.classList.toggle('some',any);
-  catsEl.innerHTML=order.map((c,i)=>{ const n=cnt(c), col=ATLAS[c][dark?0:1];
+  catsEl.innerHTML='<li class="hd" aria-hidden="true"><span></span><span></span><i>showing</i></li>'+order.map((c,i)=>{ const n=cnt(c), col=ATLAS[c][dark?0:1];
     const tx='var(--ink)';
-    return `<li style="padding-right:${(i*1.25).toFixed(2)}em"><button type="button" data-cat="${c}" aria-pressed="${on[c]}" style="--tx:${tx}"><span class="n">${n}</span><span class="w">${WORDS[c][n===1?0:1]}</span>${keySvg(c)}</button></li>`; }).join('');
+    return `<li><button type="button" data-cat="${c}" aria-pressed="${on[c]}" style="--tx:${tx}">${keySvg(c)}<span class="n">${n}</span><span class="w">${WORDS[c][n===1?0:1]}</span></button></li>`; }).join('');
   catsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{ on[b.dataset.cat]=!on[b.dataset.cat]; applyFilter(); renderCats(); });
 }
 renderCats();
