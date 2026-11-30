@@ -15,7 +15,7 @@
 @font-face{font-family:"Atlas Serif";font-style:normal;font-weight:400;font-display:swap;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("LiberationSerif"),local("Tinos"),local("Tinos-Regular")}
 @font-face{font-family:"Atlas Serif";font-style:italic;font-weight:400;font-display:swap;src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic"),local("LiberationSerif-Italic"),local("Tinos Italic"),local("Tinos-Italic")}
 *{box-sizing:border-box}
-:root{--paper:#fff;--ink:#000;--soft:#5c5c5c;--rule:#787878;--hover:#59a0f1;--stone2:#cfcfba;--top:var(--paper);--hov-name:#1f5fbf;--cream:#fbf7e6;--brown:#8a5a2b;
+:root{--paper:#fff;--ink:#000;--soft:#5c5c5c;--rule:#787878;--hover:#59a0f1;--stone2:#cfcfba;--top:var(--paper);--hov-name:#1f5fbf;--cream:#f3f1e6;--brown:#6b6b6b;
   --s:21px;--lead:24.87px;--l:39.2px;--l-lh:49.28px;--chip:16.4px;--head:42px;--pad:22px;
   --serif:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif;
   /* the atlas's own colours (user, 30 Nov 2026: "use colors from cultural atlas instead"): the grade inks of sheet.css (--g2 blue,
@@ -23,7 +23,7 @@
      the halos #ab9cc9); --t-* is the name in text, the pale layer colours cut 62% toward black as the atlas does on its filters */
   --c-gov:#0000ff;--c-pharma:#007a80;--c-right:#8a322e;--c-hist:#6e6a00;--c-epstein:#d39bff;--c-protest:#ff5fa0;--c-other:#ab9cc9;
   --t-gov:#0000ff;--t-pharma:#007a80;--t-right:#8a322e;--t-hist:#6e6a00;--t-epstein:color-mix(in srgb,#d39bff 62%,#000);--t-protest:color-mix(in srgb,#ff5fa0 62%,#000);--t-other:color-mix(in srgb,#ab9cc9 62%,#000)}
-:root[data-theme="dark"]{color-scheme:dark;--hov-name:#8bbdf5;--cream:#151412;--brown:#c9a27a;--paper:#151412;--ink:#e6e1d7;--soft:#b3ada1;--top:var(--paper);--stone2:#6f695d;
+:root[data-theme="dark"]{color-scheme:dark;--hov-name:#8bbdf5;--cream:#151412;--brown:#b3ada1;--paper:#151412;--ink:#e6e1d7;--soft:#b3ada1;--top:var(--paper);--stone2:#6f695d;
   --c-gov:#9466ff;--c-pharma:#b8fbff;--c-right:#ff3b1f;--c-hist:#ffff3c;--c-epstein:#d39bff;--c-protest:#ff5fa0;--c-other:#ab9cc9;
   --t-gov:#9466ff;--t-pharma:#b8fbff;--t-right:#ff3b1f;--t-hist:#ffff3c;--t-epstein:#d39bff;--t-protest:#ff5fa0;--t-other:#ab9cc9}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--s);line-height:var(--lead);font-weight:400;letter-spacing:0;font-synthesis:none;-webkit-text-size-adjust:100%}
@@ -70,10 +70,10 @@ svg#map *:focus{outline:none}
 #map .marks .dot{stroke:var(--cream);stroke-width:1.5px;vector-effect:non-scaling-stroke}
 #map .marks .ring{fill:none;stroke:var(--ink);stroke-width:1px;vector-effect:non-scaling-stroke}
 #map .marks g:hover .dot,#map .marks g:focus-visible .dot{stroke:var(--ink)}
-#map .names text{font-family:var(--serif);font-size:14px;fill:var(--ink);pointer-events:none}
+#map .names text{font-family:var(--serif);font-size:14px;fill:var(--ink);stroke:var(--cream);stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
 #map .names text.moma{font-style:italic;font-size:20px}
-#map .notes text{font-family:var(--serif);font-size:11px;fill:var(--brown);pointer-events:none}
-#map .words text{font-family:var(--serif);font-style:italic;font-size:46px;pointer-events:none;opacity:.9}
+#map .notes text{font-family:var(--serif);font-size:12.5px;fill:var(--brown);stroke:var(--cream);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
+#map .words text{font-family:var(--serif);font-style:italic;font-size:46px;pointer-events:none}
 .bub{position:absolute;z-index:3;transform:translate(-50%,-100%);padding:2px 12px 3px;border-radius:7px;background:var(--ink);color:var(--cream);font-size:15px;line-height:20px;white-space:nowrap;pointer-events:none}
 .bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .bub.pick{background:var(--code);color:#fff;padding:4px 14px 5px;text-align:center}
