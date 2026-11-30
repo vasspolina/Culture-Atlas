@@ -19,9 +19,14 @@
 :root{--paper:#fff;--ink:#000;--soft:#5c5c5c;--rule:#787878;--hover:#59a0f1;--stone2:#cfcfba;--top:var(--top-l,#e2f86c);--hov-name:#1f5fbf;--cream:#fbf7e6;--brown:#8a5a2b;
   --s:21px;--lead:24.87px;--l:39.2px;--l-lh:49.28px;--chip:16.4px;--head:42px;--pad:22px;
   --serif:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif;
-  --c-gov:#3a5cf8;--c-pharma:#16858f;--c-right:#d9531c;--c-hist:#8c7a1c;--c-epstein:#c21fbe;--c-protest:#d64f8c;--c-other:#5f6ce0}
+  /* the atlas's own colours (user, 30 Nov 2026: "use colors from cultural atlas instead"): the grade inks of sheet.css (--g2 blue,
+     --g1 teal, --g4 brick, --g3 olive) and the map layers of index.html (Epstein connections #d39bff, Propaganda #ff5fa0,
+     the halos #ab9cc9); --t-* is the name in text, the pale layer colours cut 62% toward black as the atlas does on its filters */
+  --c-gov:#0000ff;--c-pharma:#007a80;--c-right:#8a322e;--c-hist:#6e6a00;--c-epstein:#d39bff;--c-protest:#ff5fa0;--c-other:#ab9cc9;
+  --t-gov:#0000ff;--t-pharma:#007a80;--t-right:#8a322e;--t-hist:#6e6a00;--t-epstein:color-mix(in srgb,#d39bff 62%,#000);--t-protest:color-mix(in srgb,#ff5fa0 62%,#000);--t-other:color-mix(in srgb,#ab9cc9 62%,#000)}
 :root[data-theme="dark"]{color-scheme:dark;--hov-name:#8bbdf5;--cream:#151412;--brown:#c9a27a;--paper:#151412;--ink:#e6e1d7;--soft:#b3ada1;--top:var(--top-d,#2b2925);--stone2:#6f695d;
-  --c-gov:#6a83ff;--c-pharma:#a9e0e6;--c-right:#ee6c38;--c-hist:#c6b566;--c-epstein:#ec4fe8;--c-protest:#f6a3c4;--c-other:#9da8f5}
+  --c-gov:#9466ff;--c-pharma:#b8fbff;--c-right:#ff3b1f;--c-hist:#ffff3c;--c-epstein:#d39bff;--c-protest:#ff5fa0;--c-other:#ab9cc9;
+  --t-gov:#9466ff;--t-pharma:#b8fbff;--t-right:#ff3b1f;--t-hist:#ffff3c;--t-epstein:#d39bff;--t-protest:#ff5fa0;--t-other:#ab9cc9}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--s);line-height:var(--lead);font-weight:400;letter-spacing:0;font-synthesis:none;-webkit-text-size-adjust:100%}
 body{display:flex;flex-direction:column;overflow:hidden}
 [hidden]{display:none!important}
@@ -74,8 +79,8 @@ svg#map *:focus{outline:none}
 #map .words text{font-family:var(--serif);font-style:italic;font-size:46px;pointer-events:none;opacity:.9}
 .bub{position:absolute;z-index:3;transform:translate(-50%,-100%);padding:2px 12px 3px;border-radius:7px;background:var(--ink);color:var(--cream);font-size:15px;line-height:20px;white-space:nowrap;pointer-events:none}
 .bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
-.bub.pick{background:color-mix(in srgb,var(--code) 78%,#000);color:#fff;padding:4px 14px 5px;text-align:center}
-.bub.pick::after{border-top-color:color-mix(in srgb,var(--code) 78%,#000)}
+.bub.pick{background:var(--code);color:#fff;padding:4px 14px 5px;text-align:center}
+.bub.pick::after{border-top-color:var(--code)}
 .bub small{display:block;font-size:13px;line-height:16px;opacity:.9}
 :root[data-theme="dark"] .bub{background:#000;color:#f4f4f4;outline:1px solid rgba(244,244,244,.45)}
 :root[data-theme="dark"] .bub::after{border-top-color:#000}
@@ -84,10 +89,14 @@ svg#map *:focus{outline:none}
 #cats{flex:none;display:flex;flex-wrap:wrap;padding:6px var(--pad) 0;background:var(--cream)}
 /* the record under the map */
 #sheet{flex:none;position:relative;max-height:48%;display:flex;flex-direction:column}
-.trow{display:flex;justify-content:space-between;align-items:center;flex:none;height:var(--head);padding:0 var(--pad);border-top:1px solid var(--rule);background:var(--paper)}
+.trow{position:relative;display:flex;justify-content:space-between;align-items:center;flex:none;height:var(--head);padding:0 var(--pad);border-top:1px solid var(--rule);background:var(--paper);cursor:ns-resize;touch-action:none;user-select:none}
+.trow::before{content:"";position:absolute;left:50%;top:7px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:var(--rule);opacity:.6}
+.trow:hover::before{background:var(--hover);opacity:1}
+.trow button{cursor:pointer}
+#sheet.dragging{user-select:none}
 #tab:hover,#zoom button:hover{color:var(--hover)}
 #zoom{display:flex;gap:22px}
-#info{overflow:auto;background:var(--paper);border-top:1px solid var(--rule)}
+#info{flex:1 1 auto;min-height:0;overflow:auto;background:var(--paper);border-top:1px solid var(--rule)}
 #sheet.closed #info{display:none}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);border-bottom:1px solid var(--rule)}
 .row>div{padding:10px var(--pad) 10px}
@@ -101,8 +110,7 @@ svg#map *:focus{outline:none}
 .ttl{font-size:var(--l);line-height:var(--l-lh)}
 /* a category's name in its own colour, no dot (user, 30 Nov 2026: "just make font brown delete dots"): on the light sheet
    a darker cut so it reads on white (Historical is brown), on the dark sheet the colour itself */
-.cat{color:color-mix(in srgb,var(--code) 78%,#000)}
-:root[data-theme="dark"] .cat{color:var(--code)}
+
 .e{display:block;margin:0 0 6px}
 /* the two tables */
 .view{flex:1;min-height:0;overflow:auto;background:var(--paper)}
@@ -169,7 +177,7 @@ tr[data-node]:hover td{color:var(--hover)}
 <script>
 // palette sampled from the reference: royal blue, periwinkle, pale cyan, olive-gold, orange, pink, magenta
 // each colour is a CSS variable (--c-gov ...), set for the light and the dark sheet in the styles above
-const mk=(label,v)=>({label,c1:`var(${v})`,c2:`var(${v})`,color:`var(${v})`,grad:`var(${v})`});
+const mk=(label,v)=>({label,c1:`var(${v})`,c2:`var(${v})`,color:`var(${v})`,grad:`var(${v})`,text:`var(${v.replace('--c-','--t-')})`});
 const CAT = {
   gov:mk('Government','--c-gov'),             // royal blue
   pharma:mk('Pharma & med-tech','--c-pharma'),   // pale cyan
@@ -460,20 +468,16 @@ const wordAt=()=>RUN.map(c=>{ const run=beads.filter(d=>primary(d)===c); if(!run
   const inR=Rb-150; return {c,x:m.x-m.nx*150,y:m.y-m.ny*150,side:m.x<-1?'start':m.x>1?'end':'middle',size:Math.max(28,Math.min(46,18+run.length*1.6)),label:CAT[c].label}; }).filter(Boolean);
 let words=wordAt();
 const wordSel=wordG.selectAll('text').data(words).join('text').attr('x',w=>w.x).attr('y',w=>w.y).attr('text-anchor',w=>w.side).attr('dominant-baseline','central')
-  .style('fill',w=>`var(--c-${w.c})`).style('font-size',w=>w.size+'px').text(w=>w.label);
-function spreadWords(){ words.forEach((w,i)=>{ const f=wordAt()[i]; w.x=f.x; w.y=f.y; w.size=f.size; }); wordSel.attr('x',w=>w.x).attr('y',w=>w.y).style('font-size',w=>w.size+'px');
-  // every word stays inside the U: smaller where the U is narrow, moved in from an arm's notes
-  const inner=Rb-24-60; wordSel.each(function(w){ let b=this.getBBox(); if(b.width>2*inner){ w.size=Math.max(18,w.size*2*inner/b.width); this.style.fontSize=w.size+'px'; b=this.getBBox(); }
-    if(b.x<-inner){ w.x+=-inner-b.x; } else if(b.x+b.width>inner){ w.x-=b.x+b.width-inner; } this.setAttribute('x',w.x); });
-  const bb=[]; wordSel.each(function(w){ const b=this.getBBox(); bb.push({w,el:this,x:b.x,y:b.y,wd:b.width,h:b.height}); });
-  // MoMA and its name stay clear: a word that reaches them is moved along its line until it does not
-  const my=Rb*.3, mo={x:-130,y:my-24,wd:260,h:76};
-  bb.forEach(a=>{ for(let n=0;n<60&&a.x<mo.x+mo.wd&&a.x+a.wd>mo.x&&a.y<mo.y+mo.h&&a.y+a.h>mo.y;n++){ const d=(a.y+a.h/2<my+14)?-1:1; a.y+=d*5; a.w.y+=d*5; } });
-  for(let pass=0;pass<40;pass++){ let moved=false; for(let i=0;i<bb.length;i++) for(let j=i+1;j<bb.length;j++){ const a=bb[i], b=bb[j];
-    if(a.x<b.x+b.wd&&a.x+a.wd>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y){ const d=(a.y+a.h/2<=b.y+b.h/2)?-1:1, k=4; a.y+=d*k; b.y-=d*k; a.w.y+=d*k; b.w.y-=d*k; moved=true; }
-      [a,b].forEach(q=>{ if(q.x<mo.x+mo.wd&&q.x+q.wd>mo.x&&q.y<mo.y+mo.h&&q.y+q.h>mo.y){ const e=(q.y+q.h/2<my+14)?-1:1; q.y+=e*5; q.w.y+=e*5; moved=true; } }); }
-    if(!moved) break; }
-  wordSel.attr('y',w=>w.y); }
+  .style('fill',w=>`var(--t-${w.c})`).style('font-size',w=>w.size+'px').text(w=>w.label);
+// the words are typeset in two columns at the sides (user, 30 Nov 2026: "typeset this on the sides"), past the longest
+// names: the left arm's runs right-aligned on the left, the right arm's left-aligned on the right, one size, one leading,
+// in the chain's order from the top
+const SIDE={pharma:'L',gov:'L',hist:'L',right:'R',epstein:'R',protest:'R',other:'R'}, ORDER={L:['pharma','gov','hist'],R:['right','epstein','protest','other']};
+function spreadWords(){ let reach=0; nameSel.each(function(d){ if(Math.abs(d.nx)>.9){ const w=this.getComputedTextLength(); reach=Math.max(reach,w+DOTR(d)+6); } });
+  const size=Math.max(26,Math.min(40,Rb*.11)), lead=size*1.2, x=Rb+reach+size*.9;
+  words.forEach(w=>{ const side=SIDE[w.c], col=ORDER[side], i=col.indexOf(w.c);
+    w.size=size; w.side=side==='L'?'end':'start'; w.x=side==='L'?-x:x; w.y=-Ha*.35+(i-(col.length-1)/2)*lead; });
+  wordSel.attr('x',w=>w.x).attr('y',w=>w.y).attr('text-anchor',w=>w.side).style('font-size',w=>w.size+'px'); }
 const momaName=nameG.append('text').attr('class','moma').attr('x',0).attr('y',Rb*.3+13+16).attr('text-anchor','middle').attr('dominant-baseline','central').text('The Museum of Modern Art');
 
 // set a text outward (names) or inward (notes) from a bead, turned to read left to right
@@ -505,7 +509,7 @@ function putBubble(el,d,html){ if(!d||!visibleEl(d)){ el.hidden=true; return; } 
 const visibleEl=d=>{ let v=true; nodeSel.each(function(n){ if(n===d&&this.style.display==='none') v=false; }); return v; };
 function placeBubbles(){
   putBubble(pbub,SEL,SEL?`${esc(SEL.label)}<small>${SEL.id==='moma'?'New York':SEL.cats.map(c=>CAT[c].label).join(', ')}</small>`:'');
-  if(SEL&&SEL.id!=='moma') pbub.style.setProperty('--code',CAT[primary(SEL)].color); else pbub.style.setProperty('--code','var(--ink)');
+  if(SEL&&SEL.id!=='moma') pbub.style.setProperty('--code',CAT[primary(SEL)].text); else pbub.style.setProperty('--code','var(--ink)');
   putBubble(bub,HOV&&HOV!==SEL?HOV:null,HOV?esc(HOV.label):''); }
 function placeNames(){ noteSel.text(noteText); nameSel.attr('display',function(d){ return visibleEl(d)?null:'none'; }); noteSel.attr('display',d=>visibleEl(d)?null:'none'); placeBubbles(); }
 
@@ -561,6 +565,16 @@ const info=document.getElementById('info'), sheet=document.getElementById('sheet
 function setOpen(o){ sheet.classList.toggle('closed',!o); tab.textContent=o?'Hide record ↓':'Show record ↑'; tab.setAttribute('aria-expanded',String(o)); setTimeout(()=>window.dispatchEvent(new Event('resize')),0); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!sheet.classList.contains('closed')){ setOpen(false); } });
 info.addEventListener('click',e=>{ if(e.target.closest('.shut')) setOpen(false); });
+// drag the bar: up for more record, down for more map; let go near the bottom and it folds, pull a folded one up and it opens
+{ const bar=sheet.querySelector('.trow'); let drag=null;
+  bar.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; const st=document.getElementById('stage').getBoundingClientRect();
+    drag={id:e.pointerId,y0:e.clientY,h0:sheet.classList.contains('closed')?bar.offsetHeight:sheet.offsetHeight,max:st.height-260,moved:false}; bar.setPointerCapture(e.pointerId); sheet.classList.add('dragging'); });
+  bar.addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return; const dy=drag.y0-e.clientY; if(Math.abs(dy)>3) drag.moved=true; if(!drag.moved) return;
+    const h=Math.max(bar.offsetHeight,Math.min(drag.max,drag.h0+dy));
+    if(h>bar.offsetHeight+20){ if(sheet.classList.contains('closed')) setOpen(true); sheet.style.height=h+'px'; sheet.style.maxHeight='none'; } else { sheet.style.height=''; sheet.style.maxHeight=''; setOpen(false); }
+    window.dispatchEvent(new Event('resize')); });
+  const end=e=>{ if(!drag||e.pointerId!==drag.id) return; if(!drag.moved) setOpen(sheet.classList.contains('closed')); drag=null; sheet.classList.remove('dragging'); };
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end); }
 tab.onclick=()=>setOpen(sheet.classList.contains('closed'));
 const row=(k,v)=>`<div class="row"><div>${k}</div><div>${v}</div></div>`;
 const full=v=>`<div class="row full"><div>${v}</div></div>`;
@@ -573,7 +587,7 @@ function select(n){
   selected=n;
   SEL=n; NEAR=n?nearOf(n):null; paint();
   if(!n){ intro(); return; }
-  const cats=n.cats.map(c=>`<span class="cat" style="--code:${CAT[c].color}">${CAT[c].label}</span>`).join(', ');
+  const cats=n.cats.map(c=>`<span class="cat" style="color:${CAT[c].text}">${CAT[c].label}</span>`).join(', ');
   const my=links.filter(l=>l.source.id===n.id||l.target.id===n.id);
   const conns=my.map(l=>{ const o=l.source.id===n.id?l.target:l.source; return `<span class="e"><button class="pill sm" style="--code:${colOf(o)}" data-go="${o.id}">${esc(o.label)}</button> ${esc(l.label)}</span>`; }).join('');
   const src=(n.src||[]).map(u=>`<a class="pill sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('');
@@ -594,7 +608,7 @@ function renderTypes(){
 function rowGo(tr){ const go=()=>{ showView('map'); select(byId[tr.dataset.node]); }; tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'){ go(); } }; }
 function renderDir(){
   const tb=document.querySelector('#dirtable tbody');
-  tb.innerHTML=FIRMS.filter(f=>typeOn[f.type]).map(f=>`<tr ${f.node?`data-node="${f.node}" tabindex="0"`:''}><td><b>${esc(f.firm)}</b></td><td>${esc(f.type)}</td><td>${esc(f.aum||'')}${f.asof?` <small>${esc(f.asof)}</small>`:''}</td><td>${[f.who,f.role].filter(Boolean).map(esc).join('<br>')||''}</td><td>${esc(f.member||'')}</td><td>${f.flags.map(c=>`<span class="cat" style="--code:${CAT[c].color}">${CAT[c].label}</span>`).join('<br>')||''}</td></tr>`).join('');
+  tb.innerHTML=FIRMS.filter(f=>typeOn[f.type]).map(f=>`<tr ${f.node?`data-node="${f.node}" tabindex="0"`:''}><td><b>${esc(f.firm)}</b></td><td>${esc(f.type)}</td><td>${esc(f.aum||'')}${f.asof?` <small>${esc(f.asof)}</small>`:''}</td><td>${[f.who,f.role].filter(Boolean).map(esc).join('<br>')||''}</td><td>${esc(f.member||'')}</td><td>${f.flags.map(c=>`<span class="cat" style="color:${CAT[c].text}">${CAT[c].label}</span>`).join('<br>')||''}</td></tr>`).join('');
   tb.querySelectorAll('tr[data-node]').forEach(rowGo);
 }
 function renderCia(){
