@@ -494,7 +494,7 @@
 
     // ---- What the atlas is, at the map's top right (user, 10 Nov 2026: "use this typesetting but with times to put tagline
     // and explain what atlas does in right corner of the map space") ------------------------------------------------------
-    // Set as the "A Chess and Music Evening" poster sets its line-up, flush right: the counts underlined with a small italic
+    // Set flush right: the counts underlined with a small italic
     // "in" between them, the tagline in italic, then each thing the atlas does as a small italic lead-in before a large
     // phrase. The counts are the atlas's own: its spaces, and the cities the list of places shows.
     const tag = document.createElement('div');
@@ -511,10 +511,10 @@
       const map = cityIndex();
       if (!insts.length || !map) return false;
       const cities = (g('ALL_CITIES_REGISTRY') || []).filter((c) => c && c.name && (map.get(low(c.name)) || []).length).length;
-      // The map's top right, set as a poster's corner (user, 10 Nov 2026): a first line of two
-      // underlined phrases with a small joining word and a small figure after them ("Jeudi 2 novembre au Sample 19h-23h");
+      // The map's top right (user, 10 Nov 2026): a first line of two
+      // underlined phrases with a small joining word and a small figure after them;
       // a short paragraph whose first line steps in from the right, ending on an underlined italic credit; a small italic
-      // "with"; then three large names, each with a tiny italic tag at its top left ("Live Aja"). The atlas's name is the
+      // "with"; then three large names, each with a tiny italic tag at its top left. The atlas's name is the
       // first line and takes the map back to the world; the credit, "in the chat", opens the chat; each name is one of the
       // map's filters and turns it on or off. The counts are read from the data.
       tag.innerHTML =

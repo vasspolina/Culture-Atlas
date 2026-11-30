@@ -925,7 +925,7 @@ body:has(#curator-chat-drawer:not(.hidden)) #layersControl{display:none}
 :is(#curatorHeroGreeting,#curatorDrawerGreeting){justify-content:center;min-height:100%;box-sizing:border-box}
 #curatorDrawerChatBody{display:flex;flex-direction:column}
 #curatorDrawerChatBody>#curatorDrawerGreeting{flex:1 1 auto}
-/* Question colours from the blue, red, tan and grey of the reference. Tan and grey are darkened on the light ground to keep 3:1 at this size. */
+/* Question colours: blue, red, tan and grey. Tan and grey are darkened on the light ground to keep 3:1 at this size. */
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(1){--sp:#3376bb}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(2){--sp:#d73732}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(3){--sp:#8f5f2e}
@@ -934,7 +934,7 @@ body:has(#curator-chat-drawer:not(.hidden)) #layersControl{display:none}
 :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(2){--sp:#d73732}
 :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(3){--sp:#dcad81}
 :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(4){--sp:#d3d3d3}
-/* Question colours from the gold, warm grey and light grey of the reference; darker equivalents on the light ground. */
+/* Question colours: gold, warm grey and light grey; darker equivalents on the light ground. */
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(1){--sp:#8a5a12}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(2){--sp:#6a615e}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(3){--sp:#4a4a4a}
@@ -2621,8 +2621,8 @@ div:has(>#topThemeBtn){column-gap:0}
    beat the id rules above (:root x7 to x8 with !important). */
 :root:root:root:root:root:root:root:root:root:root:root:root:root #workInputCard :is(#chatShareBtn,#curatorVoiceToggleBtn){box-sizing:border-box!important;width:auto!important;height:34px!important;min-height:34px!important;padding:0 12px!important;border-width:.8px!important;border-style:solid!important;border-radius:0!important;font-size:14px!important;line-height:1!important}
 
-/* "How the records work", as FAQ rows (user's instruction, 26 Oct 2026): a heavy rule on top (the one line on the web that is not 0.8px,
-   as in the reference), a solid triangle that points right when closed and down when open, the question in 18px, the answer in 14px set in under the question.
+/* "How the records work", as FAQ rows (user's instruction, 26 Oct 2026): a heavy rule on top (the one line on the web that is not 0.8px),
+   a solid triangle that points right when closed and down when open, the question in 18px, the answer in 14px set in under the question.
    The phone dock's closed link (#chatRecordsInfo below 768px) keeps its text-link form; the phone drawer's #chatRecordsInfoMobile gets the full design. */
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile{border-top:3px solid var(--ink)!important;padding:12px 0 0!important;margin-top:8px}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile>summary{display:flex!important;align-items:center!important;gap:12px;width:100%!important;min-height:0!important;padding:0!important;border-radius:0!important;font:300 var(--fs-m)/1.2 var(--sans)!important;color:var(--ink)!important;text-decoration:none!important;background:none!important;justify-content:flex-start!important}

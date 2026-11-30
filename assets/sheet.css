@@ -795,7 +795,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:focus-visible{border-color:var(--sh-ink)!important;outline:1px solid var(--sh-ink)!important;outline-offset:0!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action *{padding:0!important;margin:0!important}
 
-/* The outlines of the fields and their buttons are the poster's blue, --sh-hover (user, 10 Nov 2026: "make outlines for
+/* The outlines of the fields and their buttons are the sheet's blue, --sh-hover (user, 10 Nov 2026: "make outlines for
    input and buttons also blue color"); under the pointer or the keyboard the ring doubles, still blue. */
 :is(#noteFormFields input[type="text"],#noteFormFields input:not([type]),#workInput),#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action{border-color:var(--sh-outline)!important}
 :is(#noteFormFields input[type="text"],#noteFormFields input:not([type]),#workInput):is(:hover,:focus),#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn):is(:hover,:focus-visible),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:is(:hover,:focus-visible){border-color:var(--sh-outline)!important;outline:1px solid var(--sh-outline)!important;outline-offset:0!important}
@@ -867,7 +867,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 :root.gmd.chat-wide #workspaceContextTabBar #shBackToMap{display:block!important;margin-right:auto!important}
 
 /* ---- what the atlas is, at the map's top right (assets/desktop-maps.js, #shTagline) ----
-   The "A Chess and Music Evening" poster's line-up, in Times: flush right; the first line in the middle size with its two
+   A line-up in Times: flush right; the first line in the middle size with its two
    figures underlined and a small italic word between them; the tagline in the middle size, italic; then rows of a small
    italic lead-in sat on the baseline of a large phrase, set tight. It sits under the atlas's name, clear of it, and lets
    the map be dragged through it. */
@@ -934,8 +934,8 @@ details.chat-info[open]>summary::before{content:"– "!important}
 }
 
 /* The block now carries the atlas's name, so it starts at the top of the map's column, and the separate centred name goes
-   (it stays where the block is not shown, under 1080px). The sizes are the poster's proportions in Times: the name and the
-   tagline 25 on 29, the line-up 34 on 31 (set tighter than its size, as the poster's names are), the lead-ins 12px. At a
+   (it stays where the block is not shown, under 1080px). The sizes in Times: the name and the
+   tagline 25 on 29, the line-up 34 on 31 (set tighter than its size), the lead-ins 12px. At a
    900px-high window the whole block ends above the top of the globe. */
 @media (min-width:1080px){
   :root.gmd #gmdTitle{display:none!important}
@@ -959,8 +959,8 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #shTagline :is(.pt-row,.pt-big,.pt-label){line-height:26px!important}
 }
 
-/* ---- the poster's layout, copied (user, 10 Nov 2026: "just copy this layout") ----
-   Measured from the "A Chess and Music Evening" poster and set in Times at a base of 24px (S):
+/* ---- the layout of the map's top right (user, 10 Nov 2026) ----
+   Set in Times at a base of 24px (S):
    - the first line runs the block's width: the wordmark heavy at its left, at its right the first figure underlined, a
      small joining word (0.45 S) on the baseline and the second figure, as "December 5, 2026 at 7 pm";
    - the italic subtitle under it at S, right-aligned;
@@ -983,11 +983,11 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #shTagline .pt-label{font-size:11px!important;line-height:1!important;font-style:italic!important;margin:0!important;white-space:nowrap!important}
 }
 
-/* ---- the map's top right, set as a poster's corner (user, 10 Nov 2026) ----
-   Its proportions in Times, the block 0.7 of the poster's size: the first line 24px with its joining word at 14px and
+/* ---- the map's top right (user, 10 Nov 2026) ----
+   Its proportions in Times, the block 0.7 of the base size: the first line 24px with its joining word at 14px and
    its figure at 13px; the paragraph 15 on 19, its first line stepped in from the right by a sixth of the block; "with"
-   13px italic; the names 34px set on a 31px line, each with its tag 10px italic at its top left. Underlines thin and low,
-   as the poster's. The names and the credit can be pressed; a name that is on is underlined. */
+   13px italic; the names 34px set on a 31px line, each with its tag 10px italic at its top left. Underlines thin and low.
+   The names and the credit can be pressed; a name that is on is underlined. */
 @media (min-width:1080px){
   :root.gmd #shTagline .pt-head{display:block!important;margin:0!important;text-align:right!important}
   :root.gmd #shTagline .pt-name{display:inline!important;font-weight:400!important;pointer-events:auto!important;cursor:pointer!important;background:none!important;border:0!important;padding:0!important}
@@ -1309,7 +1309,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 :root #shStrip#shStrip{display:none!important}
 
 /* The Share buttons in the reports take the fields' outline (user, 11 Nov 2026: "add outlines to these butons"): the
-   pale poster blue, 1px, 8px corners, room inside; the ring doubles under the pointer or the keyboard. */
+   pale blue, 1px, 8px corners, room inside; the ring doubles under the pointer or the keyboard. */
 #gmFeed .ts .ts-share:not(#sh-x){display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;
   height:auto!important;min-height:calc(var(--sh-lead) + 12px * var(--sh-k))!important;margin:var(--sh-s-lh) 0 0!important;padding:calc(6px * var(--sh-k)) calc(10px * var(--sh-k))!important;
   border:1px solid var(--sh-outline)!important;border-radius:8px!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important;
@@ -1326,7 +1326,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
   border:0!important;background:transparent!important;color:var(--sh-ink)!important;font:inherit!important;font-style:normal!important;text-align:left!important;text-decoration:none!important}
 #gmFeed .ts .ts-name .ts-space:not(#sh-x):hover{color:var(--sh-hover)!important}
 
-/* The alert marks on the map are an upright "!" in a ring, both the poster blue (user, 11 Nov 2026: "Fix: upright ! in a
+/* The alert marks on the map are an upright "!" in a ring, both the sheet's blue (user, 11 Nov 2026: "Fix: upright ! in a
    ring", then "make them blue color"). The sheet takes the border off every button and sets its text italic, which had left
    a bare slanted "!" by the pin; here the ring is back, 1.5px on paper, and the mark stands upright in its middle. */
 .gm-alert-mark:not(#sh-x):not(#sh-y){display:flex!important;align-items:center!important;justify-content:center!important;width:24px!important;height:24px!important;
@@ -2748,7 +2748,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 }
 
 /* The chosen space's name on a phone's street map, 20 Nov 2026 (user: "it's really hard to pick the place"): cut with an
-   ellipsis at 24 characters or 62% of the screen. The poster's names are set whole (the rule above, max-width none), and
+   ellipsis at 24 characters or 62% of the screen. The street map's names are set whole (the rule above, max-width none), and
    the chosen one is set larger, so a long name ran off the side of the screen ("Instituto de Artivismo Hannah...") or lay
    over the marks beside it; the whole name is in the card under the map. In the sheet layer, since an important rule in a
    layer beats one outside it. */
