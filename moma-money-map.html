@@ -93,7 +93,10 @@ svg#map *:focus{outline:none}
 .row>div{padding:10px var(--pad) 10px}
 .row>div:first-child{border-right:1px solid var(--rule)}
 .row.full{grid-template-columns:1fr}
-.row.full>div{border-right:0}
+.row.full>div{border-right:0;position:relative}
+.shut{position:absolute;right:var(--pad);top:8px;font-size:var(--l);line-height:var(--l-lh)}
+.shut:hover{color:var(--hover)}
+.row.full .ttl{display:block;padding-right:2em}
 .row small,td small{font-size:inherit;color:var(--soft)}
 .ttl{font-size:var(--l);line-height:var(--l-lh)}
 /* a category's name in its own colour, no dot (user, 30 Nov 2026: "just make font brown delete dots"): on the light sheet
@@ -554,7 +557,10 @@ function renderCats(){
 renderCats();
 // ---------- info sheet ----------
 const info=document.getElementById('info'), sheet=document.getElementById('sheet'), tab=document.getElementById('tab'); let selected=null;
-function setOpen(o){ sheet.classList.toggle('closed',!o); tab.textContent='Info '+(o?'×':'+'); tab.setAttribute('aria-expanded',String(o)); }
+// the record folds away (user, 30 Nov 2026: "i need to be able to collapse this"): the tab, the cross in its title row, or Esc
+function setOpen(o){ sheet.classList.toggle('closed',!o); tab.textContent=o?'Hide record ↓':'Show record ↑'; tab.setAttribute('aria-expanded',String(o)); setTimeout(()=>window.dispatchEvent(new Event('resize')),0); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!sheet.classList.contains('closed')){ setOpen(false); } });
+info.addEventListener('click',e=>{ if(e.target.closest('.shut')) setOpen(false); });
 tab.onclick=()=>setOpen(sheet.classList.contains('closed'));
 const row=(k,v)=>`<div class="row"><div>${k}</div><div>${v}</div></div>`;
 const full=v=>`<div class="row full"><div>${v}</div></div>`;
@@ -571,7 +577,7 @@ function select(n){
   const my=links.filter(l=>l.source.id===n.id||l.target.id===n.id);
   const conns=my.map(l=>{ const o=l.source.id===n.id?l.target:l.source; return `<span class="e"><button class="pill sm" style="--code:${colOf(o)}" data-go="${o.id}">${esc(o.label)}</button> ${esc(l.label)}</span>`; }).join('');
   const src=(n.src||[]).map(u=>`<a class="pill sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('');
-  info.innerHTML=full('<span class="ttl">'+esc(n.label)+'</span>')
+  info.innerHTML=full('<span class="ttl">'+esc(n.label)+'</span><button class="shut" aria-label="Hide the record">×</button>')
     +(cats?row('Category',cats):'')+(n.role?row('Role',esc(n.role)):'')+(n.money?row('Money',esc(n.money)):'')+row('Ties',String(my.length))
     +(n.note?row('Note',esc(n.note)):'')+row('Connections',conns)+(src?row('Sources',src):'');
   info.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(byId[b.dataset.go]));
