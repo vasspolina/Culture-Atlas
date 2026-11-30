@@ -630,7 +630,13 @@
       // At the foot they stand above the scale bar and the coordinates the globe draws there (15px figures whose tops reach
       // about 49px up from the map's foot); a pad's height left the pills over "0 … km" (20 Nov 2026).
       set('--sh-chips-b', top ? 'auto' : `${Math.round(window.innerHeight - v.bottom + Math.max(pad, 60))}px`);
-      set('--sh-chips-mw', `${Math.round(top ? room : v.width - 2 * pad - 60)}px`);
+      // At the foot they also keep left of the street map's scale bar, which stands at the map's bottom right at their height;
+      // the last pill ran into its figure (user, 30 Nov 2026). Its room is its widest (110px bar, padding and rules), as it
+      // changes length with the zoom.
+      const sc = document.querySelector('#cityMapContainer.street-poster .maplibregl-ctrl-scale');
+      const s = sc && sc.getClientRects().length ? sc.getBoundingClientRect() : null;
+      const footRoom = s && s.right > v.left ? Math.min(s.left, s.right - 124) - v.left - 2 * pad : v.width - 2 * pad - 60;
+      set('--sh-chips-mw', `${Math.round(top ? room : footRoom)}px`);
     }
     placeChips();
     setInterval(placeChips, 500);
