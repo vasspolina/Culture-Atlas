@@ -178,10 +178,11 @@ svg{stroke-width:1.2px!important}
   :root.gmd .gmd-chip[aria-pressed="true"]:hover{color:inherit!important}
 
   :root.gmd #gmdMapCtl{right:calc(var(--gmd-w) + var(--sh-pad))!important;bottom:var(--sh-pad)!important;gap:0!important}
-  :root.gmd #gmdMapCtl>button,:root.gmd #gmdMapCtl #gmLocateBtn,:root.gmd #gmdMapCtl .gmd-zoom button{width:30px!important;height:30px!important;background:var(--sh-paper)!important;border:0!important}
+  /* The map's controls a little bigger (user, 30 Nov 2026: "make slightly bigger"): 36px buttons, 20px marks. */
+  :root.gmd #gmdMapCtl>button,:root.gmd #gmdMapCtl #gmLocateBtn,:root.gmd #gmdMapCtl .gmd-zoom button{width:36px!important;height:36px!important;background:var(--sh-paper)!important;border:0!important}
   :root.gmd #gmdMapCtl .gmd-zoom{background:transparent!important;border:0!important}
   :root.gmd #gmdMapCtl .gmd-zoom button+button{border:0!important}
-  :root.gmd #gmdMapCtl svg{width:16px!important;height:16px!important}
+  :root.gmd #gmdMapCtl svg{width:20px!important;height:20px!important}
 }
 @media (min-width:1080px){
   :root.gmd #layersControl{position:fixed!important;left:var(--sh-pad)!important;right:auto!important;top:calc(var(--sh-head) + 1px + var(--sh-pad) + var(--gmdChips-h,76px))!important;bottom:auto!important;width:calc(var(--sh-col) - 2 * var(--sh-pad))!important;display:block!important;z-index:45!important}
@@ -3055,6 +3056,11 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x){text-wrap:balance!important;max-width:18em!important;margin:0 0 .45em!important}
   /* The heading's lines 20% closer (user, 30 Nov 2026: "make 20% less line height"): 1.26 to 1.0. */
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x):not(#sh-y){line-height:1!important}
+  /* On one line, not broken into a long line and a short one (user, 30 Nov 2026: "do not rag title"): the heading keeps
+     its size where the column allows and steps down with the column where it does not (its width is about 16.2 times its
+     size). */
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting):not(#sh-x){container-type:inline-size!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x):not(#sh-y):not(#sh-z){white-space:nowrap!important;max-width:none!important;text-wrap:nowrap!important;font-size:min(39.2px,6.05cqi)!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-narration:not(#sh-x){max-width:34em!important;margin:0 0 1.1em!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-line:not(#sh-x){margin:0!important;text-wrap:pretty!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}
