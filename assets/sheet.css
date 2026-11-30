@@ -3039,3 +3039,15 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1{text-align:left!important;margin:0 0 .5em!important;max-width:none!important;width:auto!important;cursor:default!important;text-decoration:none!important}
   .hq-panel li.is-cited > .hq-link .hq-l, #hqPanel li.is-cited > .hq-link .hq-l{text-decoration:underline!important;text-underline-offset:.2em!important}
 }
+
+/* The first screen set as one block (user, 30 Nov 2026: "typeset this"). The heading breaks into even lines, the line
+   under it keeps a reading measure and no lone last word, and the search stands a clear space above the questions: the
+   sheet's `.curator-message-wrap > div` rule zeroed its margin, so the questions sat on the search's rule. The questions
+   share one rhythm, a little under the line height, so they read as one list. */
+@layer sheet{
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x){text-wrap:balance!important;max-width:18em!important;margin:0 0 .45em!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-narration:not(#sh-x){max-width:34em!important;margin:0 0 1.1em!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-line:not(#sh-x){margin:0!important;text-wrap:pretty!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts):not(#sh-x) .starter-prompt{margin:0 0 .5em!important;line-height:1.25!important;text-wrap:pretty!important;max-width:34em!important}
+}
