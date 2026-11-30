@@ -109,8 +109,11 @@
       // No icon before the words (user, 16 Nov 2026: "delete chat icon next to text in chat"): the box was led by a speech mark.
       // The desktop's prompt, word for word (user, 16 Nov 2026: "chat window says ask the atlas but it should say same as on
       // desktop"); it was "Ask the atlas". The box's name also says it finds places.
-      input.setAttribute('aria-label', 'Ask about a museum, a city or a funder, or type a name to find it on the map');
-      input.setAttribute('placeholder', 'Ask about a museum, a city or a funder…');
+      // "a city" is out of the prompt (user, 30 Nov 2026: the first search field "also asks for a city"); a city's name
+      // still finds the city.
+      input.setAttribute('aria-label', 'Ask about a museum or a funder, or type a name to open its record');
+      input.setAttribute('placeholder', 'Ask about a museum or a funder…');
+      input.addEventListener('focus', () => { if (window.atlasLoadFunders) window.atlasLoadFunders(); });
 
       // Finding: a space's or a city's name on its own goes to the map (the record opens, or the map flies to the city)
       // instead of the chat. It is a find only when it has no question mark, is six words or fewer and names exactly one
@@ -143,6 +146,16 @@
       function find(e) {
         if (!PHONE() || !root.classList.contains('gm-map')) return;
         const hit = findOnMap(input.value);
+        // A funder's whole name opens its record (assets/first-search.js), as a space's name opens the space's.
+        const funder = !hit && !/\?/.test(input.value) && window.atlasFindFunder ? window.atlasFindFunder(input.value) : null;
+        if (funder) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          input.value = '';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          try { input.blur(); } catch (_) {}
+          funder.open();
+          return;
+        }
         if (!hit) return;
         e.preventDefault(); e.stopImmediatePropagation();
         input.value = '';
@@ -876,7 +889,7 @@
       syncToggles();
     }
 
-    // ---- The record as a maps app's place card (user, 3 Nov 2026: "make it look like Google Maps when it pulls info") ----
+    // ---- The record as a maps app's place card (user, 3 Nov 2026) ----
     // Under the name, a rating line: the funding grade as the words "Grade B" in its colour, where a place card has stars.
     // The actions are pills of words, the first one filled. Then tabs (Overview, Funding, Record, Sources) with the
     // open one underlined, and on Overview the visiting facts as rows: address, hours, admission, website. No icons on the
@@ -1174,7 +1187,7 @@
         let status = '';
         try { status = typeof tierName === 'function' ? tierName(inst) : ''; } catch (_) { status = ''; }
         if (g) {
-          // The grade as Google Maps writes a place's standing ("Open" in green, "Closed" in red): the words
+          // The grade as a maps app writes a place's standing ("Open" in green, "Closed" in red): the words
           // "Grade F" in the grade's colour, and nothing after them. No letter in a circle (user, 7 Nov 2026: "Don't do F in
           // circles on mobile. Just say grade F"), and no phrase from the grade's label after a dot ("One flagged funder":
           // user, 9 Nov 2026, "do not add phrases like 1 flagged funder, this is slop"). What the grade means is the i
@@ -1245,7 +1258,7 @@
       fill();
     }
 
-    // ---- The map's gestures and buttons, as a maps app's (user, 3 Nov 2026: "make it interactive like Google Maps") ----
+    // ---- The map's gestures and buttons, as a maps app's (user, 3 Nov 2026) ----
     // The globe already turns with one finger (with momentum), zooms with two about the point between them, and zooms in
     // on a double click. On a phone this adds: a double tap zooms in where it lands (phones do not all send a double
     // click), a tap with two fingers zooms out, panning the map lowers a half-open record to its peek so the map is free,
@@ -1604,11 +1617,11 @@
       };
       const monthsText = (t) => String(t || '').replace(/\d{4}-\d{2}(?:-\d{2})?/g, (m) => dateText(m));
       let list = [];
-      // The feed is set as the Info block on displaay.net/typeface/documan (user, 5 Nov 2026: "layout needs to be similar to
+      // The feed is set as an info block (user, 5 Nov 2026: "layout needs to be similar to
       // this and use serif font, delete slop like icons, greyed out text etc, badges"). A 4px ink rule and a large plain title;
       // each part of a report under a small uppercase label with a 1px rule beneath it; the headline and the words in Serrif;
       // the facts as key and value lines, the key hung in a column. No icons, no pills, no status colours, no grey type: the
-      // status is a line in the facts, said in words. Ink and paper only. The look is "TOP STORY: DISPLAAY INFO" in atlas.css.
+      // status is a line in the facts, said in words. Ink and paper only. The look is "TOP STORY: INFO BLOCK" in atlas.css.
       const row = (k, v) => v ? '<div class="ts-row"><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>' : '';
       function card(x, poster, alert) {
         const i = list.indexOf(x);

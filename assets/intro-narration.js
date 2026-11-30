@@ -1,5 +1,5 @@
 /* The empty chat narrates what the atlas does (user, 13 Nov 2026: "make chat at the beginning explain while typing what
-   Leaving it on the table is doing as narration"). Four sentences are typed out under the chat's title, one after another,
+   Leaving it on the table is doing as narration"). The opening line is typed out under the chat's title,
    with the suggested questions under them. The diagram that once built beside them was taken out the same day (user: "dont do
    that illustration add questions prompts underneath").
 
@@ -10,16 +10,11 @@
 (function () {
   'use strict';
 
+  // The homepage's line under its heading, "Who funds the cultural spaces you visit?" (user, 30 Nov 2026). It took the
+  // place of six sentences on what a record holds, the grades and the Share information form.
   var LINES = [
-    'Leaving it on the table looks up who funds museums.',
-    'Each record names the funders it can source, from public money, companies and foundations, and links every fact to where it comes from.',
-    'Each museum has a grade from A to F for how much of its funding is documented.',
-    'Some cultural spaces have little or no record online.',
-    'If you know one that is missing from the map, click Share information to tell us about it.',
-    'Ask below about a museum, a city or a funder.'
+    'Follow a sponsor across museums and independent spaces, see what it received in return, or add a document or memory from a place you\u00a0know.'
   ];
-  // The fourth and fifth lines (user, 18 Nov 2026; reworded as "Undocumented history" the same day, then as a full sentence on 28 Nov 2026: "look for sentenses slogans and make them normal"): the undertone that a gap in the record is not a place without history, and the
-  // invitation to add to the atlas. It is the same undertone the Share information form opens with.
   var CHAR_MS = 22;      // about 45 characters a second: quick enough to read along, slow enough to be seen typing
   var PAUSE_MS = 420;    // a breath between sentences
 

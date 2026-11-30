@@ -1,5 +1,5 @@
 // Culture Atlas Service Worker (network-first for the page, same-origin cache only)
-const CACHE_NAME = 'culture-atlas-v948';
+const CACHE_NAME = 'culture-atlas-v951';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -40,6 +40,8 @@ const ASSETS_TO_CACHE = [
   './assets/analytics.js',
   './assets/typeset.js',
   './assets/intro-narration.js',
+  './assets/first-search.js',
+  './assets/permalinks.js',
   './assets/note-aids.js',
   './assets/note-files.js',
   './assets/place-list.js',
@@ -112,12 +114,19 @@ self.addEventListener('fetch', (event) => {
 
   // NETWORK-FIRST FOR THE PAGE: always the server's current copy; the cached copy only when the network fails.
   if (isNavigation) {
+    // GitHub Pages' CDN keeps a page for ten minutes and `no-cache` does not reach past it, so for a while after each
+    // release some loads got the new page and some the old one, with the old welcome text (user, 30 Nov 2026: "sometimes
+    // load on old welcome text"). An address the CDN has never seen is fetched from the origin; the page ignores `_r`.
+    const fresh = new URL(event.request.url);
+    fresh.searchParams.set('_r', String(Date.now()));
     event.respondWith(
-      fetch(event.request.url, { cache: 'no-cache' }).then((networkResponse) => {
+      fetch(fresh.href, { cache: 'no-store' }).then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();
+          // One copy per page, whatever record its address names (?space=, ?funder=: assets/permalinks.js), so a visit
+          // to many records does not store the page once for each.
           caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
+            cache.put(url.origin + url.pathname, responseToCache);
           });
         }
         return networkResponse;
