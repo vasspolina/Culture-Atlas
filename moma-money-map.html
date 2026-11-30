@@ -73,7 +73,10 @@ svg#map *:focus{outline:none}
 .row.full>div{border-right:0}
 .row small,td small{font-size:inherit;color:var(--soft)}
 .ttl{font-size:var(--l);line-height:var(--l-lh)}
-.dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;margin-right:.4em;vertical-align:.08em}
+/* a category's name in its own colour, no dot (user, 30 Nov 2026: "just make font brown delete dots"): on the light sheet
+   a darker cut so it reads on white (Historical is brown), on the dark sheet the colour itself */
+.cat{color:color-mix(in srgb,var(--code) 78%,#000)}
+:root[data-theme="dark"] .cat{color:var(--code)}
 .e{display:block;margin:0 0 6px}
 /* the two tables */
 .view{flex:1;min-height:0;overflow:auto;background:var(--paper)}
@@ -708,7 +711,7 @@ function select(n){
   const near=new Set([n.id]); links.forEach(l=>{ if(l.source.id===n.id) near.add(l.target.id); if(l.target.id===n.id) near.add(l.source.id); });
   nodeSel.attr('opacity',d=>near.has(d.id)?1:.5); linkSel.attr('opacity',l=>(l.source.id===n.id||l.target.id===n.id)?1:.22);
   nodeSel.select('text.lbl').attr('display',d=>near.has(d.id)?null:'none');
-  const cats=n.cats.map(c=>`<span class="dot" style="background:${CAT[c].grad}"></span>${CAT[c].label}`).join('&nbsp;&nbsp; ');
+  const cats=n.cats.map(c=>`<span class="cat" style="--code:${CAT[c].color}">${CAT[c].label}</span>`).join(', ');
   const my=links.filter(l=>l.source.id===n.id||l.target.id===n.id);
   const conns=my.map(l=>{ const o=l.source.id===n.id?l.target:l.source; return `<span class="e"><button class="pill sm" style="--code:${colOf(o)}" data-go="${o.id}">${esc(o.label)}</button> ${esc(l.label)}</span>`; }).join('');
   const src=(n.src||[]).map(u=>`<a class="pill sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('');
@@ -729,7 +732,7 @@ function renderTypes(){
 function rowGo(tr){ const go=()=>{ showView('map'); select(byId[tr.dataset.node]); }; tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'){ go(); } }; }
 function renderDir(){
   const tb=document.querySelector('#dirtable tbody');
-  tb.innerHTML=FIRMS.filter(f=>typeOn[f.type]).map(f=>`<tr ${f.node?`data-node="${f.node}" tabindex="0"`:''}><td><b>${esc(f.firm)}</b></td><td>${esc(f.type)}</td><td>${esc(f.aum||'')}${f.asof?` <small>${esc(f.asof)}</small>`:''}</td><td>${[f.who,f.role].filter(Boolean).map(esc).join('<br>')||''}</td><td>${esc(f.member||'')}</td><td>${f.flags.map(c=>`<span class="dot" style="background:${CAT[c].grad}"></span>${CAT[c].label}`).join('<br>')||''}</td></tr>`).join('');
+  tb.innerHTML=FIRMS.filter(f=>typeOn[f.type]).map(f=>`<tr ${f.node?`data-node="${f.node}" tabindex="0"`:''}><td><b>${esc(f.firm)}</b></td><td>${esc(f.type)}</td><td>${esc(f.aum||'')}${f.asof?` <small>${esc(f.asof)}</small>`:''}</td><td>${[f.who,f.role].filter(Boolean).map(esc).join('<br>')||''}</td><td>${esc(f.member||'')}</td><td>${f.flags.map(c=>`<span class="cat" style="--code:${CAT[c].color}">${CAT[c].label}</span>`).join('<br>')||''}</td></tr>`).join('');
   tb.querySelectorAll('tr[data-node]').forEach(rowGo);
 }
 function renderCia(){
