@@ -16,11 +16,11 @@
 @font-face{font-family:"Atlas Serif";font-style:normal;font-weight:400;font-display:swap;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("LiberationSerif"),local("Tinos"),local("Tinos-Regular")}
 @font-face{font-family:"Atlas Serif";font-style:italic;font-weight:400;font-display:swap;src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic"),local("LiberationSerif-Italic"),local("Tinos Italic"),local("Tinos-Italic")}
 *{box-sizing:border-box}
-:root{--paper:#fff;--ink:#000;--soft:#5c5c5c;--rule:#787878;--hover:#59a0f1;--stone2:#cfcfba;--top:var(--top-l,#e2f86c);
+:root{--paper:#fff;--ink:#000;--soft:#5c5c5c;--rule:#787878;--hover:#59a0f1;--stone2:#cfcfba;--top:var(--top-l,#e2f86c);--hov-name:#1f5fbf;
   --s:21px;--lead:24.87px;--l:39.2px;--l-lh:49.28px;--chip:16.4px;--head:42px;--pad:22px;
   --serif:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif;
   --c-gov:#3a5cf8;--c-pharma:#16858f;--c-right:#d9531c;--c-hist:#8c7a1c;--c-epstein:#c21fbe;--c-protest:#d64f8c;--c-other:#5f6ce0}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#151412;--ink:#e6e1d7;--soft:#b3ada1;--top:var(--top-d,#2b2925);--stone2:#6f695d;
+:root[data-theme="dark"]{color-scheme:dark;--hov-name:#8bbdf5;--paper:#151412;--ink:#e6e1d7;--soft:#b3ada1;--top:var(--top-d,#2b2925);--stone2:#6f695d;
   --c-gov:#6a83ff;--c-pharma:#a9e0e6;--c-right:#ee6c38;--c-hist:#c6b566;--c-epstein:#ec4fe8;--c-protest:#f6a3c4;--c-other:#9da8f5}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--s);line-height:var(--lead);font-weight:400;letter-spacing:0;font-synthesis:none;-webkit-text-size-adjust:100%}
 body{display:flex;flex-direction:column;overflow:hidden}
@@ -57,7 +57,15 @@ b,strong,th,h1,h3{font-weight:400}
 #ttl{position:absolute;left:0;right:0;top:0;z-index:2;margin:0;padding:12px var(--pad) 0;text-align:center;font-size:var(--l);line-height:var(--l-lh);pointer-events:none}
 svg#map{display:block;width:100%;flex:1 1 auto;min-height:0;background:var(--paper);touch-action:none}
 svg#map *:focus{outline:none}
-:root:not([data-theme="dark"]) svg#map>g[filter]{filter:none}
+#map .ties path{fill:none;stroke:var(--rule);stroke-width:1px;vector-effect:non-scaling-stroke}
+#map .ties path.hist{stroke-dasharray:4 4}
+#map .ties path.on{stroke:var(--ink)}
+#map .marks .hit{fill:transparent}
+#map .marks .dot{stroke:var(--paper);stroke-width:1px;vector-effect:non-scaling-stroke}
+#map .marks .ring{fill:none;stroke:var(--ink);stroke-width:1px;vector-effect:non-scaling-stroke}
+#map .marks g:hover .dot,#map .marks g:focus-visible .dot{stroke:var(--ink)}
+#map .names text{font-family:var(--serif);font-size:15px;fill:var(--ink);stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
+#map .names text.hov{fill:var(--hov-name)}
 #cats{flex:none;display:flex;flex-wrap:wrap;padding:6px var(--pad) 0;background:var(--paper)}
 /* the record under the map */
 #sheet{flex:none;position:relative;max-height:48%;display:flex;flex-direction:column}
@@ -113,10 +121,10 @@ tr[data-node]:hover td{color:var(--hover)}
 <div id="top">
   <nav class="hbar" aria-label="Page"><a class="hb" href="./">‹ <span class="wide">Leaving it on the table</span><span class="narrow">Atlas</span></a><span class="sp"></span><button class="hb" id="b1" aria-expanded="false"></button><button class="hb" id="b2" aria-expanded="false"></button><button class="hb" id="theme"></button></nav>
   <div class="drop" id="d1" hidden>
-    <p>Who funds and governs The Museum of Modern Art, drawn from its own donor lists (FY2016–FY2025), IRS filings, bond documents and FEC records. Each circle is a donor, agency or person; bigger circles are bigger money tiers. Each line is a documented tie. Click a circle. One finger or a mouse drag turns the map in 3D. Pinch with two fingers, or use the scroll wheel or the W and S keys, to fly forward and back through it. Drag with two fingers, or hold Shift and drag, to slide. The arrow keys turn it.</p>
-    <p>The Epstein layer (bottom right): two sitting trustees, Leon Black and Glenn Dubin, and the review, subpoenas, Senate inquiry, file releases and protest that followed. Allegations are labelled as allegations; both men deny wrongdoing.</p>
+    <p>Who funds and governs The Museum of Modern Art, drawn from its own donor lists (FY2016–FY2025), IRS filings, bond documents and FEC records. Each circle is a donor, agency or person; bigger circles are bigger money tiers. Each line is a documented tie. Click a circle to see its ties. Drag to move the map; pinch, scroll or use + and − to zoom.</p>
+    <p>The Epstein layer (magenta): two sitting trustees, Leon Black and Glenn Dubin, and the review, subpoenas, Senate inquiry, file releases and protest that followed. Allegations are labelled as allegations; both men deny wrongdoing.</p>
     <p>The pink circles are the protests at MoMA: Strike MoMA (2021), the Guerrilla Girls (2019), the climate occupation (2023) and the Palestine occupation (2024). The periwinkle circles are the other institutions MoMA's funders also pay for, taken from the Sponsor Atlas.</p>
-    <p>The thinner, dimmer outlines are historical. The bottom cluster is the Cold War chain: Rockefeller's wartime agency, MoMA's International Program, and the people who moved between the museum, the CIA's cultural division and its funding fronts. Personnel and money overlap are documented; direct CIA funding of MoMA is not.</p>
+    <p>The dashed lines are historical ties. The bottom cluster is the Cold War chain: Rockefeller's wartime agency, MoMA's International Program, and the people who moved between the museum, the CIA's cultural division and its funding fronts. Personnel and money overlap are documented; direct CIA funding of MoMA is not.</p>
     <p>Donor-list amounts are published tier minimums, not exact gifts. FEC totals sum each person's 100 largest itemized receipts and are lower bounds. Nothing here shows donors' politics or agencies steering programming.</p>
   </div>
   <div class="drop" id="d2" hidden><div id="viewpills"></div></div>
@@ -387,227 +395,28 @@ const links=E.map(([s,t,l])=>({source:s,target:t,label:l}));
 // one dot per node; radius by money tier (area roughly proportional)
 const rad=n=>n.id==='moma'?26:({4:29,3:19,2:11,1:6})[n.tier];
 
-// ---------- beads ----------
+// ---------- the drawing, as the atlas draws its influence map (user, 30 Nov 2026: "re-style moma map entirely to meet atlas
+// referense") ----------
+// Flat, ink on paper, as assets/influence-mode.js draws funders on the globe: a tie is a 1px line, dashed where it is
+// historical (the atlas dashes a tie that has ended), and a picked name's ties turn ink while the rest go faint (0.12);
+// each name is a small solid dot in its category's colour, sized a little by money tier and kept that size at every zoom;
+// the picked one gets a 1px ring 3px out; the names are the atlas serif at 15px, ink with a 4px paper halo, set beside
+// their dots wherever they fit without running into another name or dot, the biggest first; the name pointed at is blue.
+// Drag pans, the wheel, a pinch or + and − zoom. This replaces the 3D room, the spin, the sway, the bloom and the
+// hand-inked loops and blades.
 const svg=d3.select('#map');
-// ---------- 3D space: circles sit on depth layers inside a room (floor, back wall, poles); drag the background to orbit ----------
-const FOC=2600; let YAW=0.5, PITCH=0.24, SPIN=true, spinRunning=false, spinStart=0, REDRAW=null, ORB=null, orbMoved=0;
-function rot(x,y,z){ const cy=Math.cos(YAW), sy=Math.sin(YAW), cp=Math.cos(PITCH), sp=Math.sin(PITCH);
-  const x1=x*cy+z*sy, z1=-x*sy+z*cy, y1=y*cp-z1*sp, z2=y*sp+z1*cp; return [x1,y1,z2]; }
-let DOLLY=0; const NEAR=320; const persp=z=>FOC/Math.max(NEAR,FOC-DOLLY-z); const seen=z=>FOC-DOLLY-z>NEAR;
-function gproj(x,y){ return [x,y]; }
-function ginv(X,Y,d){ const s=d.s||1, x1=X/s, yp=Y/s, z2=d.dz||0, cy=Math.cos(YAW), sy=Math.sin(YAW), cp=Math.cos(PITCH), sp=Math.sin(PITCH);
-  const y1=yp*cp+z2*sp, z1=-yp*sp+z2*cp; return [x1*cy-z1*sy, y1]; }
-const depthOp=z=>Math.max(.18,Math.min(1,.62+z/1100));
-const ROOM={Y:720,Z:1300,X:1700};
-function guides(N){ const vis=r=>FOC-DOLLY-r[2]>NEAR, Pt=(x,y,z)=>{ const r=rot(x,y,z); return vis(r)?[r[0]*persp(r[2]),r[1]*persp(r[2])]:null; };
-  const seg=(a,b)=>{ const p=Pt(a[0],a[1],a[2]), q=Pt(b[0],b[1],b[2]); return p&&q?'M'+p[0].toFixed(1)+','+p[1].toFixed(1)+'L'+q[0].toFixed(1)+','+q[1].toFixed(1):''; };
-  const {X,Y,Z}=ROOM; let floor='',wall='',poles='';
-  for(let z=-Z;z<=Z;z+=260) floor+=seg([-X,Y,z],[X,Y,z]);
-  for(let x=-X;x<=X;x+=340) floor+=seg([x,Y,-Z],[x,Y,Z]);
-  for(let x=-X;x<=X;x+=340) wall+=seg([x,-Y*1.4,-Z],[x,Y,-Z]);
-  for(let y=-Y*1.4;y<=Y;y+=260) wall+=seg([-X,y,-Z],[X,y,-Z]);
-  N.forEach(n=>{ if(!n.center) poles+=seg([n.x,n.y,n.z||0],[n.x,Y,n.z||0]); });
-  return {floor,wall,poles}; }
-function drawGlobe(sel){ sel.selectAll('*').remove(); }
-function updateGuides(sel,N){}
-// ---------- sea-plant sway: a touch sends a small wave outward; every circle has its own spring, so each moves on its own ----------
-window.__AR=1; let SWAYNODES=()=>[], SWAYLINKS=()=>[], swayRun=false, swayLast=0, swayThrottle=0;
-const REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function nearestNode(cx,cy,maxPx){ const svgN=document.querySelector('#map'); if(!svgN) return null; const rc=svgN.getBoundingClientRect(), t=d3.zoomTransform(svgN); let best=null, bd=maxPx;
-  SWAYNODES().forEach(d=>{ if(d.px==null||d.vis===false||(typeof visible==='function'&&!visible(d))) return; const X=t.x+d.px*t.k*window.__AR+rc.left, Y=t.y+d.py*t.k+rc.top, dd=Math.hypot(X-cx,Y-cy); if(dd<bd){ bd=dd; best=d; } });
-  return best; }
-function swayKick(cx,cy,power){ const svgN=document.querySelector('#map'); if(!svgN) return; const rc=svgN.getBoundingClientRect(), t=d3.zoomTransform(svgN), now=performance.now();
-  SWAYNODES().forEach(d=>{ if(d.px==null) return; const X=t.x+d.px*t.k*window.__AR+rc.left, Y=t.y+d.py*t.k+rc.top, dist=Math.hypot(X-cx,Y-cy);
-    if(d.sk==null){ d.sk=0.0035+rnd()*0.004; d.sc=0.035+rnd()*0.03; d.sa=rnd()*6.283; d.sz=(rnd()-.5); d.ox=d.oy=d.oz=d.vx=d.vy=d.vz=0; }
-    const fall=1/(1+dist/420), amp=power*(6+rnd()*11)*(0.45+fall)*(dist<70?1.7:1), ang=d.sa+(rnd()-.5)*1.1;
-    d.pend={t:now+dist*1.1+rnd()*120,ax:Math.cos(ang)*amp*(d.center?0.15:1),ay:Math.sin(ang)*amp*0.8*(d.center?0.15:1),az:d.sz*amp*1.2*(d.center?0.15:1)}; });
-  SWAYLINKS().forEach(l=>{ if(l.source.px==null||l.target.px==null) return;
-    if(l.sk==null){ l.sk=0.0025+rnd()*0.003; l.sc=0.04+rnd()*0.03; l.sk2=0.003+rnd()*0.003; l.sc2=0.04+rnd()*0.03; l.la=l.lb=l.lva=l.lvb=0; }
-    const X=t.x+((l.source.px+l.target.px)/2)*t.k*window.__AR+rc.left, Y=t.y+((l.source.py+l.target.py)/2)*t.k+rc.top, dist=Math.hypot(X-cx,Y-cy), fall=1/(1+dist/420), amp=power*(5+rnd()*11)*(0.5+fall)*(dist<90?1.6:1), sg=rnd()<.5?-1:1;
-    l.pend={t:now+dist*1.0+rnd()*200,a:sg*amp,b:-sg*amp*(0.5+rnd()*0.9)}; });
-  if(!swayRun){ swayRun=true; swayLast=performance.now(); requestAnimationFrame(swayLoop); } }
-function swayLoop(){ const now=performance.now(), dt=Math.min(2.5,(now-swayLast)/16.7); swayLast=now; let live=false;
-  SWAYNODES().forEach(d=>{ if(d.sk==null) return;
-    if(d.pend&&now>=d.pend.t){ d.vx+=d.pend.ax*0.17; d.vy+=d.pend.ay*0.17; d.vz+=d.pend.az*0.17; d.pend=null; }
-    if(d.pend){ live=true; }
-    d.vx+=(-d.sk*d.ox-d.sc*d.vx)*dt; d.vy+=(-d.sk*d.oy-d.sc*d.vy)*dt; d.vz+=(-d.sk*d.oz-d.sc*d.vz)*dt;
-    d.ox+=d.vx*dt; d.oy+=d.vy*dt; d.oz+=d.vz*dt;
-    if(Math.abs(d.ox)+Math.abs(d.oy)+Math.abs(d.oz)+Math.abs(d.vx)+Math.abs(d.vy)+Math.abs(d.vz)>0.04) live=true; else { d.ox=d.oy=d.oz=d.vx=d.vy=d.vz=0; } });
-  SWAYLINKS().forEach(l=>{ if(l.sk==null) return;
-    if(l.pend&&now>=l.pend.t){ l.lva+=l.pend.a*0.1; l.lvb+=l.pend.b*0.1; l.pend=null; }
-    if(l.pend) live=true;
-    l.lva+=(-l.sk*l.la-l.sc*l.lva)*dt; l.lvb+=(-l.sk2*l.lb-l.sc2*l.lvb)*dt; l.la+=l.lva*dt; l.lb+=l.lvb*dt;
-    if(Math.abs(l.la)+Math.abs(l.lb)+Math.abs(l.lva)+Math.abs(l.lvb)>0.04) live=true; else { l.la=l.lb=l.lva=l.lvb=0; } });
-  if(REDRAW) REDRAW();
-  if(live) requestAnimationFrame(swayLoop); else swayRun=false; }
-window.addEventListener('pointerup',e=>{ if(orbMoved>5) return; if(e.target&&e.target.closest&&e.target.closest('#map')){ const x=e.clientX,y=e.clientY; setTimeout(()=>swayKick(x,y,1),90); } }); // after the tap has landed, so circles never slide away from under a finger
-window.addEventListener('pointermove',e=>{ if(!PTR.has(e.pointerId)) return; if(!e.target||!e.target.closest||!e.target.closest('#map')) return; const now=performance.now(); if(now-swayThrottle<70) return; swayThrottle=now; swayKick(e.clientX,e.clientY,0.55); });
-const zfilter=()=>false;
-function spinLoop(){ if(!SPIN||!REDRAW){ spinRunning=false; return; } YAW+=0.001; REDRAW(); if(performance.now()-spinStart>9000){ SPIN=false; spinRunning=false; return; } requestAnimationFrame(spinLoop); }
-function startSpin(){ if(REDUCE){ SPIN=false; return; } SPIN=true; spinStart=performance.now(); if(!spinRunning){ spinRunning=true; requestAnimationFrame(spinLoop); } }
-// one finger or mouse drag turns the scene; two fingers pinch to fly through it and slide; wheel and W/S fly; arrows turn
-const PTR=new Map(); let PREV=null, PANBY=()=>{};
-const clampD=v=>Math.max(-2600,Math.min(2300,v)), clampP=v=>Math.max(-1.25,Math.min(1.25,v));
-function bindOrbit(svgSel){
-  svgSel.on('pointerdown.orbit',e=>{ if(e.target.closest&&e.target.closest('g[tabindex]')) return; PTR.set(e.pointerId,{x:e.clientX,y:e.clientY}); orbMoved=0; SPIN=false; PREV=null; })
-    .on('wheel.dolly',e=>{ e.preventDefault(); SPIN=false; DOLLY=clampD(DOLLY-e.deltaY*(e.ctrlKey?6:1.6)); REDRAW&&REDRAW(); },{passive:false});
-}
-window.addEventListener('pointermove',e=>{ if(!PTR.has(e.pointerId)||!REDRAW) return; const p=PTR.get(e.pointerId), dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY; orbMoved+=Math.abs(dx)+Math.abs(dy);
-  if(PTR.size>=2){ const a=[...PTR.values()], d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y), mx=(a[0].x+a[1].x)/2, my=(a[0].y+a[1].y)/2;
-    if(PREV){ DOLLY=clampD(DOLLY+(d-PREV.d)*5); PANBY(mx-PREV.mx,my-PREV.my); } PREV={d,mx,my}; REDRAW(); return; }
-  PREV=null;
-  if(e.shiftKey||e.buttons===4||e.buttons===2) PANBY(dx,dy); else { YAW+=dx*0.006; PITCH=clampP(PITCH+dy*0.006); }
-  REDRAW(); });
-['pointerup','pointercancel'].forEach(t=>window.addEventListener(t,e=>{ PTR.delete(e.pointerId); PREV=null; }));
-window.addEventListener('keydown',e=>{ if(!REDRAW||e.altKey||e.ctrlKey||e.metaKey) return; const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return; const k=e.key; let used=true;
-  if(k==='ArrowLeft') YAW-=0.07; else if(k==='ArrowRight') YAW+=0.07; else if(k==='ArrowUp') PITCH=clampP(PITCH-0.06); else if(k==='ArrowDown') PITCH=clampP(PITCH+0.06);
-  else if(k==='w'||k==='W') DOLLY=clampD(DOLLY+150); else if(k==='s'||k==='S') DOLLY=clampD(DOLLY-150); else used=false;
-  if(used){ e.preventDefault(); SPIN=false; REDRAW(); } });
-
-const defs=svg.append('defs');
-const f=defs.append('filter').attr('id','bloom').attr('x','-20%').attr('y','-20%').attr('width','140%').attr('height','140%');
-f.append('feGaussianBlur').attr('in','SourceGraphic').attr('stdDeviation',1.1).attr('result','b');
-f.append('feMerge').selectAll('feMergeNode').data(['b','SourceGraphic']).join('feMergeNode').attr('in',d=>d);
-const globeG=svg.append('g'); drawGlobe(globeG);
-const lineG=svg.append('g');
-const g=svg.append('g').attr('filter','url(#bloom)');
-let AR=1; // horizontal stretch relative to vertical, so the drawing fills any window shape like a stretched sheet
-const zoom=d3.zoom().scaleExtent([.05,40]).filter(zfilter).on('zoom',e=>{ const t=`translate(${e.transform.x},${e.transform.y}) scale(${e.transform.k*AR},${e.transform.k})`; g.attr('transform',t); globeG.attr('transform',t); lineG.attr('transform',t); if(typeof nodeSel!=='undefined'&&nodeSel) fixLabels(); });
-function setAR(a){ AR=a; window.__AR=a; fixLabels(); }
-function fixLabels(){ const k=d3.zoomTransform(svg.node()).k||1, s=Math.max(.5,Math.min(8,15/(21*k))); /* the atlas's map names: 15px at every zoom */ nodeSel.select('text.lbl').attr('transform',`scale(${s/AR},${s})`); nodeSel.select('circle.hit').attr('r',d=>Math.max(rad(d)*1.15,16/(k*(d.s||1)))); } // keep type undistorted
-svg.call(zoom);
-PANBY=(dx,dy)=>{ const k=d3.zoomTransform(svg.node()).k; svg.call(zoom.translateBy,dx/k,dy/k); };
+const vp=svg.append('g');
+const lineG=vp.append('g').attr('class','ties');
+const dotG=vp.append('g').attr('class','marks');
+const nameG=svg.append('g').attr('class','names');
+let K=1, SEL=null, HOV=null, NEAR=null;
+const DOTR=n=>n.id==='moma'?9:({4:7,3:5.5,2:4.5,1:3.5})[n.tier];
+const zoom=d3.zoom().scaleExtent([.15,14]).on('zoom',e=>{ vp.attr('transform',e.transform); K=e.transform.k; scaleMarks(); placeNames(); });
+svg.call(zoom).on('dblclick.zoom',null);
 
 // a deterministic pseudo-random so layouts are stable
 let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; };
 
-// edges: thin, smooth flowing curves, like contour lines
-const BEAD=4, GAP=11.5;
-const linkSel=lineG.selectAll('path').data(links).join('path').style('fill','var(--ink)').attr('stroke','none')
-  .attr('opacity',d=>.9);
-linkSel.each(function(d){
-  d.hist=byId[d.source].cats.includes('hist')||byId[d.target].cats.includes('hist');
-  const r=rnd();
-  d.kind=r<0.18?'line':(r<0.82?'arc':'s');           // mostly straight, some gentle arcs, a few S-curves
-  d.side=rnd()<0.5?1:-1;
-  d.bend=d.kind==='line'?0.012*rnd():0.12+rnd()*0.22; d.bend2=0.08+rnd()*0.16;
-  d.pk=0.2+rnd()*0.6;                                 // where the "pressure" peaks along the stroke
-  d.W=(d.hist?1.2:1.6)+rnd()*2.0;                     // thin hairlines with a heavier stroke here and there
-  if(rnd()<0.12) d.W*=1.9;
-  d.gap=rnd()<0.14?(0.4+rnd()*0.3):0;
-  d.dbl=rnd()<0.3?(d.side*(3+rnd()*5)):0;             // occasional fine parallel companion line
-});
-// hairline with uneven pressure, pointed at both ends
-function blade(pts,W,pk){
-  const n=pts.length; if(n<3) return '';
-  const L=[],R=[]; const k=Math.log(0.5)/Math.log(pk);
-  for(let i=0;i<n;i++){
-    const p=pts[Math.max(0,i-1)], q=pts[Math.min(n-1,i+1)];
-    let tx=q[0]-p[0], ty=q[1]-p[1]; const m=Math.hypot(tx,ty)||1; tx/=m; ty/=m;
-    const t=i/(n-1), tt=Math.pow(t,k), w=W*Math.pow(Math.sin(Math.PI*tt),0.45)/2;
-    L.push([pts[i][0]-ty*w,pts[i][1]+tx*w]); R.push([pts[i][0]+ty*w,pts[i][1]-tx*w]);
-  }
-  return 'M'+L.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'L'+R.reverse().map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';
-}
-function flow(d){ const W0=d.W*(((d.source.s||1)+(d.target.s||1))/2);
-  const sx=d.source.px, sy=d.source.py, tx=d.target.px, ty=d.target.py;
-  const dx=tx-sx, dy=ty-sy, L=Math.hypot(dx,dy)||1, px=-dy/L*d.side, py=dx/L*d.side;
-  const o1=L*d.bend+(d.la||0), o2=(d.kind==='s'?-1:1)*L*(d.kind==='line'?d.bend:d.bend2)+(d.lb||0);
-  const c1=[sx+dx*0.3+px*o1, sy+dy*0.3+py*o1], c2=[sx+dx*0.7+px*o2, sy+dy*0.7+py*o2];
-  const trimR=n=>rad(n)*0.4*(n.s||1), rs=trimR(d.source), rt=trimR(d.target); const pts=[]; const N=48;
-  for(let i=0;i<=N;i++){ const t=i/N, u=1-t;
-    const x=u*u*u*sx+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*tx, y=u*u*u*sy+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*ty;
-    if(Math.hypot(x-sx,y-sy)>rs && Math.hypot(x-tx,y-ty)>rt) pts.push([x,y]); }
-  if(pts.length<4) return '';
-  let out;
-  if(!d.gap) out=blade(pts,W0,d.pk);
-  else { const k=Math.floor(pts.length*d.gap), g=Math.max(1,Math.floor(pts.length*0.06)); out=blade(pts.slice(0,k),W0,d.pk)+blade(pts.slice(k+g),W0,d.pk); }
-  if(d.dbl){ const a=Math.floor(pts.length*0.06), b=Math.floor(pts.length*0.92), nx=-dy/L, ny=dx/L;
-    out+=blade(pts.slice(a,b).map(p=>[p[0]+nx*d.dbl,p[1]+ny*d.dbl]),Math.max(0.8,W0*0.4),0.5); }
-  return out;
-}
-// nodes: sunflower clusters of beads
-function blob(n){
-  const r=rad(n); const pts=[]; const phi=Math.PI*(3-Math.sqrt(5));
-  const count=n.id==='moma'?420:({4:70,3:40,2:22,1:12})[n.tier];
-  for(let i=0;i<count;i++){
-    const t=i/count, rr=Math.sqrt(t)*r*(0.92+rnd()*0.16), a=i*phi+rnd()*0.3;
-    pts.push([Math.cos(a)*rr,Math.sin(a)*rr, BEAD*(0.8+rnd()*0.7)]);
-  }
-  // halo of larger scattered beads around the big ones
-  if(n.tier>=3){ const extra=n.id==='moma'?90:n.tier===4?24:12; for(let i=0;i<extra;i++){ const a=rnd()*Math.PI*2, rr=r*(1.05+rnd()*0.55); pts.push([Math.cos(a)*rr,Math.sin(a)*rr,BEAD*(0.9+rnd()*1.6)]); } }
-  // radiating spokes for MoMA, like the burst in the reference
-  if(n.id==='moma'){ for(let k=0;k<28;k++){ const a=k/28*Math.PI*2+rnd()*0.08; for(let s=r*1.3;s<r*2.6;s+=GAP*0.9){ pts.push([Math.cos(a)*s,Math.sin(a)*s,BEAD*0.9]); } } }
-  return pts;
-}
-const nodeSel=g.append('g').selectAll('g').data(N).join('g').attr('cursor','pointer');
-nodeSel.attr('tabindex',0).attr('role','button').attr('aria-label',d=>d.label);
-nodeSel.append('title').text(d=>d.label+(d.money?' · '+d.money:'')+(d.role?' · '+d.role:''));
-// ink stroke with per-point width
-const defsSel=svg.select('defs');
-Object.keys(CAT).forEach(c=>{ const lg=defsSel.append('linearGradient').attr('id','cg_'+c).attr('x1',0).attr('y1',0).attr('x2',1).attr('y2',1);
-  lg.append('stop').attr('offset',0).style('stop-color',CAT[c].c1); lg.append('stop').attr('offset',1).style('stop-color',CAT[c].c2); });
-{ const mg=defsSel.append('linearGradient').attr('id','momaGrad').attr('gradientUnits','userSpaceOnUse').attr('x1',0).attr('y1',60).attr('x2',0).attr('y2',-215);
-  [0,1].forEach(o=>mg.append('stop').attr('offset',o).style('stop-color','var(--ink)')); }
-function inkPath(pts,wfn){
-  const n=pts.length; if(n<3) return '';
-  const L=[],R=[];
-  for(let i=0;i<n;i++){
-    const p=pts[Math.max(0,i-1)], q=pts[Math.min(n-1,i+1)];
-    let tx=q[0]-p[0], ty=q[1]-p[1]; const m=Math.hypot(tx,ty)||1; tx/=m; ty/=m;
-    const w=wfn(i/(n-1))/2;
-    L.push([pts[i][0]-ty*w,pts[i][1]+tx*w]); R.push([pts[i][0]+ty*w,pts[i][1]-tx*w]);
-  }
-  return 'M'+L.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'L'+R.reverse().map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';
-}
-// a circle drawn in one pass: starts thin, swells, overshoots its start and drifts slightly off
-function loop(r,W){
-  const a0=rnd()*6.28, turns=1.04+rnd()*0.09, drift=(rnd()-0.5)*0.13, p1=rnd()*6.28, p2=rnd()*6.28, N=80, pts=[];
-  for(let i=0;i<=N;i++){ const t=i/N, th=a0+t*turns*Math.PI*2, rr=r*(1+drift*(t-0.5)+0.012*Math.sin(2*th+p1)+0.008*Math.sin(3*th+p2));
-    pts.push([Math.cos(th)*rr,Math.sin(th)*rr]); }
-  return inkPath(pts,t=>W*(0.12+0.88*Math.pow(Math.sin(Math.PI*Math.pow(t,0.8)),0.6)));
-}
-// faint partial second pass
-function trace(r){
-  const a0=rnd()*6.28, span=(0.25+rnd()*0.4)*Math.PI*2, rr0=r*(0.95+rnd()*0.07), pts=[];
-  for(let i=0;i<=30;i++){ const th=a0+i/30*span; pts.push([Math.cos(th)*rr0,Math.sin(th)*rr0]); }
-  return inkPath(pts,t=>0.9*Math.sin(Math.PI*t));
-}
-// MoMA as a tangled hand-inked globe: long elliptical arcs crossed by many fine hair strokes, whiskers at the top
-function building(el,col){
-  const R=150, put=(pts,W,pk)=>el.append('path').attr('d',blade(pts,W,pk)).attr('fill',col);
-  const arc=(cx,cy,rx,ry,a0,a1,rot,n)=>{ const out=[]; for(let i=0;i<=n;i++){ const a=a0+(a1-a0)*i/n, x=rx*Math.cos(a), y=ry*Math.sin(a); out.push([cx+x*Math.cos(rot)-y*Math.sin(rot), cy+x*Math.sin(rot)+y*Math.cos(rot)]); } return out; };
-  const jit=()=>(rnd()-0.5)*0.06;
-  // meridians: tall ellipses of different widths
-  [1,0.86,0.66,0.4,0.16].forEach(k=>{ put(arc(0,0,R*k*(0.98+rnd()*0.04),R*1.12,0.1+jit(),Math.PI*2-0.1+jit(),jit(),70),3.4+rnd()*1.4,0.5); });
-  // parallels: curved bands bowing downward, drawn heavier
-  [-0.62,-0.4,-0.18,0,0.2,0.42,0.66].forEach(f=>{ const y=f*R*1.12, w=R*Math.sqrt(Math.max(0.02,1-f*f))*1.02, bow=R*(0.1+0.07*Math.abs(f));
-    const pts=[]; for(let i=0;i<=40;i++){ const t=i/40*2-1; pts.push([t*w, y+bow*(1-t*t)*(f<0?0.5:1)+(rnd()-0.5)*1.6]); } put(pts,2.8+rnd()*1.8,0.5); });
-  // fine hair strokes flowing mostly vertically, bunching toward the top
-  for(let i=0;i<150;i++){
-    const x0=(rnd()-0.5)*2*R*0.98, ang=(rnd()-0.5)*0.55, L=70+rnd()*190, y0=-R*1.1+rnd()*R*1.7, bend=(rnd()-0.5)*0.35, pts=[];
-    for(let k=0;k<=18;k++){ const t=k/18; pts.push([x0+Math.sin(ang)*L*t+bend*L*t*t*(1-0.2*t), y0+Math.cos(ang)*L*t]); }
-    put(pts,0.7+rnd()*1.1,0.2+rnd()*0.6);
-  }
-  // whiskers sweeping out from the top
-  for(let i=0;i<22;i++){
-    const a=-Math.PI/2+(rnd()-0.5)*2.4, L=45+rnd()*95, x0=(rnd()-0.5)*50, y0=-R*1.05+rnd()*20, bend=(rnd()-0.5)*0.5, pts=[];
-    for(let k=0;k<=14;k++){ const t=k/14, aa=a+bend*t; pts.push([x0+Math.cos(aa)*L*t, y0+Math.sin(aa)*L*t]); }
-    put(pts,0.8+rnd()*0.9,0.3);
-  }
-}
-nodeSel.each(function(d){
-  const el=d3.select(this), r=rad(d);
-  const W=d.id==='moma'?3.4:({4:2.9,3:2.5,2:2.1,1:1.7})[d.tier];
-  el.append('circle').attr('class','hit').attr('r',r*0.97).attr('fill','none').attr('pointer-events','all');
-  const col=d.id==='moma'?'var(--ink)':`url(#cg_${primary(d)})`;
-  el.append('path').attr('d',loop(r,W)).style('fill',col);
-  if(rnd()<0.6) el.append('path').attr('d',trace(r)).style('fill',col).attr('opacity',.8);
-  // extra category memberships get an inner loop in their own color
-  d.cats.filter(c=>c!==primary(d)).forEach((c,i)=>{ const rr=r-5*(i+1); if(rr>2) el.append('path').attr('d',loop(rr,Math.max(1.2,W*0.7))).style('fill',`url(#cg_${c})`); });
-});
-
-nodeSel.filter(d=>d.id!=='moma').append('text').attr('class','lbl').style('fill','var(--ink)').attr('font-size',21).attr('font-family','Atlas Serif, Times New Roman, Times, serif').attr('font-weight',400).style('stroke','var(--paper)').attr('stroke-width',4).attr('stroke-linejoin','round').attr('paint-order','stroke').attr('pointer-events','none').attr('display','none').attr('y',d=>-rad(d)-8).attr('text-anchor','middle').text(d=>{ const m=d.money&&d.money.length>26?d.money.slice(0,24)+'…':d.money; return d.label+(m?' · '+m:''); });
 const sim=d3.forceSimulation(N)
   .force('x',d3.forceX(d=>d.tx).strength(d=>d.id==='moma'?1:.35))
   .force('y',d3.forceY(d=>d.ty).strength(d=>d.id==='moma'?1:.35))
@@ -616,65 +425,100 @@ const sim=d3.forceSimulation(N)
   .alphaDecay(.04)
   .stop();
 sim.tick(220);
-N.forEach(d=>{ d.bx=d.x; d.by=d.y; }); // base radial layout, kept as the starting point for spreading
-function draw(){
-    N.forEach(d=>{ const r=rot(d.x+(d.ox||0),d.y+(d.oy||0),(d.z||0)+(d.oz||0)), sc=persp(r[2]); d.px=r[0]*sc; d.py=r[1]*sc; d.s=sc; d.dz=r[2]; d.vis=seen(r[2]); });
-    linkSel.attr('d',flow).attr('visibility',l=>(l.source.vis&&l.target.vis)?null:'hidden').attr('fill-opacity',l=>depthOp((l.source.dz+l.target.dz)/2+DOLLY));
-    links.forEach(l=>{ if(l.lg) l.lg.attr('x1',l.source.px).attr('y1',l.source.py).attr('x2',l.target.px).attr('y2',l.target.py); });
-    nodeSel.attr('transform',d=>`translate(${d.px},${d.py}) scale(${d.s})`).attr('visibility',d=>d.vis?null:'hidden').sort((a,b)=>a.dz-b.dz);
-    nodeSel.each(function(d){ d3.select(this).selectAll('path').attr('fill-opacity',depthOp(d.dz+DOLLY)); });
-    updateGuides(globeG,N);
+N.forEach(d=>{ d.bx=d.x; d.by=d.y; });
+links.forEach(l=>{ l.hist=l.source.cats.includes('hist')||l.target.cats.includes('hist'); l.bend=(rnd()<.5?-1:1)*(0.05+rnd()*0.11); });
+
+// ties: a gentle arc each, so two ties between near neighbours do not lie on one another
+const linkSel=lineG.selectAll('path').data(links).join('path').attr('class',l=>l.hist?'hist':null);
+function arcPath(l){ const sx=l.source.x, sy=l.source.y, tx=l.target.x, ty=l.target.y, dx=tx-sx, dy=ty-sy;
+  const cx=(sx+tx)/2-dy*l.bend, cy=(sy+ty)/2+dx*l.bend;
+  return `M${sx.toFixed(1)},${sy.toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`; }
+
+// marks
+const nodeSel=dotG.selectAll('g').data(N).join('g').attr('cursor','pointer');
+nodeSel.attr('tabindex',0).attr('role','button').attr('aria-label',d=>d.label);
+nodeSel.append('title').text(d=>d.label+(d.money?' · '+d.money:'')+(d.role?' · '+d.role:''));
+nodeSel.append('circle').attr('class','hit');
+nodeSel.append('circle').attr('class','ring').attr('display','none');
+nodeSel.append('circle').attr('class','dot').style('fill',d=>colOf(d));
+function scaleMarks(){
+  nodeSel.select('.dot').attr('r',d=>DOTR(d)/K);
+  nodeSel.select('.ring').attr('r',d=>(DOTR(d)+3)/K);
+  nodeSel.select('.hit').attr('r',d=>Math.max(DOTR(d)+5,13)/K);
 }
-draw(); sim.on('tick',draw);
-links.forEach((l,i)=>{ const flat=l.source.id==='moma'?colOf(l.target):colOf(l.source), ip=()=>flat;
-  const lg=defsSel.append('linearGradient').attr('id','lg'+i).attr('gradientUnits','userSpaceOnUse');
-  for(let k=0;k<=6;k++) lg.append('stop').attr('offset',k/6).style('stop-color',ip(k/6));
-  l.lg=lg; });
-linkSel.style('fill',(d,i)=>`url(#lg${i})`);
-draw();
-nodeSel.call(d3.drag().clickDistance(8).subject(d=>({x:d.px,y:d.py})).on('start',(e,d)=>{ d.__moved=false; }).on('drag',(e,d)=>{ if(!d.__moved){ if(Math.hypot(e.x-e.subject.x,e.y-e.subject.y)<8/(d3.zoomTransform(svg.node()).k||1)) return; d.__moved=true; if(!e.active) sim.alphaTarget(.2).restart(); d.fx=d.x; d.fy=d.y; } const q=ginv(e.x,e.y,d); d.fx=q[0]; d.fy=q[1]; }).on('end',(e,d)=>{ if(!d.__moved) return; d.__moved=false; if(!e.active) sim.alphaTarget(0); if(d.id!=='moma'){ d.fx=null; d.fy=null; } }));
-let anim=null;
-function applyView(t){ setAR(t.ar); svg.call(zoom.transform,d3.zoomIdentity.translate(t.x,t.y).scale(t.k)); }
-// fit the drawing to the canvas, stretching x and y independently; animate=true eases there instead of snapping
-function fit(animate){ const w=svg.node().clientWidth,h=svg.node().clientHeight; if(!w||!h) return; let bx=null; try{ bx=g.node().getBBox(); }catch(err){}
-  let target;
-  if(!bx||!(bx.width>0)||!(bx.height>0)){ target={x:w/2,y:h/2,k:Math.min(w/1700,h/1450),ar:1}; }
-  else { const topPad=(()=>{ const c=document.getElementById('ttl'); return c?c.offsetHeight+4:0; })(), hh=Math.max(120,h-topPad), pad=6, sx=(w-2*pad)/bx.width, sy=(hh-2*pad)/bx.height, cx=bx.x+bx.width/2, cy=bx.y+bx.height/2;
-    const ar=(w<700?1:Math.max(.6,Math.min(2.2,sx/sy))), k=Math.min(sy,sx/ar); target={x:w/2-cx*k*ar,y:topPad+hh/2-cy*k,k,ar}; }
-  cancelAnimationFrame(anim);
-  if(!animate){ applyView(target); return; }
-  const cur=d3.zoomTransform(svg.node()), from={x:cur.x,y:cur.y,k:cur.k,ar:AR}, t0=performance.now(), dur=800;
-  const step=now=>{ const u=Math.min(1,(now-t0)/dur), e=d3.easeCubicInOut(u);
-    applyView({x:from.x+(target.x-from.x)*e, y:from.y+(target.y-from.y)*e, k:from.k*Math.pow(target.k/from.k,e), ar:from.ar+(target.ar-from.ar)*e});
-    if(u<1) anim=requestAnimationFrame(step); };
-  anim=requestAnimationFrame(step); }
+
+// names, in screen space so they keep their 15px
+const nameSel=nameG.selectAll('text').data(N).join('text').attr('dominant-baseline','central').text(d=>d.label);
+const NAME_H=17, NAME_GAP=4;
+function placeNames(){
+  const sv=svg.node(), W=sv.clientWidth, H=sv.clientHeight; if(!W||!H) return;
+  const t=d3.zoomTransform(sv), ttl=document.getElementById('ttl'), top=ttl?ttl.offsetHeight:0;
+  nameSel.each(function(d){ if(!d.tw){ this.setAttribute('display','inline'); d.tw=this.getComputedTextLength()||d.label.length*7; } });
+  const shown=[]; nodeSel.each(function(d){ if(this.style.display!=='none') shown.push(d); });
+  const S=d=>[t.applyX(d.x),t.applyY(d.y)];
+  const marks=shown.filter(d=>!NEAR||NEAR.has(d.id)).map(d=>{ const [x,y]=S(d), r=DOTR(d)+2; return {x:x-r,y:y-r,w:2*r,h:2*r,id:d.id}; });
+  const over=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  const placed=[];
+  const clash=b=>b.x<4||b.y<top||b.x+b.w>W-4||b.y+b.h>H-4||placed.some(p=>over(b,p))||marks.some(m=>m.id!==b.id&&over(b,m));
+  const pri=d=>SEL&&d.id===SEL.id?0:HOV&&d.id===HOV.id?1:NEAR&&NEAR.has(d.id)?2:d.id==='moma'?3:10-d.tier;
+  const order=shown.filter(d=>!NEAR||NEAR.has(d.id)||(HOV&&d.id===HOV.id)).sort((a,b)=>pri(a)-pri(b));
+  const pos=new Map();
+  order.forEach(d=>{ const [x,y]=S(d), r=DOTR(d), w=d.tw, h=NAME_H;
+    const c=[[x+r+NAME_GAP,y-h/2,'start'],[x-r-NAME_GAP-w,y-h/2,'end'],[x-w/2,y-r-NAME_GAP-h,'middle'],[x-w/2,y+r+NAME_GAP,'middle']];
+    for(const [bx,by,a] of c){ const b={x:bx,y:by,w,h,id:d.id}; if(!clash(b)){ placed.push(b); pos.set(d.id,[bx,by,a]); return; } }
+    if(pri(d)<=1||(d.id==='moma'&&!NEAR)){ const [bx,by,a]=c[0]; placed.push({x:bx,y:by,w,h,id:d.id}); pos.set(d.id,[bx,by,a]); } });
+  nameSel.attr('display',d=>pos.has(d.id)?null:'none').classed('hov',d=>!!(HOV&&d.id===HOV.id))
+    .each(function(d){ const p=pos.get(d.id); if(!p) return; const [bx,by,a]=p, x=a==='start'?bx:a==='end'?bx+d.tw:bx+d.tw/2;
+      this.setAttribute('text-anchor',a); this.setAttribute('x',x.toFixed(1)); this.setAttribute('y',(by+NAME_H/2).toFixed(1)); });
+}
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ N.forEach(d=>d.tw=0); placeNames(); });
+
+function nearOf(n){ const s=new Set([n.id]); links.forEach(l=>{ if(l.source.id===n.id) s.add(l.target.id); if(l.target.id===n.id) s.add(l.source.id); }); return s; }
+// the picked name: its ties in ink, its neighbours in full, the rest faint
+function paint(){
+  nodeSel.attr('opacity',d=>!NEAR||NEAR.has(d.id)?1:.2);
+  nodeSel.select('.ring').attr('display',d=>SEL&&d.id===SEL.id?null:'none');
+  const mine=l=>SEL&&(l.source.id===SEL.id||l.target.id===SEL.id);
+  linkSel.classed('on',l=>!!mine(l)).attr('opacity',l=>!SEL||mine(l)?1:.12);
+  linkSel.filter(l=>mine(l)).raise();
+  placeNames();
+}
+function draw(){ nodeSel.attr('transform',d=>`translate(${d.x.toFixed(1)},${d.y.toFixed(1)})`); linkSel.attr('d',arcPath); scaleMarks(); placeNames(); }
+
+// fit the drawing in the room under the title, with air at the sides for the names
+function fit(animate){ const sv=svg.node(), w=sv.clientWidth, h=sv.clientHeight; if(!w||!h) return;
+  const ns=NEAR?N.filter(d=>NEAR.has(d.id)):N;   // a pick is framed with its ties, as the atlas flies to a place
+  const ttl=document.getElementById('ttl'), top=(ttl?ttl.offsetHeight:0)+10, side=w<700?24:90, bot=16;
+  const xs=ns.map(d=>d.x), ys=ns.map(d=>d.y), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const k=Math.min(NEAR?3:Infinity,(w-2*side-(NEAR?160:0))/Math.max(1,x1-x0),(h-top-bot)/Math.max(1,y1-y0));
+  const tr=d3.zoomIdentity.translate(w/2-(x0+x1)/2*k, top+(h-top-bot)/2-(y0+y1)/2*k).scale(k);
+  (animate?svg.transition().duration(700):svg).call(zoom.transform,tr); }
 // Spread the drawing evenly over the whole canvas, in the canvas' own proportions.
 function relayout(){
   const sw=svg.node().clientWidth, sh=svg.node().clientHeight; if(!sw||!sh) return;
-  const narrow=svg.node().clientWidth<700, H=1500, W=H*(narrow?Math.max(.55,Math.min(1,svg.node().clientWidth/Math.max(1,svg.node().clientHeight))):1.6), mx=90, ns=N.filter(d=>d.id!=='moma'), n=ns.length;
+  const H=1500, W=H*Math.max(.55,Math.min(2.2,sw/Math.max(1,sh))), mx=90, ns=N.filter(d=>d.id!=='moma'), n=ns.length;
   const ax=Math.max(...ns.map(d=>Math.abs(d.bx)))||1, ay=Math.max(...ns.map(d=>Math.abs(d.by)))||1;
-  [...ns].sort((a,b)=>a.bx-b.bx).forEach((d,i)=>d.ex=((i+.5)/n-.5)*(W-2*mx));   // even spread along x
-  [...ns].sort((a,b)=>a.by-b.by).forEach((d,i)=>d.ey=((i+.5)/n-.5)*(H-2*mx));   // even spread along y
+  [...ns].sort((a,b)=>a.bx-b.bx).forEach((d,i)=>d.ex=((i+.5)/n-.5)*(W-2*mx));
+  [...ns].sort((a,b)=>a.by-b.by).forEach((d,i)=>d.ey=((i+.5)/n-.5)*(H-2*mx));
   ns.forEach(d=>{ d.tx=0.25*d.bx/ax*(W-2*mx)/2+0.75*d.ex; d.ty=0.25*d.by/ay*(H-2*mx)/2+0.75*d.ey; d.x=d.tx; d.y=d.ty; });
   const m=byId['moma']; m.tx=m.ty=m.x=m.y=0;
-  sim.force('x').x(d=>d.tx); sim.force('y').y(d=>d.ty);   // d3 caches force targets, so re-register them
+  sim.force('x').x(d=>d.tx); sim.force('y').y(d=>d.ty);
   sim.force('charge',d3.forceManyBody().strength(-30))
      .force('collide',d3.forceCollide(d=>d.id==='moma'?rad(d)+40:rad(d)+34).iterations(3))
      .force('link').distance(400).strength(d=>(d.target.id==='moma'||d.source.id==='moma')?0:0.008);
   sim.alpha(1).tick(240);
   ns.forEach(d=>{ d.x=Math.max(-W/2+mx/2,Math.min(W/2-mx/2,d.x)); d.y=Math.max(-H/2+mx/2,Math.min(H/2-mx/2,d.y)); });
-  const PL={gov:-320,pharma:-130,right:130,hist:330,epstein:520,protest:600,other:240}; ns.forEach(d=>{ d.z=(PL[primary(d)]||0)+(rnd()-0.5)*380+(d.tier-2)*70; }); byId['moma'].z=0;
   draw(); fit();
 }
 let lastNarrow=svg.node().clientWidth<700;
-relayout(); let resizing=false; // follow the window continuously while it is being resized: the stretch changes smoothly with it
+relayout();
+let resizing=false;
 if(!window.__ro&&window.ResizeObserver){ window.__ro=true; new ResizeObserver(()=>window.dispatchEvent(new Event('resize'))).observe(document.querySelector('#map')); }
 window.addEventListener('resize',()=>{ if(resizing) return; resizing=true; requestAnimationFrame(()=>{ resizing=false; const nw=svg.node().clientWidth<700; if(nw!==lastNarrow){ lastNarrow=nw; relayout(); } else fit(); }); });
 
-
 document.getElementById('zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.3);
 document.getElementById('zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.3);
-document.getElementById('zfit').onclick=()=>{ select(null); DOLLY=0; REDRAW&&REDRAW(); fit(true); };
+document.getElementById('zfit').onclick=()=>{ select(null); fit(true); };
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function host(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
 // ---------- top bars ----------
@@ -687,7 +531,7 @@ themeB.onclick=()=>{ const t=document.documentElement.getAttribute('data-theme')
 // ---------- category pills (filters) ----------
 const on={gov:true,pharma:true,right:true,hist:true,epstein:true,protest:true,other:true};
 function visible(n){ if(n.id==='moma') return true; return n.cats.some(c=>on[c]); }
-function applyFilter(){ nodeSel.style('display',d=>visible(d)?null:'none'); linkSel.style('display',d=>visible(d.source)&&visible(d.target)?null:'none'); }
+function applyFilter(){ nodeSel.style('display',d=>visible(d)?null:'none'); linkSel.style('display',d=>visible(d.source)&&visible(d.target)?null:'none'); placeNames(); }
 const catsEl=document.getElementById('cats');
 function renderCats(){
   catsEl.innerHTML=['gov','pharma','right','hist','epstein','protest','other'].map(c=>{ return `<button class="pill${on[c]?' on':''}" style="--code:${CAT[c].color}" data-cat="${c}" aria-pressed="${on[c]}">${CAT[c].label}</button>`; }).join('');
@@ -707,10 +551,8 @@ function intro(){
 }
 function select(n){
   selected=n;
-  if(!n){ nodeSel.attr('opacity',1); linkSel.attr('opacity',d=>d.hist?.55:.9); nodeSel.select('text.lbl').attr('display','none'); intro(); return; }
-  const near=new Set([n.id]); links.forEach(l=>{ if(l.source.id===n.id) near.add(l.target.id); if(l.target.id===n.id) near.add(l.source.id); });
-  nodeSel.attr('opacity',d=>near.has(d.id)?1:.5); linkSel.attr('opacity',l=>(l.source.id===n.id||l.target.id===n.id)?1:.22);
-  nodeSel.select('text.lbl').attr('display',d=>near.has(d.id)?null:'none');
+  SEL=n; NEAR=n?nearOf(n):null; paint(); if(n) requestAnimationFrame(()=>fit(true));
+  if(!n){ intro(); return; }
   const cats=n.cats.map(c=>`<span class="cat" style="--code:${CAT[c].color}">${CAT[c].label}</span>`).join(', ');
   const my=links.filter(l=>l.source.id===n.id||l.target.id===n.id);
   const conns=my.map(l=>{ const o=l.source.id===n.id?l.target:l.source; return `<span class="e"><button class="pill sm" style="--code:${colOf(o)}" data-go="${o.id}">${esc(o.label)}</button> ${esc(l.label)}</span>`; }).join('');
@@ -755,11 +597,11 @@ function showView(v){
 }
 showView('map');
 try{ const v=localStorage.getItem('moma-view'); if(v==='dir'||v==='cia') showView(v); }catch(e){}
-nodeSel.on('mouseenter',(e,d)=>{ if(!window.matchMedia||!matchMedia('(hover: hover)').matches) return; d3.select(e.currentTarget).select('text.lbl').attr('display',null); swayKick(e.clientX,e.clientY,0.4); })
-  .on('mouseleave',(e,d)=>{ const keep=selected&&(d.id===selected.id||links.some(l=>(l.source.id===selected.id&&l.target.id===d.id)||(l.target.id===selected.id&&l.source.id===d.id))); d3.select(e.currentTarget).select('text.lbl').attr('display',keep?null:'none'); })
-  .on('click',(e,d)=>{ e.stopPropagation(); const n=nearestNode(e.clientX,e.clientY,28)||d; select(selected&&selected.id===n.id?null:n); }).on('keydown',(e,d)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(d); } });
-svg.on('click',(e)=>{ if(orbMoved>5){ orbMoved=0; return; } const n=nearestNode(e.clientX,e.clientY,28); if(n){ select(selected&&selected.id===n.id?null:n); return; } select(null); });
-bindOrbit(svg); REDRAW=draw; SWAYNODES=()=>N; SWAYLINKS=()=>links; startSpin();
+nodeSel.on('mouseenter',(e,d)=>{ HOV=d; placeNames(); })
+  .on('mouseleave',(e,d)=>{ if(HOV===d){ HOV=null; placeNames(); } })
+  .on('click',(e,d)=>{ e.stopPropagation(); select(selected&&selected.id===d.id?null:d); })
+  .on('keydown',(e,d)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(d); } });
+svg.on('click',()=>select(null));
 setOpen(false); intro();
 </script>
 </body>
