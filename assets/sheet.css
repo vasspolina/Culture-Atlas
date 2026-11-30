@@ -42,7 +42,7 @@
   /* The bars and bands are lime #e2f86c and the pale stone is grey #cfcfba, both sampled from the three swatches the user
      sent (11 Nov 2026: "use these colors for atlas instead of beige": lime, white, grey). Supersedes the sand #e3d198. */
   --sh-paper:#fff; --sh-ink:#000; --sh-stone:#e2f86c; --sh-stone-2:#cfcfba; --sh-rule:#787878;
-  /* What the pointer is on turns blue: the blue of the star on the "mesmarize" poster, sampled from the picture the user
+  /* What the pointer is on turns blue: a blue sampled from a picture the user
      sent (10 Nov 2026: "make hover this blue color"). Pale stone, --sh-stone-2, stays for
      the selection and the scrollbar. */
   --sh-hover:#59a0f1;
@@ -983,7 +983,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #shTagline .pt-label{font-size:11px!important;line-height:1!important;font-style:italic!important;margin:0!important;white-space:nowrap!important}
 }
 
-/* ---- the map's top right after the "mesmarize" poster (user, 10 Nov 2026: "need to look like this") ----
+/* ---- the map's top right, set as a poster's corner (user, 10 Nov 2026) ----
    Its proportions in Times, the block 0.7 of the poster's size: the first line 24px with its joining word at 14px and
    its figure at 13px; the paragraph 15 on 19, its first line stepped in from the right by a sixth of the block; "with"
    13px italic; the names 34px set on a 31px line, each with its tag 10px italic at its top left. Underlines thin and low,
@@ -1457,7 +1457,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 }
 
 @layer sheet{
-/* ---- The reports' meta line in dark violet (user, 13 Nov 2026: "color in dark violet like from displaay fonts web", on
+/* ---- The reports' meta line in dark violet (user, 13 Nov 2026: "color in dark violet", on
    "7 weeks ago, Trafó House of Contemporary Arts"). #4b1fb3 is 10.6:1 on the white paper; #bba4ff in dark is 8.9:1 on
    #151412. Hover still turns it --sh-hover. ---- */
 :root{--sh-violet:#4b1fb3}
@@ -1895,10 +1895,10 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
   }
 }
 
-/* ==== COLOUR ON LOAD (user, 16 Nov 2026: "make atlas top and filters change color on load pick light colors from
-   displaay.net/typefaces", "make same for dark mode with dark colors") ====
+/* ==== COLOUR ON LOAD (user, 16 Nov 2026: "make atlas top and filters change color on load pick light colors",
+   "make same for dark mode with dark colors") ====
    The head bar and the filter pills take a colour picked on each load by the script after the theme script in index.html:
-   --sh-top-l / --sh-chip-l from displaay.net's pale grounds for the light sheet, --sh-top-d / --sh-chip-d from its dark
+   --sh-top-l / --sh-chip-l from a set of pale grounds for the light sheet, --sh-top-d / --sh-chip-d from a set of dark
    grounds for the dark one. Pages without the script keep the stone bar and paper pills. The foot bar stays stone; the
    filter that is on stays the ink pill.
    On a coloured pill the colour-coded words fell to 2 to 3.5:1 (measured on every pair), so the words are in ink there (5.5:1
@@ -3022,4 +3022,39 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 @layer sheet{
   :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n):not(#sh-x){color:var(--sp,var(--ink))!important}
   :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n):not(#sh-x):hover{color:var(--sh-hover)!important}
+}
+
+/* The first screen's search for a museum, space or funder by name (assets/first-search.js; user, 30 Nov 2026). It is set
+   as the sheet sets a field: the text size, a 1px rule under it, no box; the results are a list of lines, each with its
+   kind in the small size and its place or reach after it. */
+@layer sheet{
+  .first-search{position:relative!important;display:block!important;width:100%!important;max-width:36em!important;margin:0 0 1.2em!important;text-align:left!important}
+  .first-search input{display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:.35em 0!important;border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;font-size:var(--fs-m)!important;color:var(--ink)!important;-webkit-appearance:none!important;appearance:none!important}
+  .first-search input::placeholder{color:var(--ink)!important;opacity:.55!important}
+  .first-search input:focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px!important}
+  .first-search-list{position:static!important;margin:0!important;padding:.25em 0!important;list-style:none!important;background:var(--paper,var(--bg,#fff))!important;border-bottom:1px solid var(--ink)!important;max-height:22em!important;overflow:auto!important}
+  .first-search-list[hidden]{display:none!important}
+  .first-search-opt{display:grid!important;grid-template-columns:4.5em 1fr!important;column-gap:.6em!important;padding:.35em 0!important;margin:0!important;cursor:pointer!important;font-size:var(--fs-m)!important;line-height:1.3!important;color:var(--ink)!important}
+  .first-search-opt::before{content:none!important}
+  .first-search-opt[aria-selected="true"], .first-search-opt[aria-selected="true"] *{color:var(--ink)!important;font-style:normal!important;background:none!important}
+  .first-search-opt[aria-selected="true"] .fs-label{text-decoration:underline!important;text-underline-offset:.2em!important}
+  .first-search-opt .fs-label, .first-search-opt .fs-sub, .first-search-opt .fs-kind{text-decoration:none!important;font-style:normal!important}
+  .first-search-opt .fs-kind{grid-row:1 / span 2!important;font-size:var(--fs-s,.8em)!important;opacity:.7!important;padding-top:.15em!important}
+  .first-search-opt .fs-sub{grid-column:2!important;font-size:var(--fs-s,.8em)!important;opacity:.7!important}
+  .first-search-none{margin:.4em 0 0!important;padding:0!important;text-indent:0!important;font-size:var(--fs-s,.8em)!important;color:var(--ink)!important}
+  .first-search-none:empty{display:none!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1{text-align:left!important;margin:0 0 .5em!important;max-width:none!important;width:auto!important;cursor:default!important;text-decoration:none!important}
+  .hq-panel li.is-cited > .hq-link .hq-l, #hqPanel li.is-cited > .hq-link .hq-l{text-decoration:underline!important;text-underline-offset:.2em!important}
+}
+
+/* The first screen set as one block (user, 30 Nov 2026: "typeset this"). The heading breaks into even lines, the line
+   under it keeps a reading measure and no lone last word, and the search stands a clear space above the questions: the
+   sheet's `.curator-message-wrap > div` rule zeroed its margin, so the questions sat on the search's rule. The questions
+   share one rhythm, a little under the line height, so they read as one list. */
+@layer sheet{
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x){text-wrap:balance!important;max-width:18em!important;margin:0 0 .45em!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-narration:not(#sh-x){max-width:34em!important;margin:0 0 1.1em!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-line:not(#sh-x){margin:0!important;text-wrap:pretty!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts):not(#sh-x) .starter-prompt{margin:0 0 .5em!important;line-height:1.25!important;text-wrap:pretty!important;max-width:34em!important}
 }

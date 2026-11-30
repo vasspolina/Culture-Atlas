@@ -1,5 +1,5 @@
 /* The empty chat narrates what the atlas does (user, 13 Nov 2026: "make chat at the beginning explain while typing what
-   Leaving it on the table is doing as narration"). Four sentences are typed out under the chat's title, one after another,
+   Leaving it on the table is doing as narration"). The opening line is typed out under the chat's title,
    with the suggested questions under them. The diagram that once built beside them was taken out the same day (user: "dont do
    that illustration add questions prompts underneath").
 
@@ -10,65 +10,28 @@
 (function () {
   'use strict';
 
-  // Several intros, one per load in turn (user, 30 Nov 2026: "add more text options introducing atlas main concept for
-  // intros on load"). Each says what the atlas does from a different side: the funders, the sources, the grades, the
-  // flags, the spaces with little record. The even ones carry the flyer line (user, 30 Nov 2026: "atlas can begin with
-  // something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago"; "load every
-  // second time on this text as well"), which is also in the share form's first question (assets/chat-share.js). The
-  // count is kept in localStorage; without storage the first intro is shown. Every intro ends on the same last line.
-  // The grade lines follow "How grades work" in index.html (A and B: public funding, nothing flagged; D: one flagged
-  // funder; F: two or more, or one and a protest), not "how much is documented", which the first intro said before.
-  // The undertone that a gap in the record is not a place without history, and the invitation to add to the atlas, are
-  // from 18 Nov 2026, put as plain sentences on 28 Nov 2026 ("look for sentenses slogans and make them normal").
-  var ASK = 'Ask below about a museum, a city or a funder.';
-  var FLYER = 'A record can begin with something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago.';
+  // The homepage's line under its heading, "Who funds the cultural spaces you visit?" (user, 30 Nov 2026). It took the
+  // place of six sentences on what a record holds, the grades and the Share information form. Five more lines in the same
+  // form take turns with it, one per load (user, 30 Nov 2026: "add more text options introducing atlas main concept for
+  // intros on load"), each on one side of the atlas: the funders, the flyer, the grades, the search, the spaces with little
+  // record. The flyer line is the user's (30 Nov 2026), also in the share form's first question (assets/chat-share.js).
+  // The grade line follows "How grades work" in index.html. The count is kept in localStorage; without storage the first
+  // line is shown. The last two words of each line are joined by a no-break space, as the first one was.
   var INTROS = [
-    [
-      'Leaving it on the table looks up who funds museums.',
-      'Each record names the funders it can source, from public money, companies and foundations, and links every fact to where it comes from.',
-      'Each museum has a grade from A to F for how open its funding is and whether any funder is flagged.',
-      'Some cultural spaces have little or no record online.',
-      FLYER,
-      'If you know one that is missing from the map, click Share information to tell us about it.'
-    ],
-    [
-      'Museums are paid for by governments, companies, foundations and private donors.',
-      'Leaving it on the table lists who pays for each one, as far as public sources show.',
-      'Every funder named links to the annual report, accounts or press release it comes from.',
-      'A grade from A to F shows how open a museum\u2019s funding is and whether any funder is flagged.'
-    ],
-    [
-      'Leaving it on the table maps who funds museums, and keeps the smaller spaces too: artist-run rooms, project spaces and galleries that have closed.',
-      'Many of them left almost nothing online.',
-      FLYER,
-      'If you know one, click Share information to tell us about it.'
-    ],
-    [
-      'Leaving it on the table shows where museum money comes from.',
-      'Some are flagged for the source of that money: fossil fuels, arms, tobacco, opioids, gambling, prisons or sanctions.',
-      'Each flag links to the source that shows it.',
-      'Other museums are marked clean, or unverified where the record is too thin to say.'
-    ],
-    [
-      'Leaving it on the table looks up who pays for museums and cultural spaces.',
-      'Large museums publish annual reports. Small spaces often leave only a few posts or a poster.',
-      FLYER,
-      'If you have something like that, click Share information. The editor reads every note before it goes on the atlas.'
-    ],
-    [
-      'Each museum on this map has a grade from A to F.',
-      'An A means its funders and amounts are public and none is flagged. A B means the funders are public but the amounts are not.',
-      'A D has one flagged funder, such as an oil, arms, tobacco or gambling firm. An F has two or more, or one and a protest.',
-      'Every fact links to where it comes from.'
-    ]
+    'Follow a sponsor across museums and independent spaces, see what it received in return, or add a document or memory from a place you know.',
+    'See which companies, foundations and governments pay for the museums on this map, with a source for every funder.',
+    'A record can begin with something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago.',
+    'Each museum has a grade from A to F: A and B when its funding is public and nothing is flagged, D and F when oil, arms, tobacco or gambling money is in it.',
+    'Look up a museum, a city or a funder, and see who paid for what.',
+    'Spaces that closed or left little online belong here too: add a flyer, a photo or what you remember.'
   ];
   var turn = 0;
   try {
     turn = (parseInt(localStorage.getItem('atlas-intro-n'), 10) || 0) % INTROS.length;
     localStorage.setItem('atlas-intro-n', String(turn + 1));
-    localStorage.removeItem('atlas-intro-flyer');   // the flyer-only count this replaced
+    localStorage.removeItem('atlas-intro-flyer');   // an earlier count on the branch this came from
   } catch (e) {}
-  var LINES = INTROS[turn].concat([ASK]);
+  var LINES = [INTROS[turn]];
   var CHAR_MS = 22;      // about 45 characters a second: quick enough to read along, slow enough to be seen typing
   var PAUSE_MS = 420;    // a breath between sentences
 

@@ -510,7 +510,7 @@
       const map = cityIndex();
       if (!insts.length || !map) return false;
       const cities = (g('ALL_CITIES_REGISTRY') || []).filter((c) => c && c.name && (map.get(low(c.name)) || []).length).length;
-      // The "mesmarize" poster's top right, copied (user, 10 Nov 2026: "need to look like this"): a first line of two
+      // The map's top right, set as a poster's corner (user, 10 Nov 2026): a first line of two
       // underlined phrases with a small joining word and a small figure after them ("Jeudi 2 novembre au Sample 19h-23h");
       // a short paragraph whose first line steps in from the right, ending on an underlined italic credit; a small italic
       // "with"; then three large names, each with a tiny italic tag at its top left ("Live Aja"). The atlas's name is the
