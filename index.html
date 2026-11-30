@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=961"></script>
+  <script src="assets/load-image-data.js?v=962"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -78,16 +78,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=961">
-  <link rel="stylesheet" href="assets/sheet.css?v=961">
-  <script src="assets/config.js?v=961"></script>
-  <script src="assets/analytics.js?v=961"></script>
-  <script src="assets/subtopic.js?v=961"></script>
-  <script src="assets/names.js?v=961"></script>
-  <script src="assets/grounding.js?v=961"></script>
-  <script src="assets/repeats.js?v=961"></script>
-  <script src="assets/intro-narration.js?v=961"></script>
-  <script src="assets/first-search.js?v=961"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=962">
+  <link rel="stylesheet" href="assets/sheet.css?v=962">
+  <script src="assets/config.js?v=962"></script>
+  <script src="assets/analytics.js?v=962"></script>
+  <script src="assets/subtopic.js?v=962"></script>
+  <script src="assets/names.js?v=962"></script>
+  <script src="assets/grounding.js?v=962"></script>
+  <script src="assets/repeats.js?v=962"></script>
+  <script src="assets/intro-narration.js?v=962"></script>
+  <script src="assets/first-search.js?v=962"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -152,7 +152,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=961"></script>
+  <script src="assets/load-image.js?v=962"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1183,8 +1183,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=961"></script>
-  <script src="assets/money-ids.js?v=961"></script>
+  <script src="assets/institutions.js?v=962"></script>
+  <script src="assets/money-ids.js?v=962"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11036,11 +11036,11 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v961';
+    const ATLAS_RELEASE = 'culture-atlas-v962';
     const ATLAS_SETTLE_MS = 20000;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=961').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=962').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12863,7 +12863,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         barPx = Math.max(30, Math.min(140, barPx));
 
         const hudX = 24;
-        const hudY = height - 28;
+        // The scale stands above the map's chips and their notes where they reach its corner, so "500 m" never sits on
+        // the By year note's words (user, 30 Nov 2026: "fix this").
+        let hudY = height - 28;
+        const hudChips = document.getElementById('gmdChips');
+        if (hudChips && hudChips.getClientRects().length) {
+          const cr = hudChips.getBoundingClientRect(), vr = canvas.getBoundingClientRect();
+          if (cr.height && cr.left - vr.left < hudX + 200 && cr.top - vr.top < height) hudY = Math.min(hudY, cr.top - vr.top - 16);
+        }
 
         // Scale bar line & ticks
         ctx.strokeStyle = G_LINE;
@@ -23208,26 +23215,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=961"></script>
-<script src="assets/note-aids.js?v=961" defer></script>
-<script src="assets/place-list.js?v=961" defer></script>
-<script src="assets/chat-share.js?v=961" defer></script>
-<script src="assets/note-files.js?v=961" defer></script>
-<script src="assets/funding-views.js?v=961"></script>
-<script src="assets/years.js?v=961"></script>
-<script src="assets/layers.js?v=961"></script>
-<script src="assets/critique-gallery-data.js?v=961"></script>
-<script src="assets/critique-captions.js?v=961"></script>
-<script src="assets/critique-gallery.js?v=961"></script>
-<script src="assets/hq-detail.js?v=961"></script>
-<script src="assets/influence-mode.js?v=961"></script>
-<script src="assets/bubbles.js?v=961" defer></script>
-<script src="assets/phone-maps.js?v=961"></script>
-<script src="assets/desktop-maps.js?v=961"></script>
-<script src="assets/chat-resize.js?v=961"></script>
-<script src="assets/frame-refusers.js?v=961"></script>
-<script src="assets/link-pane.js?v=961"></script>
-<script src="assets/tab-suggest.js?v=961"></script>
-<script src="assets/permalinks.js?v=961"></script>
+<script src="assets/typeset.js?v=962"></script>
+<script src="assets/note-aids.js?v=962" defer></script>
+<script src="assets/place-list.js?v=962" defer></script>
+<script src="assets/chat-share.js?v=962" defer></script>
+<script src="assets/note-files.js?v=962" defer></script>
+<script src="assets/funding-views.js?v=962"></script>
+<script src="assets/years.js?v=962"></script>
+<script src="assets/layers.js?v=962"></script>
+<script src="assets/critique-gallery-data.js?v=962"></script>
+<script src="assets/critique-captions.js?v=962"></script>
+<script src="assets/critique-gallery.js?v=962"></script>
+<script src="assets/hq-detail.js?v=962"></script>
+<script src="assets/influence-mode.js?v=962"></script>
+<script src="assets/bubbles.js?v=962" defer></script>
+<script src="assets/phone-maps.js?v=962"></script>
+<script src="assets/desktop-maps.js?v=962"></script>
+<script src="assets/chat-resize.js?v=962"></script>
+<script src="assets/frame-refusers.js?v=962"></script>
+<script src="assets/link-pane.js?v=962"></script>
+<script src="assets/tab-suggest.js?v=962"></script>
+<script src="assets/permalinks.js?v=962"></script>
 </body>
 </html>
