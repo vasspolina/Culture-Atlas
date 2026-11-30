@@ -210,7 +210,7 @@
       const tb = document.createElement('button');
       tb.type = 'button';
       tb.textContent = 'Leaving it on the table';
-      tb.title = 'Back to the world view';
+      tb.title = 'The front page';
       tb.addEventListener('click', () => { const b = $('topBrandLogoBtn'); if (b) b.click(); });
       title.appendChild(tb);
       document.body.appendChild(title);
@@ -259,7 +259,8 @@
     zoom.className = 'gmd-zoom';
     zoom.appendChild(mk('gmdZoomIn', 'Zoom in', ICON.plus, () => zoomKey('+')));
     zoom.appendChild(mk('gmdZoomOut', 'Zoom out', ICON.minus, () => zoomKey('-')));
-    ctl.appendChild(mk('gmdWorld', 'World view', ICON.globe, () => { const b = $('topBrandLogoBtn'); if (b) b.click(); }));
+    // World view resets the globe itself: the header's name now opens the front page (intro.html).
+    ctl.appendChild(mk('gmdWorld', 'World view', ICON.globe, () => { if (typeof window.resetGlobeView === 'function') window.resetGlobeView(); }));
     ctl.appendChild(zoom);
     app.appendChild(ctl);
     // The location button is the phone's (assets/phone-maps.js); here it joins the stack, over the zoom.
