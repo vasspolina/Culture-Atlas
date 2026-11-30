@@ -6,7 +6,6 @@
 <title>MoMA Influence Map</title>
 <meta name="description" content="Who funds and governs MoMA, drawn as a map of hollow circles and flowing lines.">
 <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-<script>(function(){var L=["#fefb9f","#ddf94e","#bcfff3","#ffa0ff","#f8ff58","#e8d093","#beffbd","#a2e3ff","#f3f1e6","#cfcfb8"],D=["#000455","#a2124c","#1e2ffe","#103e80","#1e4948","#1e4c0e","#412880","#793708","#564a24","#00507c"],p=function(a){return a[Math.floor(Math.random()*a.length)]},r=document.documentElement.style;r.setProperty("--top-l",p(L));r.setProperty("--top-d",p(D))})()</script>
 <style>
 /* THE SHEET (user, 30 Nov 2026: "design this map as cultural atlas"). The page takes the atlas's own look from
    assets/sheet.css: one serif (Times New Roman from the reader's machine, as "Atlas Serif"), 21 on 25, a 39 size for names,
@@ -16,7 +15,7 @@
 @font-face{font-family:"Atlas Serif";font-style:normal;font-weight:400;font-display:swap;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("LiberationSerif"),local("Tinos"),local("Tinos-Regular")}
 @font-face{font-family:"Atlas Serif";font-style:italic;font-weight:400;font-display:swap;src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic"),local("LiberationSerif-Italic"),local("Tinos Italic"),local("Tinos-Italic")}
 *{box-sizing:border-box}
-:root{--paper:#fff;--ink:#000;--soft:#5c5c5c;--rule:#787878;--hover:#59a0f1;--stone2:#cfcfba;--top:var(--top-l,#e2f86c);--hov-name:#1f5fbf;--cream:#fbf7e6;--brown:#8a5a2b;
+:root{--paper:#fff;--ink:#000;--soft:#5c5c5c;--rule:#787878;--hover:#59a0f1;--stone2:#cfcfba;--top:var(--paper);--hov-name:#1f5fbf;--cream:#fbf7e6;--brown:#8a5a2b;
   --s:21px;--lead:24.87px;--l:39.2px;--l-lh:49.28px;--chip:16.4px;--head:42px;--pad:22px;
   --serif:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif;
   /* the atlas's own colours (user, 30 Nov 2026: "use colors from cultural atlas instead"): the grade inks of sheet.css (--g2 blue,
@@ -24,7 +23,7 @@
      the halos #ab9cc9); --t-* is the name in text, the pale layer colours cut 62% toward black as the atlas does on its filters */
   --c-gov:#0000ff;--c-pharma:#007a80;--c-right:#8a322e;--c-hist:#6e6a00;--c-epstein:#d39bff;--c-protest:#ff5fa0;--c-other:#ab9cc9;
   --t-gov:#0000ff;--t-pharma:#007a80;--t-right:#8a322e;--t-hist:#6e6a00;--t-epstein:color-mix(in srgb,#d39bff 62%,#000);--t-protest:color-mix(in srgb,#ff5fa0 62%,#000);--t-other:color-mix(in srgb,#ab9cc9 62%,#000)}
-:root[data-theme="dark"]{color-scheme:dark;--hov-name:#8bbdf5;--cream:#151412;--brown:#c9a27a;--paper:#151412;--ink:#e6e1d7;--soft:#b3ada1;--top:var(--top-d,#2b2925);--stone2:#6f695d;
+:root[data-theme="dark"]{color-scheme:dark;--hov-name:#8bbdf5;--cream:#151412;--brown:#c9a27a;--paper:#151412;--ink:#e6e1d7;--soft:#b3ada1;--top:var(--paper);--stone2:#6f695d;
   --c-gov:#9466ff;--c-pharma:#b8fbff;--c-right:#ff3b1f;--c-hist:#ffff3c;--c-epstein:#d39bff;--c-protest:#ff5fa0;--c-other:#ab9cc9;
   --t-gov:#9466ff;--t-pharma:#b8fbff;--t-right:#ff3b1f;--t-hist:#ffff3c;--t-epstein:#d39bff;--t-protest:#ff5fa0;--t-other:#ab9cc9}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--s);line-height:var(--lead);font-weight:400;letter-spacing:0;font-synthesis:none;-webkit-text-size-adjust:100%}
@@ -41,8 +40,6 @@ b,strong,th,h1,h3{font-weight:400}
 .hbar{display:flex;align-items:center;gap:0 28px;height:var(--head);padding:0 var(--pad);background:var(--top);border-bottom:1px solid var(--rule);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .hbar::-webkit-scrollbar{display:none}
 .hbar .sp{flex:1}
-/* the head bar in the Shonky poster's four blocks (light sheet) */
-:root:not([data-theme="dark"]) .hbar{background:linear-gradient(90deg,#ff5a5f 0 25%,#e2f86c 25% 50%,#ff8c1a 50% 75%,#ff4fa3 75%)}
 .hbar .narrow{display:none}
 .hb{text-decoration:none}
 .hb:hover{color:var(--hover)}
@@ -65,7 +62,7 @@ b,strong,th,h1,h3{font-weight:400}
 #stage:has(#sheet:not(.closed)) #ttl{font-size:clamp(26px,3.4vw,44px);padding-top:6px}
 svg#map{display:block;width:100%;flex:1 1 auto;min-height:0;background:var(--cream);touch-action:none}
 svg#map *:focus{outline:none}
-/* the chain (four references: the bead poster, the View poster, the atlas street map, the Shonky poster) */
+/* the chain (references: the bead poster, the View poster, the atlas street map) */
 #map .ties path{fill:none;stroke:var(--ink);stroke-opacity:.16;stroke-width:1px;vector-effect:non-scaling-stroke}
 #map .ties path.hist{stroke-dasharray:3 3}
 #map .ties path.on{stroke-opacity:1}
@@ -568,7 +565,7 @@ info.addEventListener('click',e=>{ if(e.target.closest('.shut')) setOpen(false);
 // drag the bar: up for more record, down for more map; let go near the bottom and it folds, pull a folded one up and it opens
 { const bar=sheet.querySelector('.trow'); let drag=null;
   bar.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; const st=document.getElementById('stage').getBoundingClientRect();
-    drag={id:e.pointerId,y0:e.clientY,h0:sheet.classList.contains('closed')?bar.offsetHeight:sheet.offsetHeight,max:st.height-260,moved:false}; bar.setPointerCapture(e.pointerId); sheet.classList.add('dragging'); });
+    drag={id:e.pointerId,y0:e.clientY,h0:sheet.classList.contains('closed')?bar.offsetHeight:sheet.offsetHeight,max:st.height-260,moved:false}; try{ bar.setPointerCapture(e.pointerId); }catch(err){} sheet.classList.add('dragging'); });
   bar.addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return; const dy=drag.y0-e.clientY; if(Math.abs(dy)>3) drag.moved=true; if(!drag.moved) return;
     const h=Math.max(bar.offsetHeight,Math.min(drag.max,drag.h0+dy));
     if(h>bar.offsetHeight+20){ if(sheet.classList.contains('closed')) setOpen(true); sheet.style.height=h+'px'; sheet.style.maxHeight='none'; } else { sheet.style.height=''; sheet.style.maxHeight=''; setOpen(false); }
