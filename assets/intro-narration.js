@@ -22,7 +22,15 @@
   // The fourth and fifth lines (user, 18 Nov 2026; reworded as "Undocumented history" the same day, then as a full sentence on 28 Nov 2026: "look for sentenses slogans and make them normal"): the undertone that a gap in the record is not a place without history, and the
   // invitation to add to the atlas. It is the same undertone the Share information form opens with. The flyer line between
   // them (user, 30 Nov 2026: "atlas can begin with something much smaller, like a flyer kept by the person who ran a space
-  // that closed twenty years ago"), also in the form's first question (assets/chat-share.js).
+  // that closed twenty years ago"), also in the form's first question (assets/chat-share.js). It is typed on every second
+  // load (user, 30 Nov 2026: "load every second time on this text as well"): a first visit has it, the next load does not,
+  // and so on, kept in localStorage. Without storage it is always there.
+  var FLYER = 4;
+  try {
+    var flyerOff = localStorage.getItem('atlas-intro-flyer') === '0';
+    localStorage.setItem('atlas-intro-flyer', flyerOff ? '1' : '0');
+    if (flyerOff) LINES.splice(FLYER, 1);
+  } catch (e) {}
   var CHAR_MS = 22;      // about 45 characters a second: quick enough to read along, slow enough to be seen typing
   var PAUSE_MS = 420;    // a breath between sentences
 

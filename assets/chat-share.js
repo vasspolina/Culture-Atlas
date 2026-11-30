@@ -203,8 +203,9 @@
       clio(p('Is it about ' + known.name + '? If not, write the place it is about.'),
         [{ label: 'Yes, ' + known.name, act: 'place', value: known.id }].concat(OUT()));
     } else {
-      // The flyer sentence (user, 30 Nov 2026), also in the opening narration (assets/intro-narration.js).
-      clio(p('Which place is it about? It can be one the atlas is missing. A record can begin with something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago.'), OUT());
+      // The flyer sentence (user, 30 Nov 2026), also in the opening narration (assets/intro-narration.js); this form's two
+      // opening paragraphs desloped the same day (user: "deslop this text").
+      clio(p('Which place is it about? It can be one the atlas is missing, or one that closed long ago. A flyer someone kept from it is enough to start a record.'), OUT());
     }
   }
   function takePlace(text) {
@@ -557,7 +558,7 @@
     s = fresh();
     s.suggest = opts.place || '';
     setPlaceholder(true);
-    clio(p('Tell me what you know. Archives kept what someone could pay to keep; what you remember can stand beside the record. The editor reads every note before anything goes on the atlas.'));
+    clio(p('Tell me what you know about a place. You can write from memory. The editor reads every note before anything goes on the atlas.'));
     askPlace(s.suggest);
     var box = input();
     if (box && window.innerWidth >= 768) box.focus();

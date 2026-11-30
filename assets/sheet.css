@@ -3016,3 +3016,10 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root.gm-from-chat #globeViewport :is(#globeCanvas,#globeCardCanvas,#cityMapContainer,.gm-alert-mark):not(#ia1):not(#ia2){visibility:hidden!important}
 }
 }
+
+/* The suggested questions in their colours (user, 30 Nov 2026: "color prompts"), so they read apart from the typed intro
+   above them. The --sp colours are atlas.css's (light and dark); this layer's colour:inherit reset hid them. */
+@layer sheet{
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n):not(#sh-x){color:var(--sp,var(--ink))!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n):not(#sh-x):hover{color:var(--sh-hover)!important}
+}
