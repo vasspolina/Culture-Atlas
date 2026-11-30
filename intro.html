@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Leaving it on the table</title>
   <meta name="description" content="Who pays for the places where culture happens? An atlas of the money behind museums and art spaces, with one space each day and recent press reports." />
-  <link rel="stylesheet" href="assets/sheet.css?v=957">
+  <link rel="stylesheet" href="assets/sheet.css?v=958">
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
   <style>
     /* The front page, opened from the name in the atlas's header (user, 30 Nov 2026). The opening: three artists'
@@ -29,6 +29,9 @@
         gap:0 var(--sh-pad)!important;flex-wrap:wrap!important;min-height:var(--sh-head)!important;padding:0 var(--sh-pad)!important;
         background:var(--sh-stone)!important;border-bottom:1px solid var(--sh-rule)!important}
       header.top nav{display:flex!important;flex-wrap:wrap!important;gap:0 var(--sh-indent)!important}
+      /* The grey band fits the window's height (user, 30 Nov 2026: "make grey window less tall so it fits the browser"):
+         at most the window less the header and the band's own padding. */
+      :root{--ip-band:clamp(420px,min(64vw,100svh - 7rem),940px)}
       main{display:block!important;max-width:78rem!important;margin:0 auto!important;padding:var(--sh-s-lh) var(--sh-pad) calc(var(--sh-s-lh) * 3)!important}
       p{margin:0!important;text-wrap:pretty!important}
       main#main > div.welcome{display:block!important;max-width:52rem!important;margin:0 auto calc(var(--sh-s-lh) * 2)!important;padding:var(--sh-s-lh) 0 0!important;
@@ -39,10 +42,10 @@
         /* Plain grey, no dots (user, 30 Nov 2026: "take yellow out"). */
         background:var(--ip-table)!important}
       main#main > div.welcome h1.tilt{display:block!important;position:relative!important;width:100vw!important;margin:calc(-1 * var(--sh-s-lh)) 0 0 calc(50% - 50vw)!important;
-        height:clamp(500px,64vw,940px)!important;padding:0!important;font-weight:normal!important;line-height:1!important;border:0!important;overflow:hidden!important;
+        height:var(--ip-band)!important;padding:0!important;font-weight:normal!important;line-height:1!important;border:0!important;overflow:hidden!important;
         z-index:2!important;pointer-events:none!important}
       main#main > div.welcome .collage{position:absolute!important;z-index:3!important;left:calc(50% - 50vw)!important;width:100vw!important;
-        top:calc(-1 * var(--sh-s-lh))!important;height:clamp(500px,64vw,940px)!important;pointer-events:none!important}
+        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;pointer-events:none!important}
       main#main > div.welcome .collage a.cl{position:absolute!important;display:block!important;pointer-events:auto!important;line-height:0!important}
       main#main > div.welcome .collage a.cl img{display:block!important;width:100%!important;height:auto!important}
       main#main > div.welcome .collage a.cl::before{content:none!important}
@@ -95,7 +98,7 @@
       main#main .act,main#main button.act,main#main .more-row .act{color:var(--sh-hover)!important}
       main#main .act:hover,main#main button.act:hover{color:var(--sh-ink)!important}
       main#main > div.welcome .words{position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
-        top:calc(-1 * var(--sh-s-lh))!important;height:clamp(500px,64vw,940px)!important;pointer-events:none!important;overflow:hidden!important}
+        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;pointer-events:none!important;overflow:hidden!important}
       main#main > div.welcome .words .card{display:block!important;position:absolute!important;left:50%!important;top:50%!important;
         width:clamp(320px,64vw,900px)!important;aspect-ratio:1.42!important;container-type:inline-size!important;transform:translate(-50%,-50%) rotate(-27deg)!important}
       /* Dark mode (user, 30 Nov 2026: the title was hard to read there): white with a difference blend, so the words
@@ -105,8 +108,9 @@
       main#main > div.welcome .words .cw{position:absolute!important;display:block!important;white-space:nowrap!important;line-height:1!important;color:#111!important;
         font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;font-weight:700!important;letter-spacing:-.02em!important;font-size:11.5cqw!important}
       main#main > div.welcome .words .cw-v{left:13cqw!important;top:0!important;writing-mode:vertical-rl!important}
-      /* "Leaving it" a little right and up (user, 30 Nov 2026: "move this to the right and up a bit"). */
-      main#main > div.welcome .words .cw-h{left:46cqw!important;top:24%!important}
+      /* "Leaving it" a little right and up (user, 30 Nov 2026: "move this to the right and up a bit"), then a bit down
+         again ("put this a bit down"). */
+      main#main > div.welcome .words .cw-h{left:46cqw!important;top:31%!important}
       main#main > div.welcome .words .cw-h span{font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
       @media (max-width:600px){
         main#main > div.welcome .words{height:150vw!important}
@@ -150,8 +154,8 @@
       }
     }
   </style>
-  <script src="assets/config.js?v=957" defer></script>
-  <script src="assets/analytics.js?v=957" defer></script>
+  <script src="assets/config.js?v=958" defer></script>
+  <script src="assets/analytics.js?v=958" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the front page</a>
@@ -217,8 +221,11 @@
   </div>
 </main>
 
-<script src="assets/intro-page-data.js?v=957"></script>
-<script src="assets/critique-collection-data.js?v=957"></script>
+<script src="assets/intro-page-data.js?v=958"></script>
+<script src="assets/critique-collection-data.js?v=958"></script>
+<!-- Report links open beside the page, as in the atlas (user, 30 Nov 2026: "make these links open in browser like claude"). -->
+<script src="assets/frame-refusers.js?v=958"></script>
+<script src="assets/link-pane.js?v=958"></script>
 <script>
 (function () {
   const D = window.INTRO_PAGE;
