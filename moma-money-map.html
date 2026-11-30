@@ -73,7 +73,9 @@ svg#map *:focus{outline:none}
 #map .names text{font-family:var(--serif);font-size:14px;fill:var(--ink);stroke:var(--cream);stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
 #map .names text.moma{font-style:italic;font-size:20px}
 #map .notes text{font-family:var(--serif);font-size:12.5px;fill:var(--brown);stroke:var(--cream);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
-#map .words text{font-family:var(--serif);font-style:italic;font-size:46px;pointer-events:none}
+#map .words text{font-family:var(--serif);font-size:46px;letter-spacing:-.01em;pointer-events:none}
+#map .words tspan.n{fill:var(--ink)}
+#map .words text.one{fill:#ff3b1f}
 .bub{position:absolute;z-index:3;transform:translate(-50%,-100%);padding:2px 12px 3px;border-radius:7px;background:var(--ink);color:var(--cream);font-size:15px;line-height:20px;white-space:nowrap;pointer-events:none}
 .bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .bub.pick{background:var(--code);color:#fff;padding:4px 14px 5px;text-align:center}
@@ -470,11 +472,18 @@ const wordSel=wordG.selectAll('text').data(words).join('text').attr('x',w=>w.x).
 // names: the left arm's runs right-aligned on the left, the right arm's left-aligned on the right, one size, one leading,
 // in the chain's order from the top
 const SIDE={pharma:'L',gov:'L',hist:'L',right:'R',epstein:'R',protest:'R',other:'R'}, ORDER={L:['pharma','gov','hist'],R:['right','epstein','protest','other']};
+// set as a staircase of counts, after the Art Monthly 500 cover (user, 30 Nov 2026): "21 right-wing donors", the figure in
+// ink and the words in the run's colour, roman, on a tight leading, each line stepped out from the one above; the left
+// column ranged right and stepping left, the right one its mirror
+const WORD={gov:'government',pharma:'pharma & med-tech',right:'right-wing donors',hist:'historical',epstein:'Epstein ties',protest:'protests',other:'other institutions'};
+const oneMoma=wordG.append('text').attr('class','one').attr('dominant-baseline','central').text('1 museum');
+wordSel.text(null).each(function(w){ const n=beads.filter(d=>primary(d)===w.c).length; const t=d3.select(this); t.append('tspan').attr('class','n').text(n+' '); t.append('tspan').text(WORD[w.c]); });
 function spreadWords(){ let reach=0; nameSel.each(function(d){ if(Math.abs(d.nx)>.9){ const w=this.getComputedTextLength(); reach=Math.max(reach,w+DOTR(d)+6); } });
-  const size=Math.max(26,Math.min(40,Rb*.11)), lead=size*1.2, x=Rb+reach+size*.9;
+  const size=Math.max(40,Math.min(72,Rb*.17)), lead=size*.98, step=size*.85, x=Rb+reach+size*.5;
   words.forEach(w=>{ const side=SIDE[w.c], col=ORDER[side], i=col.indexOf(w.c);
-    w.size=size; w.side=side==='L'?'end':'start'; w.x=side==='L'?-x:x; w.y=-Ha*.35+(i-(col.length-1)/2)*lead; });
-  wordSel.attr('x',w=>w.x).attr('y',w=>w.y).attr('text-anchor',w=>w.side).style('font-size',w=>w.size+'px'); }
+    w.size=size; w.side=side==='L'?'end':'start'; w.x=side==='L'?-(x+i*step):x+i*step; w.y=-Ha*.35+(i-(col.length-1)/2)*lead; });
+  wordSel.attr('x',w=>w.x).attr('y',w=>w.y).attr('text-anchor',w=>w.side).style('font-size',w=>w.size+'px');
+  const nR=ORDER.R.length; oneMoma.attr('x',x+nR*step).attr('y',-Ha*.35+(nR-(nR-1)/2)*lead).attr('text-anchor','start').style('font-size',size+'px'); }
 const momaName=nameG.append('text').attr('class','moma').attr('x',0).attr('y',Rb*.3+13+16).attr('text-anchor','middle').attr('dominant-baseline','central').text('The Museum of Modern Art');
 
 // set a text outward (names) or inward (notes) from a bead, turned to read left to right
