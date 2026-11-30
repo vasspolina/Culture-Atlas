@@ -203,7 +203,8 @@
       clio(p('Is it about ' + known.name + '? If not, write the place it is about.'),
         [{ label: 'Yes, ' + known.name, act: 'place', value: known.id }].concat(OUT()));
     } else {
-      clio(p('Which place is it about? It can be one the atlas is missing.'), OUT());
+      // The flyer sentence (user, 30 Nov 2026), also in the opening narration (assets/intro-narration.js).
+      clio(p('Which place is it about? It can be one the atlas is missing. A record can begin with something much smaller, like a flyer kept by the person who ran a space that closed twenty years ago.'), OUT());
     }
   }
   function takePlace(text) {
