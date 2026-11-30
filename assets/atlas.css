@@ -7,9 +7,9 @@ h1,h2,h3,h4,p{margin:0}
 /* Culture Atlas: plain CSS, no framework. Flat colour blocks, hairlines, one grotesque family.
    Layout helpers (.flex, .hidden, .md-flex …) are generated below the design layer. */
 
-/* Dazzed (Displaay, https://displaay.net/typeface/dazzed) for the badges only (user, 4 Nov 2026). The files are not in the repository yet:
+/* Dazzed for the badges only (user, 4 Nov 2026). The files are not in the repository yet:
    drop Dazzed-Regular.woff2 (and Dazzed-Medium.woff2 if wanted) into fonts/ and the badges take it; until then they fall back to Jokker.
-   Displaay's trial licence does not cover a public site: buy a web licence before it ships. */
+   The trial licence does not cover a public site: buy a web licence before it ships. */
 @font-face{font-family:"Dazzed";src:url("../fonts/Dazzed-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Dazzed";src:url("../fonts/Dazzed-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Jokker";src:url("../fonts/JokkerVF-TRIAL.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -19,7 +19,7 @@ h1,h2,h3,h4,p{margin:0}
   --ease:cubic-bezier(.32,.72,0,1); --dur:.45s; --mint:#a7f0ba; --mint-10:#defbe6;
   --cobalt:#0045fc; --focus:var(--cobalt); --blue:#527fe6; --orange:#e79a3a; --brick:#a0705e; --navy:#223f85;
   --sage:#6f9486; --mustard:#c8b85a; --peri:#9bb6ff; --magenta:#ff3df0; --cyan:#9ae3e8; --peach:#eab0a0; --pink:#ff7eb6; --yellow:#ffd600;
-  /* Gossip mode is Displaay's lime with black type; on the dark theme a dark green with the lime as its type (8.3:1) (user, 4 Nov 2026). */
+  /* Gossip mode is lime with black type; on the dark theme a dark green with the lime as its type (8.3:1) (user, 4 Nov 2026). */
   --gossip:#cfcfba; /* beige, from the swatch the user sent (11 Nov 2026: "change now gossip mode"); was lime #e2f86c */ --gossip-ink:#000; --gossip-text:#2a6010; /* darkened from #2f6b12 so it clears 4.5:1 on the beige (4.78:1) */
   --sans:"Jokker","Helvetica Neue",Helvetica,Arial,sans-serif;
   --display:"Jokker","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -1388,7 +1388,7 @@ body.gossip-mode-active :is(#curatorMessages,#curatorDrawerLiveStream){padding-b
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:520px){:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt,:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n){font-size:var(--fs-s);height:22px;line-height:22px}}
 
-/* Action rows (dossier + bottom sheet): outlined buttons, no fill, sized after the displaay.net filter row: 40px high, 15px side padding, 6px gap, 12px radius, 1.5px outline, 17px regular text; a 2px invisible margin keeps the hit area at 44px. The first outline is the ink colour; the rest cycle cyan, green, pink, yellow (darker tones in the light theme, the pale ones in the dark theme, 3:1 or better against the ground). Text stays the ink colour. */
+/* Action rows (dossier + bottom sheet): outlined buttons, no fill, sized as 40px high, 15px side padding, 6px gap, 12px radius, 1.5px outline, 17px regular text; a 2px invisible margin keeps the hit area at 44px. The first outline is the ink colour; the rest cycle cyan, green, pink, yellow (darker tones in the light theme, the pale ones in the dark theme, 3:1 or better against the ground). Text stays the ink colour. */
 :is(body,#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport) .record-action-row{gap:6px!important}
 :is(body,#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport) .record-action-row .record-action{--line-c:#007f99;position:relative;font:400 var(--fs-m)/1 var(--sans);background:transparent;color:var(--ink);border:.8px solid var(--line-c);border-radius:0;padding:0 13.5px;height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;letter-spacing:0;text-align:center;white-space:nowrap;cursor:pointer;transition:background-color .15s}
 :is(body,#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport) .record-action-row .record-action::after{content:'';position:absolute;inset:-2px}
@@ -1656,7 +1656,7 @@ body:has(#detailDrawer:not(.hidden)) #layersControl{display:none}
 /* In a card the date-and-status line sits under the title, smaller and quieter, so the title leads. */
 :is(#desktopDossierRecordBody,#detailBody) .record-card>.kicker+.kicker{font-size:var(--fs-s);line-height:1.35;opacity:.8;margin-top:2px}
 
-/* Whistleblower reviews under a record, laid out the way Google Maps lists the reviews of a place: the count, then one
+/* Whistleblower reviews under a record, laid out as a list of reviews of a place: the count, then one
    entry each with the reviewer's line, the date and the text, newest first. Black and white, the page's own type. */
 .review-list{margin:0;padding:0}
 .review-list .review-count{margin:0 0 4px}
@@ -2112,7 +2112,7 @@ div:has(>#topThemeBtn){column-gap:0}
 #detailDrawer .detail-bar-cross{display:block;width:40px;height:40px}
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .record-head h2.dossier-main-heading{padding-right:56px}
 
-/* The sheet over the map on a phone and an iPad, set like the Displaay pages (user, 25 Oct 2026): the name large in mixed case over a rule, the place and the
+/* The sheet over the map on a phone and an iPad, set as a type specimen (user, 25 Oct 2026): the name large in mixed case over a rule, the place and the
    summary as the lead, the close a large thin cross on a solid square, and the funding, visiting and sources as the same rows the Details tab uses, numbered. */
 @media (max-width:767px){
   #dossier-bottom-sheet .sheet-title-block{padding:var(--m-s4) 72px var(--m-s3) var(--m-s4);border-bottom:.8px solid var(--ink)}
@@ -2124,7 +2124,7 @@ div:has(>#topThemeBtn){column-gap:0}
   #dossier-bottom-sheet .sheet-close::after{inset:0}
   :root #dossier-sheet-scrollable-body #dossier-sheet-verified-pane{counter-reset:drow}
 }
-/* An iPad window narrower than 768px keeps the phone's top bar, with the three buttons as the Displaay menu's outlined pills; the one that is on is a solid pill. */
+/* An iPad window narrower than 768px keeps the phone's top bar, with the three buttons as outlined pills; the one that is on is a solid pill. */
 @media (min-width:520px) and (max-width:767px){
   :root[data-theme] #mobileTopBar>div:last-child{gap:8px;padding-right:16px;align-items:center}
   :root[data-theme] #mobileTopBar>div:last-child :is(#mobileThemeBtn,#mobileGossipBtn,#reset-state-btn){height:40px;padding:0 16px!important;border:.8px solid var(--ink)!important;border-radius:0;background:transparent;color:var(--ink);align-self:center}
@@ -2132,7 +2132,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root[data-theme] body.gossip-mode-active #mobileTopBar>div:last-child #mobileGossipBtn{background:var(--gossip);border-color:#cfcfba!important;color:var(--gossip-ink);border-radius:0}
 }
 
-/* The chat after the displaay.net Albert chat, keeping the existing starter-prompt highlights (user's instruction, 25 Oct 2026): the question box is a rounded navy field (#2d3352) with a yellow ring (#fff204) while in use, plum (#410043) with yellow type once the reader has typed, and a white square send button inside it; Share information (#420401) and Voice (#410043) sit below the box as solid rounded buttons after the Trials / Tester / Buy row; the starter questions stay as coloured highlight strips; the reader's lines are grey bubbles, the reply a dark box. */
+/* The chat, keeping the existing starter-prompt highlights (user's instruction, 25 Oct 2026): the question box is a rounded navy field (#2d3352) with a yellow ring (#fff204) while in use, plum (#410043) with yellow type once the reader has typed, and a white square send button inside it; Share information (#420401) and Voice (#410043) sit below the box as solid rounded buttons after the Trials / Tester / Buy row; the starter questions stay as coloured highlight strips; the reader's lines are grey bubbles, the reply a dark box. */
 :root[data-theme] .curator-followups{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
 :root[data-theme] .curator-followup-pill{display:inline-flex!important;align-items:center!important;width:auto;max-width:100%;padding:6px 12px!important;margin:0!important;background:transparent!important;color:var(--ink)!important;border:.8px solid var(--ink)!important;border-radius:0!important;font:400 var(--fs-s)/1.15 var(--sans)!important;text-align:left;text-decoration:none}
 :root[data-theme] .curator-followup-pill:hover{background:#fff204!important;color:#000!important;border-color:#fff204!important;text-decoration:none}
@@ -2174,7 +2174,7 @@ div:has(>#topThemeBtn){column-gap:0}
 @media (min-width:768px){
   :root :is(#desktopDossierRecordBody,#detailBody){--fs-s:15px}
 }
-/* Share information form after the displaay.net Stay in the Loop form (25 Oct 2026): stays on the theme's ground, #2d3352 navy field blocks with white labels and #9aa0c4 placeholders, single-line #3a3839 Send for review block with #898a8f type, and Back to chat + Voice side-by-side below it. */
+/* Share information form (25 Oct 2026): stays on the theme's ground, #2d3352 navy field blocks with white labels and #9aa0c4 placeholders, single-line #3a3839 Send for review block with #898a8f type, and Back to chat + Voice side-by-side below it. */
 :root[data-theme] body.chat-input-mode-active :is(#curatorIntelligenceColumn,#curator-chat-drawer){--paper:#fff;--ink:#000;--line:#000;background:var(--paper)!important;color:var(--ink)!important}
 :root[data-theme="dark"] body.chat-input-mode-active :is(#curatorIntelligenceColumn,#curator-chat-drawer){--paper:#000;--ink:#fff;--line:#fff;background:#000!important;color:#fff!important}
 :root[data-theme] body.chat-input-mode-active #curatorScrollArea{display:none!important}
@@ -2201,7 +2201,7 @@ div:has(>#topThemeBtn){column-gap:0}
 :root[data-theme] body.chat-input-mode-active #workInputCard.is-mode #curatorVoiceToggleBtn{order:2!important}
 :root[data-theme] body.chat-input-mode-active #chatRecordsInfo{border-color:var(--line)!important}
 
-/* ---- Text at 16px, small print at 14px, all regular (user, 26 Oct 2026), after the Displaay pages the user showed ----
+/* ---- Text at 16px, small print at 14px, all regular (user, 26 Oct 2026) ----
    The chat answer, the licence, the discount pages and the font-support answer all do the same few things, and this block does them in the chat and
    in the record:
    1. Two sizes for the words: 16px for what is read, 14px for what is only looked up (dates, citations, notes). Names and headings keep 24px. Rank
@@ -2284,7 +2284,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root:root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) #drawerAuditView{margin-left:calc((100% - 2 * var(--L)) * 3 / 11 + 2 * var(--L))}
 }
 
-/* ---- Visiting as labelled columns, after the foundry's footer (user, 26 Oct 2026) ----
+/* ---- Visiting as labelled columns (user, 26 Oct 2026) ----
    Each fact is a small grey capital label (14px, capitals spaced .06em as Hochuli asks) with its words under it at 16px, regular, no bullet and no bold.
    Two columns beside the row title; one column when the panel is narrow. */
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) dl.visit-cols{margin:0;padding:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--L)}
@@ -2311,7 +2311,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root:root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .head-sheet .head-main .d-row-list{margin-top:var(--H)}
 }
 
-/* ---- Visiting nearer the foundry footer (user, 26 Oct 2026) ----
+/* ---- Visiting, tightened (user, 26 Oct 2026) ----
    There the label and the words under it are one size, the label in grey capitals, and each column is its own stack that runs down and then
    starts the next, not a grid whose rows keep every column waiting for the tallest fact. So: the label at the text size (16px), and the facts
    flow in three columns with each fact kept whole (user, 26 Oct 2026). */
@@ -2418,7 +2418,7 @@ div:has(>#topThemeBtn){column-gap:0}
    assets/typeset.js puts title-small on every title whose computed size is under 17px. Thin is too light that small, so those take Regular; 17px and over stay Thin
    (the row titles and the quotation stay Medium at 20px by the earlier rule). */
 :root:root:not(#t):not(#t):not(#t):not(#t):not(#t) .title-small{font-family:var(--display)!important;font-weight:400!important}
-/* Chat controls refined after the displaay.net Stay in the Loop form (user, 26 Oct 2026): Share information and Voice are 52px blocks with the input's 14px corners, both with a 1px edge so the pair is one size, both yellow on hover and a press nudge; Voice carries a dot that is filled while the voice is on; How the records work is a full-width row with a plus that turns to a cross when open. Desktop only: the phone keeps its own bar. */
+/* Chat controls refined (user, 26 Oct 2026): Share information and Voice are 52px blocks with the input's 14px corners, both with a 1px edge so the pair is one size, both yellow on hover and a press nudge; Voice carries a dot that is filled while the voice is on; How the records work is a full-width row with a plus that turns to a cross when open. Desktop only: the phone keeps its own bar. */
 @media (min-width:768px){
   :root[data-theme] #workBottomDock>div:has(>#workInputCard:not(.is-mode)){gap:12px!important}
   :root[data-theme] #workInputCard:not(.is-mode)>div.justify-between{padding-top:12px!important;gap:12px!important}
@@ -2591,7 +2591,7 @@ div:has(>#topThemeBtn){column-gap:0}
    (headings, strong, labels, buttons, the grade marks), and this rule sets those at 100. The specificity is six ids' worth (:not(#t)) to beat the rules that set a bold weight with an id and !important. */
 :root:root:not(#t):not(#t):not(#t):not(#t):not(#t):not(#t) .no-bold{font-weight:100!important}
 
-/* The chat follow-up pills and the globe popup actions at the displaay.net/typefaces button size (user's instruction,
+/* The chat follow-up pills and the globe popup actions at the button size (user's instruction,
    26 Oct 2026; measured on the live page): 34px high, 14px type, 12px side padding, a 1px outline, a 10px radius, Jokker at weight 300 (regular, a little thinner). Fills and outline colours stay as
    they were. The follow-up pills may wrap, so theirs is a minimum height. */
 :root:root[data-theme] .curator-followup-pill{box-sizing:border-box!important;min-height:34px!important;padding:0 12px!important;border-width:.8px!important;border-radius:0!important;font-size:14px!important;font-weight:300!important;line-height:1.2!important}
@@ -2616,12 +2616,12 @@ div:has(>#topThemeBtn){column-gap:0}
 :root:root:root:root:root:root:root:root:root:root:root:root:root :is(#curatorMessages,#curatorDrawerLiveStream) :is(.user-bubble,.justify-end>div){background:#2d3352!important;color:#fff!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root :is(#curatorMessages,#curatorDrawerLiveStream) :is(.user-bubble,.justify-end>div) *{color:#fff!important}
 
-/* "Share information" and "Voice" under the chat box at the displaay.net/typeface/dazzed button size (user's instruction, 26 Oct 2026): 34px high, 14px type,
+/* "Share information" and "Voice" under the chat box at the button size (user's instruction, 26 Oct 2026): 34px high, 14px type,
    12px side padding, a .8px outline, a 10px radius. Colours, fills and states stay as they were. The send arrow is not changed. The ids and 13 :root
    beat the id rules above (:root x7 to x8 with !important). */
 :root:root:root:root:root:root:root:root:root:root:root:root:root #workInputCard :is(#chatShareBtn,#curatorVoiceToggleBtn){box-sizing:border-box!important;width:auto!important;height:34px!important;min-height:34px!important;padding:0 12px!important;border-width:.8px!important;border-style:solid!important;border-radius:0!important;font-size:14px!important;line-height:1!important}
 
-/* "How the records work", after the displaay.net FAQ rows (user's instruction, 26 Oct 2026): a heavy rule on top (the one line on the web that is not 0.8px,
+/* "How the records work", as FAQ rows (user's instruction, 26 Oct 2026): a heavy rule on top (the one line on the web that is not 0.8px,
    as in the reference), a solid triangle that points right when closed and down when open, the question in 18px, the answer in 14px set in under the question.
    The phone dock's closed link (#chatRecordsInfo below 768px) keeps its text-link form; the phone drawer's #chatRecordsInfoMobile gets the full design. */
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile{border-top:3px solid var(--ink)!important;padding:12px 0 0!important;margin-top:8px}
@@ -2720,7 +2720,7 @@ div:has(>#topThemeBtn){column-gap:0}
 /* Gossip mode on the dark theme: the globe's ground is the dark green of the Gossip button. */
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body.gossip-mode-active #globeViewport{background:#000050!important}
 
-/* The labels on the city street map are drawn like the labels on the globe: the map's ground behind, a thin soft rounded outline and the type in the tier's colour (Displaay menthol clean, magenta flagged, yellow unverified; green in Gossip mode). */
+/* The labels on the city street map are drawn like the labels on the globe: the map's ground behind, a thin soft rounded outline and the type in the tier's colour (menthol clean, magenta flagged, yellow unverified; green in Gossip mode). */
 :root{--tier-a:#007a80;--tier-b:#b000b0;--tier-u:#7a7000}
 :root[data-theme="dark"]{--tier-a:#b8fbff;--tier-b:#ff5eff;--tier-u:#ffff3c}
 :root:root:root:root:root:root[data-theme] .inst-pin-label{--lc:var(--tier-u);background:#fff;color:var(--lc);border:1px solid color-mix(in srgb,var(--lc) 55%,transparent);border-radius:0}
@@ -3162,7 +3162,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet .record-action-row.gm-actions .record-action{flex:none!important;border-radius:20px!important;white-space:nowrap}
 }
 
-/* ==== PHONE: THE RECORD AS A PLACE CARD (user, 3 Nov 2026: "make it look like Google Maps when it pulls info") ====
+/* ==== PHONE: THE RECORD AS A PLACE CARD (user, 3 Nov 2026) ====
    Built by buildPlaceCard in assets/phone-maps.js: the name, a rating line (the words "Grade B" in the grade's colour, then
    its label), the place, a row of pill actions with icons (the first filled, the rest tonal), tabs with the open one
    underlined, and on Overview the visiting facts as rows with an icon each. */
@@ -3215,7 +3215,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet .gm-tabs{padding-right:60px}
 }
 
-/* ==== PHONE: THE MAP'S BUTTONS (user, 3 Nov 2026: "make it interactive like Google Maps") ====
+/* ==== PHONE: THE MAP'S BUTTONS (user, 3 Nov 2026) ====
    The location button sits at the bottom right over the chips, the dot marks where the visitor is, and the note under
    the button says what happened. Built in assets/phone-maps.js (mapGestures). */
 #gmLocateBtn,#gmLocateNote,#gmHereDot{display:none}
@@ -3709,73 +3709,73 @@ div:has(>#topThemeBtn){column-gap:0}
 }
 
 
-/* ---- BUTTONS AND CORNERS: DISPLAAY (user's instruction, 4 Nov 2026) ----
-   After displaay.net/typeface/dazzed, measured there on 4 Nov 2026: a button is a rounded rectangle with 10px corners and a 1px
+/* ---- BUTTONS AND CORNERS (user's instruction, 4 Nov 2026) ----
+   A button is a rounded rectangle with 10px corners and a 1px
    ink edge, flat, no shadow; the primary action is solid ink with paper text; on hover a button fills with
-   ink and its text turns paper, over .3s cubic-bezier(.4,0,.2,1). Displaay fills to 50% ink, which leaves white text at 3.9:1 on
+   ink and its text turns paper, over .3s cubic-bezier(.4,0,.2,1). A 50% ink fill leaves white text at 3.9:1 on
    the light ground; 80% ink measures about 10:1 here, so that is the step used.
    One scale of corners: 10px for what you press, 14px for a bar that holds buttons 4px in (so its corners run concentric with
    theirs), 20px for panels, sheets, popups and modals. Circles stay only for the small dot marks (an alert's "!").
    The shadows go: everything that floated over the map on a shadow now has the same 1px edge, drawn as a ring (box-shadow) so
    no size or position moves. Buttons that had no shadow take the ring inset.
    The phone and desktop maps layers above carry up to 12 ids of specificity, so every rule here is prefixed with
-   :is(#displaay ×14, html), which matches the root element and lends 14 ids, and nothing else. Sizes are left as they were. */
+   :is(#sp ×14, html), which matches the root element and lends 14 ids, and nothing else. Sizes are left as they were. */
 :root,:root[data-theme="dark"]{--gm-shadow:0 0 0 1px var(--ink);--gm-shadow-up:0 0 0 1px var(--ink);--gmd-shadow:0 0 0 1px var(--ink);
   --btn-r:10px;--bar-r:14px;--panel-r:20px;--btn-ease:background-color .3s cubic-bezier(.4,0,.2,1),color .3s cubic-bezier(.4,0,.2,1),border-color .3s cubic-bezier(.4,0,.2,1);
   --btn-hover:color-mix(in srgb,var(--ink) 80%,var(--paper))}
 
 /* What you press: 10px corners. Rows, inline citations, drag handles, text links and the brand are not buttons to the eye. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(button,[role=button],a.record-action,.record-popup-actions a,#desktopDossierWebLink,select,.maplibregl-ctrl-group):not(.gm-alert-mark,.sheet-size,.curator-thought-toggle,.source-citation-pill,.underline,.top-funder,#topBrandLogoBtn,#mobileTopBrandBtn,#layersPanel *,.layers-row,[data-layer]){border-radius:var(--btn-r)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(button,[role=button],a.record-action,.record-popup-actions a,#desktopDossierWebLink,select,.maplibregl-ctrl-group):not(.gm-alert-mark,.sheet-size,.curator-thought-toggle,.source-citation-pill,.underline,.top-funder,#topBrandLogoBtn,#mobileTopBrandBtn,#layersPanel *,.layers-row,[data-layer]){border-radius:var(--btn-r)!important}
 
 /* Buttons that stand on their own take the 1px edge and lose any tinted fill: transparent on whatever they sit on. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#workspaceTabDossier,#workspaceTabChat,#workspaceNewChatBtn,#curatorVoiceToggleBtn,.starter-prompt,.curator-followup-pill,.record-action,#desktopDossierWebLink,.record-popup-actions a,.record-popup-actions button,.provider-tab-btn,#testConnectionBtn,#clearApiKeyBtn,.atlas-pill-btn,.layers-reset,.fa-focus-inst-btn,#exitStreetViewBtn,#backToWorldBtn,#backToCountryBtn,#hudWorldBtn,#hudSpinBtn,#hudExpandBtn,#hudEuropeBtn,#hudAsiaBtn,#hudAmericasBtn){background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#workspaceTabDossier,#workspaceTabChat,#workspaceNewChatBtn,#curatorVoiceToggleBtn,.starter-prompt,.curator-followup-pill,.record-action,#desktopDossierWebLink,.record-popup-actions a,.record-popup-actions button,.provider-tab-btn,#testConnectionBtn,#clearApiKeyBtn,.atlas-pill-btn,.layers-reset,.fa-focus-inst-btn,#exitStreetViewBtn,#backToWorldBtn,#backToCountryBtn,#hudWorldBtn,#hudSpinBtn,#hudExpandBtn,#hudEuropeBtn,#hudAsiaBtn,#hudAmericasBtn){background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
 /* Over the map a button needs a ground to be read on: paper, with the ring. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(.gmd-chip,.gm-filter-chip,#mobileSuggestChips .curator-suggest-chip,.curator-suggest-chip,#layersControl #layersBtn,#gmdMapCtl>button,#gmdMapCtl #gmLocateBtn,#gmLocateBtn,#cityMapContainer .maplibregl-ctrl-group){box-shadow:0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdMapCtl .gmd-zoom{border-radius:var(--btn-r)!important;box-shadow:0 0 0 1px var(--ink)!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdMapCtl .gmd-zoom>button{border-radius:0!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdMapCtl .gmd-zoom>button+button{border-top:1px solid var(--ink)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(.gmd-chip,.gm-filter-chip,#mobileSuggestChips .curator-suggest-chip,.curator-suggest-chip,#layersControl #layersBtn,#gmdMapCtl>button,#gmdMapCtl #gmLocateBtn,#gmLocateBtn,#cityMapContainer .maplibregl-ctrl-group){box-shadow:0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdMapCtl .gmd-zoom{border-radius:var(--btn-r)!important;box-shadow:0 0 0 1px var(--ink)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdMapCtl .gmd-zoom>button{border-radius:0!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdMapCtl .gmd-zoom>button+button{border-top:1px solid var(--ink)!important}
 
 /* The top bar clips what is drawn outside it, so its two buttons take the ring inside. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdTopBar :is(#topGossipBtn,#topThemeBtn){box-shadow:inset 0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdTopBar :is(#topGossipBtn,#topThemeBtn){box-shadow:inset 0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
 /* The composer is flat: paper, with the edge, no tint. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#workInputCard,#mobileComposerCard){background:var(--paper)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#workInputCard,#mobileComposerCard){background:var(--paper)!important}
 
 /* The primary action is solid ink: Send, the record's first action, Save. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#workSendBtn,#mobileStickySendBtn,#saveApiKeyBtn,#dossier-bottom-sheet .record-action-row.gm-actions .record-action:first-child,#dossier-sheet-ask-btn){background:var(--ink)!important;color:var(--paper)!important;box-shadow:inset 0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#workSendBtn,#mobileStickySendBtn,#saveApiKeyBtn,#dossier-bottom-sheet .record-action-row.gm-actions .record-action:first-child,#dossier-sheet-ask-btn){background:var(--ink)!important;color:var(--paper)!important;box-shadow:inset 0 0 0 1px var(--ink)!important;transition:var(--btn-ease)!important}
 
-/* What is chosen is solid ink, as Displaay marks its current page: the open tab, a control that is on. Gossip mode keeps its own
+/* What is chosen is solid ink, as a current page is marked: the open tab, a control that is on. Gossip mode keeps its own
    lime (dark green on the dark theme), the one colour that says it is on. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#workspaceTabDossier,#workspaceTabChat).is-on,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#workspaceTabDossier,#workspaceTabChat)[aria-selected="true"],:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(.gmd-chip,.provider-tab-btn,#curatorVoiceToggleBtn,#hudSpinBtn,#hudExpandBtn)[aria-pressed="true"],:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(.gmd-chip,.provider-tab-btn).is-on,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .provider-tab-btn.active{background:var(--ink)!important;color:var(--paper)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#workspaceTabDossier,#workspaceTabChat).is-on,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#workspaceTabDossier,#workspaceTabChat)[aria-selected="true"],:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(.gmd-chip,.provider-tab-btn,#curatorVoiceToggleBtn,#hudSpinBtn,#hudExpandBtn)[aria-pressed="true"],:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(.gmd-chip,.provider-tab-btn).is-on,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .provider-tab-btn.active{background:var(--ink)!important;color:var(--paper)!important}
 /* The record sheet's tabs (Overview, Funding, Record, Sources) are tabs, not buttons: words with the open one underlined (PHONE: MAPS APP),
    so they are in none of these lists (user, 9 Nov 2026: "make buttons overview funding and records into tabs"). */
 
 /* Hover: every button fills with ink and its text turns paper. */
 @media (hover:hover){
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#workspaceTabDossier,#workspaceTabChat,#workspaceNewChatBtn,#curatorVoiceToggleBtn,.starter-prompt,.curator-followup-pill,.curator-suggest-chip,.record-action,#desktopDossierWebLink,.record-popup-actions a,.record-popup-actions button,.provider-tab-btn,#testConnectionBtn,#clearApiKeyBtn,#saveApiKeyBtn,.atlas-pill-btn,.layers-reset,.fa-focus-inst-btn,#exitStreetViewBtn,#backToWorldBtn,#backToCountryBtn,[id^="hud"],.gmd-chip,#gmdTopBar #topThemeBtn,#gmdTopBar #topGossipBtn:not([aria-pressed="true"]),#layersControl #layersBtn,#gmdMapCtl button,#gmLocateBtn,#workSendBtn,#mobileStickySendBtn,#dossier-bottom-sheet .record-action):is(:hover,:focus-visible){background:var(--btn-hover)!important;color:var(--paper)!important;border-color:var(--btn-hover)!important;filter:none!important}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(.starter-prompt,.curator-suggest-chip,.curator-followup-pill):is(:hover,:focus-visible) *{background:transparent!important;color:inherit!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#workspaceTabDossier,#workspaceTabChat,#workspaceNewChatBtn,#curatorVoiceToggleBtn,.starter-prompt,.curator-followup-pill,.curator-suggest-chip,.record-action,#desktopDossierWebLink,.record-popup-actions a,.record-popup-actions button,.provider-tab-btn,#testConnectionBtn,#clearApiKeyBtn,#saveApiKeyBtn,.atlas-pill-btn,.layers-reset,.fa-focus-inst-btn,#exitStreetViewBtn,#backToWorldBtn,#backToCountryBtn,[id^="hud"],.gmd-chip,#gmdTopBar #topThemeBtn,#gmdTopBar #topGossipBtn:not([aria-pressed="true"]),#layersControl #layersBtn,#gmdMapCtl button,#gmLocateBtn,#workSendBtn,#mobileStickySendBtn,#dossier-bottom-sheet .record-action):is(:hover,:focus-visible){background:var(--btn-hover)!important;color:var(--paper)!important;border-color:var(--btn-hover)!important;filter:none!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(.starter-prompt,.curator-suggest-chip,.curator-followup-pill):is(:hover,:focus-visible) *{background:transparent!important;color:inherit!important}
 }
 
 /* A bar that holds buttons 4px in: 14px, so the corners run concentric. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#gmdSearch,#mobileStickyInputBar>#mobileComposerCard,#mobileComposerCard,#gmStoryStrip,#cityViewControlBanner:not(.hidden)){border-radius:var(--bar-r)!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) body:not(.chat-input-mode-active) #workViewContainer #workInputCard,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workInputCard{border-radius:var(--panel-r)!important;box-shadow:0 0 0 1px var(--ink)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#gmdSearch,#mobileStickyInputBar>#mobileComposerCard,#mobileComposerCard,#gmStoryStrip,#cityViewControlBanner:not(.hidden)){border-radius:var(--bar-r)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) body:not(.chat-input-mode-active) #workViewContainer #workInputCard,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workInputCard{border-radius:var(--panel-r)!important;box-shadow:0 0 0 1px var(--ink)!important}
 
 /* Panels, popups, menus and modals: 20px. A sheet that rises from the bottom rounds its top corners only. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#layersControl #layersPanel,#gmMenu,.atlas-record-popup .maplibregl-popup-content,.maplibregl-popup-content,#curatorSettingsModal>div,#settingsModal>div,.modal-card){border-radius:var(--panel-r)!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#globeViewport #dossier-bottom-sheet,#layersControl #layersPanel:not([hidden]),#gmFeed:not([hidden])){border-radius:var(--panel-r) var(--panel-r) 0 0!important}
-@media (min-width:768px){ :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #layersControl #layersPanel:not([hidden]){border-radius:var(--panel-r)!important} }
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmToast{border-radius:var(--btn-r)!important}
-/* The small labels in a feed card are words, not buttons: Displaay's 8px for small marks. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmFeed .gm-poster-pill{border-radius:8px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#layersControl #layersPanel,#gmMenu,.atlas-record-popup .maplibregl-popup-content,.maplibregl-popup-content,#curatorSettingsModal>div,#settingsModal>div,.modal-card){border-radius:var(--panel-r)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#globeViewport #dossier-bottom-sheet,#layersControl #layersPanel:not([hidden]),#gmFeed:not([hidden])){border-radius:var(--panel-r) var(--panel-r) 0 0!important}
+@media (min-width:768px){ :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #layersControl #layersPanel:not([hidden]){border-radius:var(--panel-r)!important} }
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmToast{border-radius:var(--btn-r)!important}
+/* The small labels in a feed card are words, not buttons: 8px for small marks. */
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmFeed .gm-poster-pill{border-radius:8px!important}
 
-/* Displaay's type for buttons: 15px at 1.3, tracked +0.02em (their Saans 15px/19.5px/0.3px). The one size outside 14/18/24. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(.gmd-chip,.gm-filter-chip,.curator-suggest-chip,.curator-followup-pill,.record-action,#desktopDossierWebLink,.record-popup-actions a,.record-popup-actions button,.provider-tab-btn,.atlas-pill-btn,#gmdTopBar #topGossipBtn,#gmdTopBar #topThemeBtn){font-size:15px!important;line-height:1.3!important;letter-spacing:.02em!important}
+/* Type for buttons: 15px at 1.3, tracked +0.02em. The one size outside 14/18/24. */
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(.gmd-chip,.gm-filter-chip,.curator-suggest-chip,.curator-followup-pill,.record-action,#desktopDossierWebLink,.record-popup-actions a,.record-popup-actions button,.provider-tab-btn,.atlas-pill-btn,#gmdTopBar #topGossipBtn,#gmdTopBar #topThemeBtn){font-size:15px!important;line-height:1.3!important;letter-spacing:.02em!important}
 
 /* "Ask the curator": no gradient, on one line (user, 4 Nov 2026), in one colour that changes from load to load (user, same day:
    "different colors on load, not each word a different colour"). assets/typeset.js picks a tone at load and sets
-   data-hero-tone on the root; the colours are Displaay's own. Light ground: blue #000dff (8.6:1 on white), alert red #ff351a
-   (3.6:1, 32px is large text), dark green #317934 (5.4:1), brown #8b7340 (4.6:1). Dark ground: their dark-theme yellow #fff200,
+   data-hero-tone on the root; the colours are fixed. Light ground: blue #000dff (8.6:1 on white), alert red #ff351a
+   (3.6:1, 32px is large text), dark green #317934 (5.4:1), brown #8b7340 (4.6:1). Dark ground: a dark-theme yellow #fff200,
    magenta #ff5eff, menthol #b8fbff, green #beffbd (all above 7:1 on black). */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #curatorHeroGreeting::before{content:"Ask " var(--chat-name,"Clio")!important;white-space:nowrap!important;display:inline-block!important;font:400 32px/1.15 var(--sans)!important;letter-spacing:-.01em!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--hero-tone)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #curatorHeroGreeting::before{content:"Ask " var(--chat-name,"Clio")!important;white-space:nowrap!important;display:inline-block!important;font:400 32px/1.15 var(--sans)!important;letter-spacing:-.01em!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--hero-tone)!important}
 :root{--hero-tone:#000dff}
 :root[data-hero-tone="1"]{--hero-tone:#ff351a}
 :root[data-hero-tone="2"]{--hero-tone:#317934}
@@ -3787,71 +3787,71 @@ div:has(>#topThemeBtn){column-gap:0}
 
 /* The suggested questions are sentences: shown whole, never cut with an ellipsis (user, 4 Nov 2026). A long one wraps inside its
    button. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt *{white-space:normal!important;text-wrap:wrap!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;min-height:34px!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt{padding:7px 12px!important;text-align:left!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt *{white-space:normal!important;text-wrap:wrap!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;min-height:34px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt{padding:7px 12px!important;text-align:left!important}
 
 /* Titles stay on one line and are never cut (user, 4 Nov 2026): no wrap, no ellipsis; assets/typeset.js fitTitles() sets a long
    one smaller until it fits, down to 18px. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#desktopDossierRecordBody,#detailBody) .dossier-main-heading,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #dossier-sheet-name,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #floatingCardTitle{white-space:nowrap!important;text-wrap:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#desktopDossierRecordBody,#detailBody) .dossier-main-heading,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #dossier-sheet-name,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #floatingCardTitle{white-space:nowrap!important;text-wrap:nowrap!important;overflow:visible!important;text-overflow:clip!important}
 
 /* No search box on the desktop map (user, 4 Nov 2026): the layer chips move to its place. A place is found by asking the chat. */
 @media (min-width:768px){
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdSearch{display:none!important}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdChips{left:var(--gmd-gap,16px)!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdSearch{display:none!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdChips{left:var(--gmd-gap,16px)!important}
 }
 
 /* ---- DETAILS IN SERRIF (user's instruction, 4 Nov 2026) ----
-   The record is set like the Info block on displaay.net/typeface/dazzed: its text in Serrif Light (a Displaay trial file, with a
+   The record is set as an info block: its text in Serrif Light (a trial file, with a
    Light cut only, so it never needs a bold or an italic; check the trial terms before it ships as more than a study), each
-   section title as a small uppercase label over a 1px rule, the name of the space large and tight. Displaay sets Serrif at
-   21px/1.15, +0.01em; at 16 and 18px here the leading opens to 1.3 so the long lines of a record still read. */
+   section title as a small uppercase label over a 1px rule, the name of the space large and tight. Serrif at
+   21px/1.15, +0.01em is the starting point; at 16 and 18px here the leading opens to 1.3 so the long lines of a record still read. */
 @font-face{font-family:"Serrif";src:url("../fonts/Serrif-TRIAL-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) :is(p,li,blockquote,dd,dt,figcaption,.institution-summary,.lead-in,.abbr,.nb,.d-row-sub,mark){font-family:"Serrif",Georgia,serif!important;font-weight:300!important;letter-spacing:.01em!important;font-synthesis:none}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) :is(p,li,dd,.d-row-sub){line-height:1.3!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .institution-summary{line-height:1.15!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-rows h3.d-row-title,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) h3.d-row-title{font:400 15px/1.3 var(--sans)!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:var(--ink)!important;padding:0 0 4px!important;border-bottom:1px solid var(--ink)!important;margin:0 0 10px!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#desktopDossierRecordBody,#detailBody) .dossier-main-heading{line-height:.95!important;letter-spacing:-.02em!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) :is(p,li,blockquote,dd,dt,figcaption,.institution-summary,.lead-in,.abbr,.nb,.d-row-sub,mark){font-family:"Serrif",Georgia,serif!important;font-weight:300!important;letter-spacing:.01em!important;font-synthesis:none}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) :is(p,li,dd,.d-row-sub){line-height:1.3!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .institution-summary{line-height:1.15!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-rows h3.d-row-title,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) h3.d-row-title{font:400 15px/1.3 var(--sans)!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:var(--ink)!important;padding:0 0 4px!important;border-bottom:1px solid var(--ink)!important;margin:0 0 10px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#desktopDossierRecordBody,#detailBody) .dossier-main-heading{line-height:.95!important;letter-spacing:-.02em!important}
 /* At 15px the open tab and New Query met; keep them apart. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workspaceNewChatBtn{margin-left:6px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workspaceNewChatBtn{margin-left:6px!important}
 /* The record's description on the phone's peek sheet is the same prose, so it is in Serrif too. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #dossier-bottom-sheet #dossier-sheet-summary{font-family:"Serrif",Georgia,serif!important;font-weight:300!important;letter-spacing:.01em!important;line-height:1.3!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #dossier-bottom-sheet #dossier-sheet-summary{font-family:"Serrif",Georgia,serif!important;font-weight:300!important;letter-spacing:.01em!important;line-height:1.3!important}
 
 /* The Top story badge is a newspaper drawn in the strip's ink, no dot and no word (user, 4 Nov 2026), in a 10px-cornered square. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmStoryStrip .gm-strip-label{width:36px!important;height:36px!important;padding:0!important;justify-content:center!important;border-radius:var(--btn-r)!important;box-shadow:inset 0 0 0 1px var(--gm-top-ink,var(--ink))!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmStoryStrip .gm-strip-label svg{display:block;width:22px;height:22px}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmStoryStrip .gm-strip-label i{display:none!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmStoryStrip .gm-strip-label{width:36px!important;height:36px!important;padding:0!important;justify-content:center!important;border-radius:var(--btn-r)!important;box-shadow:inset 0 0 0 1px var(--gm-top-ink,var(--ink))!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmStoryStrip .gm-strip-label svg{display:block;width:22px;height:22px}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmStoryStrip .gm-strip-label i{display:none!important}
 /* At 15px the chips and the tabs grew and met. The chips take 12px: the hairlines assets/bubbles.js draws round them sit a little outside each box. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdChips{gap:12px!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workspaceTabChat{margin-left:6px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdChips{gap:12px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workspaceTabChat{margin-left:6px!important}
 /* The three tabs over the chat do not fit their column at 15px; they keep 14px, and the space between them. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#workspaceTabDossier,#workspaceTabChat,#workspaceNewChatBtn){font-size:14px!important;letter-spacing:0!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#workspaceTabDossier,#workspaceTabChat,#workspaceNewChatBtn){font-size:14px!important;letter-spacing:0!important}
 
 /* No fog, fade or blur on any edge of the map (user, 4 Nov 2026: "do not darken top and bottom of map", then the left and right too). */
 
 /* The curator's mark beside each answer is the pink disc with a square cut out of it (user's file, 4 Nov 2026), in place of the Gemini spark.
    It does not spin while an answer is coming: a pending answer pulses instead. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workViewContainer #curatorMessages>.curator-message-wrap:not(.has-bubble):not(#curatorHeroGreeting)::before{background:url("icons/chat-mark.svg?v=2") center/contain no-repeat!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workViewContainer #curatorMessages>.curator-message-wrap.chat-pending::before{animation:chat-mark-pulse 1.2s ease-in-out infinite alternate!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workViewContainer #curatorMessages>.curator-message-wrap:not(.has-bubble):not(#curatorHeroGreeting)::before{background:url("icons/chat-mark.svg?v=2") center/contain no-repeat!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workViewContainer #curatorMessages>.curator-message-wrap.chat-pending::before{animation:chat-mark-pulse 1.2s ease-in-out infinite alternate!important}
 @keyframes chat-mark-pulse{from{opacity:1}to{opacity:.35}}
-@media (prefers-reduced-motion:reduce){ :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workViewContainer #curatorMessages>.curator-message-wrap.chat-pending::before{animation:none!important} }
+@media (prefers-reduced-motion:reduce){ :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workViewContainer #curatorMessages>.curator-message-wrap.chat-pending::before{animation:none!important} }
 
 /* The chat column's drag handle (assets/chat-resize.js): a 12px strip on its left edge, drawn as a 1px ink rule with a short
    grip in the middle, a resize cursor, and the page's focus ring. The column may now be as wide as the screen. */
 @media (min-width:768px){
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workViewContainer{max-width:100vw!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workViewContainer{max-width:100vw!important}
   #chatResizeHandle{position:absolute;left:-6px;top:0;bottom:0;width:12px;z-index:40;cursor:col-resize;touch-action:none}
   #chatResizeHandle::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--ink);opacity:0;transition:opacity .2s}
   #chatResizeHandle::after{content:"";position:absolute;left:3px;top:50%;width:6px;height:40px;margin-top:-20px;border-radius:3px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
   #chatResizeHandle:hover::before,#chatResizeHandle:focus-visible::before,:root.chat-resizing #chatResizeHandle::before{opacity:1}
   #chatResizeHandle:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
   :root.chat-resizing,:root.chat-resizing *{cursor:col-resize!important;user-select:none!important}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #globeViewport:not(#x){transition:none}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #globeViewport:not(#x){transition:none}
   :root.chat-wide #gmdChips,:root.chat-wide #gmdMapCtl,:root.chat-wide #layersControl{display:none!important}
 
 }
 
 /* Badges (user, 4 Nov 2026: "delete dot from top story badge, use typography for badges from Dazzed, mobile version"): no dot; set in
-   Dazzed; a soft filled label with 8px corners, as on Displaay's own mobile pages, instead of an outlined pill. On the beige strip and
+   Dazzed; a soft filled label with 8px corners, instead of an outlined pill. On the beige strip and
    poster the fill is paper; in the feed the beige grey. Black on both measures over 17:1. */
 @media (max-width:767px){
   :root{--gm-badge-font:"Dazzed","Jokker","Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -3864,7 +3864,7 @@ div:has(>#topThemeBtn){column-gap:0}
 }
 
 /* ==== LAYERS: FUNDER FILTERS (user, 4 Nov 2026: "make these into filters, keep in layers drawer") ====
-   Funder types and the widest-reaching funders are rows of switches, set after a type foundry's stylistic-set panel: a flat
+   Funder types and the widest-reaching funders are rows of switches: a flat
    ground row, the name on the left, the switch on the right, two to a line where the drawer is wide enough. The state is told
    by the knob's side and fill, not by colour; the funder's colour dot stays as the key to its lines on the map. */
 #layersPanel#layersPanel#layersPanel .layers-filters{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px!important;flex-direction:initial}
@@ -3889,7 +3889,7 @@ div:has(>#topThemeBtn){column-gap:0}
 /* ==== DESKTOP: THE PAGE'S NAME (user, 4 Nov 2026: "add a title back to a page above layer tags on top of page") ====
    The maps-app layout had dropped the name; it is back at the top left, one line under the layer chips (it was over them
    until the user's "switch around" the same day), set plain and large like
-   a foundry page's section title. A click returns the globe to the world view, as the old brand button did. */
+   a section title. A click returns the globe to the world view, as the old brand button did. */
 #gmdTitle{display:none}
 @media (min-width:768px){
   :root.gmd:root:root:root:root:root:root:root:root:root #gmdTitle{display:block;position:fixed;top:var(--gmd-gap);left:var(--gmd-gap);right:calc(var(--gmd-w) + var(--gmd-gap));z-index:45;margin:0;padding:0;pointer-events:none}
@@ -3900,55 +3900,55 @@ div:has(>#topThemeBtn){column-gap:0}
      under them. The chips wrap, so the name is placed from the row's measured height (--gmdChips-h, 46px for one row of
      36px chips with their 2px top and 8px bottom padding) plus 4px, the same 8px clear of the chips' shadow-free bottom
      that the chips had under the name. */
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html):root.gmd #gmdChips{top:var(--gmd-gap)!important}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html):root.gmd #gmdTitle{top:calc(var(--gmd-gap) + 4px + var(--gmdChips-h,46px))!important}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html):root.gmd #layersControl #layersPanel{max-height:calc(100vh - 230px)!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html):root.gmd #gmdChips{top:var(--gmd-gap)!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html):root.gmd #gmdTitle{top:calc(var(--gmd-gap) + 4px + var(--gmdChips-h,46px))!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html):root.gmd #layersControl #layersPanel{max-height:calc(100vh - 230px)!important}
 }
 /* A question that wraps keeps the same space above and below its words as one that fits on a line (user, 4 Nov 2026). These
    buttons had no vertical padding and a 34px minimum height, so one line sat centred with room round it and two lines touched
    the edges. Now the room is padding: half of 34px less one line, so a one-line button is still 34px and every extra line adds
    only its own height. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(.curator-followup-pill,.starter-prompt,.curator-suggest-chip,.work-suggestion-card){min-height:0!important;height:auto!important;padding-block:max(4px,calc((34px - 1lh) / 2))!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(.curator-followup-pill,.starter-prompt,.curator-suggest-chip,.work-suggestion-card){min-height:0!important;height:auto!important;padding-block:max(4px,calc((34px - 1lh) / 2))!important}
 
 /* New Query's plus is the layers panel's cross turned upright (user, 4 Nov 2026): two 1px lines, 16px across, drawn from the
    current text colour so hover and dark mode carry it. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #workspaceNewChatBtn::before{content:""!important;flex:none;width:16px!important;height:16px!important;margin-right:8px!important;font-size:0!important;background:currentColor!important;
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workspaceNewChatBtn::before{content:""!important;flex:none;width:16px!important;height:16px!important;margin-right:8px!important;font-size:0!important;background:currentColor!important;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v16M0 8h16' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center/16px 16px no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v16M0 8h16' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center/16px 16px no-repeat}
 
 /* In the street view its bar takes the top left of the map, where the chips moved when the search went; the chips step down
    under it (12px + its 38px + 12px). */
-@media (min-width:768px){ :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html):has(#cityViewControlBanner:not(.hidden)) #gmdChips{top:62px!important} }
+@media (min-width:768px){ :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html):has(#cityViewControlBanner:not(.hidden)) #gmdChips{top:62px!important} }
 
 /* The top bar clips what is drawn outside it, which chipped the focus ring off Gossip mode and Dark: draw the ring inside. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdTopBar :is(#topGossipBtn,#topThemeBtn):focus-visible{outline:2px solid var(--focus)!important;outline-offset:-4px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdTopBar :is(#topGossipBtn,#topThemeBtn):focus-visible{outline:2px solid var(--focus)!important;outline-offset:-4px!important}
 
 /* Exit, World and the country in the street-view bar are words in a bar, not buttons on their own: no edge of their own. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #cityViewControlBanner :is(#exitStreetViewBtn,#backToWorldBtn,#backToCountryBtn){box-shadow:none!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #cityViewControlBanner :is(#exitStreetViewBtn,#backToWorldBtn,#backToCountryBtn){box-shadow:none!important}
 
 /* The street map's credit is one line of small text at the bottom right, no "i" button and no box (user, 4 Nov 2026). It stays:
    the OpenStreetMap licence asks for a visible credit. On a white plate in both themes, as before, so its links read 21:1. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #cityMapContainer .maplibregl-ctrl-attrib{border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:0 4px!important;margin:0 8px 6px 0!important;background:rgba(255,255,255,.85)!important;color:#000!important;font:400 14px/1.3 var(--sans)!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #cityMapContainer .maplibregl-ctrl-attrib a{color:#000!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #cityMapContainer .maplibregl-ctrl-attrib-button{display:none!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #cityMapContainer .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner{display:block!important;visibility:visible!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #cityMapContainer .maplibregl-ctrl-attrib{border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:0 4px!important;margin:0 8px 6px 0!important;background:rgba(255,255,255,.85)!important;color:#000!important;font:400 14px/1.3 var(--sans)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #cityMapContainer .maplibregl-ctrl-attrib a{color:#000!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #cityMapContainer .maplibregl-ctrl-attrib-button{display:none!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #cityMapContainer .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner{display:block!important;visibility:visible!important}
 
 /* The street view's bar takes the top left where the page's name sits, so the name steps aside while it is open. */
-@media (min-width:768px){ :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html):has(#cityViewControlBanner:not(.hidden)) #gmdTitle{display:none!important} }
+@media (min-width:768px){ :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html):has(#cityViewControlBanner:not(.hidden)) #gmdTitle{display:none!important} }
 
 /* The close mark on a funder's office record (assets/hq-detail.js; user, 4 Nov 2026: "fix this cross, too small and not centered
    on hover"). A drawn 22px cross centred in a 44px square with the buttons' 10px corners; on hover the square fills with ink
-   and the cross turns paper, as every button does. Set here, after the Displaay block, so its padding and ring do not move it. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #hqPanel .hq-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;line-height:0!important;border-radius:var(--btn-r,10px)!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #hqPanel .hq-close svg{display:block;width:22px;height:22px;flex:none}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #hqPanel .hq-close:is(:hover,:focus-visible){background:var(--ink)!important;color:var(--paper)!important}
+   and the cross turns paper, as every button does. Set here, after the button block, so its padding and ring do not move it. */
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #hqPanel .hq-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;line-height:0!important;border-radius:var(--btn-r,10px)!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #hqPanel .hq-close svg{display:block;width:22px;height:22px;flex:none}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #hqPanel .hq-close:is(:hover,:focus-visible){background:var(--ink)!important;color:var(--paper)!important}
 
 /* Zoom in and out are one joined box: the box has the 10px corners and the edge, the two buttons inside are square, with one
    rule between them. The generic button rule above carries more ids (its :not() list holds some), so this repeats the
    control's id to win; without it the minus drew its own rounded box, and its hover fill showed rounded corners inside the
    square-cornered pair (user, 4 Nov 2026). */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdMapCtl#gmdMapCtl#gmdMapCtl .gmd-zoom>button{border-radius:0!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #gmdMapCtl#gmdMapCtl#gmdMapCtl .gmd-zoom>button:focus-visible{outline:2px solid var(--focus)!important;outline-offset:-4px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdMapCtl#gmdMapCtl#gmdMapCtl .gmd-zoom>button{border-radius:0!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #gmdMapCtl#gmdMapCtl#gmdMapCtl .gmd-zoom>button:focus-visible{outline:2px solid var(--focus)!important;outline-offset:-4px!important}
 
 /* Titles run to the margin (user, 4 Nov 2026: "the text line is broken ... it needs to run up until margin"). text-wrap:balance evened the
    lines of every title, so "04—Archaeologists' protest over the 2009 reopening" broke after "protest" with the measure half empty. Only the
@@ -3972,40 +3972,40 @@ div:has(>#topThemeBtn){column-gap:0}
 #globeCardCanvas{z-index:19;pointer-events:none}
 html.atlas-held #globeCardCanvas{visibility:hidden}
 
-/* ---- GOSSIP IN THE CHAT, SET AS DISPLAAY.NET/ABOUT (user's instruction, 4 Nov 2026) ----
+/* ---- GOSSIP IN THE CHAT, SET AS A STUDIO PAGE (user's instruction, 4 Nov 2026) ----
    chatReportingHtml (index.html) regroups each reported item into .dp-side (name, date, sources) and .dp-main (what is said).
-   Measured on displaay.net/about at 1440px: a three-column grid, 15px gutter, the label in one column and the text across the
+   At 1440px: a three-column grid, 15px gutter, the label in one column and the text across the
    other two; the label is uppercase at 19px/1.15 +0.01em, the lead 28px/1.1 -0.01em, a group heading ("Studio") about 48px over
-   a 1px rule, 30px between blocks. Scaled to the chat's measure: label 15px +0.04em (the extra tracking stands in for Displaay's
+   a 1px rule, 30px between blocks. Scaled to the chat's measure: label 15px +0.04em (the extra tracking stands in for a
    semibold, since the Atlas sets one weight), headings 36px/1.05. What is said is set at the chat's body size (user, 4 Nov 2026: "text needs to be normal size"). The balloon takes the chat's full width
    while it holds the set, so the set can be a size container; below 480px the label goes above the text.
    The desktop chat column opens at 48% of the screen (420 to 860px; DESKTOP MAPS, --gmd-w) so the grid shows from a 1280px screen
    up (user, 4 Nov 2026: "make the chat wider so the grid shows"). */
 :is(#curatorMessages,#curatorDrawerLiveStream)>.curator-message-wrap.is-gossip:has(.dp-set){width:auto!important;max-width:none!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set{container:dp-set/inline-size;padding:0!important;border:0!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set>h3.kicker{display:block;font-size:36px!important;line-height:1.05!important;letter-spacing:-.01em!important;text-transform:none!important;margin:48px 0 16px!important;padding:0!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set>h3.kicker:first-child{margin-top:0!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set>.account-note{font-size:15px!important;line-height:1.3!important;margin:0 0 16px!important;max-width:40em}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .record-card.dp-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:15px;row-gap:8px;align-items:start;border:0!important;background:none!important;padding:0!important;margin:0 0 30px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set{container:dp-set/inline-size;padding:0!important;border:0!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set>h3.kicker{display:block;font-size:36px!important;line-height:1.05!important;letter-spacing:-.01em!important;text-transform:none!important;margin:48px 0 16px!important;padding:0!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set>h3.kicker:first-child{margin-top:0!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set>.account-note{font-size:15px!important;line-height:1.3!important;margin:0 0 16px!important;max-width:40em}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .record-card.dp-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:15px;row-gap:8px;align-items:start;border:0!important;background:none!important;padding:0!important;margin:0 0 30px!important}
 /* No rule over each item in the gossip bubble (user, 4 Nov 2026: "delete this line divider on gossip buble"); the 30px between items
    keeps them apart. */
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-row>*{margin:0!important;min-width:0}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side{display:flex;flex-direction:column;gap:4px}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side>*,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side :is(.flex,.kicker,strong){display:block!important;margin:0!important;padding:0!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side :is(.kicker,strong,.meta,span,a){font-size:15px!important;line-height:1.25!important;letter-spacing:.01em!important;text-transform:none!important;overflow-wrap:break-word}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side>.kicker:first-child,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side>:first-child strong.kicker{letter-spacing:.04em!important;text-transform:uppercase!important;hyphens:manual}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side a{white-space:normal;overflow-wrap:anywhere}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side>:is(.no-indent,.account-source-links):last-child{margin-top:8px!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-main{display:flex;flex-direction:column;gap:12px}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-main>*{margin:0!important;padding-left:0}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-main :is(p,li,ul){font-size:var(--fs-m)!important;line-height:var(--lh)!important;letter-spacing:0!important;text-indent:0!important;overflow-wrap:break-word;hyphens:manual}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-main ul{padding-left:1em!important}
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-main .account-note{font-size:15px!important;line-height:1.3!important;letter-spacing:.01em!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-row>*{margin:0!important;min-width:0}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side{display:flex;flex-direction:column;gap:4px}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side>*,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side :is(.flex,.kicker,strong){display:block!important;margin:0!important;padding:0!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side :is(.kicker,strong,.meta,span,a){font-size:15px!important;line-height:1.25!important;letter-spacing:.01em!important;text-transform:none!important;overflow-wrap:break-word}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side>.kicker:first-child,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side>:first-child strong.kicker{letter-spacing:.04em!important;text-transform:uppercase!important;hyphens:manual}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side a{white-space:normal;overflow-wrap:anywhere}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side>:is(.no-indent,.account-source-links):last-child{margin-top:8px!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-main{display:flex;flex-direction:column;gap:12px}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-main>*{margin:0!important;padding-left:0}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-main :is(p,li,ul){font-size:var(--fs-m)!important;line-height:var(--lh)!important;letter-spacing:0!important;text-indent:0!important;overflow-wrap:break-word;hyphens:manual}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-main ul{padding-left:1em!important}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-main .account-note{font-size:15px!important;line-height:1.3!important;letter-spacing:.01em!important}
 @container dp-set (max-width:480px){
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .record-card.dp-row{grid-template-columns:minmax(0,1fr)}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set>h3.kicker{font-size:30px!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .record-card.dp-row{grid-template-columns:minmax(0,1fr)}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set>h3.kicker{font-size:30px!important}
 }
-:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) .dp-set .dp-side .dp-sources{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px}
+:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) .dp-set .dp-side .dp-sources{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px}
 
 /* The chat's drag handle as a grip, not a box (user, 4 Nov 2026: "restyle the chat drag handle"). It was a 6x40 outlined capsule that read as
    an empty box. At rest: a slim solid pill in a soft ink. On hover, while dragging and with keyboard focus: full ink and a little wider, and a
@@ -4157,21 +4157,21 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 @keyframes gmd-in{from{transform:translateX(-12px);opacity:.4}}
 @media (prefers-reduced-motion:reduce){:root.gmd #gmFeed,:root.gmd #gmToast{animation:none!important;transition:none!important}}
 
-/* ---- THE NOTE FORM AND SHARE INFORMATION, SET AS DISPLAAY.NET/TYPEFACES (user's instruction, 4 Nov 2026) ----
-   Measured on displaay.net/typefaces at 1280px: every control is a 10px-cornered rectangle, 34px high, 4px 12px padding, 15px
-   type, with a 1px ink edge (Filter & Sort, Hover Pictures, Night Shift). Actions are solid fills with no edge: Trials black,
-   Tester menthol #b8fbff, Buy green #beffbd. The big nav buttons are 59px high at 28px. Displaay's form ground is its paper
-   #f2f0e6, darkening to #e6e4da on hover; in its night shift the ground is #2d3352 and the hover #191b25, the hint #b6b6b6.
-   The intro is Serrif, like the foundry's own intro line; the title is set like "21 Sans, 8 Serifs, 5 Others", heavier and tight.
+/* ---- THE NOTE FORM AND SHARE INFORMATION, SET AS A TYPE SPECIMEN (user's instruction, 4 Nov 2026) ----
+   At 1280px: every control is a 10px-cornered rectangle, 34px high, 4px 12px padding, 15px
+   type, with a 1px ink edge. Actions are solid fills with no edge: black,
+   menthol #b8fbff, green #beffbd. The big nav buttons are 59px high at 28px. The form ground is paper
+   #f2f0e6, darkening to #e6e4da on hover; in the dark theme the ground is #2d3352 and the hover #191b25, the hint #b6b6b6.
+   The intro is Serrif; the title is heavier and tight.
    Measured contrast: #000 on #f2f0e6 18.4:1, on #e6e4da 16.5:1, on #b8fbff and #beffbd 18.2:1; placeholder #5f5e58 on #f2f0e6
-   5.7:1 and on #e6e4da 5.1:1 (Displaay's own #76756f is 4.05:1, so it was darkened); #fff on #2d3352 12.3:1, #b6b6b6 on it 6.1:1.
-   Displaay's red #ff351a with white text is 3.6:1, short of AA, so it is not used. The fills are fixed in both themes; edges
+   5.7:1 and on #e6e4da 5.1:1 (#76756f is 4.05:1, so it was darkened); #fff on #2d3352 12.3:1, #b6b6b6 on it 6.1:1.
+   Red #ff351a with white text is 3.6:1, short of AA, so it is not used. The fills are fixed in both themes; edges
    and text take --dp-ink and --dp-paper, set here per theme, because the dock's own --ink does not follow the panel's swap. The prefix carries 16 ids, two more than any earlier rule
    on these controls, so this layer wins without reordering anything above it. */
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard{--dp-ink:#000;--dp-paper:#fff;--dp-tile:#f2f0e6;--dp-tile-hover:#e6e4da;--dp-hint:#5f5e58;--dp-tile-ink:#000}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html[data-theme="dark"]) #workInputCard{--dp-ink:#fff;--dp-paper:#000;--dp-tile:#2d3352;--dp-tile-hover:#191b25;--dp-hint:#b6b6b6;--dp-tile-ink:#fff}
 
-/* Head: the title large and tight, Close a Displaay button. */
+/* Head: the title large and tight, Close an outlined button. */
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #noteFormHead{align-items:flex-start!important;gap:16px!important;margin:0 0 14px!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #noteFormHead #noteFormTitle{font:500 40px/1.02 var(--sans)!important;min-width:0;overflow-wrap:break-word;letter-spacing:-.025em!important;color:var(--dp-ink)!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #noteFormHead #noteFormCloseBtn{flex:none;box-sizing:border-box;height:34px!important;min-height:34px!important;padding:0 10px 0 12px!important;gap:8px!important;border:1px solid var(--dp-ink)!important;border-radius:10px!important;background:transparent!important;color:var(--dp-ink)!important;font:400 15px/1.3 var(--sans)!important;letter-spacing:.02em!important;text-decoration:none!important;transition:var(--btn-ease)}
@@ -4179,10 +4179,10 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #noteFormHead #noteFormCloseBtn:is(:hover,:active){background:var(--dp-ink)!important;color:var(--dp-paper)!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #noteFormHead #noteFormCloseBtn:is(:hover,:active) .note-close-cross{color:var(--dp-paper)!important}
 
-/* The intro in Serrif Light, as the foundry's own intro paragraph. */
+/* The intro in Serrif Light. */
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #noteFormIntro{font:300 22px/1.12 "Serrif",Georgia,serif!important;letter-spacing:0!important;max-width:34em!important;margin:0 0 24px!important;color:var(--dp-ink)!important}
 
-/* Fields are tiles of Displaay's paper: no edge, 10px corners, the label small top-left, what is typed larger under it. */
+/* Fields are tiles of paper: no edge, 10px corners, the label small top-left, what is typed larger under it. */
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode :is(.nf-field,#noteInputBlock){box-sizing:border-box;margin:0 0 6px!important;padding:12px 14px 14px!important;border:0!important;border-radius:10px!important;background:var(--dp-tile)!important;box-shadow:none!important;transition:background-color .15s ease}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode :is(.nf-field,#noteInputBlock):hover{background:var(--dp-tile-hover)!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode :is(.nf-field,#noteInputBlock):focus-within{background:var(--dp-tile)!important;box-shadow:inset 0 0 0 1px var(--dp-tile-ink)!important;outline:2px solid var(--focus)!important;outline-offset:2px!important}
@@ -4216,7 +4216,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode>div.justify-between>div{width:auto!important;gap:6px!important;align-items:center!important}
 
 /* Share information and, while the note is open, Back to chat. Off, it is Tester's menthol fill; on (Back to chat) it is an
-   outlined Displaay button with its arrow. Voice beside it takes the same outline so the row is one set. */
+   outlined button with its arrow. Voice beside it takes the same outline so the row is one set. */
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard #chatShareBtn,:is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard #curatorVoiceToggleBtn{align-self:center!important;box-sizing:border-box!important;width:auto!important;height:34px!important;min-height:34px!important;padding:0 12px!important;gap:8px!important;border:1px solid var(--dp-ink)!important;border-radius:10px!important;background:transparent!important;color:var(--dp-ink)!important;box-shadow:none!important;filter:none!important;font:400 15px/1.3 var(--sans)!important;letter-spacing:.02em!important;text-decoration:none!important;justify-content:center!important;transform:none;transition:var(--btn-ease)!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard #chatShareBtn *,:is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard #curatorVoiceToggleBtn *{color:inherit!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard:not(.is-mode) div:has(>#chatShareBtn){flex:0 1 auto!important;width:auto!important}
@@ -4306,7 +4306,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
    The phone composer (html.gm-chat) hid Share information and Voice. Share information comes back, Voice stays in the menu. It
    sits on a second line inside the composer pill, under the text and the send button, as on a desktop: in one row with them it
    left the text about 130px wide. The toolbar becomes display:contents, so its two groups become items of the pill: the send
-   group stays beside the text, and the Share group wraps onto its own line. The button keeps the chat's Displaay look (menthol
+   group stays beside the text, and the Share group wraps onto its own line. The button keeps the chat's button look (menthol
    #b8fbff, 34px, 10px corners, 15px). Leaves the note form (chat-input-mode-active) alone. */
 @media (max-width:767px){
   :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html.gm-chat) body:not(.chat-input-mode-active) #workInputCard{flex-wrap:wrap!important;row-gap:4px!important;column-gap:8px!important;padding:4px 4px 10px 18px!important}
@@ -4322,13 +4322,13 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
    (GOSSIP MODE: THE PHONE'S DETAILS SHEET, above): a 1px rule over each item, the first paragraph of what is said at 20px/1.15
    -0.01em and the rest at 15px/1.3. The desktop chat keeps its own setting: no rule and the chat's body size (user, 4 Nov 2026). */
 @media (max-width:767px){
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .record-card.dp-row{border-top:1px solid currentColor!important;padding-top:10px!important;margin-bottom:24px!important}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .dp-main :is(p,li,ul){font-size:15px!important;line-height:1.3!important;letter-spacing:.01em!important}
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .dp-main>:first-child,:is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .dp-main>ul:first-child>li:first-child{font-size:20px!important;line-height:1.15!important;letter-spacing:-.01em!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .record-card.dp-row{border-top:1px solid currentColor!important;padding-top:10px!important;margin-bottom:24px!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .dp-main :is(p,li,ul){font-size:15px!important;line-height:1.3!important;letter-spacing:.01em!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .dp-main>:first-child,:is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) :is(#curatorMessages,#curatorDrawerLiveStream) .dp-set .dp-main>ul:first-child>li:first-child{font-size:20px!important;line-height:1.15!important;letter-spacing:-.01em!important}
 }
 /* ---- THE NOTE FORM HAS NO FRAME, AND CLOSE IS ITS CROSS (user, 4 Nov 2026: "keep inputs and delete the outline, also close looks
    like a button but can be just a cross") ----
-   The card loses the 1px ink ring the Displaay layer draws on #workInputCard (a box-shadow, not a border); the fields keep their
+   The card loses the 1px ink ring the button layer draws on #workInputCard (a box-shadow, not a border); the fields keep their
    ruled lines, so the form still reads as a sheet. Close is the cross alone in a 44px touch square, no edge and no fill, at every
    width; the word stays in the markup but is set at 0, and the button keeps its aria-label. Hover and focus thicken the cross's
    strokes; keyboard focus also keeps the site's own outline. */
@@ -4370,14 +4370,14 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :root.gmd:not(#t):not(#t):not(#t):not(#t):not(#t):not(#t):not(#t):not(#t):not(#t):not(#t):not(#t):not(#t) #globeViewport>#gmToast.is-rich{width:min(420px,calc(100% - 2 * var(--gmd-gap,16px)))!important}
 @media (prefers-reduced-motion:reduce){:root.gm-map #gmToast{transition:none!important}}
 
-/* ==== TOP STORY: DISPLAAY INFO (user, 5 Nov 2026: "design top story now, layout needs to be similar to this and use serif
-   font, delete slop like icons, greyed out text etc, badges", with displaay.net/typeface/documan) ====
-   The feed from topStory() in assets/phone-maps.js, on the phone and on desktop, set as the foundry's Info block: a 4px ink
+/* ==== TOP STORY: INFO BLOCK (user, 5 Nov 2026: "design top story now, layout needs to be similar to this and use serif
+   font, delete slop like icons, greyed out text etc, badges") ====
+   The feed from topStory() in assets/phone-maps.js, on the phone and on desktop, set as an info block: a 4px ink
    rule and a large plain title; each part of a report under a 14px uppercase label with a 1px rule under it; the headline
    and the words in Serrif Light; the facts as key and value lines with the key hung in a column, closed by a 1px rule; the
    main action a large black rounded button, like "Download Free Full Trials". No icons, no pills or status colours, no grey
    type and no tinted panels: everything is var(--ink) on var(--paper), so it follows the theme. The markup uses its own
-   ts- classes, so none of the older gm-feed, gm-poster or gm-stat rules reach it; the 20 ids out-rank the Displaay layer. */
+   ts- classes, so none of the older gm-feed, gm-poster or gm-stat rules reach it; the 20 ids out-rank the button layer. */
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed:not([hidden]){padding:0!important;background:var(--paper)!important;color:var(--ink)!important}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts{padding:0 20px 48px;color:var(--ink);font-family:var(--sans)}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts *{letter-spacing:0!important;text-indent:0!important;color:var(--ink)!important;font-synthesis:none}
@@ -4403,7 +4403,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-row dt,:is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-row dd{margin:0!important;padding:0!important;font:inherit!important;overflow-wrap:anywhere}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-row a{text-decoration:underline;text-decoration-thickness:var(--ul-w);text-underline-offset:var(--ul-off)}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-share{margin:16px 0 0!important}
-/* The top story's Share is the block's one large button: solid ink, paper type, 20px corners, as the foundry's Download. */
+/* The top story's Share is the block's one large button: solid ink, paper type, 20px corners. */
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-share.is-main{display:flex!important;width:100%!important;height:auto!important;min-height:72px!important;margin:24px 0 0!important;padding:16px!important;border-radius:20px!important;background:var(--ink)!important;color:var(--paper)!important;font:400 24px/1.1 var(--sans)!important}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-share.is-main:hover{text-decoration:underline;text-decoration-thickness:var(--ul-w);text-underline-offset:var(--ul-off)}
 /* A section: its title on a 4px ink rule, the count beside it. */
@@ -4444,7 +4444,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
    With topStory() in assets/phone-maps.js. On a phone the feed is a bottom sheet with three heights set by --ts-h (peek, half,
    full), with a grabber at its top; below full it does not scroll and the map stays in sight and in use above it. On desktop it
    is the side panel: flush to the left edge for the map's full height, square, with a tab on its right edge that folds it away
-   (html.ts-collapsed) and brings it back. Ink and paper only, as the Displaay block above. */
+   (html.ts-collapsed) and brings it back. Ink and paper only, as the button block above. */
 @media (max-width:767px){
   :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed:not([hidden]){top:auto!important;height:var(--ts-h,50vh)!important;max-height:calc(100vh - var(--safe-t,0px) - 8px)!important;overflow-y:hidden!important;border-radius:16px 16px 0 0!important;transform:none!important;transition:height .28s cubic-bezier(.2,.8,.2,1)!important}
   :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed[data-detent="full"]:not([hidden]){overflow-y:auto!important}
@@ -4481,7 +4481,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold details[open]>summary .fold-closed{display:none}
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold details[open]>summary .fold-open{display:inline}
 
-/* ---- THE CHAT COMPOSER, CALM (user, 5 Nov 2026: "design this chat better, now it's out of it; use Displaay buttons and make
+/* ---- THE CHAT COMPOSER, CALM (user, 5 Nov 2026: "design this chat better, now it's out of it; use outlined buttons and make
    outlines grey, so they look thin", with two references: an idle field on a warm ground, and the same field green while typing
    with a large black send square on the right).
    Since 7 Nov 2026 (user: "do not use color when not clicked in and make button just an outline") the field has no ground
@@ -4492,7 +4492,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
    both rows, centred, so it no longer floats above the text. Every edge is a 1px grey hairline, not ink.
    Measured: #000 on #f2f0e6 18.4:1, placeholder #5f5e58 on it 5.7:1; #000 on #cffcc6 19.0:1; #fff on #161616 18.1:1, #b6b6b6 on
    it 9.6:1. The grey edges are the field's boundary, so they keep 3:1 (WCAG 1.4.11): #8a8a8a on #fff 3.5:1, #8a8a8a on #f2f0e6
-   3.0:1, #6e6e6e on #000 4.0:1. The prefix carries 17 ids, one more than the Displaay layer above. */
+   3.0:1, #6e6e6e on #000 4.0:1. The prefix carries 17 ids, one more than the button layer above. */
 @media (min-width:768px){
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode){--cc-ink:#000;--cc-paper:#fff;--cc-ground:transparent;--cc-hint:#5f5e58;--cc-line:#8a8a8a;--cc-typing:#cffcc6}
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html[data-theme="dark"]) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode){--cc-ink:#fff;--cc-paper:#000;--cc-ground:transparent;--cc-hint:#b6b6b6;--cc-line:#6e6e6e}
@@ -4516,7 +4516,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode)>div.justify-between>div:not(:has(>#chatShareBtn)){display:contents!important}
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode) #workKbCloseBtn{display:none!important}
 
-/* Share information and Voice: Displaay buttons, 34px, 10px corners, 15px sentence case, a 1px grey edge; hover is solid ink. */
+/* Share information and Voice: outlined buttons, 34px, 10px corners, 15px sentence case, a 1px grey edge; hover is solid ink. */
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode) :is(#chatShareBtn,#curatorVoiceToggleBtn){justify-self:start!important;display:inline-flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important;width:auto!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 12px!important;border:1px solid var(--cc-line)!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:var(--cc-ink)!important;font:400 15px/1 var(--sans)!important;letter-spacing:.01em!important;text-transform:none!important;white-space:nowrap!important;cursor:pointer}
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode) :is(#chatShareBtn,#curatorVoiceToggleBtn) *{color:inherit!important;font:inherit!important;text-transform:none!important}
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode) #chatShareBtn::before{display:none!important}
@@ -4555,7 +4555,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
    to 2px, so the state is said by more than the hue (and by aria-pressed / the checkbox). The chips had a dot of the full
    colour until 7 Nov 2026 (user: "delete dots from filters").
    Text on the full colours is black in both themes: every fill measures 7:1 or better against #000. The chips sit under a
-   rule sixteen ids deep because the button layer above (#displaay x14) would otherwise paint them ink when pressed. */
+   rule sixteen ids deep because the button layer above (#sp x14) would otherwise paint them ink when pressed. */
 #gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips .gmd-chip.has-color{display:inline-flex!important;align-items:center;background:color-mix(in srgb,var(--layer-color) 22%,var(--paper))!important;color:var(--ink)!important;box-shadow:0 0 0 1px var(--ink)!important}
 #gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips .gmd-chip.has-color:is(:hover,:focus-visible){background:color-mix(in srgb,var(--layer-color) 55%,var(--paper))!important;color:var(--ink)!important;border-color:var(--ink)!important}
 #gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips#gmdChips .gmd-chip.has-color[aria-pressed="true"]{background:var(--layer-color)!important;color:#000!important;box-shadow:0 0 0 2px #000!important}
@@ -4647,9 +4647,8 @@ body:has(#detailDrawer:not(.hidden)) #mapColourKey,
   #mapColourKey#mapColourKey#mapColourKey .mck-info{max-height:40vh}
 }
 
-/* ==== PHONE: FIXES UNDER THE DISPLAAY LAYER (user, 7 Nov 2026: "fix mobile based on visual design and library from displaay.net and
-   the UI from Google Maps") ====
-   The look is the Displaay layer above (1px ink ring, 10/14/20px corners, no shadows). These are the phone things it did not reach:
+/* ==== PHONE: FIXES UNDER THE BUTTON LAYER (user, 7 Nov 2026) ====
+   The look is the button layer above (1px ink ring, 10/14/20px corners, no shadows). These are the phone things it did not reach:
    the record sheet on paper rather than the page's grey, its cross without a grey plate, hairlines between the menu's items, the
    street map's old bar kept off the chat sheet, and the chat's box as one line with the keyboard's arrow beside Send instead of over
    the text. The tokens: --gm-line (the same 1px ink edge as a border, where a ring cannot be drawn) and --gm-plate (the pressed ground). */
@@ -4699,7 +4698,7 @@ body:has(#detailDrawer:not(.hidden)) #mapColourKey,
 }
 
 /* The record's actions are toggles (user, 7 Nov 2026: "make buttons toggles"): outlined when off, filled ink when pressed. Ask in chat is
-   pressed while the record is open over the chat; Money map while the money layers are on. The Displaay layer above fills Ask in chat
+   pressed while the record is open over the chat; Money map while the money layers are on. The button layer above fills Ask in chat
    as the first pill with 14 ids; the 16 here let the pressed state decide instead. */
 @media (max-width:767px){
   :is(#t#t#t#t#t#t#t#t#t#t#t#t#t#t#t#t,html) #dossier-bottom-sheet .record-action-row.gm-actions .record-action:not([aria-pressed="true"]),:is(#t#t#t#t#t#t#t#t#t#t#t#t#t#t#t#t,html) #dossier-sheet-ask-btn:not([aria-pressed="true"]){background:var(--paper)!important;color:var(--ink)!important}
@@ -4708,11 +4707,10 @@ body:has(#detailDrawer:not(.hidden)) #mapColourKey,
 }
 
 /* =====================================================================================================
-   PHONE: DISPLAAY MOBILE TYPE SCALE (user, 7 Nov 2026: "make sure the typography is taken from the mobile
-   version of displaay.net"). Their phone sizes, read from displaay.net/assets/root-*.css with html at 10px:
+   PHONE: MOBILE TYPE SCALE (user, 7 Nov 2026). The phone sizes, with html at 10px:
    smS 14px/130%/.3px, s and body 15px/130% (139% for paragraphs)/.3px, smM 17px/115%/.21px, m 21px/115%/.21px,
    l 28px/110%/-.28px; weight 400 throughout (they have no light), uppercase labels tracked .02em at 1.1;
-   buttons 34px tall, 15px type, 12px side padding. Jokker stands in for Saans, Serrif Light for Serrif. The
+   buttons 34px tall, 15px type, 12px side padding. The
    search field is 17px, not 15px, so iOS does not zoom the page on focus. Long Serrif prose takes 1.25, not
    their 1.15, which they use for a two-line paragraph only. 24 ids, so it outranks every layer above.
    ===================================================================================================== */
@@ -4748,11 +4746,11 @@ body:has(#detailDrawer:not(.hidden)) #mapColourKey,
 
 /* ---- THE NOTE FORM: PROPER FIELDS, HALF THE AIR, A BACK BUTTON (user, 7 Nov 2026: "do proper form field and make margin 50%
    less, add back button with arrow back") ----
-   Each input is a field of its own again: a 1px ink edge with 10px corners (the Displaay button's), 44px tall, the typed words
+   Each input is a field of its own again: a 1px ink edge with 10px corners (the button's), 44px tall, the typed words
    inside it, in place of the ruled lines of 4 Nov. The label stays over the field at 15px. Focus is the site's 2px outline
    around the field itself, not a bar under the block. Every distance of the 5 Nov layer is halved: the card's padding
    (56/64 to 28/32, 28/24 on a phone to 14/12), the head's 16 to 8, the intro's 40 to 20 (28 to 14 on a phone), the
-   checkbox's 32 to 16, the toolbar's 40 to 20. Back is a Displaay button with an arrow, over the title; it does what the
+   checkbox's 32 to 16, the toolbar's 40 to 20. Back is an outlined button with an arrow, over the title; it does what the
    cross does (toggleChatShare), so the chat comes back whichever is pressed. 16 ids, after the layers it replaces. */
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode{padding:28px 32px 32px!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode #noteFormHead{margin:0 0 8px!important;gap:12px!important}
@@ -4767,7 +4765,7 @@ body:has(#detailDrawer:not(.hidden)) #mapColourKey,
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode #noteAckRow{margin:16px 0 0!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode #noteFormStatus{margin:8px 0 0!important}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard.is-mode>div.justify-between{padding-top:20px!important}
-/* Back: the arrow and the word, a Displaay button, 34px, 10px corners, a 1px ink edge; hover and press fill it with ink. It is
+/* Back: the arrow and the word, an outlined button, 34px, 10px corners, a 1px ink edge; hover and press fill it with ink. It is
    the first thing in the form so a screen reader meets it before the title, as a back control is met on a phone. */
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard #noteFormBackBtn{display:inline-flex!important;align-items:center;gap:8px;align-self:flex-start;box-sizing:border-box;height:34px!important;min-height:34px!important;width:auto!important;margin:0 0 16px!important;padding:0 12px 0 10px!important;border:1px solid var(--dp-ink)!important;border-radius:10px!important;background:transparent!important;color:var(--dp-ink)!important;font:400 15px/1.3 var(--sans)!important;letter-spacing:.02em!important;text-decoration:none!important;cursor:pointer;transition:var(--btn-ease)}
 :is(#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote#dpnote,html) #workInputCard #noteFormBackBtn .note-back-arrow{display:block;flex:none;width:16px;height:16px;color:inherit}
@@ -4852,17 +4850,17 @@ body:not(.chat-input-mode-active) #workInputCard #noteFormBackBtn{display:none!i
 }
 
 /* The phone chat's send button is round, as in the Claude app (user, 9 Nov 2026: the triangle in a black square "looks like
-   slop"): a 40px ink circle with the up arrow in paper, 20px. The desktop keeps its Displaay corners. */
+   slop"): a 40px ink circle with the up arrow in paper, 20px. The desktop keeps its button corners. */
 @media (max-width:767px){
   :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #workSendBtn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--ink)!important;color:var(--paper)!important}
   :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #workSendBtn svg{width:20px!important;height:20px!important}
 }
 
 /* ==== PHONE: THE FUNDER'S RECORD IN THE SHEET (user, 9 Nov 2026: "Slop") ====
-   The sheet's cross is the only one on a funder's record (PHONE: MAPS APP hides .hq-close), but the Displaay button layer drew it
+   The sheet's cross is the only one on a funder's record (PHONE: MAPS APP hides .hq-close), but the button layer drew it
    again with fourteen ids, so two crosses sat one under the other. And the head kept the desktop's two lines of air under it. */
 @media (max-width:767px){
-  :is(#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay#displaay,html) #dossier-bottom-sheet.is-hq-sheet #hqPanel .hq-close{display:none!important}
+  :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #dossier-bottom-sheet.is-hq-sheet #hqPanel .hq-close{display:none!important}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet.is-hq-sheet #hqPanel .hq-sheet{padding-bottom:16px!important;margin-bottom:0!important}
 }
 /* ==== DESKTOP: THE CHAT LIKE THE CLAUDE DESKTOP APP (user, 9 Nov 2026: "make chat design like in Claude desktop app with same
@@ -4980,7 +4978,7 @@ body.chat-input-mode-active #workInputCard.is-file-over{outline:1.5px dashed cur
 .review-doc-tile{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--ink);color:var(--paper);font:400 11px/1 var(--sans);letter-spacing:.04em}
 #workInputCard #noteFileList .note-file{border-color:currentColor!important}
 
-/* DROPPED PIN (user, 11 Nov 2026: "make map in cultural atlas work similar to Google Maps"). The place whose sheet is open
+/* DROPPED PIN (user, 11 Nov 2026). The place whose sheet is open
    gets one pin, as a maps app drops one: on the globe it is drawn on the card layer (drawDroppedPin in index.html), on the
    street map it is this marker. Solid ink, no dot in it (user, 13 Nov 2026: "dont add dot on pin"), with a 1px paper edge, so it reads on hairlines and land in both
    themes; it falls into place, and with reduced motion it is simply there. It takes no clicks: the space's badge under it does. */

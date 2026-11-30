@@ -1091,7 +1091,7 @@
   // map. A click on a mark still does what it did (asks the chat, or opens the funder's record in the sheet).
   window.atlasLayersDrawTip = function () {};
   void drawMarkTip; void TIP_BOXES;
-  // The funder badges take their form from displaay.net/typefaces: a pill (fully rounded ends), a 1px edge in the colour of
+  // The funder badges take the form of a pill (fully rounded ends), a 1px edge in the colour of
   // its text, 10px of air either side of the words. The name pill is filled in the kind's colour with black text (the pale
   // fills measure 7:1 or better against black); the kind pill is an outline on the map's own ground, so it reads as a tag
   // to the name and not a second name. The box the layout placed (it.box) holds both, with a 4px gap between them.
@@ -1123,8 +1123,8 @@
     const named = !pinned || fitWords(m.label, 40) !== m.label;
     const lines = [named ? clip(m.label) : null, !pinned && m.sub ? clip(m.sub) : null, m.sub2 ? clip(m.sub2) : null, act].filter(Boolean);
     ctx.save(); ctx.font = '400 15px "Atlas Serif", "Times New Roman", Times, "EB Garamond", serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    // A stack of pills, as the funder names are (displaay.net/typefaces): the name filled in the mark's colour, what it is in
-    // outlined pills under it, and what a click does as a solid ink pill, as Displaay sets its one action. Each pill is as
+    // A stack of pills, as the funder names are: the name filled in the mark's colour, what it is in
+    // outlined pills under it, and what a click does as a solid ink pill. Each pill is as
     // wide as its own words; the stack hangs from the side nearest the mark.
     const dark = document.documentElement.getAttribute('data-theme') === 'dark', ink = dark ? '#fff' : '#000', paper = dark ? '#000' : '#fff';
     const h = 24, gap = 4, ws = lines.map(t => ctx.measureText(t).width + 2 * PILL_PAD), w = Math.max(...ws);
