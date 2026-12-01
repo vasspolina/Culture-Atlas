@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/sheet.css?v=963">
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-  <script>(function(){var c=(/[?&]cover=([123])/.exec(location.search)||[])[1]||"2";document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
+  <script>(function(){var c=(/[?&]cover=([1-4])/.exec(location.search)||[])[1]||"2";document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
   <style>
     /* The front page, opened from the name in the atlas's header (user, 30 Nov 2026). The opening: three artists'
        images from the Images page on a grey band, a different three each day, with "Leaving it" and "on the table"
@@ -194,6 +194,32 @@
       :root.ip-loading main#main > div.welcome .words,:root.ip-loading main#main > div.welcome .u{opacity:0!important}
       @media (max-width:600px){main#main > div.welcome .splash{height:150vw!important}}
       @media (prefers-reduced-motion:reduce){main#main > div.welcome .splash,main#main > div.welcome .words,main#main > div.welcome .u{transition:none!important}}
+      /* Glyph beads: grade colours as on the map (index.html GRADE_INK), light ground and dark ground. */
+      main#main > div.welcome{--g0:#6b6b6b;--g1:#007a80;--g2:#0000ff;--g3:#6e6a00;--g4:#8a322e;--g5:#b000b0}
+      :root[data-theme="dark"] main#main > div.welcome,main#main > div.welcome .n{--g0:#a3a3a3;--g1:#b8fbff;--g2:#9466ff;--g3:#ffff3c;--g4:#ff3b1f;--g5:#ff5eff}
+      main#main > div.welcome .g0{--gc:var(--g0)}main#main > div.welcome .g1{--gc:var(--g1)}main#main > div.welcome .g2{--gc:var(--g2)}
+      main#main > div.welcome .g3{--gc:var(--g3)}main#main > div.welcome .g4{--gc:var(--g4)}main#main > div.welcome .g5{--gc:var(--g5)}
+      main#main > div.welcome :is(.u .dot.px,.n .st) svg{display:block!important;width:100%!important;height:100%!important;fill:var(--gc,currentColor)!important}
+      main#main > div.welcome .u .dot.px{background:none!important;border:0!important;left:-6px!important;top:-6px!important;width:12px!important;height:12px!important}
+      main#main > div.welcome .u .dot.px.hub{left:-10px!important;top:-10px!important;width:20px!important;height:20px!important}
+      /* Cover 4: the black bust, gold chain, glyph stones on small gold settings. */
+      main#main > div.welcome .n{display:none!important}
+      :root[data-cover="4"] main#main > div.welcome .words,:root[data-cover="4"] main#main > div.welcome .collage{display:none!important}
+      :root[data-cover="4"] main#main > div.welcome .n{display:block!important;position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
+        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;overflow:hidden!important;--gold:#c99a3b}
+      @media (max-width:600px){html:root[data-cover="4"] main#main > div.welcome .n{height:150vw!important}}
+      main#main > div.welcome .n .n-art{position:absolute!important;left:0!important;top:0!important}
+      main#main > div.welcome .n .n-bust{fill:#121211!important}
+      main#main > div.welcome .n polyline{fill:none!important;stroke:var(--gold)!important;stroke-width:1.6!important;stroke-linejoin:round!important}
+      main#main > div.welcome .n a.st{position:absolute!important;display:block!important;width:var(--s)!important;height:var(--s)!important;padding:0!important;
+        box-sizing:border-box!important;transform:translate(-50%,-50%)!important;background:none!important;line-height:0!important}
+      main#main > div.welcome .n a.st::before{content:none!important}
+      main#main > div.welcome .n a.st:hover,main#main > div.welcome .n a.st:focus-visible{z-index:2!important;outline:1px solid #fff!important;outline-offset:2px!important}
+      main#main > div.welcome .n .n-title{position:absolute!important;left:var(--sh-pad)!important;top:calc(var(--sh-s-lh) * .8)!important;margin:0!important;
+        font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;font-weight:700!important;font-size:clamp(18px,2.4vw,34px)!important;line-height:1.02!important;color:var(--sh-ink)!important}
+      main#main > div.welcome .n .n-title small{display:block!important;font-family:"Atlas Serif","Times New Roman",Times,serif!important;font-weight:400!important;font-style:italic!important;font-size:.45em!important;margin-top:.5em!important}
+      main#main > div.welcome .n .n-cap{position:absolute!important;left:50%!important;bottom:calc(var(--sh-s-lh) * .6)!important;transform:translateX(-50%)!important;margin:0!important;
+        width:min(34rem,70vw)!important;text-align:center!important;font-size:.8em!important;color:#f3efe4!important}
       main#main > div.welcome .covers{position:absolute!important;z-index:6!important;right:var(--sh-pad)!important;bottom:calc(var(--sh-s-lh) * .6)!important;margin:0!important;
         font-size:.8em!important;display:flex!important;gap:.6em!important}
       main#main > div.welcome .covers a[aria-current="true"]{text-decoration:underline!important}
@@ -255,7 +281,8 @@
     <div class="words" aria-hidden="true"><span class="card"><span class="cw cw-v">on the table</span><span class="cw cw-h"><span>Leaving it</span></span></span><div class="wl"></div></div>
     <div class="splash" aria-hidden="true"></div>
     <ul class="u" aria-label="Today’s spaces"></ul>
-    <p class="covers" aria-label="Cover"><a href="?cover=1">1</a><a href="?cover=2">2</a><a href="?cover=3">3</a></p>
+    <div class="n" role="group" aria-label="Spaces as a necklace"></div>
+    <p class="covers" aria-label="Cover"><a href="?cover=1">1</a><a href="?cover=2">2</a><a href="?cover=3">3</a><a href="?cover=4">4</a></p>
   </div>
 
   <div class="page">
@@ -401,10 +428,10 @@
     setTimeout(() => document.documentElement.classList.remove('ip-loading'), Math.max(0, 1200 - (Date.now() - t0)));
   };
   setTimeout(finish, 5000);
-  if (document.documentElement.getAttribute('data-cover') === '3') finish();
+  if (/^[34]$/.test(document.documentElement.getAttribute('data-cover'))) finish();
   window.addEventListener('load', () => {
     // Cover 3 shows no pictures, so it waits for none.
-    const imgs = document.documentElement.getAttribute('data-cover') === '3' ? [] : [...document.querySelectorAll('.welcome .collage img')];
+    const imgs = /^[34]$/.test(document.documentElement.getAttribute('data-cover')) ? [] : [...document.querySelectorAll('.welcome .collage img')];
     Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(finish);
   });
   const later = () => { clearTimeout(t); t = setTimeout(tone, 60); };
@@ -465,6 +492,60 @@
   // at a pendant, a fan of beads with five tassels. Every bead is a link to a space on the map; the strand beads carry
   // the space's name pointing outward, alphabetical from the left shoulder round to the right. A solid bead is a
   // space whose record has a flag, a ring one with none; some flags are written inside the strands in brown.
+  // The map's pixel glyphs (index.html, atlasPixelGlyph; user, 1 Dec 2026: "now add these instead of dots"): each space
+  // is a 5 by 5 sprite, mirrored, seeded from its name, inside its tier's outline (round clean, square flagged, peak
+  // unverified) and in its grade's colour, so a bead here is the same figure as the space's mark on the map.
+  const PIXEL_MASK = { circle: ['01110', '11111', '11111', '11111', '01110'], square: ['11111', '11111', '11111', '11111', '11111'],
+    triangle: ['00100', '01110', '01110', '11111', '11111'] };
+  const TIER_SHAPE = { A: 'circle', B: 'square', U: 'triangle' };
+  const glyphCache = new Map();
+  function pixelGlyph(name, shape) {
+    const key = shape + '|' + name;
+    let g = glyphCache.get(key);
+    if (g) return g;
+    let h = 2166136261;
+    for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const mask = PIXEL_MASK[shape] || PIXEL_MASK.circle;
+    const room = mask.join('').split('').filter(v => v === '1').length;
+    const onePiece = (g, n) => {
+      const start = g.flat().indexOf(true); if (start < 0) return false;
+      const seen = new Set([start]), todo = [start];
+      while (todo.length) {
+        const i = todo.pop(), r = Math.floor(i / 5), c = i % 5;
+        [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([rr, cc]) => {
+          const j = rr * 5 + cc;
+          if (rr >= 0 && rr < 5 && cc >= 0 && cc < 5 && g[rr][cc] && !seen.has(j)) { seen.add(j); todo.push(j); }
+        });
+      }
+      return seen.size === n;
+    };
+    let best = null;
+    for (let tries = 0; tries < 60; tries++) {
+      g = []; let n = 0;
+      for (let r = 0; r < 5; r++) {
+        const row = [];
+        for (let c = 0; c < 3; c++) row.push(mask[r][c] === '1' && rnd() < 0.62);
+        const full = [row[0], row[1], row[2], row[1], row[0]];
+        full.forEach(v => { if (v) n++; });
+        g.push(full);
+      }
+      if (n >= Math.ceil(room * 0.55) && n <= Math.floor(room * 0.85) && onePiece(g, n)) { best = g; break; }
+    }
+    g = best || mask.map(row => row.split('').map(v => v === '1'));
+    glyphCache.set(key, g);
+    return g;
+  }
+  const BEAD = new Map((D.beads || []).map(b => [b[0], b]));
+  // The glyph as a small SVG, in the colour of the space's grade (class g0..g5, coloured in the style above).
+  function glyphSvg(name) {
+    const b = BEAD.get(name) || [name, '', 'A', 0, 0];
+    const g = pixelGlyph(String(name), TIER_SHAPE[b[2]] || 'circle');
+    let d = '';
+    g.forEach((row, r) => row.forEach((on, c) => { if (on) d += `M${c} ${r}h1v1h-1z`; }));
+    return { svg: `<svg viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="${d}"/></svg>`, grade: b[3] || 0, tier: b[2] };
+  }
+
   const U = document.querySelector('.welcome .u');
   function drawU() {
     if (!U || cov !== '3') return;
@@ -521,7 +602,8 @@
       tas.map(col => `<polyline points="${poly(col)}"/>`).join('') + `</svg></li>`;
     const room = (p, left) => left ? p.x - 12 : W - p.x - 12;
     let html = svg;
-    const bead = (r, extra) => `<a class="dot${r.flags.length ? '' : ' none'}${extra || ''}" href="${onMap(r.name)}" aria-label="${esc(r.name)}" title="${esc(r.name + ', ' + r.place)}"></a>`;
+    const bead = (r, extra) => { const gl = glyphSvg(r.name);
+      return `<a class="dot px g${gl.grade}${extra || ''}" href="${onMap(r.name)}" aria-label="${esc(r.name)}" title="${esc(r.name + ', ' + r.place)}">${gl.svg}</a>`; };
     pts.forEach((p, i) => {
       const r = named[i]; if (!r) return;
       const left = Math.cos(p.a * Math.PI / 180) < -.01;
@@ -540,7 +622,7 @@
     pend.forEach((b, i) => { const r = rest[i]; if (r) html += `<li style="left:${f2(b.x)}px;top:${f2(b.y)}px">${bead(r, b.hub ? ' hub' : '')}</li>`; });
     const tsz = Math.max(13, Math.min(W * .028, 40));
     html += `<li class="u-title" style="left:${cx}px;top:${(yTop + Hc * .42).toFixed(0)}px;font-size:${tsz.toFixed(0)}px" aria-hidden="true">Leaving it<br>on the table<small>Who funds the museum?</small></li>`;
-    html += `<li class="u-key" style="left:var(--sh-pad);bottom:calc(var(--sh-s-lh) * .6);top:auto"><i></i>a flag in the record<br><i class="none"></i>no flag recorded<br>${rows.length} of ${fmt(D.stats.spaces)} spaces, a different set each day; every bead opens one</li>`;
+    html += `<li class="u-key" style="left:var(--sh-pad);bottom:calc(var(--sh-s-lh) * .6);top:auto">Each bead is the space’s mark on the map: round clean, square flagged, peaked unverified,<br>in its grade’s colour. ${rows.length} of ${fmt(D.stats.spaces)} spaces, a different set each day; every bead opens one</li>`;
     U.style.setProperty('--u-fs', fs + 'px');
     U.innerHTML = html;
     U.querySelectorAll('a.tabout').forEach(a => a.tabIndex = -1);  // the name beside it is the keyboard stop
@@ -548,6 +630,90 @@
   drawU();
   let ut = 0;
   window.addEventListener('resize', () => { clearTimeout(ut); ut = setTimeout(drawU, 80); });
+
+  // Cover 4: a bridal necklace on a black bust (user, 1 Dec 2026, after a gold kundan set: "add also option like this
+  // one that will change on load"). A choker of square stones, three rows of scalloped swags with drops under it, a
+  // medallion on each shoulder, three long strands joined at the centre by small medallions, and a flower pendant. Every
+  // stone is a space, drawn bare as its pixel glyph (user: "literally these shapes in place of diamonds"), and opens it on the map; the spaces are drawn afresh on each load.
+  const N = document.querySelector('.welcome .n');
+  const shuffled = (D.beads || []).slice();
+  for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
+  function drawN() {
+    if (!N || cov !== '4') return;
+    const W = N.clientWidth, H = N.clientHeight;
+    if (!W || !H) return;
+    const cx = W / 2, f2 = n => n.toFixed(1);
+    const sc = Math.min(W / 1280, H / 860) * (W < 600 ? 1.5 : 1);  // stone size scale
+    const nw = Math.min(W * .075, H * .12), sw = Math.min(W * .34, H * .78);
+    const stones = [], chains = [];
+    const add = (x, y, size, kind, rot) => stones.push({ x, y, s: size * Math.max(.6, sc), kind: kind || '', rot: rot || 0 });
+    // choker: two rows on a shallow curve round the neck
+    const yc = H * .13, sag = H * .035, cw = nw * 1.35;
+    const nt = Math.max(9, Math.round(2 * cw / (17 * Math.max(.6, sc))));
+    for (let row = 0; row < 2; row++) {
+      const pts = [];
+      for (let k = 0; k < nt; k++) { const u = k / (nt - 1), x = cx - cw + 2 * cw * u, y = yc + row * 17 * Math.max(.6, sc) + sag * (1 - (2 * u - 1) ** 2); pts.push([x, y]); add(x, y, row ? 11 : 16, row ? '' : 'tile'); }
+      chains.push(pts);
+    }
+    // swags: three rows, each wider and lower, a drop under every swag of the lower two rows
+    const yl = yc + 34 * Math.max(.6, sc) + sag, dep = H * .075;
+    for (let row = 0; row < 3; row++) {
+      const n = 3 + 2 * row, hw = cw * (1.05 + row * .55), y0 = yl + row * dep * .75;
+      for (let k = 0; k < n; k++) {
+        const xa = cx - hw + 2 * hw * k / n, xb = cx - hw + 2 * hw * (k + 1) / n, m = Math.max(4, Math.round((xb - xa) / (11 * Math.max(.6, sc)))), pts = [];
+        for (let j = 0; j <= m; j++) { const u = j / m, x = xa + (xb - xa) * u, y = y0 + dep * Math.sin(Math.PI * u); pts.push([x, y]); if (j < m || k === n - 1) add(x, y, 10); }
+        chains.push(pts);
+        if (row) add((xa + xb) / 2, y0 + dep + 15 * Math.max(.6, sc), 15, 'drop');
+      }
+    }
+    // shoulder medallions and the three long strands between them
+    const mx = Math.min(sw * .86, cw * 2.9), my = yl + dep * 2.6;
+    [-1, 1].forEach(sd => { add(cx + sd * mx, my - 34 * Math.max(.6, sc), 24, "big"); add(cx + sd * mx, my, 34, "big"); });
+    const bottoms = [H * .6, H * .67, H * .74];
+    bottoms.forEach((yb, j) => {
+      const y0 = my + 12 * Math.max(.6, sc) + j * 10 * Math.max(.6, sc), x0 = cx - mx, x1 = cx + mx;
+      const ctrlY = 2 * yb - y0, pts = [];
+      let len = 0, prev = [x0, y0];
+      const q = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ctrlY + t * t * y0];
+      const samp = [];
+      for (let k = 0; k <= 300; k++) { const p = q(k / 300); len += Math.hypot(p[0] - prev[0], p[1] - prev[1]); samp.push([p, len]); prev = p; }
+      const step = 14 * Math.max(.6, sc);
+      for (let d = step * 1.6, k = 0; d < len - step * 1.4; d += step) {
+        while (samp[k][1] < d) k++;
+        const p = samp[k][0];
+        pts.push(p);
+        if (Math.abs(p[0] - cx) > step * .8) add(p[0], p[1], 12);
+      }
+      chains.push(pts);
+      add(cx, yb, j === 2 ? 20 : 16, 'big');
+    });
+    // the flower pendant
+    const rF = 31 * Math.max(.6, sc), pyc = bottoms[2] + rF * 1.6;
+    chains.push([[cx, bottoms[2]], [cx, pyc]]);
+    for (let k = 0; k < 12; k++) { const a = k * 30 * Math.PI / 180; add(cx + rF * Math.sin(a), pyc - rF * Math.cos(a), 15, 'drop', k * 30); }
+    add(cx, pyc, 36, "drop");
+    const bust = `M${f2(cx - nw)},-5 L${f2(cx - nw)},${f2(H * .15)} C${f2(cx - nw)},${f2(H * .27)} ${f2(cx - sw)},${f2(H * .24)} ${f2(cx - sw)},${f2(H * .44)} L${f2(cx - sw)},${f2(H + 5)} ` +
+      `L${f2(cx + sw)},${f2(H + 5)} L${f2(cx + sw)},${f2(H * .44)} C${f2(cx + sw)},${f2(H * .24)} ${f2(cx + nw)},${f2(H * .27)} ${f2(cx + nw)},${f2(H * .15)} L${f2(cx + nw)},-5 Z`;
+    let html = `<svg class="n-art" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="n-bust" d="${bust}"/>` +
+      chains.map(pts => `<polyline points="${pts.map(p => f2(p[0]) + ',' + f2(p[1])).join(' ')}"/>`).join('') + `</svg>`;
+    stones.forEach((st, i) => {
+      const b = shuffled[i % shuffled.length];
+      const gl = glyphSvg(b[0]);
+      html += `<a class="st ${st.kind} g${gl.grade}" href="${onMap(b[0])}" style="left:${f2(st.x)}px;top:${f2(st.y)}px;--s:${f2(st.s)}px;--r:${st.rot}deg" ` +
+        `aria-label="${esc(b[0])}" data-place="${esc(b[1])}">${gl.svg}</a>`;
+    });
+    html += `<p class="n-title" aria-hidden="true">Leaving it<br>on the table<small>Who funds the museum?</small></p>` +
+      `<p class="n-cap" aria-live="polite">${stones.length} spaces, drawn afresh on every visit. Each stone is a space’s mark on the map; point at one to read it.</p>`;
+    N.innerHTML = html;
+    const cap = N.querySelector('.n-cap'), base = cap.textContent;
+    const show = a => { cap.textContent = a ? `${a.getAttribute('aria-label')}${a.dataset.place ? ', ' + a.dataset.place : ''}` : base; };
+    N.addEventListener('pointerover', e => show(e.target.closest('a.st')));
+    N.addEventListener('pointerleave', () => show(null));
+    N.addEventListener('focusin', e => show(e.target.closest('a.st')));
+  }
+  drawN();
+  let nt2 = 0;
+  window.addEventListener('resize', () => { clearTimeout(nt2); nt2 = setTimeout(drawN, 80); });
 
   const f = pick(D.featured, 0);
   document.getElementById('feat').innerHTML = `
