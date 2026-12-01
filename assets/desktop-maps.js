@@ -400,7 +400,7 @@
     let repKey = '';
     // The reports follow the filters over the map (user, 13 Nov 2026: "make it filter reports by epstein connections"):
     // with a filter or a grade on, only the reports about the spaces it keeps are listed, and the title names the filter.
-    // Epstein and Funding read the funding maps, which load on first use; until then the list is empty, and it fills in
+    // Funding reads the funding maps, which load on first use; until then the list is empty, and it fills in
     // when layers.js fires atlas:filter again after the load.
     const repTitle = rep.querySelector('#shReportsTitle');
     function renderReports() {
@@ -514,7 +514,7 @@
       // The map's top right (user, 10 Nov 2026): a first line of two
       // underlined phrases with a small joining word and a small figure after them;
       // a short paragraph whose first line steps in from the right, ending on an underlined italic credit; a small italic
-      // "with"; then three large names, each with a tiny italic tag at its top left. The atlas's name is the
+      // "with"; then two large names, each with a tiny italic tag at its top left. The atlas's name is the
       // first line and takes the map back to the world; the credit, "in the chat", opens the chat; each name is one of the
       // map's filters and turns it on or off. The counts are read from the data.
       tag.innerHTML =
@@ -524,7 +524,6 @@
         '<p class="pt-with">with</p>' +
         '<div class="pt-lineup">' +
         '<p class="pt-row"><button type="button" class="pt-big" data-layer="funding"><i class="pt-tag">filter</i>Funding</button></p>' +
-        '<p class="pt-row"><button type="button" class="pt-big" data-layer="epstein"><i class="pt-tag">filter</i>Epstein</button></p>' +
         '<p class="pt-row"><button type="button" class="pt-big" data-layer="propaganda"><i class="pt-tag">filter</i>Propaganda</button></p>' +
         '</div>';
       tag.querySelector('.pt-credit').addEventListener('click', () => { const sw = window.setWorkspaceTab || g('setWorkspaceTab'); if (typeof sw === 'function') sw('chat'); const w = $('workInput'); if (w) w.focus(); });

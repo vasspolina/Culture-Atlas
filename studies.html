@@ -35,6 +35,9 @@
     nav.toc{margin:var(--L) 0;border-top:1px solid var(--line)}
     nav.toc ol{list-style:none;margin:0;padding:0}
     nav.toc li{border-bottom:1px solid var(--line);padding:6px 0;max-width:none}
+    /* A contents row already has its rule under it, and the bar its box, so their links carry no underline as well (on a phone the two lines read as a double underline). The page-wide link rule in atlas.css outranks a plain selector, hence !important. The underline comes back under the pointer and on keyboard focus. */
+    nav.toc a,.bar a{text-decoration:none!important}
+    nav.toc a:is(:hover,:focus-visible){text-decoration:underline!important}
     nav.toc .meta{display:block}
     .study{border-top:1px solid var(--line);padding-top:var(--L);margin-top:calc(var(--L) * 2);scroll-margin-top:var(--L)}
     .study h2{font:400 var(--fs-l)/1.15 var(--sans);margin:0 0 4px;text-wrap:balance}
