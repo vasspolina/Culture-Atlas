@@ -630,8 +630,9 @@
       set('--sh-chips-l', `${Math.round(v.left + pad)}px`);
       set('--sh-chips-t', top ? `${Math.round(v.top + pad * 0.6)}px` : 'auto');
       // At the foot they stand above the scale bar and the coordinates the globe draws there (15px figures whose tops reach
-      // about 49px up from the map's foot); a pad's height left the pills over "0 … km" (20 Nov 2026).
-      set('--sh-chips-b', top ? 'auto' : `${Math.round(window.innerHeight - v.bottom + Math.max(pad, 60))}px`);
+      // about 49px up from the map's foot); a pad's height left the pills over "0 … km" (20 Nov 2026). 20px lower than that
+      // since 1 Dec 2026 (user: "drop filter 20px down").
+      set('--sh-chips-b', top ? 'auto' : `${Math.round(window.innerHeight - v.bottom + Math.max(pad, 60) - 20)}px`);
       // At the foot they also keep left of the street map's scale bar, which stands at the map's bottom right at their height;
       // the last pill ran into its figure (user, 30 Nov 2026). Its room is its widest (110px bar, padding and rules), as it
       // changes length with the zoom.

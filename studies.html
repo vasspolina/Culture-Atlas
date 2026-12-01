@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Studies – Leaving it on the table</title>
-  <meta name="description" content="The Leaving it on the table studies that cross many institutions: Epstein, Democracy Now!, Bellingcat, WikiLeaks, Brazil's tax incentives, shared funders, community-led spaces, what institutions publish about their money, what the field says, MoMA and the Tear Gas Biennial." />
+  <meta name="description" content="The Leaving it on the table studies that cross many institutions: Epstein, Democracy Now!, Bellingcat, WikiLeaks, Brazil's tax incentives, shared funders, community-led spaces, what institutions publish about their money, what the field says, cronyism in who runs culture, MoMA and the Tear Gas Biennial." />
   <link rel="canonical" href="https://leavingitonthetable.com/studies.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Leaving it on the table">
   <meta property="og:title" content="Studies – Leaving it on the table">
-  <meta property="og:description" content="The Leaving it on the table studies that cross many institutions: Epstein, Democracy Now!, Bellingcat, WikiLeaks, Brazil's tax incentives, shared funders, community-led spaces, what institutions publish about their money, what the field says, MoMA and the Tear Gas Biennial.">
+  <meta property="og:description" content="The Leaving it on the table studies that cross many institutions: Epstein, Democracy Now!, Bellingcat, WikiLeaks, Brazil's tax incentives, shared funders, community-led spaces, what institutions publish about their money, what the field says, cronyism in who runs culture, MoMA and the Tear Gas Biennial.">
   <meta property="og:url" content="https://leavingitonthetable.com/studies.html">
   <meta property="og:image" content="https://leavingitonthetable.com/assets/icons/share-card.png">
   <meta property="og:image:width" content="1200">
@@ -59,6 +59,7 @@
     th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
     th{font-weight:400;border-bottom:1px solid var(--ink)}
     td:first-child{min-width:10em}
+    td a[rel=noopener]{overflow-wrap:anywhere}
     .records{columns:16em;column-gap:24px;margin:0;padding:0;list-style:none}
     .records li{break-inside:avoid;font-size:var(--fs-s);max-width:none}
     .open{display:inline-block;margin-top:var(--L);padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
@@ -83,10 +84,19 @@
   (function () {
     var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var rec = function (name, label) { return '<a href="./?inst=' + encodeURIComponent(name) + '">' + esc(label || name) + '</a>'; };
+    // A source URL in a table cell is a link; the rest of the cell stays text.
+    var linkify = function (text) {
+      var t = String(text == null ? '' : text), out = '', last = 0;
+      t.replace(/https?:\/\/[^\s'"\]<>]+/g, function (u, i) {
+        out += esc(t.slice(last, i)) + '<a href="' + esc(u) + '" rel="noopener">' + esc(u) + '</a>';
+        last = i + u.length; return u;
+      });
+      return out + esc(t.slice(last));
+    };
     var cell = function (text, link) {
       if (typeof link === 'string') return rec(link, text);
       if (Array.isArray(link)) return link.map(function (p) { return p[1] ? rec(p[1], p[0]) : esc(p[0]); }).join(', ');
-      return esc(text);
+      return linkify(text);
     };
     var table = function (t, i) {
       var head = '<tr>' + (t.head || []).map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr>';
@@ -94,7 +104,7 @@
       var body = '<div class="scroll"><table><caption>' + esc(t.title) + '</caption><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
       return '<details class="tab"' + (t.rows.length <= 12 ? ' open' : '') + '><summary>' + esc(t.title || 'Table') + ' (' + t.rows.length + ' rows)</summary>' + body + '</details>';
     };
-    fetch('assets/studies.json?v=657').then(function (r) { return r.json(); }).then(function (S) {
+    fetch('assets/studies.json?v=993').then(function (r) { return r.json(); }).then(function (S) {
       document.getElementById('count').textContent = S.length + ' studies, naming ' + S.reduce(function (n, s) { return n + s.records.length; }, 0) + ' records on the atlas.';
       document.getElementById('toc').innerHTML = S.map(function (s) {
         return '<li><a href="#' + esc(s.key) + '">' + esc(s.title) + '</a><span class="meta">' + esc(s.kick) + '</span></li>';
