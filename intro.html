@@ -126,8 +126,10 @@
         transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1))!important}
       main#main > div.welcome .words .ln .ch.sm{font-size:.7em!important;vertical-align:.3em!important}
       main#main > div.welcome .words .ch.gap{width:.32em!important}
-      :root[data-theme="dark"] main#main > div.welcome .words{mix-blend-mode:difference!important}
-      :root[data-theme="dark"] main#main > div.welcome .words .wl{color:#fff!important}
+      /* Black over a light ground, white over a dark one, letter by letter (user, 1 Dec 2026: "make it white when
+         overlaps black and other way around"); the script below reads the ground and sets .on-dark. */
+      main#main > div.welcome .words .ln .ch{transition:color .2s ease!important}
+      main#main > div.welcome .words .ln .ch.on-dark{color:#fff!important}
       @media (max-width:600px){
         main#main > div.welcome .words{height:150vw!important}
         main#main > div.welcome .words .wl{font-size:6.6vw!important}
@@ -271,6 +273,64 @@
     }).join('');
     return `<span class="ln${L.arc ? ' ln-arc' : ''}${L.sp ? ' ln-sp' : ''}">${cells}</span>`;
   }).join('');
+
+  // Each letter white over a dark ground and black over a light one (user, 1 Dec 2026: "make it white when overlaps
+  // black and other way around"). The ground is the topmost picture under the letter, else the grey band; 25 points
+  // across the letter's box are read from the pictures (same-origin, drawn small into a canvas) and averaged.
+  const lum = (r, g, b) => (.2126 * r + .7152 * g + .0722 * b) / 255;
+  const shots = new Map();
+  function pixels(img) {
+    if (shots.has(img)) return shots.get(img);
+    let px = null;
+    try {
+      const w = 160, hgt = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = hgt;
+      const cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, w, hgt);
+      px = { w, h: hgt, d: cx.getImageData(0, 0, w, hgt).data };
+    } catch (e) { px = null; }
+    if (img.complete && img.naturalWidth) shots.set(img, px);
+    return px;
+  }
+  function bandLum() {
+    const m = /#?([0-9a-f]{6})/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--ip-table'));
+    if (!m) return .8;
+    const n = parseInt(m[1], 16);
+    return lum(n >> 16, (n >> 8) & 255, n & 255);
+  }
+  function tone() {
+    const imgs = [...document.querySelectorAll('.welcome .collage img')].filter(i => i.complete && i.naturalWidth)
+      .map((img, i) => ({ img, r: img.getBoundingClientRect(), z: +getComputedStyle(img.parentNode).zIndex || 0, i }))
+      .sort((a, b) => b.z - a.z || b.i - a.i);
+    const band = bandLum();
+    wl.querySelectorAll('.ch:not(.gap)').forEach(ch => {
+      const b = ch.getBoundingClientRect();
+      let sum = 0, n = 0;
+      for (let gy = 1; gy <= 5; gy++) for (let gx = 1; gx <= 5; gx++) {
+        const x = b.left + b.width * gx / 6, y = b.top + b.height * gy / 6;
+        const hit = imgs.find(o => x >= o.r.left && x < o.r.right && y >= o.r.top && y < o.r.bottom);
+        let v = band;
+        if (hit) {
+          const p = pixels(hit.img);
+          if (p) {
+            const px = Math.min(p.w - 1, Math.floor((x - hit.r.left) / hit.r.width * p.w));
+            const py = Math.min(p.h - 1, Math.floor((y - hit.r.top) / hit.r.height * p.h));
+            const k = (py * p.w + px) * 4;
+            v = lum(p.d[k], p.d[k + 1], p.d[k + 2]);
+          }
+        }
+        sum += v; n++;
+      }
+      ch.classList.toggle('on-dark', sum / n < .5);
+    });
+  }
+  let t = 0;
+  const later = () => { clearTimeout(t); t = setTimeout(tone, 60); };
+  window.addEventListener('load', later);
+  window.addEventListener('resize', later);
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') later(); }, true);
+  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
 })();
 </script>
 <script src="assets/intro-page-data.js?v=963"></script>
