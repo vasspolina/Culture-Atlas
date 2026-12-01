@@ -579,7 +579,9 @@
     // for each grade"): the map's colours are now the grades', so its filters are too. Each chip drives the same grade filter
     // as the list of grades (assets/layers.js atlasSetLetterGrade); one at a time, pressed again for every space. The data-grade
     // values are 1 to 5, as a record stores them; assets/layers.js leaves any chip with data-grade alone when it repaints.
-    const GRADES = [[1, 'A'], [2, 'B'], [3, 'C'], [4, 'D'], [5, 'F']];
+    // One grade chip, grade A, named Untainted funding, in place of the five (user, 1 Dec 2026: "delete grades from filters,
+    // just add one for grade a and call it Untainted funding"). It drives the same grade filter, set to 1.
+    const GRADES = [[1, 'Untainted funding']];
     function gradePills() {
       if (typeof window.atlasSetLetterGrade !== 'function' || !chips.querySelector('button')) return;
       if (!chips.querySelector('button[data-grade]')) {
@@ -588,8 +590,8 @@
           b.type = 'button';
           b.className = 'gmd-chip sh-grade-chip sh-letter-chip';
           b.dataset.grade = String(n);
-          b.textContent = 'Grade ' + l;
-          b.title = `Show only grade ${l} spaces; press again to show every space`;
+          b.textContent = l;
+          b.title = 'Show only spaces with untainted funding (grade A: amounts published, no flagged funder); press again to show every space';
           b.addEventListener('click', () => { window.atlasSetLetterGrade(window.atlasLetterGrade() === n ? null : n); gradePills(); });
           chips.appendChild(b);
         });
