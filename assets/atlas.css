@@ -1933,7 +1933,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root[data-theme] #chatRecordsInfo>summary{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;border-radius:0;font:400 var(--fs-m)/1.2 var(--sans)}
   :root[data-theme] #chatRecordsInfo>summary::after,:root[data-theme] #chatRecordsInfo[open]>summary::after{content:"+";font:300 28px/1 var(--sans);transition:transform .2s var(--ease)}
   :root[data-theme] #chatRecordsInfo[open]>summary::after{transform:rotate(45deg)}
-  :root[data-theme] #chatRecordsInfo>summary:hover{text-underline-offset:.2em}
+  :root[data-theme] #chatRecordsInfo>summary:hover{text-underline-offset:var(--ul-off)}
   :root[data-theme] #chatRecordsInfo>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   :root[data-theme] #chatRecordsInfo[open]>summary{margin-bottom:4px}
 }
@@ -2061,7 +2061,7 @@ div:has(>#topThemeBtn){column-gap:0}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile>summary::before{content:"";flex:none;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid currentColor;transform:rotate(-90deg);transition:transform .2s var(--ease)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile[open]>summary::before{transform:rotate(0)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile>summary::after,:root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile[open]>summary::after{content:none!important;display:none!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile>summary:hover{text-decoration:underline!important;text-underline-offset:.2em}
+:root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile>summary:hover{text-decoration:underline!important;text-underline-offset:var(--ul-off)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile>p{margin:var(--H) 0 0!important;padding:0 0 0 26px!important;font:300 var(--fs-s)/var(--lh) var(--sans)!important;max-width:62ch!important;text-indent:0!important}
 @media (min-width:768px){
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo{border-top:3px solid var(--ink)!important;padding:12px 0 0!important;margin-top:8px}
@@ -2069,7 +2069,7 @@ div:has(>#topThemeBtn){column-gap:0}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo>summary::before{content:"";flex:none;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid currentColor;transform:rotate(-90deg);transition:transform .2s var(--ease)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo[open]>summary::before{transform:rotate(0)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo>summary::after,:root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo[open]>summary::after{content:none!important;display:none!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo>summary:hover{text-decoration:underline!important;text-underline-offset:.2em}
+:root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo>summary:hover{text-decoration:underline!important;text-underline-offset:var(--ul-off)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfo>p{margin:var(--H) 0 0!important;padding:0 0 0 26px!important;font:300 var(--fs-s)/var(--lh) var(--sans)!important;max-width:62ch!important;text-indent:0!important}
 }
 
@@ -2304,7 +2304,7 @@ div:has(>#topThemeBtn){column-gap:0}
   body[data-mobile-mode="chat"] #phoneChatHead{display:flex;position:relative;align-items:center;gap:0;flex:0 0 auto;height:56px;padding:0 16px;border-bottom:1px solid var(--ink);touch-action:none}
   #phoneChatHead .sheet-grabber{position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:0;background:var(--m-secondary,var(--ink));opacity:.5}
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #phoneChatHead button{min-height:44px;padding:0 0 0 12px!important;border:0!important;background:none!important;color:var(--m-secondary,var(--ink))!important;font:300 var(--fs-s)/20px var(--sans)!important}
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #phoneChatHead button:is(:hover,:focus-visible){color:var(--ink)!important;text-decoration:underline;text-underline-offset:.2em}
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #phoneChatHead button:is(:hover,:focus-visible){color:var(--ink)!important;text-decoration:underline;text-underline-offset:var(--ul-off)}
 
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.kb-typing .kb-close-btn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;margin:0!important;border:.8px solid currentColor!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;position:relative}
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.kb-typing .kb-close-btn::after{content:"";position:absolute;inset:-4px}
@@ -2517,7 +2517,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet .gm-info li:last-child{border-bottom:0}
 
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet .gm-info span{min-width:0;overflow-wrap:anywhere}
-  :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet .gm-info a{color:var(--ink)!important;text-decoration:underline;text-underline-offset:2px}
+  :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet .gm-info a{color:var(--ink)!important;text-decoration:underline;text-underline-offset:var(--ul-off)}
 
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet #dossier-sheet-verified-pane>*{margin-top:0!important}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet #dossier-sheet-verified-pane>.gm-info{margin-top:var(--m-s2,8px)!important}
@@ -3006,7 +3006,7 @@ div:has(>#topThemeBtn){column-gap:0}
 @media (min-width:768px){
   :root.gmd:root:root:root:root:root:root:root:root:root #gmdTitle{display:block;position:fixed;top:var(--gmd-gap);left:var(--gmd-gap);right:calc(var(--gmd-w) + var(--gmd-gap));z-index:45;margin:0;padding:0;pointer-events:none}
   :root.gmd:root:root:root:root:root:root:root:root:root #gmdTitle button{pointer-events:auto;display:inline-block;max-width:100%;height:auto;min-height:0;padding:0;margin:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;font:400 28px/1.15 var(--sans)!important;letter-spacing:-.005em;text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 10px var(--paper);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-  :root.gmd:root:root:root:root:root:root:root:root:root #gmdTitle button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  :root.gmd:root:root:root:root:root:root:root:root:root #gmdTitle button:hover{text-decoration:underline;text-underline-offset:var(--ul-off);text-decoration-thickness:1px}
   :root.gmd:root:root:root:root:root:root:root:root:root #gmdTitle button:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 
   :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html):root.gmd #gmdChips{top:var(--gmd-gap)!important}
@@ -3163,7 +3163,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
   :root.gm-feed-open:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gmd body #gmFeed:not([hidden]){left:var(--gmd-gap);right:auto;top:var(--gmd-gap);bottom:var(--gmd-gap);width:min(440px,calc(100vw - var(--gmd-w) - 2 * var(--gmd-gap)));padding-bottom:24px;border-radius:16px;box-shadow:var(--gmd-shadow);animation:gmd-in .2s cubic-bezier(.2,.8,.2,1)}
 
   :root.gmd:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #gmFeed .gm-feed-head{padding-top:12px;border-radius:16px 16px 0 0}
-  :root.gmd:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #gmFeed .gm-story:hover .gm-open{text-decoration:underline;text-underline-offset:3px}
+  :root.gmd:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #gmFeed .gm-story:hover .gm-open{text-decoration:underline;text-underline-offset:var(--ul-off)}
   :root.gmd:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #gmFeed :is(.gm-bell,.gm-share,.gm-feed-close):hover{background:#fff204!important;color:#000!important}
   :root.gmd:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #gmFeed .gm-bell[aria-pressed="true"]:hover{background:var(--ink)!important;color:var(--paper)!important}
   :root.gmd:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .gm-alert-mark{z-index:20}
@@ -3387,7 +3387,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 @media (prefers-reduced-motion:reduce){:is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed,:is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeedTab,:is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeedTab svg{transition:none!important;animation:none!important}}
 
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-list>li.d-row-fold{margin-top:var(--H)}
-:root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold>details>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+:root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold>details>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:var(--ul-off);text-decoration-thickness:1px}
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold>details>summary::-webkit-details-marker{display:none}
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold>details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold>details>.d-row-list{margin-top:var(--H)}
@@ -3470,7 +3470,7 @@ html body #layersPanel#layersPanel#layersPanel#layersPanel .filter-row:is(:has(i
 :root:root:root:root body .grade-info>p{margin:0 0 .6em;text-indent:0}
 :root:root:root:root body .grade-info>p:last-child{margin-bottom:0}
 :root:root:root:root body .grade-info>details.grade-scale-more{margin:0}
-:root:root:root:root body .grade-info>details.grade-scale-more>summary{cursor:pointer;padding:.2em 0;text-decoration:underline;text-underline-offset:.2em}
+:root:root:root:root body .grade-info>details.grade-scale-more>summary{cursor:pointer;padding:.2em 0;text-decoration:underline;text-underline-offset:var(--ul-off)}
 :root:root:root:root body .grade-info>details.grade-scale-more>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 :root:root:root:root body .grade-info>details.grade-scale-more[open]>summary{margin-bottom:.4em}
 :root:root:root:root body ul.grade-scale{list-style:none!important;margin:.2em 0 .6em!important;padding:0!important}

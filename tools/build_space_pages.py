@@ -31,6 +31,8 @@ FLAG_SAME = {'sponsor dropped': 'Sponsor dropped under pressure', 'forced labour
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 # The atlas's favicon, as index.html has it.
 ICON = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', (ROOT / 'index.html').read_text()).group(1)
+# The release number on the atlas's own CSS links (index.html), so a visitor never keeps an old copy of the CSS.
+VER = re.search(r'assets/sheet\.css\?v=(\d+)', (ROOT / 'index.html').read_text()).group(1)
 
 STYLE = """
     body{height:auto;overflow:auto;font:400 var(--fs-m)/var(--lh) var(--sans);font-feature-settings:"ss04","tnum"}
@@ -111,8 +113,8 @@ def head(title, desc, canon, depth, extra=''):
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="{ICON}">
-  <link rel="stylesheet" href="{up}assets/atlas.css">
-  <link rel="stylesheet" href="{up}assets/sheet.css">
+  <link rel="stylesheet" href="{up}assets/atlas.css?v={VER}">
+  <link rel="stylesheet" href="{up}assets/sheet.css?v={VER}">
   {THEME}
   <style>{STYLE}  </style>
   <script src="{up}assets/config.js" defer></script>
