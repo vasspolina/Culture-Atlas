@@ -1,26 +1,26 @@
 # Gossip mode: the rules
 
-Gossip mode shows what people are actually saying about a space on the internet: in the arts press, on Reddit, on Instagram accounts that collect staff complaints, in open letters, in union statements, in court filings and in the comments under all of them. It is talk, not findings. Every item on the map names where the talk was found and when, and the page says so next to it.
+Gossip mode shows what people say about a space on the internet: in the arts press, on Reddit, on Instagram accounts that collect staff complaints, in open letters, in union statements, in court filings and in the comments under all of them. It reports talk and makes no findings of its own. Every item on the map names where the talk was found and when, and the page says so next to it.
 
 These rules decide what goes into `data/gossip_items.json`, how it is written, and how the chat and the record page use it. `tools/attach_gossip.py` applies the mechanical parts and refuses an item that breaks them.
 
 ## 1. What counts as gossip
 
-An item is gossip when **all four** hold:
+An item is gossip when all four of these hold:
 
-1. **It is about the space, or about a named public person in their role at the space**: a director, a trustee, a sponsor, a curator, an artist in the programme, a union, a contractor. The space's own announcements are not gossip; what people say about them is.
-2. **Someone other than the space said it in public, on the internet**, at an address anyone can open. Private messages, screenshots whose origin cannot be opened, and "a friend who works there" do not count. Reddit, Instagram, X, Glassdoor, Kununu, open letters, union pages, the arts press and the general press all do.
-3. **It is talk about conduct, money, power or drama**: who is leaving and why, who fell out with whom, which sponsor is being pushed out, what a leaked memo said, what staff complain about, what a lawsuit alleges, what the board did, what the artist withdrew over. A review of an exhibition is criticism, not gossip, unless it is about the institution's conduct.
-4. **It has a date** (of the post, the article or the event), so it can age.
+1. It is about the space, or about a named public person in their role at the space: a director, a trustee, a sponsor, a curator, an artist in the programme, a union, a contractor. The space's own announcements are not gossip; what people say about them is.
+2. Someone other than the space said it in public, on the internet, at an address anyone can open. Private messages, screenshots whose origin cannot be opened, and "a friend who works there" do not count. Reddit, Instagram, X, Glassdoor, Kununu, open letters, union pages, the arts press and the general press all do.
+3. It is talk about conduct, money, power or drama: who is leaving and why, who fell out with whom, which sponsor is being pushed out, what a leaked memo said, what staff complain about, what a lawsuit alleges, what the board did, what the artist withdrew over. A review of an exhibition is criticism, not gossip, unless it is about the institution's conduct.
+4. It has a date (of the post, the article or the event), so it can age.
 
 ## 2. What never goes in
 
-- Anything about a **private person**: a named front-of-house worker, a junior employee, an intern, a visitor. Staff talk is quoted by role or anonymously ("a former curator writes"), never by name, unless the person has put their name to it in public themselves (a signed open letter, a byline, a press statement).
-- A public person's **health, sexuality, family, relationships, religion, immigration status, home address** or anything else about their life outside the role. Being a museum director does not make a divorce gossip for this map.
-- **Children**, in any form.
-- A claim that **only one anonymous account** makes, with nothing else pointing the same way. One Reddit comment is not an item. The same thing from two separate places (two threads, a thread and a review, a post and a press report), or from one account that is itself reported on by the press, is.
-- A claim the source has **retracted or deleted**. If the post is gone and nothing else carries it, the item goes.
-- **Allegations of a crime** against a named person unless they appear in a court filing, a regulator's decision, or a named news outlet's reporting. Reddit alone is not enough for that.
+- Anything about a private person: a named front-of-house worker, a junior employee, an intern, a visitor. Staff talk is quoted by role or anonymously ("a former curator writes"), never by name, unless the person has put their name to it in public themselves (a signed open letter, a byline, a press statement).
+- A public person's health, sexuality, family, relationships, religion, immigration status, home address or anything else about their life outside the role. A museum director's divorce is not gossip for this map.
+- Children, in any form.
+- A claim that only one anonymous account makes, with nothing else pointing the same way. One Reddit comment is not an item. The same claim from two separate places (two threads, a thread and a review, a post and a press report) is an item, and so is one account that the press itself reports on.
+- A claim the source has retracted or deleted. If the post is gone and nothing else carries the claim, the item goes.
+- Allegations of a crime against a named person, unless they appear in a court filing, a regulator's decision or a named news outlet's reporting. Reddit alone is not enough for that.
 - Anything the editor cannot open and read at the address given. No item rests on memory.
 - Dead links, archive-only copies of pages removed by their author, paywalled pages the editor has not read.
 
@@ -58,31 +58,31 @@ Every item has these fields. The tool rejects an item missing any of the first s
 | `retrieved_on` | The day the editor last opened every address in `urls`. |
 | `rule` | Which line of §1 and §3 the item passes under, in a few words: "§1 all; §3 rank 2 + rank 4". For the editor's own trail. |
 
-The text is written for the map's reader, in English, in the same plain register as the rest of the records: no exclamation marks, no winks, no "allegedly" sprinkled as a charm. Reported speech does the work: "Posters on r/museumpros say…" is a true sentence whether or not what they say is true.
+The text is written for the map's reader, in English, in the same plain register as the rest of the records: no exclamation marks, no winks, and no "allegedly" scattered through the text as a safeguard. Reported speech carries the attribution: "Posters on r/museumpros say…" is a true sentence whether or not what they say is true.
 
 ## 5. Named people
 
-A named person appears only in their public role, only for what they are reported to have done in it, and only with a rank-1, rank-2 or rank-3 source for the naming. If the naming comes from rank-4 sources alone the item is written by role ("the then director").
+A named person appears only in their public role, only for what they are reported to have done in it, and only with a rank-1, rank-2 or rank-3 source for the naming. If the naming comes from rank-4 sources alone, the item refers to the person by role ("the then director").
 
-Every item that names a person carries a `response` field, even if its content is "No reply found." When a person or the space asks for an item to be corrected or removed, the editor opens the sources again; if they still say what the item says, the item stays and the request is added to `response` with its date. If they do not, the item goes.
+Every item that names a person carries a `response` field, even if its content is "No reply found." When a person or the space asks for an item to be corrected or removed, the editor opens the sources again. If they still say what the item says, the item stays and the request is added to `response` with its date; if they do not, the item goes.
 
 ## 6. Age
 
-Talk goes stale. The tool marks an item `stale` when `when` is more than 36 months before the run date and `status` is still `talk`; stale items stay on the record page under the fold and leave the chat's first answer. A `resolved` or `confirmed` item never goes stale: it is history. A `rumour` that has not been picked up by a rank-1 or rank-2 source within 12 months is deleted on the next pass, not marked.
+The tool marks an item `stale` when `when` is more than 36 months before the run date and `status` is still `talk`. Stale items stay on the record page under the fold and drop out of the chat's first answer. A `resolved` or `confirmed` item records what happened and never goes stale. A `rumour` that no rank-1 or rank-2 source has picked up within 12 months is deleted on the next pass instead of being marked.
 
-Every item is reopened at least once a year; `retrieved_on` is the proof. An item whose first address no longer opens is reopened against the others; if none opens, it goes.
+Every item is reopened at least once a year, and `retrieved_on` records when. An item whose first address no longer opens is checked against its other addresses; if none opens, it goes.
 
 ## 7. What the page does with it
 
-- **The record page in Gossip mode** leads with the gossip items, newest first, each with its headline, `said`, who says it, where, when, the response, and its sources as links. Documented cases, Epstein and WikiLeaks records and the employee-account summary follow, as now. Items marked `stale` sit after them.
-- **The globe** marks a space in Gossip mode when it has at least one item that is not stale, or anything the older `hasGossip` test already counted.
-- **The chat in Gossip mode** answers from the gossip items first: the newest item's headline and `said`, with who says it and where, then the response when there is one, then the source host. It never adds a claim the items do not carry, never states a `talk` item as fact, and always ends a turn about a named person with the response line. A space with no items falls back to the documented cases and the watch line, as before. The model is given the items in a `GOSSIP` section of the grounding and told the same.
-- **The chat outside Gossip mode** does not volunteer gossip. Asked directly ("what's the drama at X"), it answers from the same items with the same rules.
+- In Gossip mode the record page leads with the gossip items, newest first, each with its headline, `said`, who says it, where, when, the response, and its sources as links. Documented cases, Epstein and WikiLeaks records and the employee-account summary follow. Items marked `stale` come after them.
+- In Gossip mode the globe marks a space when it has at least one item that is not stale, or anything the older `hasGossip` test already counted.
+- In Gossip mode the chat answers from the gossip items first: the newest item's headline and `said`, with who says it and where, then the response when there is one, then the source host. It never adds a claim the items do not carry, never states a `talk` item as fact, and always ends a turn about a named person with the response line. For a space with no items, it falls back to the documented cases and the watch line. The model gets the items in a `GOSSIP` section of the grounding, with the same instructions.
+- Outside Gossip mode the chat does not volunteer gossip. Asked directly ("what's the drama at X"), it answers from the same items with the same rules.
 - Every gossip answer carries the line "Talk collected from the internet, with its sources. Unverified unless marked confirmed or resolved."
 
 ## 8. Removal
 
-A request from a named person or a space goes to the editor by the report form. The editor replies within 14 days. The item is not taken down while the request is checked, but `response` gets the fact that a request was received and its date. The editor's decision and its date are added to `response` when made.
+A named person or a space sends a request to the editor through the report form, and the editor replies within 14 days. The item stays up while the request is checked, and `response` records that a request was received and its date. The editor's decision and its date are added to `response` when made.
 
 ## 9. Record of changes
 
