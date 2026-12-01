@@ -70,7 +70,7 @@ Each description below is the script's own docstring; read the script for detail
 | `build_moma_influence.mjs` | Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map (user, 17 Nov 2026: |
 | `build_money_maps.py` | Build assets/money-maps.json, the data behind money-maps.html. |
 | `build_people_batches.py` | Cut institutions.json into research batches for data/people_prompt.md. |
-| `build_studies.py` | Build assets/studies.json, the data behind studies.html, from the Sponsor Atlas case studies. |
+| `build_studies.py` | Build assets/studies.json, the data behind studies.html, from the Sponsor Atlas case studies and `data/studies_added.json` (`--added-only` adds just the latter to the current file). |
 
 ## Other
 

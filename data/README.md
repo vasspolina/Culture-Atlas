@@ -40,6 +40,7 @@ research agents (prompts below) -> data/*_runs/ -> tools/import_*.py / merge_*.p
 | `visual_critique_refs.json` | Reference list for the visual critique images (id, artist, title, source URL). | read by people; no script |
 | `funder_profiles.json` | Researched profile of each funder (what it is, where its money comes from, what it funds), keyed by funder id; shown on the funder page. | `tools/funder_profiles.py` |
 | `funder_logos_sources.json` | Where each funder logo was fetched from. | `tools/build_funder_logos.py` |
+| `studies_added.json` | Studies researched after the Sponsor Atlas page was last updated, in its CASES shape: so far the cronyism study of 1 Dec 2026 (eleven findings, each with its sources, kind of finding and confidence, checked by three reviewers). | `tools/build_studies.py` |
 
 ### Influence map
 

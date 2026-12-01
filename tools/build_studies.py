@@ -6,9 +6,14 @@ studies that cross many institutions (Epstein, Democracy Now!, Bellingcat, Rouan
 community-led spaces, who publishes what, what the field says, WikiLeaks) and the two single-institution studies
 (MoMA, the Tear Gas Biennial). This copies them as they are, links each institution they name to its record here
 when the name matches a record name or alias, and points the MoMA study at moma-money-map.html.
+Studies researched after the Sponsor Atlas page was last updated live in data/studies_added.json, in the same
+shape as a CASES entry; they are added after the CASES studies, and replace one with the same key.
 Nothing is fetched and nothing in institutions.json is changed.
 
 Usage: python3 tools/build_studies.py [path/to/sponsor-atlas.html]
+       python3 tools/build_studies.py --added-only
+         keeps assets/studies.json as it is and only adds or replaces the studies in data/studies_added.json
+         (the Sponsor Atlas page is older than later text edits made here, so a full rebuild would undo them).
 """
 import json, os, re, sys, unicodedata
 
@@ -24,9 +29,18 @@ def norm(x):
     return re.sub(r'[^a-z0-9]+', ' ', x).strip()
 
 
-s = open(SRC, encoding='utf-8').read()
-i = s.index('const CASES = ') + len('const CASES = ')
-CASES = json.loads(s[i:s.index('\n', i)].rstrip().rstrip(';'))
+ADDED_ONLY = '--added-only' in sys.argv[1:]
+if ADDED_ONLY:
+    SRC = None
+ADDED = json.load(open(os.path.join(ROOT, 'data', 'studies_added.json'), encoding='utf-8'))
+if SRC:
+    s = open(SRC, encoding='utf-8').read()
+    i = s.index('const CASES = ') + len('const CASES = ')
+    CASES = json.loads(s[i:s.index('\n', i)].rstrip().rstrip(';'))
+else:
+    CASES = []
+added_keys = {c['key'] for c in ADDED}
+CASES = [c for c in CASES if c['key'] not in added_keys] + ADDED
 
 INST = json.load(open(os.path.join(ROOT, 'institutions.json'), encoding='utf-8'))
 NAMES = {}
@@ -68,12 +82,11 @@ for c in CASES:
             cells = [str(x) for x in row]
             links = []                 # per cell: a record name, a list of [part, record or null], or null
             for cell in cells:
-                r = record(cell) if len(cell) < 140 else None
-                if r:
-                    links.append(r); continue
                 parts = [p.strip() for p in cell.split(', ')] if ', ' in cell and len(cell) > 40 else []
                 hits = [[p, record(p)] for p in parts]
-                links.append(hits if parts and sum(1 for _, h in hits if h) >= max(2, len(parts) // 2) else None)
+                many = parts and sum(1 for _, h in hits if h) >= max(2, len(parts) // 2)
+                r = record(cell) if len(cell) < 140 and not many else None   # a list of names links each, not the first for all
+                links.append(r or (hits if many else None))
             rows.append({'cells': cells, 'links': links})
         tabs.append({'title': t.get('title', ''), 'head': t.get('head', []), 'rows': rows})
     link = c.get('link')
@@ -87,6 +100,9 @@ for c in CASES:
         'link': link, 'records': recs,
     })
 
+if ADDED_ONLY:
+    kept = [x for x in json.load(open(OUT, encoding='utf-8')) if x['key'] not in added_keys]
+    out = kept + out
 json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('studies: %d, records linked: %d, study names with no record here: %d' % (
     len(out), sum(len(x['records']) for x in out), len(unmatched)))
