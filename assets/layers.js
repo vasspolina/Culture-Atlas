@@ -79,6 +79,24 @@
     ctx.closePath();
   }
   window.atlasShapePath = shapePath;
+  // A space a filter keeps: its own pixel glyph (the mark index.html draws, atlasPixelGlyph) in ink on a square tile of the
+  // filter's colour, set over the space's own mark (user, 1 Dec 2026: "its still showing dots when filter is on instead of
+  // museum icon with background color coded"). The street map's glyph is 20px (r 9); the globe's follows its mark's size.
+  // `hollow` keeps the tile in the ground with an edge and glyph in the colour (a past propaganda use).
+  function spaceTile(ctx, d, col, hollow) {
+    const i = d.inst; if (!i) return;
+    const r = STREET ? 9 : (d.markR || 5);
+    const c = Math.max(2, Math.round(2.3 * r / 5)), half = 3.5 * c;
+    const x0 = Math.round(d.x - half), y0 = Math.round(d.y - half), w = 7 * c;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const ground = dark ? '#000' : '#fff';
+    ctx.beginPath(); ctx.rect(x0 + 0.5, y0 + 0.5, w - 1, w - 1);
+    ctx.fillStyle = hollow ? ground : col; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = hollow ? col : '#000'; ctx.stroke();
+    const shape = i.tier === 'A' ? 'circle' : i.tier === 'B' ? 'square' : 'triangle';
+    if (typeof window.atlasPaintPixelMark === 'function') window.atlasPaintPixelMark(ctx, i.name, shape, x0 + w / 2, y0 + w / 2, r, hollow ? col : '#000', null);
+    else { shapePath(ctx, 'circle', d.x, d.y, r * 0.6); ctx.fillStyle = hollow ? col : '#000'; ctx.fill(); }
+  }
   const RIGHT = n => typeof n[5] === 'string' && n[5].indexOf('right:') === 0;
   // The people who tie a space to the Epstein files; a flagged space with no named person is labelled with its own name,
   // since a tag that says only "Jeffrey Epstein" tells nothing about the pin it sits on.
@@ -770,45 +788,42 @@
     ctx.font = font; ctx.textBaseline = 'middle';
 
     if (L.openbooks) {
-      // Open-books spaces: the space's own dot glows mint (no longer the clean tier's cyan, so the two never read as one).
+      // Open-books spaces: the space's glyph on a mint tile (no longer the clean tier's cyan, so the two never read as one).
       const openCol = lineCol(COL.open);
       ctx.lineWidth = 0.8;
       dots.forEach(d => {
         const i = d.inst; if (!i || !isOpenBooks(i)) return;
         LM.push({ x: d.x, y: d.y, r: 9, rec: i, col: openCol, label: 'Open about money', sub: i.name, ask: `What do the accounts show for ${i.name}?` });
-        shapePath(ctx, 'circle', d.x, d.y, 5); ctx.fillStyle = openCol; ctx.fill(); ctx.strokeStyle = '#000'; ctx.stroke();
+        spaceTile(ctx, d, openCol);
       });
     }
     if (L.independent || L.artist) {
-      // Independent spaces: the space's own dot glows green (a soft halo under a filled green dot with the usual ink outline).
-      // Artist-run spaces: a small lime dot just above the space's own dot (the propaganda marks sit below it).
+      // Independent spaces: the space's glyph on a green tile. Artist-run spaces: the glyph on a lime tile.
       const indepCol = lineCol(COL.indep);
       ctx.lineWidth = 0.8;
       dots.forEach(d => {
         const i = d.inst; if (!i) return;
         const k = selfKinds(i);
+        // Both on and both true: the independent tile, with the artist-run label still under the pointer.
+        if (L.artist && k.artist) {
+          LM.push({ x: d.x, y: d.y, r: 9, rec: i, col: COL.artist, label: 'Artist-run museum', sub: i.name, ask: `Who runs ${i.name}?` });
+          if (!(L.independent && k.independent)) spaceTile(ctx, d, COL.artist);
+        }
         if (L.independent && k.independent) {
           LM.push({ x: d.x, y: d.y, r: 9, rec: i, col: indepCol, label: 'Independent museum', sub: i.name, ask: `How is ${i.name} independent?` });
-          shapePath(ctx, 'circle', d.x, d.y, 5); ctx.fillStyle = indepCol; ctx.fill(); ctx.strokeStyle = '#000'; ctx.stroke();
-        }
-        if (L.artist && k.artist) {
-          const x = d.x, y = d.y - 12;
-          LM.push({ x, y, r: 8, rec: i, col: COL.artist, label: 'Artist-run museum', sub: i.name, ask: `Who runs ${i.name}?` });
-          shapePath(ctx, 'circle', x, y, 6); ctx.fillStyle = COL.artist; ctx.fill(); ctx.strokeStyle = '#000'; ctx.stroke();
+          spaceTile(ctx, d, indepCol);
         }
       });
     }
     if (L.flags) {
-      // Each flagged space: a filled orange dot over its ring, glowing like the other flagged layers.
+      // Each flagged space: its glyph on an orange tile, glowing like the other flagged layers.
       ctx.lineWidth = 0.8;
       let flagged = 0;
       dots.forEach(d => {
         const i = d.inst; if (!i || !i.flags || !i.flags.length) return;
         LM.push({ x: d.x, y: d.y, r: 8, pass: true, rec: i, ask: `What is reported about ${i.name}?` });
         flagHalo(ctx, d.x, d.y, COL.flag, 22, 0.75); flagged++;
-        shapePath(ctx, 'circle', d.x, d.y, 4.6);
-        ctx.fillStyle = COL.flag; ctx.fill();
-        ctx.strokeStyle = '#000'; ctx.stroke();
+        spaceTile(ctx, d, COL.flag);
       });
       if (flagged) propPulse();
       // No flagged count beside the city's label (user, 16 Nov 2026: "what are these orange numbers, delete"): the city's
@@ -816,29 +831,26 @@
     }
 
     if (L.propaganda) {
-      // Each space a state or regime has used as an instrument of propaganda: a glowing pink dot just below its own dot, filled
-      // when it is used that way now, a ring when it was in a past period. A space with both shows both side by side. The glow
-      // is a soft halo under the mark that breathes slowly; it holds still when the system asks for reduced motion.
+      // Each space a state or regime has used as an instrument of propaganda: its glyph on a pink tile when it is used that way
+      // now, on a tile of the ground with a pink edge and glyph when it was in a past period (now wins when it is both). The
+      // glow is a soft halo under the tile that breathes slowly; it holds still when the system asks for reduced motion.
       const glow = propGlow(), halo = dark ? COL.prop : lineCol(COL.prop);
       let drawn = 0;
-      ctx.lineWidth = 0.8;
       dots.forEach(d => {
         const i = d.inst; if (!i || !i.propaganda || !i.propaganda.length) return;
         const marks = PKINDS.filter(k => pkindOn(k) && i.propaganda.some(p => p.kind === k));
-        marks.forEach((k, n) => {
-          const p = i.propaganda.find(q => q.kind === k), x = d.x + (n - (marks.length - 1) / 2) * 14, y = d.y + 12;
-          LM.push({ x, y, r: 8, rec: i, col: COL.prop, label: k === 'today' ? 'Used for propaganda now' : 'Used for propaganda in the past', sub: `${i.name}, ${p.period}`, sub2: p.mechanism ? p.mechanism[0].toUpperCase() + p.mechanism.slice(1) : '', ask: `How is ${i.name} used for propaganda?` + (k === 'today' ? '' : ` (${p.period})`) });
-          drawn++;
-          // The halo: a radial fade from the mark's colour to nothing, wider and brighter for a space used that way now.
-          const R = (k === 'today' ? 20 : 15) * glow;
-          const g = ctx.createRadialGradient(x, y, 2, x, y, R);
-          g.addColorStop(0, hexA(halo, (k === 'today' ? 0.55 : 0.38) * glow));
-          g.addColorStop(0.5, hexA(halo, (k === 'today' ? 0.22 : 0.14) * glow));
-          g.addColorStop(1, hexA(halo, 0));
-          if (GLOWING()) { ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); }
-          if (k === 'today') { shapePath(ctx, 'circle', x, y, 6); ctx.fillStyle = COL.prop; ctx.fill(); ctx.strokeStyle = '#000'; ctx.stroke(); }
-          else { ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fillStyle = dark ? '#000' : '#fff'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = lineCol(COL.prop); ctx.stroke(); ctx.lineWidth = 0.8; }
-        });
+        if (!marks.length) return;
+        const k = marks[0], p = i.propaganda.find(q => q.kind === k), x = d.x, y = d.y;
+        LM.push({ x, y, r: 9, rec: i, col: COL.prop, label: k === 'today' ? 'Used for propaganda now' : 'Used for propaganda in the past', sub: `${i.name}, ${p.period}`, sub2: p.mechanism ? p.mechanism[0].toUpperCase() + p.mechanism.slice(1) : '', ask: `How is ${i.name} used for propaganda?` + (k === 'today' ? '' : ` (${p.period})`) });
+        drawn++;
+        // The halo: a radial fade from the mark's colour to nothing, wider and brighter for a space used that way now.
+        const R = (k === 'today' ? 24 : 19) * glow;
+        const g = ctx.createRadialGradient(x, y, 2, x, y, R);
+        g.addColorStop(0, hexA(halo, (k === 'today' ? 0.55 : 0.38) * glow));
+        g.addColorStop(0.5, hexA(halo, (k === 'today' ? 0.22 : 0.14) * glow));
+        g.addColorStop(1, hexA(halo, 0));
+        if (GLOWING()) { ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); }
+        spaceTile(ctx, d, k === 'today' ? COL.prop : lineCol(COL.prop), k !== 'today');
       });
       if (drawn) propPulse();
     }
@@ -1436,6 +1448,7 @@
     reach: () => REACH,
     pushRun: run => LINES.push(run),
     pushMark: m => LM.push(m),
+    spaceTile: (ctx, d, col, hollow) => spaceTile(ctx, d, col, hollow),
     funderName: key => { const f = funderOf(key); return f ? f.name : null; }
   };
 
