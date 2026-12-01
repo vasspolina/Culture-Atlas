@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=975"></script>
+  <script src="assets/load-image-data.js?v=980"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -96,16 +96,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=975">
-  <link rel="stylesheet" href="assets/sheet.css?v=975">
-  <script src="assets/config.js?v=975"></script>
-  <script src="assets/analytics.js?v=975"></script>
-  <script src="assets/subtopic.js?v=975"></script>
-  <script src="assets/names.js?v=975"></script>
-  <script src="assets/grounding.js?v=975"></script>
-  <script src="assets/repeats.js?v=975"></script>
-  <script src="assets/intro-narration.js?v=975"></script>
-  <script src="assets/first-search.js?v=975"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=980">
+  <link rel="stylesheet" href="assets/sheet.css?v=980">
+  <script src="assets/config.js?v=980"></script>
+  <script src="assets/analytics.js?v=980"></script>
+  <script src="assets/subtopic.js?v=980"></script>
+  <script src="assets/names.js?v=980"></script>
+  <script src="assets/grounding.js?v=980"></script>
+  <script src="assets/repeats.js?v=980"></script>
+  <script src="assets/intro-narration.js?v=980"></script>
+  <script src="assets/first-search.js?v=980"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -170,7 +170,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=975"></script>
+  <script src="assets/load-image.js?v=980"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -300,16 +300,15 @@ return maplibregl$1;
                    (COL in assets/layers.js); the funding views below take eight more, each 31 or more apart in CIELAB from every mark,
                    every pin tier colour and each other. Black text on every one is 7:1 or better (the checked row is the fill).
                    One box can turn on several drawn layers: data-layer names the box, data-layers the layers it holds.
-                   These six are the filters (assets/layers.js, SPACE_TEST): one on at a time; Propaganda and Clean (the grade) also never together. Only the four marked data-chip
+                   These five are the filters (assets/layers.js, SPACE_TEST): one on at a time; Propaganda and Clean (the grade) also never together. Only the three marked data-chip
                    get a chip in the row over the map (user, 7 Nov 2026: "only keep these 4 on top"; 11 Nov 2026: Funding connections
                    out, Artist-run in; 13 Nov 2026: Images in; 15 Nov 2026: "delete images filter and unverified, put propaganda and epstein
-                   connections underneat artist run", so Images is out and Propaganda and Epstein follow Artist-run); the other two are in this menu only. -->
+                   connections underneat artist run", so Images is out and Propaganda and Epstein follow Artist-run; 1 Dec 2026: "delete epstein filter" "but keep the records", so the Epstein box and chip are gone and the records keep their Epstein lines); the other two are in this menu only. -->
               <label style="--layer-color:#f9ab30"><input type="checkbox" data-layer="funding" data-layers="ties flags money hq right"> <span class="layer-name">Funding connections</span><span class="layer-desc">Lines between museums that share a funder, flagged and right-wing funders, the funders around a museum in focus and their head offices</span><span class="layers-count" data-count="funding"></span></label>
               <label style="--layer-color:#3fe05a"><input type="checkbox" data-layer="independent" data-chip> <span class="layer-name">Independent</span><span class="layer-desc">Museums that call themselves independent</span><span class="layers-count" data-count="independent"></span></label>
               <label style="--layer-color:#0af0b0"><input type="checkbox" data-layer="openbooks"> <span class="layer-name">Open about money</span><span class="layer-desc">Museums that publish their accounts, with no flagged funder and no protest over their funding</span><span class="layers-count" data-count="openbooks"></span></label>
               <label style="--layer-color:#b7d40c"><input type="checkbox" data-layer="artist" data-chip> <span class="layer-name">Artist-run</span><span class="layer-desc">Museums run, led or founded by artists</span><span class="layers-count" data-count="artist"></span></label>
               <label style="--layer-color:#ff5fa0"><input type="checkbox" data-layer="propaganda" data-chip> <span class="layer-name">Propaganda</span><span class="layer-desc">Museums a government has used to push its message</span><span class="layers-count" data-count="propaganda"></span></label>
-              <label style="--layer-color:#d39bff"><input type="checkbox" data-layer="epstein" data-layers="epstein people" data-chip> <span class="layer-name">Epstein connections</span><span class="layer-desc">Museums whose funders or people appear in the Epstein files, and those people’s offices</span><span class="layers-count" data-count="epstein"></span></label>
             </div>
           </section>
           <section class="layers-section" data-no-chips>
@@ -1206,8 +1205,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=975"></script>
-  <script src="assets/money-ids.js?v=975"></script>
+  <script src="assets/institutions.js?v=980"></script>
+  <script src="assets/money-ids.js?v=980"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -9176,6 +9175,15 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         dotEl.style.background = 'transparent';
         dotEl.style.border = `1px solid var(--g${gradeKey(inst)})`; // a hollow ring in the grade's colour, like its label
         dotEl.style.boxShadow = 'none';
+        // Close in, the mark is the space's own pixel glyph, the same one the globe draws (atlasPixelGlyph), in its grade's
+        // colour (user, 1 Dec 2026: "make those on zoom to show also"). atlas.css shows it on the street map in place of the
+        // solid circle, square or triangle.
+        if (typeof window.atlasPixelGlyph === 'function') {
+          const pg = window.atlasPixelGlyph(String(inst.name || ''), inst.tier === 'A' ? 'circle' : inst.tier === 'B' ? 'square' : 'triangle');
+          let pd = '';
+          pg.forEach((row, r) => row.forEach((on, c) => { if (on) pd += `M${c} ${r}h1v1h-1z`; }));
+          dotEl.innerHTML = `<svg class="inst-pin-px" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="${pd}"/></svg>`;
+        }
 
         if (selectedInstitution && selectedInstitution.name === inst.name) pinEl.classList.add('popup-active');
         pinEl.appendChild(labelEl);
@@ -11059,14 +11067,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v975';
+    const ATLAS_RELEASE = 'culture-atlas-v980';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=975').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=980').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11745,6 +11753,81 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     // A space's mark: 4px of radius with the whole world in view, 5.5 close in. The street map's marks are 9, but a country's
     // spaces stand a few pixels apart on the globe, and at 9 a city's marks ran into one blot.
     const atlasMarkR = (zoom) => Math.max(4, Math.min(5.5, 3.7 + zoom * 0.15));
+    // Pixel marks (user, 1 Dec 2026: "design these circles as pixelated things ... can be always different"): every space is
+    // a little 5 by 5 glyph, mirrored left to right like a sprite, drawn from a seed taken from its name, so no two spaces
+    // look alike and each keeps its own glyph from frame to frame. The glyph stays inside its tier's outline (a round blot,
+    // the full square, a peak), so the tier is still told by shape and not by colour alone.
+    const PIXEL_MASK = {
+      circle: ['01110', '11111', '11111', '11111', '01110'],
+      square: ['11111', '11111', '11111', '11111', '11111'],
+      triangle: ['00100', '01110', '01110', '11111', '11111']
+    };
+    const pixelGlyphs = new Map();
+    function atlasPixelGlyph(name, shape) {
+      const key = shape + '|' + name;
+      let g = pixelGlyphs.get(key);
+      if (g) return g;
+      let h = 2166136261;
+      for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const mask = PIXEL_MASK[shape] || PIXEL_MASK.circle;
+      const room = mask.join('').split('').filter(v => v === '1').length;
+      // One piece: every cell reaches every other through its sides, so the glyph reads as one figure and not as crumbs.
+      const onePiece = (g, n) => {
+        const start = g.flat().indexOf(true); if (start < 0) return false;
+        const seen = new Set([start]), todo = [start];
+        while (todo.length) {
+          const i = todo.pop(), r = Math.floor(i / 5), c = i % 5;
+          [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([rr, cc]) => {
+            const j = rr * 5 + cc;
+            if (rr >= 0 && rr < 5 && cc >= 0 && cc < 5 && g[rr][cc] && !seen.has(j)) { seen.add(j); todo.push(j); }
+          });
+        }
+        return seen.size === n;
+      };
+      let best = null;
+      for (let tries = 0; tries < 60; tries++) {
+        g = [];
+        let n = 0;
+        for (let r = 0; r < 5; r++) {
+          const row = [];
+          for (let c = 0; c < 3; c++) row.push(mask[r][c] === '1' && rnd() < 0.62);
+          const full = [row[0], row[1], row[2], row[1], row[0]];
+          full.forEach(v => { if (v) n++; });
+          g.push(full);
+        }
+        // Body enough to be seen at 10px, holes enough to be a figure and not the plain tier shape.
+        if (n >= Math.ceil(room * 0.55) && n <= Math.floor(room * 0.85) && onePiece(g, n)) { best = g; break; }
+      }
+      g = best || mask.map(row => row.split('').map(v => v === '1'));
+      pixelGlyphs.set(key, g);
+      return g;
+    }
+    // Paints a space's glyph centred on (x, y), about 2r across, on whole pixels so its edges stay sharp. `edge` strokes the
+    // glyph's outline (the ground round a filled mark, the ink of a hollow one).
+    function atlasPaintPixelMark(ctx, name, shape, x, y, r, fill, edge, lineWidth) {
+      const g = atlasPixelGlyph(String(name || ''), shape);
+      const c = Math.max(2, Math.round(2.3 * r / 5));
+      const ox = Math.round(x - 2.5 * c), oy = Math.round(y - 2.5 * c);
+      const on = (rr, cc) => rr >= 0 && rr < 5 && cc >= 0 && cc < 5 && g[rr][cc];
+      ctx.beginPath();
+      for (let rr = 0; rr < 5; rr++) for (let cc = 0; cc < 5; cc++) if (g[rr][cc]) ctx.rect(ox + cc * c, oy + rr * c, c, c);
+      ctx.fillStyle = fill; ctx.fill();
+      if (!edge) return;
+      ctx.beginPath();
+      for (let rr = 0; rr < 5; rr++) for (let cc = 0; cc < 5; cc++) {
+        if (!g[rr][cc]) continue;
+        const x0 = ox + cc * c, y0 = oy + rr * c, x1 = x0 + c, y1 = y0 + c;
+        if (!on(rr - 1, cc)) { ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); }
+        if (!on(rr + 1, cc)) { ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); }
+        if (!on(rr, cc - 1)) { ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); }
+        if (!on(rr, cc + 1)) { ctx.moveTo(x1, y0); ctx.lineTo(x1, y1); }
+      }
+      ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+      ctx.strokeStyle = edge; ctx.lineWidth = lineWidth || 1; ctx.stroke();
+    }
+    window.atlasPaintPixelMark = atlasPaintPixelMark;
+    window.atlasPixelGlyph = atlasPixelGlyph;
     // How far a name's bubble stands off its mark: the tail's length.
     const ATLAS_TAIL = 6;
     const SEL_RING_OUT = 1.5;   // air round the picked mark (it has no ring since 23 Nov 2026), kept clear by its name's tail and the funders' names
@@ -12713,7 +12796,6 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
           d.markR = pinR;
           const pinShape = TIER_SHAPE[d.inst.tier] || 'circle';
           const shapeR = pinR * (pinShape === 'square' ? 0.9 : pinShape === 'triangle' ? 1.12 : 1);
-          const markPath = (grow) => { if (window.atlasShapePath) window.atlasShapePath(ctx, pinShape, d.x, d.y, shapeR + grow); else { ctx.beginPath(); ctx.arc(d.x, d.y, pinR + grow, 0, Math.PI * 2); } };
           const markInk = (isVisualCritiqueOnly && hasVc)
             ? (GLOBE_LIGHT ? '#cc8308' : '#f59e0b')
             : isGossipModeActive
@@ -12729,9 +12811,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
             // The picked mark has no ring round it (user, 23 Nov 2026: "I still see separate triangle outline"): the ring, ink
             // then ground round the mark's outline, read as a second triangle round the first. It is told by its size and its
             // name's bubble, filled in its grade's colour.
-            markPath(0);
-            ctx.fillStyle = hollow ? G_GROUND : markInk; ctx.fill();
-            ctx.strokeStyle = hollow ? markInk : G_GROUND; ctx.lineWidth = hollow && yearMark ? 1.5 : 1; ctx.stroke();
+            atlasPaintPixelMark(ctx, d.inst.name, pinShape, d.x, d.y, pinR, hollow ? G_GROUND : markInk, hollow ? markInk : G_GROUND, hollow && yearMark ? 1.5 : 1);
             if (yearMark && yearMark.closed) {
               const a = shapeR + 3;
               ctx.beginPath();
@@ -21589,7 +21669,6 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // explanatory filler (user, 16 Nov 2026: "This text is a slop", "Do not add explanatory content").
     const FILTER_ASK = {
       funding: ['Which funders appear on the most museums?'],
-      epstein: ['Which museums have Epstein connections, and through whom?'],
       propaganda: ['Which museums are listed for propaganda, and why?'],
       independent: ['How do independent museums say they are funded?'],
       openbooks: ['Which museums publish their accounts?'],
@@ -23248,26 +23327,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=975"></script>
-<script src="assets/note-aids.js?v=975" defer></script>
-<script src="assets/place-list.js?v=975" defer></script>
-<script src="assets/chat-share.js?v=975" defer></script>
-<script src="assets/note-files.js?v=975" defer></script>
-<script src="assets/funding-views.js?v=975"></script>
-<script src="assets/years.js?v=975"></script>
-<script src="assets/layers.js?v=975"></script>
-<script src="assets/critique-gallery-data.js?v=975"></script>
-<script src="assets/critique-captions.js?v=975"></script>
-<script src="assets/critique-gallery.js?v=975"></script>
-<script src="assets/hq-detail.js?v=975"></script>
-<script src="assets/influence-mode.js?v=975"></script>
-<script src="assets/bubbles.js?v=975" defer></script>
-<script src="assets/phone-maps.js?v=975"></script>
-<script src="assets/desktop-maps.js?v=975"></script>
-<script src="assets/chat-resize.js?v=975"></script>
-<script src="assets/frame-refusers.js?v=975"></script>
-<script src="assets/link-pane.js?v=975"></script>
-<script src="assets/tab-suggest.js?v=975"></script>
-<script src="assets/permalinks.js?v=975"></script>
+<script src="assets/typeset.js?v=980"></script>
+<script src="assets/note-aids.js?v=980" defer></script>
+<script src="assets/place-list.js?v=980" defer></script>
+<script src="assets/chat-share.js?v=980" defer></script>
+<script src="assets/note-files.js?v=980" defer></script>
+<script src="assets/funding-views.js?v=980"></script>
+<script src="assets/years.js?v=980"></script>
+<script src="assets/layers.js?v=980"></script>
+<script src="assets/critique-gallery-data.js?v=980"></script>
+<script src="assets/critique-captions.js?v=980"></script>
+<script src="assets/critique-gallery.js?v=980"></script>
+<script src="assets/hq-detail.js?v=980"></script>
+<script src="assets/influence-mode.js?v=980"></script>
+<script src="assets/bubbles.js?v=980" defer></script>
+<script src="assets/phone-maps.js?v=980"></script>
+<script src="assets/desktop-maps.js?v=980"></script>
+<script src="assets/chat-resize.js?v=980"></script>
+<script src="assets/frame-refusers.js?v=980"></script>
+<script src="assets/link-pane.js?v=980"></script>
+<script src="assets/tab-suggest.js?v=980"></script>
+<script src="assets/permalinks.js?v=980"></script>
 </body>
 </html>
