@@ -21,6 +21,10 @@ def epstein_of(x):
         m=re.match(r"^Epstein link\s*·\s*([^:·]+?):\s*(.+)$",part,re.S)
         if m and m.group(1).strip().lower()!='jeffrey epstein': out.append({'person':m.group(1).strip(),'summary':m.group(2).strip(),'status':'documented'})
     return out
+# The whole record, never cut: what it shows, the tie, and what happened, which is where a denial or the person's own
+# account sits. A person's card shows this beside the space's name, so a cut there drops the response mid-sentence.
+def epstein_text(e):
+    return ' '.join(s for s in ((e.get('summary') or '').strip(),(e.get('tie') or '').strip(),(e.get('consequence') or '').strip()) if s)
 GOV=re.compile(r"\b(dcms|statutory|grant-in-aid|ministry|ministerio|ministère|government|govt|council|state|city|municipal|municipality|federal|national endowment|lottery|lotto|culture fund|cultural affairs|department|commission|agency|region|regional|province|provincial|county|kommune|länder|land |bund|crown|canton|cantonal|kanton|generalitat|junta|comune|commune|gemeente|ayuntamiento|municipio|prefecture|diputaci[oó]n|treasury|european union|\bEU\b|creative europe|arts council|heritage fund|canada council|ville de|stadt|gemeente|prefecture|republic|embassy|consulate|parliament|senate|congress)\b",re.I)
 FOUND=re.compile(r"\b(foundations?|funds?|fonds|fondation|fondazione|stiftung|fundación|trusts?|family|philanthrop\w*|endowments?|society|friends|patrons?|board|trustees?|donors?|bequest|legacy|charit\w*|institute|association)\b",re.I)
 GENERIC=set(x.lower() for x in """Admissions Admission Tickets Ticket Donations Donation Memberships Membership Sponsorship Sponsors Sponsor Visitors Earned income Individual donors Grants Grant Revenue Public funding Private donors Private funding Corporate sponsors Retail Shop Events Rentals Fundraising Income Budget Operating budget Endowment Mostly Mainly Plus Also Other Others Various Several Some Many Free Funding Support Supported Founded""".split('\n')[0].split())
@@ -335,7 +339,7 @@ for x in d:
     for i,fg in enumerate(flags):
         ns.append(dict(label=fg,cat='flag',tier=2,note=why if i==0 and why else 'Flag recorded on this record',key='',src='flag'))
     for e in epstein_of(x):
-        ns.append(dict(label=e.get('person','Epstein record'),cat='flag',tier=3,note=(e.get('link','')+': ' if e.get('link') else '')+(e.get('summary','') or '')[:420],key='',src='epstein'))
+        ns.append(dict(label=e.get('person','Epstein record'),cat='flag',tier=3,note=(e.get('link','')+': ' if e.get('link') else '')+epstein_text(e),key='',src='epstein'))
     for w in (x.get('wikileaks_records') or [])[:3]:
         ns.append(dict(label='WikiLeaks '+str(w.get('doc_id','cable')),cat='flag',tier=1,note=(w.get('what_shows','') or '')[:300],key='',src='wikileaks'))
     nodes_by_inst[x['id']]=ns
@@ -371,7 +375,7 @@ for x in d:
             oi=id2[o]; nodes.append([oi['name'],'link',2,oi['location'],o]); edges.append([i+1,len(nodes),'also funds'])
     rec=dict(id=x['id'],n=x['name'],c=x['location'],co=x['country'],t=x['tier'],s=x.get('size') or '',lat=x['lat'],lon=x['lon'],
         f=x.get('funding') or '',w=x.get('watch') or '',fl=x.get('flags') or [],why=(x.get('why_flagged') or '')[:300],tn=(x.get('tier_note') or '')[:200],
-        u=(x.get('sources') or [])[:6],ep=[{'p':e.get('person',''),'l':e.get('link',''),'s':e.get('status',''),'t':(e.get('summary','') or '')[:320]} for e in epstein_of(x)],web=x.get('website') or '',nodes=nodes,edges=edges)
+        u=(x.get('sources') or [])[:6],ep=[{'p':e.get('person',''),'l':e.get('link',''),'s':e.get('status',''),'t':epstein_text(e)} for e in epstein_of(x)],web=x.get('website') or '',nodes=nodes,edges=edges)
     out.append(rec)
 # Records where the name is someone else's: the artist Steven Cohen, whose retrospective Iziko showed in 2025 (the same
 # reading Influence mode's review made).
