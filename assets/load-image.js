@@ -14,6 +14,10 @@
 (function () {
   const list = window.LOAD_IMAGES;
   if (!list || !list.length) return;
+  // Only on the first visit (user, 1 Dec 2026: "show art image on load only when user uses web for first time, only ones").
+  // Marked seen as soon as it is put up, so a reload, a click away or a closed tab does not bring it back.
+  const SEEN_KEY = 'atlasLoadImageSeen';
+  try { if (window.LOAD_SKIP || localStorage.getItem(SEEN_KEY)) return; localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
   const SHOW_MS = 4000;   // the picture stays 4 seconds once visible (user, 14 Nov 2026: "make show on image load 4 sec"; it was 3, before that 5)
   const WAIT_MS = 6000;   // never hold the page longer than this waiting for a picture that does not come
   const pick = window.LOAD_PICK || list[Math.floor(Math.random() * list.length)];
