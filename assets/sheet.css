@@ -2322,3 +2322,12 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+5):not(#sh-x){--sp:#00a100!important}
   :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+6):not(#sh-x){--sp:#0091ff!important}
 }
+
+/* The map's title and the city line stand on the street map, so they take the paper halo the place names and the pins'
+   names have (user, 1 Dec 2026: "add same thin around letters as on map places"). */
+@layer sheet{
+  @media (min-width:768px){
+    :root.gmd.gmd:not(#sh-mid):not(#sh-top) :is(#gmdTitle button,#gmdTitle button *,#cityViewControlBanner:not(#sh-x),#cityViewControlBanner *):not(#sh-y){
+      text-shadow:0 0 2px var(--sh-paper),0 0 2px var(--sh-paper),0 0 3px var(--sh-paper),1px 1px 0 var(--sh-paper),-1px -1px 0 var(--sh-paper),1px -1px 0 var(--sh-paper),-1px 1px 0 var(--sh-paper)!important}
+  }
+}
