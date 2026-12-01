@@ -272,9 +272,9 @@
 <body>
 <a class="skip" href="#main">Skip to the front page</a>
 <header class="top">
-  <a href="./" title="Back to the chat and map">Leaving it on the table</a>
+  <!-- The way back, named as such (user, 1 Dec 2026: "rename into back to atlas and delete open atlas button"). -->
+  <a href="./" title="Back to the chat and map">Back to atlas</a>
   <nav aria-label="The atlas">
-    <a class="act" href="./">Open the atlas</a>
     <a class="act" href="./?mode=gossip">Gossip mode</a>
     <a class="act" href="artists-images.html">Images</a>
   </nav>
@@ -581,13 +581,16 @@
     // pendant: a hub bead, a fan of beads below it, and five tassels
     const pend = [{ x: cx, y: yP, hub: true }];
     const fy = yP + rf * .15;
-    for (let k = 0; k <= 8; k++) { const al = (15 + k * 150 / 8) * Math.PI / 180; pend.push({ x: cx + rf * Math.cos(al), y: fy + rf * Math.sin(al) }); }
+    for (let k = 0; k <= 8; k++) { const al = (15 + k * 150 / 8) * Math.PI / 180; pend.push({ x: cx + rf * Math.cos(al), y: fy + rf * Math.sin(al), a: k === 0 ? 0 : k === 8 ? 180 : undefined }); }
     const tas = [];
     for (let s = -2; s <= 2; s++) {
       const top = pend[1 + 4 + 2 * s], n = 5 - Math.abs(s);   // each tassel hangs from every other fan bead
       const x0 = top.x, y0 = top.y + step * 1.05;
       const col = [top];
-      for (let k = 0; k < n; k++) col.push({ x: x0, y: y0 + k * step * 1.05 });
+      // Names on the pendant too (user, 1 Dec 2026: "add text to these as well"), only where they run clear: every bead of
+      // the two outer tassels points outward, and each inner tassel's last bead points down.
+      for (let k = 0; k < n; k++) col.push({ x: x0, y: y0 + k * step * 1.05,
+        a: Math.abs(s) === 2 ? (s < 0 ? 0 : 180) : k === n - 1 ? 90 - s * 16 : undefined });
       tas.push(col); col.slice(1).forEach(b => pend.push(b));
     }
     const need = pts.length + pend.length;
@@ -599,15 +602,9 @@
     const named = rows.slice(0, pts.length).sort((a, b) => a.name.localeCompare(b.name, 'en'));
     const rest = rows.slice(pts.length);
     const f2 = n => n.toFixed(1);
-    // the chain: one thin line through each strand into the hub, and each tassel from the fan
-    const poly = arr => arr.map(p => `${f2(p.x)},${f2(p.y)}`).join(' ');
-    const lpts = pts.filter(p => p.side === 'l'), rpts = pts.filter(p => p.side === 'r');
-    let svg = `<li class="u-chain" aria-hidden="true"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
-      `<polyline points="${f2(cx - nw)},-10 ${poly(lpts)} ${f2(cx)},${f2(yP)}"/><polyline points="${f2(cx + nw)},-10 ${poly(rpts.slice().reverse())} ${f2(cx)},${f2(yP)}"/>` +
-      `<polyline points="${poly(pend.slice(1, 10))}"/>` + pend.slice(1, 10).map(b => `<line x1="${f2(cx)}" y1="${f2(yP)}" x2="${f2(b.x)}" y2="${f2(b.y)}"/>`).join("") + `` +
-      tas.map(col => `<polyline points="${poly(col)}"/>`).join('') + `</svg></li>`;
+    // No chain between the beads (user, 1 Dec 2026: "delete the rope").
     const room = (p, left) => left ? p.x - 12 : W - p.x - 12;
-    let html = svg;
+    let html = '';
     const bead = (r, extra) => { const gl = glyphSvg(r.name);
       return `<a class="dot px g${gl.grade}${extra || ''}" href="${onMap(r.name)}" aria-label="${esc(r.name)}" title="${esc(r.name + ', ' + r.place)}">${gl.svg}</a>`; };
     pts.forEach((p, i) => {
@@ -625,7 +622,18 @@
       html += `<li style="left:${f2(p.x)}px;top:${f2(p.y)}px">${bead(r, ' tabout')}` +
         `<a class="${left ? 'flip' : ''}" href="${onMap(r.name)}" style="transform:${tf};max-width:${max.toFixed(0)}px" title="${esc(label)}">${esc(label)}</a>${note}</li>`;
     });
-    pend.forEach((b, i) => { const r = rest[i]; if (r) html += `<li style="left:${f2(b.x)}px;top:${f2(b.y)}px">${bead(r, b.hub ? ' hub' : '')}</li>`; });
+    pend.forEach((b, i) => {
+      const r = rest[i]; if (!r) return;
+      let lab = '';
+      if (b.a !== undefined) {
+        const left = Math.cos(b.a * Math.PI / 180) < -.01, rot = left ? b.a - 180 : b.a;
+        const down = Math.abs(Math.sin(b.a * Math.PI / 180)) > .5;
+        const max = down ? Math.max(50, (H - b.y - 8) / Math.max(.3, Math.abs(Math.sin(b.a * Math.PI / 180)))) : Math.max(50, room(b, left));
+        const tf = left ? `translate(-100%,-50%) rotate(${rot.toFixed(1)}deg) translateX(-9px)` : `translateY(-50%) rotate(${rot.toFixed(1)}deg) translateX(9px)`;
+        lab = `<a class="${left ? 'flip' : ''}" href="${onMap(r.name)}" tabindex="-1" style="transform:${tf};max-width:${Math.min(max, W * .3).toFixed(0)}px">${esc(r.name + ', ' + r.place)}</a>`;
+      }
+      html += `<li style="left:${f2(b.x)}px;top:${f2(b.y)}px">${bead(r, b.hub ? ' hub' : '')}${lab}</li>`;
+    });
     const tsz = Math.max(13, Math.min(W * .028, 40));
     html += `<li class="u-title" style="left:${cx}px;top:${(yTop + Hc * .42).toFixed(0)}px;font-size:${tsz.toFixed(0)}px" aria-hidden="true">Leaving it<br>on the table<small>Who funds the museum?</small></li>`;
     html += `<li class="u-key" style="left:var(--sh-pad);bottom:calc(var(--sh-s-lh) * .6);top:auto">Each bead is the space’s mark on the map: round clean, square flagged, peaked unverified,<br>in its grade’s colour. ${rows.length} of ${fmt(D.stats.spaces)} spaces, a different set each day; every bead opens one</li>`;
