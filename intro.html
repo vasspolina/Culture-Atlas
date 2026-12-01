@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/sheet.css?v=963">
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-  <script>(function(){var c=(/[?&]cover=([123])/.exec(location.search)||[])[1]||"2";document.documentElement.setAttribute("data-cover",c)})()</script>
+  <script>(function(){var c=(/[?&]cover=([123])/.exec(location.search)||[])[1]||"2";document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
   <style>
     /* The front page, opened from the name in the atlas's header (user, 30 Nov 2026). The opening: three artists'
        images from the Images page on a grey band, a different three each day, with "Leaving it" and "on the table"
@@ -115,25 +115,25 @@
          #TheCartoonMuseum" poster: "design this like this, keep pictures, just text"): the atlas serif bold in
          capitals (user, 1 Dec 2026: "use the serif font"), "Welcome" on an arc, the lines stacked on the centre, each letter a little off in size, tilt and
          baseline, O as a zero and a few small lowercase letters raised to the cap line. Built by the script below. */
-      main#main > div.welcome .words .wl{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+      main#main > div.welcome :is(.words,.splash) .wl{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
         display:flex!important;flex-direction:column!important;align-items:center!important;gap:.22em!important;width:max-content!important;
         font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;font-weight:700!important;
         font-size:clamp(26px,min(6.2vw,(100svh - 7rem) / 10),76px)!important;line-height:1!important;color:#111!important;letter-spacing:0!important}
-      main#main > div.welcome .words .ln{display:block!important;white-space:nowrap!important;font:inherit!important;color:inherit!important}
-      main#main > div.welcome .words .ln .ch{font:inherit!important;color:inherit!important;letter-spacing:0!important;line-height:1!important}
-      main#main > div.welcome .words .ln-arc{margin-bottom:.1em!important}
-      main#main > div.welcome .words .ln-sp{margin-top:.3em!important}
-      main#main > div.welcome .words .ch{display:inline-block!important;transform-origin:50% 100%!important;
+      main#main > div.welcome :is(.words,.splash) .ln{display:block!important;white-space:nowrap!important;font:inherit!important;color:inherit!important}
+      main#main > div.welcome :is(.words,.splash) .ln .ch{font:inherit!important;color:inherit!important;letter-spacing:0!important;line-height:1!important}
+      main#main > div.welcome :is(.words,.splash) .ln-arc{margin-bottom:.1em!important}
+      main#main > div.welcome :is(.words,.splash) .ln-sp{margin-top:.3em!important}
+      main#main > div.welcome :is(.words,.splash) .ch{display:inline-block!important;transform-origin:50% 100%!important;
         transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1))!important}
-      main#main > div.welcome .words .ln .ch.sm{font-size:.7em!important;vertical-align:.3em!important}
-      main#main > div.welcome .words .ch.gap{width:.32em!important}
+      main#main > div.welcome :is(.words,.splash) .ln .ch.sm{font-size:.7em!important;vertical-align:.3em!important}
+      main#main > div.welcome :is(.words,.splash) .ch.gap{width:.32em!important}
       /* Black over a light ground, white over a dark one, letter by letter (user, 1 Dec 2026: "make it white when
          overlaps black and other way around"); the script below reads the ground and sets .on-dark. */
-      main#main > div.welcome .words .ln .ch{transition:color .2s ease!important}
-      main#main > div.welcome .words .ln .ch.on-dark{color:#fff!important}
+      main#main > div.welcome :is(.words,.splash) .ln .ch{transition:color .2s ease!important}
+      main#main > div.welcome :is(.words,.splash) .ln .ch.on-dark{color:#fff!important}
       @media (max-width:600px){
         main#main > div.welcome .words{height:150vw!important}
-        main#main > div.welcome .words .wl{font-size:6.6vw!important}
+        main#main > div.welcome :is(.words,.splash) .wl{font-size:6.6vw!important}
       }
       /* Three covers to choose from (user, 1 Dec 2026: "make a third option for cover"), picked with ?cover=1, 2 or 3
          and the small switch at the band's foot. 1: "Leaving it" and "on the table" large and askew (30 Nov 2026).
@@ -175,6 +175,19 @@
       main#main > div.welcome .u .u-key{font-family:"Atlas Serif","Times New Roman",Times,serif!important;font-size:var(--u-fs,10px)!important;line-height:1.5!important;color:var(--sh-ink)!important;white-space:nowrap!important}
       main#main > div.welcome .u .u-key i{display:inline-block!important;width:7px!important;height:7px!important;border-radius:50%!important;background:var(--sh-ink)!important;margin-right:.5em!important}
       main#main > div.welcome .u .u-key i.none{background:transparent!important;border:1px solid var(--sh-ink)!important;box-sizing:border-box!important}
+      /* While the page loads, the welcome notice small over the pictures (user, 1 Dec 2026: "put this small above
+         picture when loading", "yes, while loading"): white letters with a difference blend, so they invert whatever
+         lies under them. The cover's own title waits under it and both cross-fade once the pictures are in. */
+      main#main > div.welcome .splash{position:absolute!important;z-index:7!important;left:calc(50% - 50vw)!important;width:100vw!important;
+        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;pointer-events:none!important;mix-blend-mode:difference!important;
+        opacity:0!important;transition:opacity .5s ease!important}
+      main#main > div.welcome .splash .wl{font-size:clamp(14px,2.1vw,24px)!important;color:#fff!important}
+      main#main > div.welcome .splash .ch.on-dark{color:#fff!important}
+      :root.ip-loading main#main > div.welcome .splash{opacity:1!important}
+      main#main > div.welcome .words,main#main > div.welcome .u{transition:opacity .5s ease!important}
+      :root.ip-loading main#main > div.welcome .words,:root.ip-loading main#main > div.welcome .u{opacity:0!important}
+      @media (max-width:600px){main#main > div.welcome .splash{height:150vw!important}}
+      @media (prefers-reduced-motion:reduce){main#main > div.welcome .splash,main#main > div.welcome .words,main#main > div.welcome .u{transition:none!important}}
       main#main > div.welcome .covers{position:absolute!important;z-index:6!important;right:var(--sh-pad)!important;bottom:calc(var(--sh-s-lh) * .6)!important;margin:0!important;
         font-size:.8em!important;display:flex!important;gap:.6em!important}
       main#main > div.welcome .covers a[aria-current="true"]{text-decoration:underline!important}
@@ -234,6 +247,7 @@
     <h1 class="tilt" aria-label="Welcome to Leaving it on the table"></h1>
     <div class="collage" role="group" aria-label="Artists’ images"></div>
     <div class="words" aria-hidden="true"><span class="card"><span class="cw cw-v">on the table</span><span class="cw cw-h"><span>Leaving it</span></span></span><div class="wl"></div></div>
+    <div class="splash" aria-hidden="true"></div>
     <ul class="u" aria-label="Today’s spaces"></ul>
     <p class="covers" aria-label="Cover"><a href="?cover=1">1</a><a href="?cover=2">2</a><a href="?cover=3">3</a></p>
   </div>
@@ -371,6 +385,20 @@
     });
   }
   let t = 0;
+  // The loading title: a copy of the letters, shown until the pictures have loaded (at least 1.2 s, at most 5 s).
+  const splash = document.querySelector('.welcome .splash');
+  if (splash) splash.innerHTML = `<div class="wl">${wl.innerHTML}</div>`;
+  const t0 = Date.now();
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    setTimeout(() => document.documentElement.classList.remove('ip-loading'), Math.max(0, 1200 - (Date.now() - t0)));
+  };
+  setTimeout(finish, 5000);
+  window.addEventListener('load', () => {
+    const imgs = [...document.querySelectorAll('.welcome .collage img')];
+    Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(finish);
+  });
   const later = () => { clearTimeout(t); t = setTimeout(tone, 60); };
   window.addEventListener('load', later);
   window.addEventListener('resize', later);
