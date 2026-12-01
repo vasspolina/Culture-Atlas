@@ -246,14 +246,12 @@
 (function () {
   const wl = document.querySelector('.welcome .words .wl');
   if (!wl) return;
-  const MONTHS = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-  const d = new Date(), n = d.getDate();
-  const ord = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
   const lines = [
     { arc: true, t: ['W', '_e', 'L', 'C', '0', 'M', 'E'] },
     { t: ['T', '0'] },
     { t: '#L _e A V I N G _i T 0 N T H E T A B L _e'.split(' ') },
-    { sp: true, t: [...String(n), ...ord.split('').map(c => '_' + c), ' ', ...MONTHS[d.getMonth()], ' ', ...String(d.getFullYear())] }
+    // The question the atlas answers, in place of the poster's date (user, 1 Dec 2026: "instead of 1st december say who funds the museum?").
+    { sp: true, t: "W H 0 _ F U N D S _ T H E _ M _u S E _u M ?".split(" ").map(c => c === "_" ? " " : c) }
   ];
   const h = k => { const x = Math.sin(k * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
   const esc = c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] || c);
