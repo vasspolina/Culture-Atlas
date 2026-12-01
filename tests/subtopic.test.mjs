@@ -38,7 +38,7 @@ test('anything else asked about a space is a free topic, answered from its lines
   assert.equal(sym.label, 'symbol');
   const a = subTopicRecordAnswer(sym, yemisi);
   assert.equal(a.held, false);
-  assert.match(a.text, /no record on the symbol of Yemisi Shyllon Museum of Art/);
+  assert.equal(a.text, 'The Atlas record for Yemisi Shyllon Museum of Art does not mention \u201csymbol\u201d.');
   assert.doesNotMatch(a.text, /Funding|endowed|Pan-Atlantic/);
   const arch = subTopicRecordAnswer(detectFreeTopic('who is the architect of the Yemisi Shyllon Museum of Art?', yemisi), yemisi);
   assert.equal(arch.held, true);
@@ -47,4 +47,26 @@ test('anything else asked about a space is a free topic, answered from its lines
 test('a question about the space as a whole is not a free topic', () => {
   const { detectFreeTopic } = globalThis.AtlasSubTopic;
   for (const q of ['tell me about Yemisi Shyllon Museum of Art', 'what is this museum?', 'tell me more about it', 'Yemisi Shyllon Museum of Art']) assert.equal(detectFreeTopic(q, yemisi), null, q);
+});
+
+const mfdg = { name: 'Museum für Deutsche Geschichte', funding: 'GDR state budget.', sources: ['https://example.org/record'],
+  propaganda: [{ kind: 'historical', period: '1952 to 1990', mechanism: 'founded to promote', summary: 'It presented a Marxist-Leninist view of history that legitimised the GDR until 1990.', sources: ['https://www.bpb.de/a', 'https://www.dhm.de/b'] }] };
+test("a propaganda question is answered from the record's propaganda list", () => {
+  for (const q of ['How is Museum für Deutsche Geschichte used for propaganda? (1952 to 1990)', 'propaganda at Museum für Deutsche Geschichte']) {
+    const t = detectSubTopic(q, mfdg);
+    assert.equal(t.key, 'propaganda', q);
+    const a = subTopicRecordAnswer(t, mfdg);
+    assert.equal(a.held, true);
+    assert.equal(a.text, 'Used for propaganda from 1952 to 1990. It presented a Marxist-Leninist view of history that legitimised the GDR until 1990.');
+    assert.deepEqual(a.sources, ['https://www.bpb.de/a', 'https://www.dhm.de/b']);
+    assert.match(subTopicBlock(t, mfdg), /- Used for propaganda from 1952/);
+  }
+});
+test('a space with no propaganda item says so in a whole sentence', () => {
+  const a = subTopicRecordAnswer(detectSubTopic('was MoMA used for propaganda?', moma), moma);
+  assert.equal(a.held, false);
+  assert.equal(a.text, 'The Atlas holds no record of MoMA (The Museum of Modern Art) being used for propaganda.');
+});
+test('"used" is a question word, not a topic', () => {
+  assert.equal(globalThis.AtlasSubTopic.detectFreeTopic('how is the logo used', yemisi).label, 'logo');
 });

@@ -13340,6 +13340,12 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
 
     // Links to the sources recorded for a space. Recording a source is not verifying it, and the page says so.
     // With fieldsOnly the funding sources are left to the Funding block and only the field clauses remain.
+    // A sub-topic answer that quotes a propaganda item lists that item's sources first, then the record's own.
+    function subTopicSourced(inst, sub) {
+      const extra = (sub && sub.sources) || [];
+      return extra.length ? { ...inst, sources: [...new Set([...extra, ...(inst.sources || [])])] } : inst;
+    }
+
     function sourcesHtml(inst, fieldsOnly, asRow) {
       if (!inst) return '';
       const urls = (inst.sources || []).filter(u => /^https?:\/\//.test(u)).slice(0, 6);
@@ -18757,7 +18763,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (subTopicQ) {
         focus(target);
         const sub = AtlasSubTopic.subTopicRecordAnswer(subTopicQ, target);
-        answer(`<p>${formatInstLink(target)}.</p><p>${escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(target) : ''}`);
+        answer(`<p>${formatInstLink(target)}.</p><p>${escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(subTopicSourced(target, sub)) : ''}`);
         return;
       }
       if (target && asks(/\b(hours?|open|opening|admission|ticket|price|fee|cost|free|visit|address|where is)\b/)) {
@@ -18821,7 +18827,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (freeTopicQ) {
         focus(target);
         const sub = AtlasSubTopic.subTopicRecordAnswer(freeTopicQ, target);
-        answer(`<p>${sub.held ? formatInstLink(target) + '.</p><p>' + escapeHtml(sub.text) : escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(target) : ''}`);
+        answer(`<p>${sub.held ? formatInstLink(target) + '.</p><p>' + escapeHtml(sub.text) : escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(subTopicSourced(target, sub)) : ''}`);
         return;
       }
       if (target) {
