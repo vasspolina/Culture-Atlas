@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=980"></script>
+  <script src="assets/load-image-data.js?v=982"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -96,16 +96,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=980">
-  <link rel="stylesheet" href="assets/sheet.css?v=980">
-  <script src="assets/config.js?v=980"></script>
-  <script src="assets/analytics.js?v=980"></script>
-  <script src="assets/subtopic.js?v=980"></script>
-  <script src="assets/names.js?v=980"></script>
-  <script src="assets/grounding.js?v=980"></script>
-  <script src="assets/repeats.js?v=980"></script>
-  <script src="assets/intro-narration.js?v=980"></script>
-  <script src="assets/first-search.js?v=980"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=982">
+  <link rel="stylesheet" href="assets/sheet.css?v=982">
+  <script src="assets/config.js?v=982"></script>
+  <script src="assets/analytics.js?v=982"></script>
+  <script src="assets/subtopic.js?v=982"></script>
+  <script src="assets/names.js?v=982"></script>
+  <script src="assets/grounding.js?v=982"></script>
+  <script src="assets/repeats.js?v=982"></script>
+  <script src="assets/intro-narration.js?v=982"></script>
+  <script src="assets/first-search.js?v=982"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -170,7 +170,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=980"></script>
+  <script src="assets/load-image.js?v=982"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -303,12 +303,12 @@ return maplibregl$1;
                    These five are the filters (assets/layers.js, SPACE_TEST): one on at a time; Propaganda and Clean (the grade) also never together. Only the three marked data-chip
                    get a chip in the row over the map (user, 7 Nov 2026: "only keep these 4 on top"; 11 Nov 2026: Funding connections
                    out, Artist-run in; 13 Nov 2026: Images in; 15 Nov 2026: "delete images filter and unverified, put propaganda and epstein
-                   connections underneat artist run", so Images is out and Propaganda and Epstein follow Artist-run; 1 Dec 2026: "delete epstein filter" "but keep the records", so the Epstein box and chip are gone and the records keep their Epstein lines); the other two are in this menu only. -->
+                   connections underneat artist run", so Images is out and Propaganda and Epstein follow Artist-run; 1 Dec 2026: "delete epstein filter" "but keep the records", so the Epstein box and chip are gone and the records keep their Epstein lines; 1 Dec 2026: "put propaganda after independent", so the chips run Independent, Propaganda, Artist-run); the other two are in this menu only. -->
               <label style="--layer-color:#f9ab30"><input type="checkbox" data-layer="funding" data-layers="ties flags money hq right"> <span class="layer-name">Funding connections</span><span class="layer-desc">Lines between museums that share a funder, flagged and right-wing funders, the funders around a museum in focus and their head offices</span><span class="layers-count" data-count="funding"></span></label>
               <label style="--layer-color:#3fe05a"><input type="checkbox" data-layer="independent" data-chip> <span class="layer-name">Independent</span><span class="layer-desc">Museums that call themselves independent</span><span class="layers-count" data-count="independent"></span></label>
+              <label style="--layer-color:#ff5fa0"><input type="checkbox" data-layer="propaganda" data-chip> <span class="layer-name">Propaganda</span><span class="layer-desc">Museums a government has used to push its message</span><span class="layers-count" data-count="propaganda"></span></label>
               <label style="--layer-color:#0af0b0"><input type="checkbox" data-layer="openbooks"> <span class="layer-name">Open about money</span><span class="layer-desc">Museums that publish their accounts, with no flagged funder and no protest over their funding</span><span class="layers-count" data-count="openbooks"></span></label>
               <label style="--layer-color:#b7d40c"><input type="checkbox" data-layer="artist" data-chip> <span class="layer-name">Artist-run</span><span class="layer-desc">Museums run, led or founded by artists</span><span class="layers-count" data-count="artist"></span></label>
-              <label style="--layer-color:#ff5fa0"><input type="checkbox" data-layer="propaganda" data-chip> <span class="layer-name">Propaganda</span><span class="layer-desc">Museums a government has used to push its message</span><span class="layers-count" data-count="propaganda"></span></label>
             </div>
           </section>
           <section class="layers-section" data-no-chips>
@@ -1205,8 +1205,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=980"></script>
-  <script src="assets/money-ids.js?v=980"></script>
+  <script src="assets/institutions.js?v=982"></script>
+  <script src="assets/money-ids.js?v=982"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11067,14 +11067,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v980';
+    const ATLAS_RELEASE = 'culture-atlas-v982';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=980').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=982').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -23327,26 +23327,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=980"></script>
-<script src="assets/note-aids.js?v=980" defer></script>
-<script src="assets/place-list.js?v=980" defer></script>
-<script src="assets/chat-share.js?v=980" defer></script>
-<script src="assets/note-files.js?v=980" defer></script>
-<script src="assets/funding-views.js?v=980"></script>
-<script src="assets/years.js?v=980"></script>
-<script src="assets/layers.js?v=980"></script>
-<script src="assets/critique-gallery-data.js?v=980"></script>
-<script src="assets/critique-captions.js?v=980"></script>
-<script src="assets/critique-gallery.js?v=980"></script>
-<script src="assets/hq-detail.js?v=980"></script>
-<script src="assets/influence-mode.js?v=980"></script>
-<script src="assets/bubbles.js?v=980" defer></script>
-<script src="assets/phone-maps.js?v=980"></script>
-<script src="assets/desktop-maps.js?v=980"></script>
-<script src="assets/chat-resize.js?v=980"></script>
-<script src="assets/frame-refusers.js?v=980"></script>
-<script src="assets/link-pane.js?v=980"></script>
-<script src="assets/tab-suggest.js?v=980"></script>
-<script src="assets/permalinks.js?v=980"></script>
+<script src="assets/typeset.js?v=982"></script>
+<script src="assets/note-aids.js?v=982" defer></script>
+<script src="assets/place-list.js?v=982" defer></script>
+<script src="assets/chat-share.js?v=982" defer></script>
+<script src="assets/note-files.js?v=982" defer></script>
+<script src="assets/funding-views.js?v=982"></script>
+<script src="assets/years.js?v=982"></script>
+<script src="assets/layers.js?v=982"></script>
+<script src="assets/critique-gallery-data.js?v=982"></script>
+<script src="assets/critique-captions.js?v=982"></script>
+<script src="assets/critique-gallery.js?v=982"></script>
+<script src="assets/hq-detail.js?v=982"></script>
+<script src="assets/influence-mode.js?v=982"></script>
+<script src="assets/bubbles.js?v=982" defer></script>
+<script src="assets/phone-maps.js?v=982"></script>
+<script src="assets/desktop-maps.js?v=982"></script>
+<script src="assets/chat-resize.js?v=982"></script>
+<script src="assets/frame-refusers.js?v=982"></script>
+<script src="assets/link-pane.js?v=982"></script>
+<script src="assets/tab-suggest.js?v=982"></script>
+<script src="assets/permalinks.js?v=982"></script>
 </body>
 </html>
