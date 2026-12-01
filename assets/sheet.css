@@ -237,6 +237,10 @@ details.chat-info{margin:var(--sh-s-lh) 0 0!important;padding:0!important;border
 details.chat-info>summary{display:block!important;padding:0!important}
 details.chat-info>summary::before{content:"– "!important;display:inline!important;position:static!important;background:none!important;border:0!important;width:auto!important;height:auto!important;transform:none!important}
 details.chat-info[open]>summary{background:var(--sh-stone)!important}
+/* Half the space between Share information and How grades work: it was 36px, 27 of them this margin (user, 30 Nov 2026). */
+#chatRecordsInfo{margin-top:9px!important}
+/* The AI notice under the chat, with its Legal and privacy link: 13px (user, 30 Nov 2026). */
+#chatAiNotice,#chatAiNotice a{font-size:13px!important;line-height:1.35!important}
 
 /* ---- a record: the name large, the summary indented, the actions as a list, every section under a stone band ---- */
 #desktopDossierBody{padding:var(--sh-pad)!important}
