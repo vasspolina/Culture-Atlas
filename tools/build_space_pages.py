@@ -254,8 +254,8 @@ def index_page(rows):
     by = defaultdict(list)
     for x, sl in rows:
         by[x.get('country') or 'Elsewhere'].append((x, sl))
-    title = f'Museum funding: who funds {len(rows):,} museums and art spaces – {NAME}'
-    desc = (f'Museum funding, space by space: {len(rows):,} museums, galleries and art spaces in '
+    title = f'Who funds {len(rows):,} museums and art spaces – {NAME}'
+    desc = (f'Space by space: {len(rows):,} museums, galleries and art spaces in '
             f'{len(by)} countries, each with who funds it and the sources.')
     canon = f'{SITE}/spaces/'
     o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage',
@@ -263,7 +263,7 @@ def index_page(rows):
     o.append('<body>\n  <a class="skip" href="#main">Skip to the list</a>\n')
     o.append(f'  <div class="bar" role="banner"><a href="../">{NAME}</a><span>Spaces</span></div>\n')
     o.append('  <main id="main">\n')
-    o.append(f'    <h1>Museum funding: who funds museums and art spaces</h1>\n')
+    o.append(f'    <h1>Who funds museums and art spaces</h1>\n')
     o.append(f'    <p>{escape(desc)}</p>\n')
     for c in sorted(by, key=lambda c: (c == 'Elsewhere', c.lower())):
         o.append(f'    <section class="country"><h2>{escape(c)}</h2><ul class="records">')
