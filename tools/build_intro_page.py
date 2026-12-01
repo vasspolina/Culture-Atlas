@@ -84,6 +84,10 @@ def main():
         'dyk': dyk,
         'news': reports[:12],
         'onDay': on_day,
+        # Every open space as [name, place, tier, grade, number of flags], for the necklace covers, whose beads are the
+        # map's pixel glyphs in the space's grade colour and tier outline.
+        'beads': [[x['name'], place(x), x.get('tier') or '', x.get('grade') or 0, len(x.get('flags') or [])]
+                  for x in sorted(open_spaces, key=lambda x: x['name'])],
     }
     body = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     OUT.write_text('// Built by tools/build_intro_page.py from institutions.json; do not edit by hand.\n'
