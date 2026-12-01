@@ -196,7 +196,7 @@
       @media (prefers-reduced-motion:reduce){main#main > div.welcome .splash,main#main > div.welcome .words,main#main > div.welcome .u{transition:none!important}}
       /* Glyph beads: grade colours as on the map (index.html GRADE_INK), light ground and dark ground. */
       main#main > div.welcome{--g0:#6b6b6b;--g1:#007a80;--g2:#0000ff;--g3:#6e6a00;--g4:#8a322e;--g5:#b000b0}
-      :root[data-theme="dark"] main#main > div.welcome,main#main > div.welcome .n{--g0:#a3a3a3;--g1:#b8fbff;--g2:#9466ff;--g3:#ffff3c;--g4:#ff3b1f;--g5:#ff5eff}
+      :root[data-theme="dark"] main#main > div.welcome{--g0:#a3a3a3;--g1:#b8fbff;--g2:#9466ff;--g3:#ffff3c;--g4:#ff3b1f;--g5:#ff5eff}
       main#main > div.welcome .g0{--gc:var(--g0)}main#main > div.welcome .g1{--gc:var(--g1)}main#main > div.welcome .g2{--gc:var(--g2)}
       main#main > div.welcome .g3{--gc:var(--g3)}main#main > div.welcome .g4{--gc:var(--g4)}main#main > div.welcome .g5{--gc:var(--g5)}
       main#main > div.welcome :is(.u .dot.px,.n .st) svg{display:block!important;width:100%!important;height:100%!important;fill:var(--gc,currentColor)!important}
@@ -209,17 +209,23 @@
         top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;overflow:hidden!important;--gold:#c99a3b}
       @media (max-width:600px){html:root[data-cover="4"] main#main > div.welcome .n{height:150vw!important}}
       main#main > div.welcome .n .n-art{position:absolute!important;left:0!important;top:0!important}
-      main#main > div.welcome .n .n-bust{fill:#121211!important}
+      main#main > div.welcome .n .nl-at{position:absolute!important;width:0!important;height:0!important}
+      main#main > div.welcome .n a.nl{position:absolute!important;left:0!important;top:0!important;display:block!important;white-space:nowrap!important;overflow:hidden!important;
+        text-overflow:ellipsis!important;transform-origin:0 50%!important;font-family:"Atlas Serif","Times New Roman",Times,serif!important;
+        font-size:clamp(7.5px,.78vw,10px)!important;line-height:1.2!important;color:var(--sh-ink)!important;letter-spacing:0!important}
+      main#main > div.welcome .n a.nl.flip{transform-origin:100% 50%!important;text-align:right!important}
+      main#main > div.welcome .n a.nl::before{content:none!important}
+      main#main > div.welcome .n a.nl:hover{color:var(--sh-hover)!important}
       main#main > div.welcome .n polyline{fill:none!important;stroke:var(--gold)!important;stroke-width:1.6!important;stroke-linejoin:round!important}
       main#main > div.welcome .n a.st{position:absolute!important;display:block!important;width:var(--s)!important;height:var(--s)!important;padding:0!important;
         box-sizing:border-box!important;transform:translate(-50%,-50%)!important;background:none!important;line-height:0!important}
       main#main > div.welcome .n a.st::before{content:none!important}
-      main#main > div.welcome .n a.st:hover,main#main > div.welcome .n a.st:focus-visible{z-index:2!important;outline:1px solid #fff!important;outline-offset:2px!important}
+      main#main > div.welcome .n a.st:hover,main#main > div.welcome .n a.st:focus-visible{z-index:2!important;outline:1px solid var(--sh-ink)!important;outline-offset:2px!important}
       main#main > div.welcome .n .n-title{position:absolute!important;left:var(--sh-pad)!important;top:calc(var(--sh-s-lh) * .8)!important;margin:0!important;
         font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;font-weight:700!important;font-size:clamp(18px,2.4vw,34px)!important;line-height:1.02!important;color:var(--sh-ink)!important}
       main#main > div.welcome .n .n-title small{display:block!important;font-family:"Atlas Serif","Times New Roman",Times,serif!important;font-weight:400!important;font-style:italic!important;font-size:.45em!important;margin-top:.5em!important}
-      main#main > div.welcome .n .n-cap{position:absolute!important;left:50%!important;bottom:calc(var(--sh-s-lh) * .6)!important;transform:translateX(-50%)!important;margin:0!important;
-        width:min(34rem,70vw)!important;text-align:center!important;font-size:.8em!important;color:#f3efe4!important}
+      main#main > div.welcome .n .n-cap{position:absolute!important;left:var(--sh-pad)!important;bottom:calc(var(--sh-s-lh) * .6)!important;margin:0!important;
+        width:min(16rem,40vw)!important;text-align:left!important;font-size:.75em!important;color:var(--sh-ink)!important}
       main#main > div.welcome .covers{position:absolute!important;z-index:6!important;right:var(--sh-pad)!important;bottom:calc(var(--sh-s-lh) * .6)!important;margin:0!important;
         font-size:.8em!important;display:flex!important;gap:.6em!important}
       main#main > div.welcome .covers a[aria-current="true"]{text-decoration:underline!important}
@@ -631,7 +637,7 @@
   let ut = 0;
   window.addEventListener('resize', () => { clearTimeout(ut); ut = setTimeout(drawU, 80); });
 
-  // Cover 4: a bridal necklace on a black bust (user, 1 Dec 2026, after a gold kundan set: "add also option like this
+  // Cover 4: a bridal necklace (the black bust taken away, user, 1 Dec 2026: "delete the girl figure") (user, 1 Dec 2026, after a gold kundan set: "add also option like this
   // one that will change on load"). A choker of square stones, three rows of scalloped swags with drops under it, a
   // medallion on each shoulder, three long strands joined at the centre by small medallions, and a flower pendant. Every
   // stone is a space, drawn bare as its pixel glyph (user: "literally these shapes in place of diamonds"), and opens it on the map; the spaces are drawn afresh on each load.
@@ -646,7 +652,7 @@
     const sc = Math.min(W / 1280, H / 860) * (W < 600 ? 1.5 : 1);  // stone size scale
     const nw = Math.min(W * .075, H * .12), sw = Math.min(W * .34, H * .78);
     const stones = [], chains = [];
-    const add = (x, y, size, kind, rot) => stones.push({ x, y, s: size * Math.max(.6, sc), kind: kind || '', rot: rot || 0 });
+    const add = (x, y, size, kind, rot, ang) => stones.push({ x, y, s: size * Math.max(.6, sc), kind: kind || '', rot: rot || 0, ang });
     // choker: two rows on a shallow curve round the neck
     const yc = H * .13, sag = H * .035, cw = nw * 1.35;
     const nt = Math.max(9, Math.round(2 * cw / (17 * Math.max(.6, sc))));
@@ -668,8 +674,8 @@
     }
     // shoulder medallions and the three long strands between them
     const mx = Math.min(sw * .86, cw * 2.9), my = yl + dep * 2.6;
-    [-1, 1].forEach(sd => { add(cx + sd * mx, my - 34 * Math.max(.6, sc), 24, "big"); add(cx + sd * mx, my, 34, "big"); });
-    const bottoms = [H * .6, H * .67, H * .74];
+    [-1, 1].forEach(sd => { add(cx + sd * mx, my - 34 * Math.max(.6, sc), 24, "big"); add(cx + sd * mx, my, 34, "big", 0, sd < 0 ? 180 : 0); });
+    const bottoms = [H * .54, H * .6, H * .66];
     bottoms.forEach((yb, j) => {
       const y0 = my + 12 * Math.max(.6, sc) + j * 10 * Math.max(.6, sc), x0 = cx - mx, x1 = cx + mx;
       const ctrlY = 2 * yb - y0, pts = [];
@@ -682,7 +688,16 @@
         while (samp[k][1] < d) k++;
         const p = samp[k][0];
         pts.push(p);
-        if (Math.abs(p[0] - cx) > step * .8) add(p[0], p[1], 12);
+        // The lowest strand carries the names, pointing away from the necklace as on a specimen chart (user, 1 Dec 2026:
+        // "add museum names like this"), except under the pendant.
+        let ang;
+        if (j === 2 && Math.abs(p[0] - cx) > 31 * Math.max(.6, sc) * 1.7) {
+          const a = samp[Math.max(0, k - 2)][0], c = samp[Math.min(samp.length - 1, k + 2)][0];
+          let nx = -(c[1] - a[1]), ny = c[0] - a[0];
+          if (ny < 0) { nx = -nx; ny = -ny; }
+          ang = Math.atan2(ny, nx) * 180 / Math.PI;
+        }
+        if (Math.abs(p[0] - cx) > step * .8) add(p[0], p[1], 12, '', 0, ang);
       }
       chains.push(pts);
       add(cx, yb, j === 2 ? 20 : 16, 'big');
@@ -692,15 +707,21 @@
     chains.push([[cx, bottoms[2]], [cx, pyc]]);
     for (let k = 0; k < 12; k++) { const a = k * 30 * Math.PI / 180; add(cx + rF * Math.sin(a), pyc - rF * Math.cos(a), 15, 'drop', k * 30); }
     add(cx, pyc, 36, "drop");
-    const bust = `M${f2(cx - nw)},-5 L${f2(cx - nw)},${f2(H * .15)} C${f2(cx - nw)},${f2(H * .27)} ${f2(cx - sw)},${f2(H * .24)} ${f2(cx - sw)},${f2(H * .44)} L${f2(cx - sw)},${f2(H + 5)} ` +
-      `L${f2(cx + sw)},${f2(H + 5)} L${f2(cx + sw)},${f2(H * .44)} C${f2(cx + sw)},${f2(H * .24)} ${f2(cx + nw)},${f2(H * .27)} ${f2(cx + nw)},${f2(H * .15)} L${f2(cx + nw)},-5 Z`;
-    let html = `<svg class="n-art" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="n-bust" d="${bust}"/>` +
+    let html = `<svg class="n-art" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">` +
       chains.map(pts => `<polyline points="${pts.map(p => f2(p[0]) + ',' + f2(p[1])).join(' ')}"/>`).join('') + `</svg>`;
     stones.forEach((st, i) => {
       const b = shuffled[i % shuffled.length];
       const gl = glyphSvg(b[0]);
       html += `<a class="st ${st.kind} g${gl.grade}" href="${onMap(b[0])}" style="left:${f2(st.x)}px;top:${f2(st.y)}px;--s:${f2(st.s)}px;--r:${st.rot}deg" ` +
         `aria-label="${esc(b[0])}" data-place="${esc(b[1])}">${gl.svg}</a>`;
+      if (st.ang !== undefined) {
+        const left = Math.cos(st.ang * Math.PI / 180) < -.01, rot = left ? st.ang - 180 : st.ang;
+        const room = Math.max(60, Math.min(left ? st.x - 12 : W - st.x - 12, H - st.y - 8) / Math.max(.35, Math.abs(Math.cos(rot * Math.PI / 180))));
+        const gap = st.s / 2 + 5;
+        const tf = left ? `translate(-100%,-50%) rotate(${rot.toFixed(1)}deg) translateX(-${gap.toFixed(1)}px)` : `translateY(-50%) rotate(${rot.toFixed(1)}deg) translateX(${gap.toFixed(1)}px)`;
+        html += `<span class="nl-at" style="left:${f2(st.x)}px;top:${f2(st.y)}px"><a class="nl${left ? ' flip' : ''}" href="${onMap(b[0])}" tabindex="-1" ` +
+          `style="transform:${tf};max-width:${Math.min(room, W * .4).toFixed(0)}px">${esc(b[0])}${b[1] ? ', ' + esc(b[1]) : ''}</a></span>`;
+      }
     });
     html += `<p class="n-title" aria-hidden="true">Leaving it<br>on the table<small>Who funds the museum?</small></p>` +
       `<p class="n-cap" aria-live="polite">${stones.length} spaces, drawn afresh on every visit. Each stone is a space’s mark on the map; point at one to read it.</p>`;
