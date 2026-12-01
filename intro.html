@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/sheet.css?v=963">
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-  <script>(function(){var c=(/[?&]cover=([1-4])/.exec(location.search)||[])[1]||"2";document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
+  <script>(function(){var c=(/[?&]cover=([1-4])/.exec(location.search)||[])[1]||String(1+Math.floor(Math.random()*4));document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
   <style>
     /* The front page, opened from the name in the atlas's header (user, 30 Nov 2026). The opening: three artists'
        images from the Images page on a grey band, a different three each day, with "Leaving it" and "on the table"
@@ -135,7 +135,7 @@
         main#main > div.welcome .words{height:150vw!important}
         main#main > div.welcome :is(.words,.splash) .wl{font-size:6.6vw!important}
       }
-      /* Three covers to choose from (user, 1 Dec 2026: "make a third option for cover"), picked with ?cover=1, 2 or 3
+      /* Four covers (user, 1 Dec 2026: "make a third option for cover"), one at random on each load ("yes, random"), or fixed with ?cover=1 to 4
          and the small switch at the band's foot. 1: "Leaving it" and "on the table" large and askew (30 Nov 2026).
          2: the opening notice above. 3: the day's spaces as the beads of a necklace, their names radiating outward. */
       main#main > div.welcome .words .card,main#main > div.welcome .u{display:none!important}
