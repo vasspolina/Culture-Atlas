@@ -15,6 +15,9 @@ const lift = (name, re) => {
 };
 const src = [
   lift('GOSSIP_OPENERS', /const GOSSIP_OPENERS = \[[\s\S]*?\];\n/),
+  lift('GOSSIP_RUNUP', /const GOSSIP_RUNUP = .*\n/),
+  lift('GOSSIP_STOCK', /const GOSSIP_STOCK = .*\n/),
+  lift('dropGossipStock', /const dropGossipStock = .*\n/),
   lift('GOSSIP_HOOKS', /const GOSSIP_HOOKS = \[[\s\S]*?\];\n/),
   lift('GOSSIP_OFF', /const GOSSIP_OFF = \[[\s\S]*?\];\n/),
   lift('GOSSIP_OWN_SOURCE', /const GOSSIP_OWN_SOURCE = .*\n/),
@@ -26,8 +29,8 @@ const ctx = { voices: [], curator: null };
 ctx.refreshVoices = () => ctx.voices;
 ctx.selectCuratorVoice = () => ctx.curator;
 vm.createContext(ctx);
-vm.runInContext(src + '\nthis.api = { GOSSIP_OPENERS, GOSSIP_HOOKS, GOSSIP_OFF, GOSSIP_OWN_SOURCE, dropOwnSourceClaims, selectGossipVoice };', ctx);
-const { GOSSIP_OPENERS, GOSSIP_HOOKS, GOSSIP_OFF, GOSSIP_OWN_SOURCE, dropOwnSourceClaims, selectGossipVoice } = ctx.api;
+vm.runInContext(src + '\nthis.api = { dropGossipStock, GOSSIP_OPENERS, GOSSIP_HOOKS, GOSSIP_OFF, GOSSIP_OWN_SOURCE, dropOwnSourceClaims, selectGossipVoice };', ctx);
+const { dropGossipStock, GOSSIP_OPENERS, GOSSIP_HOOKS, GOSSIP_OFF, GOSSIP_OWN_SOURCE, dropOwnSourceClaims, selectGossipVoice } = ctx.api;
 const v = (name, lang) => ({ name, lang });
 
 test('the page\'s own lines keep their shape', () => {
@@ -42,8 +45,8 @@ test('the page\'s own lines keep their shape', () => {
 });
 
 test('the model is told to report as a journalist, and not to claim a source of its own', () => {
-  const greeting = lift('greeting', /const system = `You are the voice of Gossip mode[\s\S]*?`;/);
-  const answers = lift('answers', /VOICE: deliver it as[^`]*?<\/gossip_mode>/);
+  const greeting = lift('greeting', /const system = `You write the spoken greeting of Gossip mode[\s\S]*?`;/);
+  const answers = lift('answers', /VOICE: an investigative journalist[^`]*?<\/gossip_mode>/);
   for (const prompt of [greeting, answers]) {
     assert.match(prompt, /investigative journalist/);
     assert.match(prompt, /First person|first person/);
@@ -64,8 +67,17 @@ test('a claim to a source of its own is caught, and reported speech is not', () 
 test('a gossip answer loses only the sentence that claims its own source', () => {
   const out = dropOwnSourceClaims('The Art Newspaper reported in May 2025 that the board cut 30 jobs. My sources say more cuts are coming. The union denies it.\n\nThe museum has not replied.');
   assert.equal(out, 'The Art Newspaper reported in May 2025 that the board cut 30 jobs. The union denies it.\n\nThe museum has not replied.');
-  const clean = 'ARTnews reported in 2024 that the gift was returned. Nobody has confirmed it.';
+  const clean = 'ARTnews reported in 2024 that the gift was returned. It is still unconfirmed.';
   assert.equal(dropOwnSourceClaims(clean), clean);
+});
+
+test('stock chatbot lines leave a gossip reply, and the facts stay', () => {
+  assert.equal(dropGossipStock("Gossip mode is on. Here's the top story: ABC News reported on 30 November 2026 that the audit found deficiencies. Let that sink in."),
+    'Gossip mode is on. ABC News reported on 30 November 2026 that the audit found deficiencies.');
+  assert.equal(dropGossipStock('Buckle up. The Art Newspaper reported in May 2025 that the board cut 30 jobs.\n\nWant the next story?'),
+    'The Art Newspaper reported in May 2025 that the board cut 30 jobs.');
+  const clean = 'Hyperallergic reported in March 2024 that the director is leaving. The museum denies it.';
+  assert.equal(dropGossipStock(clean), clean);
 });
 
 test('read aloud, gossip takes a woman\'s English voice from the device', () => {
