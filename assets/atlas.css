@@ -925,7 +925,7 @@ body:has(#curator-chat-drawer:not(.hidden)) #layersControl{display:none}
 :is(#curatorHeroGreeting,#curatorDrawerGreeting){justify-content:center;min-height:100%;box-sizing:border-box}
 #curatorDrawerChatBody{display:flex;flex-direction:column}
 #curatorDrawerChatBody>#curatorDrawerGreeting{flex:1 1 auto}
-/* Question colours from the blue, red, tan and grey of the reference. Tan and grey are darkened on the light ground to keep 3:1 at this size. */
+/* Question colours: blue, red, tan and grey. Tan and grey are darkened on the light ground to keep 3:1 at this size. */
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(1){--sp:#3376bb}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(2){--sp:#d73732}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(3){--sp:#8f5f2e}
@@ -934,7 +934,7 @@ body:has(#curator-chat-drawer:not(.hidden)) #layersControl{display:none}
 :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(2){--sp:#d73732}
 :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(3){--sp:#dcad81}
 :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(4){--sp:#d3d3d3}
-/* Question colours from the gold, warm grey and light grey of the reference; darker equivalents on the light ground. */
+/* Question colours: gold, warm grey and light grey; darker equivalents on the light ground. */
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(1){--sp:#8a5a12}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(2){--sp:#6a615e}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(3){--sp:#4a4a4a}
@@ -960,7 +960,7 @@ button,summary{cursor:pointer}
 :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1,:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt,:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n){font-size:var(--fs-l)}
 @media (max-width:520px){:is(#curatorHeroGreeting,#curatorDrawerGreeting) h1,:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt,:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n){font-size:var(--fs-m)}}
 
-/* Chat landing per the 1920 mock-up: flush left, wide gaps, white title over teal, yellow, pink and tan questions, Share information as green capitals. */
+/* Chat landing: flush left, wide gaps, white title over teal, yellow, pink and tan questions, Share information as green capitals. */
 :is(#curatorHeroGreeting,#curatorDrawerGreeting){align-items:flex-start;text-align:left;gap:60px;padding:32px 20px}
 :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts){align-items:flex-start;gap:60px}
 :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1,:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt,:is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(n){text-align:left;white-space:normal;max-width:100%;font-size:var(--fs-l)}
@@ -1349,7 +1349,7 @@ body.gossip-mode-active :is(#curatorMessages,#curatorDrawerLiveStream){padding-b
 /* The three globe controls fit a 320px screen: narrower padding, not a smaller size. (They ran 6px off the edge at 14px, too.) */
 @media (max-width:374px){#desktopGlobeTopControls button,#mobileFilterChipsSection button{padding-left:9px;padding-right:9px}}
 
-/* The greeting after the user's reference (18 Oct 2026): everything centred, the title in ink, the questions under it in
+/* The greeting (18 Oct 2026): everything centred, the title in ink, the questions under it in
    four colours, and nothing underlined. The title is a question like the others and is never underlined; keyboard focus
    shows as a ring. */
 :is(#curatorHeroGreeting,#curatorDrawerGreeting){align-items:center;text-align:center}
@@ -2548,7 +2548,7 @@ div:has(>#topThemeBtn){column-gap:0}
 :root:root:root:root:root:root:root:root:root:root #mobileStickyInputBar>div:first-child{min-height:52px!important}
 :root:root:root:root:root:root:root:root:root:root #mobileStickyInputBar{gap:12px!important}
 
-/* ---- Phone composer, Claude-app layout: one rounded card, text on top, a control row inside it ----
+/* ---- Phone composer: one rounded card, text on top, a control row inside it ----
    Share information = pill (left). Voice = round mic, filled white when on, slashed when off. Send = round, white.
    Controls are 36pt with 44pt hit areas. */
 :root:root:root:root:root:root:root:root:root:root:root:root #mobileStickyInputBar>#mobileComposerCard{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:0!important;padding:14px 12px 10px 16px!important;border-radius:0!important;border:.8px solid rgba(255,255,255,.10)!important}
@@ -2577,7 +2577,7 @@ div:has(>#topThemeBtn){column-gap:0}
 }
 :root:root:root:root:root:root:root:root:root:root:root:root #layersBtn{height:34px!important;min-height:34px!important;padding:0 10px 0 12px!important;border-radius:0!important}
 
-/* Phone chat: your messages sit right in a rounded bubble, answers stay plain text — as in the Claude app */
+/* Phone chat: your messages sit right in a rounded bubble, answers stay plain text */
 @media (max-width:767px){
   :root:root:root:root:root:root:root:root:root:root:root:root :is(#curatorMessages,#curatorDrawerLiveStream)>.justify-end{display:flex!important;justify-content:flex-end!important}
   :root:root:root:root:root:root:root:root:root:root:root:root :is(#curatorMessages,#curatorDrawerLiveStream)>.justify-end::before{content:none!important}
@@ -2621,8 +2621,8 @@ div:has(>#topThemeBtn){column-gap:0}
    beat the id rules above (:root x7 to x8 with !important). */
 :root:root:root:root:root:root:root:root:root:root:root:root:root #workInputCard :is(#chatShareBtn,#curatorVoiceToggleBtn){box-sizing:border-box!important;width:auto!important;height:34px!important;min-height:34px!important;padding:0 12px!important;border-width:.8px!important;border-style:solid!important;border-radius:0!important;font-size:14px!important;line-height:1!important}
 
-/* "How the records work", as FAQ rows (user's instruction, 26 Oct 2026): a heavy rule on top (the one line on the web that is not 0.8px,
-   as in the reference), a solid triangle that points right when closed and down when open, the question in 18px, the answer in 14px set in under the question.
+/* "How the records work", as FAQ rows (user's instruction, 26 Oct 2026): a heavy rule on top (the one line on the web that is not 0.8px),
+   a solid triangle that points right when closed and down when open, the question in 18px, the answer in 14px set in under the question.
    The phone dock's closed link (#chatRecordsInfo below 768px) keeps its text-link form; the phone drawer's #chatRecordsInfoMobile gets the full design. */
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile{border-top:3px solid var(--ink)!important;padding:12px 0 0!important;margin-top:8px}
 :root:root:root:root:root:root:root:root:root:root:root:root:root #chatRecordsInfoMobile>summary{display:flex!important;align-items:center!important;gap:12px;width:100%!important;min-height:0!important;padding:0!important;border-radius:0!important;font:300 var(--fs-m)/1.2 var(--sans)!important;color:var(--ink)!important;text-decoration:none!important;background:none!important;justify-content:flex-start!important}
@@ -3004,7 +3004,7 @@ div:has(>#topThemeBtn){column-gap:0}
   @media (prefers-reduced-motion:reduce){#curator-chat-drawer.sheet-rise{animation:none}}
 }
 
-/* PHONE CHAT, LIKE THE CLAUDE APP: once a conversation has started the chat view is the conversation and the composer, nothing else.
+/* PHONE CHAT: once a conversation has started the chat view is the conversation and the composer, nothing else.
    The reference note ("How the records work") is for the empty chat; the answers carry their own sources. */
 @media (max-width:767px){
   body[data-mobile-mode="chat"]:has(#curatorMessages>*) #workBottomDock #chatRecordsInfo{display:none!important}
@@ -3056,7 +3056,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mobileTopBrandBtn>div>span:first-child{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important;text-wrap:balance}
 }
 
-/* ==== PHONE: MAPS APP (user, 3 Nov 2026: "make the cultural atlas work like the Google app on mobile") ====
+/* ==== PHONE: MAPS APP (user, 3 Nov 2026) ====
    Set by assets/phone-maps.js: html.gm-map is the phone's map screen (no chat, no record page over it), html.gm-sheet a
    record sheet up on it. The globe fills the screen; the search and chat box floats at the bottom (user, 3 Nov 2026: "add a chat at
    the bottom not on top") with the suggested questions as a row of chips over it; Layers is a round button at the
@@ -3438,7 +3438,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root.gm-chat:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer #phoneChatHead{display:flex!important;position:relative;align-items:center;gap:4px;height:56px!important;min-height:56px!important;padding:8px 8px 0 16px!important;border:0!important;background:transparent!important}
   :root.gm-chat:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer #phoneChatHead .sheet-grabber{position:absolute!important;left:50%!important;top:8px!important;width:36px!important;height:4px!important;margin-left:-18px!important;border-radius:2px!important;background:var(--ink)!important;opacity:.4!important}
   :root.gm-chat:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer #phoneChatHead .gm-chat-title{flex:1 1 auto;font:300 24px/30px var(--sans)!important;color:var(--ink)!important}
-  /* Chat and Details as tabs (user, 9 Nov 2026), as the Claude app sets Chat and Preview over an artifact: the open one underlined. */
+  /* Chat and Details as tabs (user, 9 Nov 2026): the open one underlined. */
   :root.gm-chat:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer #phoneChatHead .gm-head-tabs{display:flex;flex:1 1 auto;align-self:stretch;align-items:flex-end;gap:0;min-width:0;margin-left:-12px}
   :root.gm-chat:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer #phoneChatHead :is(#gmChatTab,#phoneChatDetailsBtn:not(.hidden)){display:inline-flex!important;position:relative;align-items:center;height:48px!important;min-height:48px!important;padding:0 12px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--m-secondary,var(--ink))!important;font:400 15px/1 var(--sans)!important;letter-spacing:.02em!important;text-decoration:none!important;box-shadow:none!important}
   :root.gm-chat:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer#workViewContainer #phoneChatHead :is(#gmChatTab,#phoneChatDetailsBtn)[aria-selected="true"]{color:var(--ink)!important}
@@ -3536,8 +3536,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #cityMapContainer .maplibregl-ctrl-group .maplibregl-ctrl-compass{width:44px!important;height:44px!important;border:0!important;border-radius:50%!important;background-color:var(--paper)!important;box-shadow:var(--gm-shadow)!important}
 }
 
-/* ==== DESKTOP: MAPS APP (user, 4 Nov 2026: "make the desktop version of atlas now function like google map, keep features";
-   "actually just move this to the right and keep it open") ====
+/* ==== DESKTOP: MAPS APP (user, 4 Nov 2026: "actually just move this to the right and keep it open") ====
    Set by assets/desktop-maps.js: html.gmd is a window 768px or wider. The Details and Chat panel sits at the right edge and
    stays open; the globe takes the rest of the window, so it centres in what is in sight. The search box, the layer chips and
    the map buttons float over the globe; Gossip mode and Dark are pills at the top of the panel. Every rule starts with a long
@@ -3643,7 +3642,7 @@ div:has(>#topThemeBtn){column-gap:0}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .gm-alert-mark{background:var(--paper)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;box-shadow:var(--gm-shadow)!important;animation:none!important}
 }
 
-/* ==== DESKTOP: THE CHAT LIKE GEMINI (user, 4 Nov 2026: "make this work like google gemini") ====
+/* ==== DESKTOP: THE CHAT AS AN ASSISTANT'S PANEL (user, 4 Nov 2026) ====
    The right-hand panel is set as an assistant's chat: the tabs and New Query as soft rounded pills, the suggested questions
    as rounded cards, your questions in a rounded bubble at the right, the curator's answers as plain text at the left with a
    spark at their start, and a rounded prompt box at the bottom with Voice and a round send button; Share information is a
@@ -3828,7 +3827,7 @@ div:has(>#topThemeBtn){column-gap:0}
 
 /* No fog, fade or blur on any edge of the map (user, 4 Nov 2026: "do not darken top and bottom of map", then the left and right too). */
 
-/* The curator's mark beside each answer is the pink disc with a square cut out of it (user's file, 4 Nov 2026), in place of the Gemini spark.
+/* The curator's mark beside each answer is the pink disc with a square cut out of it (user's file, 4 Nov 2026), in place of the spark.
    It does not spin while an answer is coming: a pending answer pulses instead. */
 :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workViewContainer #curatorMessages>.curator-message-wrap:not(.has-bubble):not(#curatorHeroGreeting)::before{background:url("icons/chat-mark.svg?v=2") center/contain no-repeat!important}
 :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #workViewContainer #curatorMessages>.curator-message-wrap.chat-pending::before{animation:chat-mark-pulse 1.2s ease-in-out infinite alternate!important}
@@ -3972,7 +3971,7 @@ div:has(>#topThemeBtn){column-gap:0}
 #globeCardCanvas{z-index:19;pointer-events:none}
 html.atlas-held #globeCardCanvas{visibility:hidden}
 
-/* ---- GOSSIP IN THE CHAT, SET AS A STUDIO PAGE (user's instruction, 4 Nov 2026) ----
+/* ---- GOSSIP IN THE CHAT, SET ON A THREE-COLUMN GRID (user's instruction, 4 Nov 2026) ----
    chatReportingHtml (index.html) regroups each reported item into .dp-side (name, date, sources) and .dp-main (what is said).
    At 1440px: a three-column grid, 15px gutter, the label in one column and the text across the
    other two; the label is uppercase at 19px/1.15 +0.01em, the lead 28px/1.1 -0.01em, a group heading ("Studio") about 48px over
@@ -4440,7 +4439,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-row .ts-space{display:inline!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:inherit!important;text-align:left!important;cursor:pointer;text-decoration:underline;text-decoration-thickness:var(--ul-w);text-underline-offset:var(--ul-off)}
 :is(#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts#ts,html) #gmFeed .ts .ts-row .ts-space:hover{text-decoration-thickness:2px}
 
-/* ==== TOP STORY AS A MAPS APP'S RESULTS PANEL (user, 5 Nov 2026: "make this notification UI work like google map") ====
+/* ==== TOP STORY AS A MAPS APP'S RESULTS PANEL (user, 5 Nov 2026) ====
    With topStory() in assets/phone-maps.js. On a phone the feed is a bottom sheet with three heights set by --ts-h (peek, half,
    full), with a grabber at its top; below full it does not scroll and the map stays in sight and in use above it. On desktop it
    is the side panel: flush to the left edge for the map's full height, square, with a tab on its right edge that folds it away
@@ -4482,8 +4481,7 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :root :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .d-row-fold details[open]>summary .fold-open{display:inline}
 
 /* ---- THE CHAT COMPOSER, CALM (user, 5 Nov 2026: "design this chat better, now it's out of it; use outlined buttons and make
-   outlines grey, so they look thin", with two references: an idle field on a warm ground, and the same field green while typing
-   with a large black send square on the right).
+   outlines grey, so they look thin").
    Since 7 Nov 2026 (user: "do not use color when not clicked in and make button just an outline") the field has no ground
    until it has focus, and then it is the green; the send square is an outline in the same grey hairline as the other two
    buttons, with the triangle in ink, and fills with ink on hover.
@@ -4531,8 +4529,8 @@ html.atlas-held #globeCardCanvas{visibility:hidden}
 :is(#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc#cc,html) body:not(.chat-input-mode-active) #workInputCard:not(.is-mode) #workSendBtn:hover{background:var(--cc-ink)!important;border-color:var(--cc-ink)!important;color:var(--cc-paper)!important}
 }
 
-/* ==== CHAT DETAILS, LIKE CLAUDE (user, 6 Nov 2026: "make details button on chat window a toggle", "make chat window not
-   repeating buttons and function more like Claude with details toggle and back button") ====
+/* ==== CHAT DETAILS AS A TOGGLE (user, 6 Nov 2026: "make details button on chat window a toggle", "make chat window not
+   repeating buttons") ====
    From the chat, Details opens the record as a page of its own (assets/phone-maps.js, gm-from-chat): full height, it only
    scrolls, and its top row is the strip of two tabs the chat's head has, Chat and Details, Details the open one, where
    the chat's own Details button sits. The sheet's grabber, cross and Ask in chat are put away by the script. */
@@ -4813,24 +4811,23 @@ body:not(.chat-input-mode-active) #workInputCard #noteFormBackBtn{display:none!i
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mobileStickyInputBar#mobileStickyInputBar>#mobileSuggestChips#mobileSuggestChips{margin:0!important;padding:2px var(--gm-gap,12px) 6px!important;scroll-padding-inline:var(--gm-gap,12px)}
 }
 
-/* ---- Phone: sizes closer to the Claude app on a phone (user, 9 Nov 2026: "Make sizing on mobile closer to Claude on
-   mobile") ----
+/* ---- Phone: larger sizes (user, 9 Nov 2026) ----
    Measured before at 390px: the chat answers were 14px on a 20px line, your questions 14px, the map box 18px, the
-   filters 30px at 14px, the question chips 34px, the location button 52px. The Claude app sets its conversation at
-   about 17px on a line of about 1.45, the box at 17px, its chips about 36px at 15px and its round controls about 44px.
+   filters 30px at 14px, the question chips 34px, the location button 52px. Now the conversation is
+   about 17px on a line of about 1.45, the box at 17px, the chips about 36px at 15px and the round controls about 44px.
    The selectors open with :is() of twenty-six ids so they outrank the id-stacked layers above (the deepest, #ty, is twenty-four). */
 @media (max-width:767px){
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#curatorMessages,#curatorDrawerLiveStream){font-size:17px!important;line-height:1.45!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#curatorMessages,#curatorDrawerLiveStream) :is(p,li,blockquote,dd,dt,td,th){font-size:17px!important;line-height:1.45!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#curatorMessages,#curatorDrawerLiveStream) :is(p,li) :is(span,a,em,strong):not(.abbr):not(.grade-word){font-size:inherit!important;line-height:inherit!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#curatorMessages,#curatorDrawerLiveStream) .abbr{font-size:.9em!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#curatorMessages,#curatorDrawerLiveStream) :is(p,ul,ol){margin-bottom:12px!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#curatorMessages,#curatorDrawerLiveStream) .user-bubble{font-size:17px!important;line-height:1.35!important;padding:10px 16px!important;border-radius:20px!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#curatorMessages,#curatorDrawerLiveStream) .thinking{font-size:15px!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) :is(#workInput,#chat-input){font-size:17px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#curatorMessages,#curatorDrawerLiveStream){font-size:17px!important;line-height:1.45!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#curatorMessages,#curatorDrawerLiveStream) :is(p,li,blockquote,dd,dt,td,th){font-size:17px!important;line-height:1.45!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#curatorMessages,#curatorDrawerLiveStream) :is(p,li) :is(span,a,em,strong):not(.abbr):not(.grade-word){font-size:inherit!important;line-height:inherit!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#curatorMessages,#curatorDrawerLiveStream) .abbr{font-size:.9em!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#curatorMessages,#curatorDrawerLiveStream) :is(p,ul,ol){margin-bottom:12px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#curatorMessages,#curatorDrawerLiveStream) .user-bubble{font-size:17px!important;line-height:1.35!important;padding:10px 16px!important;border-radius:20px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#curatorMessages,#curatorDrawerLiveStream) .thinking{font-size:15px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) :is(#workInput,#chat-input){font-size:17px!important}
   #gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips#gmChips .gm-filter-chip{height:32px!important;min-height:32px!important;padding:0 14px!important;font-size:15px!important;border-radius:16px!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #mobileSuggestChips .curator-suggest-chip{height:36px!important;min-height:36px!important;padding:0 14px!important;font-size:15px!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #gmLocateBtn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #mobileSuggestChips .curator-suggest-chip{height:36px!important;min-height:36px!important;padding:0 14px!important;font-size:15px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #gmLocateBtn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
 }
 
 /* The "Looking at" row the chat leaves when a record is opened mid-conversation (offerBrowseChips in index.html): a small
@@ -4843,17 +4840,17 @@ body:not(.chat-input-mode-active) #workInputCard #noteFormBackBtn{display:none!i
    such button. hidden is set by the script while the end of the chat is in view. */
 #chatJumpBtn{display:none}
 @media (max-width:767px){
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #workBottomDock{position:relative}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #chatJumpBtn:not([hidden]){display:flex!important;align-items:center;justify-content:center;position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--paper)!important;color:var(--ink)!important;box-shadow:0 0 0 1px var(--ink),0 2px 8px rgba(0,0,0,.12)!important;z-index:5;cursor:pointer}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #chatJumpBtn:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
-  @media (hover:hover){:is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #chatJumpBtn:hover{background:var(--ink)!important;color:var(--paper)!important}}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #workBottomDock{position:relative}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #chatJumpBtn:not([hidden]){display:flex!important;align-items:center;justify-content:center;position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--paper)!important;color:var(--ink)!important;box-shadow:0 0 0 1px var(--ink),0 2px 8px rgba(0,0,0,.12)!important;z-index:5;cursor:pointer}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #chatJumpBtn:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+  @media (hover:hover){:is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #chatJumpBtn:hover{background:var(--ink)!important;color:var(--paper)!important}}
 }
 
-/* The phone chat's send button is round, as in the Claude app (user, 9 Nov 2026: the triangle in a black square "looks like
+/* The phone chat's send button is round (user, 9 Nov 2026: the triangle in a black square "looks like
    slop"): a 40px ink circle with the up arrow in paper, 20px. The desktop keeps its button corners. */
 @media (max-width:767px){
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #workSendBtn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--ink)!important;color:var(--paper)!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #workSendBtn svg{width:20px!important;height:20px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #workSendBtn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--ink)!important;color:var(--paper)!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #workSendBtn svg{width:20px!important;height:20px!important}
 }
 
 /* ==== PHONE: THE FUNDER'S RECORD IN THE SHEET (user, 9 Nov 2026: "Slop") ====
@@ -4863,13 +4860,12 @@ body:not(.chat-input-mode-active) #workInputCard #noteFormBackBtn{display:none!i
   :is(#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp#sp,html) #dossier-bottom-sheet.is-hq-sheet #hqPanel .hq-close{display:none!important}
   :root.gm-map:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #globeViewport #dossier-bottom-sheet.is-hq-sheet #hqPanel .hq-sheet{padding-bottom:16px!important;margin-bottom:0!important}
 }
-/* ==== DESKTOP: THE CHAT LIKE THE CLAUDE DESKTOP APP (user, 9 Nov 2026: "make chat design like in Claude desktop app with same
-   sizing, keep share information button") ====
-   Replaces the Gemini look above. Sizes are the Claude app's: the conversation at 16px on a 1.6 line, your questions in a soft
+/* ==== DESKTOP: THE CHAT, CALM AND PLAIN (user, 9 Nov 2026: "keep share information button") ====
+   Replaces the assistant look above. Sizes: the conversation at 16px on a 1.6 line, your questions in a soft
    rounded bubble at the right (16px, 16px corners), the answers as plain text with no spark, the suggestions as 14px
    outlined pills, and a prompt card with a 20px corner and a 1px hairline: the box at 16px on top, a tool row under it with
    Share information at the left (a quiet text button, kept) and Voice and a 32px round send button at the right.
-   The selectors open with :is() of thirty ids, so they outrank the id-stacked layers above (the deepest, #claude, is twenty-six).
+   The selectors open with :is() of thirty ids, so they outrank the id-stacked layers above (the deepest, #pz, is twenty-six).
    The tab bar wraps instead of overlapping when the chat column is dragged narrow (user, 9 Nov 2026: "buttons on top
    overlap when i resize the chat window"): the older rule set it to nowrap, and "Chat with the curator" ran under New Query. */
 @media (min-width:768px){
@@ -4929,12 +4925,12 @@ body:not(.chat-input-mode-active) #workInputCard #noteFormBackBtn{display:none!i
    out of it), and the pair sat 12px left of the button, so the button read as an empty 44px rounded square with the mark
    hanging off its edge; the word Layers, invisible but 45px wide, pushed them there. On a phone the word is set at 0px (it
    stays the button's accessible name), the desktop icon is dropped, the phone's is centred at 20px, and the button is a 40px
-   circle, as the README has it ("a round button at the top right") and as the Claude app draws its round controls. */
+   circle, as the README has it ("a round button at the top right"). */
 @media (max-width:767px){
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #layersControl #layersBtn{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;gap:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;letter-spacing:0!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #layersControl #layersBtn .gmd-layers-icon{display:none!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #layersControl #layersBtn .gm-layers-icon{display:flex!important;width:20px!important;height:20px!important;margin:0!important}
-  :is(#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude#claude,html) #layersControl #layersBtn .gm-layers-icon svg{width:20px!important;height:20px!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #layersControl #layersBtn{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;gap:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;letter-spacing:0!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #layersControl #layersBtn .gmd-layers-icon{display:none!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #layersControl #layersBtn .gm-layers-icon{display:flex!important;width:20px!important;height:20px!important;margin:0!important}
+  :is(#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz#pz,html) #layersControl #layersBtn .gm-layers-icon svg{width:20px!important;height:20px!important}
 }
 
 /* Writing aids under the note box (assets/note-aids.js): spelling corrected as the reader types, and dictation. Shown only
@@ -5072,8 +5068,7 @@ body.chat-input-mode-active #workInputCard.is-file-over{outline:1.5px dashed cur
 .tab-suggest-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 /* ===== STREET MAP CLOSE IN: THE PRINTED GALLERY MAP (user, 4 Nov 2026) =====
-   From zoom 13 (POSTER_ZOOM in index.html) the street map is set like Fraser Muggeridge studio's Bloomsbury Art Galleries
-   map: stippled blocks, paper streets between ink edges and serif capitals are the map style's poster_ layers; here are the
+   From zoom 13 (POSTER_ZOOM in index.html) the street map is set as a printed gallery map: stippled blocks, paper streets between ink edges and serif capitals are the map style's poster_ layers; here are the
    pins, the name tags and the scale bar. #cityMapContainer.street-poster is set by the map's zoom handler.
    Each space is a solid mark in its funding grade's colour (user, 18 Nov 2026: "color code the spaces dots based on grade"),
    in its tier's shape (circle clean, square flagged, triangle unverified), so the tier is still told by shape. Its name is in a

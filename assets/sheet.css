@@ -178,10 +178,11 @@ svg{stroke-width:1.2px!important}
   :root.gmd .gmd-chip[aria-pressed="true"]:hover{color:inherit!important}
 
   :root.gmd #gmdMapCtl{right:calc(var(--gmd-w) + var(--sh-pad))!important;bottom:var(--sh-pad)!important;gap:0!important}
-  :root.gmd #gmdMapCtl>button,:root.gmd #gmdMapCtl #gmLocateBtn,:root.gmd #gmdMapCtl .gmd-zoom button{width:30px!important;height:30px!important;background:var(--sh-paper)!important;border:0!important}
+  /* The map's controls a little bigger (user, 30 Nov 2026: "make slightly bigger"): 36px buttons, 20px marks. */
+  :root.gmd #gmdMapCtl>button,:root.gmd #gmdMapCtl #gmLocateBtn,:root.gmd #gmdMapCtl .gmd-zoom button{width:36px!important;height:36px!important;background:var(--sh-paper)!important;border:0!important}
   :root.gmd #gmdMapCtl .gmd-zoom{background:transparent!important;border:0!important}
   :root.gmd #gmdMapCtl .gmd-zoom button+button{border:0!important}
-  :root.gmd #gmdMapCtl svg{width:16px!important;height:16px!important}
+  :root.gmd #gmdMapCtl svg{width:20px!important;height:20px!important}
 }
 @media (min-width:1080px){
   :root.gmd #layersControl{position:fixed!important;left:var(--sh-pad)!important;right:auto!important;top:calc(var(--sh-head) + 1px + var(--sh-pad) + var(--gmdChips-h,76px))!important;bottom:auto!important;width:calc(var(--sh-col) - 2 * var(--sh-pad))!important;display:block!important;z-index:45!important}
@@ -236,6 +237,10 @@ details.chat-info{margin:var(--sh-s-lh) 0 0!important;padding:0!important;border
 details.chat-info>summary{display:block!important;padding:0!important}
 details.chat-info>summary::before{content:"– "!important;display:inline!important;position:static!important;background:none!important;border:0!important;width:auto!important;height:auto!important;transform:none!important}
 details.chat-info[open]>summary{background:var(--sh-stone)!important}
+/* Half the space between Share information and How grades work: it was 36px, 27 of them this margin (user, 30 Nov 2026). */
+#chatRecordsInfo{margin-top:9px!important}
+/* The AI notice under the chat, with its Legal and privacy link: 13px (user, 30 Nov 2026). */
+#chatAiNotice,#chatAiNotice a{font-size:13px!important;line-height:1.35!important}
 
 /* ---- a record: the name large, the summary indented, the actions as a list, every section under a stone band ---- */
 #desktopDossierBody{padding:var(--sh-pad)!important}
@@ -795,7 +800,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:focus-visible{border-color:var(--sh-ink)!important;outline:1px solid var(--sh-ink)!important;outline-offset:0!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action *{padding:0!important;margin:0!important}
 
-/* The outlines of the fields and their buttons are the poster's blue, --sh-hover (user, 10 Nov 2026: "make outlines for
+/* The outlines of the fields and their buttons are the sheet's blue, --sh-hover (user, 10 Nov 2026: "make outlines for
    input and buttons also blue color"); under the pointer or the keyboard the ring doubles, still blue. */
 :is(#noteFormFields input[type="text"],#noteFormFields input:not([type]),#workInput),#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action{border-color:var(--sh-outline)!important}
 :is(#noteFormFields input[type="text"],#noteFormFields input:not([type]),#workInput):is(:hover,:focus),#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn):is(:hover,:focus-visible),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:is(:hover,:focus-visible){border-color:var(--sh-outline)!important;outline:1px solid var(--sh-outline)!important;outline-offset:0!important}
@@ -867,7 +872,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 :root.gmd.chat-wide #workspaceContextTabBar #shBackToMap{display:block!important;margin-right:auto!important}
 
 /* ---- what the atlas is, at the map's top right (assets/desktop-maps.js, #shTagline) ----
-   The "A Chess and Music Evening" poster's line-up, in Times: flush right; the first line in the middle size with its two
+   A line-up in Times: flush right; the first line in the middle size with its two
    figures underlined and a small italic word between them; the tagline in the middle size, italic; then rows of a small
    italic lead-in sat on the baseline of a large phrase, set tight. It sits under the atlas's name, clear of it, and lets
    the map be dragged through it. */
@@ -934,8 +939,8 @@ details.chat-info[open]>summary::before{content:"– "!important}
 }
 
 /* The block now carries the atlas's name, so it starts at the top of the map's column, and the separate centred name goes
-   (it stays where the block is not shown, under 1080px). The sizes are the poster's proportions in Times: the name and the
-   tagline 25 on 29, the line-up 34 on 31 (set tighter than its size, as the poster's names are), the lead-ins 12px. At a
+   (it stays where the block is not shown, under 1080px). The sizes in Times: the name and the
+   tagline 25 on 29, the line-up 34 on 31 (set tighter than its size), the lead-ins 12px. At a
    900px-high window the whole block ends above the top of the globe. */
 @media (min-width:1080px){
   :root.gmd #gmdTitle{display:none!important}
@@ -959,8 +964,8 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #shTagline :is(.pt-row,.pt-big,.pt-label){line-height:26px!important}
 }
 
-/* ---- the poster's layout, copied (user, 10 Nov 2026: "just copy this layout") ----
-   Measured from the "A Chess and Music Evening" poster and set in Times at a base of 24px (S):
+/* ---- the layout of the map's top right (user, 10 Nov 2026) ----
+   Set in Times at a base of 24px (S):
    - the first line runs the block's width: the wordmark heavy at its left, at its right the first figure underlined, a
      small joining word (0.45 S) on the baseline and the second figure, as "December 5, 2026 at 7 pm";
    - the italic subtitle under it at S, right-aligned;
@@ -983,11 +988,11 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #shTagline .pt-label{font-size:11px!important;line-height:1!important;font-style:italic!important;margin:0!important;white-space:nowrap!important}
 }
 
-/* ---- the map's top right, set as a poster's corner (user, 10 Nov 2026) ----
-   Its proportions in Times, the block 0.7 of the poster's size: the first line 24px with its joining word at 14px and
+/* ---- the map's top right (user, 10 Nov 2026) ----
+   Its proportions in Times, the block 0.7 of the base size: the first line 24px with its joining word at 14px and
    its figure at 13px; the paragraph 15 on 19, its first line stepped in from the right by a sixth of the block; "with"
-   13px italic; the names 34px set on a 31px line, each with its tag 10px italic at its top left. Underlines thin and low,
-   as the poster's. The names and the credit can be pressed; a name that is on is underlined. */
+   13px italic; the names 34px set on a 31px line, each with its tag 10px italic at its top left. Underlines thin and low.
+   The names and the credit can be pressed; a name that is on is underlined. */
 @media (min-width:1080px){
   :root.gmd #shTagline .pt-head{display:block!important;margin:0!important;text-align:right!important}
   :root.gmd #shTagline .pt-name{display:inline!important;font-weight:400!important;pointer-events:auto!important;cursor:pointer!important;background:none!important;border:0!important;padding:0!important}
@@ -1060,7 +1065,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 #mapColourKey .mck-row[data-grade="B"]:hover,#mapColourKey .mck-row[data-grade="B"]:hover *{color:var(--tier-b,#b000b0)!important}
 #mapColourKey .mck-row[data-grade="U"]:hover,#mapColourKey .mck-row[data-grade="U"]:hover *{color:var(--tier-u,#7a7000)!important}
 
-/* Filters as pills, after abcdinamo.com's head buttons (user, 11 Nov 2026: "do filters like this but keep text color coded"):
+/* Filters as pills (user, 11 Nov 2026: "do filters like this but keep text color coded"):
    a light grey pill, no outline, fully rounded; text keeps its colour; on = the pill filled with that colour, text in paper. */
 :root{--sh-pill:#e8e8e8;--sh-pill-hover:#d9d9d9}
 :root[data-theme="dark"]{--sh-pill:#2b2b2b;--sh-pill-hover:#3a3a3a}
@@ -1103,7 +1108,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #gmStoryStrip{display:none!important}
 }
 
-/* Buttons (not filters, not the arrow) are ink pills with paper text, after abcdinamo.com's Login button (user, 11 Nov
+/* Buttons (not filters, not the arrow) are ink pills with paper text (user, 11 Nov
    2026: "make buttons look like this, buttons not filters", "exept arrow one"). The arrow Send stays the blue square.
    Voice on is the hover blue. In dark mode ink and paper swap, so they are paper pills with ink text. */
 #workBottomDock :is(#chatShareBtn, #curatorVoiceToggleBtn, #workSendBtn.is-on), :is(#desktopDossierRecordBody, #detailBody, #dossier-sheet-scrollable-body, #dossier-bottom-sheet, #globeViewport, body) .record-action-row .record-action{border:1px solid var(--sh-ink)!important;border-radius:999px!important;background:var(--sh-ink)!important;color:var(--sh-paper)!important;outline:0!important}
@@ -1155,8 +1160,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd.chat-wide{--sh-foot:var(--sh-bar)}
 }
 
-/* A record's action buttons are small grey pills with ink text, after abcdinamo.com's "Forgot your password?" and
-   "Register" (user, 11 Nov 2026: "make these smaller and like this"). Supersedes the ink pills of release 652 for them.
+/* A record's action buttons are small grey pills with ink text (user, 11 Nov 2026: "make these smaller and like this"). Supersedes the ink pills of release 652 for them.
    Their ground is the stone of the bars, not grey (user, 11 Nov 2026: "make these this color", a swatch of the head bar);
    hover darkens it 15% toward the ink. */
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:not(#sh-x){font-size:calc(var(--sh-s) * .8)!important;line-height:1.2!important;min-height:0!important;padding:.3em .65em!important;border:0!important;border-radius:999px!important;background:var(--sh-stone)!important;color:var(--sh-ink)!important;outline:0!important}
@@ -1169,8 +1173,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 :root:not([data-theme="dark"]) body.gossip-mode-active :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport) .record-action-row .record-action:not(#sh-x){background:#cfcfba!important}
 :root:not([data-theme="dark"]) body.gossip-mode-active :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport) .record-action-row .record-action:not(#sh-x):is(:hover,:focus-visible){background:#a9a998!important}
 
-/* The question box is a grey pill with a small darker pill inside at its right, after abcdinamo.com's "ABC Schengen /
-   Explore" bar (user, 11 Nov 2026: "chat can look like this"). Send reads "Ask" in that small pill; this supersedes the
+/* The question box is a grey pill with a small darker pill inside at its right (user, 11 Nov 2026: "chat can look like this"). Send reads "Ask" in that small pill; this supersedes the
    blue arrow square of release 633 for the chat (the note to the editor keeps Send for review). */
 #workBottomDock #workInputCard #workInput{border:0!important;border-radius:calc(var(--sh-lead) / 2 + 14px)!important;background:var(--sh-pill)!important;outline:0!important;
   padding:12px calc(4.2em + 12px) 12px 18px!important;min-height:calc(2 * var(--sh-lead) + 24px)!important;resize:none!important}
@@ -1187,8 +1190,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
 /* An open report (the feed) covers the index column: it stood under the places, reports and key (z-index 44-45). */
 @media (min-width:768px){ :root.gmd body #gmFeed:not([hidden]){z-index:49!important} }
 
-/* ---- the filters as result filters (user, 11 Nov 2026: "filters need to look like this", a screenshot
-   of "All results (280)", "Typeface (102)"...) ---- Paper pills with a 1px ink outline, compact (no counts: user, 11 Nov 2026, "numbers not needed");
+/* ---- the filters as result filters (user, 11 Nov 2026) ---- Paper pills with a 1px ink outline, compact (no counts: user, 11 Nov 2026, "numbers not needed");
    on = an ink pill with paper text. The words keep their colours (the user asked twice to keep the text colour-coded).
    Supersedes the grey pills of release 648. */
 @media (min-width:768px){
@@ -1205,8 +1207,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   :root.gmd #mapColourKey .mck-pill::after{content:none!important}
 }
 
-/* ---- the question box works like Claude's (user, 11 Nov 2026: "make voice inside chat, chat need to expand and work
-   like claude chat UI UX") ---- One rounded grey box: the text on top, growing with what is typed (assets/desktop-maps.js
+/* ---- the question box (user, 11 Nov 2026: "make voice inside chat, chat need to expand") ---- One rounded grey box: the text on top, growing with what is typed (assets/desktop-maps.js
    growInput), and under it, inside the box, Voice at the left and Ask at the right, both small pills. Voice on is the
    hover blue. Supersedes the pill field of release 658 and Voice's place under the box. */
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)){grid-template-columns:auto 1fr auto!important;grid-template-areas:"field field field" "voice . send"!important;row-gap:10px!important;column-gap:8px!important;
@@ -1237,8 +1238,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
     height:42px!important;min-height:0!important;margin:0!important;padding:0 1em!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;z-index:2!important}
 }
 
-/* A question in the chat is a speech bubble, as in Claude's chat (user, 11 Nov 2026: "turn this into speaking buble like
-   here in claude"): at the right, as wide as its text up to 85% of the column, a soft grey box with rounded corners,
+/* A question in the chat is a speech bubble (user, 11 Nov 2026: "turn this into speaking buble"): at the right, as wide as its text up to 85% of the column, a soft grey box with rounded corners,
    text left-aligned. Supersedes the centred stone band. */
 #curatorMessages>.justify-end,#curatorMessages>div:has(>.user-bubble){display:flex!important;justify-content:flex-end!important;margin:var(--sh-s-lh) 0!important;padding:0!important}
 #curatorMessages .user-bubble.user-bubble{display:block!important;width:auto!important;max-width:85%!important;min-height:0!important;margin:0!important;padding:10px 16px!important;
@@ -1291,8 +1291,8 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
   :root.gmd #shReports:not([hidden]){bottom:calc(var(--sh-foot) + 1px + var(--sh-pad))!important}
 }
 
-/* The question box is white with a thin grey outline and a slight shadow, as in Claude's chat (user, 11 Nov 2026:
-   "delete grey background and add grey outline with slight shadow like claude"). The outline darkens while typing.
+/* The question box is white with a thin grey outline and a slight shadow (user, 11 Nov 2026:
+   "delete grey background and add grey outline with slight shadow"). The outline darkens while typing.
    Voice and Ask keep their grey pills. Supersedes the grey fill above. */
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)){background:var(--sh-paper)!important;border:1px solid var(--sh-box-line)!important;
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.06)!important}
@@ -1309,7 +1309,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 :root #shStrip#shStrip{display:none!important}
 
 /* The Share buttons in the reports take the fields' outline (user, 11 Nov 2026: "add outlines to these butons"): the
-   pale poster blue, 1px, 8px corners, room inside; the ring doubles under the pointer or the keyboard. */
+   pale blue, 1px, 8px corners, room inside; the ring doubles under the pointer or the keyboard. */
 #gmFeed .ts .ts-share:not(#sh-x){display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;
   height:auto!important;min-height:calc(var(--sh-lead) + 12px * var(--sh-k))!important;margin:var(--sh-s-lh) 0 0!important;padding:calc(6px * var(--sh-k)) calc(10px * var(--sh-k))!important;
   border:1px solid var(--sh-outline)!important;border-radius:8px!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important;
@@ -1326,16 +1326,22 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
   border:0!important;background:transparent!important;color:var(--sh-ink)!important;font:inherit!important;font-style:normal!important;text-align:left!important;text-decoration:none!important}
 #gmFeed .ts .ts-name .ts-space:not(#sh-x):hover{color:var(--sh-hover)!important}
 
-/* The alert marks on the map are an upright "!" in a ring, both the poster blue (user, 11 Nov 2026: "Fix: upright ! in a
+/* The alert marks on the map are an upright "!" in a ring, both the sheet's blue (user, 11 Nov 2026: "Fix: upright ! in a
    ring", then "make them blue color"). The sheet takes the border off every button and sets its text italic, which had left
    a bare slanted "!" by the pin; here the ring is back, 1.5px on paper, and the mark stands upright in its middle. */
-.gm-alert-mark:not(#sh-x):not(#sh-y){display:flex!important;align-items:center!important;justify-content:center!important;width:24px!important;height:24px!important;
-  min-height:24px!important;padding:0!important;border:1.5px solid var(--sh-hover)!important;border-radius:50%!important;background:var(--sh-paper)!important;
-  color:var(--sh-hover)!important;box-shadow:none!important;text-align:center!important}
-.gm-alert-mark:not(#sh-x):not(#sh-y) span{display:block!important;font-family:"Atlas Serif",serif!important;font-style:normal!important;font-weight:400!important;
-  font-size:16px!important;line-height:1!important;letter-spacing:0!important;color:var(--sh-hover)!important;margin:0!important;padding:0!important}
-.gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible){background:var(--sh-hover)!important;color:var(--sh-paper)!important;outline:0!important}
-.gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible) span{color:var(--sh-paper)!important}
+/* The ring is --sh-mark: a dark bright blue on light, a bright green on dark, and the disc is 24px, up from 20 (user,
+   30 Nov 2026: "make this bright green color on dark and dark bright blue on light, you can make them slightly bigger"). */
+:root{--sh-mark:#0038ff}
+:root[data-theme="dark"]{--sh-mark:#39ff5a}
+/* An alert on the map is a solid black disc in a lavender ring, centred on its space's dot (user, 30 Nov 2026:
+   "design this", on two hollow blue rings with a thin "!" over the dots, then "design it like this", on a black disc
+   in a lavender square). The "!" stays in the button's name, not on the disc. */
+.gm-alert-mark:not(#sh-x):not(#sh-y){display:flex!important;align-items:center!important;justify-content:center!important;left:-12px!important;top:-12px!important;
+  width:24px!important;height:24px!important;min-height:24px!important;padding:0!important;border:4px solid var(--sh-mark)!important;border-radius:50%!important;
+  background:#000!important;color:var(--sh-mark)!important;box-shadow:none!important;box-sizing:border-box!important;text-align:center!important}
+.gm-alert-mark:not(#sh-x):not(#sh-y) span{display:none!important}
+.gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible){background:var(--sh-mark)!important;border-color:#000!important;outline:0!important}
+.gm-alert-mark:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-outline)!important;outline-offset:2px!important}
 
 /* ---- the phone's filters and question box as on the desktop (user, 11 Nov 2026: "filters and chat need to match
    desctop version") ---- The filters are the desktop's paper pills with a 1px ink outline, the words in their colours,
@@ -1421,7 +1427,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 }
 }
 
-/* The phone chat's composer, set as the Claude app sets its own (user, 12 Nov 2026: "optimize chat like Claude"): one rounded
+/* The phone chat's composer (user, 12 Nov 2026: "optimize chat"): one rounded
    box, the question on top across its whole width, and under it a row with a round icon on the left (Voice, read answers
    aloud, a speaker; filled when on) and a round send button on the right, an up arrow in the ink, quiet while the box is
    empty. The words "Voice" and "Ask" stay in the markup for a screen reader; only the eye gets the icons. Phone only. */
@@ -1465,7 +1471,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 :root.gmd #shReports .sh-report .sh-report-meta:not(#sh-x){color:var(--sh-violet)!important}
 :root.gmd #shReports .sh-report:hover .sh-report-meta:not(#sh-x){color:var(--sh-hover)!important}
 
-/* ---- Closing and opening the index column, as Claude's sidebar (user, 13 Nov 2026; assets/desktop-maps.js, setCol). A
+/* ---- Closing and opening the index column, as a sidebar (user, 13 Nov 2026; assets/desktop-maps.js, setCol). A
    cross at the column's top right in the head bar closes it; a sidebar mark at the head bar's left opens it. Closed, the
    column is 0 wide, so the map, which starts at --sh-col, takes the width, and everything the column holds is hidden. ---- */
 .sh-col-toggle{display:none}
@@ -1501,8 +1507,9 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
   :root.gmd.chat-wide:not(#sh-mid){--sh-chat-w:100vw;--sh-map-l:100vw}
   :root.gmd:not(#sh-mid) #workViewContainer{left:var(--sh-col)!important;right:auto!important;width:var(--sh-chat-w)!important;max-width:none!important}
   :root.gmd.chat-wide:not(#sh-mid) #workViewContainer{left:0!important;border-left:0!important}
-  :root.gmd:not(#sh-mid) #globeViewport{inset:0 0 0 var(--sh-map-l)!important}
-  /* The head bar: the panel's pages over the chat, where you are over the map. */
+  /* The map runs to the window's right edge, its controls over it. The gutter of release 958 is gone (user, 30 Nov 2026:
+     "delete this right margin"). */
+  :root.gmd:not(#sh-mid) #globeViewport{inset:0 0 0 var(--sh-map-l)!important}  /* The head bar: the panel's pages over the chat, where you are over the map. */
   :root.gmd:not(#sh-mid) #workspaceContextTabBar{left:max(var(--sh-col),260px)!important;right:calc(100vw - var(--sh-map-l))!important;width:auto!important}
   :root.gmd.chat-wide:not(#sh-mid) #workspaceContextTabBar{left:max(var(--sh-col),260px)!important;right:0!important}
   :root.gmd:not(#sh-mid) #cityViewControlBanner{left:var(--sh-map-l)!important;right:0!important}
@@ -1954,7 +1961,7 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 :root:root:root[data-theme="dark"] :is(#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn.is-on),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action,#layersControl #layersBtn[aria-expanded="true"],#gmChips .gm-filter-chip[aria-pressed="true"],#mapColourKey .mck-row[aria-pressed="true"]):not(#dk1):not(#dk2):not(#dk3):not(#dk4) *{color:inherit!important}
 :root:root:root[data-theme="dark"] :is(#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn.is-on),:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action):not(#dk1):not(#dk2):not(#dk3):not(#dk4):is(:hover,:focus-visible){background:var(--sh-pill-hover)!important;color:#fff!important}
 :root:root:root[data-theme="dark"] :is(#workBottomDock #curatorVoiceToggleBtn[aria-pressed="true"],#gmChips .gm-filter-chip[aria-pressed="true"],#mapColourKey .mck-row[aria-pressed="true"],#layersControl #layersBtn[aria-expanded="true"]):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-pill)!important;color:var(--sh-hover)!important;border-color:var(--sh-hover)!important}
-:root:root:root[data-theme="dark"] .gm-alert-mark:not(#dk1):not(#dk2):not(#dk3):not(#dk4):is(:hover,:focus-visible){background:var(--sh-pill)!important;color:var(--sh-hover)!important}
+:root:root:root[data-theme="dark"] .gm-alert-mark:not(#dk1):not(#dk2):not(#dk3):not(#dk4):is(:hover,:focus-visible){background:var(--sh-mark)!important;border-color:#000!important}
 }
 
 /* ---- The "N places here" picker over a crowded spot (assets/hq-detail.js, openChooser). 16 Nov 2026 it was set as a
@@ -2210,10 +2217,10 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 :is(#curatorMessages,#curatorDrawerLiveStream) .influence-chat>ul>li:has(>ul)+li{margin-top:var(--sh-s-lh)!important}
 }
 
-/* ==== THE CHAT WINDOW, SET AS AN iOS SHEET (user, 17 Nov 2026: "implement this top window treatment and window shape plus
-   interaction", after three screenshots of the iPhone's Settings, Billing and Edit Subscription sheets) ====
+/* ==== THE CHAT WINDOW, SET AS A SHEET (user, 17 Nov 2026: "implement this top window treatment and window shape plus
+   interaction") ====
    On a phone the chat is a window raised over the map: 32px corners at the top, a hairline round it and a soft shadow, so
-   it reads as a sheet laid on the page and not as more of the page. It slides up when it opens (the iOS sheet curve,
+   it reads as a sheet laid on the page and not as more of the page. It slides up when it opens (an ease-out curve,
    .42s) and is pulled down to close, as before (attachPullToClose in index.html).
    Its head is no longer a bar with a rule under it. Round buttons float over the top of the conversation, the cross at the
    left and the ⋮ menu at the right, each a 44px circle with a hairline ring, with the title (the Chat and Details tabs)
@@ -2390,8 +2397,7 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
      the row of top buttons too, which were left standing over its top edge, and the head's cross and tabs clear the status bar. */
   :root.gm-from-chat #gmTopBtns:not(#sh-x):not(#sh-y):not(#sh-z){display:none!important}
 
-  /* Museum details as iOS tabs (user, 19 Nov 2026: "the content toggle do not need background, use apple ui to make it into
-     tabs on mobile"): four equal labels on the sheet's own paper, no stone ground and no boxes round them, a hairline under
+  /* Museum details as tabs on the phone (user, 19 Nov 2026): four equal labels on the sheet's own paper, no stone ground and no boxes round them, a hairline under
      the row, the open one in the system blue, upright so the labels do not change width, with a 2px bar under it. */
   #dossier-bottom-sheet .gm-tabs:not(#sh-x):not(#sh-y):not(#sh-z){height:44px!important;padding:0 8px!important;gap:0!important;justify-content:space-between!important;
     background:var(--sh-paper)!important;border:0!important;border-bottom:.5px solid color-mix(in srgb,var(--sh-rule) 55%,transparent)!important;overflow:hidden!important}
@@ -2424,9 +2430,8 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 :root[data-theme="dark"] body.gossip-mode-active :is(#curatorIntelligenceColumn,#curator-chat-drawer){--paper:#000050}
 :root:not([data-theme="dark"]) body.gossip-mode-active #globeViewport{background:#ffeff1!important}
 
-/* ---- the street map close in, set like a printed gallery map (user, 18 Nov 2026, after Fraser Muggeridge studio's Bloomsbury
-   Art Galleries map; the map layers are the poster_ layers in index.html, the marks the "STREET MAP CLOSE IN" block
-   in atlas.css). From zoom 13 (#cityMapContainer.street-poster) each space's name is a speech bubble as on that map: ink, with
+/* ---- the street map close in, set like a printed gallery map (user, 18 Nov 2026; the map layers are the poster_ layers in index.html, the marks the "STREET MAP CLOSE IN" block
+   in atlas.css). From zoom 13 (#cityMapContainer.street-poster) each space's name is a speech bubble: ink, with
    the name in the atlas's own face, Atlas Serif, in the paper's colour (user, 18 Nov 2026: "change font to cultural atlas main
    typeface"; Jokker Bold before), and a tail down to the space's mark; its corners are rounded (user, 18 Nov
    2026: "make bubles like this but with rounded corners"). It replaces, close in only, the plain name with no strip of 16 Nov; further out the names stay as they were. The open space's bubble keeps its grade under
@@ -2748,7 +2753,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 }
 
 /* The chosen space's name on a phone's street map, 20 Nov 2026 (user: "it's really hard to pick the place"): cut with an
-   ellipsis at 24 characters or 62% of the screen. The poster's names are set whole (the rule above, max-width none), and
+   ellipsis at 24 characters or 62% of the screen. The street map's names are set whole (the rule above, max-width none), and
    the chosen one is set larger, so a long name ran off the side of the screen ("Instituto de Artivismo Hannah...") or lay
    over the marks beside it; the whole name is in the card under the map. In the sheet layer, since an important rule in a
    layer beats one outside it. */
@@ -3053,6 +3058,13 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
    share one rhythm, a little under the line height, so they read as one list. */
 @layer sheet{
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x){text-wrap:balance!important;max-width:18em!important;margin:0 0 .45em!important}
+  /* The heading's lines 20% closer (user, 30 Nov 2026: "make 20% less line height"): 1.26 to 1.0. */
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x):not(#sh-y){line-height:1!important}
+  /* On one line, not broken into a long line and a short one (user, 30 Nov 2026: "do not rag title"): the heading keeps
+     its size where the column allows and steps down with the column where it does not (its width is about 16.2 times its
+     size). */
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting):not(#sh-x){container-type:inline-size!important}
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x):not(#sh-y):not(#sh-z){white-space:nowrap!important;max-width:none!important;text-wrap:nowrap!important;font-size:min(39.2px,6.05cqi)!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-narration:not(#sh-x){max-width:34em!important;margin:0 0 1.1em!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-line:not(#sh-x){margin:0!important;text-wrap:pretty!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Museum funding: who funds museums and art spaces – Leaving it on the table</title>
+  <meta name="description" content="Museum funding: who pays for the places where culture happens. An atlas of the money behind museums and art spaces, with one space each day and recent press reports." />
+  <link rel="canonical" href="https://leavingitonthetable.com/intro.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Leaving it on the table">
+  <meta property="og:title" content="Museum funding: who funds museums and art spaces – Leaving it on the table">
+  <meta property="og:description" content="Museum funding: who pays for the places where culture happens. An atlas of the money behind museums and art spaces, with one space each day and recent press reports.">
+  <meta property="og:url" content="https://leavingitonthetable.com/intro.html">
+  <meta property="og:image" content="https://leavingitonthetable.com/assets/icons/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A world map with a dot for each of the 2,116 cultural institutions in the atlas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/sheet.css?v=963">
+  <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+  <style>
+    /* The front page, opened from the name in the atlas's header (user, 30 Nov 2026). The opening: three artists'
+       images from the Images page on a grey band, a different three each day, with "Leaving it" and "on the table"
+       set large and askew over them. Below, the day's records as one page in two columns with hairline dividers:
+       today's space, Did you know, the latest reports, On this day, spaces by flag and the other parts of the atlas,
+       ending on the way into the chat and map. Data: assets/intro-page-data.js (tools/build_intro_page.py) and
+       assets/critique-collection-data.js; every line shown is the records' own text. */
+    html,body{overflow-x:clip}
+    :root{--ip-table:#d5d5d5;--ip-frame:#d6d6d6}
+    :root[data-theme="dark"]{--ip-table:#2a2a29;--ip-frame:#3c3b38}
+    @layer sheet{
+      html,body{height:auto!important}
+      html{overflow-y:auto!important}
+      body{overflow:visible!important;margin:0!important}
+      .skip{position:absolute!important;left:-9999px!important}.skip:focus{left:16px!important;top:8px!important;background:var(--sh-paper)!important;padding:4px 8px!important;z-index:5!important}
+      a{color:var(--sh-ink)!important;text-decoration:none!important}
+      a:hover{color:var(--sh-hover)!important}
+      .act::before{content:none!important}
+      header.top{position:sticky!important;top:0!important;z-index:10!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+        gap:0 var(--sh-pad)!important;flex-wrap:wrap!important;min-height:var(--sh-head)!important;padding:0 var(--sh-pad)!important;
+        background:var(--sh-stone)!important;border-bottom:1px solid var(--sh-rule)!important}
+      header.top nav{display:flex!important;flex-wrap:wrap!important;gap:0 var(--sh-indent)!important}
+      /* The grey band fits the window's height (user, 30 Nov 2026: "make grey window less tall so it fits the browser"):
+         at most the window less the header and the band's own padding. */
+      :root{--ip-band:clamp(420px,min(64vw,100svh - 7rem),940px)}
+      main{display:block!important;max-width:78rem!important;margin:0 auto!important;padding:var(--sh-s-lh) var(--sh-pad) calc(var(--sh-s-lh) * 3)!important}
+      p{margin:0!important;text-wrap:pretty!important}
+      main#main > div.welcome{display:block!important;max-width:52rem!important;margin:0 auto calc(var(--sh-s-lh) * 2)!important;padding:var(--sh-s-lh) 0 0!important;
+        border:0!important;background:none!important;text-align:left!important}
+      main#main > div.welcome{position:relative!important;isolation:isolate!important;padding-bottom:calc(var(--sh-s-lh) * 1.5)!important}
+      main#main > div.welcome::before{content:""!important;position:absolute!important;z-index:-1!important;top:calc(-1 * var(--sh-s-lh))!important;bottom:0!important;
+        left:50%!important;width:100vw!important;transform:translateX(-50%)!important;
+        /* Plain grey, no dots (user, 30 Nov 2026: "take yellow out"). */
+        background:var(--ip-table)!important}
+      main#main > div.welcome h1.tilt{display:block!important;position:relative!important;width:100vw!important;margin:calc(-1 * var(--sh-s-lh)) 0 0 calc(50% - 50vw)!important;
+        height:var(--ip-band)!important;padding:0!important;font-weight:normal!important;line-height:1!important;border:0!important;overflow:hidden!important;
+        z-index:2!important;pointer-events:none!important}
+      main#main > div.welcome .collage{position:absolute!important;z-index:3!important;left:calc(50% - 50vw)!important;width:100vw!important;
+        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;pointer-events:none!important}
+      main#main > div.welcome .collage a.cl{position:absolute!important;display:block!important;pointer-events:auto!important;line-height:0!important}
+      main#main > div.welcome .collage a.cl img{display:block!important;width:100%!important;height:auto!important}
+      main#main > div.welcome .collage a.cl::before{content:none!important}
+      main#main > div.welcome .collage .cl1{left:9%!important;top:33%!important;width:22vw!important;z-index:1!important}
+      main#main > div.welcome .collage .cl2{left:44%!important;top:66%!important;width:30vw!important;z-index:2!important}
+      main#main > div.welcome .collage .cl3{left:66%!important;top:54%!important;width:28vw!important;z-index:3!important}
+      /* The top picture 40% larger (user, 30 Nov 2026: "make this 40% larger"): 20vw to 28vw. */
+      main#main > div.welcome .collage .cl4{left:36%!important;top:4%!important;width:28vw!important;z-index:1!important}
+      /* Under the pointer or keyboard focus a picture turns black and white (user, 30 Nov 2026: "make picture black and white
+         in hover"), with no frame; it fades back to colour when the pointer leaves. */
+      main#main > div.welcome .collage a.cl img{transition:filter .25s ease!important}
+      main#main > div.welcome .collage a.cl:hover img,main#main > div.welcome .collage a.cl:focus-visible img{filter:grayscale(1)!important;outline:none!important}
+      @media (prefers-reduced-motion:reduce){main#main > div.welcome .collage a.cl img{transition:none!important}}
+      @media (max-width:600px){
+        main#main > div.welcome h1.tilt,main#main > div.welcome .collage{height:150vw!important}
+        main#main > div.welcome .collage .cl1{left:5%!important;top:4%!important;width:44vw!important}
+        main#main > div.welcome .collage .cl2{left:30%!important;top:70%!important;width:62vw!important}
+        main#main > div.welcome .collage .cl3{left:48%!important;top:50%!important;width:48vw!important}
+        main#main > div.welcome .collage .cl4{left:41%!important;top:6%!important;width:56vw!important}
+        }
+      main#main > div.page{max-width:50rem!important;margin:calc(var(--sh-s-lh) * 2) auto calc(var(--sh-s-lh) * 2)!important;columns:2 18rem!important;column-gap:2.4rem!important;
+        font-size:.9em!important;line-height:1.32!important;text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+      main#main > div.page::before{content:"Leaving it on the table"!important;column-span:all!important;display:block!important;text-align:center!important;margin:0 0 1.2em!important}
+      main#main > div.page::after{content:none!important}
+      main#main > div.page > p.go{column-span:all!important;display:block!important;text-align:center!important;margin:1.4em 0 0!important;padding-top:.6em!important;border-top:1px solid var(--sh-ink)!important}
+      main#main > div.page > p.go a:not(#ip-a):not(#ip-b){font-size:1.6em!important;line-height:1.1!important;color:var(--sh-hover)!important}
+      main#main > div.page > p.go a:not(#ip-a):not(#ip-b):hover{color:var(--sh-ink)!important}
+      main#main > div.page .cols,main#main > div.page .col{display:contents!important;border:0!important}
+      main#main > div.page section.box,main#main > div.page section.box.wide{display:block!important;border:0!important;margin:0 0 .9em!important;padding:0!important;break-inside:auto!important}
+      main#main > div.page section.box > h2{font-size:inherit!important;line-height:inherit!important;font-style:italic!important;text-align:left!important;color:var(--sh-ink)!important;
+        background:none!important;border:0!important;padding:0!important;margin:0!important;break-after:avoid!important}
+      main#main > div.page section.box > .in{padding:0 0 0 1.1em!important}
+      main#main > div.page .in li{padding-left:1em!important;text-indent:-1em!important}
+      main#main > div.page .in li+li,main#main > div.page .in p+p{margin-top:.25em!important}
+      main#main > div.page .feat-name{font-size:1.15em!important;line-height:1.2!important}
+      main#main > div.page .more-row{justify-content:flex-start!important;margin-top:.3em!important}
+      main#main > div.page .in ul.flags{columns:auto!important}
+      main#main > div.page .in ul.flags li{display:flex!important;flex-direction:row-reverse!important;justify-content:flex-end!important;gap:.6em!important;border:0!important;padding:0!important;text-indent:0!important;text-align:left!important}
+      main#main > div.page .in ul.flags .n{min-width:1.8em!important;text-align:right!important;opacity:1!important}
+      main#main > div.page section.box > h2[id]:not(#ip-a):not(#ip-b):not(#ip-c){color:var(--sh-ink)!important}
+      main#main > div.page :is(p,li,span,a,ul,div,h2):not(#ip-a):not(#ip-b){line-height:1.07!important}
+      main#main > div.page section.box > h2[id]:not(#ip-a):not(#ip-b):not(#ip-c):not(#ip-d){color:var(--sh-brown)!important}
+      main#main > div.page a:not(#ip-a):not(#ip-b),main#main > div.page .muted a:not(#ip-a):not(#ip-b){color:var(--sh-hover)!important;text-decoration:none!important;opacity:1!important}
+      main#main > div.page a:not(#ip-a):not(#ip-b):hover{color:var(--sh-ink)!important}
+      main#main > div.page{column-rule:1px solid var(--sh-ink)!important}
+      main#main > div.page::before{padding-bottom:.7em!important;border-bottom:1px solid var(--sh-ink)!important;margin-bottom:.9em!important}
+      main#main > div.page section.box,main#main > div.page section.box.wide{border-top:1px solid var(--sh-ink)!important;padding-top:.55em!important;margin:0 0 .8em!important}
+      main#main > div.page section#x,main#main > div.page .col:first-child > section.box:first-child{border-top:0!important;padding-top:0!important}
+      @media (min-width:720px){main#main > div.page .col + .col > section.box:first-child{break-before:column!important;border-top:0!important;padding-top:0!important}}
+      main#main .act,main#main button.act,main#main .more-row .act{color:var(--sh-hover)!important}
+      main#main .act:hover,main#main button.act:hover{color:var(--sh-ink)!important}
+      main#main > div.welcome .words{position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
+        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;pointer-events:none!important;overflow:hidden!important}
+      main#main > div.welcome .words .card{display:block!important;position:absolute!important;left:50%!important;top:50%!important;
+        width:clamp(320px,64vw,900px)!important;aspect-ratio:1.42!important;container-type:inline-size!important;transform:translate(-50%,-50%) rotate(-27deg)!important}
+      /* Dark mode (user, 30 Nov 2026: the title was hard to read there): white with a difference blend, so the words
+         turn light over the dark band and dark over a white picture. Light mode keeps black. */
+      :root[data-theme="dark"] main#main > div.welcome .words{mix-blend-mode:difference!important}
+      :root[data-theme="dark"] main#main > div.welcome .words .cw{color:#fff!important}
+      main#main > div.welcome .words .cw{position:absolute!important;display:block!important;white-space:nowrap!important;line-height:1!important;color:#111!important;
+        font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;font-weight:700!important;letter-spacing:-.02em!important;font-size:11.5cqw!important}
+      main#main > div.welcome .words .cw-v{left:13cqw!important;top:0!important;writing-mode:vertical-rl!important}
+      /* "Leaving it" a little right and up (user, 30 Nov 2026: "move this to the right and up a bit"), then a bit down
+         again ("put this a bit down"). */
+      main#main > div.welcome .words .cw-h{left:46cqw!important;top:31%!important}
+      main#main > div.welcome .words .cw-h span{font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+      @media (max-width:600px){
+        main#main > div.welcome .words{height:150vw!important}
+        main#main > div.welcome .words .card{width:90vw!important}
+      }
+      main#main > div.page .in ul.areas{display:block!important}
+      main#main > div.page .in ul.areas li{margin:0 0 .3em!important;padding-left:1em!important;text-indent:-1em!important}
+      main#main > div.page .in ul.areas li p{display:inline!important;margin-left:.3em!important}
+      main#main > div.page .muted{opacity:.75!important}
+      .cols{display:grid!important;grid-template-columns:minmax(0,55fr) minmax(0,45fr)!important;gap:0!important;align-items:stretch!important;border-top:1px solid var(--sh-ink)!important}
+      .col{display:block!important}
+      .col + .col{border-left:1px solid var(--sh-ink)!important}
+      section.box{border:0!important}
+      .col > section.box + section.box{border-top:1px solid var(--sh-ink)!important}
+      section.box > h2{margin:0!important;padding:var(--sh-s-lh) var(--sh-pad) 0!important;background:none!important;border:0!important;font-weight:normal!important;font-style:normal!important}
+      section.box > .in{padding:calc(var(--sh-s-lh) / 2) var(--sh-pad) var(--sh-s-lh)!important}
+      .in p+p,.in ul+p,.in p+ul{margin-top:calc(var(--sh-s-lh) / 2)!important}
+      .in ul{list-style:none!important;margin:0!important;padding:0!important}
+      .in li{margin:0!important;padding:0 0 0 var(--sh-indent)!important;text-indent:calc(-1 * var(--sh-indent))!important;text-wrap:pretty!important}
+      .in li::marker{content:none}
+      .in li+li{margin-top:calc(var(--sh-s-lh) / 2)!important}
+      .feat-name{font-size:var(--sh-l)!important;line-height:1.1!important;display:inline-block!important}
+      .muted{color:var(--sh-mute,var(--sh-ink))!important;opacity:.72}
+      .verdict{font-style:italic!important}
+      .more-row{display:flex!important;flex-wrap:wrap!important;gap:0 var(--sh-indent)!important;justify-content:flex-end!important;margin-top:calc(var(--sh-s-lh) / 2)!important}
+      button.act{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--sh-ink)!important;cursor:pointer!important}
+      button.act:hover{color:var(--sh-hover)!important}
+      .in ul.flags{columns:3 16em!important;column-gap:calc(var(--sh-pad) * 1.5)!important}
+      .in ul.flags li{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:var(--sh-indent)!important;
+        break-inside:avoid!important;margin:0!important;padding:calc(var(--sh-s-lh) / 6) 0!important;text-indent:0!important;border-bottom:1px solid var(--ip-frame)!important}
+      .in ul.flags li+li{margin-top:0!important}
+      .in ul.flags .n{font-variant-numeric:tabular-nums lining-nums!important;text-align:right!important;flex:0 0 auto!important}
+      .in ul.areas{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(16em,100%),1fr))!important;gap:var(--sh-s-lh) calc(var(--sh-pad) * 1.5)!important;align-items:start!important}
+      .in ul.areas li{margin:0!important;padding:0!important;text-indent:0!important}
+      section.box.wide{margin:0!important;border-top:1px solid var(--sh-ink)!important}
+      section.box.wide:last-of-type{border-bottom:1px solid var(--sh-ink)!important}
+      @media (max-width:820px){
+        .cols{grid-template-columns:minmax(0,1fr)!important}
+        .col + .col{border-left:0!important;border-top:1px solid var(--sh-ink)!important}
+        header.top{padding-top:calc(var(--sh-s-lh) / 3)!important;padding-bottom:calc(var(--sh-s-lh) / 3)!important}
+      }
+    }
+  </style>
+  <script src="assets/config.js?v=963" defer></script>
+  <script src="assets/analytics.js?v=963" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the front page</a>
+<header class="top">
+  <a href="./" title="Back to the chat and map">Leaving it on the table</a>
+  <nav aria-label="The atlas">
+    <a class="act" href="./">Open the atlas</a>
+    <a class="act" href="./?mode=gossip">Gossip mode</a>
+    <a class="act" href="artists-images.html">Images</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="welcome">
+    <h1 class="tilt" aria-label="Welcome to Leaving it on the table"></h1>
+    <div class="collage" role="group" aria-label="Artists’ images"></div>
+    <div class="words" aria-hidden="true"><span class="card"><span class="cw cw-v">on the table</span><span class="cw cw-h"><span>Leaving it</span></span></span></div>  </div>
+
+  <div class="page">
+  <div class="cols">
+    <div class="col">
+      <section class="box" aria-labelledby="hFeat">
+        <h2 id="hFeat">Today’s space</h2>
+        <div class="in" id="feat"></div>
+      </section>
+      <section class="box" aria-labelledby="hDyk">
+        <h2 id="hDyk">Did you know</h2>
+        <div class="in"><ul id="dyk"></ul>
+          <div class="more-row"><button type="button" class="act" id="dykMore">Show others</button></div></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="box" aria-labelledby="hNews">
+        <h2 id="hNews">Latest reports</h2>
+        <div class="in"><ul id="news"></ul>
+          <div class="more-row"><a class="act" href="./?mode=gossip">All in Gossip mode</a></div></div>
+      </section>
+      <section class="box" aria-labelledby="hDay">
+        <h2 id="hDay">On this day</h2>
+        <div class="in" id="day"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="box wide" aria-labelledby="hFlags">
+    <h2 id="hFlags">Spaces by flag</h2>
+    <div class="in"><ul class="flags" id="flags"></ul></div>
+  </section>
+
+  <section class="box wide" aria-labelledby="hAreas">
+    <h2 id="hAreas">Other parts of the atlas</h2>
+    <div class="in">
+      <ul class="areas">
+        <li><a class="act" href="./">The globe</a><p class="muted">Every space on the map with its record, and a chat that answers questions from the records.</p></li>
+        <li><a class="act" href="./?mode=gossip">Gossip mode</a><p class="muted">What the press, unions, courts and campaigners report about each space, with sources.</p></li>
+        <li><a class="act" href="./?mode=influence" id="infLink">Influence map</a><p class="muted">The companies, foundations and private donors that fund museums, each at its head office, with what each got in return.</p></li>
+        <li><a class="act" href="artists-images.html">Artists’ images</a><p class="muted">Posters, maps, cartoons and performances by artists and designers about cultural institutions.</p></li>
+        <li><a class="act" href="spaces/">Every space</a><p class="muted">All the spaces in the atlas by country, each on its own page with who funds it and the sources.</p></li>
+        <li><a class="act" href="studies.html">Studies</a><p class="muted">Research that covers many institutions at once, such as shared funders or Brazil’s tax incentives.</p></li>
+        <li><a class="act" href="moma-money-map.html">MoMA Influence Map</a><p class="muted">Who funds and governs MoMA, drawn as one network.</p></li>
+        <li><a class="act" href="legal.html">Legal and privacy</a><p class="muted">What the site collects and sends, how the chat works, how to ask for a correction or removal, and the map credits.</p></li>
+      </ul>
+    </div>
+  </section>
+  <p class="go"><a href="./">Go to the chat and map</a></p>
+  </div>
+</main>
+
+<script src="assets/intro-page-data.js?v=963"></script>
+<script src="assets/critique-collection-data.js?v=963"></script>
+<!-- Report links open beside the page, as in the atlas (user, 30 Nov 2026: "make these links open in browser like claude"). -->
+<script src="assets/frame-refusers.js?v=963"></script>
+<script src="assets/link-pane.js?v=963"></script>
+<script>
+(function () {
+  const D = window.INTRO_PAGE;
+  if (!D) return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const onMap = name => './?inst=' + encodeURIComponent(name);
+  const fmt = n => n.toLocaleString('en-GB');
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const longDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+
+  // The same choice for everyone on the same day: the day number picks the space and the first facts.
+  const now = new Date();
+  const dayNo = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+  const pick = (arr, k) => arr[((dayNo * 7919 + k * 104729) % arr.length + arr.length) % arr.length];
+
+
+
+  // Artists' images in the opening: three pictures from the collection on the Images page, a different three each
+  // day, one upright and two wide, overlapping. Each opens the Images page; its credit is its alt text.
+  const collage = document.querySelector('.collage');
+  const COL = window.CRITIQUE_COLLECTION;
+  if (collage && COL && COL.works) {
+    const all = COL.works.flatMap((w, wi) => w.images.map(im => ({ im, wi })));
+    const tall = all.filter(x => x.im.h > x.im.w), wide = all.filter(x => x.im.w >= x.im.h);
+    const chosen = [pick(tall, 401)];
+    // A fourth picture, wide, for the space above the title (user, 30 Nov 2026: "add an image here").
+    for (let j = 0; chosen.length < 4 && j < 60; j++) {
+      const x = pick(wide, 402 + j * 3);
+      if (!chosen.some(c => c.wi === x.wi)) chosen.push(x);
+    }
+    collage.innerHTML = chosen.map((x, i) =>
+      `<a class="cl cl${i + 1}" href="artists-images.html"><img src="${esc(x.im.mid || x.im.src)}" alt="${esc(x.im.credit || x.im.project || '')}" loading="eager" width="${x.im.w}" height="${x.im.h}"></a>`).join('');
+  }
+
+
+  const f = pick(D.featured, 0);
+  document.getElementById('feat').innerHTML = `
+    <p><a class="feat-name" href="${onMap(f.name)}">${esc(f.name)}</a></p>
+    <p class="muted">${esc(f.place)}</p>
+    <p>${esc(f.lead)}</p>
+    ${f.more ? `<p>${esc(f.more)}</p>` : ''}
+    <p class="verdict">${esc(f.verdict)}</p>
+    ${f.flags.length ? `<p class="muted">Flags: ${f.flags.map(esc).join(', ')}</p>` : ''}
+    <div class="more-row"><a class="act" href="${onMap(f.name)}">Open on the map</a></div>`;
+
+  // Did you know: five red-flag headings from five different spaces, each with the first line of its record.
+  let round = 0;
+  function showDyk() {
+    const seen = new Set(), rows = [];
+    for (let k = 0; rows.length < 5 && k < 60; k++) {
+      const r = pick(D.dyk, round * 60 + k + 1);
+      if (seen.has(r.name)) continue;
+      seen.add(r.name); rows.push(r);
+    }
+    document.getElementById('dyk').innerHTML = rows.map(r =>
+      `<li><a href="${onMap(r.name)}">${esc(r.name)}</a>: ${esc(r.heading)}${/[.?!]$/.test(r.heading) ? '' : '.'} <span class="muted">${esc(r.point)}</span></li>`).join('');
+    round++;
+  }
+  showDyk();
+  document.getElementById('dykMore').addEventListener('click', showDyk);
+
+  // Each headline links to the report it comes from (user, 30 Nov 2026: "link"), the record's first source.
+  const headline = r => r.url && /^https?:\/\//.test(r.url)
+    ? `<a class="src" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.headline)}</a>` : esc(r.headline);
+  document.getElementById('news').innerHTML = D.news.slice(0, 7).map(r =>
+    `<li>${headline(r)} <span class="muted">(<a href="${onMap(r.name)}">${esc(r.name)}</a>, ${esc(longDate(r.when))}${r.where ? ', ' + esc(r.where) : ''})</span></li>`).join('');
+
+  // On this day: reports dated today's day and month in an earlier year, newest first; if none, the nearest day ahead.
+  const mmdd = d => String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  let day = new Date(now), rows = null;
+  for (let i = 0; i < 366 && !rows; i++) { rows = D.onDay[mmdd(day)]; if (!rows) day.setDate(day.getDate() + 1); }
+  const today = mmdd(day) === mmdd(now);
+  document.getElementById('hDay').textContent = (today ? 'On this day, ' : 'Coming up, ') + `${day.getDate()} ${MONTHS[day.getMonth()]}`;
+  document.getElementById('day').innerHTML = rows ? `<ul>${rows.slice(0, 5).map(r =>
+    `<li>${esc(r.when.slice(0, 4))}: ${headline(r)} <span class="muted">(<a href="${onMap(r.name)}">${esc(r.name)}</a>)</span></li>`).join('')}</ul>` : '';
+
+  document.getElementById('flags').innerHTML = D.flags.map(([name, n]) =>
+    `<li><span>${esc(name)}</span> <span class="n muted">${fmt(n)}</span></li>`).join('');
+})();
+</script>
+</body>
+</html>

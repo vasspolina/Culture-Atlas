@@ -210,7 +210,7 @@
       const tb = document.createElement('button');
       tb.type = 'button';
       tb.textContent = 'Leaving it on the table';
-      tb.title = 'Back to the world view';
+      tb.title = 'The front page';
       tb.addEventListener('click', () => { const b = $('topBrandLogoBtn'); if (b) b.click(); });
       title.appendChild(tb);
       document.body.appendChild(title);
@@ -259,7 +259,8 @@
     zoom.className = 'gmd-zoom';
     zoom.appendChild(mk('gmdZoomIn', 'Zoom in', ICON.plus, () => zoomKey('+')));
     zoom.appendChild(mk('gmdZoomOut', 'Zoom out', ICON.minus, () => zoomKey('-')));
-    ctl.appendChild(mk('gmdWorld', 'World view', ICON.globe, () => { const b = $('topBrandLogoBtn'); if (b) b.click(); }));
+    // World view resets the globe itself: the header's name now opens the front page (intro.html).
+    ctl.appendChild(mk('gmdWorld', 'World view', ICON.globe, () => { if (typeof window.resetGlobeView === 'function') window.resetGlobeView(); }));
     ctl.appendChild(zoom);
     app.appendChild(ctl);
     // The location button is the phone's (assets/phone-maps.js); here it joins the stack, over the zoom.
@@ -399,7 +400,7 @@
     let repKey = '';
     // The reports follow the filters over the map (user, 13 Nov 2026: "make it filter reports by epstein connections"):
     // with a filter or a grade on, only the reports about the spaces it keeps are listed, and the title names the filter.
-    // Epstein and Funding read the funding maps, which load on first use; until then the list is empty, and it fills in
+    // Funding reads the funding maps, which load on first use; until then the list is empty, and it fills in
     // when layers.js fires atlas:filter again after the load.
     const repTitle = rep.querySelector('#shReportsTitle');
     function renderReports() {
@@ -493,7 +494,7 @@
 
     // ---- What the atlas is, at the map's top right (user, 10 Nov 2026: "use this typesetting but with times to put tagline
     // and explain what atlas does in right corner of the map space") ------------------------------------------------------
-    // Set as the "A Chess and Music Evening" poster sets its line-up, flush right: the counts underlined with a small italic
+    // Set flush right: the counts underlined with a small italic
     // "in" between them, the tagline in italic, then each thing the atlas does as a small italic lead-in before a large
     // phrase. The counts are the atlas's own: its spaces, and the cities the list of places shows.
     const tag = document.createElement('div');
@@ -510,10 +511,10 @@
       const map = cityIndex();
       if (!insts.length || !map) return false;
       const cities = (g('ALL_CITIES_REGISTRY') || []).filter((c) => c && c.name && (map.get(low(c.name)) || []).length).length;
-      // The map's top right, set as a poster's corner (user, 10 Nov 2026): a first line of two
-      // underlined phrases with a small joining word and a small figure after them ("Jeudi 2 novembre au Sample 19h-23h");
+      // The map's top right (user, 10 Nov 2026): a first line of two
+      // underlined phrases with a small joining word and a small figure after them;
       // a short paragraph whose first line steps in from the right, ending on an underlined italic credit; a small italic
-      // "with"; then three large names, each with a tiny italic tag at its top left ("Live Aja"). The atlas's name is the
+      // "with"; then two large names, each with a tiny italic tag at its top left. The atlas's name is the
       // first line and takes the map back to the world; the credit, "in the chat", opens the chat; each name is one of the
       // map's filters and turns it on or off. The counts are read from the data.
       tag.innerHTML =
@@ -523,7 +524,6 @@
         '<p class="pt-with">with</p>' +
         '<div class="pt-lineup">' +
         '<p class="pt-row"><button type="button" class="pt-big" data-layer="funding"><i class="pt-tag">filter</i>Funding</button></p>' +
-        '<p class="pt-row"><button type="button" class="pt-big" data-layer="epstein"><i class="pt-tag">filter</i>Epstein</button></p>' +
         '<p class="pt-row"><button type="button" class="pt-big" data-layer="propaganda"><i class="pt-tag">filter</i>Propaganda</button></p>' +
         '</div>';
       tag.querySelector('.pt-credit').addEventListener('click', () => { const sw = window.setWorkspaceTab || g('setWorkspaceTab'); if (typeof sw === 'function') sw('chat'); const w = $('workInput'); if (w) w.focus(); });
@@ -629,7 +629,13 @@
       // At the foot they stand above the scale bar and the coordinates the globe draws there (15px figures whose tops reach
       // about 49px up from the map's foot); a pad's height left the pills over "0 … km" (20 Nov 2026).
       set('--sh-chips-b', top ? 'auto' : `${Math.round(window.innerHeight - v.bottom + Math.max(pad, 60))}px`);
-      set('--sh-chips-mw', `${Math.round(top ? room : v.width - 2 * pad - 60)}px`);
+      // At the foot they also keep left of the street map's scale bar, which stands at the map's bottom right at their height;
+      // the last pill ran into its figure (user, 30 Nov 2026). Its room is its widest (110px bar, padding and rules), as it
+      // changes length with the zoom.
+      const sc = document.querySelector('#cityMapContainer.street-poster .maplibregl-ctrl-scale');
+      const s = sc && sc.getClientRects().length ? sc.getBoundingClientRect() : null;
+      const footRoom = s && s.right > v.left ? Math.min(s.left, s.right - 124) - v.left - 2 * pad : v.width - 2 * pad - 60;
+      set('--sh-chips-mw', `${Math.round(top ? room : footRoom)}px`);
     }
     placeChips();
     setInterval(placeChips, 500);

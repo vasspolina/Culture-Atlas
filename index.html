@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=952"></script>
+  <script src="assets/load-image-data.js?v=976"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -17,8 +17,24 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Leaving it on the table" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Leaving it on the table</title>
-  <meta name="description" content="Leaving it on the table: who funds cultural institutions across the world, with the sources." />
+  <title>Museum funding: who funds museums and art spaces – Leaving it on the table</title>
+  <meta name="description" content="Museum funding across the world: who funds 2,116 museums, galleries and art spaces, the concerns raised about those funders, and the sources." />
+  <!-- Link previews (LinkedIn, Bluesky, Slack, iMessage) and search engines read these. The card image is
+       drawn from institutions.json by a script, a dot per institution; redraw it when the count moves far. -->
+  <link rel="canonical" href="https://leavingitonthetable.com/">
+  <meta name="google-site-verification" content="J5LPMROsVYu8q_aJly7Fda9iLDA7d_RnuYPwfAKKeOQ">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Leaving it on the table">
+  <meta property="og:title" content="Museum funding: who funds museums and art spaces – Leaving it on the table">
+  <meta property="og:description" content="Museum funding across the world: who funds 2,116 museums, galleries and art spaces, the concerns raised about those funders, and the sources.">
+  <meta property="og:url" content="https://leavingitonthetable.com/">
+  <meta property="og:image" content="https://leavingitonthetable.com/assets/icons/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A world map with a dot for each of the 2,116 cultural institutions in the atlas">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- What search engines read about the site: the site itself, and the records as a dataset whose index is spaces/. -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://leavingitonthetable.com/#site","name":"Leaving it on the table","url":"https://leavingitonthetable.com/","description":"Museum funding across the world: who funds cultural institutions, with the sources."},{"@type":"Dataset","name":"Museum funding: who funds museums, galleries and art spaces","description":"Records of 2,116 museums, galleries and art spaces across the world: who funds each, the concerns raised about those funders, and the sources.","url":"https://leavingitonthetable.com/spaces/","isPartOf":{"@id":"https://leavingitonthetable.com/#site"},"keywords":["museum funding","arts sponsorship","philanthropy","cultural institutions","art spaces"]}]}</script>
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
   <script>
     // The chat's name: Clio or Iris, a new pick on every load (user, 17 Nov 2026: "Clio and Iris, change names on load";
@@ -71,23 +87,25 @@
       if (!('serviceWorker' in navigator) || !window.fetch) return;
       var ctl = window.AbortController ? new AbortController() : null;
       var cut = setTimeout(function () { if (ctl) ctl.abort(); }, 2500);
-      window.__atlasLiveRelease = fetch('sw.js', { cache: 'no-cache', signal: ctl ? ctl.signal : undefined })
+      // A fresh address with no-store: GitHub Pages' CDN keeps sw.js for ten minutes, and a copy older than the page made
+      // every reload after a release reload once more onto the same page (user, 30 Nov 2026: "load three times on reload").
+      window.__atlasLiveRelease = fetch('sw.js?_r=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) { clearTimeout(cut); var m = /CACHE_NAME\s*=\s*'([^']+)'/.exec(t); return m ? m[1] : null; })
         .catch(function () { return null; });
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=952">
-  <link rel="stylesheet" href="assets/sheet.css?v=952">
-  <script src="assets/config.js?v=952"></script>
-  <script src="assets/analytics.js?v=952"></script>
-  <script src="assets/subtopic.js?v=952"></script>
-  <script src="assets/names.js?v=952"></script>
-  <script src="assets/grounding.js?v=952"></script>
-  <script src="assets/repeats.js?v=952"></script>
-  <script src="assets/intro-narration.js?v=952"></script>
-  <script src="assets/first-search.js?v=952"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=976">
+  <link rel="stylesheet" href="assets/sheet.css?v=976">
+  <script src="assets/config.js?v=976"></script>
+  <script src="assets/analytics.js?v=976"></script>
+  <script src="assets/subtopic.js?v=976"></script>
+  <script src="assets/names.js?v=976"></script>
+  <script src="assets/grounding.js?v=976"></script>
+  <script src="assets/repeats.js?v=976"></script>
+  <script src="assets/intro-narration.js?v=976"></script>
+  <script src="assets/first-search.js?v=976"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -152,7 +170,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=952"></script>
+  <script src="assets/load-image.js?v=976"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -190,7 +208,7 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <header class="pt-safe px-3_5 pb-2_5 z-40 rule-b flex md-hidden items-center justify-between gap-2 shrink-0" id="mobileTopBar">
     <!-- Left: Logo & Space Count Pill -->
-    <button id="mobileTopBrandBtn" type="button" class="flex items-center space-x-2 text-left p-0" onclick="if (typeof window.atlasGoToMap === 'function') window.atlasGoToMap(); else if (typeof window.resetGlobeZoom === 'function') window.resetGlobeZoom();" title="Back to the map" aria-label="Leaving it on the table: back to the map">
+    <button id="mobileTopBrandBtn" type="button" class="flex items-center space-x-2 text-left p-0" onclick="window.location.href = 'intro.html';" title="The front page" aria-label="Leaving it on the table: the front page">
       <div class="flex flex-col">
         <span class="t-strong flex items-center gap-1_5">
           Leaving it on the table
@@ -214,8 +232,8 @@ return maplibregl$1;
 
   <header class="hidden md-flex w-full h-14 rule-b px-3 sm-px-4 lg-px-6 flex items-center justify-between shrink-0 z-30 max-w-_100vw overflow-hidden gap-2">
     
-    <!-- Left: Brand / Title (Click to Reset Globe View) -->
-    <button id="topBrandLogoBtn" class="shrink-0 min-h-_44px flex items-center gap-2 sm-gap-3 text-left" title="Back to the whole globe" aria-label="Leaving it on the table: back to the whole globe">
+    <!-- Left: Brand / Title (opens the front page, intro.html; user, 30 Nov 2026) -->
+    <button id="topBrandLogoBtn" class="shrink-0 min-h-_44px flex items-center gap-2 sm-gap-3 text-left" title="The front page" aria-label="Leaving it on the table: the front page">
       <span class="t-lead whitespace-nowrap">Leaving it on the table</span>
       
     </button>
@@ -282,16 +300,15 @@ return maplibregl$1;
                    (COL in assets/layers.js); the funding views below take eight more, each 31 or more apart in CIELAB from every mark,
                    every pin tier colour and each other. Black text on every one is 7:1 or better (the checked row is the fill).
                    One box can turn on several drawn layers: data-layer names the box, data-layers the layers it holds.
-                   These six are the filters (assets/layers.js, SPACE_TEST): one on at a time; Propaganda and Clean (the grade) also never together. Only the four marked data-chip
+                   These five are the filters (assets/layers.js, SPACE_TEST): one on at a time; Propaganda and Clean (the grade) also never together. Only the three marked data-chip
                    get a chip in the row over the map (user, 7 Nov 2026: "only keep these 4 on top"; 11 Nov 2026: Funding connections
                    out, Artist-run in; 13 Nov 2026: Images in; 15 Nov 2026: "delete images filter and unverified, put propaganda and epstein
-                   connections underneat artist run", so Images is out and Propaganda and Epstein follow Artist-run); the other two are in this menu only. -->
+                   connections underneat artist run", so Images is out and Propaganda and Epstein follow Artist-run; 1 Dec 2026: "delete epstein filter" "but keep the records", so the Epstein box and chip are gone and the records keep their Epstein lines); the other two are in this menu only. -->
               <label style="--layer-color:#f9ab30"><input type="checkbox" data-layer="funding" data-layers="ties flags money hq right"> <span class="layer-name">Funding connections</span><span class="layer-desc">Lines between museums that share a funder, flagged and right-wing funders, the funders around a museum in focus and their head offices</span><span class="layers-count" data-count="funding"></span></label>
               <label style="--layer-color:#3fe05a"><input type="checkbox" data-layer="independent" data-chip> <span class="layer-name">Independent</span><span class="layer-desc">Museums that call themselves independent</span><span class="layers-count" data-count="independent"></span></label>
               <label style="--layer-color:#0af0b0"><input type="checkbox" data-layer="openbooks"> <span class="layer-name">Open about money</span><span class="layer-desc">Museums that publish their accounts, with no flagged funder and no protest over their funding</span><span class="layers-count" data-count="openbooks"></span></label>
               <label style="--layer-color:#b7d40c"><input type="checkbox" data-layer="artist" data-chip> <span class="layer-name">Artist-run</span><span class="layer-desc">Museums run, led or founded by artists</span><span class="layers-count" data-count="artist"></span></label>
               <label style="--layer-color:#ff5fa0"><input type="checkbox" data-layer="propaganda" data-chip> <span class="layer-name">Propaganda</span><span class="layer-desc">Museums a government has used to push its message</span><span class="layers-count" data-count="propaganda"></span></label>
-              <label style="--layer-color:#d39bff"><input type="checkbox" data-layer="epstein" data-layers="epstein people" data-chip> <span class="layer-name">Epstein connections</span><span class="layer-desc">Museums whose funders or people appear in the Epstein files, and those people’s offices</span><span class="layers-count" data-count="epstein"></span></label>
             </div>
           </section>
           <section class="layers-section" data-no-chips>
@@ -335,9 +352,11 @@ return maplibregl$1;
           <section class="layers-section">
             <h2 class="layers-section-title">Studies</h2>
             <div class="layers-list layers-studies">
+              <a href="spaces/"><span class="layer-name">Every space, one page each</span><span class="layer-desc">All the spaces by country, each with who funds it and the sources</span></a>
               <a href="studies.html"><span class="layer-name">Studies across the atlas</span><span class="layer-desc">Epstein, Democracy Now!, Bellingcat, WikiLeaks, shared funders, Brazil’s tax incentives and more</span></a>
               <a href="artists-images.html"><span class="layer-name">Artists&rsquo; images</span><span class="layer-desc">Artists&rsquo; work on cultural institutions on one page, from the oldest to the newest, each open to zoom</span></a>
               <a href="moma-money-map.html"><span class="layer-name">MoMA Influence Map</span><span class="layer-desc">Who funds and governs MoMA, drawn as one network</span></a>
+              <a href="legal.html"><span class="layer-name">Legal and privacy</span><span class="layer-desc">What the site collects, how the chat works, corrections and removals, map credits</span></a>
             </div>
           </section>
           <section class="layers-section">
@@ -903,7 +922,7 @@ return maplibregl$1;
                 <!-- A new place's street address, optional (user, 19 Nov 2026: "add adress field"), so the editor can find it. -->
                 <label class="nf-field" id="noteAddressField" hidden><span>Address, optional</span><input id="noteAddress" type="text" maxlength="200" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="words" placeholder="Street and number"></label>
                 <datalist id="noteInstitutionList"></datalist>
-                <label class="nf-field"><span>Name shown, optional</span><input id="noteAuthor" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Whistleblower"></label>
+                <label class="nf-field"><span>Pen name shown, optional</span><input id="noteAuthor" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Whistleblower"></label>
               </div>
               <div id="noteInputBlock">
                 <label id="noteInputLabel" for="workInput">Your note</label>
@@ -922,7 +941,7 @@ return maplibregl$1;
                 <p id="noteFileInfo" role="status" aria-live="polite" hidden></p>
                 <p id="noteDictateInfo" role="status" aria-live="polite" hidden></p>
               </div>
-              <div id="noteAckRow"><label class="nf-check"><input type="checkbox" id="noteAck"><span>I have left out my name and anything that identifies me.*</span></label></div>
+              <div id="noteAckRow"><label class="nf-check"><input type="checkbox" id="noteAck"><span>I have left out my name and anything that identifies me.*</span></label> <a id="notePrivacyLink" class="meta" href="legal.html#notes" target="_blank" rel="noopener">How notes are handled</a></div>
               <p id="noteFormStatus" role="status" aria-live="polite"></p>
               
               <!-- Bottom Toolbar -->
@@ -971,6 +990,9 @@ return maplibregl$1;
             <p class="no-indent" data-grade-flag-note></p>
             <p class="no-indent" data-ungraded-note></p>
             </details>
+            <!-- The EU AI Act (Article 50) asks that people know they are talking to an AI system: one line under the chat, with the
+                 legal and privacy page beside it. Opens in a new tab so the conversation stays. -->
+            <p id="chatAiNotice" class="no-indent meta">Answers are written by an AI model and can be wrong: check the record and its sources. <a href="legal.html#chat" target="_blank" rel="noopener">Legal and privacy</a></p>
 
             <!-- Hidden Preserved Elements for Test & Mode Compatibility -->
             <div class="hidden" style="display:none;" aria-hidden="true">
@@ -1183,8 +1205,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=952"></script>
-  <script src="assets/money-ids.js?v=952"></script>
+  <script src="assets/institutions.js?v=976"></script>
+  <script src="assets/money-ids.js?v=976"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -8656,8 +8678,8 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         };
         for (const def of STREET_FEATURES) {
           if (def.minzoom && zoom < def.minzoom) continue;
-          // Close in the streets are the poster's paper bands and the blocks its dots: the hairlines keep only the edges of the
-          // squares and the water, which the print draws as a line.
+          // Close in the streets are paper bands and the blocks dots: the hairlines keep only the edges of the
+          // squares and the water, drawn as a line.
           if (poster && (def.layer === 'transportation' || def.layer === 'building')) continue;
           const feats = [];
           try { tile.querySourceFeatures(feats, { sourceLayer: def.layer }); } catch (e) { continue; }
@@ -11036,11 +11058,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v952';
+    const ATLAS_RELEASE = 'culture-atlas-v976';
     const ATLAS_SETTLE_MS = 20000;
+    // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
+    const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
+    function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=952').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=976').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11051,7 +11076,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       // progress on it: a conversation or an open record is never thrown away under the reader.
       navigator.serviceWorker.addEventListener('message', (e) => {
         const d = e.data || {};
-        if (d.type !== 'atlas-release' || !d.cache || d.cache === ATLAS_RELEASE) return;
+        if (d.type !== 'atlas-release' || !d.cache || !atlasReleaseNewer(d.cache)) return;
         // A copy that is stale when it loads is replaced before its first paint (settleBeforeFirstPaint, below), so
         // the globe is never drawn and then drawn again. This is for a tab that has been open across a release.
         if (performance.now() < ATLAS_SETTLE_MS) return;
@@ -11297,19 +11322,27 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     // middle falls inside the map pane (the chat narrow or closed), the map and the name above it stand on the window's
     // middle line, not the pane's, as far as the map can move and still keep 12px clear of the pane's sides. With the chat
     // open past the middle the map stays in its pane's middle, since the window's middle is behind the chat.
+    // (Superseded 30 Nov 2026, below: the map no longer moves to the window's middle.)
+    // The map's buttons (#gmdMapCtl) stand over the canvas's right edge, which runs to the window's edge so a zoomed map
+    // goes off it. The map at rest is fitted and centred in the room left of them, so the space between the map and the
+    // buttons is the space between the divider and the map (user, 30 Nov 2026: "the space on the right need to be same as
+    // this one and map can go off edge on scale"). wtScale() takes the inset off its room; the shift is half of it.
+    let wtRightInset = 0;
     function measureWtWindowX() {
-      wtOffsetX = 0;
+      wtOffsetX = 0; wtRightInset = 0;
       const head = document.getElementById('gmdTitle'), title = head && head.querySelector('button');
       if (head) head.style.removeProperty('translate');
       if (window.innerWidth < 768) return;
       const cRect = canvas.getBoundingClientRect();
-      const mid = window.innerWidth / 2;
-      if (!cRect.width || mid <= cRect.left || mid >= cRect.right) return;
-      const ovalW = WT_W * wtScale(baseRadius) * wtSX;   // wtScale first: it sets the squeeze
-      const room = Math.max(0, (cRect.width - ovalW) / 2 - 12);
-      wtOffsetX = Math.max(-room, Math.min(room, mid - (cRect.left + cRect.width / 2)));
+      if (!cRect.width) return;
+      // (Superseded 30 Nov 2026: the room kept left of the buttons showed as an empty strip on the right; user: "there is a
+      // white space added on the right, delete it". The map is fitted to the whole canvas again, its buttons over it, so
+      // wtRightInset stays 0.) Then 14px clear at the right (user, 30 Nov 2026: "add 14px to right edge"): the map is
+      // fitted to the canvas less 14px on the right, so the space between it and the window's edge grows by 14px.
+      wtRightInset = 14;
+      wtOffsetX = -wtRightInset / 2;
       // The name moves with the map, by the same amount, so the two stay on one line.
-      if (title && title.offsetParent) {
+      if (wtOffsetX && title && title.offsetParent) {
         const box = head.getBoundingClientRect();
         const dx = (cRect.left + cRect.width / 2 + wtOffsetX) - (box.left + box.width / 2);
         if (Math.abs(dx) >= 0.5) head.style.setProperty('translate', dx.toFixed(1) + 'px 0');
@@ -11358,7 +11391,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       wtOffsetY = (top + bottom) / 2 - (cRect.top + cRect.height / 2);
     }
     function wtScale(r) {
-      let roomW = width * 0.94, roomH = (height - globeTop) * 0.9;
+      let roomW = (width - wtRightInset) * 0.94, roomH = (height - globeTop) * 0.9;
       // The whole oval stays in view, closed, at every width (user, 11 Nov 2026: "keep map closed to onion shape"): on a phone
       // the map no longer grows to 1.6 times the screen's width to fill the height, which cut off both ends; it fits the
       // width, and the free band's height when that is the tighter. Zooming in still opens it up.
@@ -12856,7 +12889,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         barPx = Math.max(30, Math.min(140, barPx));
 
         const hudX = 24;
-        const hudY = height - 28;
+        // The scale stands above the map's chips and their notes where they reach its corner, so "500 m" never sits on
+        // the By year note's words (user, 30 Nov 2026: "fix this").
+        let hudY = height - 28;
+        const hudChips = document.getElementById('gmdChips');
+        if (hudChips && hudChips.getClientRects().length) {
+          const cr = hudChips.getBoundingClientRect(), vr = canvas.getBoundingClientRect();
+          if (cr.height && cr.left - vr.left < hudX + 200 && cr.top - vr.top < height) hudY = Math.min(hudY, cr.top - vr.top - 16);
+        }
 
         // Scale bar line & ticks
         ctx.strokeStyle = G_LINE;
@@ -13008,7 +13048,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         ? Promise.race([Promise.all([document.fonts.load(ATLAS_CARD_TITLE_FONT), document.fonts.load(ATLAS_CARD_NAME_FONT)]).catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
         : Promise.resolve();
       (window.__atlasLiveRelease || Promise.resolve(null)).then((live) => {
-        if (live && live !== ATLAS_RELEASE) {
+        if (live && atlasReleaseNewer(live)) {
           let tried = null;
           try { tried = sessionStorage.getItem('atlas-reload-for'); } catch (e) {}
           if (tried !== live) { // once per release: a host serving a stale page cannot loop this
@@ -13304,6 +13344,12 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
 
     // Links to the sources recorded for a space. Recording a source is not verifying it, and the page says so.
     // With fieldsOnly the funding sources are left to the Funding block and only the field clauses remain.
+    // A sub-topic answer that quotes a propaganda item lists that item's sources first, then the record's own.
+    function subTopicSourced(inst, sub) {
+      const extra = (sub && sub.sources) || [];
+      return extra.length ? { ...inst, sources: [...new Set([...extra, ...(inst.sources || [])])] } : inst;
+    }
+
     function sourcesHtml(inst, fieldsOnly, asRow) {
       if (!inst) return '';
       const urls = (inst.sources || []).filter(u => /^https?:\/\//.test(u)).slice(0, 6);
@@ -18721,7 +18767,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (subTopicQ) {
         focus(target);
         const sub = AtlasSubTopic.subTopicRecordAnswer(subTopicQ, target);
-        answer(`<p>${formatInstLink(target)}.</p><p>${escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(target) : ''}`);
+        answer(`<p>${formatInstLink(target)}.</p><p>${escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(subTopicSourced(target, sub)) : ''}`);
         return;
       }
       if (target && asks(/\b(hours?|open|opening|admission|ticket|price|fee|cost|free|visit|address|where is)\b/)) {
@@ -18785,7 +18831,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (freeTopicQ) {
         focus(target);
         const sub = AtlasSubTopic.subTopicRecordAnswer(freeTopicQ, target);
-        answer(`<p>${sub.held ? formatInstLink(target) + '.</p><p>' + escapeHtml(sub.text) : escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(target) : ''}`);
+        answer(`<p>${sub.held ? formatInstLink(target) + '.</p><p>' + escapeHtml(sub.text) : escapeHtml(sub.text)}</p>${sub.held ? sourcesHtml(subTopicSourced(target, sub)) : ''}`);
         return;
       }
       if (target) {
@@ -21542,7 +21588,6 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // explanatory filler (user, 16 Nov 2026: "This text is a slop", "Do not add explanatory content").
     const FILTER_ASK = {
       funding: ['Which funders appear on the most museums?'],
-      epstein: ['Which museums have Epstein connections, and through whom?'],
       propaganda: ['Which museums are listed for propaganda, and why?'],
       independent: ['How do independent museums say they are funded?'],
       openbooks: ['Which museums publish their accounts?'],
@@ -22964,10 +23009,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     window.exitCityStreetView = exitCityStreetView;
     window.resetGlobeZoom = resetGlobeView;
 
-    // Both the Header Brand Logo and the Top Reset Button reset the globe view
+    // The name in the header opens the front page (intro.html; user, 30 Nov 2026: "create intro page ... when clicked on
+    // logo"); the Reset button, and World view on the map (assets/desktop-maps.js), reset the globe view.
     document.getElementById('topBrandLogoBtn')?.addEventListener('click', (e) => {
       e.preventDefault();
-      resetGlobeView();
+      window.location.href = 'intro.html';
     });
     document.getElementById('topResetBtn')?.addEventListener('click', (e) => {
       e.preventDefault();
@@ -23158,6 +23204,16 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const targetGossip = params.get('gossip');
       const targetMode = params.get('mode');
 
+      // ?mode=influence, from the front page (intro.html): Influence map on, once its script has loaded.
+      if (targetMode === 'influence') {
+        let tries = 0;
+        const turnOn = () => {
+          if (typeof window.toggleInfluenceMode === 'function') window.toggleInfluenceMode();
+          else if (++tries < 40) setTimeout(turnOn, 250);
+        };
+        turnOn();
+      }
+
       if (targetGossip === '1' || targetGossip === 'true' || targetMode === 'gossip') {
         toggleGossipMode(true);
       }
@@ -23190,26 +23246,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=952"></script>
-<script src="assets/note-aids.js?v=952" defer></script>
-<script src="assets/place-list.js?v=952" defer></script>
-<script src="assets/chat-share.js?v=952" defer></script>
-<script src="assets/note-files.js?v=952" defer></script>
-<script src="assets/funding-views.js?v=952"></script>
-<script src="assets/years.js?v=952"></script>
-<script src="assets/layers.js?v=952"></script>
-<script src="assets/critique-gallery-data.js?v=952"></script>
-<script src="assets/critique-captions.js?v=952"></script>
-<script src="assets/critique-gallery.js?v=952"></script>
-<script src="assets/hq-detail.js?v=952"></script>
-<script src="assets/influence-mode.js?v=952"></script>
-<script src="assets/bubbles.js?v=952" defer></script>
-<script src="assets/phone-maps.js?v=952"></script>
-<script src="assets/desktop-maps.js?v=952"></script>
-<script src="assets/chat-resize.js?v=952"></script>
-<script src="assets/frame-refusers.js?v=952"></script>
-<script src="assets/link-pane.js?v=952"></script>
-<script src="assets/tab-suggest.js?v=952"></script>
-<script src="assets/permalinks.js?v=952"></script>
+<script src="assets/typeset.js?v=976"></script>
+<script src="assets/note-aids.js?v=976" defer></script>
+<script src="assets/place-list.js?v=976" defer></script>
+<script src="assets/chat-share.js?v=976" defer></script>
+<script src="assets/note-files.js?v=976" defer></script>
+<script src="assets/funding-views.js?v=976"></script>
+<script src="assets/years.js?v=976"></script>
+<script src="assets/layers.js?v=976"></script>
+<script src="assets/critique-gallery-data.js?v=976"></script>
+<script src="assets/critique-captions.js?v=976"></script>
+<script src="assets/critique-gallery.js?v=976"></script>
+<script src="assets/hq-detail.js?v=976"></script>
+<script src="assets/influence-mode.js?v=976"></script>
+<script src="assets/bubbles.js?v=976" defer></script>
+<script src="assets/phone-maps.js?v=976"></script>
+<script src="assets/desktop-maps.js?v=976"></script>
+<script src="assets/chat-resize.js?v=976"></script>
+<script src="assets/frame-refusers.js?v=976"></script>
+<script src="assets/link-pane.js?v=976"></script>
+<script src="assets/tab-suggest.js?v=976"></script>
+<script src="assets/permalinks.js?v=976"></script>
 </body>
 </html>

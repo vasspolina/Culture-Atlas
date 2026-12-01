@@ -11,4 +11,4 @@ window.ATLAS_AI_PROXY_URL = 'https://culture-atlas-submissions.vasilievapolli.wo
 // Visit counting (assets/analytics.js): the count address of a GoatCounter site, e.g. 'https://culture-atlas.goatcounter.com/count'.
 // No cookies and no third-party script; it sends the page path, the referring site and the screen width, and counts a record
 // opened, a chat question asked (not its words) and Gossip mode switched on. Empty means nothing is counted or sent.
-window.ATLAS_ANALYTICS_URL = '';
+window.ATLAS_ANALYTICS_URL = 'https://culture-atlas.goatcounter.com/count';

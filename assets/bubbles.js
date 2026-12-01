@@ -17,7 +17,7 @@
   function isGossip(el) { return el.classList.contains('is-gossip') || !!el.querySelector('[data-gossip]'); }
 
   /* Comic-book balloons. Each gossip turn is one of three kinds, chosen by what it says: a speech balloon (a lumpy blob with a long
-     curved tail, as in the reference), a shout (a jagged burst) for what is flagged or reported, and a thought cloud
+     curved tail), a shout (a jagged burst) for what is flagged or reported, and a thought cloud
      (scalloped, with a trail of small bubbles) for what is unverified. Every shape starts from the rounded rectangle that
      holds the text and only ever grows outward from it, so the text always sits inside. */
   function rnd(seed) {
