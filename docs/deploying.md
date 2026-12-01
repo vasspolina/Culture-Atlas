@@ -1,8 +1,6 @@
 # Deploying
 
-How the site reaches GitHub Pages. Back to the [README](../README.md).
-
-## Deploying
+Back to the [README](../README.md).
 
 `main` is the source of truth. Every push to `main` runs
 `.github/workflows/deploy.yml`, which copies `index.html`,

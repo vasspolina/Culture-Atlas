@@ -1,14 +1,14 @@
 # tools/
 
 The data pipeline. Scripts read research from `data/`, rewrite `institutions.json`, and generate the
-files the site loads in `assets/`. Run from the repository root, for example
-`python3 tools/clean_data.py`. Python 3 and the standard library; the `.mjs` scripts need Node.
+files the site loads in `assets/`. Run them from the repository root, for example
+`python3 tools/clean_data.py`. They need Python 3 and its standard library; the `.mjs` scripts need Node.
 
-Typical order after new research: an **importer** brings it in, an **attacher** adds it to records,
+After new research the usual order is: an importer brings it in, an attacher adds it to records,
 `clean_data.py` (which calls `grade_funding.py`) applies the display rules, `embed_data.py` writes the
-result into the page, then the **builders** regenerate the derived files (money maps, live feed, studies).
-Descriptions below are each script's own docstring; read the script for details. File paths in
-`data/` are read by name, so see `data/README.md` before moving any.
+result into the page, and the builders regenerate the derived files (money maps, live feed, studies).
+Each description below is the script's own docstring; read the script for details. Scripts read files in
+`data/` by name, so check `data/README.md` before moving any.
 
 ## Importers
 

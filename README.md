@@ -2,7 +2,7 @@
 
 Culture Atlas makes information about cultural spaces easier to find and share. It brings together public records for 2,091 museums and cultural spaces in 156 countries, with links to the sources. Journalists, researchers and visitors can use it to find out who funds a space and check the evidence for themselves.
 
-A venue can be open today and still have little or no information online. Through Undocumented History, anyone can tell the Atlas about a space missing from the map or add information about a place already listed, such as who funded it, who ran it or what happened there. People can contribute by typing or speaking, and a person reviews each submission before it appears on the map. This gives artists, venue staff and local communities a way to make what they know part of the public record.
+A venue can be open today and still have little or no information online. Through Undocumented History, anyone can tell the Atlas about a space missing from the map or add information about a place already listed, such as who funded it, who ran it or what happened there. People can type or speak their contribution, and a person reviews each one before it appears on the map. Artists, venue staff and local communities can use it to put what they know on the public record.
 
 Live: https://vasspolina.github.io/Culture-Atlas/
 
@@ -18,7 +18,7 @@ Then open [http://localhost:8080](http://localhost:8080).
 
 To try the Share information form against a local backend, run the report API (see [docs/api.md](docs/api.md)) and set `window.ATLAS_REPORT_API_URL` in `assets/config.js` to its local address; add the page's local origin to `ALLOWED_ORIGINS`.
 
-## Project Structure
+## Project structure
 
 ```
 Culture-Atlas/
