@@ -2268,10 +2268,10 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 
 @layer sheet{
   .first-search{position:relative!important;display:block!important;width:100%!important;max-width:36em!important;margin:0 0 1.2em!important;text-align:left!important}
-  .first-search input{display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:.35em 0!important;border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;font-size:var(--fs-m)!important;color:var(--ink)!important;-webkit-appearance:none!important;appearance:none!important}
+  .first-search input{display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:.35em 0!important;border:0!important;border-bottom:1px solid var(--line,#787878)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;font-size:var(--fs-m)!important;color:var(--ink)!important;-webkit-appearance:none!important;appearance:none!important}
   .first-search input::placeholder{color:var(--ink)!important;opacity:.55!important}
   .first-search input:focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px!important}
-  .first-search-list{position:static!important;margin:0!important;padding:.25em 0!important;list-style:none!important;background:var(--paper,var(--bg,#fff))!important;border-bottom:1px solid var(--ink)!important;max-height:22em!important;overflow:auto!important}
+  .first-search-list{position:static!important;margin:0!important;padding:.25em 0!important;list-style:none!important;background:var(--paper,var(--bg,#fff))!important;border-bottom:1px solid var(--line,#787878)!important;max-height:22em!important;overflow:auto!important}
   .first-search-list[hidden]{display:none!important}
   .first-search-opt{display:grid!important;grid-template-columns:4.5em 1fr!important;column-gap:.6em!important;padding:.35em 0!important;margin:0!important;cursor:pointer!important;font-size:var(--fs-m)!important;line-height:1.3!important;color:var(--ink)!important}
   .first-search-opt::before{content:none!important}
@@ -2300,3 +2300,19 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 }
 
 :root:root:root[data-theme="dark"] .gm-alert-mark:not(#dk1):not(#dk2):not(#dk3):not(#dk4):has(.gm-alert-px){background:transparent!important;border:0!important}
+
+@layer sheet{
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts):not(#sh-x):not(#sh-y){padding-left:1.5em!important;box-sizing:border-box!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+1):not(#sh-x){--sp:#000dff!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+2):not(#sh-x){--sp:#ff351a!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+3):not(#sh-x){--sp:#317934!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+4):not(#sh-x){--sp:#8b7340!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+5):not(#sh-x){--sp:#ff5eff!important}
+  :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+6):not(#sh-x){--sp:#ff6e00!important}
+  :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+1):not(#sh-x){--sp:#fff200!important}
+  :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+2):not(#sh-x){--sp:#00ebfa!important}
+  :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+3):not(#sh-x){--sp:#ce86cb!important}
+  :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+4):not(#sh-x){--sp:#748cbf!important}
+  :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+5):not(#sh-x){--sp:#00a100!important}
+  :root[data-theme="dark"] :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts) .starter-prompt:nth-of-type(6n+6):not(#sh-x){--sp:#0091ff!important}
+}

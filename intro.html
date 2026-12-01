@@ -80,7 +80,8 @@
         }
       main#main > div.page{max-width:50rem!important;margin:calc(var(--sh-s-lh) * 2) auto calc(var(--sh-s-lh) * 2)!important;columns:2 18rem!important;column-gap:2.4rem!important;
         font-size:.9em!important;line-height:1.32!important;text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
-      main#main > div.page::before{content:"Leaving it on the table"!important;column-span:all!important;display:block!important;text-align:center!important;margin:0 0 1.2em!important}
+      /* No title over the page's columns (user, 1 Dec 2026: "delete title"). */
+      main#main > div.page::before{content:none!important;display:none!important}
       main#main > div.page::after{content:none!important}
       main#main > div.page > p.go{column-span:all!important;display:block!important;text-align:center!important;margin:1.4em 0 0!important;padding-top:.6em!important;border-top:1px solid var(--sh-ink)!important}
       main#main > div.page > p.go a:not(#ip-a):not(#ip-b){font-size:1.6em!important;line-height:1.1!important;color:var(--sh-hover)!important}
@@ -103,7 +104,6 @@
       main#main > div.page a:not(#ip-a):not(#ip-b),main#main > div.page .muted a:not(#ip-a):not(#ip-b){color:var(--sh-hover)!important;text-decoration:none!important;opacity:1!important}
       main#main > div.page a:not(#ip-a):not(#ip-b):hover{color:var(--sh-ink)!important}
       main#main > div.page{column-rule:1px solid var(--sh-ink)!important}
-      main#main > div.page::before{padding-bottom:.7em!important;border-bottom:1px solid var(--sh-ink)!important;margin-bottom:.9em!important}
       main#main > div.page section.box,main#main > div.page section.box.wide{border-top:1px solid var(--sh-ink)!important;padding-top:.55em!important;margin:0 0 .8em!important}
       main#main > div.page section#x,main#main > div.page .col:first-child > section.box:first-child{border-top:0!important;padding-top:0!important}
       @media (min-width:720px){main#main > div.page .col + .col > section.box:first-child{break-before:column!important;border-top:0!important;padding-top:0!important}}
@@ -166,7 +166,8 @@
       :root[data-cover="2"] main#main > div.welcome .words,:root[data-cover="2"] main#main > div.welcome .collage,:root[data-cover="2"] main#main > div.welcome .n .n-title{display:none!important}
       /* No title over the necklace (user, 1 Dec 2026: "add it on top of this", then "actually delete this top text"). */
       :root[data-cover="2"] main#main > div.welcome .n{display:block!important;position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
-        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;overflow:visible!important}
+        top:calc(-1 * var(--sh-s-lh) - 100px)!important;height:var(--ip-band)!important;overflow:visible!important}
+      /* The necklace 100px higher (user, 1 Dec 2026: "move this up by 100 px"). */
       @media (max-width:600px){html:root[data-cover="2"] main#main > div.welcome :is(.n,h1.tilt){height:190vw!important}}
       main#main > div.welcome .n .n-art{position:absolute!important;left:0!important;top:0!important}
       main#main > div.welcome .n .nl-at{position:absolute!important;width:0!important;height:0!important}
@@ -308,7 +309,8 @@
     // Normal case, one size, one face (user, 1 Dec 2026: "make letters same size same font and normal case").
     { arc: true, t: [...'Welcome'] },
     { t: [...'to'] },
-    { t: [...'#leavingitonthetable'] },
+    // No hashtag (user, 1 Dec 2026: "delete hashtag"); the site's address in full (user, 1 Dec 2026: "add .com").
+    { t: [...'leavingitonthetable.com'] },
     // The question the atlas answers, in place of the poster's date (user, 1 Dec 2026: "instead of 1st december say who funds the museum?").
     { sp: true, t: [...'Who funds the museum?'] }
   ];
@@ -400,7 +402,22 @@
     const imgs = document.documentElement.getAttribute('data-cover') === '2' ? [] : [...document.querySelectorAll('.welcome .collage img')];
     Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(finish);
   });
-  const later = () => { clearTimeout(t); t = setTimeout(tone, 60); };
+  // The title always in the middle of the window as the page opens (user, 1 Dec 2026: "always center"): the band is
+  // taller than the window, so its own middle sat low and off to the side of the scrollbar. Each title (the cover's and
+  // the loading copy) is placed on the middle of the space under the header, across the page's width without the scrollbar.
+  function centre() {
+    const hdr = document.querySelector('header.top'), hb = hdr ? hdr.offsetHeight : 0;   // the header is sticky at the top
+    const midY = (hb + window.innerHeight) / 2, midX = document.documentElement.clientWidth / 2;
+    document.querySelectorAll('.welcome :is(.words,.splash) .wl').forEach(el => {
+      const box = el.parentNode.getBoundingClientRect();
+      // Kept inside the band, so on a phone, where the band is shorter than the window, the title is not cut.
+      const half = el.offsetHeight / 2, y = Math.min(Math.max(midY - (box.top + window.scrollY), half), box.height - half);
+      el.style.setProperty('top', y.toFixed(1) + 'px', 'important');
+      el.style.setProperty('left', (midX - box.left).toFixed(1) + 'px', 'important');
+    });
+  }
+  centre();
+  const later = () => { clearTimeout(t); t = setTimeout(() => { centre(); tone(); }, 60); };
   window.addEventListener('load', later);
   window.addEventListener('resize', later);
   document.addEventListener('load', e => { if (e.target.tagName === 'IMG') later(); }, true);
