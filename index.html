@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1001"></script>
+  <script src="assets/load-image-data.js?v=1002"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1001">
-  <link rel="stylesheet" href="assets/sheet.css?v=1001">
-  <script src="assets/config.js?v=1001"></script>
-  <script src="assets/analytics.js?v=1001"></script>
-  <script src="assets/subtopic.js?v=1001"></script>
-  <script src="assets/names.js?v=1001"></script>
-  <script src="assets/grounding.js?v=1001"></script>
-  <script src="assets/repeats.js?v=1001"></script>
-  <script src="assets/intro-narration.js?v=1001"></script>
-  <script src="assets/first-search.js?v=1001"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1002">
+  <link rel="stylesheet" href="assets/sheet.css?v=1002">
+  <script src="assets/config.js?v=1002"></script>
+  <script src="assets/analytics.js?v=1002"></script>
+  <script src="assets/subtopic.js?v=1002"></script>
+  <script src="assets/names.js?v=1002"></script>
+  <script src="assets/grounding.js?v=1002"></script>
+  <script src="assets/repeats.js?v=1002"></script>
+  <script src="assets/intro-narration.js?v=1002"></script>
+  <script src="assets/first-search.js?v=1002"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=1001"></script>
+  <script src="assets/load-image.js?v=1002"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1001"></script>
-  <script src="assets/money-ids.js?v=1001"></script>
+  <script src="assets/institutions.js?v=1002"></script>
+  <script src="assets/money-ids.js?v=1002"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11125,14 +11125,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1001';
+    const ATLAS_RELEASE = 'culture-atlas-v1002';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1001').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1002').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11899,15 +11899,29 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // the record open it kept the page busy for 48 s of 51, in tasks of up to half a second, so a touch on the record waited
     // its turn and the scroll stuck. The record is the whole screen there (root class gm-from-chat, assets/phone-maps.js),
     // so nothing of the globe shows. The loop stops on that frame and starts again when the record closes or shrinks.
+    // The street map covers the globe the same way, on a phone and on a desktop: it fills the map's box over the globe, white
+    // and opaque, and the loop still drew the whole globe under it every frame, 55 to 85 ms a frame here with a record open.
+    // The page was never idle, and a record scrolled by touch waits for the page each time (the sheet's drag listener,
+    // assets/phone-maps.js), so the scroll stuck (user, 1 Dec 2026: "details scroll gets stuck on mobile"). The loop stops
+    // while the street map shows and starts again when it closes (exitCityStreetView hides it). The cards' layer stands over
+    // the street map (z 19), so it is put away for the hold rather than left with the last globe frame on it.
     let renderHeldByCover = false;
-    const globeCovered = () => window.innerWidth < 768 && document.documentElement.classList.contains('gm-from-chat');
+    const streetMapShown = () => { const m = document.getElementById('cityMapContainer'); return !!m && !m.classList.contains('hidden'); };
+    const globeCovered = () => (window.innerWidth < 768 && document.documentElement.classList.contains('gm-from-chat')) || streetMapShown();
     function renderFrame(ts) {
       renderFrameId = 0;
-      if (globeCovered()) { renderHeldByCover = true; return; }
+      if (globeCovered()) {
+        renderHeldByCover = true;
+        const cards = document.getElementById('globeCardCanvas');
+        if (cards && streetMapShown() && cards.style.visibility !== 'hidden') cards.style.visibility = 'hidden';
+        return;
+      }
+      renderHeldByCover = false;
       render(ts);
     }
     const resumeGlobe = () => { if (renderHeldByCover && !globeCovered()) { renderHeldByCover = false; scheduleRender(); } };
     new MutationObserver(resumeGlobe).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    { const m = document.getElementById('cityMapContainer'); if (m) new MutationObserver(resumeGlobe).observe(m, { attributes: true, attributeFilter: ['class'] }); }
     window.addEventListener('resize', resumeGlobe);
     function scheduleRender() {
       if (!renderFrameId) renderFrameId = requestAnimationFrame(renderFrame);
@@ -23400,26 +23414,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1001"></script>
-<script src="assets/note-aids.js?v=1001" defer></script>
-<script src="assets/place-list.js?v=1001" defer></script>
-<script src="assets/chat-share.js?v=1001" defer></script>
-<script src="assets/note-files.js?v=1001" defer></script>
-<script src="assets/funding-views.js?v=1001"></script>
-<script src="assets/years.js?v=1001"></script>
-<script src="assets/layers.js?v=1001"></script>
-<script src="assets/critique-gallery-data.js?v=1001"></script>
-<script src="assets/critique-captions.js?v=1001"></script>
-<script src="assets/critique-gallery.js?v=1001"></script>
-<script src="assets/hq-detail.js?v=1001"></script>
-<script src="assets/influence-mode.js?v=1001"></script>
-<script src="assets/bubbles.js?v=1001" defer></script>
-<script src="assets/phone-maps.js?v=1001"></script>
-<script src="assets/desktop-maps.js?v=1001"></script>
-<script src="assets/chat-resize.js?v=1001"></script>
-<script src="assets/frame-refusers.js?v=1001"></script>
-<script src="assets/link-pane.js?v=1001"></script>
-<script src="assets/tab-suggest.js?v=1001"></script>
-<script src="assets/permalinks.js?v=1001"></script>
+<script src="assets/typeset.js?v=1002"></script>
+<script src="assets/note-aids.js?v=1002" defer></script>
+<script src="assets/place-list.js?v=1002" defer></script>
+<script src="assets/chat-share.js?v=1002" defer></script>
+<script src="assets/note-files.js?v=1002" defer></script>
+<script src="assets/funding-views.js?v=1002"></script>
+<script src="assets/years.js?v=1002"></script>
+<script src="assets/layers.js?v=1002"></script>
+<script src="assets/critique-gallery-data.js?v=1002"></script>
+<script src="assets/critique-captions.js?v=1002"></script>
+<script src="assets/critique-gallery.js?v=1002"></script>
+<script src="assets/hq-detail.js?v=1002"></script>
+<script src="assets/influence-mode.js?v=1002"></script>
+<script src="assets/bubbles.js?v=1002" defer></script>
+<script src="assets/phone-maps.js?v=1002"></script>
+<script src="assets/desktop-maps.js?v=1002"></script>
+<script src="assets/chat-resize.js?v=1002"></script>
+<script src="assets/frame-refusers.js?v=1002"></script>
+<script src="assets/link-pane.js?v=1002"></script>
+<script src="assets/tab-suggest.js?v=1002"></script>
+<script src="assets/permalinks.js?v=1002"></script>
 </body>
 </html>

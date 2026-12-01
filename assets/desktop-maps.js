@@ -556,8 +556,15 @@
     // then it scrolls (user, 11 Nov 2026: "chat need to expand and work like claude chat UI UX"). Enter sends and
     // Shift+Enter starts a new line already (index.html). An inline !important height beats the sheet's layered rules.
     const wi = $('workInput');
+    // placeChips calls this twice a second. Setting the box to 0px and back each time made the browser lay out the whole
+    // left column again, the open record with it, and the globe's next frame waited some 30 ms for that layout while the
+    // record was being scrolled (1 Dec 2026). It measures again only when the text, the box's width or the window changed.
+    let grownFor = '';
     function growInput() {
       if (!wi || !wi.getClientRects().length || !window.matchMedia('(min-width:768px)').matches) return;
+      const key = wi.value + '|' + wi.clientWidth + '|' + window.innerHeight;
+      if (key === grownFor) return;
+      grownFor = key;
       const max = Math.round(window.innerHeight * 0.4);
       wi.style.setProperty('height', '0px', 'important');
       const h = Math.min(wi.scrollHeight, max);
