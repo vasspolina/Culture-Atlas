@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=972"></script>
+  <script src="assets/load-image-data.js?v=973"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -87,23 +87,25 @@
       if (!('serviceWorker' in navigator) || !window.fetch) return;
       var ctl = window.AbortController ? new AbortController() : null;
       var cut = setTimeout(function () { if (ctl) ctl.abort(); }, 2500);
-      window.__atlasLiveRelease = fetch('sw.js', { cache: 'no-cache', signal: ctl ? ctl.signal : undefined })
+      // A fresh address with no-store: GitHub Pages' CDN keeps sw.js for ten minutes, and a copy older than the page made
+      // every reload after a release reload once more onto the same page (user, 30 Nov 2026: "load three times on reload").
+      window.__atlasLiveRelease = fetch('sw.js?_r=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) { clearTimeout(cut); var m = /CACHE_NAME\s*=\s*'([^']+)'/.exec(t); return m ? m[1] : null; })
         .catch(function () { return null; });
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=972">
-  <link rel="stylesheet" href="assets/sheet.css?v=972">
-  <script src="assets/config.js?v=972"></script>
-  <script src="assets/analytics.js?v=972"></script>
-  <script src="assets/subtopic.js?v=972"></script>
-  <script src="assets/names.js?v=972"></script>
-  <script src="assets/grounding.js?v=972"></script>
-  <script src="assets/repeats.js?v=972"></script>
-  <script src="assets/intro-narration.js?v=972"></script>
-  <script src="assets/first-search.js?v=972"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=973">
+  <link rel="stylesheet" href="assets/sheet.css?v=973">
+  <script src="assets/config.js?v=973"></script>
+  <script src="assets/analytics.js?v=973"></script>
+  <script src="assets/subtopic.js?v=973"></script>
+  <script src="assets/names.js?v=973"></script>
+  <script src="assets/grounding.js?v=973"></script>
+  <script src="assets/repeats.js?v=973"></script>
+  <script src="assets/intro-narration.js?v=973"></script>
+  <script src="assets/first-search.js?v=973"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -168,7 +170,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=972"></script>
+  <script src="assets/load-image.js?v=973"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1204,8 +1206,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=972"></script>
-  <script src="assets/money-ids.js?v=972"></script>
+  <script src="assets/institutions.js?v=973"></script>
+  <script src="assets/money-ids.js?v=973"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11057,11 +11059,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v972';
+    const ATLAS_RELEASE = 'culture-atlas-v973';
     const ATLAS_SETTLE_MS = 20000;
+    // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
+    const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
+    function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=972').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=973').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11072,7 +11077,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       // progress on it: a conversation or an open record is never thrown away under the reader.
       navigator.serviceWorker.addEventListener('message', (e) => {
         const d = e.data || {};
-        if (d.type !== 'atlas-release' || !d.cache || d.cache === ATLAS_RELEASE) return;
+        if (d.type !== 'atlas-release' || !d.cache || !atlasReleaseNewer(d.cache)) return;
         // A copy that is stale when it loads is replaced before its first paint (settleBeforeFirstPaint, below), so
         // the globe is never drawn and then drawn again. This is for a tab that has been open across a release.
         if (performance.now() < ATLAS_SETTLE_MS) return;
@@ -13044,7 +13049,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         ? Promise.race([Promise.all([document.fonts.load(ATLAS_CARD_TITLE_FONT), document.fonts.load(ATLAS_CARD_NAME_FONT)]).catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
         : Promise.resolve();
       (window.__atlasLiveRelease || Promise.resolve(null)).then((live) => {
-        if (live && live !== ATLAS_RELEASE) {
+        if (live && atlasReleaseNewer(live)) {
           let tried = null;
           try { tried = sessionStorage.getItem('atlas-reload-for'); } catch (e) {}
           if (tried !== live) { // once per release: a host serving a stale page cannot loop this
@@ -23243,26 +23248,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=972"></script>
-<script src="assets/note-aids.js?v=972" defer></script>
-<script src="assets/place-list.js?v=972" defer></script>
-<script src="assets/chat-share.js?v=972" defer></script>
-<script src="assets/note-files.js?v=972" defer></script>
-<script src="assets/funding-views.js?v=972"></script>
-<script src="assets/years.js?v=972"></script>
-<script src="assets/layers.js?v=972"></script>
-<script src="assets/critique-gallery-data.js?v=972"></script>
-<script src="assets/critique-captions.js?v=972"></script>
-<script src="assets/critique-gallery.js?v=972"></script>
-<script src="assets/hq-detail.js?v=972"></script>
-<script src="assets/influence-mode.js?v=972"></script>
-<script src="assets/bubbles.js?v=972" defer></script>
-<script src="assets/phone-maps.js?v=972"></script>
-<script src="assets/desktop-maps.js?v=972"></script>
-<script src="assets/chat-resize.js?v=972"></script>
-<script src="assets/frame-refusers.js?v=972"></script>
-<script src="assets/link-pane.js?v=972"></script>
-<script src="assets/tab-suggest.js?v=972"></script>
-<script src="assets/permalinks.js?v=972"></script>
+<script src="assets/typeset.js?v=973"></script>
+<script src="assets/note-aids.js?v=973" defer></script>
+<script src="assets/place-list.js?v=973" defer></script>
+<script src="assets/chat-share.js?v=973" defer></script>
+<script src="assets/note-files.js?v=973" defer></script>
+<script src="assets/funding-views.js?v=973"></script>
+<script src="assets/years.js?v=973"></script>
+<script src="assets/layers.js?v=973"></script>
+<script src="assets/critique-gallery-data.js?v=973"></script>
+<script src="assets/critique-captions.js?v=973"></script>
+<script src="assets/critique-gallery.js?v=973"></script>
+<script src="assets/hq-detail.js?v=973"></script>
+<script src="assets/influence-mode.js?v=973"></script>
+<script src="assets/bubbles.js?v=973" defer></script>
+<script src="assets/phone-maps.js?v=973"></script>
+<script src="assets/desktop-maps.js?v=973"></script>
+<script src="assets/chat-resize.js?v=973"></script>
+<script src="assets/frame-refusers.js?v=973"></script>
+<script src="assets/link-pane.js?v=973"></script>
+<script src="assets/tab-suggest.js?v=973"></script>
+<script src="assets/permalinks.js?v=973"></script>
 </body>
 </html>
