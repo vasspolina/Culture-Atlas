@@ -651,7 +651,7 @@
     const cx = W / 2, f2 = n => n.toFixed(1);
     const sc = Math.min(W / 1280, H / 860) * (W < 600 ? 1.5 : 1);  // stone size scale
     const nw = Math.min(W * .075, H * .12), sw = Math.min(W * .34, H * .78);
-    const stones = [], chains = [];
+    const stones = [];
     const add = (x, y, size, kind, rot, ang) => stones.push({ x, y, s: size * Math.max(.6, sc), kind: kind || '', rot: rot || 0, ang });
     // choker: two rows on a shallow curve round the neck
     const yc = H * .13, sag = H * .035, cw = nw * 1.35;
@@ -659,7 +659,6 @@
     for (let row = 0; row < 2; row++) {
       const pts = [];
       for (let k = 0; k < nt; k++) { const u = k / (nt - 1), x = cx - cw + 2 * cw * u, y = yc + row * 17 * Math.max(.6, sc) + sag * (1 - (2 * u - 1) ** 2); pts.push([x, y]); add(x, y, row ? 11 : 16, row ? '' : 'tile'); }
-      chains.push(pts);
     }
     // swags: three rows, each wider and lower, a drop under every swag of the lower two rows
     const yl = yc + 34 * Math.max(.6, sc) + sag, dep = H * .075;
@@ -668,7 +667,6 @@
       for (let k = 0; k < n; k++) {
         const xa = cx - hw + 2 * hw * k / n, xb = cx - hw + 2 * hw * (k + 1) / n, m = Math.max(4, Math.round((xb - xa) / (11 * Math.max(.6, sc)))), pts = [];
         for (let j = 0; j <= m; j++) { const u = j / m, x = xa + (xb - xa) * u, y = y0 + dep * Math.sin(Math.PI * u); pts.push([x, y]); if (j < m || k === n - 1) add(x, y, 10); }
-        chains.push(pts);
         if (row) add((xa + xb) / 2, y0 + dep + 15 * Math.max(.6, sc), 15, 'drop');
       }
     }
@@ -699,16 +697,14 @@
         }
         if (Math.abs(p[0] - cx) > step * .8) add(p[0], p[1], 12, '', 0, ang);
       }
-      chains.push(pts);
       add(cx, yb, j === 2 ? 20 : 16, 'big');
     });
     // the flower pendant
     const rF = 31 * Math.max(.6, sc), pyc = bottoms[2] + rF * 1.6;
-    chains.push([[cx, bottoms[2]], [cx, pyc]]);
     for (let k = 0; k < 12; k++) { const a = k * 30 * Math.PI / 180; add(cx + rF * Math.sin(a), pyc - rF * Math.cos(a), 15, 'drop', k * 30); }
     add(cx, pyc, 36, "drop");
-    let html = `<svg class="n-art" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">` +
-      chains.map(pts => `<polyline points="${pts.map(p => f2(p[0]) + ',' + f2(p[1])).join(' ')}"/>`).join('') + `</svg>`;
+    // No chain between the stones (user, 1 Dec 2026: "delete the rope"): the glyphs alone make the necklace.
+    let html = "";
     stones.forEach((st, i) => {
       const b = shuffled[i % shuffled.length];
       const gl = glyphSvg(b[0]);
