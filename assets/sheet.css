@@ -3083,7 +3083,8 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x):not(#sh-y):not(#sh-z){white-space:nowrap!important;max-width:none!important;text-wrap:nowrap!important;font-size:min(39.2px,6.05cqi)!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-narration:not(#sh-x){max-width:34em!important;margin:0 0 1.1em!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-line:not(#sh-x){margin:0!important;text-wrap:pretty!important}
-  :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}
+  /* As long as the Share information button below (user, 1 Dec 2026: "make search line same length as share information button"). */
+  :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:none!important}
   :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts):not(#sh-x) .starter-prompt{margin:0 0 .5em!important;line-height:1.25!important;text-wrap:pretty!important;max-width:34em!important}
 }
 /* Pixel alerts in the dark: the dark hover above fills the button; the glyph swaps its own colours instead. */
