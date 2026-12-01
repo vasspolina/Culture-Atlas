@@ -13,6 +13,7 @@ const lift = (name, re) => {
 };
 const src = [
   lift('GOSSIP_STATUS_LINE', /const GOSSIP_STATUS_LINE = \{[\s\S]*?\n    \};\n/),
+  lift('gossipHeadlineProse', /const gossipHeadlineProse = .*\n/),
   lift('gossipStatusLine', /const gossipStatusLine = .*\n/),
   lift('KIND_CHIP', /const KIND_CHIP = \{[\s\S]*?\n    \};\n/),
   lift('GOSSIP_KIND_ASK', /const GOSSIP_KIND_ASK = \[[\s\S]*?\n    \];\n/),

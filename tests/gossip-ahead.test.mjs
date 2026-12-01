@@ -16,6 +16,7 @@ const lift = (name, re) => {
 const src = [
   lift('gossipItems', /function gossipItems\(inst, fresh\) \{[\s\S]*?\n    \}\n/),
   lift('GOSSIP_STATUS_LINE', /const GOSSIP_STATUS_LINE = \{[\s\S]*?\};\n/),
+  lift('gossipHeadlineProse', /const gossipHeadlineProse = .*\n/),
   lift('GOSSIP_MONEY', /const GOSSIP_MONEY = .*\n/),
   lift('gossipAheadLines', /function gossipAheadLines\(inst\) \{[\s\S]*?\n    \}\n/),
 ].join('\n');
@@ -41,7 +42,7 @@ test('the watch line leads when it is gossip, then the two newest items about th
   ]));
   assert.equal(lines.length, 3);
   assert.equal(lines[0], 'A trustee keeps his seat after the Epstein payments were questioned.');
-  assert.equal(lines[1], 'Protesters name five trustees over arms investments. Reported by The Art Newspaper, 2026-05-01. Nobody has confirmed it.');
+  assert.equal(lines[1], 'Protesters name five trustees over arms investments. Reported by The Art Newspaper, 2026-05-01. It is still unconfirmed.');
   assert.equal(lines[2], 'A donor asks for her gift back. Reported by The Art Newspaper, 2025-11-01. It has been denied.');
 });
 

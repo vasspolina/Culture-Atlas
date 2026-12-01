@@ -23,6 +23,7 @@ const src = [
   lift('GOSSIP_NEWEST', /const GOSSIP_NEWEST = .*\n/),
   lift('pickGossip', /function pickGossip\(pool, avoidInst, scope, peek\) \{[\s\S]*?\n    \}\n/),
   lift('gossipIn', /const gossipIn = .*\n/),
+  lift('gossipThe', /const gossipThe = .*\n/),
   lift('gossipLead', /function gossipLead\(main\) \{[\s\S]*?\n    \}\n/),
 ].join('\n');
 const raw = JSON.parse(readFileSync(new URL('../institutions.json', import.meta.url)));
@@ -51,20 +52,20 @@ test('an open space is told its own stories first, then its city', () => {
     const pick = pickGossip(pool, null, scope);
     assert.equal(pick.inst, own.inst);
     assert.equal(pick.wide, false);
-    assert.equal(gossipLead(pick), `At ${own.inst.name}`);
+    assert.ok(/^At (the )?/.test(gossipLead(pick)) && gossipLead(pick).endsWith(own.inst.name));
   }
   const next = pickGossip(pool, null, scope);
   assert.notEqual(next.inst, own.inst);
   assert.ok(same(next.inst.city, own.inst.city));
   assert.equal(next.wide, true);
-  assert.ok(gossipLead(next).startsWith(`Elsewhere in ${next.inst.city}, at ${next.inst.name}`));
+  assert.ok(gossipLead(next).startsWith(`Elsewhere in ${next.inst.city}, at `) && gossipLead(next).includes(next.inst.name));
 });
 test('a city in view is told that city, a country that country', () => {
   ctx.gossipShown.clear();
   const city = pickGossip(pool, null, { inst: null, city: own.inst.city, country: own.inst.country, at: own.inst });
   assert.ok(same(city.inst.city, own.inst.city));
   assert.equal(city.wide, false);
-  assert.equal(gossipLead(city), `At ${city.inst.name}`);
+  assert.ok(/^At (the )?/.test(gossipLead(city)) && gossipLead(city).endsWith(city.inst.name));
   const country = pickGossip(pool, null, { inst: null, city: '', country: own.inst.country, at: null });
   assert.ok(same(country.inst.country, own.inst.country));
   assert.equal(country.level, 'country');
