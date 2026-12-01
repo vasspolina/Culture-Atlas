@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/sheet.css?v=963">
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-  <script>(function(){var c=(/[?&]cover=([1-4])/.exec(location.search)||[])[1]||String(1+Math.floor(Math.random()*4));document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
+  <script>(function(){var c=(/[?&]cover=([12])/.exec(location.search)||[])[1]||String(1+Math.floor(Math.random()*2));document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
   <style>
     /* The front page, opened from the name in the atlas's header (user, 30 Nov 2026). The opening: three artists'
        images from the Images page on a grey band, a different three each day, with "Leaving it" and "on the table"
@@ -135,52 +135,13 @@
         main#main > div.welcome .words{height:150vw!important}
         main#main > div.welcome :is(.words,.splash) .wl{font-size:6.6vw!important}
       }
-      /* Four covers (user, 1 Dec 2026: "make a third option for cover"), one at random on each load ("yes, random"), or fixed with ?cover=1 to 4
-         and the small switch at the band's foot. 1: "Leaving it" and "on the table" large and askew (30 Nov 2026).
-         2: the opening notice above. 3: the day's spaces as the beads of a necklace, their names radiating outward. */
-      main#main > div.welcome .words .card,main#main > div.welcome .u{display:none!important}
-      :root[data-cover="1"] main#main > div.welcome .words .wl,:root[data-cover="3"] main#main > div.welcome .words,
-      :root[data-cover="3"] main#main > div.welcome .collage{display:none!important}
-      :root[data-cover="1"] main#main > div.welcome .words .card{display:block!important;position:absolute!important;left:50%!important;top:50%!important;
-        width:clamp(320px,64vw,900px)!important;aspect-ratio:1.42!important;container-type:inline-size!important;transform:translate(-50%,-50%) rotate(-27deg)!important}
-      :root[data-cover="1"][data-theme="dark"] main#main > div.welcome .words{mix-blend-mode:difference!important}
-      :root[data-theme="dark"] main#main > div.welcome .words .cw{color:#fff!important}
-      main#main > div.welcome .words .cw{position:absolute!important;display:block!important;white-space:nowrap!important;line-height:1!important;color:#111!important;
-        font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;font-weight:700!important;letter-spacing:-.02em!important;font-size:11.5cqw!important}
-      main#main > div.welcome .words .cw-v{left:13cqw!important;top:0!important;writing-mode:vertical-rl!important}
-      main#main > div.welcome .words .cw-h{left:46cqw!important;top:31%!important}
-      main#main > div.welcome .words .cw-h span{font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
-      @media (max-width:600px){:root[data-cover="1"] main#main > div.welcome .words .card{width:90vw!important}
-        html:root[data-cover="3"] main#main > div.welcome .u{height:150vw!important}}
-      :root[data-cover="3"] main#main > div.welcome .u{display:block!important;position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
-        top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;overflow:hidden!important;margin:0!important;padding:0!important;list-style:none!important}
-      main#main > div.welcome .u li{position:absolute!important;margin:0!important;padding:0!important;text-indent:0!important;width:0!important;height:0!important}
-      main#main > div.welcome .u li::marker{content:none}
-      main#main > div.welcome .u{--ip-gold:#b0832a}
-      :root[data-theme="dark"] main#main > div.welcome .u{--ip-gold:#d6ab52}
-      main#main > div.welcome .u .dot{position:absolute!important;left:-5px!important;top:-5px!important;width:10px!important;height:10px!important;border-radius:50%!important;
-        background:radial-gradient(circle at 50% 50%,var(--sh-ink) 0 28%,var(--ip-gold) 31%)!important;box-sizing:border-box!important;z-index:1!important}
-      main#main > div.welcome .u .dot.hub{left:-9px!important;top:-9px!important;width:18px!important;height:18px!important}
-      main#main > div.welcome .u .dot:hover,main#main > div.welcome .u .dot:focus-visible{transform:scale(1.5)!important;outline:none!important}
-      main#main > div.welcome .u .u-chain{left:0!important;top:0!important}
-      main#main > div.welcome .u .u-chain svg{position:absolute!important;left:0!important;top:0!important;overflow:visible!important}
-      main#main > div.welcome .u .u-chain :is(polyline,line){fill:none!important;stroke:var(--ip-gold)!important;stroke-width:1.3!important;stroke-linejoin:round!important}
-      main#main > div.welcome .u .dot.none{background:var(--ip-table)!important;border:2px solid var(--ip-gold)!important}
-      main#main > div.welcome .u a,main#main > div.welcome .u .note{position:absolute!important;left:0!important;top:0!important;display:block!important;white-space:nowrap!important;
-        overflow:hidden!important;text-overflow:ellipsis!important;font-family:"Atlas Serif","Times New Roman",Times,serif!important;font-size:var(--u-fs,10px)!important;
-        line-height:1.2!important;letter-spacing:0!important;transform-origin:0 50%!important;color:var(--sh-ink)!important}
-      main#main > div.welcome .u a:hover{color:var(--sh-hover)!important}
-      main#main > div.welcome .u a::before{content:none!important}
-      main#main > div.welcome .u .flip{transform-origin:100% 50%!important;text-align:right!important}
-      main#main > div.welcome .u .note{font-style:italic!important;color:var(--sh-brown,#8a6a3a)!important;font-size:calc(var(--u-fs,10px) * .9)!important}
-      main#main > div.welcome .u .u-title,main#main > div.welcome .u .u-key{position:absolute!important;width:auto!important;height:auto!important}
-      main#main > div.welcome .u .u-title{transform:translate(-50%,-50%)!important;text-align:center!important;font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;
-        font-weight:700!important;line-height:1.02!important;color:var(--sh-ink)!important;white-space:nowrap!important}
-      main#main > div.welcome .u .u-title small{display:block!important;font-family:"Atlas Serif","Times New Roman",Times,serif!important;font-weight:400!important;font-style:italic!important;
-        font-size:.42em!important;margin-top:.5em!important}
-      main#main > div.welcome .u .u-key{font-family:"Atlas Serif","Times New Roman",Times,serif!important;font-size:var(--u-fs,10px)!important;line-height:1.5!important;color:var(--sh-ink)!important;white-space:nowrap!important}
-      main#main > div.welcome .u .u-key i{display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important;background:radial-gradient(circle,var(--sh-ink) 0 28%,var(--ip-gold) 31%)!important;margin-right:.5em!important}
-      main#main > div.welcome .u .u-key i.none{background:transparent!important;border:2px solid var(--ip-gold)!important;box-sizing:border-box!important}
+      /* Two covers (user, 1 Dec 2026: "keep this and this one and change them on load"), one at random on each load, or
+         fixed with ?cover=1 or 2 and the switch at the band's foot. 1: the opening notice over the artists' pictures.
+         2: the day's spaces as a necklace of pixel glyphs, on the page's own ground (user: "delete grey background"). */
+      :root[data-cover="2"] main#main > div.welcome::before{background:none!important}
+      /* The necklace larger than the window (user, 1 Dec 2026: "make it bigger, user can scroll down a bit"): the band is a
+         little taller than the screen and the stones and names grow with it. */
+      :root[data-cover="2"]{--ip-band:clamp(640px,128svh,1500px)}
       /* While the page loads, the welcome notice small over the pictures (user, 1 Dec 2026: "put this small above
          picture when loading", "yes, while loading"): white letters with a difference blend, so they invert whatever
          lies under them. The cover's own title waits under it and both cross-fade once the pictures are in. */
@@ -190,30 +151,28 @@
       main#main > div.welcome .splash .wl{font-size:clamp(14px,2.1vw,24px)!important;color:#fff!important}
       main#main > div.welcome .splash .ch.on-dark{color:#fff!important}
       :root.ip-loading main#main > div.welcome .splash{opacity:1!important}
-      main#main > div.welcome .words,main#main > div.welcome .u{transition:opacity .5s ease!important}
-      :root.ip-loading main#main > div.welcome .words,:root.ip-loading main#main > div.welcome .u{opacity:0!important}
+      main#main > div.welcome .words,main#main > div.welcome .n{transition:opacity .5s ease!important}
+      :root.ip-loading main#main > div.welcome .words,:root.ip-loading main#main > div.welcome .n{opacity:0!important}
       @media (max-width:600px){main#main > div.welcome .splash{height:150vw!important}}
-      @media (prefers-reduced-motion:reduce){main#main > div.welcome .splash,main#main > div.welcome .words,main#main > div.welcome .u{transition:none!important}}
+      @media (prefers-reduced-motion:reduce){main#main > div.welcome .splash,main#main > div.welcome .words,main#main > div.welcome .n{transition:none!important}}
       /* Glyph beads: grade colours as on the map (index.html GRADE_INK), light ground and dark ground. */
       main#main > div.welcome{--g0:#6b6b6b;--g1:#007a80;--g2:#0000ff;--g3:#6e6a00;--g4:#8a322e;--g5:#b000b0}
       :root[data-theme="dark"] main#main > div.welcome{--g0:#a3a3a3;--g1:#b8fbff;--g2:#9466ff;--g3:#ffff3c;--g4:#ff3b1f;--g5:#ff5eff}
       main#main > div.welcome .g0{--gc:var(--g0)}main#main > div.welcome .g1{--gc:var(--g1)}main#main > div.welcome .g2{--gc:var(--g2)}
       main#main > div.welcome .g3{--gc:var(--g3)}main#main > div.welcome .g4{--gc:var(--g4)}main#main > div.welcome .g5{--gc:var(--g5)}
-      main#main > div.welcome :is(.u .dot.px,.n .st) svg{display:block!important;width:100%!important;height:100%!important;fill:var(--gc,currentColor)!important}
-      main#main > div.welcome .u .dot.px{background:none!important;border:0!important;left:-6px!important;top:-6px!important;width:12px!important;height:12px!important}
-      main#main > div.welcome .u .dot.px.hub{left:-10px!important;top:-10px!important;width:20px!important;height:20px!important}
+      main#main > div.welcome .n .st svg{display:block!important;width:100%!important;height:100%!important;fill:var(--gc,currentColor)!important}
       /* Cover 4: the black bust, gold chain, glyph stones on small gold settings. */
       main#main > div.welcome .n{display:none!important}
-      :root[data-cover="4"] main#main > div.welcome .words,:root[data-cover="4"] main#main > div.welcome .collage,:root[data-cover="4"] main#main > div.welcome .n .n-title{display:none!important}
+      :root[data-cover="2"] main#main > div.welcome .words,:root[data-cover="2"] main#main > div.welcome .collage,:root[data-cover="2"] main#main > div.welcome .n .n-title{display:none!important}
       /* No title over the necklace (user, 1 Dec 2026: "add it on top of this", then "actually delete this top text"). */
-      :root[data-cover="4"] main#main > div.welcome .n{display:block!important;position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
+      :root[data-cover="2"] main#main > div.welcome .n{display:block!important;position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
         top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;overflow:hidden!important;--gold:#c99a3b}
-      @media (max-width:600px){html:root[data-cover="4"] main#main > div.welcome .n{height:150vw!important}}
+      @media (max-width:600px){html:root[data-cover="2"] main#main > div.welcome :is(.n,h1.tilt){height:190vw!important}}
       main#main > div.welcome .n .n-art{position:absolute!important;left:0!important;top:0!important}
       main#main > div.welcome .n .nl-at{position:absolute!important;width:0!important;height:0!important}
       main#main > div.welcome .n a.nl{position:absolute!important;left:0!important;top:0!important;display:block!important;white-space:nowrap!important;overflow:hidden!important;
         text-overflow:ellipsis!important;transform-origin:0 50%!important;font-family:"Atlas Serif","Times New Roman",Times,serif!important;
-        font-size:clamp(7.5px,.78vw,10px)!important;line-height:1.2!important;color:var(--sh-ink)!important;letter-spacing:0!important}
+        font-size:clamp(8px,.95vw,13px)!important;line-height:1.2!important;color:var(--sh-ink)!important;letter-spacing:0!important}
       main#main > div.welcome .n a.nl.flip{transform-origin:100% 50%!important;text-align:right!important}
       main#main > div.welcome .n a.nl::before{content:none!important}
       main#main > div.welcome .n a.nl:hover{color:var(--sh-hover)!important}
@@ -283,11 +242,10 @@
   <div class="welcome">
     <h1 class="tilt" aria-label="Welcome to Leaving it on the table"></h1>
     <div class="collage" role="group" aria-label="Artists’ images"></div>
-    <div class="words" aria-hidden="true"><span class="card"><span class="cw cw-v">on the table</span><span class="cw cw-h"><span>Leaving it</span></span></span><div class="wl"></div></div>
+    <div class="words" aria-hidden="true"><div class="wl"></div></div>
     <div class="splash" aria-hidden="true"></div>
-    <ul class="u" aria-label="Today’s spaces"></ul>
     <div class="n" role="group" aria-label="Spaces as a necklace"></div>
-    <p class="covers" aria-label="Cover"><a href="?cover=1">1</a><a href="?cover=2">2</a><a href="?cover=3">3</a><a href="?cover=4">4</a></p>
+    <p class="covers" aria-label="Cover"><a href="?cover=1">1</a><a href="?cover=2">2</a></p>
   </div>
 
   <div class="page">
@@ -434,10 +392,10 @@
     setTimeout(() => document.documentElement.classList.remove('ip-loading'), Math.max(0, 1200 - (Date.now() - t0)));
   };
   setTimeout(finish, 5000);
-  if (/^[34]$/.test(document.documentElement.getAttribute('data-cover'))) finish();
+  if (document.documentElement.getAttribute('data-cover') === '2') finish();
   window.addEventListener('load', () => {
-    // Cover 3 shows no pictures, so it waits for none.
-    const imgs = /^[34]$/.test(document.documentElement.getAttribute('data-cover')) ? [] : [...document.querySelectorAll('.welcome .collage img')];
+    // The necklace shows no pictures, so it waits for none.
+    const imgs = document.documentElement.getAttribute('data-cover') === '2' ? [] : [...document.querySelectorAll('.welcome .collage img')];
     Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(finish);
   });
   const later = () => { clearTimeout(t); t = setTimeout(tone, 60); };
@@ -493,11 +451,6 @@
   const cov = document.documentElement.getAttribute('data-cover');
   document.querySelectorAll('.covers a').forEach(a => a.setAttribute('aria-current', String(a.textContent === cov)));
 
-  // Cover 3: the day's spaces as a necklace (user, 1 Dec 2026, after a specimen chart and then a gold necklace on a
-  // bust: "make this into links and like this necklace"). Two strands of beads hang from the neck, swing out and meet
-  // at a pendant, a fan of beads with five tassels. Every bead is a link to a space on the map; the strand beads carry
-  // the space's name pointing outward, alphabetical from the left shoulder round to the right. A solid bead is a
-  // space whose record has a flag, a ring one with none; some flags are written inside the strands in brown.
   // The map's pixel glyphs (index.html, atlasPixelGlyph; user, 1 Dec 2026: "now add these instead of dots"): each space
   // is a 5 by 5 sprite, mirrored, seeded from its name, inside its tier's outline (round clean, square flagged, peak
   // unverified) and in its grade's colour, so a bead here is the same figure as the space's mark on the map.
@@ -552,100 +505,7 @@
     return { svg: `<svg viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="${d}"/></svg>`, grade: b[3] || 0, tier: b[2] };
   }
 
-  const U = document.querySelector('.welcome .u');
-  function drawU() {
-    if (!U || cov !== '3') return;
-    const W = U.clientWidth, H = U.clientHeight;
-    if (!W || !H) return;
-    const fs = W < 600 ? 7.5 : W < 1000 ? 9 : 10, step = fs * 1.5;
-    const cx = W / 2, yTop = H * .1, yP = H * (W < 600 ? .56 : .52);
-    const nw = Math.min(W * .075, 110), sp = Math.min(W * .13, H * .3);
-    const Hc = yP - yTop;
-    // left strand as a cubic curve: neck -> out over the shoulder -> in to the pendant
-    const B = [[cx - nw, yTop], [cx - nw - sp, yTop + Hc * .5], [cx - sp * .3, yP - Hc * .06], [cx, yP]];
-    const bz = t => { const u = 1 - t; const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-      return [k.reduce((a, c, j) => a + c * B[j][0], 0), k.reduce((a, c, j) => a + c * B[j][1], 0)]; };
-    const samp = []; let len = 0, prev = bz(0);
-    for (let j = 0; j <= 600; j++) { const q = bz(j / 600); len += Math.hypot(q[0] - prev[0], q[1] - prev[1]); samp.push({ q, len }); prev = q; }
-    const rf = Math.min(W * .07, H * .12, 84);           // pendant fan radius
-    const strand = [];
-    for (let d = step * .5, j = 0; d < len - rf * 1.25; d += step) {
-      while (j < samp.length - 2 && samp[j].len < d) j++;
-      const a = samp[Math.max(0, j - 1)].q, b = samp[j + 1].q;
-      const tx = b[0] - a[0], ty = b[1] - a[1], m = Math.hypot(tx, ty) || 1;
-      strand.push({ x: samp[j].q[0], y: samp[j].q[1], nx: -ty / m, ny: tx / m });
-    }
-    const pts = [];
-    strand.forEach(p => pts.push({ x: p.x, y: p.y, a: Math.atan2(p.ny, p.nx) * 180 / Math.PI, side: 'l' }));
-    strand.slice().reverse().forEach(p => pts.push({ x: 2 * cx - p.x, y: p.y, a: Math.atan2(p.ny, -p.nx) * 180 / Math.PI, side: 'r' }));
-    // pendant: a hub bead, a fan of beads below it, and five tassels
-    const pend = [{ x: cx, y: yP, hub: true }];
-    const fy = yP + rf * .15;
-    for (let k = 0; k <= 8; k++) { const al = (15 + k * 150 / 8) * Math.PI / 180; pend.push({ x: cx + rf * Math.cos(al), y: fy + rf * Math.sin(al), a: k === 0 ? 0 : k === 8 ? 180 : undefined }); }
-    const tas = [];
-    for (let s = -2; s <= 2; s++) {
-      const top = pend[1 + 4 + 2 * s], n = 5 - Math.abs(s);   // each tassel hangs from every other fan bead
-      const x0 = top.x, y0 = top.y + step * 1.05;
-      const col = [top];
-      // Names on the pendant too (user, 1 Dec 2026: "add text to these as well"), only where they run clear: every bead of
-      // the two outer tassels points outward, and each inner tassel's last bead points down.
-      for (let k = 0; k < n; k++) col.push({ x: x0, y: y0 + k * step * 1.05,
-        a: Math.abs(s) === 2 ? (s < 0 ? 0 : 180) : k === n - 1 ? 90 - s * 16 : undefined });
-      tas.push(col); col.slice(1).forEach(b => pend.push(b));
-    }
-    const need = pts.length + pend.length;
-    const seen = new Set(), rows = [];
-    for (let k = 0; rows.length < need && k < need * 6; k++) {
-      const r = pick(D.featured, 500 + k);
-      if (!seen.has(r.name)) { seen.add(r.name); rows.push(r); }
-    }
-    const named = rows.slice(0, pts.length).sort((a, b) => a.name.localeCompare(b.name, 'en'));
-    const rest = rows.slice(pts.length);
-    const f2 = n => n.toFixed(1);
-    // No chain between the beads (user, 1 Dec 2026: "delete the rope").
-    const room = (p, left) => left ? p.x - 12 : W - p.x - 12;
-    let html = '';
-    const bead = (r, extra) => { const gl = glyphSvg(r.name);
-      return `<a class="dot px g${gl.grade}${extra || ''}" href="${onMap(r.name)}" aria-label="${esc(r.name)}" title="${esc(r.name + ', ' + r.place)}">${gl.svg}</a>`; };
-    pts.forEach((p, i) => {
-      const r = named[i]; if (!r) return;
-      const left = Math.cos(p.a * Math.PI / 180) < -.01;
-      const rot = left ? p.a - 180 : p.a;
-      const max = Math.max(40, Math.min(room(p, left) / Math.max(.35, Math.abs(Math.cos(rot * Math.PI / 180))), W * .4));
-      const tf = left ? `translate(-100%,-50%) rotate(${rot.toFixed(1)}deg) translateX(-9px)` : `translateY(-50%) rotate(${rot.toFixed(1)}deg) translateX(9px)`;
-      const label = `${r.name}, ${r.place}`;
-      let note = '';
-      if (W >= 600 && r.flags.length && i % 3 === 0 && p.y < yP - rf) {
-        const nl = !left, ntf = nl ? `translate(-100%,-50%) rotate(${rot.toFixed(1)}deg) translateX(-12px)` : `translateY(-50%) rotate(${rot.toFixed(1)}deg) translateX(12px)`;
-        note = `<span class="note${nl ? ' flip' : ''}" style="transform:${ntf};max-width:${(nw * 1.1).toFixed(0)}px" aria-hidden="true">${esc(r.flags.join(', '))}</span>`;
-      }
-      html += `<li style="left:${f2(p.x)}px;top:${f2(p.y)}px">${bead(r, ' tabout')}` +
-        `<a class="${left ? 'flip' : ''}" href="${onMap(r.name)}" style="transform:${tf};max-width:${max.toFixed(0)}px" title="${esc(label)}">${esc(label)}</a>${note}</li>`;
-    });
-    pend.forEach((b, i) => {
-      const r = rest[i]; if (!r) return;
-      let lab = '';
-      if (b.a !== undefined) {
-        const left = Math.cos(b.a * Math.PI / 180) < -.01, rot = left ? b.a - 180 : b.a;
-        const down = Math.abs(Math.sin(b.a * Math.PI / 180)) > .5;
-        const max = down ? Math.max(50, (H - b.y - 8) / Math.max(.3, Math.abs(Math.sin(b.a * Math.PI / 180)))) : Math.max(50, room(b, left));
-        const tf = left ? `translate(-100%,-50%) rotate(${rot.toFixed(1)}deg) translateX(-9px)` : `translateY(-50%) rotate(${rot.toFixed(1)}deg) translateX(9px)`;
-        lab = `<a class="${left ? 'flip' : ''}" href="${onMap(r.name)}" tabindex="-1" style="transform:${tf};max-width:${Math.min(max, W * .3).toFixed(0)}px">${esc(r.name + ', ' + r.place)}</a>`;
-      }
-      html += `<li style="left:${f2(b.x)}px;top:${f2(b.y)}px">${bead(r, b.hub ? ' hub' : '')}${lab}</li>`;
-    });
-    const tsz = Math.max(13, Math.min(W * .028, 40));
-    html += `<li class="u-title" style="left:${cx}px;top:${(yTop + Hc * .42).toFixed(0)}px;font-size:${tsz.toFixed(0)}px" aria-hidden="true">Leaving it<br>on the table<small>Who funds the museum?</small></li>`;
-    html += `<li class="u-key" style="left:var(--sh-pad);bottom:calc(var(--sh-s-lh) * .6);top:auto">Each bead is the space’s mark on the map: round clean, square flagged, peaked unverified,<br>in its grade’s colour. ${rows.length} of ${fmt(D.stats.spaces)} spaces, a different set each day; every bead opens one</li>`;
-    U.style.setProperty('--u-fs', fs + 'px');
-    U.innerHTML = html;
-    U.querySelectorAll('a.tabout').forEach(a => a.tabIndex = -1);  // the name beside it is the keyboard stop
-  }
-  drawU();
-  let ut = 0;
-  window.addEventListener('resize', () => { clearTimeout(ut); ut = setTimeout(drawU, 80); });
-
-  // Cover 4: a bridal necklace (the black bust taken away, user, 1 Dec 2026: "delete the girl figure") (user, 1 Dec 2026, after a gold kundan set: "add also option like this
+  // Cover 2: a bridal necklace (the black bust taken away, user, 1 Dec 2026: "delete the girl figure") (user, 1 Dec 2026, after a gold kundan set: "add also option like this
   // one that will change on load"). A choker of square stones, three rows of scalloped swags with drops under it, a
   // medallion on each shoulder, three long strands joined at the centre by small medallions, and a flower pendant. Every
   // stone is a space, drawn bare as its pixel glyph (user: "literally these shapes in place of diamonds"), and opens it on the map; the spaces are drawn afresh on each load.
@@ -653,11 +513,11 @@
   const shuffled = (D.beads || []).slice();
   for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
   function drawN() {
-    if (!N || cov !== '4') return;
+    if (!N || cov !== '2') return;
     const W = N.clientWidth, H = N.clientHeight;
     if (!W || !H) return;
     const cx = W / 2, f2 = n => n.toFixed(1);
-    const sc = Math.min(W / 1280, H / 860) * (W < 600 ? 1.5 : 1);  // stone size scale
+    const sc = Math.min(W / 1280, H / 860) * (W < 600 ? 1.5 : 1.25);  // stone size scale
     const nw = Math.min(W * .075, H * .12), sw = Math.min(W * .34, H * .78);
     const stones = [];
     const add = (x, y, size, kind, rot, ang) => stones.push({ x, y, s: size * Math.max(.6, sc), kind: kind || '', rot: rot || 0, ang });
