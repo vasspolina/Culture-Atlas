@@ -8,7 +8,10 @@
     { key: 'education', label: 'education programme', ask: /\b(education|learning programmes?|schools? programmes?)\b/i, held: /\beducation/i },
     { key: 'shop', label: 'shop', ask: /\b(shop|store|gift shop)\b/i, held: /\b(shop|store)\b/i },
     { key: 'cafe', label: 'café', ask: /\b(caf[eé]|restaurant)\b/i, held: /\b(caf[eé]|restaurant)\b/i },
-    { key: 'garden', label: 'garden', ask: /\b(gardens?|sculpture park)\b/i, held: /\b(gardens?|sculpture park)\b/i }
+    { key: 'garden', label: 'garden', ask: /\b(gardens?|sculpture park)\b/i, held: /\b(gardens?|sculpture park)\b/i },
+    // The record's propaganda list is not one of the text fields, so "How is Museum für Deutsche Geschichte used for propaganda?"
+    // was answered "The Atlas holds no record on the used propaganda of ..." while the record held it (user, 30 Nov 2026).
+    { key: 'propaganda', label: 'propaganda', ask: /\bpropagand/i, held: /\bpropagand/i }
   ];
   var FIELDS = ['highlight', 'funding', 'watch', 'why_flagged', 'curatorial_focus', 'governance_details', 'architecture_status', 'description'];
 
@@ -38,7 +41,7 @@
     'is are was were be does do did has have had can could would should will it its it\'s this that these those there here please ' +
     'info information detail details record records overview summary story history describe explain know learn say says said ' +
     'museum museums space spaces gallery galleries institution institutions place venue foundation centre center kunsthalle ' +
-    'how where when why which any some their they them his her i you your my our we').split(' '));
+    'how where when why which any some their they them his her i you your my our we used use using').split(' '));
   var SYNONYMS = { symbol: 'symbol|logo|emblem|insignia|mascot', logo: 'symbol|logo|emblem|insignia', emblem: 'symbol|logo|emblem|insignia' };
   function stripNames(query, inst) {
     var q = String(query || '');
@@ -62,10 +65,19 @@
     return { key: 'free', label: words.join(' '), ask: new RegExp('\\b(' + stems.join('|') + ')', 'i'), held: new RegExp('\\b(' + stems.join('|') + ')', 'i') };
   }
 
+  // Each propaganda item of the record as one line: when, then what the sources say. It is kept whole, since its summary
+  // rarely says the word itself.
+  function propagandaLines(topic, inst) {
+    return (inst.propaganda || []).filter(function (p) { return p && p.summary; }).map(function (p) {
+      var when = p.kind === 'today' ? 'Used for propaganda now' + (p.period ? ' (' + p.period + ')' : '') : 'Used for propaganda' + (p.period ? ' from ' + p.period : ' in the past');
+      return { text: when + '. ' + String(p.summary).trim(), sources: p.sources || [] };
+    }).filter(function (l) { return topic.held.test(l.text); });
+  }
+
   // The sentences of the record that mention the sub-topic: all the model, or the record answer, may say about it.
   function heldSentences(topic, inst) {
     if (!topic || !inst) return [];
-    var out = [];
+    var out = propagandaLines(topic, inst).map(function (l) { return l.text; });
     FIELDS.forEach(function (f) {
       var v = inst[f];
       if (typeof v !== 'string') return;
@@ -81,17 +93,29 @@
     return '<sub_topic>\nThe visitor asked about the ' + topic.label + ' of ' + inst.name + ', not about the museum as a whole. Answer about the ' + topic.label + ' in the first sentence. ' +
       (held.length
         ? 'The record text that mentions it, and all you may say about it:\n' + held.map(function (s) { return '- ' + s; }).join('\n') + '\nDo not add funders, amounts, dates or claims that these lines do not hold, and do not fall back on the space\'s grade or general record.'
-        : 'The record text holds nothing on it. Say so in one sentence (the atlas has no record on the ' + topic.label + ' of ' + inst.name + '), then answer about the ' + topic.label + ' from your own knowledge, opening that part with the words "From general knowledge," and giving no figure, date or name you are not sure of (user, 9 Nov 2026: the model fills the gap). Do not give the space\'s grade, funding or general record in its place.') +
+        : 'The record text holds nothing on it. Say so in one sentence (' + noRecordText(topic, inst) + '), then answer about the ' + topic.label + ' from your own knowledge, opening that part with the words "From general knowledge," and giving no figure, date or name you are not sure of (user, 9 Nov 2026: the model fills the gap). Do not give the space\'s grade, funding or general record in its place.') +
       '\n</sub_topic>\n\n';
   }
 
-  // The no-model answer: plain text, or null when the question names no sub-topic.
+  // A free topic is the question's leftover words, not a noun phrase, so it is quoted rather than set into a sentence
+  // ("no record on the used propaganda of" read as a broken template).
+  function noRecordText(topic, inst) {
+    if (topic.key === 'propaganda') return 'The Atlas holds no record of ' + inst.name + ' being used for propaganda.';
+    return topic.key === 'free'
+      ? 'The Atlas record for ' + inst.name + ' does not mention \u201c' + topic.label + '\u201d.'
+      : 'The Atlas holds no record on the ' + topic.label + ' of ' + inst.name + '.';
+  }
+
+  // The no-model answer: plain text, or null when the question names no sub-topic. sources are the links of the propaganda
+  // items it quotes, shown ahead of the record's own.
   function subTopicRecordAnswer(topic, inst) {
     if (!topic || !inst) return null;
     var held = heldSentences(topic, inst);
+    var sources = [];
+    propagandaLines(topic, inst).forEach(function (l) { l.sources.forEach(function (u) { if (sources.indexOf(u) < 0) sources.push(u); }); });
     return held.length
-      ? { held: true, text: held.join(' ') }
-      : { held: false, text: 'The Atlas holds no record on the ' + topic.label + ' of ' + inst.name + '.' };
+      ? { held: true, text: held.join(' '), sources: sources }
+      : { held: false, text: noRecordText(topic, inst), sources: [] };
   }
 
   var api = { detectSubTopic: detectSubTopic, detectFreeTopic: detectFreeTopic, heldSentences: heldSentences, subTopicBlock: subTopicBlock, subTopicRecordAnswer: subTopicRecordAnswer };
