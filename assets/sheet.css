@@ -1342,6 +1342,16 @@ main#main :is(h2,h3):not(#sh-x):not(#sh-y) *{color:var(--sh-brown)!important}
 .gm-alert-mark:not(#sh-x):not(#sh-y) span{display:none!important}
 .gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible){background:var(--sh-mark)!important;border-color:#000!important;outline:0!important}
 .gm-alert-mark:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-outline)!important;outline-offset:2px!important}
+/* Pixel alerts (user, 1 Dec 2026: "design these circles as pixelated things ... can be always different"): the disc and its
+   ring give way to the button's own glyph (assets/phone-maps.js), black cells in a one-cell rim of --sh-mark, 28px on a 7 by 7
+   grid; no two alerts share a glyph. Hover and focus swap the two colours, as the disc did. */
+.gm-alert-mark:not(#sh-x):not(#sh-y):has(.gm-alert-px){left:-14px!important;top:-14px!important;width:28px!important;height:28px!important;min-height:28px!important;
+  border:0!important;border-radius:0!important;background:transparent!important}
+.gm-alert-mark .gm-alert-px{display:block;width:28px;height:28px}
+.gm-alert-mark .gm-alert-rim{fill:var(--sh-mark)}
+.gm-alert-mark .gm-alert-ink{fill:#000}
+.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-rim{fill:#000}
+.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-ink{fill:var(--sh-mark)}
 
 /* ---- the phone's filters and question box as on the desktop (user, 11 Nov 2026: "filters and chat need to match
    desctop version") ---- The filters are the desktop's paper pills with a 1px ink outline, the words in their colours,
@@ -3067,3 +3077,5 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:34em!important}
   :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts):not(#sh-x) .starter-prompt{margin:0 0 .5em!important;line-height:1.25!important;text-wrap:pretty!important;max-width:34em!important}
 }
+/* Pixel alerts in the dark: the dark hover above fills the button; the glyph swaps its own colours instead. */
+:root:root:root[data-theme="dark"] .gm-alert-mark:not(#dk1):not(#dk2):not(#dk3):not(#dk4):has(.gm-alert-px){background:transparent!important;border:0!important}

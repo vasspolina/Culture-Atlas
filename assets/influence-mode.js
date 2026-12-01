@@ -28,7 +28,7 @@
   function load() {
     if (DATA) return Promise.resolve(DATA);
     if (loading) return loading;
-    loading = fetch('assets/influence.json?v=35', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    loading = fetch('assets/influence.json?v=36', { cache: 'no-cache' }).then(r => r.json()).then(d => {
       DATA = d;
       d.funders.forEach(f => {
         BY_FUNDER.set(f.key, f);
@@ -44,7 +44,7 @@
     fetch('assets/moma-influence.json?v=8d', { cache: 'no-cache' }).then(r => r.json()).then(d => { STUDY = d; mergeStudy(); }).catch(() => {});
     // What art each funder's money goes to (tools/build_art_periods.py). Read beside the ledger; without it a record
     // simply goes without the row.
-    fetch('assets/art-periods.json?v=1', { cache: 'no-cache' }).then(r => r.json()).then(d => { ART = d; }).catch(() => {});
+    fetch('assets/art-periods.json?v=2', { cache: 'no-cache' }).then(r => r.json()).then(d => { ART = d; }).catch(() => {});
     return loading;
   }
 

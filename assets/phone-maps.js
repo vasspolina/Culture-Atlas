@@ -533,16 +533,19 @@
       // Unverified is not a filter (user, 15 Nov 2026: "delete images filter and unverified").
       // The five funding grades, A to F, in place of Clean and Flagged, as on the desktop (user, 19 Nov 2026): they drive
       // the grade filter the list of grades does (assets/layers.js atlasSetLetterGrade). data-grade is 1 to 5.
-      const GRADES = [[1, 'A'], [2, 'B'], [3, 'C'], [4, 'D'], [5, 'F']];
+      // One grade chip, grade A, named Untainted funding, in place of the five (user, 1 Dec 2026: "delete grades from filters,
+      // just add one for grade a and call it Untainted funding"; then of Grade F: "rename grade f filter as well", "Flagged").
+      // Each drives the same grade filter, set to 1 or 5.
+      const GRADES = [[1, 'Untainted funding', 'Show only spaces with untainted funding (grade A: amounts published, no flagged funder)'], [5, 'Flagged', 'Show only flagged spaces (grade F: two or more flagged funders, or one and a protest)']];
       const gradeChips = () => {
         if (typeof window.atlasSetLetterGrade !== 'function' || !row.querySelector('button')) return;
-        if (!row.querySelector('button[data-grade]')) GRADES.forEach(([n, l]) => {
+        if (!row.querySelector('button[data-grade]')) GRADES.forEach(([n, l, t]) => {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'gm-filter-chip sh-grade-chip sh-letter-chip';
           b.dataset.grade = String(n);
-          b.textContent = 'Grade ' + l;
-          b.title = `Show only grade ${l} spaces; press again to show every space`;
+          b.textContent = l;
+          b.title = `${t}; press again to show every space`;
           b.addEventListener('click', () => window.atlasSetLetterGrade(window.atlasLetterGrade() === n ? null : n));
           row.appendChild(b);
         });
@@ -1727,6 +1730,53 @@
       const marks = new Map();
       const viewport = $('globeViewport') || document.body;
       const canvas = $('globeCanvas');
+      // Pixel alerts (user, 1 Dec 2026: "design these circles as pixelated things ... can be always different"): each alert
+      // is its own mirrored 5 by 5 glyph in black, set in a one-cell outline of the mark colour, on a 7 by 7 grid. The glyph
+      // is drawn from a seed taken from the alert's space, so each alert keeps its own glyph and no two look alike. Only the
+      // alerts are pixelated; the spaces' dots stay dots (user, 1 Dec 2026: "i meant just for news alerts").
+      function pixelGlyph(name) {
+        let h = 2166136261;
+        for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+        const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        // One piece: every cell reaches every other through its sides, so the glyph reads as one figure and not as crumbs.
+        const onePiece = (g, n) => {
+          const start = g.flat().indexOf(true); if (start < 0) return false;
+          const seen = new Set([start]), todo = [start];
+          while (todo.length) {
+            const i = todo.pop(), r = Math.floor(i / 5), c = i % 5;
+            [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([rr, cc]) => {
+              const j = rr * 5 + cc;
+              if (rr >= 0 && rr < 5 && cc >= 0 && cc < 5 && g[rr][cc] && !seen.has(j)) { seen.add(j); todo.push(j); }
+            });
+          }
+          return seen.size === n;
+        };
+        let g = null;
+        for (let tries = 0; tries < 60; tries++) {
+          const t = [];
+          let n = 0;
+          for (let r = 0; r < 5; r++) {
+            const half = [rnd() < 0.62, rnd() < 0.62, rnd() < 0.62];
+            const row = [half[0], half[1], half[2], half[1], half[0]];
+            row.forEach(v => { if (v) n++; });
+            t.push(row);
+          }
+          if (n >= 14 && n <= 21 && onePiece(t, n)) { g = t; break; }
+        }
+        return g || [0, 1, 2, 3, 4].map(() => [true, true, true, true, true]);
+      }
+      function alertGlyph(k) {
+        const g = pixelGlyph('alert|' + k);
+        const on = (r, c) => r >= 1 && r <= 5 && c >= 1 && c <= 5 && g[r - 1][c - 1];
+        let ink = '', rim = '';
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+          if (on(r, c)) { ink += `M${c} ${r}h1v1h-1z`; continue; }
+          let near = false;
+          for (let dr = -1; dr <= 1 && !near; dr++) for (let dc = -1; dc <= 1; dc++) if (on(r + dr, c + dc)) { near = true; break; }
+          if (near) rim += `M${c} ${r}h1v1h-1z`;
+        }
+        return `<svg class="gm-alert-px" viewBox="0 0 7 7" width="28" height="28" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path class="gm-alert-rim" d="${rim}"/><path class="gm-alert-ink" d="${ink}"/></svg>`;
+      }
       function paintMarks(alerts) {
         const want = new Map();
         alerts.forEach((x) => { const k = x.inst.id || x.inst.name; if (!want.has(k) && typeof x.inst.lat === 'number') want.set(k, x); });
@@ -1737,7 +1787,7 @@
             el = document.createElement('button');
             el.type = 'button';
             el.className = 'gm-alert-mark';
-            el.innerHTML = '<span aria-hidden="true">!</span>';
+            el.innerHTML = '<span aria-hidden="true">!</span>' + alertGlyph(k);
             el.addEventListener('click', () => open(el.dataset.key));
             viewport.appendChild(el);
             marks.set(k, el);
