@@ -45,7 +45,7 @@ jobs:
       - name: Assemble the files the site loads at runtime
         run: |
           mkdir _site
-          cp index.html intro.html reports-admin.html studies.html moma-money-map.html artists-images.html sw.js manifest.json _site/
+          cp index.html intro.html reports-admin.html studies.html moma-money-map.html artists-images.html sw.js manifest.json robots.txt sitemap.xml _site/
           cp -r assets fonts _site/
           touch _site/.nojekyll
           # The custom domain. gh-pages is rebuilt from scratch on every deploy, so the CNAME file is written here
