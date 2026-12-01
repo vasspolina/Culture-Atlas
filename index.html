@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=989"></script>
+  <script src="assets/load-image-data.js?v=990"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=989">
-  <link rel="stylesheet" href="assets/sheet.css?v=989">
-  <script src="assets/config.js?v=989"></script>
-  <script src="assets/analytics.js?v=989"></script>
-  <script src="assets/subtopic.js?v=989"></script>
-  <script src="assets/names.js?v=989"></script>
-  <script src="assets/grounding.js?v=989"></script>
-  <script src="assets/repeats.js?v=989"></script>
-  <script src="assets/intro-narration.js?v=989"></script>
-  <script src="assets/first-search.js?v=989"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=990">
+  <link rel="stylesheet" href="assets/sheet.css?v=990">
+  <script src="assets/config.js?v=990"></script>
+  <script src="assets/analytics.js?v=990"></script>
+  <script src="assets/subtopic.js?v=990"></script>
+  <script src="assets/names.js?v=990"></script>
+  <script src="assets/grounding.js?v=990"></script>
+  <script src="assets/repeats.js?v=990"></script>
+  <script src="assets/intro-narration.js?v=990"></script>
+  <script src="assets/first-search.js?v=990"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=989"></script>
+  <script src="assets/load-image.js?v=990"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=989"></script>
-  <script src="assets/money-ids.js?v=989"></script>
+  <script src="assets/institutions.js?v=990"></script>
+  <script src="assets/money-ids.js?v=990"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7693,6 +7693,23 @@ return maplibregl$1;
 
 
 
+    // The colour of the filter on, mixed into the ground: a chip over the map in its Layers colour (Propaganda, Independent,
+    // Artist-run) or a funding grade chip in its grade's ink (Untainted funding, Flagged). 18% on the light ground, 30% on the
+    // dark, so street names and hairlines keep their contrast. Null when the filter on has no colour.
+    function streetFilterTint(ground, dark) {
+      let col = '';
+      const key = typeof window.atlasSpaceFilter === 'function' ? window.atlasSpaceFilter() : null;
+      if (key && typeof window.atlasLayerColor === 'function') col = window.atlasLayerColor(key);
+      const n = !col && typeof window.atlasLetterGrade === 'function' ? window.atlasLetterGrade() : null;
+      if (n && typeof GRADE_INK !== 'undefined') col = GRADE_INK[dark ? 'dark' : 'light'][n];
+      const rgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '').trim()); return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : null; };
+      const a = rgb(col), b = rgb(ground);
+      if (!a || !b) return null;
+      const t = dark ? 0.3 : 0.18;
+      return '#' + a.map((v, i) => Math.round(b[i] + (v - b[i]) * t).toString(16).padStart(2, '0')).join('');
+    }
+    document.addEventListener('atlas:filter', () => applyCityMapGossip());
+    document.addEventListener('atlas:letter-grade', () => applyCityMapGossip());
     // The street map follows gossip mode: the gossip beige ground (#cfcfba, the Gossip button's; lime #e2f86c until 11 Nov 2026) and black hairlines, instead of white ground and grey hairlines.
     function applyCityMapGossip() {
       const map = cityVectorMap;
@@ -7704,7 +7721,7 @@ return maplibregl$1;
       // THE SHEET: the sheet's paper and its grey rule (#787878), in both themes.
       // Gossip mode's ground is pink #ffeff1 on the light theme and navy #000050 on the dark (user, 18 Nov 2026: "make gossip
       // mode whole background on light this color", "and this for dark mode"; beige #cfcfba and green #1e4d2b until then).
-      const ground = isGossipModeActive ? (dark ? '#000050' : '#ffeff1') : dark ? '#151412' : '#ffffff';
+      let ground = isGossipModeActive ? (dark ? '#000050' : '#ffeff1') : dark ? '#151412' : '#ffffff';
       // Outside gossip mode the lines are 50% grey in both themes (user, 6 Nov 2026: near-black lines made the map busy). They are
       // decoration, not text: the place names keep full ink (`label`), as before.
       const line = isGossipModeActive ? (dark ? '#cfcfba' : '#000000') : '#787878';
@@ -7713,13 +7730,22 @@ return maplibregl$1;
       // Half as much again in contrast (user, 18 Nov 2026: "other names on map can have 50% more contrast"): 75% ink, #404040 on
       // the light ground and #c0c0c0 on the dark, where they were 50% grey (#808080) in both; the spaces' names keep full ink.
       const label = isGossipModeActive ? line : (dark ? '#c0c0c0' : '#404040');
+      // THE GROUND UNDER A FILTER (user, 1 Dec 2026: "delete dots when filter is on", then "add color coded background when
+      // filter is on"). With a filter on, the stipple goes and the ground, streets and squares take a light tint of the
+      // filter's colour (streetFilterTint); a filter with no colour of its own (the years) leaves the ground plain, without dots.
+      const filterOn = typeof window.atlasLayerKeep === 'function' && !!window.atlasLayerKeep();
+      const tint = filterOn ? streetFilterTint(ground, dark) : null;
+      if (tint) ground = tint;
       // The printed map close in: dots in the line colour on the ground, streets in the ground between edges in the line colour.
       posterImages(map, ground, line);
       layers.forEach(l => {
         if (l.id && l.id.indexOf('xray') === 0) return; // the building view keeps its own colours
         if (l.id && l.id.indexOf('poster_') === 0) {
           try {
-            if (l.id === 'poster_ground') map.setPaintProperty(l.id, 'background-pattern', 'poster-dots');
+            if (l.id === 'poster_ground') {
+              map.setPaintProperty(l.id, 'background-pattern', filterOn ? undefined : 'poster-dots');
+              map.setPaintProperty(l.id, 'background-color', ground);
+            }
             else if (l.id === 'poster_road_casing') map.setPaintProperty(l.id, 'line-color', line);
             else if (l.type === 'line') map.setPaintProperty(l.id, 'line-color', ground);
             else if (l.type === 'fill') map.setPaintProperty(l.id, 'fill-color', ground);
@@ -11070,14 +11096,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v989';
+    const ATLAS_RELEASE = 'culture-atlas-v990';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=989').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=990').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -23336,26 +23362,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=989"></script>
-<script src="assets/note-aids.js?v=989" defer></script>
-<script src="assets/place-list.js?v=989" defer></script>
-<script src="assets/chat-share.js?v=989" defer></script>
-<script src="assets/note-files.js?v=989" defer></script>
-<script src="assets/funding-views.js?v=989"></script>
-<script src="assets/years.js?v=989"></script>
-<script src="assets/layers.js?v=989"></script>
-<script src="assets/critique-gallery-data.js?v=989"></script>
-<script src="assets/critique-captions.js?v=989"></script>
-<script src="assets/critique-gallery.js?v=989"></script>
-<script src="assets/hq-detail.js?v=989"></script>
-<script src="assets/influence-mode.js?v=989"></script>
-<script src="assets/bubbles.js?v=989" defer></script>
-<script src="assets/phone-maps.js?v=989"></script>
-<script src="assets/desktop-maps.js?v=989"></script>
-<script src="assets/chat-resize.js?v=989"></script>
-<script src="assets/frame-refusers.js?v=989"></script>
-<script src="assets/link-pane.js?v=989"></script>
-<script src="assets/tab-suggest.js?v=989"></script>
-<script src="assets/permalinks.js?v=989"></script>
+<script src="assets/typeset.js?v=990"></script>
+<script src="assets/note-aids.js?v=990" defer></script>
+<script src="assets/place-list.js?v=990" defer></script>
+<script src="assets/chat-share.js?v=990" defer></script>
+<script src="assets/note-files.js?v=990" defer></script>
+<script src="assets/funding-views.js?v=990"></script>
+<script src="assets/years.js?v=990"></script>
+<script src="assets/layers.js?v=990"></script>
+<script src="assets/critique-gallery-data.js?v=990"></script>
+<script src="assets/critique-captions.js?v=990"></script>
+<script src="assets/critique-gallery.js?v=990"></script>
+<script src="assets/hq-detail.js?v=990"></script>
+<script src="assets/influence-mode.js?v=990"></script>
+<script src="assets/bubbles.js?v=990" defer></script>
+<script src="assets/phone-maps.js?v=990"></script>
+<script src="assets/desktop-maps.js?v=990"></script>
+<script src="assets/chat-resize.js?v=990"></script>
+<script src="assets/frame-refusers.js?v=990"></script>
+<script src="assets/link-pane.js?v=990"></script>
+<script src="assets/tab-suggest.js?v=990"></script>
+<script src="assets/permalinks.js?v=990"></script>
 </body>
 </html>
