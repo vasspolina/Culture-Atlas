@@ -126,7 +126,9 @@ body *:not(i,[class*="shape-"],[class*="dot"],[class*="Dot"],[class*="swatch"],[
 /* What is chosen is in italic and in the hover blue (user, 13 Nov 2026: "color blue the clicked in button"). */
 :is(button,[role="tab"],[role="option"]):is([aria-pressed="true"],[aria-selected="true"],[aria-current],.is-on){font-style:italic!important;color:var(--sh-hover)!important}
 :is(button,input,textarea,select):disabled{opacity:.4!important;cursor:default!important}
-a{text-decoration-thickness:1px!important;text-underline-offset:.2em!important}
+/* The underline sits 1px below the descenders (Times New Roman's p, g and y reach .22em under the baseline), so it is one
+   unbroken line (user, 1 Dec 2026: "drop the underline 1px below the font so it doesn't break"). */
+a{text-decoration-thickness:1px!important;text-underline-offset:calc(.22em + 1px)!important;text-decoration-skip-ink:none!important}
 ::placeholder{color:var(--sh-rule)!important;opacity:1!important}
 summary{list-style:none!important}
 summary::-webkit-details-marker{display:none!important}
