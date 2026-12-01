@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=997"></script>
+  <script src="assets/load-image-data.js?v=998"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=997">
-  <link rel="stylesheet" href="assets/sheet.css?v=997">
-  <script src="assets/config.js?v=997"></script>
-  <script src="assets/analytics.js?v=997"></script>
-  <script src="assets/subtopic.js?v=997"></script>
-  <script src="assets/names.js?v=997"></script>
-  <script src="assets/grounding.js?v=997"></script>
-  <script src="assets/repeats.js?v=997"></script>
-  <script src="assets/intro-narration.js?v=997"></script>
-  <script src="assets/first-search.js?v=997"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=998">
+  <link rel="stylesheet" href="assets/sheet.css?v=998">
+  <script src="assets/config.js?v=998"></script>
+  <script src="assets/analytics.js?v=998"></script>
+  <script src="assets/subtopic.js?v=998"></script>
+  <script src="assets/names.js?v=998"></script>
+  <script src="assets/grounding.js?v=998"></script>
+  <script src="assets/repeats.js?v=998"></script>
+  <script src="assets/intro-narration.js?v=998"></script>
+  <script src="assets/first-search.js?v=998"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=997"></script>
+  <script src="assets/load-image.js?v=998"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=997"></script>
-  <script src="assets/money-ids.js?v=997"></script>
+  <script src="assets/institutions.js?v=998"></script>
+  <script src="assets/money-ids.js?v=998"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7862,22 +7862,27 @@ return maplibregl$1;
     }
     // "the" before the country names that take it.
     const gossipIn = (place) => (/^(USA|UK|UAE|United |Netherlands|Philippines|Czech Republic|Dominican Republic|Democratic Republic)/.test(place) ? 'the ' : '') + place;
+    // "the" before a space whose English name takes it (the Noguchi Museum, the Venice Biennale); not before Tate Modern or MoMA.
+    const gossipThe = (name) => (/^the\s/i.test(name) || !(/\b(Museum|Gallery|Galleries|Institute|Foundation|Centre|Center|Library|Collection|Biennale|Biennial|Hall|Pavilion|Academy|Trust|Kunsthalle|Kunstmuseum)\b/.test(name) || /^(V&A|Met|Louvre|Prado|Uffizi|Guggenheim|Hermitage|Getty|Barbican|Serpentine|Rijksmuseum|Stedelijk|Mus[ée]e|Museo|Museu|Palais|Palazzo|Palacio|Pal[áa]cio)\b/.test(name)) ? '' : 'the ') + name;
     // Where a story is, as its telling opens. A story from further out than the place in view says where, and never what the
     // place in view lacks.
     function gossipLead(main) {
       const i = main.inst, country = COUNTRY_LABEL[i.country] || i.country || '';
-      if (main.wide && main.level === 'city' && i.city) return `Elsewhere in ${i.city}, at ${i.name}`;
-      if (main.wide && main.level === 'country' && country) return `Elsewhere in ${gossipIn(country)}, at ${i.name}${i.city ? ' in ' + i.city : ''}`;
-      if (main.wide) { const place = [i.city, country && country !== i.city ? gossipIn(country) : ''].filter(Boolean).join(', '); return `Further afield, at ${i.name}${place ? ' in ' + place : ''}`; }
-      return `At ${i.name}${main.level === 'country' && i.city ? ' in ' + i.city : ''}`;
+      const name = gossipThe(i.name);
+      if (main.wide && main.level === 'city' && i.city) return `Elsewhere in ${i.city}, at ${name}`;
+      if (main.wide && main.level === 'country' && country) return `Elsewhere in ${gossipIn(country)}, at ${name}${i.city ? ' in ' + i.city : ''}`;
+      if (main.wide) { const place = [i.city, country && country !== i.city ? (i.city ? country : gossipIn(country)) : ''].filter(Boolean).join(', '); return `Further afield, at ${name}${place ? ' in ' + place : ''}`; }
+      return `At ${name}${main.level === 'country' && i.city ? ' in ' + i.city : ''}`;
     }
     const GOSSIP_STATUS_LINE = {
-      talk: 'Nobody has confirmed it.',
+      talk: 'It is still unconfirmed.',
       denied: 'It has been denied.',
       confirmed: 'It has been confirmed.',
       resolved: 'It has since been settled.'
     };
     const gossipStatusLine = (x) => GOSSIP_STATUS_LINE[x.g.status] || '';
+    // A headline said as prose: its parts joined by semicolons become sentences.
+    const gossipHeadlineProse = (h) => String(h || '').replace(/\.$/, '').split(/;\s*/).map(t => t.charAt(0).toUpperCase() + t.slice(1)).join('. ') + '.';
     const KIND_CHIP = {
       dispute: ['Which museums are fighting with their staff?', 'Where are museum staff striking or unionising?'],
       departure: ['Which directors left under a cloud?', 'Who quit a museum job, and why?'],
@@ -7909,7 +7914,7 @@ return maplibregl$1;
       const h = u ? hostOf(u) : '';
       const src = h ? ` Source: <a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer" class="domain">${escapeHtml(h)}</a>.` : '';
       const place = placeLabel(x.inst);
-      return `<p class="no-indent"><a href="#" class="inst-link" data-name="${escapeHtml(x.inst.name)}">${escapeHtml(x.inst.name)}</a>${place ? ' in ' + escapeHtml(place) : ''}. ${escapeHtml(proseEnd(x.g.headline))} ${escapeHtml(`${gossipAttribution(x.g)} ${gossipStatusLine(x)}`.trim())}${src}</p>`;
+      return `<p class="no-indent"><a href="#" class="inst-link" data-name="${escapeHtml(x.inst.name)}">${escapeHtml(x.inst.name)}</a>${place ? ' in ' + escapeHtml(place) : ''}. ${escapeHtml(gossipHeadlineProse(x.g.headline))} ${escapeHtml(`${gossipAttribution(x.g)} ${gossipStatusLine(x)}`.trim())}${src}</p>`;
     }
     // Who runs a space, from its record: the legal form and parent body, and, when governance was asked, what the record says
     // about its papers. Nothing is said where the record holds nothing.
@@ -7932,7 +7937,7 @@ return maplibregl$1;
       if (inst.watch && watchIsGossip(inst.watch)) lines.push(proseEnd(inst.watch));
       const items = gossipItems(inst, true);
       const money = items.filter(g => g.kind === 'money' || GOSSIP_MONEY.test(g.headline));
-      (money.length ? money.slice(0, 2) : items.slice(0, 1)).forEach(g => lines.push(`${proseEnd(g.headline)} ${gossipAttribution(g)} ${GOSSIP_STATUS_LINE[g.status] || ''}`.trim()));
+      (money.length ? money.slice(0, 2) : items.slice(0, 1)).forEach(g => lines.push(`${gossipHeadlineProse(g.headline)} ${gossipAttribution(g)} ${GOSSIP_STATUS_LINE[g.status] || ''}`.trim()));
       return lines;
     }
     // The outlets the lines name link to the reports themselves (linkOutletNames), as in every gossip answer.
@@ -7970,18 +7975,15 @@ return maplibregl$1;
     // block) are written in it, and the speech engine reads it in a voice of its own (selectGossipVoice).
     const GOSSIP_OPENERS = [
       'Gossip mode is on. Notebook open.',
-      'Gossip mode is on. I read the internet so you do not have to.',
-      'Gossip mode is on. Here is what I dug up.',
-      'Gossip mode is on. I have a story for you.',
-      'Gossip mode is on. Start with this one.'
+      'Gossip mode is on.',
+      'Gossip mode is on. The newest first.'
     ];
     // The greeting tells one story and asks before telling another (user, 17 Nov 2026: "says too many gossip on start say one
     // and ask if user want to hear more").
     const GOSSIP_HOOKS = [
-      'Want the next story?',
-      'I have another lead. Want it?',
-      'There is more in the notebook. Shall I go on?',
-      'More?'
+      'Another one?',
+      'Shall I go on?',
+      'There is more in the notebook. Go on?'
     ];
     const GOSSIP_OFF = [
       'Gossip mode is off. Notebook closed. Back to who funds what.',
@@ -7991,11 +7993,41 @@ return maplibregl$1;
     // The voice reports what others published. A greeting that claims a source, a document or an interview of its own is dropped.
     const GOSSIP_OWN_SOURCE = /\b(?:my (?:own )?(?:sources?|reporting|investigation)|sources? (?:tell|told) me|I (?:have )?(?:obtained|interviewed|spoke(?:n)? (?:to|with)|uncovered|confirmed|verified))\b/i;
     const dropOwnSourceClaims = (text) => String(text || '').split('\n').map(line => (line.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [line]).filter(x => !GOSSIP_OWN_SOURCE.test(x)).join('').trimEnd()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    // The sentence of an item's own words that reports its newest news: the one that carries the item's date ("The Art
+    // Newspaper reported on 29 September 2026 that ..."). It names who said it and when, so it is told in place of the
+    // headline, which is written as a headline ("Union formed after the firings; workers vote to strike"). Empty when none fits.
+    function gossipDatedSentence(g) {
+      const m = String((g && g.when) || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      const day = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      // A full stop ends a sentence after a word of two letters or more, never after an initial ("Hana S.") or "U.S.".
+      const parts = String(g.said || '').split(/(?<=(?:[a-z0-9)]{2}|[A-Z]{2})[.!?]["'\u201d\u2019)]*)\s+(?=["'\u201c\u2018]?[A-Z0-9])/);
+      const s = (parts.find(p => p.includes(day)) || '').trim();
+      return s && s.length <= 420 && /^[A-Z0-9"'\u201c]/.test(s) && /\b(reported|reports|said|says|wrote|writes|announced|published|posted|filed|alleged|alleges|ruled|found|stated|told)\b/.test(s) ? s : '';
+    }
+    // Stock chatbot lines a gossip reply never needs (user, 1 Dec 2026: "gossip mode text is sloppy", then "fix all the gossip
+    // mode replies"): a staged run-up ("Here's the top story:"), a tease ("Buckle up", "the tea"), a closer that repeats or
+    // nudges ("Let that sink in", "Make of that what you will", "Stay tuned"). The run-up is cut where it stands; a sentence
+    // that is only a closer goes whole. The page's own closing question (GOSSIP_HOOKS) is added after this and is not touched.
+    const GOSSIP_RUNUP = /(^|[.!?]["'\u201d\u2019)]*\s+)(?:Here(?:'|\u2019)?s|Here is|Here are|So,|Okay,|OK,|Right,|Well,|Alright,)\s[^.!?:\n]{0,60}:\s*/gi;
+    const GOSSIP_STOCK = /^(?:buckle up|grab (?:a|your) [a-z]+|spill(?:ing)? the tea|here(?:'|\u2019)?s the tea|the tea\b|let(?:'|\u2019)?s (?:dive|get into|dig|break)|let that sink in|make of that what you will|draw your own conclusions|you can(?:not|'t) make this up|stay tuned|watch this space|and that(?:'|\u2019)?s (?:the|all)|that(?:'|\u2019)?s the (?:story|tea|gossip)|plot twist|oh,? and\b|juicy\b|(?:want|would you like|shall i|should i|do you want)\b[^.!?]*\b(?:next|another|more)\b[^.!?]*\?|i hope this helps|let me know|no (?:other|more|further) (?:gossip|items?|stories|reports?)\b)/i;
+    const dropGossipStock = (text) => String(text || '').replace(GOSSIP_RUNUP, '$1').split('\n').map(line => (line.match(/[^.!?]+[.!?]+["'\u201d\u2019)\]]*\s*|[^.!?]+$/g) || [line]).filter(x => !GOSSIP_STOCK.test(x.trim())).join('').trimEnd()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    // A gossip answer from the model, tidied: no heading, no item label copied from the grounding ("Gossip G30 [dispute, talk]:
+    // headline —", assets/grounding.js) with the headline it carries, no item code, no dash, and no stock line.
+    const cleanGossipAnswer = (text) => dropGossipStock(String(text || '')
+      .replace(/^\s*#{1,6}\s.*$/gm, '')
+      .replace(/(?:\*\*)?\bGossip\s+[A-Z]\d{1,4}\b(?:\s*\[[^\]\n]*\])?(?:\*\*)?\s*[:\u2013\u2014-]\s*[^.!?\n\u2013\u2014]*(?:[.!?]|\s[\u2013\u2014]|:)\s*/g, '')
+      .replace(/\s*\((?:[A-Z]\d{1,4})\)/g, '')
+      .replace(/\s+[\u2013\u2014]\s+|\s*\u2014\s*/g, ', ')
+      .replace(/^\s*,\s*/gm, ''));
     let lastOpener = '';
     function gossipTemplate(main, next) {
       let opener = next ? '' : pickOne(GOSSIP_OPENERS.filter(o => o !== lastOpener)); if (opener) lastOpener = opener;
       // A record's line carries its own source links (recordFact), so they are printed after the escaped words.
-      const said = main.fact ? `${gossipLead(main)}: ${main.fact.full || main.fact.text}` : `${gossipLead(main)}: ${main.g.headline.replace(/\.$/, '')}. ${gossipAttribution(main.g)} ${gossipStatusLine(main)}`.trim();
+      const dated = main.fact ? '' : gossipDatedSentence(main.g);
+      const said = main.fact ? `${gossipLead(main)}: ${main.fact.full || main.fact.text}`
+        : dated ? `${gossipLead(main)}: ${dated} ${gossipStatusLine(main)}`.trim()
+        : `${gossipLead(main)}: ${gossipHeadlineProse(main.g.headline)} ${gossipAttribution(main.g)} ${gossipStatusLine(main)}`.trim();
       const para = (t, tail) => `<p class="no-indent">${escapeHtml(t)}${tail ? ' ' + tail : ''}</p>`;
       return [opener ? para(opener) : '', para(said, main.fact && main.fact.src), para(pickOne(GOSSIP_HOOKS))].join('');
     }
@@ -8005,14 +8037,15 @@ return maplibregl$1;
       if (!main.g) return null;   // a record's line is said as the record has it
       const key = aiApiKey || _SYS_KEY;
       const useProxy = !key && !!ATLAS_AI_PROXY_URL;
-      if (!useProxy && !(key && getEffectiveProvider() === 'anthropic')) return null;
+      // The chat Worker's small open model pasted headlines and padded the story; the page's own sentences are told instead.
+      if (useProxy || !(key && getEffectiveProvider() === 'anthropic')) return null;
       const item = (x) => [
         `Museum: ${x.inst.name} (${[x.inst.city, x.inst.country].filter(Boolean).join(', ')})`,
         `Headline: ${x.g.headline}`, `What is said: ${x.g.said}`, `Source: ${gossipAttribution(x.g)}`,
         `Status: ${x.g.status}`, x.g.response ? `Response: ${x.g.response}` : '', x.g.outcome ? `Outcome: ${x.g.outcome}` : ''
       ].filter(Boolean).join('\n');
-      const system = `You are the voice of Gossip mode in a cultural atlas that records who funds museums: an investigative journalist who talks the way a voice assistant with a character of her own talks. First person, straight to the visitor, quick and dry, a little ironic, never sweet and never breathless. The visitor just switched Gossip mode on. Give them the top of one story the way a reporter says it out loud: the one story in the ITEMS in 2 or 3 short sentences of plain spoken English, under 60 words in all, with what is said, who says it and when, and whether anyone has confirmed it. Then end with one short question asking whether they want the next story. Tell only that one story; do not mention any other museum.
-Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITEMS name: you read it and report it, and you never claim a source, a document or an interview of your own (no "my sources", no "I obtained", no "I spoke to", no "I confirmed"). The irony is for institutions and money, never for a named person, and it adds no fact and no verdict. Name who says each thing and when, in reported speech ("Hyperallergic reported in March 2024 that..."). Never state talk, a rumour or an allegation as fact. If an item is denied, say who denies it; if confirmed or resolved, say so. Name each museum exactly as given. Do not invent people, figures, dates or quotes. No dashes, no headings, no lists, no emoji, no hedging filler, no rule of three (nothing grouped in threes for rhythm), no gerunds or other -ing verb forms (write a finite verb). Do not say what is unknown or not found. Start with the words "Gossip mode is on".`;
+      const system = `You write the spoken greeting of Gossip mode in a cultural atlas that records who funds museums. The voice is an investigative journalist talking to one listener: first person, plain, dry, a little ironic about institutions and money, never sweet, never breathless, never a chatbot. The visitor just switched Gossip mode on. Tell the one story in the ITEMS in 2 or 3 short sentences of plain spoken English, under 60 words in all: what is said, who says it and when, and whether anyone has confirmed or denied it. Then one short question, under 8 words, asking whether they want another story.
+Rules: use only the facts in the ITEMS, in your own words. Name who says each thing and when, in reported speech ("Hyperallergic reported in March 2024 that..."). Never state talk, a rumour or an allegation as fact. If an item is denied, say who denies it; if confirmed or resolved, say so. You read the reporting; you never claim a source, a document or an interview of your own (no "my sources", no "I obtained", no "I spoke to", no "I confirmed"). The irony is for institutions and money, never for a named person, and it adds no fact and no verdict. Name each museum exactly as given. Do not invent people, figures, dates or quotes. Do not copy the item's text: quote at most a few words, never a whole sentence. Write: "Gossip mode is on." and then the story. Never write: "Here's", "Here is", "top story", "the tea", "spill", "juicy", "buckle up", "let's", "dug up", "let that sink in", "make of that what you will", "stay tuned", a phrase that announces the story instead of telling it, a contrast of the form "not X but Y", a closing line that repeats the story, dashes, headings, lists, emoji, hedging filler, things grouped in threes for rhythm, or anything about what is unknown or not found.`;
       const user = `ITEMS\n\nThe story:\n${item(main)}`;
       const ctl = typeof AbortController === 'function' ? new AbortController() : null;
       const timer = ctl ? setTimeout(() => ctl.abort(), 9000) : null;
@@ -8027,7 +8060,13 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         let text = (Array.isArray(data.content) ? data.content.filter(b => b.type === 'text').map(b => b.text).join('') : String(data.content || '')).trim();
         text = text.replace(/\s*[—–]\s*/g, ', ').replace(/\s+-\s+/g, ', ');
         if (typeof dropAbsenceLines === 'function') text = dropAbsenceLines(text);
-        if (!text || text.length > 1200 || /^\s*(#|[-*]\s|\d+\.\s)/m.test(text) || !text.includes(main.inst.name) || !/^Gossip mode is on/i.test(text) || GOSSIP_OWN_SOURCE.test(text)) return null;
+        text = dropGossipStock(text.replace(/\s*\n\s*(?=[^\n]*\?\s*$)/, ' '));
+        // The page closes with its own question when the model's is missing or was cut.
+        if (text && !/\?\s*$/.test(text)) text = `${text} ${pickOne(GOSSIP_HOOKS)}`;
+        // Too long, or a long passage copied from the item in quotation marks: the page's own sentences are told instead.
+        const words = text.split(/\s+/).length;
+        const longQuote = /["\u201c\u2018'][^"\u201d\u2019]{90,}["\u201d\u2019']/.test(text);
+        if (!text || words > 85 || longQuote || text.length > 1200 || /^\s*(#|[-*]\s|\d+\.\s)/m.test(text) || !text.includes(main.inst.name) || !/^Gossip mode is on/i.test(text) || GOSSIP_OWN_SOURCE.test(text)) return null;
         return text.split(/\n{2,}/).map(p => `<p class="no-indent">${escapeHtml(p.replace(/\s*\n\s*/g, ' '))}</p>`).join('');
       } catch (e) { return null; } finally { if (timer) clearTimeout(timer); }
     }
@@ -11086,14 +11125,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v997';
+    const ATLAS_RELEASE = 'culture-atlas-v998';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=997').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=998').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -13845,7 +13884,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         p('', gossipSaid(g)) + list(li('Response: ', g.response), li('Outcome: ', g.outcome), li('', { denied: 'Denied.', confirmed: 'Later confirmed.', resolved: 'Settled.', stale: 'Old rumour, nothing since.' }[g.status] || '')),
         g.urls);
       // The headline is the sentence: an item's first sentence runs to 250 characters and more, and cut short it stops mid-claim.
-      const gossipBrief = (g) => item('', { html: `<span class="meta">${escapeHtml(gossipAttribution(g))}</span>` }, p('', proseEnd(g.headline)), (g.urls || []).slice(0, 1));
+      const gossipBrief = (g) => item('', { html: `<span class="meta">${escapeHtml(gossipAttribution(g))}</span>` }, p('', gossipHeadlineProse(g.headline)), (g.urls || []).slice(0, 1));
       if (brief) {
         const fresh = gossipItems(inst, true), shown = fresh.slice(0, 3), left = fresh.length - shown.length;
         return `<div class="py-3 rule-b" role="region" aria-label="Reports about this museum" data-gossip="items">
@@ -15241,7 +15280,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     }
     // The gossip items: talk collected from the internet by the rules in notes/gossip-criteria.md, written onto the record by
     // tools/attach_gossip.py as gossip_data.gossip, newest first, stale ones last. Each names who says it, where, when and its sources.
-    const GOSSIP_WHO = { press: 'reported by', court_or_regulator: 'in a filing with', union: 'said by', open_letter: 'in an open letter at', campaign: 'said by a campaign at', social_named: 'posted under a real name on', social_anonymous: 'posted anonymously on', review_platform: 'said in reviews on', institution: 'said by the museum on' };
+    const GOSSIP_WHO = { press: 'reported by', court_or_regulator: 'in a filing with', union: 'a union account reported by', open_letter: 'an open letter reported by', campaign: 'a campaign reported by', social_named: 'posted under a real name on', social_anonymous: 'posted anonymously on', review_platform: 'said in reviews on', institution: 'said by the museum on' };
     // What an item says, as it is shown: in Gossip mode its retelling in the mode's voice where it has one (told, written with
     // tools/tell_gossip.py; user, 21 Nov 2026: "it just not changing content to gossip", then "Retell in gossip voice"), else
     // the record's own words. The chat model is always given the record's words (assets/grounding.js).
@@ -15252,9 +15291,12 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     }
     // "Reported by The Art Newspaper, 12 March 2025." — the attribution line of one item.
     function gossipAttribution(g) {
-      const who = GOSSIP_WHO[g.who_says] || 'said on';
       const when = g.when ? (/^\d{4}-\d{2}-\d{2}$/.test(g.when) ? humanDate(g.when) : g.when) : '';
-      return `${who.replace(/^(\w)/, c => c.toUpperCase())} ${g.where || 'the internet'}${when ? ', ' + when : ''}.`;
+      // A `where` that already says who reported it ("Staff open letter reported by The National") is given as it is.
+      const outlets = String(g.where || 'the internet').split(/\s*;\s*/).filter(Boolean);
+      const where = outlets.length > 1 ? `${outlets.slice(0, -1).join(', ')} and ${outlets[outlets.length - 1]}` : outlets[0];
+      const line = /\b(reported|published) by\b|\breporting\b/i.test(where) ? where : `${GOSSIP_WHO[g.who_says] || 'said on'} ${where}`;
+      return `${line.replace(/^(\w)/, c => c.toUpperCase())}${when ? ', ' + when : ''}.`;
     }
     // What kind of source an item rests on, said outright (user, 3 Nov 2026: "make gossip data more explicit about user input"):
     // whether it is a named outlet or body, or something members of the public posted (user-generated, not checked as fact),
@@ -16978,7 +17020,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       const aheadLines = gossipOnNow && !isGossipMode && !themed && aboutOne ? gossipAheadLines(aboutOne) : [];
       queryAI.lastGossipAhead = aheadLines.length ? aboutOne : null;
       const gossipDirective = isGossipMode
-        ? `\n\n<gossip_mode>\nThe visitor asked for gossip. Print only the gossip itself. First and foremost the GOSSIP section of the supplied record: talk collected from the internet by the atlas's rules, each item with its headline, what is said, who says it (the outlet, platform or document) and when, the response and the outcome. Lead with the newest item that is not stale and give every item in that section, in reported speech, naming who says it: never state an item marked talk, rumour or allegation as fact, never add a claim the items do not carry, and end any item about a named person with its response line (or "No reply found."). Items marked stale come last, in one sentence each. After the GOSSIP section, in this order, what the supplied records report about the museum: a funder or person in a watch line marked Watch Line Is Gossip: yes, a flag reason, a controversy, a penalty, a sanction, a protest, an allegation, a dispute or an employee account. A clean result is not gossip: a line saying no flagged funder, protest or censorship was found, or that a funder is not an arms maker or has no flag category, is information, so leave it out. A tie in the past is still gossip: state it with its date and with what the record says now, such as no current funding found. Give the funder, the controversy, the year and who reported it, in that order, one fact per sentence. Attribute each claim to its source, call unverified platform accounts unverified sentiment, and keep allegation apart from documented fact. Leave out everything else: no greeting, no summary, no description of the museum, no grade, hours or admission, no sentence about what the records do not contain, no advice to check a website, no URL, and no closing line. This overrides every other instruction about the first sentence, a missing detail or a web address. If the supplied records carry no gossip items and report nothing about the museum, answer with exactly NO_GOSSIP and nothing else. Do not infer wrongdoing or pad with generalities.\nVOICE: deliver it as an investigative journalist telling the visitor what the reporting says, out loud, the way a voice assistant with a character of her own talks: first person, straight to the visitor, quick and dry, a little ironic, never sweet and never breathless. Push the reporter's register hard: who, what, when and where, and who says so; the paper trail, the filing, the board minutes, the money and where it went; what is confirmed, what is denied and what is only said; short declarative sentences that land when read aloud. Heighten the delivery, never the facts: every claim is still one the items carry, still attributed to whoever says it, talk still stays talk, and no verdict word appears without its named event, date and actor. The irony is for institutions and money, never for a named person, and it adds no fact. The reporting belongs to the outlets and documents the items name: you read it and report it, and you never claim a source, a document or an interview of your own (no "my sources", no "I obtained", no "I spoke to", no "I confirmed"). Never cite the atlas's own item numbers or codes (G76, R31) and never call an item a row, an entry or a field. Never remark on the file itself: no line saying a trail is thin, a quote cuts off or the record goes quiet; end a cut-off quotation at its last full sentence.\n</gossip_mode>`
+        ? `\n\n<gossip_mode>\nThe visitor asked for gossip. Print only the gossip itself. First and foremost the GOSSIP section of the supplied record: talk collected from the internet by the atlas's rules, each item with its headline, what is said, who says it (the outlet, platform or document) and when, the response and the outcome. Lead with the newest item that is not stale and give every item in that section, in reported speech, naming who says it: never state an item marked talk, rumour or allegation as fact, never add a claim the items do not carry, and end any item about a named person with its response line (or "No reply found."). Items marked stale come last, in one sentence each. After the GOSSIP section, in this order, what the supplied records report about the museum: a funder or person in a watch line marked Watch Line Is Gossip: yes, a flag reason, a controversy, a penalty, a sanction, a protest, an allegation, a dispute or an employee account. A clean result is not gossip: a line saying no flagged funder, protest or censorship was found, or that a funder is not an arms maker or has no flag category, is information, so leave it out. A tie in the past is still gossip: state it with its date and with what the record says now, such as no current funding found. Give the funder, the controversy, the year and who reported it, in that order, one fact per sentence. Attribute each claim to its source, call unverified platform accounts unverified sentiment, and keep allegation apart from documented fact. Leave out everything else: no greeting, no summary, no description of the museum, no grade, hours or admission, no sentence about what the records do not contain, no advice to check a website, no URL, and no closing line. This overrides every other instruction about the first sentence, a missing detail or a web address. If the supplied records carry no gossip items and report nothing about the museum, answer with exactly NO_GOSSIP and nothing else. Do not infer wrongdoing or pad with generalities.\nVOICE: an investigative journalist telling one listener what the reporting says, out loud: first person, straight to the visitor, plain and dry, a little ironic about institutions and money, never sweet, never breathless, never a chatbot. Who, what, when and where, and who says so; what is confirmed, what is denied and what is only said. Short sentences of plain spoken English that each carry a fact. Start with the first fact: no greeting, no run-up ("Here's", "Here is what", "Let's", "So,"), no tease ("the tea", "juicy", "buckle up", "plot twist"). End on the last fact: no closing line that repeats or nudges ("Let that sink in", "Make of that what you will", "Stay tuned"), no offer of more. No contrast of the form "not X but Y", no things grouped in threes for rhythm, no dashes, no dramatic one-word fragments. Quote at most a few words from an item; never copy its sentences whole. Every claim is one the items carry, attributed to whoever says it, and talk still stays talk. The irony is for institutions and money, never for a named person, and it adds no fact. The reporting belongs to the outlets and documents the items name: you read it and report it, and you never claim a source, a document or an interview of your own (no "my sources", no "I obtained", no "I spoke to", no "I confirmed"). Never cite the atlas's own item numbers or codes (G76, R31) and never call an item a row, an entry or a field. Never remark on the file itself: no line saying a trail is thin, a quote cuts off or the record goes quiet; end a cut-off quotation at its last full sentence.\n</gossip_mode>`
         : `\n\n<record_mode>\nLead with the neutral record: who funds the museum, what it is, its rating and the basis for it. Bring in reported controversies only when asked or when the record flags them.${gossipOnNow ? (aheadLines.length
           ? ` Gossip mode is on, and the page prints this museum's gossip itself, above your answer: ${aheadLines.map(l => `"${l}"`).join(' ')} Do not write those lines, or any other item of the GOSSIP section, again. Answer the question as asked, and say it the way an investigative journalist says it out loud: first person, straight to the visitor, quick and dry. The facts, the figures and who reported them stay exactly as the record has them, and you never claim a source, a document or an interview of your own.`
           : ' Gossip mode is on: answer the question first, from the record, then add at most one sentence with the newest item in the GOSSIP section, saying who says it and when, never as fact.') : ''}\n</record_mode>`;
@@ -17235,6 +17277,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           // The gossip voice speaks in the first person, and it reports what others published: a sentence that claims a source,
           // a document or an interview of its own is taken out. Every answer given while the mode is on is in that voice.
           if (isGossipMode || gossipOnNow) rawText = dropOwnSourceClaims(rawText) || rawText;
+          if (isGossipMode || gossipOnNow) rawText = cleanGossipAnswer(rawText) || rawText;
           if (isGossipMode && /^\W*NO_GOSSIP\W*$/.test(rawText)) return { html: '<p>Nothing has been reported about this museum.</p>', gossip: false, none: true };
           return isGossipMode ? { html: renderCuratorMarkdown(rawText), gossip: true } : renderCuratorMarkdown(rawText);
         }
@@ -18472,6 +18515,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const modelOn = (aiApiKey && aiApiKey !== _SYS_KEY) || !!ATLAS_AI_PROXY_URL;
       const askModel = async () => {
         if (!modelOn) return false;
+        // Gossip about one space is told from the record's own items when the model is the chat Worker's small open model:
+        // it pasted item codes and headlines, dated events wrongly and named junior staff (1 Dec 2026, "fix all the gossip
+        // mode replies"). A visitor's own Anthropic key still gets the model's telling; a money question goes to the model.
+        const smallModel = !(aiApiKey && aiApiKey !== _SYS_KEY);
+        if (smallModel && target && (GOSSIP_ASK.test(query) || (isGossipModeActive && !GOSSIP_MONEY.test(query)))) return false;
           showChatPending();
           const scrapingBadge = document.getElementById('curatorScrapingBadge');
           if (scrapingBadge) scrapingBadge.classList.remove('hidden');
@@ -23352,26 +23400,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=997"></script>
-<script src="assets/note-aids.js?v=997" defer></script>
-<script src="assets/place-list.js?v=997" defer></script>
-<script src="assets/chat-share.js?v=997" defer></script>
-<script src="assets/note-files.js?v=997" defer></script>
-<script src="assets/funding-views.js?v=997"></script>
-<script src="assets/years.js?v=997"></script>
-<script src="assets/layers.js?v=997"></script>
-<script src="assets/critique-gallery-data.js?v=997"></script>
-<script src="assets/critique-captions.js?v=997"></script>
-<script src="assets/critique-gallery.js?v=997"></script>
-<script src="assets/hq-detail.js?v=997"></script>
-<script src="assets/influence-mode.js?v=997"></script>
-<script src="assets/bubbles.js?v=997" defer></script>
-<script src="assets/phone-maps.js?v=997"></script>
-<script src="assets/desktop-maps.js?v=997"></script>
-<script src="assets/chat-resize.js?v=997"></script>
-<script src="assets/frame-refusers.js?v=997"></script>
-<script src="assets/link-pane.js?v=997"></script>
-<script src="assets/tab-suggest.js?v=997"></script>
-<script src="assets/permalinks.js?v=997"></script>
+<script src="assets/typeset.js?v=998"></script>
+<script src="assets/note-aids.js?v=998" defer></script>
+<script src="assets/place-list.js?v=998" defer></script>
+<script src="assets/chat-share.js?v=998" defer></script>
+<script src="assets/note-files.js?v=998" defer></script>
+<script src="assets/funding-views.js?v=998"></script>
+<script src="assets/years.js?v=998"></script>
+<script src="assets/layers.js?v=998"></script>
+<script src="assets/critique-gallery-data.js?v=998"></script>
+<script src="assets/critique-captions.js?v=998"></script>
+<script src="assets/critique-gallery.js?v=998"></script>
+<script src="assets/hq-detail.js?v=998"></script>
+<script src="assets/influence-mode.js?v=998"></script>
+<script src="assets/bubbles.js?v=998" defer></script>
+<script src="assets/phone-maps.js?v=998"></script>
+<script src="assets/desktop-maps.js?v=998"></script>
+<script src="assets/chat-resize.js?v=998"></script>
+<script src="assets/frame-refusers.js?v=998"></script>
+<script src="assets/link-pane.js?v=998"></script>
+<script src="assets/tab-suggest.js?v=998"></script>
+<script src="assets/permalinks.js?v=998"></script>
 </body>
 </html>
