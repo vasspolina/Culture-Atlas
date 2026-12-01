@@ -129,8 +129,9 @@
   const SPACE_TEST = {
     funding: i => { const rec = recById && recById.get(i.id); return !!(rec && rec.nodes.some(FUNDER)); },
     epstein: i => { const rec = recById && recById.get(i.id); return !!(rec && epsteinOf(rec).length); },
-    propaganda: i => !!(i.propaganda && i.propaganda.length),
+    // Independent before Propaganda: this order is the chips' order over the map (user, 1 Dec 2026: "put independent first").
     independent: i => selfKinds(i).independent,
+    propaganda: i => !!(i.propaganda && i.propaganda.length),
     openbooks: i => isOpenBooks(i),
     artist: i => selfKinds(i).artist,
     // Spaces with artists' images (user, 13 Nov 2026: "add filter that has places with images by artists"): the spaces the
@@ -160,7 +161,7 @@
   };
   // The colour a space is coded in (user, 13 Nov 2026: "when filter clicked, make violet color a color of filter or actually
   // always color code it"): the colour of the first chip over the map whose filter keeps it, in the chips' order (Epstein
-  // connections, Propaganda, Independent, Artist-run), else the colour of its grade (Clean, Flagged, Unverified). Epstein
+  // connections, Independent, Propaganda, Artist-run), else the colour of its grade (Clean, Flagged, Unverified). Epstein
   // connections reads the funding maps, which load on first use; until then a space is coded by the other filters, and
   // atlas:money tells the lists to code again once they are in. { key, color } for a filter, { grade } for a grade.
   const layerColor = key => { const inp = document.querySelector(`#layersPanel input[data-layer="${key}"]`), l = inp && inp.closest('label'); return l ? l.style.getPropertyValue('--layer-color').trim() : ''; };
