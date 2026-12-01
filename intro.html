@@ -204,7 +204,10 @@
       main#main > div.welcome .u .dot.px.hub{left:-10px!important;top:-10px!important;width:20px!important;height:20px!important}
       /* Cover 4: the black bust, gold chain, glyph stones on small gold settings. */
       main#main > div.welcome .n{display:none!important}
-      :root[data-cover="4"] main#main > div.welcome .words,:root[data-cover="4"] main#main > div.welcome .collage{display:none!important}
+      :root[data-cover="4"] main#main > div.welcome .collage,:root[data-cover="4"] main#main > div.welcome .n .n-title{display:none!important}
+      /* The welcome title over the necklace (user, 1 Dec 2026: "add it on top of this"), smaller, letting the pointer through to the stones. */
+      :root[data-cover="4"] main#main > div.welcome .words{z-index:5!important}
+      html:root[data-cover="4"] main#main > div.welcome :is(.words) .wl{font-size:clamp(20px,min(4.4vw,(100svh - 7rem) / 13),56px)!important}
       :root[data-cover="4"] main#main > div.welcome .n{display:block!important;position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
         top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;overflow:hidden!important;--gold:#c99a3b}
       @media (max-width:600px){html:root[data-cover="4"] main#main > div.welcome .n{height:150vw!important}}
@@ -348,11 +351,12 @@
   const wl = document.querySelector('.welcome .words .wl');
   if (!wl) return;
   const lines = [
-    { arc: true, t: ['W', '_e', 'L', 'C', '0', 'M', 'E'] },
-    { t: ['T', '0'] },
-    { t: '#L _e A V I N G _i T 0 N T H E T A B L _e'.split(' ') },
+    // Normal case, one size, one face (user, 1 Dec 2026: "make letters same size same font and normal case").
+    { arc: true, t: [...'Welcome'] },
+    { t: [...'to'] },
+    { t: [...'#leavingitonthetable'] },
     // The question the atlas answers, in place of the poster's date (user, 1 Dec 2026: "instead of 1st december say who funds the museum?").
-    { sp: true, t: "W H 0 _ F U N D S _ T H E _ M _u S E _u M ?".split(" ").map(c => c === "_" ? " " : c) }
+    { sp: true, t: [...'Who funds the museum?'] }
   ];
   const h = k => { const x = Math.sin(k * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
   const esc = c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] || c);
@@ -362,7 +366,7 @@
     const cells = L.t.map((tok, i) => {
       if (tok === ' ') return '<span class="ch gap"></span>';
       const sm = tok.length > 1 && tok[0] === '_', c = sm ? tok.slice(1) : tok;
-      let r = (h(k) - .5) * 7, y = (h(k + 1) - .5) * .09, s = .93 + h(k + 2) * .13;
+      let r = (h(k) - .5) * 7, y = (h(k + 1) - .5) * .09, s = 1;
       k += 3;
       if (L.arc) {            // along a circle, steeper on the left as in the poster
         const a = (i - (m - 1) / 2) * 10 - 2;
