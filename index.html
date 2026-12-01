@@ -87,7 +87,9 @@
       if (!('serviceWorker' in navigator) || !window.fetch) return;
       var ctl = window.AbortController ? new AbortController() : null;
       var cut = setTimeout(function () { if (ctl) ctl.abort(); }, 2500);
-      window.__atlasLiveRelease = fetch('sw.js', { cache: 'no-cache', signal: ctl ? ctl.signal : undefined })
+      // A fresh address with no-store: GitHub Pages' CDN keeps sw.js for ten minutes, and a copy older than the page made
+      // every reload after a release reload once more onto the same page (user, 30 Nov 2026: "load three times on reload").
+      window.__atlasLiveRelease = fetch('sw.js?_r=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) { clearTimeout(cut); var m = /CACHE_NAME\s*=\s*'([^']+)'/.exec(t); return m ? m[1] : null; })
         .catch(function () { return null; });
@@ -11059,6 +11061,9 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
     const ATLAS_RELEASE = 'culture-atlas-v973';
     const ATLAS_SETTLE_MS = 20000;
+    // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
+    const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
+    function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js?v=973').then((reg) => {
@@ -11072,7 +11077,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
       // progress on it: a conversation or an open record is never thrown away under the reader.
       navigator.serviceWorker.addEventListener('message', (e) => {
         const d = e.data || {};
-        if (d.type !== 'atlas-release' || !d.cache || d.cache === ATLAS_RELEASE) return;
+        if (d.type !== 'atlas-release' || !d.cache || !atlasReleaseNewer(d.cache)) return;
         // A copy that is stale when it loads is replaced before its first paint (settleBeforeFirstPaint, below), so
         // the globe is never drawn and then drawn again. This is for a tab that has been open across a release.
         if (performance.now() < ATLAS_SETTLE_MS) return;
@@ -13044,7 +13049,7 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
         ? Promise.race([Promise.all([document.fonts.load(ATLAS_CARD_TITLE_FONT), document.fonts.load(ATLAS_CARD_NAME_FONT)]).catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
         : Promise.resolve();
       (window.__atlasLiveRelease || Promise.resolve(null)).then((live) => {
-        if (live && live !== ATLAS_RELEASE) {
+        if (live && atlasReleaseNewer(live)) {
           let tried = null;
           try { tried = sessionStorage.getItem('atlas-reload-for'); } catch (e) {}
           if (tried !== live) { // once per release: a host serving a stale page cannot loop this
