@@ -358,14 +358,23 @@
 })();
 
 /* Titles stay on one line and are never cut (user, 4 Nov 2026). A title wider than its box is set smaller, a pixel at a time,
-   down to 18px; atlas.css keeps it from wrapping. Runs when a record is drawn and when the window changes size. */
+   down to 18px; atlas.css keeps it from wrapping. A title still too wide at 18px (a long name on a phone) goes back to its
+   own size and wraps instead of running off the page (user, 1 Dec 2026). Runs when a record is drawn and when the window
+   changes size. */
 (function () {
   var SEL = '#desktopDossierRecordBody .dossier-main-heading, #detailBody .dossier-main-heading, #dossier-sheet-name, #floatingCardTitle';
+  function wrap(el, on) {
+    ['white-space', 'text-wrap'].forEach(function (p) {
+      if (on) el.style.setProperty(p, p === 'white-space' ? 'normal' : 'balance', 'important'); else el.style.removeProperty(p);
+    });
+  }
   function fit(el) {
     if (!el.isConnected || !el.clientWidth) return;
     el.style.removeProperty('font-size');
+    wrap(el, false);
     var size = parseFloat(getComputedStyle(el).fontSize);
     while (el.scrollWidth > el.clientWidth + 1 && size > 18) { size -= 1; el.style.setProperty('font-size', size + 'px', 'important'); }
+    if (el.scrollWidth > el.clientWidth + 1) { el.style.removeProperty('font-size'); wrap(el, true); }
   }
   var timer = 0;
   function fitAll() { timer = 0; document.querySelectorAll(SEL).forEach(fit); }
