@@ -225,8 +225,6 @@
       main#main > div.welcome .n .n-title{position:absolute!important;left:var(--sh-pad)!important;top:calc(var(--sh-s-lh) * .8)!important;margin:0!important;
         font-family:"Atlas Serif Bold","Times New Roman",Times,serif!important;font-weight:700!important;font-size:clamp(18px,2.4vw,34px)!important;line-height:1.02!important;color:var(--sh-ink)!important}
       main#main > div.welcome .n .n-title small{display:block!important;font-family:"Atlas Serif","Times New Roman",Times,serif!important;font-weight:400!important;font-style:italic!important;font-size:.45em!important;margin-top:.5em!important}
-      main#main > div.welcome .n .n-cap{position:absolute!important;left:var(--sh-pad)!important;bottom:calc(var(--sh-s-lh) * .6)!important;margin:0!important;
-        width:min(16rem,40vw)!important;text-align:left!important;font-size:.75em!important;color:var(--sh-ink)!important}
       main#main > div.welcome .covers{position:absolute!important;z-index:6!important;right:var(--sh-pad)!important;bottom:calc(var(--sh-s-lh) * .6)!important;margin:0!important;
         font-size:.8em!important;display:flex!important;gap:.6em!important}
       main#main > div.welcome .covers a[aria-current="true"]{text-decoration:underline!important}
@@ -711,7 +709,7 @@
       const b = shuffled[i % shuffled.length];
       const gl = glyphSvg(b[0]);
       html += `<a class="st ${st.kind} g${gl.grade}" href="${onMap(b[0])}" style="left:${f2(st.x)}px;top:${f2(st.y)}px;--s:${f2(st.s)}px;--r:${st.rot}deg" ` +
-        `aria-label="${esc(b[0])}" data-place="${esc(b[1])}">${gl.svg}</a>`;
+        `aria-label="${esc(b[0])}" title="${esc(b[0] + (b[1] ? ", " + b[1] : ""))}">${gl.svg}</a>`;
       if (st.ang !== undefined) {
         const left = Math.cos(st.ang * Math.PI / 180) < -.01, rot = left ? st.ang - 180 : st.ang;
         const room = Math.max(60, Math.min(left ? st.x - 12 : W - st.x - 12, H - st.y - 8) / Math.max(.35, Math.abs(Math.cos(rot * Math.PI / 180))));
@@ -721,14 +719,7 @@
           `style="transform:${tf};max-width:${Math.min(room, W * .4).toFixed(0)}px">${esc(b[0])}${b[1] ? ', ' + esc(b[1]) : ''}</a></span>`;
       }
     });
-    html += `<p class="n-title" aria-hidden="true">Leaving it<br>on the table<small>Who funds the museum?</small></p>` +
-      `<p class="n-cap" aria-live="polite">${stones.length} spaces, drawn afresh on every visit. Each stone is a space’s mark on the map; point at one to read it.</p>`;
     N.innerHTML = html;
-    const cap = N.querySelector('.n-cap'), base = cap.textContent;
-    const show = a => { cap.textContent = a ? `${a.getAttribute('aria-label')}${a.dataset.place ? ', ' + a.dataset.place : ''}` : base; };
-    N.addEventListener('pointerover', e => show(e.target.closest('a.st')));
-    N.addEventListener('pointerleave', () => show(null));
-    N.addEventListener('focusin', e => show(e.target.closest('a.st')));
   }
   drawN();
   let nt2 = 0;
