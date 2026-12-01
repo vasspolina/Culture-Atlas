@@ -11899,18 +11899,23 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // the record open it kept the page busy for 48 s of 51, in tasks of up to half a second, so a touch on the record waited
     // its turn and the scroll stuck. The record is the whole screen there (root class gm-from-chat, assets/phone-maps.js),
     // so nothing of the globe shows. The loop stops on that frame and starts again when the record closes or shrinks.
-    // On a desktop the street map covers the globe the same way: sheet.css hides the globe's canvases while #cityMapContainer
-    // shows, and the loop still drew all of it every frame, some 55 ms a frame with a long record open, so the page was never
-    // idle and the record's column stuck as it scrolled (user, 1 Dec 2026: "the scroll of atlas details gets stuck"). The loop
-    // stops there too and starts again when the street map closes (exitCityStreetView hides it).
+    // The street map covers the globe the same way, on a phone and on a desktop: it fills the map's box over the globe, white
+    // and opaque, and the loop still drew the whole globe under it every frame, 55 to 85 ms a frame here with a record open.
+    // The page was never idle, and a record scrolled by touch waits for the page each time (the sheet's drag listener,
+    // assets/phone-maps.js), so the scroll stuck (user, 1 Dec 2026: "details scroll gets stuck on mobile"). The loop stops
+    // while the street map shows and starts again when it closes (exitCityStreetView hides it). The cards' layer stands over
+    // the street map (z 19), so it is put away for the hold rather than left with the last globe frame on it.
     let renderHeldByCover = false;
     const streetMapShown = () => { const m = document.getElementById('cityMapContainer'); return !!m && !m.classList.contains('hidden'); };
-    const globeCovered = () => window.innerWidth < 768
-      ? document.documentElement.classList.contains('gm-from-chat')
-      : document.documentElement.classList.contains('gmd') && streetMapShown();
+    const globeCovered = () => (window.innerWidth < 768 && document.documentElement.classList.contains('gm-from-chat')) || streetMapShown();
     function renderFrame(ts) {
       renderFrameId = 0;
-      if (globeCovered()) { renderHeldByCover = true; return; }
+      if (globeCovered()) {
+        renderHeldByCover = true;
+        const cards = document.getElementById('globeCardCanvas');
+        if (cards && streetMapShown() && cards.style.visibility !== 'hidden') cards.style.visibility = 'hidden';
+        return;
+      }
       renderHeldByCover = false;
       render(ts);
     }
