@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=995"></script>
+  <script src="assets/load-image-data.js?v=996"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=995">
-  <link rel="stylesheet" href="assets/sheet.css?v=995">
-  <script src="assets/config.js?v=995"></script>
-  <script src="assets/analytics.js?v=995"></script>
-  <script src="assets/subtopic.js?v=995"></script>
-  <script src="assets/names.js?v=995"></script>
-  <script src="assets/grounding.js?v=995"></script>
-  <script src="assets/repeats.js?v=995"></script>
-  <script src="assets/intro-narration.js?v=995"></script>
-  <script src="assets/first-search.js?v=995"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=996">
+  <link rel="stylesheet" href="assets/sheet.css?v=996">
+  <script src="assets/config.js?v=996"></script>
+  <script src="assets/analytics.js?v=996"></script>
+  <script src="assets/subtopic.js?v=996"></script>
+  <script src="assets/names.js?v=996"></script>
+  <script src="assets/grounding.js?v=996"></script>
+  <script src="assets/repeats.js?v=996"></script>
+  <script src="assets/intro-narration.js?v=996"></script>
+  <script src="assets/first-search.js?v=996"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=995"></script>
+  <script src="assets/load-image.js?v=996"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=995"></script>
-  <script src="assets/money-ids.js?v=995"></script>
+  <script src="assets/institutions.js?v=996"></script>
+  <script src="assets/money-ids.js?v=996"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -6829,6 +6829,22 @@ return maplibregl$1;
       const base = Number(pr && pr.render_min_height) || 0, h = pr && pr.render_height != null ? Number(pr.render_height) : 8;
       return { base, top: Math.max(isFinite(h) ? h : 8, base) };
     }
+    // A park or garden the atlas holds as a space is named by its own pin label, so the map leaves out its square name: the tiles
+    // hold Vizcaya Museum and Gardens as a garden, and its capitals sat over the pin and under the open label (user, 1 Dec 2026:
+    // "fix this overlap"). Names are matched without case, with '&' and 'and' taken as the same.
+    const POSTER_AREA_NOT_A_SPACE = (() => {
+      const names = new Set();
+      (window.ALL_INSTITUTIONS || []).forEach(i => {
+        const n = String(i && i.name || '').trim().toLowerCase();
+        if (!n) return;
+        names.add(n);
+        names.add(n.replace(/\s*&\s*/g, ' and '));
+        names.add(n.replace(/\s+and\s+/g, ' & '));
+      });
+      if (!names.size) return true;
+      const name = ['downcase', ['coalesce', ['get', 'name_en'], ['get', 'name']]];
+      return ['!', ['in', name, ['literal', [...names]]]];
+    })();
     const CITY_MAP_LINE_STYLE = {
       version: 8,
       name: 'Culture Atlas line drawing',
@@ -7094,7 +7110,7 @@ return maplibregl$1;
           type: 'symbol',
           source: 'openmaptiles',
           'source-layer': 'poi',
-          filter: ['all', ['has', 'name'], ['match', ['get', 'class'], ['park', 'garden'], true, false], ['<=', ['coalesce', ['get', 'rank'], 99], 20]],
+          filter: ['all', ['has', 'name'], ['match', ['get', 'class'], ['park', 'garden'], true, false], ['<=', ['coalesce', ['get', 'rank'], 99], 20], POSTER_AREA_NOT_A_SPACE],
           minzoom: 0,
           layout: {
             'text-field': ['coalesce', ['get', 'name_en'], ['get', 'name']],
@@ -11070,14 +11086,14 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v995';
+    const ATLAS_RELEASE = 'culture-atlas-v996';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=995').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=996').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -23336,26 +23352,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=995"></script>
-<script src="assets/note-aids.js?v=995" defer></script>
-<script src="assets/place-list.js?v=995" defer></script>
-<script src="assets/chat-share.js?v=995" defer></script>
-<script src="assets/note-files.js?v=995" defer></script>
-<script src="assets/funding-views.js?v=995"></script>
-<script src="assets/years.js?v=995"></script>
-<script src="assets/layers.js?v=995"></script>
-<script src="assets/critique-gallery-data.js?v=995"></script>
-<script src="assets/critique-captions.js?v=995"></script>
-<script src="assets/critique-gallery.js?v=995"></script>
-<script src="assets/hq-detail.js?v=995"></script>
-<script src="assets/influence-mode.js?v=995"></script>
-<script src="assets/bubbles.js?v=995" defer></script>
-<script src="assets/phone-maps.js?v=995"></script>
-<script src="assets/desktop-maps.js?v=995"></script>
-<script src="assets/chat-resize.js?v=995"></script>
-<script src="assets/frame-refusers.js?v=995"></script>
-<script src="assets/link-pane.js?v=995"></script>
-<script src="assets/tab-suggest.js?v=995"></script>
-<script src="assets/permalinks.js?v=995"></script>
+<script src="assets/typeset.js?v=996"></script>
+<script src="assets/note-aids.js?v=996" defer></script>
+<script src="assets/place-list.js?v=996" defer></script>
+<script src="assets/chat-share.js?v=996" defer></script>
+<script src="assets/note-files.js?v=996" defer></script>
+<script src="assets/funding-views.js?v=996"></script>
+<script src="assets/years.js?v=996"></script>
+<script src="assets/layers.js?v=996"></script>
+<script src="assets/critique-gallery-data.js?v=996"></script>
+<script src="assets/critique-captions.js?v=996"></script>
+<script src="assets/critique-gallery.js?v=996"></script>
+<script src="assets/hq-detail.js?v=996"></script>
+<script src="assets/influence-mode.js?v=996"></script>
+<script src="assets/bubbles.js?v=996" defer></script>
+<script src="assets/phone-maps.js?v=996"></script>
+<script src="assets/desktop-maps.js?v=996"></script>
+<script src="assets/chat-resize.js?v=996"></script>
+<script src="assets/frame-refusers.js?v=996"></script>
+<script src="assets/link-pane.js?v=996"></script>
+<script src="assets/tab-suggest.js?v=996"></script>
+<script src="assets/permalinks.js?v=996"></script>
 </body>
 </html>
