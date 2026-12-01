@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- The load image is picked and asked for here, before the 2 MB of head, so it is on its way while the page parses
        (user, 14 Nov 2026: "the image is not showing while its loading"). assets/load-image.js shows the same pick. -->
-  <script src="assets/load-image-data.js?v=968"></script>
+  <script src="assets/load-image-data.js?v=971"></script>
   <script>(function(){var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -22,6 +22,7 @@
   <!-- Link previews (LinkedIn, Bluesky, Slack, iMessage) and search engines read these. The card image is
        drawn from institutions.json by a script, a dot per institution; redraw it when the count moves far. -->
   <link rel="canonical" href="https://leavingitonthetable.com/">
+  <meta name="google-site-verification" content="J5LPMROsVYu8q_aJly7Fda9iLDA7d_RnuYPwfAKKeOQ">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Leaving it on the table">
   <meta property="og:title" content="Leaving it on the table: who funds museums and art spaces">
@@ -93,16 +94,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=968">
-  <link rel="stylesheet" href="assets/sheet.css?v=968">
-  <script src="assets/config.js?v=968"></script>
-  <script src="assets/analytics.js?v=968"></script>
-  <script src="assets/subtopic.js?v=968"></script>
-  <script src="assets/names.js?v=968"></script>
-  <script src="assets/grounding.js?v=968"></script>
-  <script src="assets/repeats.js?v=968"></script>
-  <script src="assets/intro-narration.js?v=968"></script>
-  <script src="assets/first-search.js?v=968"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=971">
+  <link rel="stylesheet" href="assets/sheet.css?v=971">
+  <script src="assets/config.js?v=971"></script>
+  <script src="assets/analytics.js?v=971"></script>
+  <script src="assets/subtopic.js?v=971"></script>
+  <script src="assets/names.js?v=971"></script>
+  <script src="assets/grounding.js?v=971"></script>
+  <script src="assets/repeats.js?v=971"></script>
+  <script src="assets/intro-narration.js?v=971"></script>
+  <script src="assets/first-search.js?v=971"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -167,7 +168,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=968"></script>
+  <script src="assets/load-image.js?v=971"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -354,6 +355,7 @@ return maplibregl$1;
               <a href="studies.html"><span class="layer-name">Studies across the atlas</span><span class="layer-desc">Epstein, Democracy Now!, Bellingcat, WikiLeaks, shared funders, Brazil’s tax incentives and more</span></a>
               <a href="artists-images.html"><span class="layer-name">Artists&rsquo; images</span><span class="layer-desc">Artists&rsquo; work on cultural institutions on one page, from the oldest to the newest, each open to zoom</span></a>
               <a href="moma-money-map.html"><span class="layer-name">MoMA Influence Map</span><span class="layer-desc">Who funds and governs MoMA, drawn as one network</span></a>
+              <a href="legal.html"><span class="layer-name">Legal and privacy</span><span class="layer-desc">What the site collects, how the chat works, corrections and removals, map credits</span></a>
             </div>
           </section>
           <section class="layers-section">
@@ -938,7 +940,7 @@ return maplibregl$1;
                 <p id="noteFileInfo" role="status" aria-live="polite" hidden></p>
                 <p id="noteDictateInfo" role="status" aria-live="polite" hidden></p>
               </div>
-              <div id="noteAckRow"><label class="nf-check"><input type="checkbox" id="noteAck"><span>I have left my real name, and anything that identifies me, out of the note and its files.*</span></label></div>
+              <div id="noteAckRow"><label class="nf-check"><input type="checkbox" id="noteAck"><span>I have left out my name and anything that identifies me.*</span></label> <a id="notePrivacyLink" class="meta" href="legal.html#notes" target="_blank" rel="noopener">How notes are handled</a></div>
               <p id="noteFormStatus" role="status" aria-live="polite"></p>
               
               <!-- Bottom Toolbar -->
@@ -987,6 +989,9 @@ return maplibregl$1;
             <p class="no-indent" data-grade-flag-note></p>
             <p class="no-indent" data-ungraded-note></p>
             </details>
+            <!-- The EU AI Act (Article 50) asks that people know they are talking to an AI system: one line under the chat, with the
+                 legal and privacy page beside it. Opens in a new tab so the conversation stays. -->
+            <p id="chatAiNotice" class="no-indent meta">Answers are written by an AI model and can be wrong: check the record and its sources. <a href="legal.html#chat" target="_blank" rel="noopener">Legal and privacy</a></p>
 
             <!-- Hidden Preserved Elements for Test & Mode Compatibility -->
             <div class="hidden" style="display:none;" aria-hidden="true">
@@ -1199,8 +1204,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=968"></script>
-  <script src="assets/money-ids.js?v=968"></script>
+  <script src="assets/institutions.js?v=971"></script>
+  <script src="assets/money-ids.js?v=971"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11052,11 +11057,11 @@ Rules: use only the facts in the ITEMS. The reporting belongs to whoever the ITE
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v968';
+    const ATLAS_RELEASE = 'culture-atlas-v971';
     const ATLAS_SETTLE_MS = 20000;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=968').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=971').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -23231,26 +23236,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=968"></script>
-<script src="assets/note-aids.js?v=968" defer></script>
-<script src="assets/place-list.js?v=968" defer></script>
-<script src="assets/chat-share.js?v=968" defer></script>
-<script src="assets/note-files.js?v=968" defer></script>
-<script src="assets/funding-views.js?v=968"></script>
-<script src="assets/years.js?v=968"></script>
-<script src="assets/layers.js?v=968"></script>
-<script src="assets/critique-gallery-data.js?v=968"></script>
-<script src="assets/critique-captions.js?v=968"></script>
-<script src="assets/critique-gallery.js?v=968"></script>
-<script src="assets/hq-detail.js?v=968"></script>
-<script src="assets/influence-mode.js?v=968"></script>
-<script src="assets/bubbles.js?v=968" defer></script>
-<script src="assets/phone-maps.js?v=968"></script>
-<script src="assets/desktop-maps.js?v=968"></script>
-<script src="assets/chat-resize.js?v=968"></script>
-<script src="assets/frame-refusers.js?v=968"></script>
-<script src="assets/link-pane.js?v=968"></script>
-<script src="assets/tab-suggest.js?v=968"></script>
-<script src="assets/permalinks.js?v=968"></script>
+<script src="assets/typeset.js?v=971"></script>
+<script src="assets/note-aids.js?v=971" defer></script>
+<script src="assets/place-list.js?v=971" defer></script>
+<script src="assets/chat-share.js?v=971" defer></script>
+<script src="assets/note-files.js?v=971" defer></script>
+<script src="assets/funding-views.js?v=971"></script>
+<script src="assets/years.js?v=971"></script>
+<script src="assets/layers.js?v=971"></script>
+<script src="assets/critique-gallery-data.js?v=971"></script>
+<script src="assets/critique-captions.js?v=971"></script>
+<script src="assets/critique-gallery.js?v=971"></script>
+<script src="assets/hq-detail.js?v=971"></script>
+<script src="assets/influence-mode.js?v=971"></script>
+<script src="assets/bubbles.js?v=971" defer></script>
+<script src="assets/phone-maps.js?v=971"></script>
+<script src="assets/desktop-maps.js?v=971"></script>
+<script src="assets/chat-resize.js?v=971"></script>
+<script src="assets/frame-refusers.js?v=971"></script>
+<script src="assets/link-pane.js?v=971"></script>
+<script src="assets/tab-suggest.js?v=971"></script>
+<script src="assets/permalinks.js?v=971"></script>
 </body>
 </html>
