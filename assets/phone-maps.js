@@ -534,17 +534,18 @@
       // The five funding grades, A to F, in place of Clean and Flagged, as on the desktop (user, 19 Nov 2026): they drive
       // the grade filter the list of grades does (assets/layers.js atlasSetLetterGrade). data-grade is 1 to 5.
       // One grade chip, grade A, named Untainted funding, in place of the five (user, 1 Dec 2026: "delete grades from filters,
-      // just add one for grade a and call it Untainted funding"). It drives the same grade filter, set to 1.
-      const GRADES = [[1, 'Untainted funding']];
+      // just add one for grade a and call it Untainted funding"; then of Grade F: "rename grade f filter as well", "Flagged").
+      // Each drives the same grade filter, set to 1 or 5.
+      const GRADES = [[1, 'Untainted funding', 'Show only spaces with untainted funding (grade A: amounts published, no flagged funder)'], [5, 'Flagged', 'Show only flagged spaces (grade F: two or more flagged funders, or one and a protest)']];
       const gradeChips = () => {
         if (typeof window.atlasSetLetterGrade !== 'function' || !row.querySelector('button')) return;
-        if (!row.querySelector('button[data-grade]')) GRADES.forEach(([n, l]) => {
+        if (!row.querySelector('button[data-grade]')) GRADES.forEach(([n, l, t]) => {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'gm-filter-chip sh-grade-chip sh-letter-chip';
           b.dataset.grade = String(n);
           b.textContent = l;
-          b.title = 'Show only spaces with untainted funding (grade A: amounts published, no flagged funder); press again to show every space';
+          b.title = `${t}; press again to show every space`;
           b.addEventListener('click', () => window.atlasSetLetterGrade(window.atlasLetterGrade() === n ? null : n));
           row.appendChild(b);
         });
