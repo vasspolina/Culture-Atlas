@@ -21163,7 +21163,7 @@
   {
     "name": "Queens Museum",
     "location": "New York, USA",
-    "tier": "A",
+    "tier": "B",
     "size": "S",
     "funding": "The City of New York owns the building. The New York City Department of Cultural Affairs and the New York State Council on the Arts fund it in part.",
     "watch": "In 2017 the museum cancelled, then reinstated, an event organised by Israel's UN Mission.",
@@ -21185,8 +21185,8 @@
     "visit_url": "https://queensmuseum.org/visit",
     "audit_dossier_url": "https://projects.propublica.org/nonprofits/search?q=Queens%20Museum",
     "statutory_filings_url": "https://projects.propublica.org/nonprofits/search?q=Queens%20Museum",
-    "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and filings are linked.",
+    "grade": 3,
+    "grade_basis": "The record holds a public protest.",
     "records_note": "Names its public funders with no date and lists its trustees; no annual report on the site, Form 990s for 2001 to 2025 on ProPublica.",
     "finances_note": "FY2024-25 income USD 7.79M, of which USD 7.45M came as contributions and grants (Form 990).",
     "details": {
@@ -21212,6 +21212,14 @@
           "points": [
             "The museum painted the walled structure of Simmons's installation Align, from her 2022 to 2023 solo show, pink, moved its entrance and used it for Tracey Rose's show that came next without her permission (Artforum, 22 September 2023).",
             "After Simmons demanded its removal, the museum closed Rose's show for 13 days to dismantle it and build a new enclosure; a spokesperson said reuse is \"common practice for museums\" (Artforum)."
+          ]
+        },
+        {
+          "heading": "Staff letter and strike over Palestine, 2023",
+          "points": [
+            "In October 2023, 17 employees signed a collective letter asking leadership to reckon with the building's history as the site of the 1947 United Nations vote on Resolution 181 (II), the partition plan for Palestine, and staff joined a strike in support of Palestine on 20 October (Hyperallergic, Maya Pontone, 17 November 2023).",
+            "After the letter and the strike call went out over the museum's email, director Sally Tallant wrote that they were \"violative of Queens Museum policies\" on harassment and on solicitation during work time. Staff who signed described one-on-one meetings without their supervisors, the museum issued work phones a week later, and one employee resigned (Hyperallergic, Maya Pontone, 17 November 2023).",
+            "On 12 November 2023 demonstrators built an altar in front of the museum for Palestinians killed in Gaza and held a sign about the building's role in the partition vote (Hyperallergic, Maya Pontone, 17 November 2023)."
           ]
         }
       ],
@@ -21262,7 +21270,7 @@
         "Director Laura Raicovich, who edited a book on the Boycott, Divestment, Sanctions movement, came under scrutiny (QNS); after a board investigation she resigned in January 2018 and her deputy was fired (Wikipedia).",
         "The first two points concern the museum's last director; the last two are older disputes over the building's history."
       ],
-      "bottom_line": "The funding of the museum carries no flag. Its concerns are disputes with artists and staff under the last director; watch how the new director handles them while the children's wing is built.",
+      "bottom_line": "The funding of the museum carries no flag. Its concerns are disputes with artists and staff under the last director; watch how the new director handles them while the children's wing is built. In October 2023, 17 staff signed a letter on Palestine and joined a strike, and the director called both a breach of museum policy.",
       "sources": [
         {
           "url": "https://queensmuseum.org/about/"
@@ -21292,7 +21300,7 @@
         },
         {
           "url": "https://hyperallergic.com/857430/queens-museum-director-declines-to-issue-statement-on-gaza/",
-          "note": "registration wall; only the standfirst was read"
+          "note": "full article read on 2 December 2026"
         },
         {
           "url": "https://hyperallergic.com/queens-museum-leader-sally-tallant-to-step-down-after-seven-years/",
@@ -21304,7 +21312,7 @@
         }
       ],
       "website": "https://queensmuseum.org",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-12-02"
     },
     "finance": {
       "fy": "2024-25",
@@ -21383,7 +21391,11 @@
           "retrieved_on": "2026-11-02"
         }
       ]
-    }
+    },
+    "flags": [
+      "Protest or boycott"
+    ],
+    "why_flagged": "17 staff signed a letter on Palestine and joined a strike in October 2023; the director called both a breach of policy."
   },
   {
     "name": "SculptureCenter",
