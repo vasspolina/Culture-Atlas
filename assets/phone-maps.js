@@ -587,6 +587,8 @@
       // once. The third height, half, went: three stops a few dozen pixels apart were what made the sheet hard to place.
       const DETENTS = ['peek', 'full'];
       let detent = 'peek';
+      // The drag listener follows the height (placeMove, below); it is set up after the sheet's first heights.
+      let moveReady = false;
       // Opened from the chat (its Details tab, a link in an answer): the full page, never the card.
       let viaChat = false;
       // The page's look (the chat's head, no grabber) is the root class gm-from-chat; it is on whenever the sheet is full.
@@ -658,6 +660,7 @@
         if (animate === false) requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.remove('gm-still')));
         sheet.style.setProperty('--gm-h', heightOf(d) + 'px');
         if (d !== 'full') sheet.scrollTop = 0;
+        if (moveReady) placeMove();
         if (sizeBtn) {
           sizeBtn.setAttribute('aria-expanded', String(d === 'full'));
           sizeBtn.setAttribute('aria-label', d === 'full' ? 'Shrink museum details' : 'Expand museum details');
@@ -703,8 +706,8 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (PHONE() && !sheet.classList.contains('hidden') && detent === 'peek') setDetent('peek', false); });
 
       // Dragging. Below full the whole sheet moves with the finger; at full the record scrolls, and only a pull down
-      // from its top moves the sheet. On release it snaps to the nearest height, a flick goes one further, and a pull
-      // well below peek closes it.
+      // from its top bar (the cross, Chat and Details) moves the sheet. On release it snaps to the nearest height, a flick
+      // goes one further, and a pull well below peek closes it.
       // A drag may start anywhere but a text field (12 Nov 2026). It used to skip buttons and links, and below full the sheet
       // does not scroll, so a swipe that began on the actions, the tabs, the Overview rows or a city's list of spaces moved
       // nothing at all. A tap is still a tap: only a move past 6px becomes a drag, and a drag is never read as a click.
@@ -724,8 +727,8 @@
           if (Math.abs(d) < 6) { if (Math.abs(e.touches[0].clientX - x0) >= 6) y0 = null; return; }
           if (Math.abs(e.touches[0].clientX - x0) > Math.abs(d)) { y0 = null; return; }
           const inChrome = chrome && chrome.contains(e.target);
-          // At full, the record scrolls unless the pull starts from the grabber or from the top of the record going down.
-          if (detent === 'full' && !inChrome && (d < 0 || sheet.scrollTop > 0)) { y0 = null; return; }
+          // At full, the record scrolls; only a pull from the top bar moves the sheet (the listener is only there, below).
+          if (detent === 'full' && !inChrome) { y0 = null; return; }
           dragging = true;
           sheet.classList.add('gm-still');
           // The full page is pinned to the whole screen by its own rules, whatever --gm-h says: the pull down followed the
@@ -738,16 +741,21 @@
         sheet.style.setProperty('--gm-h', Math.max(64, Math.min(room(), h0 - d)) + 'px');
       };
       // The listener can stop a scroll, so the browser asks the page before it scrolls the record at all, and waits for the
-      // answer while the map behind is busy: on an iPhone the scroll then stuck. The record opened from the chat is never
-      // dragged, so the listener is taken off while it is open (dragOff, below) and the record scrolls without asking.
-      let moveOn = false;
-      const dragOff = (off) => {
-        if (off === !moveOn) return;
-        moveOn = !off;
-        if (off) sheet.removeEventListener('touchmove', onSheetMove);
-        else sheet.addEventListener('touchmove', onSheetMove, { passive: false });
-      };
-      dragOff(false);
+      // answer while the page is busy: on an iPhone the scroll then stuck. The record opened from the chat is never
+      // dragged, so it has no listener (28 Nov 2026). The full record opened from the map kept one on the whole sheet, for a
+      // pull down from the record's top, and froze mid-page the same way (user, 2 Dec 2026: "the scroll still is getting
+      // stuck on details on mobile", "freezes mid-page"). At full the listener sits on the top bar alone, so the record
+      // itself scrolls without asking; below full it is on the whole sheet, which moves rather than scrolls.
+      let moveAt = null;
+      function placeMove() {
+        const want = viaChat ? null : (detent === 'full' && chrome ? chrome : sheet);
+        if (want === moveAt) return;
+        if (moveAt) moveAt.removeEventListener('touchmove', onSheetMove);
+        if (want) want.addEventListener('touchmove', onSheetMove, { passive: false });
+        moveAt = want;
+      }
+      moveReady = true;
+      placeMove();
       const end = (e) => {
         if (y0 === null) return;
         y0 = null;
@@ -783,7 +791,7 @@
       function markFromChat() {
         if (!PHONE()) return;
         viaChat = true;
-        dragOff(true);
+        placeMove();
         const sc = $('curatorScrollArea');
         chatScrollTop = sc ? sc.scrollTop : 0;
         showPage();
@@ -821,7 +829,7 @@
         // Inline and !important: the sheet's controls are drawn by rules that are themselves !important (atlas.css).
         putAway().forEach((el) => el.style.setProperty('display', 'none', 'important'));
       }
-      function clearFromChat() { viaChat = false; dragOff(false); hidePage(); }
+      function clearFromChat() { viaChat = false; placeMove(); hidePage(); }
       function hidePage() {
         if (!root.classList.contains('gm-from-chat')) return;
         root.classList.remove('gm-from-chat');
