@@ -11132,7 +11132,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1004').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1005').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
