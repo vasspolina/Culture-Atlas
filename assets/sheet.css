@@ -410,7 +410,6 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
   #mobileStickyInputBar #gmStoryStrip .gm-strip-meta{padding-left:var(--sh-indent)!important}
   #mobileSuggestChips{margin:var(--sh-pad) 0 0!important;padding:0 var(--sh-pad)!important;gap:var(--sh-indent)!important;background:transparent!important}
   .curator-suggest-chip{padding:0!important;background:transparent!important;border:0!important}
-  .curator-suggest-chip::before{content:"– "}
   #mobileComposerCard{margin:var(--sh-pad) 0 0!important;padding:0 var(--sh-pad)!important;min-height:var(--sh-foot)!important;background:var(--sh-stone)!important;border:0!important;border-top:1px solid var(--sh-rule)!important;align-items:center!important}
   #mobileComposerCard textarea{background:transparent!important;border:0!important}
   #mobileTopBar{background:var(--sh-stone)!important;border:0!important;border-bottom:1px solid var(--sh-rule)!important}
