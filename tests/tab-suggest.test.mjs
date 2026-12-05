@@ -27,4 +27,6 @@ test('nothing is offered for too little, a common word, or a finished name', () 
   assert.equal(suggest('Who funds MoMA?', index), '');
   assert.equal(suggest('hello ', index), '');
   assert.equal(suggest('two\nlines', index), '');
+  assert.equal(suggest('Tate Modern', index), '');
+  assert.equal(suggest('what about Tate Modern', index), '');
 });

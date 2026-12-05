@@ -14208,7 +14208,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const b = e.target.closest && e.target.closest('.grade-info-btn');
       if (!b) return;
       e.preventDefault(); e.stopPropagation();
-      const panel = document.getElementById(b.getAttribute('aria-controls'));
+      // The record is drawn twice, in the desktop column and on the phone's record page, so its panel id is on the page twice:
+      // the panel is the nearest one to the button, not the first in the document, which may be the hidden copy.
+      const id = b.getAttribute('aria-controls');
+      let panel = null;
+      for (let root = b.parentElement; root && !panel; root = root.parentElement) panel = root.querySelector('#' + CSS.escape(id));
       if (!panel) return;
       const open = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', String(open));
