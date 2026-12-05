@@ -230,6 +230,22 @@
     }
     return true;
   };
+  // How many spaces the filters on leave on the map, said at the end of each row of chips (a review of the page, 5 Dec
+  // 2026: "A filter on doesn't say how many spaces it shows"). One number for the row, since a space filter, a grade and
+  // the years narrow together. Nothing is said while no chip is pressed.
+  function shownCount() {
+    const n = typeof filteredList !== 'undefined' && Array.isArray(filteredList) ? filteredList.length : null;
+    document.querySelectorAll('[role="toolbar"][aria-label="Show only"]').forEach(host => {
+      let out = host.querySelector('.sh-shown-count');
+      const on = n != null && !!host.querySelector('button:is([data-layer],[data-grade],[data-years])[aria-pressed="true"]');   // the filters' own chips, not Influence mode's
+      if (!out) { if (!on) return; out = document.createElement('span'); out.className = 'sh-shown-count'; out.setAttribute('role', 'status'); }
+      if (out !== host.lastElementChild) host.appendChild(out);
+      const text = on ? `${n.toLocaleString('en-GB')} ${n === 1 ? 'space' : 'spaces'} shown` : '';
+      if (out.textContent !== text) out.textContent = text;
+      out.hidden = !on;
+    });
+  }
+  ['atlas:filter', 'atlas:letter-grade'].forEach(ev => document.addEventListener(ev, () => setTimeout(shownCount, 60)));
   // The grade as a filter (user, 10 Nov 2026: "color key needs to be a filter as well"): the colour key's three rows are
   // buttons, one on at a time, pressed again to show every grade. It narrows with whatever other filter is on.
   let GRADE = null;

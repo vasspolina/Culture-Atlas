@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1004"></script>
+  <script src="assets/load-image-data.js?v=1007"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1004">
-  <link rel="stylesheet" href="assets/sheet.css?v=1004">
-  <script src="assets/config.js?v=1004"></script>
-  <script src="assets/analytics.js?v=1004"></script>
-  <script src="assets/subtopic.js?v=1004"></script>
-  <script src="assets/names.js?v=1004"></script>
-  <script src="assets/grounding.js?v=1004"></script>
-  <script src="assets/repeats.js?v=1004"></script>
-  <script src="assets/intro-narration.js?v=1004"></script>
-  <script src="assets/first-search.js?v=1004"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1007">
+  <link rel="stylesheet" href="assets/sheet.css?v=1007">
+  <script src="assets/config.js?v=1007"></script>
+  <script src="assets/analytics.js?v=1007"></script>
+  <script src="assets/subtopic.js?v=1007"></script>
+  <script src="assets/names.js?v=1007"></script>
+  <script src="assets/grounding.js?v=1007"></script>
+  <script src="assets/repeats.js?v=1007"></script>
+  <script src="assets/intro-narration.js?v=1007"></script>
+  <script src="assets/first-search.js?v=1007"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,8 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=1004"></script>
+  <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
+  <script src="assets/load-image.js?v=1007"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -722,7 +723,7 @@ return maplibregl$1;
           <span>Asia</span>
         </button>
         <div class="w-_1px h-4 mx-0_5 shrink-0"></div>
-        <button id="hudContributeBtn" type="button" onclick="window.triggerInChatContributeFlow(); if (event) event.stopPropagation();" class="px-2_5 h-7 sm-h-8 flex items-center gap-1_5 shrink-0" title="Add what you know, or what the atlas is missing">
+        <button id="hudContributeBtn" type="button" onclick="window.triggerInChatContributeFlow(); if (event) event.stopPropagation();" class="px-2_5 h-7 sm-h-8 flex items-center gap-1_5 shrink-0" title="Share information: add what you know, or what the atlas is missing">
 
           <span>Share information</span>
         </button>
@@ -952,7 +953,7 @@ return maplibregl$1;
                 <!-- Left Controls -->
                 <div class="flex items-center gap-3">
                   <!-- Share information -->
-                  <button id="chatShareBtn" type="button" onclick="window.toggleChatShare()" class="whitespace-nowrap" aria-pressed="false" title="Add what you know, or what the atlas is missing">Share information</button>
+                  <button id="chatShareBtn" type="button" onclick="window.toggleChatShare()" class="whitespace-nowrap" aria-pressed="false" title="Share information: add what you know, or what the atlas is missing">Share information</button>
                 </div>
 
                 <!-- Right Controls -->
@@ -1046,7 +1047,7 @@ return maplibregl$1;
     <div id="mobileComposerCard" class="relative">
       <textarea class="w-full" id="chat-input" rows="1" placeholder="Ask about a museum or a funder…"></textarea>
       <div id="mobileComposerActions">
-        <button id="mobileStickyShareBtn" type="button" onclick="window.toggleChatShare()" title="Add what you know, or what the atlas is missing">Share information</button>
+        <button id="mobileStickyShareBtn" type="button" onclick="window.toggleChatShare()" title="Share information: add what you know, or what the atlas is missing">Share information</button>
         <span class="flex-1"></span>
         <button id="mobileStickyVoiceBtn" type="button" aria-pressed="true" aria-label="Voice: read answers aloud" title="Read answers aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button id="mobileKbCloseBtn" class="kb-close-btn" type="button" aria-label="Close the keyboard" title="Close the keyboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1208,8 +1209,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1006"></script>
-  <script src="assets/money-ids.js?v=1004"></script>
+  <script src="assets/institutions.js?v=1007"></script>
+  <script src="assets/money-ids.js?v=1007"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11125,14 +11126,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1006';
+    const ATLAS_RELEASE = 'culture-atlas-v1007';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1006').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1007').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12491,7 +12492,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
               // A ring the filter hides (assets/phone-maps.js) is no obstacle.
               if (shownCities && !shownCities.keep(i)) return;
               const p = project(i.lon, i.lat, r, cx, cy);
-              if (p.front) markObstacles.push({ x: p.x - 13, y: p.y - 13, w: 26, h: 26, city: (i.city || '').toLowerCase().trim(), name: i.name, alert: true });
+              if (p.front) markObstacles.push({ x: p.x - 15, y: p.y - 15, w: 30, h: 30,   // the ring is a 28px button
+                city: (i.city || '').toLowerCase().trim(), name: i.name, alert: true });
             });
           }
         }
@@ -12586,6 +12588,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             const clippedAt = (x) => x < edgeInset || x + bw > width - edgeInset;
             const ownKey = city.name.toLowerCase().trim();
             const marksAt = (x, y) => marksUnder(x, y, bw, bh, ownKey, null);
+            // An alert ring is a button laid over the canvas, so a name that shared its place sat under it and could not be
+            // read (a review of the page, 5 Dec 2026: "Edinburgh sits under a marker"). No name is laid across one.
+            const alertAt = (x, y) => markObstacles.some(m => m.alert && !(x + bw <= m.x || x >= m.x + m.w || y + bh <= m.y || y >= m.y + m.h));
 
             // Where the name may sit: above its dot, then slid left or right along it (the tail still reaches the dot,
             // so it slides at most half its width less the tail's reach), then the same below the dot. The place it
@@ -12653,7 +12658,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
               const mayCover = isClustered ? !unfoldedCities.has(ownKey) : (city.count || 0) >= 10;
               if (!spot && (!dotUnder || mustShow || (city.count || 0) >= 10) && (mustShow || mayCover)) {
                 // Only the places at its dot, so a name that has to cover something at least stays at its city.
-                const near = spots.filter(s => free(s) && !s.lvl && !s.side), ok = near.length ? near : spots.filter(free);
+                const clearOfAlerts = (s) => free(s) && (mustShow || !alertAt(s.x, s.y));
+                const near = spots.filter(s => clearOfAlerts(s) && !s.lvl && !s.side), ok = near.length ? near : spots.filter(clearOfAlerts);
                 if (ok.length) spot = ok.reduce((best, s) => marksAt(s.x, s.y) < marksAt(best.x, best.y) ? s : best, ok[0]);
               }
             };
@@ -12758,7 +12764,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
                   return !(cBox.x + cBox.w + kx2 < box.x || cBox.x > box.x + box.w + kx2 || cBox.y + cBox.h + ky2 < box.y || cBox.y > box.y + box.h + ky2);
                 });
 
-                if ((!collidesWithCity && !collidesWithCountry && cBox.x >= 2 && cBox.x + cBox.w <= width - 2) || isSel || isHov) {
+                // A country's name gives way to the marks as well: the spaces' dots and the alert rings (the same review:
+                // "BOLIVIA runs through markers").
+                const km = wasShownCountry ? 0 : 2;
+                const collidesWithMark = markObstacles.some(m => !(cBox.x + cBox.w + km <= m.x || cBox.x >= m.x + m.w + km || cBox.y + cBox.h + km <= m.y || cBox.y >= m.y + m.h + km));
+
+                if ((!collidesWithCity && !collidesWithCountry && !collidesWithMark && cBox.x >= 2 && cBox.x + cBox.w <= width - 2) || isSel || isHov) {
                   drawnCountryBoxes.push(cBox);
                   shownCountryLabels.add(c.name);
                   const limbC = limbFade(pt.depth, 0.08);
@@ -14931,7 +14942,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const year = f.fy ? (/^\d{4}/.test(f.fy) ? 'FY' + f.fy : f.fy) : '';
       const parts = [['public', 'public funding'], ['private', 'donations, grants and memberships'], ['earned', 'earned income']]
         .filter(([k]) => base && typeof f[k] === 'number' && f[k] >= 0 && f[k] <= base)
-        .map(([k, label]) => `${f[k] / base * 100 < 0.5 ? 'under 1' : 'about ' + Math.round(f[k] / base * 100)} percent ${label} (${proseMoney(cur, f[k])})`);
+        // A part that is nil is said so in words: "no public funding", where it read "under 1 percent public funding ($0)".
+        .map(([k, label]) => f[k] === 0 ? `no ${label}` : `${f[k] / base * 100 < 0.5 ? 'under 1' : 'about ' + Math.round(f[k] / base * 100)} percent ${label} (${proseMoney(cur, f[k])})`);
       // The total opens the list. It was the row's subtitle until row titles lost their subtext (release 552), which left it unshown;
       // it comes back as the first point (user, 11 Nov 2026), with the shares of income after it.
       if (total && cur) {
@@ -19871,7 +19883,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
       b.textContent = on ? 'Back to chat' : 'Share information';
-      b.title = on ? 'Leave the note and go back to the chat' : 'Add what you know, or what the atlas is missing';
+      b.title = on ? 'Back to chat: leave the note' : 'Share information: add what you know, or what the atlas is missing';
     }
     // Share information opens the chat first (user, 19 Nov 2026: "make chat first and or fill in a form button"): Clio asks
     // for the note one question at a time (assets/chat-share.js), and "Or fill in a form" under each question opens the form.
@@ -23414,26 +23426,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1004"></script>
-<script src="assets/note-aids.js?v=1004" defer></script>
-<script src="assets/place-list.js?v=1004" defer></script>
-<script src="assets/chat-share.js?v=1004" defer></script>
-<script src="assets/note-files.js?v=1004" defer></script>
-<script src="assets/funding-views.js?v=1004"></script>
-<script src="assets/years.js?v=1004"></script>
-<script src="assets/layers.js?v=1004"></script>
-<script src="assets/critique-gallery-data.js?v=1004"></script>
-<script src="assets/critique-captions.js?v=1004"></script>
-<script src="assets/critique-gallery.js?v=1004"></script>
-<script src="assets/hq-detail.js?v=1004"></script>
-<script src="assets/influence-mode.js?v=1004"></script>
-<script src="assets/bubbles.js?v=1004" defer></script>
-<script src="assets/phone-maps.js?v=1004"></script>
-<script src="assets/desktop-maps.js?v=1004"></script>
-<script src="assets/chat-resize.js?v=1004"></script>
-<script src="assets/frame-refusers.js?v=1004"></script>
-<script src="assets/link-pane.js?v=1004"></script>
-<script src="assets/tab-suggest.js?v=1004"></script>
-<script src="assets/permalinks.js?v=1004"></script>
+<script src="assets/typeset.js?v=1007"></script>
+<script src="assets/note-aids.js?v=1007" defer></script>
+<script src="assets/place-list.js?v=1007" defer></script>
+<script src="assets/chat-share.js?v=1007" defer></script>
+<script src="assets/note-files.js?v=1007" defer></script>
+<script src="assets/funding-views.js?v=1007"></script>
+<script src="assets/years.js?v=1007"></script>
+<script src="assets/layers.js?v=1007"></script>
+<script src="assets/critique-gallery-data.js?v=1007"></script>
+<script src="assets/critique-captions.js?v=1007"></script>
+<script src="assets/critique-gallery.js?v=1007"></script>
+<script src="assets/hq-detail.js?v=1007"></script>
+<script src="assets/influence-mode.js?v=1007"></script>
+<script src="assets/bubbles.js?v=1007" defer></script>
+<script src="assets/phone-maps.js?v=1007"></script>
+<script src="assets/desktop-maps.js?v=1007"></script>
+<script src="assets/chat-resize.js?v=1007"></script>
+<script src="assets/frame-refusers.js?v=1007"></script>
+<script src="assets/link-pane.js?v=1007"></script>
+<script src="assets/tab-suggest.js?v=1007"></script>
+<script src="assets/permalinks.js?v=1007"></script>
 </body>
 </html>

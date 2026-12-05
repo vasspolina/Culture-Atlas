@@ -46,6 +46,14 @@
       if (d === wasDesk) return;
       wasDesk = d;
       root.classList.toggle('gmd', d);
+      // Tab follows the page as it reads on a desktop: the panel on the left, the head bar's words, then the map. All
+      // three are placed by position there, so their order in the page changes nothing to the eye. A phone keeps the
+      // order the page was written in.
+      const globe = $('globeViewport'), split = $('globeSplitter');
+      if (globe && globe.parentNode === app) {
+        if (d) { app.insertBefore(panel, app.firstChild); if (topBar) app.insertBefore(topBar, globe); }
+        else { app.insertBefore(panel, split && split.parentNode === app ? split.nextSibling : globe.nextSibling); if (topBar) document.body.insertBefore(topBar, app); }
+      }
       // The globe sizes itself to its box, which has just changed: let it measure again.
       setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
     }
@@ -589,7 +597,9 @@
     // One grade chip, grade A, named Untainted funding, in place of the five (user, 1 Dec 2026: "delete grades from filters,
     // just add one for grade a and call it Untainted funding"; then of Grade F: "rename grade f filter as well", "Flagged").
     // Each drives the same grade filter, set to 1 or 5.
-    const GRADES = [[1, 'Untainted funding', 'Show only spaces with untainted funding (grade A: amounts published, no flagged funder)'], [5, 'Flagged', 'Show only flagged spaces (grade F: two or more flagged funders, or one and a protest)']];
+    // Named by the grade (a review of the page, 5 Dec 2026: the chips and the letters under How grades work were two words for
+    // one filter): "Grade A, untainted" and "Grade F, flagged".
+    const GRADES = [[1, 'Grade A, untainted', 'Show only grade A spaces, untainted funding (amounts published, no flagged funder)'], [5, 'Grade F, flagged', 'Show only grade F spaces, flagged (two or more flagged funders, or one and a protest)']];
     function gradePills() {
       if (typeof window.atlasSetLetterGrade !== 'function' || !chips.querySelector('button')) return;
       if (!chips.querySelector('button[data-grade]')) {

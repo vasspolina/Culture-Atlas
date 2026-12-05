@@ -67,7 +67,7 @@ body,body *{font-size:var(--sh-s)!important;line-height:var(--sh-lead)!important
 body :is(input,textarea)::placeholder{text-transform:none!important}
 em,i:not([class]),cite{font-style:italic!important}
 a,button,summary,[role="button"],[role="tab"],[role="option"]{transition:color .2s,opacity .2s!important}
-:focus-visible{outline:1px solid var(--sh-ink)!important;outline-offset:2px!important}
+:focus-visible{outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
 ::selection{background:var(--sh-stone-2);color:#000}
 hr{border:0!important;border-top:1px solid var(--sh-rule)!important}
 
@@ -230,7 +230,8 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-list>li::before{content:none!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) :is(p,li,dd,blockquote,figcaption){margin-top:0!important;margin-bottom:0!important;text-indent:0!important;max-width:none!important;hyphens:manual!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) details>summary{display:block!important;color:var(--sh-fold)!important}
-:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) details>summary::before{content:"– "!important;display:inline!important;position:static!important;background:none!important;border:0!important;width:auto!important;height:auto!important;transform:none!important}
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) details>summary::before{content:"+ "!important;display:inline!important;position:static!important;background:none!important;border:0!important;width:auto!important;height:auto!important;transform:none!important}
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) details[open]>summary::before{content:"– "!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) details>summary *{text-decoration:none!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) details[open]>summary{padding-bottom:var(--sh-s-lh)!important}
 
@@ -646,7 +647,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   border:1px solid var(--sh-rule)!important;border-radius:8px!important;background:var(--sh-paper)!important;white-space:nowrap!important;text-align:center!important}
 #workBottomDock #workSendBtn{min-width:calc(var(--sh-lead) + 12px * var(--sh-k))!important}
 #workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn):hover{border-color:var(--sh-ink)!important}
-#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn):focus-visible{border-color:var(--sh-ink)!important;outline:1px solid var(--sh-ink)!important;outline-offset:0!important}
+#workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn):focus-visible{border-color:var(--sh-ink)!important;outline:2px solid var(--sh-ink)!important;outline-offset:0!important}
 #workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn):disabled:hover{border-color:var(--sh-rule)!important}
 #workBottomDock :is(#curatorVoiceToggleBtn,#workSendBtn){margin-left:calc(6px * var(--sh-k))!important}
 #workBottomDock #workSendBtn{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
@@ -658,7 +659,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   white-space:nowrap!important;text-decoration:none!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action::before{content:none!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:hover{border-color:var(--sh-ink)!important}
-:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:focus-visible{border-color:var(--sh-ink)!important;outline:1px solid var(--sh-ink)!important;outline-offset:0!important}
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:focus-visible{border-color:var(--sh-ink)!important;outline:2px solid var(--sh-ink)!important;outline-offset:0!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action *{padding:0!important;margin:0!important}
 
 #workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn){border-color:var(--sh-outline)!important}
@@ -704,7 +705,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;margin:0 8px 8px 0!important;
   border:1px solid var(--sh-outline)!important;border-radius:8px!important;background:var(--sh-outline)!important;color:var(--sh-ink)!important;outline:0!important}
 #workBottomDock #workSendBtn:not(.is-on):hover,#workBottomDock #workSendBtn:not(.is-on):focus-visible{background:var(--sh-hover)!important;border-color:var(--sh-hover)!important;outline:0!important}
-#workBottomDock #workSendBtn:not(.is-on):focus-visible{outline:1px solid var(--sh-hover)!important;outline-offset:2px!important}
+#workBottomDock #workSendBtn:not(.is-on):focus-visible{outline:2px solid var(--sh-hover)!important;outline-offset:2px!important}
 #workBottomDock #workSendBtn:not(.is-on) svg{width:16px!important;height:16px!important;color:var(--sh-ink)!important}
 #workBottomDock #workSendBtn:not(.is-on):disabled{opacity:.55!important}
 #workInputCard:has(#workSendBtn:not(.is-on)) #workInput{padding-right:calc(34px + 16px + 4px)!important}
@@ -1932,7 +1933,7 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
   background:transparent!important;color:var(--sh-green)!important;font-family:var(--sh-serif)!important;font-weight:400!important;
   letter-spacing:0!important;text-decoration:none!important;cursor:pointer!important;text-align:left!important}
 :root:root body #workInputCard #noteFormIntro .nf-to-chat.nf-to-chat:is(:hover,:focus-visible){background:var(--sh-green)!important;color:var(--sh-paper)!important}
-:root:root body #workInputCard #noteFormIntro .nf-to-chat.nf-to-chat:focus-visible{outline:1px solid var(--sh-green)!important;outline-offset:2px!important}
+:root:root body #workInputCard #noteFormIntro .nf-to-chat.nf-to-chat:focus-visible{outline:2px solid var(--sh-green)!important;outline-offset:2px!important}
 }
 
 @layer sheet{
@@ -2330,4 +2331,19 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     :root.gmd.gmd:not(#sh-mid):not(#sh-top) :is(#gmdTitle button,#gmdTitle button *,#cityViewControlBanner:not(#sh-x),#cityViewControlBanner *):not(#sh-y){
       text-shadow:0 0 2px var(--sh-paper),0 0 2px var(--sh-paper),0 0 3px var(--sh-paper),1px 1px 0 var(--sh-paper),-1px -1px 0 var(--sh-paper),1px -1px 0 var(--sh-paper),-1px 1px 0 var(--sh-paper)!important}
   }
+}
+
+/* A review of the page (5 Dec 2026). The Voice pill, pressed, was white on the light blue at 2.7:1: its word is now
+   black, 7.7:1. Every focus ring above is 2px. "Skip to search" is the first Tab stop, off the page until it has
+   focus. */
+@layer sheet{
+  :root:not([data-theme="dark"]) #workBottomDock #workInputCard #curatorVoiceToggleBtn[aria-pressed="true"]:not(#sh-x):not(#sh-y),
+  :root:not([data-theme="dark"]) #workBottomDock #workInputCard #curatorVoiceToggleBtn[aria-pressed="true"]:not(#sh-x):not(#sh-y) *{color:#000!important}
+  #workBottomDock :is(#chatShareBtn,#curatorVoiceToggleBtn,#workSendBtn):not(#sh-x):not(#sh-y):not(#sh-z):focus-visible,
+  :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:not(#sh-x):not(#sh-y):focus-visible,
+  #gmFeed .ts .ts-share:not(#sh-x):not(#sh-y):focus-visible{outline-width:2px!important;outline-style:solid!important}
+  .sh-shown-count{align-self:center!important;white-space:nowrap!important;color:var(--sh-ink)!important;font:inherit!important;padding:0 4px!important}
+  .sh-shown-count[hidden]{display:none!important}
+  #skipToSearch{position:fixed!important;left:8px!important;top:-80px!important;z-index:1000!important;padding:8px 12px!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important;border:1px solid var(--sh-ink)!important;font:inherit!important;text-decoration:none!important}
+  #skipToSearch:focus{top:8px!important;outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
 }
