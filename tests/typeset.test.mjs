@@ -5,7 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const SRC = fs.readFileSync(new URL('../assets/typeset.js', import.meta.url), 'utf8');
+// The file holds other page passes after the typesetter (title sizes, weights) that measure a drawn page; only the
+// first one, which sets window.typeset, is loaded here.
+const FILE = fs.readFileSync(new URL('../assets/typeset.js', import.meta.url), 'utf8');
+const END = FILE.indexOf('})();', FILE.indexOf('window.typeset = typeset;'));
+assert.ok(END > 0, 'the typesetter section of assets/typeset.js was not found');
+const SRC = FILE.slice(0, END + 5);
 
 function load() {
   const window = { addEventListener() {} };
