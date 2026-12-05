@@ -1,0 +1,106 @@
+[
+ {
+  "file": "institutions.json",
+  "id": "lace-los-angeles",
+  "field": "details.overview[2]",
+  "before": "Named for what it does: LACE is short for Los Angeles Contemporary Exhibitions.",
+  "after": "LACE stands for Los Angeles Contemporary Exhibitions.",
+  "why": "run-up before the fact"
+ },
+ {
+  "file": "institutions.json",
+  "id": "ho-chi-minh-museum",
+  "field": "details.bottom_line",
+  "before": "State money alone: no funding concern. What matters is the museum's political mandate, not its funders.",
+  "after": "State money alone: no funding concern. The concern is the museum's political mandate.",
+  "why": "run-up and not-X contrast; the sentence before already says the funding is no concern"
+ },
+ {
+  "file": "institutions.json",
+  "id": "vietnam-military-history-museum",
+  "field": "details.bottom_line",
+  "before": "State money through the army: no funding concern. What matters is the museum's political role, not its funders.",
+  "after": "State money through the army: no funding concern. The concern is the museum's political role.",
+  "why": "run-up and not-X contrast; the sentence before already says the funding is no concern"
+ },
+ {
+  "file": "institutions.json",
+  "id": "an-tkabir-ataturk-mausoleum-and-museum",
+  "field": "details.bottom_line",
+  "before": "State money only: no funding concern. What matters is political control of a national shrine, not its funders.",
+  "after": "State money only: no funding concern. The concern is political control of a national shrine.",
+  "why": "run-up and not-X contrast; the sentence before already says the funding is no concern"
+ },
+ {
+  "file": "institutions.json",
+  "id": "hong-kong-museum-of-the-war-of-resistance-and-coastal-defence",
+  "field": "details.bottom_line",
+  "before": "Public money only, with no private funder. The issue is not the money but the mandate: a government museum turned to patriotic education.",
+  "after": "Public money only, with no private funder. The issue is the mandate: a government museum turned to patriotic education.",
+  "why": "not-X-but-Y; the sentence before already says the money is public"
+ },
+ {
+  "file": "institutions.json",
+  "id": "zoma-museum-addis-ababa",
+  "field": "why_flagged",
+  "before": "The museum itself looks clean. The founders' closeness to the Abiy government, and through Unity Park to opaque UAE money, is the part worth a closer look.",
+  "after": "The museum itself looks clean. The founders are close to the Abiy government and, through Unity Park, to opaque UAE money.",
+  "why": "\"the part worth\" run-up"
+ },
+ {
+  "file": "institutions.json",
+  "id": "stedelijk-museum-amsterdam",
+  "field": "visual_critiques[0].historical_impact",
+  "before": "Read the board and the donor list against the programme: whose dissent has room here, and whose does not.",
+  "after": "Read the board and the donor list against the programme to see whose dissent has room here.",
+  "why": "mirrored closer"
+ },
+ {
+  "file": "institutions.json",
+  "id": "towner-eastbourne",
+  "field": "highlight",
+  "before": "A south coast gallery with an exterior mural by Lothar Götz. It holds Britain's foremost Eric Ravilious collection.",
+  "after": "A south coast gallery with an exterior mural by Lothar Götz. It holds the broadest collection of Eric Ravilious's work.",
+  "why": "\"foremost\" has no source; the record's overview gives \"the broadest collection\" from the Towner website"
+ },
+ {
+  "file": "institutions.json",
+  "id": "fondazione-antonio-ratti-como",
+  "field": "details.overview[1]",
+  "before": "Created in 1985 by the silk industrialist Antonio Ratti to share his passion for art and textiles and to preserve his textile collection. His daughter Annie Ratti has headed it since 2002 (the foundation's website).",
+  "after": "Created in 1985 by the silk industrialist Antonio Ratti to share his interest in art and textiles and to preserve his textile collection. His daughter Annie Ratti has headed it since 2002 (the foundation's website).",
+  "why": "sales word"
+ },
+ {
+  "file": "institutions.json",
+  "id": "fundación-sala-mendoza-caracas",
+  "field": "details.overview[1]",
+  "before": "It states a continuous commitment to art creation and knowledge exchange since 1956 (Fundación Sala Mendoza).",
+  "after": "It says it has worked in art creation and knowledge exchange since 1956 (Fundación Sala Mendoza).",
+  "why": "\"commitment to\""
+ },
+ {
+  "file": "institutions.json",
+  "id": "garage-museum-moscow",
+  "field": "details.wider_context[4]",
+  "before": "The Russian state neither funds nor runs Garage; these events place it inside that crackdown rather than mark its money.",
+  "after": "The Russian state neither funds nor runs Garage. These events are part of that crackdown and do not concern its money.",
+  "why": "X-rather-than-Y contrast"
+ },
+ {
+  "file": "institutions.json",
+  "id": "421-arts-campus-formerly-warehouse421-abu-dhabi",
+  "field": "details.funding[0]",
+  "before": "The Salama bint Hamdan Al Nahyan Foundation supports the venue (The Gazelle, 5 November 2017), is called its parent organisation (The National, 16 May 2021) and, in Gulf News (2018), is named as the body that established the venue. Gulf News describes the foundation as a \"philanthropic organisation that develops and supports strategic initiatives\" in arts, culture, heritage, education and health. Wikipedia says Sheikha Salama bint Hamdan Al Nahyan founded the foundation, serves as its president, and is married to Mohamed bin Zayed Al Nahyan, the UAE's president and ruler of Abu Dhabi.",
+  "after": "The Salama bint Hamdan Al Nahyan Foundation supports the venue (The Gazelle, 5 November 2017), is called its parent organisation (The National, 16 May 2021) and, in Gulf News (2018), is named as the body that established the venue. Gulf News describes the foundation as a \"philanthropic organisation that develops and supports strategic initiatives\" in arts, culture, heritage, education and health. Wikipedia says Sheikha Salama bint Hamdan Al Nahyan founded the foundation, is its president, and is married to Mohamed bin Zayed Al Nahyan, the UAE's president and ruler of Abu Dhabi.",
+  "why": "\"serves as\" for \"is\""
+ },
+ {
+  "file": "institutions.json",
+  "id": "kunsthalle-bielefeld-bielefeld",
+  "field": "details.overview[2]",
+  "before": "It was planned as the Richard-Kaselowsky-Haus, named for Oetker's stepfather. The city dropped the name in 1998, and the museum is now simply Kunsthalle Bielefeld.",
+  "after": "It was planned as the Richard-Kaselowsky-Haus, named for Oetker's stepfather. The city dropped the name in 1998, and the museum is now Kunsthalle Bielefeld.",
+  "why": "filler adverb"
+ }
+]
