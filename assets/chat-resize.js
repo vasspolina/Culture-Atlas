@@ -92,12 +92,15 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.id = 'shBackToMap';
-    b.textContent = '\u2039 Back to map';
+    // On a tablet it reads "\u2039 Map" (sheet.css, .sh-long and .sh-short); the label keeps the whole name.
+    b.innerHTML = '\u2039 <span class="sh-long">Back to map</span><span class="sh-short">Map</span>';
+    b.setAttribute('aria-label', 'Back to map');
     b.addEventListener('click', toMap);
     var x = document.createElement('button');
     x.type = 'button';
     x.id = 'shExpandChat';
-    x.textContent = 'Expand chat';
+    // "chat" is dropped on a tablet, where the bar has no room for it (sheet.css, .sh-long); the label keeps the whole name.
+    x.innerHTML = 'Expand<span class="sh-long"> chat</span>';
     x.setAttribute('aria-label', 'Expand the chat to the whole window');
     x.addEventListener('click', toFull);
     bar.insertBefore(x, bar.firstChild);
