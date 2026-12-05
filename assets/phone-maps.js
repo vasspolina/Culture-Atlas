@@ -420,7 +420,7 @@
       ms.type = 'button';
       ms.id = 'gmMapShareBtn';
       ms.textContent = 'Share information';
-      ms.title = 'Add what you know, or what the atlas is missing';
+      ms.title = 'Share information: add what you know, or what the atlas is missing';
       ms.addEventListener('click', () => {
         openChat();
         setTimeout(() => {
@@ -536,7 +536,9 @@
       // One grade chip, grade A, named Untainted funding, in place of the five (user, 1 Dec 2026: "delete grades from filters,
       // just add one for grade a and call it Untainted funding"; then of Grade F: "rename grade f filter as well", "Flagged").
       // Each drives the same grade filter, set to 1 or 5.
-      const GRADES = [[1, 'Untainted funding', 'Show only spaces with untainted funding (grade A: amounts published, no flagged funder)'], [5, 'Flagged', 'Show only flagged spaces (grade F: two or more flagged funders, or one and a protest)']];
+      // Named by the grade (a review of the page, 5 Dec 2026: the chips and the letters under How grades work were two words for
+      // one filter): "Grade A, untainted" and "Grade F, flagged".
+      const GRADES = [[1, 'Grade A, untainted', 'Show only grade A spaces, untainted funding (amounts published, no flagged funder)'], [5, 'Grade F, flagged', 'Show only grade F spaces, flagged (two or more flagged funders, or one and a protest)']];
       const gradeChips = () => {
         if (typeof window.atlasSetLetterGrade !== 'function' || !row.querySelector('button')) return;
         if (!row.querySelector('button[data-grade]')) GRADES.forEach(([n, l, t]) => {
