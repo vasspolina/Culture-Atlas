@@ -218,6 +218,9 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-title,
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside,#curatorMessages,#curatorDrawerLiveStream) .kicker{display:block!important;background:var(--sh-stone)!important;text-align:center!important;min-height:var(--sh-band)!important;line-height:var(--sh-band)!important;margin:0!important;padding:0 var(--sh-pad)!important;border:0!important;text-wrap:balance}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-title *{line-height:var(--sh-band)!important}
+/* Reporting rows (.dp-set): a kicker there can wrap (a row title runs to three lines), so it takes the text's line height, not the one-line band's; the row title sits left with its date and sources. */
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside,#curatorMessages,#curatorDrawerLiveStream) .dp-set .kicker{line-height:var(--sh-lead)!important;min-height:0!important}
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside,#curatorMessages,#curatorDrawerLiveStream) .dp-set .dp-side .kicker{text-align:left!important;padding:0!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) :is(ul,ol).d-row-list{list-style:none!important;margin:0!important;padding:0!important;display:block!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-list>li{display:block!important;margin:0!important;padding:0 0 var(--sh-s-lh)!important;border:0!important;text-indent:0!important;max-width:none!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-list>li:last-child{padding-bottom:0!important}
@@ -410,7 +413,6 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
   #mobileStickyInputBar #gmStoryStrip .gm-strip-meta{padding-left:var(--sh-indent)!important}
   #mobileSuggestChips{margin:var(--sh-pad) 0 0!important;padding:0 var(--sh-pad)!important;gap:var(--sh-indent)!important;background:transparent!important}
   .curator-suggest-chip{padding:0!important;background:transparent!important;border:0!important}
-  .curator-suggest-chip::before{content:"– "}
   #mobileComposerCard{margin:var(--sh-pad) 0 0!important;padding:0 var(--sh-pad)!important;min-height:var(--sh-foot)!important;background:var(--sh-stone)!important;border:0!important;border-top:1px solid var(--sh-rule)!important;align-items:center!important}
   #mobileComposerCard textarea{background:transparent!important;border:0!important}
   #mobileTopBar{background:var(--sh-stone)!important;border:0!important;border-bottom:1px solid var(--sh-rule)!important}
