@@ -2331,3 +2331,23 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
       text-shadow:0 0 2px var(--sh-paper),0 0 2px var(--sh-paper),0 0 3px var(--sh-paper),1px 1px 0 var(--sh-paper),-1px -1px 0 var(--sh-paper),1px -1px 0 var(--sh-paper),-1px 1px 0 var(--sh-paper)!important}
   }
 }
+
+/* A TABLET'S HEAD BAR. Between 768px and 959px the four items left of the head (Expand chat, Details, Chat with <name>,
+   New chat) want about 500px and have under 400px, so each was cut to a fragment ("Expa... D... Chat ... N..."). There the
+   two long ones lose their second word (Expand, Chat), the gaps close up, and the search field gives its side padding to
+   its placeholder. The width keepers (the ::before and ::after pair on each button) are cut to the same words, or the
+   buttons would keep the old widths. In the layer, since an !important in a layer beats one outside it. */
+@layer sheet{
+  #workspaceContextTabBar:not(#sh-x) button .sh-short:not(#sh-y){display:none!important}
+@media (min-width:768px) and (max-width:959px){
+  :root.gmd.gmd.gmd #workspaceContextTabBar:not(#sh-x) button .sh-short:not(#sh-y){display:inline!important}
+  :root.gmd.gmd #workspaceContextTabBar:not(#sh-x) button .sh-long:not(#sh-y){display:none!important}
+  :root.gmd.gmd #workspaceContextTabBar:not(#sh-x):not(#sh-y){padding:0 calc(var(--sh-pad) * .6)!important;column-gap:calc(var(--sh-pad) * .4)!important;min-width:min(calc(var(--sh-map-l) - var(--sh-tabs-l,0px)),calc(100vw - var(--sh-tabs-l,0px) - var(--sh-top-r,320px)))!important}
+  :root.gmd.gmd #workspaceContextTabBar:not(#sh-x) #workspaceTabChat:not(#sh-y){margin-left:0!important}
+  :root.gmd.gmd :is(#shExpandChat,#shBackToMap):not(#sh-x)::before,  :root.gmd.gmd :is(#shExpandChat,#shBackToMap):not(#sh-x)::after{content:"Expand\A \2039  Map"!important;content:"Expand\A \2039  Map" / ""!important}
+  :root.gmd.gmd #workspaceTabChat:not(#sh-x)::before,:root.gmd.gmd #workspaceTabChat:not(#sh-x)::after{content:"Chat"!important;content:"Chat" / ""!important}
+}
+@media (min-width:768px) and (max-width:1079px){
+  :root.gmd .first-search:not(#sh-x) input:not(#sh-y){padding-left:2px!important;padding-right:2px!important;text-overflow:ellipsis!important}
+}
+}

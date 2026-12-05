@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1007"></script>
+  <script src="assets/load-image-data.js?v=1009"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1007">
-  <link rel="stylesheet" href="assets/sheet.css?v=1007">
-  <script src="assets/config.js?v=1007"></script>
-  <script src="assets/analytics.js?v=1007"></script>
-  <script src="assets/subtopic.js?v=1007"></script>
-  <script src="assets/names.js?v=1007"></script>
-  <script src="assets/grounding.js?v=1007"></script>
-  <script src="assets/repeats.js?v=1007"></script>
-  <script src="assets/intro-narration.js?v=1007"></script>
-  <script src="assets/first-search.js?v=1007"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1009">
+  <link rel="stylesheet" href="assets/sheet.css?v=1009">
+  <script src="assets/config.js?v=1009"></script>
+  <script src="assets/analytics.js?v=1009"></script>
+  <script src="assets/subtopic.js?v=1009"></script>
+  <script src="assets/names.js?v=1009"></script>
+  <script src="assets/grounding.js?v=1009"></script>
+  <script src="assets/repeats.js?v=1009"></script>
+  <script src="assets/intro-narration.js?v=1009"></script>
+  <script src="assets/first-search.js?v=1009"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=1007"></script>
+  <script src="assets/load-image.js?v=1009"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -765,7 +765,7 @@ return maplibregl$1;
             <span id="workspaceTabDossierLabel">Details</span>
           </button>
           <button id="workspaceTabChat" type="button" onclick="window.setWorkspaceTab('chat');" class="py-1 px-3 t-strong flex items-center gap-1_5">
-            <span>Chat with <span data-chat-name>Clio</span></span>
+            <span>Chat<span class="sh-long"> with <span data-chat-name>Clio</span></span></span>
           </button>
         </div>
         <div class="flex items-center gap-3">
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1007"></script>
-  <script src="assets/money-ids.js?v=1007"></script>
+  <script src="assets/institutions.js?v=1009"></script>
+  <script src="assets/money-ids.js?v=1009"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11127,14 +11127,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1007';
+    const ATLAS_RELEASE = 'culture-atlas-v1009';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1007').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1009').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -17728,12 +17728,41 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // The words that ask the map to go somewhere or the chat to talk about it, before the name of a place or a space.
     const PLACE_LEAD_IN = /^(?:(?:please|can you|could you|now)\s+)*(?:(?:what about|tell me about|about|how about|show me|show|open|find|visit|go to|go back to|take me to|bring me to|fly me to|fly to|fly over to|move to|jump to|head to|travel to|navigate to|zoom(?: back)?(?: in| out)?(?: to| on| onto| into| over)?|zoom into|center on|centre on|focus on|let'?s go to)\s+)+(?:the city of\s+)?/;
     window.PLACE_LEAD_IN = PLACE_LEAD_IN;
+    // A space named with a city or a country ("the Guggenheim in Bilbao") is the namesake there: the place picks between
+    // spaces that share the name, it does not replace the space (the atlas has four Guggenheims).
+    function namesakeInPlace(inst, text) {
+      if (!inst || !text) return inst;
+      const t = String(text).toLowerCase();
+      // "Museums in Berlin rated worse than MoMA" asks for a list; the space it names stays as it is.
+      if (/\b(spaces|museums|galleries|institutions|list|compare|versus)\b/.test(t)) return inst;
+      const esc = (n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const place = [...ALL_CITIES_REGISTRY, ...ALL_COUNTRIES_REGISTRY].map(c => c && c.name).filter(Boolean)
+        .filter(n => new RegExp('\\b' + esc(n) + '\\b', 'i').test(t)).sort((x, y) => y.length - x.length)[0];
+      if (!place) return inst;
+      const pLow = place.toLowerCase();
+      const inPlace = (i) => [i.city, i.country, i.location].some(v => v && String(v).toLowerCase().includes(pLow));
+      if (inPlace(inst)) return inst;
+      const wordsOf = (v) => String(v).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      const namesOf = (i) => new Set([i.name].concat(i.aliases || []).flatMap(wordsOf));
+      const skip = new Set(['the', 'of', 'in', 'at', 'and', 'for', 'a', 'an', 'de', 'la', 'le', 'du', 'des', 'der', 'die', 'das', 'del', 'di', 'on', 'to', 'is', 'who', 'what', 'how', 'by', ...wordsOf(place)]);
+      const own = namesOf(inst);
+      // The words of the question that are words of the space's name: the name as the visitor typed it.
+      const key = [...new Set(wordsOf(t))].filter(w => own.has(w) && !skip.has(w));
+      if (!key.length) return inst;
+      const there = ALL_INSTITUTIONS.filter(i => { if (i === inst || !inPlace(i)) return false; const n = namesOf(i); return key.every(w => n.has(w)); });
+      if (!there.length) return inst;
+      return there.sort((x, y) => wordsOf(x.name).length - wordsOf(y.name).length || x.name.localeCompare(y.name))[0];
+    }
     function findMentionedInst(text) {
       if (!text) return null;
       // A name typed in full is that record, whatever its tier; otherwise the longest name found in the text wins.
       const typed = (text || '').toLowerCase().trim();
       const exact = ALL_INSTITUTIONS.find(i => i.name.toLowerCase() === typed);
       if (exact) return exact;
+      return namesakeInPlace(findMentionedInstByName(text), text);
+    }
+    function findMentionedInstByName(text) {
+      const typed = (text || '').toLowerCase().trim();
       // A place named on its own ("Prague", "what about Berlin?", "zoom in on Berlin") is the place, not a space that has the
       // name among its aliases.
       const bare = typed.replace(PLACE_LEAD_IN, '').replace(/(?:\s+please)?[?!.\s]*$/, '').replace(/^the city of\s+/, '');
@@ -18898,7 +18927,10 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         listOf(here, `${plural(here.length, 'museum', 'museums')} in ${escapeHtml(place)} with free entry${here.length > 12 ? '. The first 12' : ''}:`);
         return;
       }
-      const inPlace = place && (new RegExp('\\b(in|near|around|across)\\s+' + esc(place) + '\\b', 'i').test(query) || (!explicit && asks(/\b(museums?|spaces?|galleries|institutions?|list|show|find)\b/)));
+      // A space named with its city ("Who funds the Guggenheim in New York?") is a question about the space, not a request for
+      // the city's list (5 Dec 2026); "museums in New York" still lists, whatever name its words happen to match.
+      const listAsked = asks(/\b(museums|spaces|galleries|institutions|list)\b/);
+      const inPlace = place && (((!explicit || listAsked) && new RegExp('\\b(in|near|around|across)\\s+' + esc(place) + '\\b', 'i').test(query)) || (!explicit && asks(/\b(museums?|spaces?|galleries|institutions?|list|show|find)\b/)));
       // The flagged spaces, with the reason on each record; in a place when one is named.
       // The spaces with nothing flagged.
       if (!explicit && asks(/\b(no flags?|not flagged|unflagged|without (?:any )?flags?|never flagged)\b/)) {
@@ -23448,26 +23480,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1007"></script>
-<script src="assets/note-aids.js?v=1007" defer></script>
-<script src="assets/place-list.js?v=1007" defer></script>
-<script src="assets/chat-share.js?v=1007" defer></script>
-<script src="assets/note-files.js?v=1007" defer></script>
-<script src="assets/funding-views.js?v=1007"></script>
-<script src="assets/years.js?v=1007"></script>
-<script src="assets/layers.js?v=1007"></script>
-<script src="assets/critique-gallery-data.js?v=1007"></script>
-<script src="assets/critique-captions.js?v=1007"></script>
-<script src="assets/critique-gallery.js?v=1007"></script>
-<script src="assets/hq-detail.js?v=1007"></script>
-<script src="assets/influence-mode.js?v=1007"></script>
-<script src="assets/bubbles.js?v=1007" defer></script>
-<script src="assets/phone-maps.js?v=1007"></script>
-<script src="assets/desktop-maps.js?v=1007"></script>
-<script src="assets/chat-resize.js?v=1007"></script>
-<script src="assets/frame-refusers.js?v=1007"></script>
-<script src="assets/link-pane.js?v=1007"></script>
-<script src="assets/tab-suggest.js?v=1007"></script>
-<script src="assets/permalinks.js?v=1007"></script>
+<script src="assets/typeset.js?v=1009"></script>
+<script src="assets/note-aids.js?v=1009" defer></script>
+<script src="assets/place-list.js?v=1009" defer></script>
+<script src="assets/chat-share.js?v=1009" defer></script>
+<script src="assets/note-files.js?v=1009" defer></script>
+<script src="assets/funding-views.js?v=1009"></script>
+<script src="assets/years.js?v=1009"></script>
+<script src="assets/layers.js?v=1009"></script>
+<script src="assets/critique-gallery-data.js?v=1009"></script>
+<script src="assets/critique-captions.js?v=1009"></script>
+<script src="assets/critique-gallery.js?v=1009"></script>
+<script src="assets/hq-detail.js?v=1009"></script>
+<script src="assets/influence-mode.js?v=1009"></script>
+<script src="assets/bubbles.js?v=1009" defer></script>
+<script src="assets/phone-maps.js?v=1009"></script>
+<script src="assets/desktop-maps.js?v=1009"></script>
+<script src="assets/chat-resize.js?v=1009"></script>
+<script src="assets/frame-refusers.js?v=1009"></script>
+<script src="assets/link-pane.js?v=1009"></script>
+<script src="assets/tab-suggest.js?v=1009"></script>
+<script src="assets/permalinks.js?v=1009"></script>
 </body>
 </html>
