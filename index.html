@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1012"></script>
+  <script src="assets/load-image-data.js?v=1013"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1012">
-  <link rel="stylesheet" href="assets/sheet.css?v=1012">
-  <script src="assets/config.js?v=1012"></script>
-  <script src="assets/analytics.js?v=1012"></script>
-  <script src="assets/subtopic.js?v=1012"></script>
-  <script src="assets/names.js?v=1012"></script>
-  <script src="assets/grounding.js?v=1012"></script>
-  <script src="assets/repeats.js?v=1012"></script>
-  <script src="assets/intro-narration.js?v=1012"></script>
-  <script src="assets/first-search.js?v=1012"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1013">
+  <link rel="stylesheet" href="assets/sheet.css?v=1013">
+  <script src="assets/config.js?v=1013"></script>
+  <script src="assets/analytics.js?v=1013"></script>
+  <script src="assets/subtopic.js?v=1013"></script>
+  <script src="assets/names.js?v=1013"></script>
+  <script src="assets/grounding.js?v=1013"></script>
+  <script src="assets/repeats.js?v=1013"></script>
+  <script src="assets/intro-narration.js?v=1013"></script>
+  <script src="assets/first-search.js?v=1013"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=1012"></script>
+  <script src="assets/load-image.js?v=1013"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1012"></script>
-  <script src="assets/money-ids.js?v=1012"></script>
+  <script src="assets/institutions.js?v=1013"></script>
+  <script src="assets/money-ids.js?v=1013"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11127,14 +11127,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1012';
+    const ATLAS_RELEASE = 'culture-atlas-v1013';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1012').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1013').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -17748,7 +17748,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     window.PLACE_LEAD_IN = PLACE_LEAD_IN;
     // A space named with a city or a country ("the Guggenheim in Bilbao") is the namesake there: the place picks between
     // spaces that share the name, it does not replace the space (the atlas has four Guggenheims).
-    function namesakeInPlace(inst, text) {
+    function namesakeInPlace(inst, text, out) {
       if (!inst || !text) return inst;
       const t = String(text).toLowerCase();
       // "Museums in Berlin rated worse than MoMA" asks for a list; the space it names stays as it is.
@@ -17768,7 +17768,24 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const key = [...new Set(wordsOf(t))].filter(w => own.has(w) && !skip.has(w));
       if (!key.length) return inst;
       const there = ALL_INSTITUTIONS.filter(i => { if (i === inst || !inPlace(i)) return false; const n = namesOf(i); return key.every(w => n.has(w)); });
-      if (!there.length) return inst;
+      if (!there.length) {
+        // No namesake in the place: when the place is named right beside the name ("the Guggenheim in Paris", not "did the
+        // British Museum lend to Greece"), the caller can say so (noNamesakeNote).
+        if (out) {
+          const src = String(text), at = (w) => { const m = new RegExp('(?<![\\p{L}\\p{N}])' + esc(w) + '(?![\\p{L}\\p{N}])', 'iu').exec(src); return m ? [m.index, m.index + m[0].length] : null; };
+          const spans = key.map(at).filter(Boolean), pAt = at(place);
+          if (spans.length && pAt) {
+            const from = Math.min(...spans.map(x => x[0])), to = Math.max(...spans.map(x => x[1]));
+            const beside = pAt[0] >= to ? /^[\s,]*(?:(?:in|at|near|of)\s+)?(?:the\s+)?$/i.test(src.slice(to, pAt[0])) : /^\s+$/.test(src.slice(pAt[1], from));
+            if (beside) {
+              const typedName = src.slice(from, to);
+              const known = [inst.name].concat(inst.aliases || []).filter(n => String(n).toLowerCase() === typedName.toLowerCase()).sort((x, y) => (x === x.toLowerCase()) - (y === y.toLowerCase()))[0];
+              out.missing = { label: known || typedName.replace(/(^|\s)(\p{Ll})/gu, (m, sp, c) => sp + c.toUpperCase()), place };
+            }
+          }
+        }
+        return inst;
+      }
       return there.sort((x, y) => wordsOf(x.name).length - wordsOf(y.name).length || x.name.localeCompare(y.name))[0];
     }
     function findMentionedInst(text) {
@@ -17778,6 +17795,17 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const exact = ALL_INSTITUTIONS.find(i => i.name.toLowerCase() === typed);
       if (exact) return exact;
       return namesakeInPlace(findMentionedInstByName(text), text);
+    }
+    // "Who funds the Guggenheim in Paris?": the atlas has no Guggenheim there, and the answer says so before it goes on about
+    // the one the name does match (user, 5 Dec 2026: "Say there is no Guggenheim in Paris when none exists").
+    function noNamesakeNote(text) {
+      if (!text) return '';
+      const typed = String(text).toLowerCase().trim();
+      if (ALL_INSTITUTIONS.some(i => i.name.toLowerCase() === typed)) return '';
+      const out = {}, inst = namesakeInPlace(findMentionedInstByName(text), text, out);
+      if (!inst || !out.missing) return '';
+      const where = [inst.city, inst.country].filter(Boolean)[0];
+      return `<p>The atlas has no ${escapeHtml(out.missing.label)} in ${escapeHtml(out.missing.place)}. What follows is about ${escapeHtml(inst.name)}${where ? ' in ' + escapeHtml(where) : ''}.</p>`;
     }
     function findMentionedInstByName(text) {
       const typed = (text || '').toLowerCase().trim();
@@ -18563,7 +18591,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         return [...own.slice(0, 2), ...out, ...own.slice(2)].filter((q, i, a) => a.indexOf(q) === i).slice(0, 4);
       };
       // gossip: the whole reply is reported, unverified items (a list of flagged spaces); a plain record, a city list or a status line is not.
-      const answer = (html, follow, gossip) => appendCuratorMessage(`<div class="space-y-3"${gossip ? ' data-gossip="list"' : ''}>${html}</div>`, follow || followFor());
+      const answer = (html, follow, gossip) => appendCuratorMessage(`<div class="space-y-3"${gossip ? ' data-gossip="list"' : ''}>${absentNote}${html}</div>`, follow || followFor());
       const asks = (re) => re.test(q);
       // A yes to the Gossip-mode closing question (GOSSIP_HOOKS): the next story, one at a time.
       if (isGossipModeActive && /^\s*(yes|yeah|yep|yes please|sure|ok(ay)?|more|go on|tell me (another|more)|another( one)?|next( one)?)[\s.!?]*$/i.test(query)) {
@@ -18571,6 +18599,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         return;
       }
       const explicit = findMentionedInst(query);
+      // Said once, ahead of the answer, when the question puts the space in a place where the atlas has none of that name.
+      const absentNote = explicit ? noNamesakeNote(query) : '';
       const active = typeof getActiveTargetInstitution === 'function' ? getActiveTargetInstitution(q) : null;
       let target = explicit || active;
       // A name the visitor types on its own ("moma", "tell me about MoMA") flies the map in to the space, as a click on its pin does,
@@ -18603,6 +18633,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const modelOn = (aiApiKey && aiApiKey !== _SYS_KEY) || !!ATLAS_AI_PROXY_URL;
       const askModel = async () => {
         if (!modelOn) return false;
+        // The model took the place in the question as fact ("The Guggenheim Collection in Paris is funded by…") right after
+        // the line saying the atlas has none there, so that question is answered from the record.
+        if (absentNote) return false;
         // Gossip about one space is told from the record's own items when the model is the chat Worker's small open model:
         // it pasted item codes and headlines, dated events wrongly and named junior staff (1 Dec 2026, "fix all the gossip
         // mode replies"). A visitor's own Anthropic key still gets the model's telling; a money question goes to the model.
@@ -18634,7 +18667,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
                 // Only the gossip prints: no reasoning panel, no scraped-source card, no follow-up chips. The balloon (assets/bubbles.js) goes round a turn marked data-gossip.
                 // The outlets the gossip names link to the reports (linkOutletNames); nothing is added under it.
                 const gossipHtml = aiRes.none ? aiHtml : linkOutletNames(aiHtml, answerInsts(linkifyInstNames(aiHtml), target, query));
-                appendCuratorMessage(aiRes.none ? (target ? aiHtml : '<p>None found.</p>') : `<div class="space-y-3" data-gossip="ai">${gossipHtml}</div>`, modelChips(target, query));
+                appendCuratorMessage(aiRes.none ? (target ? aiHtml : '<p>None found.</p>') : `<div class="space-y-3" data-gossip="ai">${absentNote}${gossipHtml}</div>`, modelChips(target, query));
                 return true;
               }
               let thinkingData = null;
@@ -18655,7 +18688,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
               // In Gossip mode the gossip of the museum a money question is about comes first (gossipAheadHtml).
               const ahead = queryAI.lastGossipAhead ? gossipAheadHtml(queryAI.lastGossipAhead) : '';
               // In a <div>, so the renderer takes the turn as finished HTML and leaves the links' addresses alone.
-              appendCuratorMessage(ahead || srcLine || linked !== named ? `<div class="chat-answer-sourced">${ahead}${linked}${srcLine}</div>` : linked, modelChips(target, query), webIntel, thinkingData);
+              appendCuratorMessage(absentNote || ahead || srcLine || linked !== named ? `<div class="chat-answer-sourced">${absentNote}${ahead}${linked}${srcLine}</div>` : linked, modelChips(target, query), webIntel, thinkingData);
               return true;
             }
           } catch (aiErr) {
@@ -23502,26 +23535,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1012"></script>
-<script src="assets/note-aids.js?v=1012" defer></script>
-<script src="assets/place-list.js?v=1012" defer></script>
-<script src="assets/chat-share.js?v=1012" defer></script>
-<script src="assets/note-files.js?v=1012" defer></script>
-<script src="assets/funding-views.js?v=1012"></script>
-<script src="assets/years.js?v=1012"></script>
-<script src="assets/layers.js?v=1012"></script>
-<script src="assets/critique-gallery-data.js?v=1012"></script>
-<script src="assets/critique-captions.js?v=1012"></script>
-<script src="assets/critique-gallery.js?v=1012"></script>
-<script src="assets/hq-detail.js?v=1012"></script>
-<script src="assets/influence-mode.js?v=1012"></script>
-<script src="assets/bubbles.js?v=1012" defer></script>
-<script src="assets/phone-maps.js?v=1012"></script>
-<script src="assets/desktop-maps.js?v=1012"></script>
-<script src="assets/chat-resize.js?v=1012"></script>
-<script src="assets/frame-refusers.js?v=1012"></script>
-<script src="assets/link-pane.js?v=1012"></script>
-<script src="assets/tab-suggest.js?v=1012"></script>
-<script src="assets/permalinks.js?v=1012"></script>
+<script src="assets/typeset.js?v=1013"></script>
+<script src="assets/note-aids.js?v=1013" defer></script>
+<script src="assets/place-list.js?v=1013" defer></script>
+<script src="assets/chat-share.js?v=1013" defer></script>
+<script src="assets/note-files.js?v=1013" defer></script>
+<script src="assets/funding-views.js?v=1013"></script>
+<script src="assets/years.js?v=1013"></script>
+<script src="assets/layers.js?v=1013"></script>
+<script src="assets/critique-gallery-data.js?v=1013"></script>
+<script src="assets/critique-captions.js?v=1013"></script>
+<script src="assets/critique-gallery.js?v=1013"></script>
+<script src="assets/hq-detail.js?v=1013"></script>
+<script src="assets/influence-mode.js?v=1013"></script>
+<script src="assets/bubbles.js?v=1013" defer></script>
+<script src="assets/phone-maps.js?v=1013"></script>
+<script src="assets/desktop-maps.js?v=1013"></script>
+<script src="assets/chat-resize.js?v=1013"></script>
+<script src="assets/frame-refusers.js?v=1013"></script>
+<script src="assets/link-pane.js?v=1013"></script>
+<script src="assets/tab-suggest.js?v=1013"></script>
+<script src="assets/permalinks.js?v=1013"></script>
 </body>
 </html>
