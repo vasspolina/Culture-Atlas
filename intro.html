@@ -75,7 +75,8 @@
         main#main > div.welcome h1.tilt,main#main > div.welcome .collage{height:150vw!important}
         main#main > div.welcome .collage .cl1{left:5%!important;top:4%!important;width:44vw!important}
         main#main > div.welcome .collage .cl2{left:30%!important;top:70%!important;width:62vw!important}
-        main#main > div.welcome .collage .cl3{left:48%!important;top:50%!important;width:48vw!important}
+        /* The third picture hangs from its bottom edge, 14vw above the second, whatever its height: the title has a clear strip between the two (user, 5 Dec 2026: "widen the gap between the poster and the print on phones"). */
+        main#main > div.welcome .collage .cl3{left:48%!important;top:auto!important;bottom:59vw!important;width:48vw!important}
         main#main > div.welcome .collage .cl4{left:41%!important;top:6%!important;width:56vw!important}
         }
       main#main > div.page{max-width:50rem!important;margin:calc(var(--sh-s-lh) * 2) auto calc(var(--sh-s-lh) * 2)!important;columns:2 18rem!important;column-gap:2.4rem!important;
