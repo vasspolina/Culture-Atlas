@@ -104,7 +104,7 @@ RANGE = re.compile(r'\bfrom\b.*\bto\b|\bto the present\b|\bspanning\b|\bthrough\
 # A year dates a collection only in these phrasings, never as the date of a gift or an event.
 YEAR_RANGE = re.compile(r'\b(?:art|works|artworks|objects|paintings?)\s+(?:made\s+)?(?:from|after)\s+(?:the\s+)?(?:\d{4}\s+\w+\s+\w+\s+)?(\d{4})s?\b|\b(\d{4})s?\s+(?:to the present|onwards?|to today)', re.I)
 
-COLLECTION = re.compile(r'\bcollection|\bholds?\b|\bholdings\b|\bworks (by|from|of)\b|\bdevoted to\b|\bdedicated to\b|\bspeciali[sz]\w*|\bfocus\w*|\bcovering\b|\bspanning\b|\branges? from\b|\bruns from\b|\bwhat is there\b|\bshows\b|\bcovers\b|\bon site\b|\bgalleries\b', re.I)
+COLLECTION = re.compile(r'\bcollection|\bholds?\b|\bholdings\b|\bworks (by|from|of)\b|\bdevoted to\b|\bdedicated to\b|\bspeciali[sz]\w*|\bfocus\w*|\bcovering\b|\bspanning\b|\branges? from\b|\bruns from\b|\bwhat is there\b|\bcollects\b|\bpresents\b|\bshows\b|\bcovers\b|\bon site\b|\bgalleries\b', re.I)
 
 
 NOT_PERIOD = re.compile(r'renaissance rom\b|\brenaissance society\b|\bmodernist (galleries|gallery|wing|block)\b|\bthe old masters? (gallery|galleries)\b', re.I)
@@ -201,7 +201,12 @@ def read_space(x):
                 if (re.search(r'(?i)\b(archiv\w*|librar\w+|reading room)\b', opens) or re.search(r'(?i)\blinear feet\b', sent)) \
                         and not re.search(r'(?i)archiv|librar', name):
                     continue
-                if COLLECTION.search(sent):
+                # "What is there:" opened the line about the collection until 5 Dec 2026; those lines now open "It has ...".
+                # So does a line that lists a prints cabinet, a photo library and an archive, which is about papers: it is
+                # read only when it has a collection word of its own.
+                it_has = re.match(r'It has (?!been\b)', sent) and \
+                    len(re.findall(r'(?i)\b(archiv\w*|librar\w+|reading room)\b', sent)) < 2
+                if it_has or COLLECTION.search(sent):
                     b = markers(sent, own_name=name)
                     if b and not set(b) <= got:
                         got |= set(b)
