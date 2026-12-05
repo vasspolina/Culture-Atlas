@@ -452,13 +452,40 @@
   function centre() {
     const hdr = document.querySelector('header.top'), hb = hdr ? hdr.offsetHeight : 0;   // the header is sticky at the top
     const midY = (hb + window.innerHeight) / 2, midX = document.documentElement.clientWidth / 2;
+    let shift = null;
     document.querySelectorAll('.welcome :is(.words,.splash) .wl').forEach(el => {
       const box = el.parentNode.getBoundingClientRect();
       // Kept inside the band, so on a phone, where the band is shorter than the window, the title is not cut.
-      const half = el.offsetHeight / 2, y = Math.min(Math.max(midY - (box.top + window.scrollY), half), box.height - half);
+      const half = el.offsetHeight / 2, lo = half, hi = box.height - half;
+      let y = Math.min(Math.max(midY - (box.top + window.scrollY), lo), hi);
       el.style.setProperty('top', y.toFixed(1) + 'px', 'important');
       el.style.setProperty('left', (midX - box.left).toFixed(1) + 'px', 'important');
+      if (shift === null) shift = clear(el, lo - y, hi - y);      // worked out once, the copies follow
+      if (shift) el.style.setProperty('top', (y + shift).toFixed(1) + 'px', 'important');
     });
+  }
+  // On a phone the title is small and the pictures are stacked, so a picture's top or bottom edge can run along a
+  // line of the title and cut every letter of it across, black above and white below (user, 5 Dec 2026: "move the
+  // title off the print's edge on phones"). The title is moved up or down by the least that leaves no line cut
+  // that way; an edge crossing a line from the side, which splits single letters, is left alone.
+  function clear(el, min, max) {
+    if (window.innerWidth > 600) return 0;
+    const lines = [...el.querySelectorAll('.ln')].map(ln => {
+      const rs = [...ln.querySelectorAll('.ch:not(.gap)')].map(c => c.getBoundingClientRect());
+      return { t: Math.min(...rs.map(r => r.top)), b: Math.max(...rs.map(r => r.bottom)),
+               l: Math.min(...rs.map(r => r.left)), r: Math.max(...rs.map(r => r.right)) };
+    });
+    const edges = [];
+    document.querySelectorAll('.welcome .collage a.cl').forEach(a => {
+      const r = a.getBoundingClientRect();
+      if (r.height > 1) edges.push({ y: r.top, l: r.left, r: r.right }, { y: r.bottom, l: r.left, r: r.right });
+    });
+    const cut = s => lines.some(L => edges.some(e => e.y > L.t + s + 3 && e.y < L.b + s - 3 &&
+      Math.min(L.r, e.r) - Math.max(L.l, e.l) > .15 * (L.r - L.l)));
+    for (let d = 0; d <= 140; d += 2) for (const s of d ? [d, -d] : [0]) {
+      if (s >= min && s <= max && !cut(s)) return s;
+    }
+    return 0;
   }
   centre();
   // Read again a little later: a theme change fades the page ground, and the first reading can catch it half way.
