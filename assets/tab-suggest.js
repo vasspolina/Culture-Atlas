@@ -75,10 +75,15 @@
       var letters = frag.replace(/[^a-z0-9]/g, '');
       if (letters.length < 3) continue;
       if (!/\s/.test(frag) && STOP[frag]) continue;
+      var whole = false;
       for (var i = 0; i < index.length; i++) {
         var it = index[i];
         if (it.key.length > frag.length && it.key.indexOf(frag) === 0) return it.text.slice(frag.length);
+        if (it.key === frag) whole = true;
       }
+      // The words typed are a whole name with nothing longer to finish it as, so the name is done: its last word alone
+      // is not tried, which finished "Tate Modern" as "Tate Moderna Malmö".
+      if (whole) return '';
     }
     return '';
   }

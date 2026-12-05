@@ -65,6 +65,22 @@
   function quotes(s, lang) {
     var m = marksFor(lang), O = m[0], C = m[1], IO = m[2], IC = m[3];
     var OPEN = '\u0001', CLOSE = '\u0002', IOPEN = '\u0003', NOPEN = '\u0005', NCLOSE = '\u0006';
+    // Text that is already set (the pass meets its own output again when a node is split or redrawn) keeps its levels:
+    // an inner pair inside an outer pair stays inner. Without this the rule below reads the inner doubles as outer marks
+    // and the second pass sets ‘“Affordable” Living’ as ‘‘Affordable’ Living’. Swedish uses one sign for open and close,
+    // so its levels cannot be told apart and are left to the rules below.
+    if (O !== C && IO !== IC) {
+      var END = esc(C) + '(?=[\\s.,;:!?)\\]]|$)';
+      var IN = '(?:(?!' + esc(IO) + '|' + esc(IC) + ')[\\s\\S])*';
+      var PAIR = esc(IO) + IN + esc(IC);
+      // Up to the first inner pair an English closing mark may be an apostrophe (Photographers’ Gallery), so it is
+      // passed over; after the pair the next closing mark ends the quotation.
+      var SET = new RegExp(esc(O) + '((?:(?!' + esc(O) + '|' + esc(IO) + ')[^\\u0001\\u0002])*?' + PAIR +
+        '(?:(?!' + esc(O) + '|' + END + '|' + esc(IO) + ')[^\\u0001\\u0002]|' + PAIR + ')*?)' + END, 'g');
+      s = s.replace(SET, function (whole, inner) {
+        return OPEN + inner.replace(new RegExp(esc(IO) + '(' + IN + ')' + esc(IC), 'g'), NOPEN + '$1' + NCLOSE) + CLOSE;
+      });
+    }
     s = s
       // Straight doubles, and curly doubles the model already wrote, become the outer pair.
       .replace(/(^|[\s(\[–—‘])["“]/g, '$1' + OPEN).replace(/["“”]/g, CLOSE)

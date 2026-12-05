@@ -21,4 +21,5 @@ scripts, so most tests load them into a `vm` context and call what they set on t
 | `name-request.test.mjs`, `names.test.mjs` | Matching a typed space or city name to a record. |
 | `release.test.mjs` | The page reloads itself when its release differs from the live one. |
 | `repeats.test.mjs` | A sentence is never shown twice. Also run by the deploy workflow. |
+| `typeset.test.mjs` | `assets/typeset.js`: a quotation inside a quotation takes the inner marks, and setting a text twice changes nothing. |
 | `subtopic.test.mjs`, `tab-suggest.test.mjs` | Question topics and the Tab suggestion in the chat box. |
