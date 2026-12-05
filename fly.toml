@@ -9,7 +9,7 @@ primary_region = "ams"
 [env]
   PORT = "4000"
   DATABASE_URL = "file:/data/reports.db"
-  ALLOWED_ORIGINS = "https://vasspolina.github.io"
+  ALLOWED_ORIGINS = "https://leavingitonthetable.com,https://www.leavingitonthetable.com,https://vasspolina.github.io"
   TRUST_PROXY = "1"
 
 # The SQLite file lives on a volume so notes survive restarts and deploys. SQLite takes one machine only.
