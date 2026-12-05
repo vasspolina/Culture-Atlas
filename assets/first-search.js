@@ -75,7 +75,7 @@
     box.setAttribute('role', 'search');
     box.innerHTML =
       '<label class="sr-only" for="firstSearch' + k + '">Search museums, spaces and funders by name</label>' +
-      '<input id="firstSearch' + k + '" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="firstSearchList' + k + '" placeholder="Search a museum, space or funder">' +
+      '<input id="firstSearch' + k + '" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="firstSearchList' + k + '" placeholder="Search museums and funders">' +
       '<ul id="firstSearchList' + k + '" class="first-search-list" role="listbox" aria-label="Museums, spaces and funders" hidden></ul>' +
       '<p class="first-search-none" aria-live="polite"></p>';
     var input = box.querySelector('input'), list = box.querySelector('ul'), none = box.querySelector('.first-search-none');
