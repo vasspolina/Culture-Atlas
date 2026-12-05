@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1009"></script>
+  <script src="assets/load-image-data.js?v=1012"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1009">
-  <link rel="stylesheet" href="assets/sheet.css?v=1009">
-  <script src="assets/config.js?v=1009"></script>
-  <script src="assets/analytics.js?v=1009"></script>
-  <script src="assets/subtopic.js?v=1009"></script>
-  <script src="assets/names.js?v=1009"></script>
-  <script src="assets/grounding.js?v=1009"></script>
-  <script src="assets/repeats.js?v=1009"></script>
-  <script src="assets/intro-narration.js?v=1009"></script>
-  <script src="assets/first-search.js?v=1009"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1012">
+  <link rel="stylesheet" href="assets/sheet.css?v=1012">
+  <script src="assets/config.js?v=1012"></script>
+  <script src="assets/analytics.js?v=1012"></script>
+  <script src="assets/subtopic.js?v=1012"></script>
+  <script src="assets/names.js?v=1012"></script>
+  <script src="assets/grounding.js?v=1012"></script>
+  <script src="assets/repeats.js?v=1012"></script>
+  <script src="assets/intro-narration.js?v=1012"></script>
+  <script src="assets/first-search.js?v=1012"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=1009"></script>
+  <script src="assets/load-image.js?v=1012"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -958,7 +958,7 @@ return maplibregl$1;
                 <!-- Right Controls -->
                 <div class="flex items-center gap-3">
                   <!-- Voice Toggle Button -->
-                  <button id="curatorVoiceToggleBtn" type="button" class="meta flex items-center gap-1_5 is-on" aria-pressed="true" title="Answers are read aloud. Press to stop">
+                  <button id="curatorVoiceToggleBtn" type="button" class="meta flex items-center gap-1_5" aria-pressed="false" title="Answers are not read aloud. Press to turn on">
                     <span id="curatorVoiceToggleIcon"></span>
                     <span id="curatorVoiceToggleLabel">Voice</span>
                   </button>
@@ -1048,7 +1048,7 @@ return maplibregl$1;
       <div id="mobileComposerActions">
         <button id="mobileStickyShareBtn" type="button" onclick="window.toggleChatShare()" title="Add what you know, or what the atlas is missing">Share information</button>
         <span class="flex-1"></span>
-        <button id="mobileStickyVoiceBtn" type="button" aria-pressed="true" aria-label="Voice: read answers aloud" title="Read answers aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button id="mobileStickyVoiceBtn" type="button" aria-pressed="false" aria-label="Voice: read answers aloud" title="Read answers aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button id="mobileKbCloseBtn" class="kb-close-btn" type="button" aria-label="Close the keyboard" title="Close the keyboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <button id="mobileStickySendBtn" type="button" class="absolute right-1_5 top-1_5 bottom-1_5 px-3 flex items-center space-x-1_5" aria-label="Send message" title="Send message">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1009"></script>
-  <script src="assets/money-ids.js?v=1009"></script>
+  <script src="assets/institutions.js?v=1012"></script>
+  <script src="assets/money-ids.js?v=1012"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11127,14 +11127,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1009';
+    const ATLAS_RELEASE = 'culture-atlas-v1012';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1009').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1012').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12446,8 +12446,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           // when the text changes width at a zoom threshold, the bigger city re-measured first
           // used to evict five neighbours at once and seat five others.
           const aShown = lastShownCityLabels.has(a.name), bShown = lastShownCityLabels.has(b.name);
-          if (aShown !== bShown) return aShown ? -1 : 1;
-          return (b.count || 0) - (a.count || 0);
+          // A name on screen counts four times its spaces, so it keeps its turn against any city up to four times its
+          // size, and no more: on a tablet's small map the first frames seated Edinburgh (8), Basel (8) and Nizhny
+          // Novgorod (2) around London (54), and London, never on screen, was laid out after them for good.
+          return (b.count || 0) * (bShown ? 4 : 1) - (a.count || 0) * (aShown ? 4 : 1) || (aShown !== bShown ? (aShown ? -1 : 1) : 0);
         });
 
         // In the money map's mode (assets/layers.js, MONEY MODE) the map carries one space and its funders: no city marks.
@@ -12572,6 +12574,17 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             const ownDisk = isClustered ? null : lastCityDisks.get(city.name.toLowerCase().trim());
             if (ownDisk && ownDisk.y < yAbove + bh + 2) yAbove = ownDisk.y - bh - 2;
             if (ownDisk && ownDisk.y + ownDisk.h + 2 > yBelow) yBelow = ownDisk.y + ownDisk.h + 2;
+            // The same for an alert mark of its own at its dot (London's, Seoul's): the name stands above the mark or below
+            // it. On a small map (a phone's, a tablet's) the mark, 26px, took every place the name has at its dot, so the
+            // city went unnamed and a neighbour's name was laid over the mark ("Edinburgh" across the V&A's).
+            {
+              const ck = city.name.toLowerCase().trim();
+              markObstacles.forEach(m => {
+                if (!m.alert || m.city !== ck || Math.abs(m.x + m.w / 2 - pt.x) > 30 || Math.abs(m.y + m.h / 2 - pt.y) > 30) return;
+                if (m.y < yAbove + bh + 2) yAbove = m.y - bh - 2;
+                if (m.y + m.h + 2 > yBelow) yBelow = m.y + m.h + 2;
+              });
+            }
 
             // A label drawn last frame keeps its place unless it actually overlaps another; a new
             // label needs 8px of air. Without this, labels flickered on and off through a zoom as
@@ -12588,6 +12601,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             const clippedAt = (x) => x < edgeInset || x + bw > width - edgeInset;
             const ownKey = city.name.toLowerCase().trim();
             const marksAt = (x, y) => marksUnder(x, y, bw, bh, ownKey, null);
+            const alertAt = (x, y) => markObstacles.some(m => m.alert && !(x + bw <= m.x || x >= m.x + m.w || y + bh <= m.y || y >= m.y + m.h));
 
             // Where the name may sit: above its dot, then slid left or right along it (the tail still reaches the dot,
             // so it slides at most half its width less the tail's reach), then the same below the dot. The place it
@@ -12656,7 +12670,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
               if (!spot && (!dotUnder || mustShow || (city.count || 0) >= 10) && (mustShow || mayCover)) {
                 // Only the places at its dot, so a name that has to cover something at least stays at its city.
                 const near = spots.filter(s => free(s) && !s.lvl && !s.side), ok = near.length ? near : spots.filter(free);
-                if (ok.length) spot = ok.reduce((best, s) => marksAt(s.x, s.y) < marksAt(best.x, best.y) ? s : best, ok[0]);
+                // Never across an alert mark, which is drawn over the name and leaves both unreadable; a picked city excepted.
+                const pool = mustShow ? ok : ok.filter(s => !alertAt(s.x, s.y));
+                if (pool.length) spot = pool.reduce((best, s) => marksAt(s.x, s.y) < marksAt(best.x, best.y) ? s : best, pool[0]);
               }
             };
             // A counted city keeps the form it had last frame while that form still fits: a name shown last frame stays a name
@@ -12664,7 +12680,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             // the choice swung every frame: a name on screen is laid out early, before its neighbours, so its dots were clear and
             // it unfolded; as dots it was laid out late, its dots were no longer clear and its name came back. London and Dublin
             // swapped name and dots at every frame (user, 20 Nov 2026: "the map titles badly flickering").
-            if (wasShown) { cover(); unfold(); } else { unfold(); cover(); }
+            // A city of ten spaces or more tries its name first as well: on a small map London (54) and Seoul (32) found no
+            // place clear of every mark, became dots, and the names around them were those of cities a tenth their size.
+            if (wasShown || (city.count || 0) >= 10) { cover(); unfold(); } else { unfold(); cover(); }
             // A counted city with no place for its name and dots that would touch a name shows its dots all the same, under the
             // names. Left out, it had neither name nor dots, so Milan and Venice vanished for a frame or three and came back.
             if (!spot && isClustered && !mustShow && foldedByCity.has(ownKey) && !unfoldedCities.has(ownKey)) {
@@ -17847,7 +17865,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     const curatorScrollArea = document.getElementById('curatorScrollArea');
     const curatorTyping = document.getElementById('curatorTyping');
 
-    let curatorAutoVoiceEnabled = true;
+    // Answers are read aloud only when the visitor has asked for it; the choice is kept between visits.
+    let curatorAutoVoiceEnabled = false;
+    try { curatorAutoVoiceEnabled = localStorage.getItem('atlas-voice') === 'on'; } catch (e) {}
     let autoSpeakNextCuratorResponse = false;
 
     // The end of the conversation stays in view while an answer grows: an answer is written out over a few seconds and is taller when it is done
@@ -20472,6 +20492,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     curatorVoiceToggleBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       curatorAutoVoiceEnabled = !curatorAutoVoiceEnabled;
+      try { localStorage.setItem('atlas-voice', curatorAutoVoiceEnabled ? 'on' : 'off'); } catch (e) {}
       if (!curatorAutoVoiceEnabled) {
         autoSpeakNextCuratorResponse = false;
         if (window.speechSynthesis) {
@@ -20490,6 +20511,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       updateCuratorVoiceToggleUI();
     });
     window.updateCuratorVoiceToggleUI = updateCuratorVoiceToggleUI;
+    updateCuratorVoiceToggleUI();
     // One switch for the desktop and the phone buttons: the desktop button owns the state.
     window.toggleCuratorVoice = function () { curatorVoiceToggleBtn?.click(); };
 
@@ -23480,26 +23502,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1009"></script>
-<script src="assets/note-aids.js?v=1009" defer></script>
-<script src="assets/place-list.js?v=1009" defer></script>
-<script src="assets/chat-share.js?v=1009" defer></script>
-<script src="assets/note-files.js?v=1009" defer></script>
-<script src="assets/funding-views.js?v=1009"></script>
-<script src="assets/years.js?v=1009"></script>
-<script src="assets/layers.js?v=1009"></script>
-<script src="assets/critique-gallery-data.js?v=1009"></script>
-<script src="assets/critique-captions.js?v=1009"></script>
-<script src="assets/critique-gallery.js?v=1009"></script>
-<script src="assets/hq-detail.js?v=1009"></script>
-<script src="assets/influence-mode.js?v=1009"></script>
-<script src="assets/bubbles.js?v=1009" defer></script>
-<script src="assets/phone-maps.js?v=1009"></script>
-<script src="assets/desktop-maps.js?v=1009"></script>
-<script src="assets/chat-resize.js?v=1009"></script>
-<script src="assets/frame-refusers.js?v=1009"></script>
-<script src="assets/link-pane.js?v=1009"></script>
-<script src="assets/tab-suggest.js?v=1009"></script>
-<script src="assets/permalinks.js?v=1009"></script>
+<script src="assets/typeset.js?v=1012"></script>
+<script src="assets/note-aids.js?v=1012" defer></script>
+<script src="assets/place-list.js?v=1012" defer></script>
+<script src="assets/chat-share.js?v=1012" defer></script>
+<script src="assets/note-files.js?v=1012" defer></script>
+<script src="assets/funding-views.js?v=1012"></script>
+<script src="assets/years.js?v=1012"></script>
+<script src="assets/layers.js?v=1012"></script>
+<script src="assets/critique-gallery-data.js?v=1012"></script>
+<script src="assets/critique-captions.js?v=1012"></script>
+<script src="assets/critique-gallery.js?v=1012"></script>
+<script src="assets/hq-detail.js?v=1012"></script>
+<script src="assets/influence-mode.js?v=1012"></script>
+<script src="assets/bubbles.js?v=1012" defer></script>
+<script src="assets/phone-maps.js?v=1012"></script>
+<script src="assets/desktop-maps.js?v=1012"></script>
+<script src="assets/chat-resize.js?v=1012"></script>
+<script src="assets/frame-refusers.js?v=1012"></script>
+<script src="assets/link-pane.js?v=1012"></script>
+<script src="assets/tab-suggest.js?v=1012"></script>
+<script src="assets/permalinks.js?v=1012"></script>
 </body>
 </html>
