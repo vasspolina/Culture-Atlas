@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1013"></script>
+  <script src="assets/load-image-data.js?v=1014"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1013">
-  <link rel="stylesheet" href="assets/sheet.css?v=1013">
-  <script src="assets/config.js?v=1013"></script>
-  <script src="assets/analytics.js?v=1013"></script>
-  <script src="assets/subtopic.js?v=1013"></script>
-  <script src="assets/names.js?v=1013"></script>
-  <script src="assets/grounding.js?v=1013"></script>
-  <script src="assets/repeats.js?v=1013"></script>
-  <script src="assets/intro-narration.js?v=1013"></script>
-  <script src="assets/first-search.js?v=1013"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1014">
+  <link rel="stylesheet" href="assets/sheet.css?v=1014">
+  <script src="assets/config.js?v=1014"></script>
+  <script src="assets/analytics.js?v=1014"></script>
+  <script src="assets/subtopic.js?v=1014"></script>
+  <script src="assets/names.js?v=1014"></script>
+  <script src="assets/grounding.js?v=1014"></script>
+  <script src="assets/repeats.js?v=1014"></script>
+  <script src="assets/intro-narration.js?v=1014"></script>
+  <script src="assets/first-search.js?v=1014"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=1013"></script>
+  <script src="assets/load-image.js?v=1014"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1013"></script>
-  <script src="assets/money-ids.js?v=1013"></script>
+  <script src="assets/institutions.js?v=1014"></script>
+  <script src="assets/money-ids.js?v=1014"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11127,14 +11127,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1013';
+    const ATLAS_RELEASE = 'culture-atlas-v1014';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1013').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1014').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11226,6 +11226,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     let lastPointer = null;           // where the mouse last was over the canvas, so hover follows a moving view
     let lastShownCityLabels = new Set(); // labels drawn last frame keep their place while the view moves
     const lastCityPlace = new Map();      // where each city's name sat last frame (above or below its dot, slid how far), tried first
+    const cityNameSince = new Map();      // a name not yet on the map -> when it first found a place; it shows once it has kept one for NAME_WAIT_MS
+    const cityNameNarrow = new Map();     // a name shown without its count -> when the count began to fit again (0: it does not fit)
+    const lastCityPt = new Map();         // where each city's dot was on the last frame it was on the near side, and when
+    const NAME_WAIT_MS = 200, NAME_WAIT_TIGHT_MS = 500, NAME_COUNT_MS = 1500, NAME_AHEAD_MS = 250;
     let lastCityDisks = new Map();       // city -> box of its knot of dots in this frame's view: its own label sits above it, other labels keep off it
     let lastShownInstLabels = new Set();
     let lastShownCountryLabels = new Set();
@@ -12465,6 +12469,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         const markObstacles = [];
         const foldedByCity = new Map();      // a counted city's spaces, folded into its name at the world view
         const unfoldedCities = new Set();    // counted cities that found no clear place for a name: their dots show instead
+        const waitingDots = new Set();       // counted cities whose name is waiting to show (NAME_WAIT_MS): their dots show meanwhile, and no name keeps off them
+        const namesFound = new Set();        // names not on the map that found a place this frame
+        const nowMs = performance.now();
+        const fixedBoxCount = drawnCityBoxes.length;   // the boxes laid before any city's name: the controls over the map and the picked space's name
         let markOf = () => null;
         {
           const Lr = window.atlasLayers || {};
@@ -12632,14 +12640,31 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             // Still no clear place: a counted city tries its name without the count, which is narrower. The count is
             // in the place sheet a click opens, and the name is what finds the city on the map.
             let pillText = isClustered ? city.name + ' ' + countTxt : txt;
-            if (!spot && manySpaces && pillText !== city.name) {
+            const hasCount = pillText !== city.name;
+            // A name that dropped its count takes it back only once the count has fitted for NAME_COUNT_MS without a break.
+            // Through a zoom or a drag the wider form fitted on one frame and not on the next, and the name swapped between
+            // "Dubai" and "Dubai (5)" as it went (measured: five swaps of one name in one zoom, 40 to 65 swaps a gesture).
+            let heldNarrow = false;
+            if (hasCount && manySpaces && wasShown && cityNameNarrow.has(city.name)) {
+              if (!spot) cityNameNarrow.set(city.name, 0);
+              else {
+                let t0 = cityNameNarrow.get(city.name);
+                if (!t0) { t0 = nowMs; cityNameNarrow.set(city.name, t0); }
+                if (nowMs - t0 < NAME_COUNT_MS) spot = undefined;
+              }
+              heldNarrow = !spot;
+            }
+            if (!spot && manySpaces && hasCount) {
               const fullW = bw, fullSpots = spots;
               bw = ctx.measureText(city.name).width + 28;
               spots = buildSpots();
               spot = spots.find(s => free(s) && !marksAt(s.x, s.y));
-              if (spot) pillText = city.name;
+              // A name already without its count keeps that form through the fallbacks below as well: with no clear place
+              // for either form it went back to the wide one where it covers least, and to the narrow one a frame later.
+              if (spot || heldNarrow) pillText = city.name;
               else { bw = fullW; spots = fullSpots; }
             }
+            const cameClear = !!spot;   // a place with air round it and no mark under it, not one of the fallbacks below
             // No place is clear of every mark. At the world view a counted city, its dots folded into its name, first tries
             // showing them instead (below), else it shows where it covers fewest marks; a city of one space keeps its dot
             // and gives way, as a space's own name does.
@@ -12690,6 +12715,43 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
               foldedByCity.get(ownKey).map(markOf).filter(Boolean).forEach(m => markObstacles.push(m));
             }
             if (!spot && mustShow) spot = spots.find(s => s.dx === 0 && !s.below && !s.lvl && !s.side);
+            // A NAME WAITS BEFORE IT SHOWS (user, 5 Dec 2026: "track it down", of names blinking through a zoom or a drag).
+            // While the view moves, a gap between two names opens for a few frames and closes again. A name not on the map
+            // took the gap the frame it opened and lost it the frame it closed, and while it stood there it pushed a
+            // neighbour off, which came back as it left. Measured over a zoom on a desktop: 85 blinks of five frames or
+            // fewer, 71 of them a name shown for that long and most of the rest a name those pushed off. So a name not on the
+            // map shows only once it has found a place on every frame for NAME_WAIT_MS; until then it takes no room and a
+            // counted city shows its dots, as it does with no place at all. A picked, hovered or open city does not wait,
+            // nor does any name on a frame that follows one with no names (the first frame, a mode just left).
+            // With the two rules below and the count's (above), over seven zooms and drags by script: names on or off for
+            // under 0.3 s went from 324 to 76 on a desktop, 276 to 56 on a tablet and 205 to 42 on a phone; every change of
+            // a name, from 1,544 to 926, 1,171 to 642 and 860 to 461. What is left is mostly a small city's name covered by
+            // a larger one's as a fast drag turns the globe.
+            // A place with no air round it (the fallbacks: a name over a neighbour's mark, or hard against another name) is
+            // lost again at the least movement, so it must be kept for NAME_WAIT_TIGHT_MS. And a name does not come on where
+            // the view is carrying it off the map: its place is tried again where it will be in NAME_AHEAD_MS at this
+            // frame's speed, against the map's edges (the top and bottom as well, where a name already showing may still
+            // run off) and the fixed controls. In a zoom, names at the edge came on for one frame as they left (Washington,
+            // Santa Fe, Kuwait City: on for one or two frames each).
+            let waiting = false;
+            const lastPt = lastCityPt.get(city.name);
+            lastCityPt.set(city.name, { x: pt.x, y: pt.y, t: nowMs });
+            if (spot && !wasShown && !mustShow && lastShownCityLabels.size) {
+              let leaving = false;
+              if (lastPt && nowMs > lastPt.t && nowMs - lastPt.t < 200) {
+                const k = NAME_AHEAD_MS / (nowMs - lastPt.t), ax = spot.x + (pt.x - lastPt.x) * k, ay = spot.y + (pt.y - lastPt.y) * k;
+                leaving = clippedAt(ax) || ay < 0 || ay + bh > height || drawnCityBoxes.slice(0, fixedBoxCount).some(b => !(ax + bw < b.x || ax > b.x + b.w || ay + bh < b.y || ay > b.y + b.h));
+              }
+              if (leaving) waiting = true;
+              else {
+                let t0 = cityNameSince.get(city.name);
+                if (t0 === undefined) { t0 = nowMs; cityNameSince.set(city.name, t0); }
+                namesFound.add(city.name);
+                waiting = nowMs - t0 < (cameClear ? NAME_WAIT_MS : NAME_WAIT_TIGHT_MS);
+              }
+              if (waiting && isClustered && foldedByCity.has(ownKey)) waitingDots.add(ownKey);
+            }
+            if (waiting) spot = undefined;
             const bx = spot ? spot.x : pt.x - bw / 2, by = spot ? spot.y : yAbove;
 
             // Selected city or hovered city always draws; other cities only draw if they find a place.
@@ -12701,6 +12763,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
               // A drawn-out tail is kept clear too, so no later name sits across it.
               if (spot.lvl || spot.side) drawnCityBoxes.push(tailOf(spot));
               shownCityLabels.add(city.name);
+              if (hasCount && pillText === city.name) { if (!cityNameNarrow.has(city.name)) cityNameNarrow.set(city.name, 0); }
+              else cityNameNarrow.delete(city.name);
               const limb = limbFade(pt.depth, 0.08);
               if (limb >= 0.5) cityBadgeHitboxes.push({
                 name: city.name,
@@ -12736,6 +12800,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           }
         });
         lastShownCityLabels = shownCityLabels;
+        cityNameSince.forEach((t, n) => { if (!namesFound.has(n)) cityNameSince.delete(n); });
+        cityNameNarrow.forEach((t, n) => { if (!shownCityLabels.has(n)) cityNameNarrow.delete(n); });
 
         // 7. Country Centroid Names (Ultra High Contrast, Protective Backing Plate & Non-Overlapping)
         if (r > baseRadius * 0.65 && r < baseRadius * 4.2 && !moneyModeOn) {
@@ -12832,7 +12898,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           if (!inst.city || inst.lon === undefined || inst.lat === undefined || inst.lon === null || inst.lat === null || isNaN(inst.lon) || isNaN(inst.lat)) return;
           if (inst.lat === 0 && inst.lon === 0) return;   // 0, 0 is the data's "no pin" (a festival with no single venue), not a place off West Africa
           const k = (inst.city || '').toLowerCase().trim();
-          if (isClusterZoom && clusteredCityKeys.has(k) && !unfoldedCities.has(k)) {
+          if (isClusterZoom && clusteredCityKeys.has(k) && !unfoldedCities.has(k) && !waitingDots.has(k)) {
             return;
           }
           const pt = project(inst.lon, inst.lat, r, cx, cy);
@@ -23502,26 +23568,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1013"></script>
-<script src="assets/note-aids.js?v=1013" defer></script>
-<script src="assets/place-list.js?v=1013" defer></script>
-<script src="assets/chat-share.js?v=1013" defer></script>
-<script src="assets/note-files.js?v=1013" defer></script>
-<script src="assets/funding-views.js?v=1013"></script>
-<script src="assets/years.js?v=1013"></script>
-<script src="assets/layers.js?v=1013"></script>
-<script src="assets/critique-gallery-data.js?v=1013"></script>
-<script src="assets/critique-captions.js?v=1013"></script>
-<script src="assets/critique-gallery.js?v=1013"></script>
-<script src="assets/hq-detail.js?v=1013"></script>
-<script src="assets/influence-mode.js?v=1013"></script>
-<script src="assets/bubbles.js?v=1013" defer></script>
-<script src="assets/phone-maps.js?v=1013"></script>
-<script src="assets/desktop-maps.js?v=1013"></script>
-<script src="assets/chat-resize.js?v=1013"></script>
-<script src="assets/frame-refusers.js?v=1013"></script>
-<script src="assets/link-pane.js?v=1013"></script>
-<script src="assets/tab-suggest.js?v=1013"></script>
-<script src="assets/permalinks.js?v=1013"></script>
+<script src="assets/typeset.js?v=1014"></script>
+<script src="assets/note-aids.js?v=1014" defer></script>
+<script src="assets/place-list.js?v=1014" defer></script>
+<script src="assets/chat-share.js?v=1014" defer></script>
+<script src="assets/note-files.js?v=1014" defer></script>
+<script src="assets/funding-views.js?v=1014"></script>
+<script src="assets/years.js?v=1014"></script>
+<script src="assets/layers.js?v=1014"></script>
+<script src="assets/critique-gallery-data.js?v=1014"></script>
+<script src="assets/critique-captions.js?v=1014"></script>
+<script src="assets/critique-gallery.js?v=1014"></script>
+<script src="assets/hq-detail.js?v=1014"></script>
+<script src="assets/influence-mode.js?v=1014"></script>
+<script src="assets/bubbles.js?v=1014" defer></script>
+<script src="assets/phone-maps.js?v=1014"></script>
+<script src="assets/desktop-maps.js?v=1014"></script>
+<script src="assets/chat-resize.js?v=1014"></script>
+<script src="assets/frame-refusers.js?v=1014"></script>
+<script src="assets/link-pane.js?v=1014"></script>
+<script src="assets/tab-suggest.js?v=1014"></script>
+<script src="assets/permalinks.js?v=1014"></script>
 </body>
 </html>
