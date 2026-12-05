@@ -3,7 +3,7 @@ main = "index.js"
 compatibility_date = "2026-10-01"
 
 [vars]
-ALLOWED_ORIGINS = "https://vasspolina.github.io"
+ALLOWED_ORIGINS = "https://leavingitonthetable.com,https://www.leavingitonthetable.com,https://vasspolina.github.io"
 
 # Create the namespace once with `npx wrangler kv namespace create SUBMISSIONS`
 # and paste the id it prints here.
