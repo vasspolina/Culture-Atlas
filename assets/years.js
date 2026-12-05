@@ -55,11 +55,6 @@
     all.forEach(i => { const o = opened(i) !== null, c = closedIn(i) !== null; if (o) open++; if (c) shut++; if (!o && !c) none++; if (inWindow(i)) win++; });
     return { all: all.length, open, shut, none, win };
   }
-  function noteText() {
-    const c = counts();
-    return `${num(c.open)} of ${num(c.all)} places have an opening year on record, ${num(c.shut)} a closing year, ${num(c.none)} neither. ` +
-      'A cross marks a closed place, an outline one with no opening year.';
-  }
 
   // ---- The controls ----------------------------------------------------------------------------------------------
   const hosts = () => ['gmdChips', 'gmChips'].map(id => document.getElementById(id)).filter(Boolean);
@@ -75,7 +70,7 @@
       c.setAttribute('aria-pressed', String(S.closedOnly));
       y.setAttribute('aria-pressed', String(S.year !== null));
       y.setAttribute('aria-expanded', String(S.year !== null));
-      box.hidden = !S.closedOnly && S.year === null;
+      box.hidden = S.year === null;
       // Where the filter row wraps, the box is its last line. Where it is one bar that scrolls sideways, the box stands
       // under the bar and not in it.
       const bar = getComputedStyle(host).flexWrap === 'nowrap' && getComputedStyle(host).display !== 'none';
@@ -127,10 +122,8 @@
         `<input type="number" id="${id}Num" min="${MIN}" max="${MAX}" step="1" inputmode="numeric" value="${MAX}">` +
         `<input type="range" min="${MIN}" max="${MAX}" step="1" value="${MAX}" aria-label="Year, ${MIN} to ${MAX}">` +
         `<span class="sh-years-shown" aria-live="polite"></span>` +
-      `</div>` +
-      `<p class="sh-years-note"></p>`;
+      `</div>`;
     host.appendChild(box);
-    box.querySelector('.sh-years-note').textContent = noteText();
     year.setAttribute('aria-controls', id);
     closed.addEventListener('click', () => { S.closedOnly = !S.closedOnly; paint(); apply(); if (S.closedOnly) tellChat(); });
     year.addEventListener('click', () => {
