@@ -358,19 +358,30 @@
         const al = d[i * 4 + 3] / 255;      // a see-through point shows the ground
         v[i] = lum(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) * al + shots.ground * (1 - al);
       }
-      const rad = Math.max(1, Math.round(w / 160));
-      for (let pass = 0; pass < 2; pass++) {      // box blur, across then down, twice
-        for (let y = 0; y < hgt; y++) for (let x = 0; x < w; x++) {
-          let sum = 0, n = 0;
-          for (let q = Math.max(0, x - rad); q <= Math.min(w - 1, x + rad); q++) { sum += v[y * w + q]; n++; }
-          o[y * w + x] = sum / n;
+      const blur = (rad, passes) => {      // box blur, across then down
+        for (let pass = 0; pass < passes; pass++) {
+          for (let y = 0; y < hgt; y++) for (let x = 0; x < w; x++) {
+            let sum = 0, n = 0;
+            for (let q = Math.max(0, x - rad); q <= Math.min(w - 1, x + rad); q++) { sum += v[y * w + q]; n++; }
+            o[y * w + x] = sum / n;
+          }
+          for (let x = 0; x < w; x++) for (let y = 0; y < hgt; y++) {
+            let sum = 0, n = 0;
+            for (let q = Math.max(0, y - rad); q <= Math.min(hgt - 1, y + rad); q++) { sum += o[q * w + x]; n++; }
+            v[y * w + x] = sum / n;
+          }
         }
-        for (let x = 0; x < w; x++) for (let y = 0; y < hgt; y++) {
-          let sum = 0, n = 0;
-          for (let q = Math.max(0, y - rad); q <= Math.min(hgt - 1, y + rad); q++) { sum += o[q * w + x]; n++; }
-          v[y * w + x] = sum / n;
-        }
-      }
+      };
+      const fine = Math.max(1, Math.round(w / 160));
+      blur(fine, 2);
+      // A mid-toned picture (a purple cloth, say) flickers between the two colours in small patches (user, 5 Dec
+      // 2026: "smooth the mask more over the purple flag"). So each point takes the colour of most of its
+      // neighbourhood: small patches go, and a straight edge (the cloth against its white margin) stays where it
+      // is, which a wider blur of the brightness would move.
+      for (let i = 0; i < v.length; i++) v[i] = v[i] < .5 ? 0 : 1;
+      blur(Math.max(2, Math.round(w / 24)), 2);
+      for (let i = 0; i < v.length; i++) v[i] = v[i] < .5 ? 0 : 1;
+      blur(fine, 1);
       for (let i = 0; i < v.length; i++) {
         d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = 0;
         d[i * 4 + 3] = Math.max(0, Math.min(1, (.5 - v[i]) * 16 + .5)) * 255;

@@ -2190,6 +2190,8 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   .sh-years.sh-years-float:not(#sh-x):not(#sh-y):not(#sh-z){display:none!important;position:fixed!important;left:0!important;right:0!important;z-index:30!important;max-width:none!important;margin:0!important;padding:6px var(--sh-pad) 8px!important;
     background:var(--sh-paper)!important;border-bottom:1px solid var(--sh-ink)!important;font-size:14px!important}
   :root.gm-map .sh-years.sh-years-float:not([hidden]):not(#sh-x):not(#sh-y):not(#sh-z){display:block!important}
+  /* Influence map takes the filter row and hides its chips, By year among them: the box goes with its chip, so it is not left open with nothing to close it. */
+  body.influence-mode-active .sh-years:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){display:none!important}
   .sh-years-list:not(#sh-x):not(#sh-y):not(#sh-z){margin:0!important;padding:0!important;list-style:none!important}
   .sh-years-list li:not(#sh-x):not(#sh-y):not(#sh-z){margin:0 0 .35em!important;padding:0!important;text-indent:0!important}
 
