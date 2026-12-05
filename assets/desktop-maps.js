@@ -608,6 +608,7 @@
       chips.querySelectorAll('button[data-grade]').forEach((b) => { const v = String(Number(b.dataset.grade) === on); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
     }
     document.addEventListener('atlas:letter-grade', () => gradePills());
+    let scaleRoom = 196;   // the street map's scale bar and the zoom buttons right of it, as measured at the map's bottom right
     function placeChips() {
       gradePills();
       growInput();
@@ -645,7 +646,11 @@
       // changes length with the zoom.
       const sc = document.querySelector('#cityMapContainer.street-poster .maplibregl-ctrl-scale');
       const s = sc && sc.getClientRects().length ? sc.getBoundingClientRect() : null;
-      const footRoom = s && s.right > v.left ? Math.min(s.left, s.right - 124) - v.left - 2 * pad : v.width - 2 * pad - 60;
+      // That room is kept in the World view too, where there is no scale bar (reviewer, 5 Dec 2026: back from a street map
+      // to World the row wrapped differently, and a tap where Flagged had been landed on Closed 2006–2026). The row has one
+      // width in every view, so each pill stays where it was.
+      if (s && s.right > v.left) scaleRoom = Math.round(v.right - Math.min(s.left, s.right - 124));
+      const footRoom = v.width - 2 * pad - scaleRoom;
       set('--sh-chips-mw', `${Math.round(top ? room : footRoom)}px`);
     }
     placeChips();
