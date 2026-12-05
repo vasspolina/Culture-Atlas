@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1004"></script>
+  <script src="assets/load-image-data.js?v=1007"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,16 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1004">
-  <link rel="stylesheet" href="assets/sheet.css?v=1004">
-  <script src="assets/config.js?v=1004"></script>
-  <script src="assets/analytics.js?v=1004"></script>
-  <script src="assets/subtopic.js?v=1004"></script>
-  <script src="assets/names.js?v=1004"></script>
-  <script src="assets/grounding.js?v=1004"></script>
-  <script src="assets/repeats.js?v=1004"></script>
-  <script src="assets/intro-narration.js?v=1004"></script>
-  <script src="assets/first-search.js?v=1004"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1007">
+  <link rel="stylesheet" href="assets/sheet.css?v=1007">
+  <script src="assets/config.js?v=1007"></script>
+  <script src="assets/analytics.js?v=1007"></script>
+  <script src="assets/subtopic.js?v=1007"></script>
+  <script src="assets/names.js?v=1007"></script>
+  <script src="assets/grounding.js?v=1007"></script>
+  <script src="assets/repeats.js?v=1007"></script>
+  <script src="assets/intro-narration.js?v=1007"></script>
+  <script src="assets/first-search.js?v=1007"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -173,7 +173,7 @@ return maplibregl$1;
   </script>
 </head>
 <body>
-  <script src="assets/load-image.js?v=1004"></script>
+  <script src="assets/load-image.js?v=1007"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1208,8 +1208,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1006"></script>
-  <script src="assets/money-ids.js?v=1004"></script>
+  <script src="assets/institutions.js?v=1007"></script>
+  <script src="assets/money-ids.js?v=1007"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -8290,6 +8290,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
 
       if (typeof curatorContext !== 'undefined') {
         curatorContext.lastInst = inst;
+        curatorContext.shareClosedId = null;
         if (inst.city) curatorContext.lastCity = inst.city;
       }
 
@@ -9264,6 +9265,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           if (typeof selectInstitution === 'function') selectInstitution(inst, false);
           if (typeof curatorContext !== 'undefined' && inst) {
             curatorContext.lastInst = inst;
+            curatorContext.shareClosedId = null;
             if (inst.city) curatorContext.lastCity = inst.city;
           }
           document.querySelectorAll('.inst-card').forEach(c => {
@@ -11125,14 +11127,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1006';
+    const ATLAS_RELEASE = 'culture-atlas-v1007';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1006').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1007').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -14387,6 +14389,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (typeof renderStarterPrompts === 'function') renderStarterPrompts();
       if (typeof hideBuildingXray === 'function') hideBuildingXray();
       if (typeof curatorContext !== 'undefined') {
+        // The share line under later answers stops naming the space that was just closed (reviewer, 5 Dec 2026: back in the
+        // World view, a list of closures ended "If you know more about Tate St Ives, please share it."). lastInst stays, so
+        // a follow-up such as "who funds it?" still finds the space; a question that names it, or opening it, clears this.
+        const shut = curatorContext.activeFocusInst || curatorContext.lastInst;
+        if (shut) curatorContext.shareClosedId = shut.id;
         curatorContext.activeFocusInst = null;
       }
       const badgeWrap = document.getElementById('workspaceSelectedInstPill');
@@ -14470,6 +14477,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
 
         curatorContext.activeFocusInst = inst;
         curatorContext.lastInst = inst;
+        curatorContext.shareClosedId = null;
         if (inst.city) curatorContext.lastCity = inst.city;
 
         if (isNewFocus) {
@@ -16980,6 +16988,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         : '';
 
       if (mentionedInst && typeof curatorContext !== 'undefined') {
+        curatorContext.shareClosedId = null;   // named again in a question: the share line may name it
         const prevTarget = curatorContext.activeFocusInst || curatorContext.lastInst;
         if (!prevTarget || prevTarget.id !== mentionedInst.id) {
           curatorContext.activeFocusInst = mentionedInst;
@@ -17023,10 +17032,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // chat mislabels grades ... This is the first thing a reviewer may try"): the answer opens with the record's own letter, a
       // wrong letter in the model's opening sentence is put right, and a grade set beside a funder's name is taken out.
       const GRADE_ASK = /\b(grade[sd]?|grading|rating|rated|flag(?:s|ged)?)\b/i;
+      // The reason stands in the same line as the letter (reviewer, 5 Dec 2026: the answer said "Grade F" and not why): the
+      // record's own grade_basis sentence, the one the i button shows, after a colon.
+      const gradeReasonText = (i) => { const b = String(i.grade_basis || '').trim(); return b ? `: ${/^(?:A|An|The|No|One|Two|Three|Its|Funders|Amounts|Filings)\b/.test(b) ? b[0].toLowerCase() + b.slice(1) : b}${/[.!?]$/.test(b) ? '' : '.'}` : '.'; };
       const gradeFirst = !isGossipMode && !themed && aboutOne && aboutOne.grade && GRADE[aboutOne.grade] && (askedMoneyGov || GRADE_ASK.test(userPrompt) || !!returns)
-        ? `${aboutOne.name} is Grade ${gradeLetter(aboutOne.grade)}.` : '';
+        ? `${aboutOne.name} is Grade ${gradeLetter(aboutOne.grade)}${gradeReasonText(aboutOne)}` : '';
+      queryAI.lastGradeFirst = !!gradeFirst;   // modelChips leaves "Why is it graded F?" out under an answer that opens on the reason
       const gradeNote = gradeFirst
-        ? `<grade_printed>\nThe page prints "${gradeFirst}" as the first line of your answer. Do not write the museum's grade letter again, and never put a grade beside a funder's name: a grade belongs to a museum, not to a funder. Start with the case behind the grade, or with the funders.\n</grade_printed>\n\n`
+        ? `<grade_printed>\nThe page prints "${gradeFirst}" as the first line of your answer. That line already gives the grade and the reason for it. Do not write the museum's grade letter again or repeat that reason in the same words, and never put a grade beside a funder's name: a grade belongs to a museum, not to a funder. Start with the case behind the grade (who, what, when), or with the funders.\n</grade_printed>\n\n`
         : '';
       // A money or governance question about one museum in Gossip mode: the page prints the museum's gossip ahead of the answer
       // (gossipAheadLines), so the model is told what is printed and not to say it again. queryAI.lastGossipAhead hands the
@@ -17274,8 +17287,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
             const letter = gradeLetter(aboutOne.grade);
             rawText = rawText.replace(/\s*\((?:a\s+|rated\s+)?Grade\s+[A-F]\)/g, '');
             const lead = /^(\s*(?:The\s+)?[^.\n]{0,90}?\bis\s+(?:rated\s+|graded\s+)?Grade\s+)([A-F])\b/i.exec(rawText);
-            if (lead) rawText = lead[1] + letter + rawText.slice(lead[0].length);
-            else rawText = `${gradeFirst}\n\n${rawText.trim()}`;
+            // A model that opens on the grade all the same has that clause taken out: the page's line, with the reason, stands first.
+            if (lead) { rawText = rawText.slice(lead[0].length).replace(/^\s*(?:[.:,;]\s*)?(?:(?:because|since|as|due to|owing to|for)\b\s*)?/i, ''); rawText = rawText.charAt(0).toUpperCase() + rawText.slice(1); }
+            rawText = `${gradeFirst}\n\n${rawText.trim()}`;
           }
           if (returns && !isGossipMode) rawText = dropReturnsTalk(rawText);
           // An answer that is only an absence ("The record does not describe a logo for the museum.") is the answer to the question
@@ -17854,14 +17868,19 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       });
     })();
 
-    // Where the chat rests while the newest answer is on screen. A short answer ends at the bottom. On a phone, an answer taller than the screen
+    // Where the chat rests while the newest answer is on screen. A short answer ends at the bottom. An answer taller than the screen
     // keeps the question it answers at the top, so its first line is never cut off under the header (the Claude app does the same).
+    // The desktop does the same since 5 Dec 2026 (reviewer: after "Who funds the Guggenheim?" the column went to the follow-up
+    // questions and the share line, and the answer itself was above the view). A turn the chat adds with no question before it
+    // (a filter's list) is held at its own first line.
     function chatFollowTop(area) {
       const bottom = area.scrollHeight - area.clientHeight;
-      if (window.innerWidth >= 768) return area.scrollHeight;
-      const asks = area.querySelectorAll('#curatorMessages > .justify-end');
-      const last = asks[asks.length - 1];
-      if (!last) return area.scrollHeight;
+      const turns = [...area.querySelectorAll('#curatorMessages > *')].filter(el => !el.dataset.pending && !el.classList.contains('curator-browse-suggest'));
+      if (!turns.length) return area.scrollHeight;
+      let ask = turns.length - 1;
+      while (ask >= 0 && !turns[ask].classList.contains('justify-end')) ask -= 1;
+      // The question and the one answer under it; an answer with other turns between it and the last question stands alone.
+      const last = ask >= 0 && turns.length - 1 - ask <= 1 ? turns[ask] : turns[turns.length - 1];
       const top = last.getBoundingClientRect().top - area.getBoundingClientRect().top + area.scrollTop - 8;
       return Math.max(0, Math.min(bottom, top));
     }
@@ -17894,7 +17913,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
 
     // The three dots that stand in the chat while the model is answering; the answer, or a failure, takes them away.
-    function showChatPending() {
+    function showChatPending(first) {
       hideChatPending();
       [['curatorMessages', 'curator-message-wrap chat-pending'], ['curatorDrawerLiveStream', 'curator-message-wrap chat-pending']].forEach(([id, cls]) => {
         const box = document.getElementById(id);
@@ -17902,14 +17921,19 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const el = document.createElement('div');
         el.className = cls;
         el.dataset.pending = '1';
-        el.innerHTML = '<span class="thinking" role="status" aria-live="polite">Thinking<i></i><i></i><i></i></span>';
+        el.innerHTML = '<span class="thinking" role="status" aria-live="polite">' + escapeHtml(first || 'Thinking') + '<i></i><i></i><i></i></span>';
         box.appendChild(el);
       });
       scrollChatToBottom(false);
-      // The model takes 10 to 20 seconds to write a full answer, and a line that never changes reads as stuck (user, 3 Nov 2026):
-      // the words move on while it writes.
+    }
+    // The model takes 10 to 20 seconds to write a full answer, and a line that never changes reads as stuck (user, 3 Nov 2026).
+    // The line names the step under way (reviewer, 5 Dec 2026: 15 to 20 seconds with only "Writing the answer"): askModel sets
+    // it as each step starts, and the later lines of a step come in on a timer while that step is still running.
+    function chatPendingStep(text, later = []) {
       const word = (t) => document.querySelectorAll('[data-pending] .thinking').forEach((el) => { el.firstChild.nodeValue = t; });
-      showChatPending.timers = [setTimeout(() => word('Looking it up'), 4000), setTimeout(() => word('Writing the answer'), 9000), setTimeout(() => word('Nearly there'), 18000)];
+      (showChatPending.timers || []).forEach(clearTimeout);
+      word(text);
+      showChatPending.timers = later.map(([ms, t]) => setTimeout(() => word(t), ms));
     }
     function hideChatPending() {
       (showChatPending.timers || []).forEach(clearTimeout);
@@ -18196,7 +18220,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // One short plain line, then the Share information button (user, 19 Nov 2026, of the longer rotating lines: "this is a
     // slop, make it simple"). Where the model already closed on the invitation, only the button is added. Not spoken aloud.
     function chatShareInvite(answerHtml) {
-      const inst = (typeof curatorContext !== 'undefined' && (curatorContext.activeFocusInst || curatorContext.lastInst)) || null;
+      let inst = (typeof curatorContext !== 'undefined' && (curatorContext.activeFocusInst || curatorContext.lastInst)) || null;
+      if (inst && curatorContext.shareClosedId != null && inst.id === curatorContext.shareClosedId) inst = null;   // closed since (deselectInstitution)
       const name = inst && inst.name ? escapeHtml(inst.name) : '';
       const text = name ? `If you know more about ${name}, please share it.` : 'If you know more, please share it.';
       const asked = typeof answerHtml === 'string' && /share information/i.test(answerHtml.replace(/<[^>]+>/g, ' '));
@@ -18534,7 +18559,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         // mode replies"). A visitor's own Anthropic key still gets the model's telling; a money question goes to the model.
         const smallModel = !(aiApiKey && aiApiKey !== _SYS_KEY);
         if (smallModel && target && (GOSSIP_ASK.test(query) || (isGossipModeActive && !GOSSIP_MONEY.test(query)))) return false;
-          showChatPending();
+          showChatPending('Checking the web for sources');
           const scrapingBadge = document.getElementById('curatorScrapingBadge');
           if (scrapingBadge) scrapingBadge.classList.remove('hidden');
           let webIntel = null;
@@ -18548,6 +18573,10 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           if (scrapingBadge) scrapingBadge.classList.add('hidden');
 
           try {
+            chatPendingStep(target ? `Reading the atlas record for ${target.name}` : 'Finding the atlas records for your question', [
+              [2500, 'Sending the records to the model'],
+              [5000, 'The model is writing the answer. This takes 10 to 20 seconds'],
+              [20000, 'Still writing. A long answer takes a little longer']]);
             const aiRes = await queryAI(query, webIntel);
             if (aiRes) {
               curatorTyping.classList.add('hidden');
@@ -21745,7 +21774,12 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         .slice(0, 3);
       if (typeof queryAI !== 'undefined') queryAI.lastNext = [];
       let fill = [];
-      try { fill = inst ? chipsAbout(inst, n, mine) : freshChips(n, mine); } catch (e) { fill = []; }
+      // Not the question just answered in other words (reviewer, 5 Dec 2026: under "Who funds the Guggenheim?" the chips offered
+      // "Who funds Solomon R. Guggenheim Museum?" and, under a first line that gave the grade and its reason, "Why is it graded F?").
+      const said = [];
+      if (inst && /^\s*who\s+(?:funds|pays for|sponsors)\b/i.test(asked || '')) said.push(/^who funds\b/i);
+      if (inst && typeof queryAI !== 'undefined' && queryAI.lastGradeFirst) said.push(/^why is .+ graded [A-F]\?$/i);
+      try { fill = inst ? chipsAbout(inst, n, [...mine, ...said]) : freshChips(n, mine); } catch (e) { fill = []; }
       const out = [...mine, ...fill.filter(q => !prior.has(norm(q)) && !mine.some(m => norm(m) === norm(q)))].slice(0, n);
       out.fromModel = mine.length > 0;
       return out;
@@ -23414,26 +23448,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1004"></script>
-<script src="assets/note-aids.js?v=1004" defer></script>
-<script src="assets/place-list.js?v=1004" defer></script>
-<script src="assets/chat-share.js?v=1004" defer></script>
-<script src="assets/note-files.js?v=1004" defer></script>
-<script src="assets/funding-views.js?v=1004"></script>
-<script src="assets/years.js?v=1004"></script>
-<script src="assets/layers.js?v=1004"></script>
-<script src="assets/critique-gallery-data.js?v=1004"></script>
-<script src="assets/critique-captions.js?v=1004"></script>
-<script src="assets/critique-gallery.js?v=1004"></script>
-<script src="assets/hq-detail.js?v=1004"></script>
-<script src="assets/influence-mode.js?v=1004"></script>
-<script src="assets/bubbles.js?v=1004" defer></script>
-<script src="assets/phone-maps.js?v=1004"></script>
-<script src="assets/desktop-maps.js?v=1004"></script>
-<script src="assets/chat-resize.js?v=1004"></script>
-<script src="assets/frame-refusers.js?v=1004"></script>
-<script src="assets/link-pane.js?v=1004"></script>
-<script src="assets/tab-suggest.js?v=1004"></script>
-<script src="assets/permalinks.js?v=1004"></script>
+<script src="assets/typeset.js?v=1007"></script>
+<script src="assets/note-aids.js?v=1007" defer></script>
+<script src="assets/place-list.js?v=1007" defer></script>
+<script src="assets/chat-share.js?v=1007" defer></script>
+<script src="assets/note-files.js?v=1007" defer></script>
+<script src="assets/funding-views.js?v=1007"></script>
+<script src="assets/years.js?v=1007"></script>
+<script src="assets/layers.js?v=1007"></script>
+<script src="assets/critique-gallery-data.js?v=1007"></script>
+<script src="assets/critique-captions.js?v=1007"></script>
+<script src="assets/critique-gallery.js?v=1007"></script>
+<script src="assets/hq-detail.js?v=1007"></script>
+<script src="assets/influence-mode.js?v=1007"></script>
+<script src="assets/bubbles.js?v=1007" defer></script>
+<script src="assets/phone-maps.js?v=1007"></script>
+<script src="assets/desktop-maps.js?v=1007"></script>
+<script src="assets/chat-resize.js?v=1007"></script>
+<script src="assets/frame-refusers.js?v=1007"></script>
+<script src="assets/link-pane.js?v=1007"></script>
+<script src="assets/tab-suggest.js?v=1007"></script>
+<script src="assets/permalinks.js?v=1007"></script>
 </body>
 </html>
