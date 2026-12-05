@@ -958,7 +958,7 @@ return maplibregl$1;
                 <!-- Right Controls -->
                 <div class="flex items-center gap-3">
                   <!-- Voice Toggle Button -->
-                  <button id="curatorVoiceToggleBtn" type="button" class="meta flex items-center gap-1_5 is-on" aria-pressed="true" title="Answers are read aloud. Press to stop">
+                  <button id="curatorVoiceToggleBtn" type="button" class="meta flex items-center gap-1_5" aria-pressed="false" title="Answers are not read aloud. Press to turn on">
                     <span id="curatorVoiceToggleIcon"></span>
                     <span id="curatorVoiceToggleLabel">Voice</span>
                   </button>
@@ -1048,7 +1048,7 @@ return maplibregl$1;
       <div id="mobileComposerActions">
         <button id="mobileStickyShareBtn" type="button" onclick="window.toggleChatShare()" title="Add what you know, or what the atlas is missing">Share information</button>
         <span class="flex-1"></span>
-        <button id="mobileStickyVoiceBtn" type="button" aria-pressed="true" aria-label="Voice: read answers aloud" title="Read answers aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button id="mobileStickyVoiceBtn" type="button" aria-pressed="false" aria-label="Voice: read answers aloud" title="Read answers aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button id="mobileKbCloseBtn" class="kb-close-btn" type="button" aria-label="Close the keyboard" title="Close the keyboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <button id="mobileStickySendBtn" type="button" class="absolute right-1_5 top-1_5 bottom-1_5 px-3 flex items-center space-x-1_5" aria-label="Send message" title="Send message">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -17851,7 +17851,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     const curatorScrollArea = document.getElementById('curatorScrollArea');
     const curatorTyping = document.getElementById('curatorTyping');
 
-    let curatorAutoVoiceEnabled = true;
+    // Answers are read aloud only when the visitor has asked for it; the choice is kept between visits.
+    let curatorAutoVoiceEnabled = false;
+    try { curatorAutoVoiceEnabled = localStorage.getItem('atlas-voice') === 'on'; } catch (e) {}
     let autoSpeakNextCuratorResponse = false;
 
     // The end of the conversation stays in view while an answer grows: an answer is written out over a few seconds and is taller when it is done
@@ -20461,6 +20463,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     curatorVoiceToggleBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       curatorAutoVoiceEnabled = !curatorAutoVoiceEnabled;
+      try { localStorage.setItem('atlas-voice', curatorAutoVoiceEnabled ? 'on' : 'off'); } catch (e) {}
       if (!curatorAutoVoiceEnabled) {
         autoSpeakNextCuratorResponse = false;
         if (window.speechSynthesis) {
@@ -20479,6 +20482,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       updateCuratorVoiceToggleUI();
     });
     window.updateCuratorVoiceToggleUI = updateCuratorVoiceToggleUI;
+    updateCuratorVoiceToggleUI();
     // One switch for the desktop and the phone buttons: the desktop button owns the state.
     window.toggleCuratorVoice = function () { curatorVoiceToggleBtn?.click(); };
 
