@@ -1,0 +1,354 @@
+[
+ {
+  "file": "institutions.json",
+  "id": "mus-e-de-la-chasse-et-de-la-nature",
+  "field": "details.bottom_line",
+  "before": "The museum is run by the Fondation François Sommer, created by the Sommers, owners of the Mouzon felt firm, and no flagged funder was found. The museum shows the heritage of the hunt, and the sources record unease from both hunters and artists but no organised campaign.",
+  "after": "The museum is run by the Fondation François Sommer, created by the Sommers, owners of the Mouzon felt firm, and no flagged funder was found. The museum shows the heritage of the hunt. Hunters and artists have both voiced unease, and no organised campaign is on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "al-mamal-foundation-jerusalem",
+  "field": "details.overview[5]",
+  "before": "The sources cover venue hire only.",
+  "after": "",
+  "why": "says what the sources did, not what the space is; nothing left once that is gone"
+ },
+ {
+  "file": "institutions.json",
+  "id": "how-art-museum-shanghai",
+  "field": "details.bottom_line",
+  "before": "The museum is a private venture of its founder with no named outside funder, so its funding cannot be traced beyond Zheng Hao's hotel and property interests. The concern is the unresolved dispute with Gordon Cheung, which is an artist's allegation answered by a denial. To watch: published accounts, which none of the sources show, and the museum's reliance on one owner's business.",
+  "after": "The museum is a private venture of its founder with no named outside funder, so its funding cannot be traced beyond Zheng Hao's hotel and property interests. The concern is the unresolved dispute with Gordon Cheung, which is an artist's allegation answered by a denial. To watch: published accounts, of which none are on record, and the museum's reliance on one owner's business.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "wave-hill-bronx",
+  "field": "details.bottom_line",
+  "before": "Wave Hill sits on land the Perkins-Freeman family gave to the City of New York in 1960, and the nonprofit Wave Hill Incorporated runs it. Its Form 990 shows revenue of $7.7 million and expenses of $9.2 million in FY2025, and its annual report puts government support at 26% and contributions and grants at 31% of income. The funders named in the sources are the Prospect Hill Foundation and the Carnegie Corporation.",
+  "after": "Wave Hill sits on land the Perkins-Freeman family gave to the City of New York in 1960, and the nonprofit Wave Hill Incorporated runs it. Its Form 990 shows revenue of $7.7 million and expenses of $9.2 million in FY2025, and its annual report puts government support at 26% and contributions and grants at 31% of income. The named funders are the Prospect Hill Foundation and the Carnegie Corporation.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "van-doesburghuis",
+  "field": "details.bottom_line",
+  "before": "Two Dutch ministries and resident rent pay for the house, and the sums are small. Nothing in the sources flags a funder. The concerns are dependence on those two ministries and a multi-year budget that projects shortfalls from 2026. To watch: whether the foreign ministry still reimburses maintenance, since it paid EUR 29,168 in 2025 and its budget line is empty for 2025 to 2028.",
+  "after": "Two Dutch ministries and resident rent pay for the house, and the sums are small. No funder is flagged. The concerns are dependence on those two ministries and a multi-year budget that projects shortfalls from 2026. To watch: whether the foreign ministry still reimburses maintenance, since it paid EUR 29,168 in 2025 and its budget line is empty for 2025 to 2028.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "fay-and-gus-jones-house",
+  "field": "details.bottom_line",
+  "before": "No flagged funder appears in the sources: public university money, one state council grant and family gifts pay for the house. Concerns are the absent amounts for the 2015 restoration and the absent figures for operations. To watch: how the stewardship endowment is spent and whether a donor list is published.",
+  "after": "No funder is flagged: public university money, one state council grant and family gifts pay for the house. Concerns are the absent amounts for the 2015 restoration and the absent figures for operations. To watch: how the stewardship endowment is spent and whether a donor list is published.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "the-gamble-house",
+  "field": "details.bottom_line",
+  "before": "The Conservancy's endowment and gifts, with tour revenue, pay for the house, which the City of Pasadena owns, and no funder named in the sources is flagged. The concerns are that no donors are named and that the Getty grant has no year or amount. To watch: the endowment's size in the next Form 990 and further Annenberg grants.",
+  "after": "The Conservancy's endowment and gifts, with tour revenue, pay for the house, which the City of Pasadena owns, and no named funder is flagged. The concerns are that no donors are named and that the Getty grant has no year or amount. To watch: the endowment's size in the next Form 990 and further Annenberg grants.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "schirn-kunsthalle-frankfurt",
+  "field": "details.overview[2]",
+  "before": "The sources describe temporary exhibitions and name no permanent collection; the Bockenheim site has 900 square metres of exhibition space in two halls (hessenschau, 6 September 2025).",
+  "after": "The Schirn shows temporary exhibitions, and no permanent collection is on record. The Bockenheim site has 900 square metres of exhibition space in two halls (hessenschau, 6 September 2025).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "kunsthaus-graz",
+  "field": "details.overview[2]",
+  "before": "The sources describe exhibitions and name no collection of the Kunsthaus itself.",
+  "after": "The Kunsthaus shows exhibitions, and no collection of its own is on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "benaki-museum",
+  "field": "funding",
+  "before": "Established and endowed by Antonis Benakis and given to the Greek nation; the sources name state funding, corporate and private donations, tickets, shops, educational programmes, events and rent as its income, without amounts. Its chief executive said in 2020 that it broke even for the first time in 2016 after serious difficulties in 2012-15 and had begun a trust fund; the Qualco Foundation supports its technology infrastructure (Qualco Group, 25 May 2022).",
+  "after": "Established and endowed by Antonis Benakis and given to the Greek nation. Its income is state funding, corporate and private donations, tickets, shops, educational programmes, events and rent, and no amounts are on record. Its chief executive said in 2020 that it broke even for the first time in 2016 after serious difficulties in 2012-15 and had begun a trust fund; the Qualco Foundation supports its technology infrastructure (Qualco Group, 25 May 2022).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "museo-del-oro",
+  "field": "details.bottom_line",
+  "before": "The Banco de la República pays for the museum and owns the collection; none of the sources gave a budget. The collection was assembled by purchase from 1939, and the published accounts of where its first piece came from differ. Watch how the bank reports its cultural outlay and how the museum documents provenance.",
+  "after": "The Banco de la República pays for the museum and owns the collection; no budget is on record. The collection was assembled by purchase from 1939, and the published accounts of where its first piece came from differ. Watch how the bank reports its cultural outlay and how the museum documents provenance.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "museum-aan-de-stroom-mas",
+  "field": "details.bottom_line",
+  "before": "Flanders gives structural subsidy and the port authority and three companies were its first sponsors; none of the sources gives a figure. The collection includes Congolese objects whose colonial-era seizure the museum has itself documented. Watch whether that research leads to returns.",
+  "after": "Flanders gives structural subsidy and the port authority and three companies were its first sponsors; no figure is on record. The collection includes Congolese objects whose colonial-era seizure the museum has itself documented. Watch whether that research leads to returns.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "musee-carnavalet",
+  "field": "details.overview[3]",
+  "before": "The sources describe photographs, objets d'art, historical objects, signs and archaeological collections as part of the holdings.",
+  "after": "The holdings include photographs, objets d'art, historical objects, signs and archaeological collections.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "musee-marmottan-monet",
+  "field": "details.overview[3]",
+  "before": "The sources cite the Archives Paul Marmottan as a source; the Académie also directs a Bibliothèque et Villa Marmottan in Boulogne-Billancourt (Académie des Beaux-Arts, 16 October 2025).",
+  "after": "The Archives Paul Marmottan are cited as a source. The Académie also directs a Bibliothèque et Villa Marmottan in Boulogne-Billancourt (Académie des Beaux-Arts, 16 October 2025).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "chateau-de-chantilly-musee-conde",
+  "field": "details.overview[3]",
+  "before": "The sources mention a reading room and the Cabinet des livres restoration (Ministry reply to the Senate, 2020; Time Out, 2026), but give no counts of books or archives.",
+  "after": "A reading room and the restoration of the Cabinet des livres are on record (Ministry reply to the Senate, 2020; Time Out, 2026). No counts of books or archives are on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "teatro-di-san-carlo",
+  "field": "details.bottom_line",
+  "before": "State and region fund it through the foundation, as does the city, and the figure the sources give is the State's 15,645,729 euros for 2025. Governance is contested between the Ministry and the Mayor of Naples over who runs it.",
+  "after": "State and region fund it through the foundation, as does the city. The one figure on record is the State's 15,645,729 euros for 2025. Governance is contested between the Ministry and the Mayor of Naples over who runs it.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "esplanade-theatres-on-the-bay",
+  "field": "details.overview[2]",
+  "before": "What is there: the sources name the venues and describe Esplanade as a presenter and commissioner of festivals and series (for example Huayi, Pesta Raya), and name no resident companies and no collection (Esplanade website, annual report FY2019/20).",
+  "after": "What is there: Esplanade presents and commissions festivals and series (for example Huayi, Pesta Raya). No resident companies and no collection are on record (Esplanade website, annual report FY2019/20).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "national-museum-of-saudi-arabia",
+  "field": "details.bottom_line",
+  "before": "The sources show a ministry-run museum with no published budget. What to watch: how its exhibitions with luxury brands are paid for.",
+  "after": "A ministry runs the museum, and it has no published budget. What to watch: how its exhibitions with luxury brands are paid for.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "canadian-centre-for-architecture",
+  "field": "funding",
+  "before": "The sources gave few figures: the Canada Council for the Arts listed it among the Quebec organisations with the most funding, at $688.8K in 2024-2025 (Canada Council, Quebec funding overview). The CCA runs a donation campaign with a campaign cabinet of volunteers and is a registered charity (118830009 RR0001).",
+  "after": "The Canada Council for the Arts listed it among the Quebec organisations with the most funding, at $688.8K in 2024-2025 (Canada Council, Quebec funding overview). The CCA runs a donation campaign with a campaign cabinet of volunteers and is a registered charity (118830009 RR0001).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "canadian-centre-for-architecture",
+  "field": "details.bottom_line",
+  "before": "The sources confirm a Canada Council grant of $688.8K in 2024-2025 and an active donation campaign, but not who else pays or how large the endowment is. Check its annual report and the charity return for the full picture.",
+  "after": "The CCA has a Canada Council grant of $688.8K in 2024-2025 and an active donation campaign. Who else pays and how large the endowment is are not on record. Check its annual report and the charity return for the full picture.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "new-york-philharmonic",
+  "field": "details.overview[2]",
+  "before": "What is there: the sources described the orchestra's programme (a ten-concert European tour in October 2026, Puccini's Tosca at Carnegie Hall in November 2026, Bernstein's MASS in June 2027) but gave no repertoire or recording counts (BroadwayWorld, 10 March 2026).",
+  "after": "What is there: the orchestra's programme includes a ten-concert European tour in October 2026, Puccini's Tosca at Carnegie Hall in November 2026 and Bernstein's MASS in June 2027 (BroadwayWorld, 10 March 2026). No repertoire or recording counts are on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "los-angeles-philharmonic",
+  "field": "details.overview[2]",
+  "before": "What is there: the sources described the programmes and venues, not repertoire or recording counts (LA Phil website).",
+  "after": "",
+  "why": "says what the sources did, not what the space is; nothing left once that is gone"
+ },
+ {
+  "file": "institutions.json",
+  "id": "skirball-cultural-center",
+  "field": "details.overview[2]",
+  "before": "What is there: the sources described programmes and did not give collection counts.",
+  "after": "",
+  "why": "says what the sources did, not what the space is; nothing left once that is gone"
+ },
+ {
+  "file": "institutions.json",
+  "id": "the-public-theater",
+  "field": "details.overview[2]",
+  "before": "What is there: the Public produces its own work and hosts outside work; the sources name its Devised Theater Working Group, Joe's Pub programmes and the Under the Radar festival, which it dropped from 2023-24 and which has since become independent (American Theatre, 6 June 2023; Playbill, 22 July 2026).",
+  "after": "What is there: the Public produces its own work and hosts outside work. It runs the Devised Theater Working Group and Joe's Pub programmes. It dropped the Under the Radar festival from 2023-24, and the festival has since become independent (American Theatre, 6 June 2023; Playbill, 22 July 2026).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "lehmbruck-museum",
+  "field": "details.bottom_line",
+  "before": "The sources show a municipal foundation museum with project money from the Land NRW and a history of family gifts; they give no core grant. Duisburg's budget documents would be the next place to look.",
+  "after": "The museum is a municipal foundation museum with project money from the Land NRW and a history of family gifts. No core grant is on record. Duisburg's budget documents would be the next place to look.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "kunsthalle-dusseldorf",
+  "field": "details.bottom_line",
+  "before": "The sources show a publicly run hall without a collection, while the city carries a long renovation. The 2016 plan to merge its management with the Kunstpalast is on record.",
+  "after": "The hall is publicly run and has no collection, and the city carries a long renovation. The 2016 plan to merge its management with the Kunstpalast is on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "kunstmuseum-bonn",
+  "field": "details.bottom_line",
+  "before": "The sources show a city-run museum with state project money; they give no budget or sponsor list. The change of Intendant on 1 December 2025 is the one governance event on record.",
+  "after": "The city runs the museum, with state project money. No budget or sponsor list is on record. The change of Intendant on 1 December 2025 is the one governance event on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "museum-kuppersmuhle-fur-moderne-kunst-mkm",
+  "field": "details.bottom_line",
+  "before": "The sources name a collector couple's foundation and a charitable association as the backers, without sums. Who pays the day-to-day costs is not stated there.",
+  "after": "The backers are a collector couple's foundation and a charitable association. No sums are on record, nor who pays the day-to-day costs.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "josef-albers-museum-quadrat",
+  "field": "details.bottom_line",
+  "before": "The sources show a city-owned museum built on the artist's gifts and on foundation and Land money for purchases. Amounts and the core budget are not stated there.",
+  "after": "The city owns the museum, which is built on the artist's gifts and on foundation and Land money for purchases. Amounts and the core budget are not on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "museum-frieder-burda",
+  "field": "details.bottom_line",
+  "before": "The museum is a collector's foundation museum; the sources name the board and the supervisory authority but no income figures. Anyone who follows the money would need the foundation's own accounts.",
+  "after": "The museum is a collector's foundation museum. Its board and supervisory authority are named, and no income figures are on record. Anyone who follows the money would need the foundation's own accounts.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "badisches-landesmuseum",
+  "field": "details.bottom_line",
+  "before": "The state of Baden-Württemberg pays for the museum; the sources give the split only for all state museums. The renovation cost and closure are the thing to watch.",
+  "after": "The state of Baden-Württemberg pays for the museum. The split is on record only for all state museums together. The renovation cost and closure are the thing to watch.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "bmw-museum",
+  "field": "details.overview[3]",
+  "before": "The sources name BMW Group Classic, the division that covers the preservation of BMW's corporate history, but describe no archive or researcher access (BMW newsroom).",
+  "after": "BMW Group Classic is the division that covers the preservation of BMW's corporate history (BMW newsroom). No archive or researcher access is on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "ruhr-museum",
+  "field": "details.overview[3]",
+  "before": "The sources named a photography collection and the Ludwig Schönefeld collection but no archive.",
+  "after": "It has a photography collection and the Ludwig Schönefeld collection. No archive is on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "ruhrtriennale",
+  "field": "details.overview[2]",
+  "before": "What is there: a festival without a permanent collection; it commissions and presents productions in industrial halls (festival website). The sources describe its repertoire only by the 2027 programme announcement.",
+  "after": "What is there: a festival without a permanent collection; it commissions and presents productions in industrial halls (festival website). Its repertoire is on record only in the 2027 programme announcement.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "kindl-centre-for-contemporary-art",
+  "field": "details.bottom_line",
+  "before": "A privately owned and converted brewery now run as a nonprofit; the sources name its owners but no ongoing funders.",
+  "after": "A privately owned and converted brewery now run as a nonprofit. Its owners are named, and no ongoing funders are on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "hong-kong-heritage-museum",
+  "field": "details.overview[1]",
+  "before": "What is there: the sources say visitors can access data on the museum's collection with computers in the Resource Centre (museum FAQ page).",
+  "after": "What is there: visitors can access data on the museum's collection with computers in the Resource Centre (museum FAQ page).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "kolner-philharmonie",
+  "field": "details.bottom_line",
+  "before": "The sources show a city and broadcaster governance of KölnMusik but no sums. Who pays how much needs the linked annual statements.",
+  "after": "The City of Cologne and WDR sit on KölnMusik's supervisory board. No sums are on record. Who pays how much needs the linked annual statements.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "tonhalle-orchester-zurich",
+  "field": "details.bottom_line",
+  "before": "The sources show the canton's CHF 1,872,000 lottery-fund grant for the Tonhalle's 2023 to 2027 projects.",
+  "after": "The canton gave a CHF 1,872,000 lottery-fund grant for the Tonhalle's 2023 to 2027 projects.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "currier-museum-of-art",
+  "field": "details.bottom_line",
+  "before": "Funding is private and local, and the museum spent more than it earned in 2023 on the Form 990 figures. The sources show an interim director from April 2023 who resigned in September 2024; no dispute was found.",
+  "after": "Funding is private and local, and the museum spent more than it earned in 2023 on the Form 990 figures. An interim director served from April 2023 and resigned in September 2024; no dispute was found.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "the-timken-museum-of-art",
+  "field": "funding",
+  "before": "The sources said the Timken family of Canton, Ohio, and the Putnam sisters were the main benefactors, and the Timken Foundation paid for a large part of the picture gallery.",
+  "after": "The main benefactors were the Timken family of Canton, Ohio, and the Putnam sisters.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "montgomery-museum-of-fine-arts",
+  "field": "watch",
+  "before": "Founded in 1930 by the artist John Kelly Fitzpatrick, Mrs. Harry S. Houghton and the Morning View Painters in a school building the City of Montgomery let for one dollar a year; it has stood in Blount Cultural Park since 1988. The sources name private patrons, not an ongoing city or state grant.",
+  "after": "Founded in 1930 by the artist John Kelly Fitzpatrick, Mrs. Harry S. Houghton and the Morning View Painters in a school building the City of Montgomery let for one dollar a year; it has stood in Blount Cultural Park since 1988. Private patrons are named. No ongoing city or state grant is on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "arena-stage",
+  "field": "details.overview[2]",
+  "before": "What is there: the sources describe a theatre that produces its own shows, with world premieres; Sharif's statement says that under her tenure Arena produced nine world premieres, and the 2025-26 season closed with the world premiere of CrazySexyCool: The TLC Musical (NOTUS, 6 July 2026; DC Theater Arts).",
+  "after": "What is there: a theatre that produces its own shows. Sharif's statement says that under her tenure Arena produced nine world premieres, and the 2025-26 season closed with the world premiere of CrazySexyCool: The TLC Musical (NOTUS, 6 July 2026; DC Theater Arts).",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "saint-louis-symphony-orchestra",
+  "field": "details.overview[3]",
+  "before": "The sources describe past music directors and the history of the five buildings but no archive.",
+  "after": "No archive is on record.",
+  "why": "says what the sources did, not what the space is"
+ },
+ {
+  "file": "institutions.json",
+  "id": "butler-institute-of-american-art",
+  "field": "details.bottom_line",
+  "before": "The Butler runs mainly on contributions and a large endowment-scale balance sheet, and asset sales made up almost a third of 2025 revenue. The sources show a correction about an acquisition and a conflict of interest line on its Form 990, with no further detail. Ask what was sold and who the funders are.",
+  "after": "The Butler runs mainly on contributions and a large endowment-scale balance sheet, and asset sales made up almost a third of 2025 revenue. A newspaper published a correction about an acquisition, and its Form 990 reports conflict of interest transactions; no further detail is on record. Ask what was sold and who the funders are.",
+  "why": "says what the sources did, not what the space is"
+ }
+]
