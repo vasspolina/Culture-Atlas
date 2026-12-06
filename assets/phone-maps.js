@@ -695,7 +695,10 @@
       }).observe(name, { childList: true, characterData: true, subtree: true });
       // Not for the record opened from the chat: its page is pinned to the screen by its own rules, and setting the height
       // again restyled the page while it was being scrolled, which on an iPhone stops the scroll (28 Nov 2026).
-      window.addEventListener('resize', () => { if (PHONE() && !viaChat && !sheet.classList.contains('hidden')) setDetent(detent, false); });
+      // Nor for any record at full: opened from the map and pulled up it is the same pinned page (pageLook), and an iPhone
+      // fires resize while it scrolls (its toolbar grows and shrinks), so each one rewrote the sheet's height and classes
+      // under the finger and the scroll froze mid-page (user, 6 Dec 2026: "still stuck on mobile"). Only the card is refitted.
+      window.addEventListener('resize', () => { if (PHONE() && !viaChat && detent !== 'full' && !sheet.classList.contains('hidden')) setDetent(detent, false); });
       // While at peek, a record that fills in after it opened (a funder's record waits for assets/hq.json) is measured again.
       let remeasure = 0;
       const body = $('dossier-sheet-scrollable-body');
