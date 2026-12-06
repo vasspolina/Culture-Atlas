@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1044"></script>
+  <script src="assets/load-image-data.js?v=1045"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,18 +99,18 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1044">
-  <link rel="stylesheet" href="assets/sheet.css?v=1044">
-  <script src="assets/config.js?v=1044"></script>
-  <script src="assets/analytics.js?v=1044"></script>
-  <script src="assets/subtopic.js?v=1044"></script>
-  <script src="assets/record-questions.js?v=1044"></script>
-  <script src="assets/landing.js?v=1044"></script>
-  <script src="assets/names.js?v=1044"></script>
-  <script src="assets/grounding.js?v=1044"></script>
-  <script src="assets/repeats.js?v=1044"></script>
-  <script src="assets/intro-narration.js?v=1044"></script>
-  <script src="assets/first-search.js?v=1044"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1045">
+  <link rel="stylesheet" href="assets/sheet.css?v=1045">
+  <script src="assets/config.js?v=1045"></script>
+  <script src="assets/analytics.js?v=1045"></script>
+  <script src="assets/subtopic.js?v=1045"></script>
+  <script src="assets/record-questions.js?v=1045"></script>
+  <script src="assets/landing.js?v=1045"></script>
+  <script src="assets/names.js?v=1045"></script>
+  <script src="assets/grounding.js?v=1045"></script>
+  <script src="assets/repeats.js?v=1045"></script>
+  <script src="assets/intro-narration.js?v=1045"></script>
+  <script src="assets/first-search.js?v=1045"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -176,7 +176,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1044"></script>
+  <script src="assets/load-image.js?v=1045"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -306,7 +306,7 @@ return maplibregl$1;
                    (COL in assets/layers.js); the funding views below take eight more, each 31 or more apart in CIELAB from every mark,
                    every pin tier colour and each other. Black text on every one is 7:1 or better (the checked row is the fill).
                    One box can turn on several drawn layers: data-layer names the box, data-layers the layers it holds.
-                   These five are the filters (assets/layers.js, SPACE_TEST): one on at a time; Propaganda and Clean (the grade) also never together. Only the three marked data-chip
+                   These six are the filters (assets/layers.js, SPACE_TEST; 6 Dec 2026: Self-funded moved here from the Influence map, "It shows cultural space rather sponsors"): one on at a time; Propaganda and Clean (the grade) also never together. Only the three marked data-chip
                    get a chip in the row over the map (user, 7 Nov 2026: "only keep these 4 on top"; 11 Nov 2026: Funding connections
                    out, Artist-run in; 13 Nov 2026: Images in; 15 Nov 2026: "delete images filter and unverified, put propaganda and epstein
                    connections underneat artist run", so Images is out and Propaganda and Epstein follow Artist-run; 1 Dec 2026: "delete epstein filter" "but keep the records", so the Epstein box and chip are gone and the records keep their Epstein lines; 1 Dec 2026: "put propaganda after independent", so the chips run Independent, Propaganda, Artist-run; again 1 Dec 2026: "put independent fiter first", the same order, kept first); the other two are in this menu only. -->
@@ -315,6 +315,7 @@ return maplibregl$1;
               <label style="--layer-color:#ff5fa0"><input type="checkbox" data-layer="propaganda" data-chip> <span class="layer-name">Propaganda</span><span class="layer-desc">Museums a government has used to push its message</span><span class="layers-count" data-count="propaganda"></span></label>
               <label style="--layer-color:#0af0b0"><input type="checkbox" data-layer="openbooks"> <span class="layer-name">Open about money</span><span class="layer-desc">Museums that publish their accounts, with no flagged funder and no protest over their funding</span><span class="layers-count" data-count="openbooks"></span></label>
               <label style="--layer-color:#b7d40c"><input type="checkbox" data-layer="artist" data-chip> <span class="layer-name">Artist-run</span><span class="layer-desc">Museums run, led or founded by artists</span><span class="layers-count" data-count="artist"></span></label>
+              <label style="--layer-color:#7fd1ae"><input type="checkbox" data-layer="self" data-chip> <span class="layer-name">Self-funded</span><span class="layer-desc">Museums that earn at least half their income themselves, from tickets, shops, hire and sales</span><span class="layers-count" data-count="self"></span></label>
             </div>
           </section>
           <section class="layers-section" data-no-chips>
@@ -1211,8 +1212,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1044"></script>
-  <script src="assets/money-ids.js?v=1044"></script>
+  <script src="assets/institutions.js?v=1045"></script>
+  <script src="assets/money-ids.js?v=1045"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11130,14 +11131,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1044';
+    const ATLAS_RELEASE = 'culture-atlas-v1045';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1044').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1045').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -22032,6 +22033,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       independent: ['How do independent museums say they are funded?'],
       openbooks: ['Which museums publish their accounts?'],
       artist: ['Which artist-run museums are on the atlas?'],
+      self: ['How do self-funded museums pay their own way?'],
       A: ['What makes a record clean?'],
       B: ['Why are museums flagged?'],
       U: ['What does unverified mean?']
@@ -23688,26 +23690,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1044"></script>
-<script src="assets/note-aids.js?v=1044" defer></script>
-<script src="assets/place-list.js?v=1044" defer></script>
-<script src="assets/chat-share.js?v=1044" defer></script>
-<script src="assets/note-files.js?v=1044" defer></script>
-<script src="assets/funding-views.js?v=1044"></script>
-<script src="assets/years.js?v=1044"></script>
-<script src="assets/layers.js?v=1044"></script>
-<script src="assets/critique-gallery-data.js?v=1044"></script>
-<script src="assets/critique-captions.js?v=1044"></script>
-<script src="assets/critique-gallery.js?v=1044"></script>
-<script src="assets/hq-detail.js?v=1044"></script>
-<script src="assets/influence-mode.js?v=1044"></script>
-<script src="assets/bubbles.js?v=1044" defer></script>
-<script src="assets/phone-maps.js?v=1044"></script>
-<script src="assets/desktop-maps.js?v=1044"></script>
-<script src="assets/chat-resize.js?v=1044"></script>
-<script src="assets/frame-refusers.js?v=1044"></script>
-<script src="assets/link-pane.js?v=1044"></script>
-<script src="assets/tab-suggest.js?v=1044"></script>
-<script src="assets/permalinks.js?v=1044"></script>
+<script src="assets/typeset.js?v=1045"></script>
+<script src="assets/note-aids.js?v=1045" defer></script>
+<script src="assets/place-list.js?v=1045" defer></script>
+<script src="assets/chat-share.js?v=1045" defer></script>
+<script src="assets/note-files.js?v=1045" defer></script>
+<script src="assets/funding-views.js?v=1045"></script>
+<script src="assets/years.js?v=1045"></script>
+<script src="assets/layers.js?v=1045"></script>
+<script src="assets/critique-gallery-data.js?v=1045"></script>
+<script src="assets/critique-captions.js?v=1045"></script>
+<script src="assets/critique-gallery.js?v=1045"></script>
+<script src="assets/hq-detail.js?v=1045"></script>
+<script src="assets/influence-mode.js?v=1045"></script>
+<script src="assets/bubbles.js?v=1045" defer></script>
+<script src="assets/phone-maps.js?v=1045"></script>
+<script src="assets/desktop-maps.js?v=1045"></script>
+<script src="assets/chat-resize.js?v=1045"></script>
+<script src="assets/frame-refusers.js?v=1045"></script>
+<script src="assets/link-pane.js?v=1045"></script>
+<script src="assets/tab-suggest.js?v=1045"></script>
+<script src="assets/permalinks.js?v=1045"></script>
 </body>
 </html>

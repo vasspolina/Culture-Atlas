@@ -147,10 +147,10 @@ test('every entry says how far it is checked, and a checked one names its page',
   }
 });
 
-// The Self-funded tab (assets/influence-mode.js, SELF_RECORDS) names three places read by hand from their records; each must
+// The Self-funded filter (assets/layers.js, SELF_RECORDS) names three places read by hand from their records; each must
 // still be a record whose funding line says what pays for it, and none may be one a founder's fortune pays for.
 test('the hand-read self-funded places are records that say what pays for them', () => {
-  const src = readFileSync(new URL('../assets/influence-mode.js', import.meta.url), 'utf8');
+  const src = readFileSync(new URL('../assets/layers.js', import.meta.url), 'utf8');
   const m = /const SELF_RECORDS = \[([^\]]*)\]/.exec(src);
   assert.ok(m, 'SELF_RECORDS is found');
   const list = [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]);
