@@ -308,7 +308,10 @@
   // one, the map keeps only the funders the records say got that, each labelled with how many museums gave it. The count is
   // of ledger ties, which are read by hand and only for private funders, so no public funder shows under them.
   const GOT = { name: 1, seat: 1, building: 1, programme: 1 };
-  const museums = n => n ? `${n} ${n === 1 ? 'museum' : 'museums'}` : '';
+  // The figure beside a funder's name is the number alone (user, 6 Dec 2026: "Do not say 1 museum, just say number"). It
+  // read "1 museum" or "14 museums" until then, on every name on the map. What the number counts is said once, by the
+  // sentence over the map (LINE) and by the chat's line for each filter.
+  const museums = n => (n ? String(n) : '');
   const got = (k, label, what) => ({ label, noun: label.toLowerCase(), what, value: f => mapSpaces(f, k).size || null, text: f => museums(mapSpaces(f, k).size) });
   // A funder known only from the MoMA study names MoMA instead of "1 museum" (user, 17 Nov 2026: "keep working on this"),
   // so the CIA or a trustee does not read as a museum funder at large.
@@ -842,7 +845,9 @@
   // visitor has picked a funder or pressed a filter, which is when it has been understood. That is remembered in this
   // browser, so it is said to a first visit and not to every one; without storage it is said on each visit until then.
   // Names keep clear of it (atlasInfluenceDraw), and its look is the "INFLUENCE MAP: THE LINE" block in assets/sheet.css.
-  const LINE = 'Each dot is a funder at its head office: pick one to see its museums and what it got.';
+  // It says what the number beside each name counts, since the names give the number alone (see `museums`, above); it
+  // read "Each dot is a funder at its head office: pick one to see its museums and what it got." for its first hour.
+  const LINE = 'Each dot is a funder with the number of museums it funds: pick one to see what it got.';
   const LINE_KEY = 'atlas-influence-line';
   let lineSeen = false;
   try { lineSeen = localStorage.getItem(LINE_KEY) === '1'; } catch (e) {}
