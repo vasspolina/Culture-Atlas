@@ -190,9 +190,18 @@
   }
   const spacesOf = f => new Set(mapSpaces(f, 'culture').keys());
   let pickedSpaces = null;
+  // The lens the picked funder is read through (assets/influence-lenses.js, user, 6 Dec 2026: "then five dimensions"):
+  // under Reach every museum of the funder's is in ink; under the other four only the museums that lens is about.
+  let LENS = 'reach', lensIds = null;
+  const pickedMap = () => {
+    const m = mapSpaces(picked);
+    if (!lensIds) return m;
+    return new Map([...m].filter(([id]) => lensIds.has(id)));
+  };
   // A space opened some other way (the search, the chat, a record) stays on the map too, so its pin has somewhere to be.
   window.atlasModeKeep = () => (on && DATA ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || i === g('selectedInstitution')))) : null);
   function pick(f) {
+    LENS = 'reach'; lensIds = null;
     picked = f; pickedSpaces = f ? spacesOf(f) : null;
     if (f) understood();
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
@@ -511,7 +520,7 @@
       const byId = new Map(insts.map(i => [i.id, i]));
       const hovInst = g('hoveredInstitution'), pointed = hoverSpace || (hovInst && hovInst.id);
       ctx.strokeStyle = ink; ctx.lineWidth = 1;
-      mapSpaces(picked).forEach((x, id) => {
+      pickedMap().forEach((x, id) => {
         if (!LINES && x.open && id !== pointed) return;
         const i = byId.get(id); if (!i || typeof i.lat !== 'number') return;
         ctx.setLineDash(x.open ? [] : [4, 4]);
@@ -626,7 +635,7 @@
     // in influence mode"). They are placed before the other funders' names, so those give way to them; a space whose
     // every place is taken by another name waits for the map to be zoomed in, as a funder's name does.
     const museumDots = [];
-    const ringNames = picked ? new Map([...mapSpaces(picked)].map(([id, x]) => [id, x.name])) : null;
+    const ringNames = picked ? new Map([...pickedMap()].map(([id, x]) => [id, x.name])) : null;
     if (ringNames) {
       const byId = new Map(insts.map(i => [i.id, i]));
       const spaceNames = ringNames;
@@ -797,7 +806,7 @@
       measureButtons();
       if (!landing) greet();
     } else {
-      picked = null; pickedSpaces = null; hover = null; hoverSpace = null; MEASURE = 'culture'; paintMeasureButtons();
+      picked = null; pickedSpaces = null; LENS = 'reach'; lensIds = null; hover = null; hoverSpace = null; MEASURE = 'culture'; paintMeasureButtons();
       say('<p class="no-indent">The map now shows the museums. Pick one to see who funds it.</p>');
     }
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
@@ -876,6 +885,8 @@
   }
   // A funder named in the chat or in a ledger opens its record, which then leads with what it got.
   document.addEventListener('click', ev => {
+    const lens = ev.target.closest && ev.target.closest('[data-influence-lens]');
+    if (lens) { ev.preventDefault(); setLens(lens.getAttribute('data-influence-lens-funder'), lens.getAttribute('data-influence-lens')); return; }
     const b = ev.target.closest && ev.target.closest('[data-influence-funder]');
     if (b) { ev.preventDefault(); openFunder(b.getAttribute('data-influence-funder')); return; }
     const s = ev.target.closest && ev.target.closest('[data-influence-space]');
@@ -909,11 +920,83 @@
     const list = [...mapSpaces(f, 'culture')].map(([id, x]) => ({ id, name: x.name, city: city.get(id) || '', open: x.open })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
     if (!list.length) return;
     const rows = list.map(x => `<li><a href="#" class="influence-space-link" data-influence-space="${esc(x.id)}">${esc(x.name)}</a>${x.city || !x.open ? `<span class="influence-meta">${x.city ? ', ' + esc(x.city) : ''}${x.open ? '' : ', ended'}</span>` : ''}</li>`).join('');
-    const art = artLine(f);
+    const L = lensesOf(f), r = L && L.reach;
+    const where = r && r.countries.length ? ` in ${plural(r.cities, 'city', 'cities')} and ${plural(r.countries.length, 'country', 'countries')}` : '';
+    const most = r && r.countries.length > 1 ? `Most in ${r.countries.slice(0, 3).map(([c, n]) => `${c} ${n}`).join(', ')}.` : '';
     say(`<div class="influence-chat">
-<p class="no-indent">${esc(f.name)}: ${plural(list.length, 'museum')}.</p>${art ? `
-<p class="no-indent">${esc(art)}</p>` : ''}
+<p class="no-indent">${esc(f.name)}: ${plural(list.length, 'museum')}${esc(where)}.${most ? ' ' + esc(most) : ''}</p>${lensButtons(f, L, 'reach')}
 <ul class="influence-funders">${rows}</ul>
+</div>`);
+  }
+
+  // ---- The five dimensions (assets/influence-lenses.js) ----
+  // How many funders on the map reach each museum, the funding maps' as well as the ledger's, public and private: a museum
+  // with one is one where the atlas records no other funder.
+  let COUNTS = null;
+  function funderCounts() {
+    const key = DATA.funders.length + ':' + merged + ':' + studyMerged;
+    if (COUNTS && COUNTS.key === key) return COUNTS.by;
+    const by = new Map();
+    DATA.funders.forEach(x => mapSpaces(x, 'culture').forEach((_, id) => by.set(id, (by.get(id) || 0) + 1)));
+    COUNTS = { key, by };
+    return by;
+  }
+  function lensesOf(f) {
+    const Ls = window.AtlasLenses; if (!Ls) return null;
+    const spaces = mapSpaces(f, 'culture');
+    const insts = new Map((g('ALL_INSTITUTIONS') || []).map(i => [i.id, i]));
+    const out = {
+      reach: Ls.reachOf(spaces, insts),
+      art: artGroups(f),
+      dependence: Ls.dependenceOf(f.ties, spaces, funderCounts()),
+      power: Ls.powerOf(f.ties),
+      network: Ls.networkOf(f.ties)
+    };
+    out.list = Ls.available(out);
+    return out;
+  }
+  // The lens buttons under a picked funder's first line. Only the lenses with something to show are offered, and none
+  // at all when Reach is the only one.
+  function lensButtons(f, L, current) {
+    if (!L || L.list.length < 2) return '';
+    return `
+<div class="influence-lenses" role="group" aria-label="Read ${esc(f.name)} by">${L.list.map(l => `<button type="button" class="curator-followup-pill" data-influence-lens="${esc(l.key)}" data-influence-lens-funder="${esc(f.key)}" aria-pressed="${l.key === current}" title="${esc(l.title)}">${esc(l.label)}</button>`).join('')}</div>`;
+  }
+  const spaceLink = x => `<a href="#" class="influence-space-link" data-influence-space="${esc(x.id)}">${esc(x.name)}</a>`;
+  const names = list => list.map(spaceLink).join(', ');
+  function setLens(key, k) {
+    const f = BY_FUNDER.get(key); if (!f) return;
+    if (picked !== f) openFunder(key);
+    const L = lensesOf(f); if (!L || !L.list.some(l => l.key === k)) return;
+    LENS = k;
+    lensIds = k === 'dependence' ? L.dependence.ids : k === 'power' ? L.power.ids : k === 'network' ? L.network.ids
+      : k === 'selection' ? new Set([...L.art].filter(([a]) => a !== 'none').flatMap(([, l]) => l.map(x => x.id))) : null;
+    pickedSpaces = lensIds ? new Set([...spacesOf(f)].filter(id => lensIds.has(id))) : spacesOf(f);
+    if (typeof window.atlasRefilter === 'function') window.atlasRefilter(); else if (window.scheduleRender) window.scheduleRender();
+    if (k === 'reach') { sayFunderSpaces(f); return; }
+    sayLens(f, L, k);
+  }
+  function sayLens(f, L, k) {
+    const title = window.AtlasLenses.LENSES.find(l => l.key === k).title;
+    let body = '';
+    if (k === 'selection') {
+      const keys = [...ART_KEYS, ...NOT_ART].filter(a => L.art.has(a));
+      body = `<ul class="influence-funders">${keys.map(a => `<li><span class="lead-in">${esc(artLabel(a))} ${L.art.get(a).length}.</span> ${names(L.art.get(a))}</li>`).join('')}</ul>`
+        + (L.art.has('none') ? `<p class="no-indent influence-meta">The atlas does not yet say what ${plural(L.art.get('none').length, 'other museum')} show${L.art.get('none').length === 1 ? 's' : ''}.</p>` : '');
+    } else if (k === 'dependence') {
+      const d = L.dependence, parts = [];
+      if (d.sole.length) parts.push(`<p class="no-indent">The only funder the atlas records at ${plural(d.sole.length, 'museum')}: ${names(d.sole)}.</p>`);
+      if (d.repeat.length) parts.push(`<p class="no-indent">Gave in more than one year at ${plural(d.repeat.length, 'museum')}:</p><ul class="influence-funders">${d.repeat.map(x => `<li>${spaceLink(x)}<span class="influence-meta">, ${x.first} to ${x.last}</span></li>`).join('')}</ul>`);
+      body = parts.join('');
+    } else if (k === 'power') {
+      body = `<ul class="influence-funders">${L.power.groups.map(gr => `<li><span class="lead-in">${esc(label(gr.kind))} ${gr.spaces.length}.</span> ${names(gr.spaces)}</li>`).join('')}</ul>`;
+    } else if (k === 'network') {
+      const lead = L.network.govs.length ? `<p class="no-indent">Governments reached through its museums: ${esc(L.network.govs.join(', '))}.</p>` : '';
+      body = lead + `<ul class="influence-funders">${L.network.lines.map(x => `<li>${spaceLink(x)}: ${esc(x.text)}${x.source ? ` <a class="influence-meta" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(host(x.source))}</a>` : ''}</li>`).join('')}</ul>`;
+    }
+    say(`<div class="influence-chat" data-repeat-ok>
+<p class="no-indent">${esc(f.name)}, ${esc(title.toLowerCase())}.</p>${lensButtons(f, L, k)}
+${body}
 </div>`);
   }
   let openFor = null;   // the funder whose record the ledger was asked for, so the ledger finds it even under another spelling
