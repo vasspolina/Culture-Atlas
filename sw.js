@@ -1,5 +1,5 @@
 // Culture Atlas Service Worker (network-first for the page, same-origin cache only)
-const CACHE_NAME = 'culture-atlas-v1050';
+const CACHE_NAME = 'culture-atlas-v1051';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -60,6 +60,8 @@ const ASSETS_TO_CACHE = [
   './assets/names.js',
   './assets/grounding.js',
   './assets/repeats.js',
+  './assets/plain-words.js',
+  './assets/critic-answer.js',
   './assets/critique-gallery-data.js',
   './assets/critique-gallery.js',
   './assets/critique-collection-data.js',
