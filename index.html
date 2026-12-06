@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1047"></script>
+  <script src="assets/load-image-data.js?v=1049"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,18 +99,19 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1047">
-  <link rel="stylesheet" href="assets/sheet.css?v=1047">
-  <script src="assets/config.js?v=1047"></script>
-  <script src="assets/analytics.js?v=1047"></script>
-  <script src="assets/subtopic.js?v=1047"></script>
-  <script src="assets/record-questions.js?v=1047"></script>
-  <script src="assets/landing.js?v=1047"></script>
-  <script src="assets/names.js?v=1047"></script>
-  <script src="assets/grounding.js?v=1047"></script>
-  <script src="assets/repeats.js?v=1047"></script>
-  <script src="assets/intro-narration.js?v=1047"></script>
-  <script src="assets/first-search.js?v=1047"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1049">
+  <link rel="stylesheet" href="assets/sheet.css?v=1049">
+  <script src="assets/config.js?v=1049"></script>
+  <script src="assets/analytics.js?v=1049"></script>
+  <script src="assets/subtopic.js?v=1049"></script>
+  <script src="assets/record-questions.js?v=1049"></script>
+  <script src="assets/landing.js?v=1049"></script>
+  <script src="assets/names.js?v=1049"></script>
+  <script src="assets/grounding.js?v=1049"></script>
+  <script src="assets/repeats.js?v=1049"></script>
+  <script src="assets/plain-words.js?v=1049"></script>
+  <script src="assets/intro-narration.js?v=1049"></script>
+  <script src="assets/first-search.js?v=1049"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -176,7 +177,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1047"></script>
+  <script src="assets/load-image.js?v=1049"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1212,8 +1213,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1048"></script>
-  <script src="assets/money-ids.js?v=1047"></script>
+  <script src="assets/institutions.js?v=1049"></script>
+  <script src="assets/money-ids.js?v=1049"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -8064,6 +8065,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         let text = (Array.isArray(data.content) ? data.content.filter(b => b.type === 'text').map(b => b.text).join('') : String(data.content || '')).trim();
         text = text.replace(/\s*[—–]\s*/g, ', ').replace(/\s+-\s+/g, ', ');
         if (typeof dropAbsenceLines === 'function') text = dropAbsenceLines(text);
+        if (window.AtlasPlainWords) text = window.AtlasPlainWords.plainText(text) || text;
         text = dropGossipStock(text.replace(/\s*\n\s*(?=[^\n]*\?\s*$)/, ' '));
         // The page closes with its own question when the model's is missing or was cut.
         if (text && !/\?\s*$/.test(text)) text = `${text} ${pickOne(GOSSIP_HOOKS)}`;
@@ -11131,14 +11133,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1048';
+    const ATLAS_RELEASE = 'culture-atlas-v1049';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1048').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1049').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -17292,7 +17294,7 @@ ${communityGrounding}
 ${webIntelGrounding}
 
 - NO REPETITION. Say each fact once in an answer. Do not restate a sentence, a figure, a funder or a list item already given, in other words or the same words; do not end with a summary of what you just said; do not repeat what an earlier answer in this conversation already told the visitor unless asked again. The page removes any sentence it finds twice.
-- NO SLOP. Never write hedges (may, might, reportedly, allegedly, appears to, seems, arguably, likely, is said to, believed to): state what the record states and attribute it to its source, or leave it out. Never write filler or promo words (vibrant, rich, renowned, prestigious, world-class, iconic, landmark, dynamic, thriving, pivotal, tapestry, testament to, nestled, boasts, showcases, fosters, underscores, delve, landscape, ecosystem, legacy). Never write "plays a crucial role", "it is worth noting", "a diverse range of", "among others", "and more", or "not only X but also Y". No rule of three: never group words, phrases or clauses in threes for cadence; give two, or every item the record names. No gerunds or other -ing verb forms ("including", "naming", "covering", "operating", "highlighting"): write a finite verb or a plain noun ("it names", "the museum runs", "its income covers"). Nouns that name a thing (a building, a painting, the funding line, holdings) are allowed. Do not use verdict words (controversial, problematic, troubling, concerning) without a named event, date and actor. Use active voice, past tense for events, present tense for current funding.
+- NO SLOP. Never write hedges (may, might, reportedly, allegedly, appears to, seems, arguably, likely, is said to, believed to): state what the record states and attribute it to its source, or leave it out. Never write filler or promo words (vibrant, rich, renowned, prestigious, world-class, iconic, landmark, dynamic, thriving, pivotal, tapestry, testament to, nestled, boasts, showcases, fosters, underscores, delve, landscape, ecosystem, legacy). Never write "plays a crucial role", "it is worth noting", "a diverse range of", "among others", "and more", or "not only X but also Y". Never write the stock verbs and words highlights, serves as, stands as, key, crucial, notably, primarily, robust, enhance, associated with: say "is", "main", "mainly", or how the two are connected (funds, owns, chairs, sits on the board of). Never open a sentence with "Overall,", "Additionally,", "Notably,", "In summary," or "It is important to note". Never write "critics say", "observers say" or "experts say": name the critic and the publication from the record. Never set a fact against something nobody said ("it is not X, it is Y"): state the fact. No rule of three: never group words, phrases or clauses in threes for cadence; give two, or every item the record names. No gerunds or other -ing verb forms ("including", "naming", "covering", "operating", "highlighting"): write a finite verb or a plain noun ("it names", "the museum runs", "its income covers"). Nouns that name a thing (a building, a painting, the funding line, holdings) are allowed. Do not use verdict words (controversial, problematic, troubling, concerning) without a named event, date and actor. Use active voice, past tense for events, present tense for current funding.
 - Avoid pompous marketing fluff ("cultural sanctuaries", "clean sanctuaries", "clean sanctuary", "for quiet reflection", "for evening contemplation", "sublime", "epistemologies", or "palliative").
 - Avoid promotional language, unsupported praise or criticism, canned phrasing and prompt meta-commentary. Keep answers concise and evidence-based.
 
@@ -17456,6 +17458,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           const beforeAbsence = rawText;
           rawText = dropAbsenceLines(rawText);
           if (!rawText.trim() && beforeAbsence.trim()) rawText = beforeAbsence.split(/\n\s*\n/)[0].trim();
+          // Stock phrases a small model writes whatever the prompt says ("critics have highlighted", "notably", "Overall,",
+          // "I hope this helps") are put in plain words or taken out; quoted words stay (assets/plain-words.js).
+          if (window.AtlasPlainWords) rawText = window.AtlasPlainWords.plainText(rawText) || rawText;
           // The model does not say a thing twice: a sentence or list item it already gave is taken out (assets/repeats.js).
           if (window.AtlasRepeats) rawText = window.AtlasRepeats.dropRepeatedText(rawText);
           // The second half of "who funds it and what do funders get in return": the ledger's own entries, added after the pass
@@ -23690,27 +23695,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1047"></script>
-<script src="assets/note-aids.js?v=1047" defer></script>
-<script src="assets/place-list.js?v=1047" defer></script>
-<script src="assets/chat-share.js?v=1047" defer></script>
-<script src="assets/note-files.js?v=1047" defer></script>
-<script src="assets/funding-views.js?v=1047"></script>
-<script src="assets/years.js?v=1047"></script>
-<script src="assets/layers.js?v=1047"></script>
-<script src="assets/critique-gallery-data.js?v=1047"></script>
-<script src="assets/critique-captions.js?v=1047"></script>
-<script src="assets/critique-gallery.js?v=1047"></script>
-<script src="assets/hq-detail.js?v=1047"></script>
-<script src="assets/influence-lenses.js?v=1047"></script>
-<script src="assets/influence-mode.js?v=1048"></script>
-<script src="assets/bubbles.js?v=1047" defer></script>
-<script src="assets/phone-maps.js?v=1047"></script>
-<script src="assets/desktop-maps.js?v=1047"></script>
-<script src="assets/chat-resize.js?v=1047"></script>
-<script src="assets/frame-refusers.js?v=1047"></script>
-<script src="assets/link-pane.js?v=1047"></script>
-<script src="assets/tab-suggest.js?v=1047"></script>
-<script src="assets/permalinks.js?v=1047"></script>
+<script src="assets/typeset.js?v=1049"></script>
+<script src="assets/note-aids.js?v=1049" defer></script>
+<script src="assets/place-list.js?v=1049" defer></script>
+<script src="assets/chat-share.js?v=1049" defer></script>
+<script src="assets/note-files.js?v=1049" defer></script>
+<script src="assets/funding-views.js?v=1049"></script>
+<script src="assets/years.js?v=1049"></script>
+<script src="assets/layers.js?v=1049"></script>
+<script src="assets/critique-gallery-data.js?v=1049"></script>
+<script src="assets/critique-captions.js?v=1049"></script>
+<script src="assets/critique-gallery.js?v=1049"></script>
+<script src="assets/hq-detail.js?v=1049"></script>
+<script src="assets/influence-lenses.js?v=1049"></script>
+<script src="assets/influence-mode.js?v=1049"></script>
+<script src="assets/bubbles.js?v=1049" defer></script>
+<script src="assets/phone-maps.js?v=1049"></script>
+<script src="assets/desktop-maps.js?v=1049"></script>
+<script src="assets/chat-resize.js?v=1049"></script>
+<script src="assets/frame-refusers.js?v=1049"></script>
+<script src="assets/link-pane.js?v=1049"></script>
+<script src="assets/tab-suggest.js?v=1049"></script>
+<script src="assets/permalinks.js?v=1049"></script>
 </body>
 </html>

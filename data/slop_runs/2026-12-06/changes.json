@@ -1,0 +1,146 @@
+[
+ {
+  "file": "institutions.json",
+  "id": "center-for-cultural-decontamination-czkd-belgrade",
+  "field": "details.funding_verdict",
+  "before": "foreign foundations, notably the Mott Foundation",
+  "after": "foreign foundations, in particular the Mott Foundation",
+  "why": "stock word (notably)"
+ },
+ {
+  "file": "institutions.json",
+  "id": "vatican-museums",
+  "field": "details.funding[3]",
+  "before": "is generated internally, notably by the Vatican Museums",
+  "after": "is generated internally, in particular by the Vatican Museums",
+  "why": "stock word (notably)"
+ },
+ {
+  "file": "institutions.json",
+  "id": "pallas-projects-dublin",
+  "field": "funding",
+  "before": "The Arts Council is the key funder.",
+  "after": "The Arts Council is the main funder.",
+  "why": "stock word (key)"
+ },
+ {
+  "file": "institutions.json",
+  "id": "pallas-projects-dublin",
+  "field": "details.funding_verdict",
+  "before": "the Arts Council of Ireland is the key funder, plus",
+  "after": "the Arts Council of Ireland is the main funder, plus",
+  "why": "stock word (key)"
+ },
+ {
+  "file": "institutions.json",
+  "id": "ges-2-house-of-culture-moscow",
+  "field": "funding",
+  "before": "he is chief executive and key shareholder of the gas producer Novatek",
+  "after": "he is chief executive and main shareholder of the gas producer Novatek",
+  "why": "stock word (key)"
+ },
+ {
+  "file": "institutions.json",
+  "id": "new-york-academy-of-art-new-york",
+  "field": "details.overview[1]",
+  "before": "with collector Stuart Pivar as key funder;",
+  "after": "with collector Stuart Pivar as main funder;",
+  "why": "stock word (key)"
+ },
+ {
+  "file": "institutions.json",
+  "id": "pera-museum-istanbul",
+  "field": "details.overview[3]",
+  "before": "The museum's website highlights four collection exhibitions.",
+  "after": "The museum's website presents four collection exhibitions.",
+  "why": "stock word (highlights)"
+ },
+ {
+  "file": "institutions.json",
+  "id": "feria-internacional-del-libro-de-la-habana",
+  "field": "details.funding[1]",
+  "before": "thanked Russia and highlighted the support its cultural institutions gave",
+  "after": "thanked Russia and pointed to the support its cultural institutions gave",
+  "why": "stock word (highlighted)"
+ },
+ {
+  "file": "institutions.json, data/propaganda.json, data/propaganda_pins.json",
+  "id": "vdnkh-exhibition-of-achievements-of-national-economy",
+  "field": "propaganda[0].summary",
+  "before": "on 1 August 1939 to showcase collectivisation;",
+  "after": "on 1 August 1939 to display collectivisation;",
+  "why": "stock word (showcase)"
+ },
+ {
+  "file": "data/propaganda.json",
+  "id": "triennale-milano",
+  "field": "summary",
+  "before": "dominated the 1940 Triennale showcasing state projects.",
+  "after": "dominated the 1940 Triennale with displays of state projects.",
+  "why": "stock word (showcasing), -ing tail"
+ },
+ {
+  "file": "data/propaganda.json, data/propaganda_pins.json",
+  "id": "africamuseum-royal-museum-for-central-africa",
+  "field": "summary",
+  "before": "the 1910 building was opened to showcase the Belgian Congo.",
+  "after": "the 1910 building was opened to display the Belgian Congo.",
+  "why": "stock word (showcase)"
+ },
+ {
+  "file": "data/funder_profiles.json",
+  "id": "warholfdn",
+  "field": "what",
+  "before": "under Andy Warhol's will, which also serves as the artist's estate.",
+  "after": "under Andy Warhol's will, which is also the artist's estate.",
+  "why": "serves as: say is"
+ },
+ {
+  "file": "assets/studies.json, sponsor-atlas/work/sponsor-atlas.html",
+  "id": "study tables",
+  "field": "cells",
+  "before": "Shows thin public budgets, not only choice, push",
+  "after": "Shows thin public budgets, as well as choice, push",
+  "why": "not only X"
+ },
+ {
+  "file": "assets/studies.json, sponsor-atlas/work/sponsor-atlas.html",
+  "id": "study tables",
+  "field": "cells",
+  "before": "the route a museum takes to its money, not only the donor's name, belongs",
+  "after": "the route a museum takes to its money, as well as the donor's name, belongs",
+  "why": "not only X"
+ },
+ {
+  "file": "assets/studies.json, sponsor-atlas/work/sponsor-atlas.html",
+  "id": "study tables",
+  "field": "cells",
+  "before": "Shows rent and space, not only grants, decide",
+  "after": "Shows rent and space, as well as grants, decide",
+  "why": "not only X"
+ },
+ {
+  "file": "assets/studies.json, sponsor-atlas/work/sponsor-atlas.html",
+  "id": "study tables",
+  "field": "cells",
+  "before": "the financial dependencies of exhibition-making, not only exhibition content, carry",
+  "after": "the financial dependencies of exhibition-making, as well as exhibition content, carry",
+  "why": "not only X"
+ },
+ {
+  "file": "assets/studies.json, sponsor-atlas/work/sponsor-atlas.html",
+  "id": "study tables",
+  "field": "cells",
+  "before": "so gift conditions are worth noting where known.",
+  "after": "so gift conditions should be recorded where known.",
+  "why": "run-up (worth noting)"
+ },
+ {
+  "file": "assets/studies.json, sponsor-atlas/work/sponsor-atlas.html",
+  "id": "study tables",
+  "field": "cells",
+  "before": "Overall, austerity makes museums respond",
+  "after": "Austerity makes museums respond",
+  "why": "closing Overall"
+ }
+]
