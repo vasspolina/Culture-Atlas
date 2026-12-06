@@ -178,6 +178,12 @@
     const out = new Map();
     // Private money and Public money are Culture for one side only: a funder of the other side reaches nothing under them.
     if (!inSide(f, m)) return (c[m] = out);
+    // Propaganda: the museums it funds that a state or regime has used for propaganda, now or in the past (propSpaces).
+    if (m === 'propaganda') {
+      const P = propSpaces(); if (!P) return out;
+      mapSpaces(f, 'culture').forEach((x, id) => { if (P.has(id)) out.set(id, x); });
+      return (c[m] = out);
+    }
     tiesFor(f, m).forEach(t => { const x = out.get(t.space) || { name: t.space_name, open: false }; if (!t.ended) x.open = true; out.set(t.space, x); });
     if (WHOLE[m]) (f.moneySpaces || []).forEach(q => { if (!out.has(q.id)) out.set(q.id, { name: q.name, open: true }); });
     return (c[m] = out);
@@ -308,6 +314,18 @@
   // one, the map keeps only the funders the records say got that, each labelled with how many museums gave it. The count is
   // of ledger ties, which are read by hand and only for private funders, so no public funder shows under them.
   const GOT = { name: 1, seat: 1, building: 1, programme: 1 };
+  // Propaganda (user, 6 Dec 2026: "Add propaganda filter on influence map"): the map keeps only the funders of museums the
+  // records say a state or regime has used for propaganda, today or in the past (a record's `propaganda`, the same list as the
+  // Propaganda filter over the museums, assets/layers.js), each labelled with how many such museums it funds. It counts the
+  // funding maps' spaces as well as the ledger's, as Culture does. Null until the records are in, so nothing is cached empty.
+  let PROP = null;
+  function propSpaces() {
+    if (PROP) return PROP;
+    const insts = g('ALL_INSTITUTIONS') || []; if (!insts.length) return null;
+    PROP = new Map(insts.filter(i => i && i.propaganda && i.propaganda.length).map(i => [i.id, i]));
+    return PROP;
+  }
+  const COUNTED = { propaganda: 1 };
   // The figure beside a funder's name is the number alone (user, 6 Dec 2026: "Do not say 1 museum, just say number"). It
   // read "1 museum" or "14 museums" until then, on every name on the map. What the number counts is said once, by the
   // sentence over the map (LINE) and by the chat's line for each filter.
@@ -329,6 +347,7 @@
     seat: got('seat', 'Board seat', 'how many museums gave it a seat on the board'),
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
+    propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
     us: { label: 'US lobbying', noun: 'US lobbying', what: 'what it spent lobbying the US government in 2025',
       value: f => (fig(f).us_lobbying || {}).usd || null,
       text: f => { const u = fig(f).us_lobbying; return u ? fmtMoney(u.usd, 'USD') : ''; } },
@@ -412,7 +431,7 @@
   const FAINT = 0.12, DIM_DOT = 0.2, DIM = 0.35;
   let REACH = null;
   function reach() {
-    const key = MEASURE + ':' + DATA.funders.length + ':' + merged + ':' + studyMerged;
+    const key = MEASURE + ':' + DATA.funders.length + ':' + merged + ':' + studyMerged + ':' + !!PROP;
     if (REACH && REACH.key === key) return REACH;
     const by = new Map(); let max = 1;
     DATA.funders.forEach(f => mapSpaces(f).forEach((x, id) => { const n = (by.get(id) || 0) + 1; by.set(id, n); if (n > max) max = n; }));
@@ -462,7 +481,7 @@
     }
     // A measure that counts museums (Culture, its two sides, what a funder got) says its top six; a money measure lists
     // every funder with the museums its record ties the money to.
-    const counted = !!(WHOLE[MEASURE] || GOT[MEASURE]);
+    const counted = !!(WHOLE[MEASURE] || GOT[MEASURE] || COUNTED[MEASURE]);
     const ranked = DATA.funders.filter(f => shown(f) && (M.value(f) || !counted)).sort((a, b) => (M.value(b) || 0) - (M.value(a) || 0));
     if (!counted) {
       // Each funder is listed with the museums its money for this measure is recorded at, and under it what each record
@@ -483,7 +502,9 @@
   // buttons are put back whenever they go.
   const MEASURE_COLOURS = { culture: '#ffb066', us: '#8fc1ff', eu: '#d6a8ff', politics: '#f4b6c8', other: '#f2d95c', self: '#7fd1ae',
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 10.5:1 or better.
-    private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8' };
+    private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8',
+    // Propaganda in a pale form of the Propaganda filter's pink (#ff5fa0, index.html), 6 Dec 2026.
+    propaganda: '#ffb3d1' };
   function measureButtons() {
     [['gmdChips', 'gmd-chip'], ['gmChips', 'gm-filter-chip']].forEach(([id, cls]) => {
       const host = document.getElementById(id); if (!host || host.querySelector('[data-influence-measure]')) return;
@@ -493,7 +514,7 @@
         // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
         // atlas.css (.has-color + --layer-color): a pale wash off, the full fill on. Black text on every fill measures 10.9:1 or better.
         b.style.setProperty('--layer-color', MEASURE_COLOURS[k]); b.classList.add('has-color');
-        b.title = WHOLE[k] || GOT[k] ? `Label each funder with ${M.what}` : k === 'self' ? `Show ${M.what}` : `${M.label} at a museum`;
+        b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : k === 'self' ? `Show ${M.what}` : `${M.label} at a museum`;
         // A chip leaves one-space mode (user, 20 Nov 2026: "when i click filter map need to show spaces back and get out of
         // one space mode"): the space opened by its Money map button, or a funder picked, lets go, so the measure is read
         // across every space on the map rather than round the one.
