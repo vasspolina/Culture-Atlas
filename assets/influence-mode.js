@@ -357,12 +357,12 @@
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
     propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
-    us: { label: 'US lobbying', noun: 'US lobbying', what: 'what it spent lobbying the US government in 2025',
-      value: f => (fig(f).us_lobbying || {}).usd || null,
-      text: f => { const u = fig(f).us_lobbying; return u ? fmtMoney(u.usd, 'USD') : ''; } },
-    eu: { label: 'EU lobbying', noun: 'EU lobbying', what: 'what it says it spent lobbying the EU in its last full year',
-      value: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min + e.eur_max) / 2 : null; },
-      text: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min ? `${fmtMoney(e.eur_min, 'EUR')}–${fmtMoney(e.eur_max + 1, 'EUR')}` : `under ${fmtMoney(e.eur_max + 1, 'EUR')}`) : ''; } },
+    // The US and EU lobbying filters are gone (user, 6 Dec 2026: "If nothing found on eu or us
+    // lobbying politics through the art delete filters, funders need to directly lobby through sponsoring art pieces that
+    // do lobbying"). None of their links showed a funder lobbying through art it sponsored: the 1994 and 2002 City Council
+    // calls, the Kennedy Center's LD-203 donations and Sony's briefing at LACMA were lobbying around a museum, not
+    // through a work. A funder's own lobbying figures stay in its record (lobbyRow, politicsRow),
+    // and the links still list under "Lobbying recorded at a museum".
     // Political giving is not a filter (user, 6 Dec 2026: "Political giving shows sponsors that do that along sponsoring
     // culture but that can be in just sponsor overview not like a filter"): it stays on each funder's record (politicsRow).
     // Lobbying of a government outside the US and the EU (Mexico, Russia ...), recorded only where it went through a space:
