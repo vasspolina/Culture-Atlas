@@ -277,6 +277,83 @@ describe('listing a place', () => {
   });
 });
 
+// What readers added lately (user, 6 Dec 2026): the page's Latest panel lists the newest approved reviews of every place.
+describe('listing what readers added lately', () => {
+  const recent = async () => (await call('/api/reviews/recent')).json();
+
+  test('shows approved reviews of every place, newest first, each under its record, with only the fields a card needs', async () => {
+    const older = await submit({ authorLabel: 'Visitor' });
+    await new Promise(resolve => setTimeout(resolve, 15));
+    const elsewhere = await submit({}, other.id);
+    const waiting = await submit();
+    for (const id of [older, elsewhere]) assert.equal((await setStatus(id, 'APPROVED')).status, 200);
+
+    const list = await recent();
+    const ids = list.map(r => r.id);
+    assert.ok(ids.includes(older) && ids.includes(elsewhere));
+    assert.ok(ids.indexOf(elsewhere) < ids.indexOf(older));
+    assert.ok(!ids.includes(waiting));
+    for (const r of list) assert.deepEqual(Object.keys(r).sort(), ['authorLabel', 'content', 'createdAt', 'id', 'placeId', 'placeName']);
+    const first = list.find(r => r.id === older);
+    assert.equal(first.placeId, place.id);
+    assert.equal(first.placeName, place.name);
+    assert.equal(first.authorLabel, 'Visitor');
+    assert.equal(first.content, NOTE);
+    const second = list.find(r => r.id === elsewhere);
+    assert.equal(second.placeId, other.id);
+    assert.equal(second.placeName, other.name);
+  });
+
+  test('a rejected review, one taken back to PENDING and a new place are never listed', async () => {
+    const rejected = await submit();
+    await setStatus(rejected, 'REJECTED');
+    const takenBack = await submit();
+    await setStatus(takenBack, 'APPROVED');
+    assert.ok((await recent()).some(r => r.id === takenBack));
+    await setStatus(takenBack, 'PENDING');
+    const newPlace = (await prisma.whistleblowerReport.create({
+      data: { kind: 'new-place', content: NOTE, city: 'Lagos', institution: 'The Listed Room', status: 'APPROVED' }
+    })).id;
+    const ids = (await recent()).map(r => r.id);
+    assert.ok(!ids.includes(rejected) && !ids.includes(takenBack) && !ids.includes(newPlace));
+  });
+
+  test('a review stored before places had ids is listed under the record of that name, and one of no record is left out', async () => {
+    const byName = await prisma.whistleblowerReport.create({
+      data: { content: NOTE, city: place.city, institution: place.name, status: 'APPROVED' }
+    });
+    const noRecord = await prisma.whistleblowerReport.create({
+      data: { content: NOTE, city: 'Nowhere', institution: 'A place the atlas never had', status: 'APPROVED' }
+    });
+    const gone = await prisma.whistleblowerReport.create({
+      data: { content: NOTE, city: 'Nowhere', placeId: 'a-record-the-atlas-dropped', institution: 'Dropped', status: 'APPROVED' }
+    });
+    const list = await recent();
+    assert.equal(list.find(r => r.id === byName.id).placeId, place.id);
+    assert.ok(!list.some(r => r.id === noRecord.id || r.id === gone.id));
+  });
+
+  test('lists at most twenty, the newest', async () => {
+    const ids = [];
+    for (let i = 0; i < 22; i++) {
+      ids.push((await prisma.whistleblowerReport.create({
+        data: { content: `${NOTE} ${i}`, city: place.city, placeId: place.id, institution: place.name, status: 'APPROVED', createdAt: new Date(Date.now() + 60_000 + i * 1000) }
+      })).id);
+    }
+    const list = await recent();
+    assert.equal(list.length, 20);
+    assert.deepEqual(list.map(r => r.id), ids.slice(2).reverse());
+    await prisma.whistleblowerReport.deleteMany({ where: { id: { in: ids } } });
+  });
+
+  test('is never cached, and says nothing of who sent a review', async () => {
+    const res = await call('/api/reviews/recent');
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+    for (const r of await res.json()) assert.ok(!('city' in r) && !('status' in r) && !('updatedAt' in r) && !('files' in r));
+  });
+});
+
 describe('moderating', () => {
   test('status changes accept only known statuses and existing notes', async () => {
     const id = await submit();

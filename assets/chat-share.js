@@ -10,7 +10,10 @@
      Short commands are done here without the model: "add: ...", "sign it ...", "no name", "the city is ...", "the address is ...", "it is about ...".
    - Clio points at words in the draft that could identify the visitor (an email, a phone number, "my name is", "my manager").
      The tick stays the visitor's own.
-   - None of these turns enter the chat's history, so a note is never sent to the model with a later question. */
+   - None of these turns enter the chat's history, so a note is never sent to the model with a later question.
+   - A record's open question (assets/record-questions.js; user, 6 Dec 2026) starts here too: start({ placeId, question })
+     skips "which place" and asks that one question. The note that is drafted opens with the question, so the editor reads
+     what was asked, and once it is sent the record's next open question is offered. */
 (function () {
   'use strict';
 
@@ -306,6 +309,22 @@
     clio(p(lead ? lead + ' What is its address? If you do not know it, skip this.' : 'What is the address of ' + s.name + '? If you do not know it, skip this.'),
       [{ label: 'Skip', act: 'skipaddress' }].concat(OUT()));
   }
+  // ---- a record's open question (assets/record-questions.js) ----
+  // The questions answered in this visit, by record id, so the next one offered is one not yet answered.
+  var answered = {};
+  function openQuestions() { return window.AtlasRecordQuestions || null; }
+  function nextQuestion(inst) {
+    var api = openQuestions();
+    if (!api || !inst) return null;
+    var done = answered[inst.id] || [];
+    return api.questions(inst).filter(function (q) { return done.indexOf(q.id) < 0; })[0] || null;
+  }
+  function askQuestion() {
+    s.step = 'note';
+    setPlaceholder(true);
+    clio(p(s.question.full + ' ' + s.question.hint + ' Leave out your name and anything that points to you.'), OUT());
+  }
+
   function afterPlace(lead) {
     if (s.note) return showDraft();
     s.step = 'note';
@@ -515,7 +534,10 @@
       buttons.forEach(function (b) { b.disabled = false; });
       return fail('Not sent: ' + (err && err.message || 'no connection') + '. Your note is still here.');
     }
-    var name = s.name, isNew = s.isNew;
+    var name = s.name, isNew = s.isNew, sentPlace = s.place;
+    if (sentPlace && s.question) (answered[sentPlace.id] = answered[sentPlace.id] || []).push(s.question.id);
+    // One more small question about the same record, where it has one the visitor has not answered.
+    var next = sentPlace && s.question ? nextQuestion(sentPlace) : null;
     end();
     var cardDone = card.querySelector('.chat-share-card');
     if (cardDone) cardDone.classList.add('is-sent');
@@ -524,7 +546,7 @@
     card.querySelectorAll('[data-chat-share-field]').forEach(function (el) { el.readOnly = true; el.tabIndex = -1; });
     clio(p(isNew ? 'Sent to the editor as a new place: ' + name + '. It goes on the atlas only once the editor approves it.'
       : 'Sent to the editor for review. It appears on the record of ' + name + ', as a review, only once it is approved.'),
-      [{ label: 'Share something else', act: 'again' }]);
+      (next ? [{ label: next.ask, act: 'question', value: sentPlace.id + '|' + next.id }] : []).concat([{ label: 'Share something else', act: 'again' }]));
   }
 
   function toForm() {
@@ -537,13 +559,14 @@
     set('noteInstitution', d.name);
     if (d.isNew) { set('noteCity', d.city); set('noteAddress', d.address); }
     set('noteAuthor', d.author);
-    set('workInput', d.note);
+    // An open question not yet answered goes into the note box as its first line, for the answer to follow.
+    set('workInput', d.note || (d.question ? d.question.full + '\n' : ''));
     var ack = document.getElementById('noteAck');
     if (ack) { ack.checked = !!d.ack; ack.dispatchEvent(new Event('change', { bubbles: true })); }
     if (typeof window.atlasNotePlace === 'function') window.atlasNotePlace();
   }
 
-  function fresh() { return { step: 'place', place: null, isNew: false, name: '', city: '', address: '', note: '', author: '', ack: false, card: null, suggest: '', kind: '', where: '' }; }
+  function fresh() { return { step: 'place', place: null, isNew: false, name: '', city: '', address: '', note: '', author: '', ack: false, card: null, suggest: '', kind: '', where: '', question: null }; }
   function end(quiet) {
     s = null;
     setPlaceholder(false);
@@ -558,8 +581,17 @@
     s = fresh();
     s.suggest = opts.place || '';
     setPlaceholder(true);
-    clio(p('Tell me what you know about a place. You can write from memory. The editor reads every note before anything goes on the atlas.'));
-    askPlace(s.suggest);
+    // An open question of a record: the place is known and the question is the one asked, so neither is asked for.
+    var api = openQuestions();
+    var known = opts.placeId ? places().find(function (i) { return String(i.id) === String(opts.placeId); }) : null;
+    var question = known && opts.question && api ? api.one(known, opts.question) : null;
+    if (question) {
+      s.place = known; s.name = known.name; s.suggest = known.name; s.question = question;
+      askQuestion();
+    } else {
+      clio(p('Tell me what you know about a place. You can write from memory. The editor reads every note before anything goes on the atlas.'));
+      askPlace(s.suggest);
+    }
     var box = input();
     if (box && window.innerWidth >= 768) box.focus();
   }
@@ -596,6 +628,15 @@
         if (!/^(skip|no|none|don'?t know|i don'?t know|not sure)\.?$/i.test(text)) s.address = text.replace(/\s+/g, ' ').slice(0, 200);
         afterPlace(); break;
       case 'note':
+        // The answer to an open question can be a year or a name: with the question as its first line the note is long
+        // enough, and the editor reads what was asked.
+        if (s.question && openQuestions()) {
+          if (text.length < 2) { clio(p('Write a little more.'), OUT()); break; }
+          var lead = s.question.full + '\n';
+          s.note = openQuestions().note(s.question, text.slice(0, l.max - lead.length));
+          showDraft(text.length > l.max - lead.length ? 'The note was longer than ' + l.max + ' characters, so the end was cut. Check it before you send.' : '');
+          break;
+        }
         if (text.length < l.min) { clio(p('Write a little more, at least ' + l.min + ' characters.'), OUT()); break; }
         s.note = text.slice(0, l.max);
         showDraft(text.length > l.max ? 'The note was longer than ' + l.max + ' characters, so the end was cut. Check it before you send.' : '');
@@ -618,6 +659,7 @@
     e.stopPropagation();
     var act = b.getAttribute('data-chat-share-act'), v = b.getAttribute('data-chat-share-value');
     if (act === 'again') { start(); return; }
+    if (act === 'question') { var pq = String(v || ''), at = pq.lastIndexOf('|'); start({ placeId: pq.slice(0, at), question: pq.slice(at + 1) }); return; }
     if (!s) return;
     if (act === 'cancel') { said(b.textContent); cancel(); return; }
     if (act === 'place') {

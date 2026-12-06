@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1033"></script>
+  <script src="assets/load-image-data.js?v=1034"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,16 +99,17 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1033">
-  <link rel="stylesheet" href="assets/sheet.css?v=1033">
-  <script src="assets/config.js?v=1033"></script>
-  <script src="assets/analytics.js?v=1033"></script>
-  <script src="assets/subtopic.js?v=1033"></script>
-  <script src="assets/names.js?v=1033"></script>
-  <script src="assets/grounding.js?v=1033"></script>
-  <script src="assets/repeats.js?v=1033"></script>
-  <script src="assets/intro-narration.js?v=1033"></script>
-  <script src="assets/first-search.js?v=1033"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1034">
+  <link rel="stylesheet" href="assets/sheet.css?v=1034">
+  <script src="assets/config.js?v=1034"></script>
+  <script src="assets/analytics.js?v=1034"></script>
+  <script src="assets/subtopic.js?v=1034"></script>
+  <script src="assets/record-questions.js?v=1034"></script>
+  <script src="assets/names.js?v=1034"></script>
+  <script src="assets/grounding.js?v=1034"></script>
+  <script src="assets/repeats.js?v=1034"></script>
+  <script src="assets/intro-narration.js?v=1034"></script>
+  <script src="assets/first-search.js?v=1034"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -174,7 +175,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1033"></script>
+  <script src="assets/load-image.js?v=1034"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1209,8 +1210,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1033"></script>
-  <script src="assets/money-ids.js?v=1033"></script>
+  <script src="assets/institutions.js?v=1034"></script>
+  <script src="assets/money-ids.js?v=1034"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11128,14 +11129,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1033';
+    const ATLAS_RELEASE = 'culture-atlas-v1034';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1033').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1034').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -15290,6 +15291,23 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       return proseRows(rows, 'Accounts and notes', true);
     }
 
+    // Open questions (user, 6 Dec 2026): two or three small things this record leaves open, over the reviews that answer
+    // them. Each is a button: Clio asks it in the chat and the answer goes to the editor as a note on this record
+    // (assets/record-questions.js picks them, assets/chat-share.js asks them). Without the report service a note cannot
+    // be sent, so nothing is asked.
+    function recordQuestionsHtml(inst) {
+      const api = window.AtlasRecordQuestions;
+      if (!api || !inst || !inst.id || !ATLAS_REPORT_API_URL) return '';
+      const lis = api.questions(inst).map(q => `<li><button type="button" class="record-question" data-record-question="${escapeHtml(q.id)}" data-place-id="${escapeHtml(inst.id)}">${escapeHtml(q.ask)}</button></li>`);
+      return proseRows([proseRow('Open questions', '', lis, { cls: 'is-questions' })], 'Open questions');
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-record-question]') : null;
+      if (!b || !window.atlasChatShare) return;
+      e.preventDefault();
+      window.atlasChatShare.start({ placeId: b.getAttribute('data-place-id') || '', question: b.getAttribute('data-record-question') || '' });
+    });
+
     // The record of one space. The Details page shows it, and so does the phone's record page.
     function recordHtml(inst) {
       const webUrl = getValidWebUrl(inst);
@@ -15368,6 +15386,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           ])], 'Sent in by a reader') : ''}
 
           ${proseVoicesHtml(inst)}
+          ${recordQuestionsHtml(inst)}
           ${isCommunity ? '' : placeReviewsHtml(inst)}
 
 
@@ -18416,15 +18435,25 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // Every answer asks the visitor to share what they know (user, 18 Nov 2026: "it need to promote users to share information").
     // One short plain line, then the Share information button (user, 19 Nov 2026, of the longer rotating lines: "this is a
     // slop, make it simple"). Where the model already closed on the invitation, only the button is added. Not spoken aloud.
+    // With a space in focus the line is one of that record's open questions (assets/record-questions.js; user, 6 Dec 2026:
+    // a small question gets an answer where "share what you know" does not), and the button has Clio ask it. Each answer
+    // about the same space takes the record's next question, so one line is not said under every answer. A space that is
+    // asked nothing, and an answer with no space in focus, keep the plain line.
+    const shareInviteTurns = new Map();   // record id -> the answers about it so far
     function chatShareInvite(answerHtml) {
       let inst = (typeof curatorContext !== 'undefined' && (curatorContext.activeFocusInst || curatorContext.lastInst)) || null;
       if (inst && curatorContext.shareClosedId != null && inst.id === curatorContext.shareClosedId) inst = null;   // closed since (deselectInstitution)
       const name = inst && inst.name ? escapeHtml(inst.name) : '';
-      const text = name ? `If you know more about ${name}, please share it.` : 'If you know more, please share it.';
+      const open = inst && inst.id && ATLAS_REPORT_API_URL && window.AtlasRecordQuestions ? window.AtlasRecordQuestions.questions(inst) : [];
+      const turn = open.length ? (shareInviteTurns.get(inst.id) || 0) : 0;
+      const question = open.length ? open[turn % open.length] : null;
+      if (question) shareInviteTurns.set(inst.id, turn + 1);
+      const text = question ? escapeHtml(question.full) : name ? `If you know more about ${name}, please share it.` : 'If you know more, please share it.';
       const asked = typeof answerHtml === 'string' && /share information/i.test(answerHtml.replace(/<[^>]+>/g, ' '));
       const line = asked ? '' : `<p class="chat-share-invite-line">${text}</p>`;
       const label = name ? `Share information about ${name}` : 'Share information';
-      return `<div class="chat-share-invite" data-exclude-speech="true">${line}<div class="curator-followups flex flex-col items-start gap-1"><button type="button" class="curator-followup-pill chat-share-invite-btn text-left py-1" data-share-chat="${name}">${label}</button><button type="button" class="curator-followup-pill chat-share-invite-btn chat-share-form-btn text-left py-1" data-share-invite="1">Or fill in a form</button></div></div>`;
+      const ask = question ? ` data-share-place-id="${escapeHtml(inst.id)}" data-share-question="${escapeHtml(question.id)}"` : '';
+      return `<div class="chat-share-invite" data-exclude-speech="true">${line}<div class="curator-followups flex flex-col items-start gap-1"><button type="button" class="curator-followup-pill chat-share-invite-btn text-left py-1" data-share-chat="${name}"${ask}>${label}</button><button type="button" class="curator-followup-pill chat-share-invite-btn chat-share-form-btn text-left py-1" data-share-invite="1">Or fill in a form</button></div></div>`;
     }
 
     function appendCuratorMessage(htmlContent, followUps = [], webIntel = null, thinkingData = null, showSpeak = true) {
@@ -21392,7 +21421,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (shareChatBtn) {
         e.preventDefault();
         e.stopPropagation();
-        if (window.atlasChatShare) window.atlasChatShare.start({ place: shareChatBtn.getAttribute('data-share-chat') || '' });
+        // With an open question on the button (chatShareInvite), Clio asks that question of that record.
+        if (window.atlasChatShare) window.atlasChatShare.start({ place: shareChatBtn.getAttribute('data-share-chat') || '', placeId: shareChatBtn.getAttribute('data-share-place-id') || '', question: shareChatBtn.getAttribute('data-share-question') || '' });
         return;
       }
       const shareInviteBtn = e.target.closest('[data-share-invite]');
@@ -23663,26 +23693,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1033"></script>
-<script src="assets/note-aids.js?v=1033" defer></script>
-<script src="assets/place-list.js?v=1033" defer></script>
-<script src="assets/chat-share.js?v=1033" defer></script>
-<script src="assets/note-files.js?v=1033" defer></script>
-<script src="assets/funding-views.js?v=1033"></script>
-<script src="assets/years.js?v=1033"></script>
-<script src="assets/layers.js?v=1033"></script>
-<script src="assets/critique-gallery-data.js?v=1033"></script>
-<script src="assets/critique-captions.js?v=1033"></script>
-<script src="assets/critique-gallery.js?v=1033"></script>
-<script src="assets/hq-detail.js?v=1033"></script>
+<script src="assets/typeset.js?v=1034"></script>
+<script src="assets/note-aids.js?v=1034" defer></script>
+<script src="assets/place-list.js?v=1034" defer></script>
+<script src="assets/chat-share.js?v=1034" defer></script>
+<script src="assets/note-files.js?v=1034" defer></script>
+<script src="assets/funding-views.js?v=1034"></script>
+<script src="assets/years.js?v=1034"></script>
+<script src="assets/layers.js?v=1034"></script>
+<script src="assets/critique-gallery-data.js?v=1034"></script>
+<script src="assets/critique-captions.js?v=1034"></script>
+<script src="assets/critique-gallery.js?v=1034"></script>
+<script src="assets/hq-detail.js?v=1034"></script>
 <script src="assets/influence-mode.js?v=1034"></script>
-<script src="assets/bubbles.js?v=1033" defer></script>
-<script src="assets/phone-maps.js?v=1033"></script>
-<script src="assets/desktop-maps.js?v=1033"></script>
-<script src="assets/chat-resize.js?v=1033"></script>
-<script src="assets/frame-refusers.js?v=1033"></script>
-<script src="assets/link-pane.js?v=1033"></script>
-<script src="assets/tab-suggest.js?v=1033"></script>
-<script src="assets/permalinks.js?v=1033"></script>
+<script src="assets/bubbles.js?v=1034" defer></script>
+<script src="assets/phone-maps.js?v=1034"></script>
+<script src="assets/desktop-maps.js?v=1034"></script>
+<script src="assets/chat-resize.js?v=1034"></script>
+<script src="assets/frame-refusers.js?v=1034"></script>
+<script src="assets/link-pane.js?v=1034"></script>
+<script src="assets/tab-suggest.js?v=1034"></script>
+<script src="assets/permalinks.js?v=1034"></script>
 </body>
 </html>

@@ -1513,6 +1513,45 @@
       const shown = (x) => gossipOn() || x.status === 'confirmed' || x.status === 'resolved' || x.status === 'documented' || x.status === 'user';
       function items() { return allItems().filter(shown); }
 
+      // ---- Added by readers (user, 6 Dec 2026: "How to invite users to work on content, think of Wikipedia") ----
+      // People add what they know once they see that others do, so the newest notes readers sent, and the editor let
+      // through, have a section of their own in Latest. They come from the report service (GET /api/reviews/recent,
+      // server/app.js), which lists approved reviews only, each under the id of its record. They are readers' own words
+      // and the section says so. Nothing is drawn while there are none, when the service is off, or when it is an older
+      // one without the list. The list is asked for when the page opens and again when Latest is opened, at most once a
+      // minute.
+      const NOTE_CUT = 320;
+      let readerNotes = [], readerAsked = 0;
+      // A long note is cut at the end of a sentence, or else of a word; the record holds the whole of it.
+      const noteLead = (t) => {
+        const s = String(t || '').replace(/\s+/g, ' ').trim();
+        if (s.length <= NOTE_CUT) return s;
+        const head = s.slice(0, NOTE_CUT), stop = Math.max(head.lastIndexOf('. '), head.lastIndexOf('? '), head.lastIndexOf('! '));
+        return stop > NOTE_CUT / 2 ? head.slice(0, stop + 1) + ' …' : head.replace(/\s+\S*$/, '') + '…';
+      };
+      function readReaderNotes(rows) {
+        return (Array.isArray(rows) ? rows : []).map((r) => {
+          const inst = r && recordOf(r.placeId);
+          const p = r && parse(r.createdAt);
+          const text = r && typeof r.content === 'string' ? r.content.trim() : '';
+          if (!inst || !inst.id || !text) return null;
+          return { id: String(r.id || ''), inst, text, by: String(r.authorLabel || '').trim() || 'Whistleblower', when: p ? String(r.createdAt).slice(0, 10) : '' };
+        }).filter(Boolean).slice(0, 20);
+      }
+      async function loadReaderNotes() {
+        const base = String(window.ATLAS_REPORT_API_URL || '').replace(/\/+$/, '');
+        if (!base || Date.now() - readerAsked < 60000) return;
+        readerAsked = Date.now();
+        try {
+          const r = await fetch(base + '/api/reviews/recent', { cache: 'no-store' });
+          if (!r.ok) return;
+          const next = readReaderNotes(await r.json());
+          const same = next.length === readerNotes.length && next.every((n, i) => n.id === readerNotes[i].id && n.text === readerNotes[i].text);
+          readerNotes = next;
+          if (!same && !feed.hidden) { const sc = feed.scrollTop; render(); feed.scrollTop = sc; }
+        } catch (_) {}
+      }
+
       // Alerts: a scandal or protest at a space now. Reported in the last 60 days, not resolved or stale, and about a protest,
       // strike, boycott, dispute, allegation, leak, dismissal or the like by its kind or its own words. Outside Gossip mode only
       // confirmed ones. The rule is shown on the page with the alerts.
@@ -1680,6 +1719,25 @@
           + '<button type="button" class="gm-share ts-share' + (poster ? ' is-main' : '') + '" data-i="' + i + '">Share</button></article>';
       }
 
+      // A reader's note as a card of the feed: the space's name opens its record, where the whole note and its files are.
+      // The facts say who it is from (the name the reader chose, or Whistleblower) and when it was sent.
+      function noteCard(n) {
+        const place = n.inst.city && n.inst.city === n.inst.country ? n.inst.city : placeOf(n.inst);
+        return '<article class="gm-story ts-story ts-reader">'
+          + '<p class="ts-name"><button type="button" class="gm-open ts-space" data-place="' + esc(n.inst.id) + '">' + esc(n.inst.name) + '</button></p>'
+          + '<p class="ts-label">Note</p>'
+          + '<p class="ts-prose">' + esc(noteLead(n.text)) + '</p>'
+          + '<dl class="ts-rows">' + row('From', esc(n.by)) + row('Date', esc(dateText(n.when))) + row('Place', esc(place)) + '</dl>'
+          + '</article>';
+      }
+      function readerSection() {
+        if (!readerNotes.length) return '';
+        return '<section class="ts-sec ts-readers"><h2 class="ts-sec-title"><span>Added by readers</span></h2>'
+          + '<p class="ts-prose ts-note">Readers’ own words, read by the editor first. Not checked.</p>'
+          + readerNotes.map(noteCard).join('')
+          + '<button type="button" class="ts-share ts-add">Share information</button></section>';
+      }
+
       // Checking for new reports.
       let checkedAt = 0, checkFailed = false, baseline = null, liveDigest = null;
       const notifyOn = () => store.get('atlas-alerts') === 'on' && 'Notification' in window && Notification.permission === 'granted';
@@ -1721,6 +1779,8 @@
           + '</header>'
           + (top ? card(top, true, topIsAlert) : '')
           + sec(topIsAlert ? 'More stories' : 'Alerts now', '', alertList, true)
+          // What readers added comes before the long lists, where it is seen (user, 6 Dec 2026).
+          + readerSection()
           + sec('Near you', near.length + (near.length === 1 ? ' report' : ' reports'), near, false)
           // No count beside Latest (user, 7 Nov 2026: "delete 1 in the past 30 days").
           // Worldwide in every case now that the panel itself is called Latest (12 Nov 2026); it was Latest after alerts or Near you.
@@ -1967,6 +2027,7 @@
         setCollapsed(false);
         feed.scrollTop = 0;
         check();
+        loadReaderNotes();
         const target = focusKey && feed.querySelector('.gm-story[data-key="' + (window.CSS && CSS.escape ? CSS.escape(focusKey) : focusKey) + '"]');
         // From an alert mark the sheet opens full at that alert; from the strip it opens at peek, on the top story.
         detent = target ? 'full' : 'peek';
@@ -2048,10 +2109,18 @@
           else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { sh.lastChild.textContent = 'Link copied'; setTimeout(() => { sh.lastChild.textContent = 'Share'; }, 2000); }).catch(() => {});
           return;
         }
+        // Share information under the readers' notes: the feed steps aside and the chat asks for the note.
+        if (e.target.closest('.ts-add')) {
+          close(false);
+          if (typeof window.toggleChatShare === 'function') window.toggleChatShare();
+          return;
+        }
         // Only the space's name, the article's title, opens the space (user, 5 Nov 2026: "Headline stops being a link").
         const go = e.target.closest('.gm-open');
         if (!go) return;
-        const x = list[+go.dataset.i]; if (!x) return;
+        // A reader's note names its record by id; a report is found by its place in the list.
+        const noteOf = go.dataset.place ? recordOf(go.dataset.place) : null;
+        const x = noteOf ? { inst: noteOf } : list[+go.dataset.i]; if (!x) return;
         const hasRecord = typeof window.selectInstitution === 'function' && !!recordOf(x.inst.id || x.inst.name);
         // As in the maps app: on a phone the list steps aside for the space's record (or drops to peek when there is no
         // record, so the map shows the place). On desktop the panel closes, so the space's record and the map have the room
@@ -2111,6 +2180,7 @@
       window.atlasAlerts = () => list.filter(isAlert);
       announce(refresh(), true);
       check();
+      loadReaderNotes();
 
       // The bottom stack's height, for the buttons that sit over it.
       if (window.ResizeObserver) new ResizeObserver(() => root.style.setProperty('--gm-stack-h', bar.offsetHeight + 'px')).observe(bar);
