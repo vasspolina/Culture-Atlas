@@ -19,6 +19,7 @@ scripts, so most tests load them into a `vm` context and call what they set on t
 | `influence.test.mjs` | Influence mode shows only what `data/influence_review.json` keeps, plus the kept verdicts parked in `data/influence_review_unmatched.json`. |
 | `live-feed.test.mjs` | `assets/live.json`: dated, sourced items only. |
 | `name-request.test.mjs`, `names.test.mjs` | Matching a typed space or city name to a record. |
+| `record-questions.test.mjs` | A record's open questions (`assets/record-questions.js`): none the record already answers, two or three for every record, worded by the text rules. |
 | `release.test.mjs` | The page reloads itself when its release differs from the live one. |
 | `repeats.test.mjs` | A sentence is never shown twice. Also run by the deploy workflow. |
 | `typeset.test.mjs` | `assets/typeset.js`: a quotation inside a quotation takes the inner marks, and setting a text twice changes nothing. |

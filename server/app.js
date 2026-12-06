@@ -7,6 +7,7 @@ import { findPlace, validateNewPlace, validateReview } from './validate.js';
 
 const STATUSES = ['PENDING', 'APPROVED', 'REJECTED'];
 const MAX_PUBLIC_REVIEWS = 200;
+const MAX_RECENT_REVIEWS = 20;
 const FILE_META = { select: { id: true, type: true, size: true }, orderBy: { position: 'asc' } };
 const REVIEW_PATH = /^\/api\/(?:places\/[^/]+\/reviews|new-places)\/?$/;
 
@@ -138,6 +139,34 @@ export function createApp({
       });
       res.set('Cache-Control', 'no-store');
       return res.json(reviews);
+    } catch (error) {
+      return next(error);
+    }
+  });
+
+  // What readers added lately, across the atlas (user, 6 Dec 2026): the newest approved reviews, each with the id and
+  // name of the record it is filed under, so the page can list them and open each one's place. Reviews only: a new place
+  // the editor accepted is added to the atlas by hand and is never listed. A review stored before places had ids is
+  // matched to its record by name, as the place's own list does, and one whose place the atlas no longer has is left
+  // out. The files stay on the record, so the list is text alone.
+  const placeByName = new Map([...institutions.byId.values()].map(place => [place.name, place]));
+  app.get('/api/reviews/recent', async (_req, res, next) => {
+    try {
+      const rows = await prisma.whistleblowerReport.findMany({
+        where: { status: 'APPROVED', kind: 'review' },
+        select: { id: true, placeId: true, institution: true, authorLabel: true, content: true, createdAt: true },
+        orderBy: { createdAt: 'desc' },
+        take: MAX_RECENT_REVIEWS * 3
+      });
+      const recent = [];
+      for (const row of rows) {
+        const place = row.placeId ? institutions.byId.get(row.placeId) : placeByName.get(row.institution);
+        if (!place) continue;
+        recent.push({ id: row.id, placeId: place.id, placeName: place.name, authorLabel: row.authorLabel, content: row.content, createdAt: row.createdAt });
+        if (recent.length === MAX_RECENT_REVIEWS) break;
+      }
+      res.set('Cache-Control', 'no-store');
+      return res.json(recent);
     } catch (error) {
       return next(error);
     }

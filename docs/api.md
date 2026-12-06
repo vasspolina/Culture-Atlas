@@ -14,6 +14,8 @@ Files are handled by `assets/note-files.js`. Attach, a drop onto the note card, 
 
 Under the record of the space they are about, approved reviews are laid out as a list of reviews of a place: the count, then one entry per review with the name, date and text, newest first, and under the text the files the editor approved with it: photos as square thumbnails, a PDF as a "Document" link, each opening the file in a new tab. The record only lists reviews; it has no form. Nothing is shown before they arrive or when there are none: no heading, no note on who writes them and no loading line (4 Nov 2026).
 
+The newest approved reviews of every place are also listed in Latest, under Added by readers (user, 6 Dec 2026; see [features](features.md)): the page reads them from `GET /api/reviews/recent`. That list holds reviews only, each under the id and name of its record, with no files: a new place is never in it, a review stored before places had ids is matched to its record by name, and one whose place the atlas no longer has is left out. A review written as the answer to one of a record's open questions has the question as its first line.
+
 A review is sent to the report API below, held as waiting, and shows on the record only after the editor approves it on `reports-admin.html`. The map pin's hover card is drawn on the canvas and has no room for a list, so reviews appear on the record only. Reviews are not posted to Google Maps.
 
 The Cloudflare Worker in `worker/` serves only the chat proxy (`/chat`). It takes no notes and no reviews; its setup is kept below.
@@ -52,6 +54,7 @@ The API stores the text, the place's id, name and city, the name to show if give
 | --- | --- | --- |
 | `POST /api/places/:placeId/reviews` | anyone | Validates and stores a `PENDING` review of that place |
 | `GET /api/places/:placeId/reviews` | anyone | That place's approved reviews only (`id`, `authorLabel`, `content`, `createdAt`, `files: [{ id, type, size }]`), newest first, at most 200; never cached |
+| `GET /api/reviews/recent` | anyone | The 20 newest approved reviews of every place (`id`, `placeId`, `placeName`, `authorLabel`, `content`, `createdAt`), newest first; never cached |
 | `GET /api/files/:fileId` | anyone | One file, only while its review is `APPROVED` (404 otherwise); sent with `nosniff`, and an image with a sandboxing `Content-Security-Policy` |
 | `GET /api/admin/reports?status=PENDING\|APPROVED\|REJECTED` | admin | Reviews in one state (`/api/admin/reports/pending` is kept) |
 | `PATCH /api/admin/reports/:id/status` | admin | Set `APPROVED`, `REJECTED` or `PENDING` (takes a review off the atlas) |
