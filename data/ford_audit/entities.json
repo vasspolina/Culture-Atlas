@@ -1,0 +1,172 @@
+{
+ "entities": [
+  {
+   "id": "ford-foundation",
+   "type": "foundation",
+   "legal_name": "Ford Foundation",
+   "ein": "13-1684331",
+   "hq": {
+    "address": "320 East 43rd Street, New York, NY 10017",
+    "city": "New York",
+    "country": "USA"
+   },
+   "note": "Private foundation chartered in Michigan on 15 January 1936 by Edsel Ford and Henry Ford; in New York since 1953. Every tie in the atlas is this body's.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ford_Foundation",
+    "https://projects.propublica.org/nonprofits/api/v2/organizations/131684331.json"
+   ]
+  },
+  {
+   "id": "ford-motor-company",
+   "type": "historical_wealth",
+   "legal_name": "Ford Motor Company",
+   "note": "Source of the endowment: the foundation held Ford Motor shares, sold from the 1956 public offering to 1974. The company is independent of the foundation and funds no tie in the atlas.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ford_Foundation"
+   ]
+  },
+  {
+   "id": "ford-motor-company-fund",
+   "type": "corporate_foundation",
+   "legal_name": "Ford Motor Company Fund",
+   "note": "The company's own giving arm. Not the Ford Foundation. No atlas record names it.",
+   "sources": []
+  },
+  {
+   "id": "ford-motor-civic-action-fund",
+   "type": "political_committee",
+   "legal_name": "Ford Motor Company Civic Action Fund",
+   "note": "The company's PAC (FEC C00046474). Its 2023-24 giving was shown on the foundation's ledger until this audit; a private foundation cannot make such gifts.",
+   "sources": [
+    "https://www.fec.gov/data/committee/C00046474/?cycle=2024"
+   ]
+  },
+  {
+   "id": "ford-family",
+   "type": "family",
+   "legal_name": null,
+   "note": "Henry Ford and Edsel Ford set the foundation up; the family no longer governs it. No atlas record ties a Ford family member to a space.",
+   "sources": []
+  },
+  {
+   "id": "ford-family-foundation-oregon",
+   "type": "unrelated_foundation",
+   "legal_name": "The Ford Family Foundation",
+   "note": "Roseburg, Oregon (founded by Kenneth W. Ford). Unrelated to the Ford Foundation. PICA lists both; IRS-based aggregators show this one as a large PICA funder.",
+   "sources": [
+    "https://grantable.co/nonprofits/portland-institute-for-contemporary-art-morg_c716672969c5402083effca726c74a16"
+   ]
+  }
+ ],
+ "offices": [
+  {
+   "region": "Andean Region",
+   "city": null
+  },
+  {
+   "region": "Brazil",
+   "city": null
+  },
+  {
+   "region": "China",
+   "city": null
+  },
+  {
+   "region": "East Africa",
+   "city": null
+  },
+  {
+   "region": "India, Nepal and Sri Lanka",
+   "city": null
+  },
+  {
+   "region": "Indonesia",
+   "city": null
+  },
+  {
+   "region": "Mexico and Central America",
+   "city": null
+  },
+  {
+   "region": "Middle East and North Africa",
+   "city": "Cairo"
+  },
+  {
+   "region": "Southern Africa",
+   "city": null
+  },
+  {
+   "region": "West Africa",
+   "city": "Lagos"
+  }
+ ],
+ "intermediaries": [
+  {
+   "id": "triangle-arts-trust",
+   "name": "Triangle Arts Trust",
+   "city": "London",
+   "country": "UK"
+  },
+  {
+   "id": "foundation-for-detroits-future",
+   "name": "Foundation for Detroit's Future",
+   "city": "Detroit",
+   "country": "USA"
+  },
+  {
+   "id": "finca-vigia-foundation",
+   "name": "Finca Vigía Foundation",
+   "city": null,
+   "country": "USA"
+  },
+  {
+   "id": "case-sweden-egypt",
+   "name": "Cultural Association Sweden-Egypt (CASE)",
+   "city": null,
+   "country": null
+  },
+  {
+   "id": "center-for-curatorial-leadership",
+   "name": "Center for Curatorial Leadership Inc.",
+   "city": "New York",
+   "country": "USA"
+  },
+  {
+   "id": "hivos",
+   "name": "Hivos",
+   "city": "The Hague",
+   "country": "Netherlands"
+  }
+ ],
+ "programmes": [
+  {
+   "id": "act",
+   "name": "America's Cultural Treasures",
+   "note": "Pooled initiative seeded by the Ford Foundation with other funders (Sept 2020): 20 national grants of $1M to $6M, unrestricted, over four years, plus up to $100,000 each for capacity.",
+   "sources": [
+    "https://fordfoundation.org/the-latest/news-additional-pages/faqs-america-s-cultural-treasures",
+    "https://www.insidephilanthropy.com/home/2020-9-30-behind-fords-bold-effort-to-back-arts-groups-serving-communities-of-color"
+   ]
+  },
+  {
+   "id": "lam",
+   "name": "Leadership in Art Museums",
+   "note": "Alice L. Walton, Ford, Mellon and Pilot House (May 2023): over $11M to 19 museums for new leadership posts; each funder paid for its own grantees.",
+   "sources": [
+    "https://www.fordfoundation.org/news-and-stories/news-and-press/news/alice-l-walton-foundation-ford-foundation-mellon-foundation-and-pilot-house-philanthropy-announce-investments-for-more-diverse-leadership-in-art-museums"
+   ]
+  },
+  {
+   "id": "build",
+   "name": "BUILD",
+   "note": "Ford grant type: multi-year general support with money for institutional strengthening.",
+   "sources": []
+  },
+  {
+   "id": "cfe",
+   "name": "Creativity and Free Expression",
+   "note": "Ford programme (current structure since 2018).",
+   "sources": []
+  }
+ ]
+}

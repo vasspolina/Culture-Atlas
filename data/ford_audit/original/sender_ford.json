@@ -1,0 +1,32 @@
+{
+ "made_from": "The Ford Foundation was set up in 1936 by Edsel Ford, son of the Ford Motor Company's founder, with Ford money; it is independent of the company, and every tie in this ledger is the foundation's.",
+ "facts": [
+  {
+   "kind": "scale",
+   "text": "The Ford Foundation reported total assets of $16,791,366,964 at the end of 2023 and $607,405,678 in grants paid that year, in its Form 990-PF.",
+   "date": "2023",
+   "source": "https://projects.propublica.org/nonprofits/api/v2/organizations/131684331.json"
+  }
+ ],
+ "figures": {
+  "culture": {
+   "largest_gift": {
+    "text": "$5.4 million to the Brooklyn Academy of Music, by IRS grant data compiled by Impala",
+    "amount": 5400000.0,
+    "currency": "USD",
+    "source": "https://impala.digital/public/profiles/11-2201344"
+   },
+   "spaces": 32,
+   "entries": 34
+  },
+  "political": {
+   "usd": 170500,
+   "rep_usd": 78500,
+   "dem_usd": 92000,
+   "cycle": "2023-24",
+   "committee": "FORD MOTOR COMPANY CIVIC ACTION FUND",
+   "source": "https://www.fec.gov/data/committee/C00046474/?cycle=2024",
+   "fund_of": "Ford Motor"
+  }
+ }
+}

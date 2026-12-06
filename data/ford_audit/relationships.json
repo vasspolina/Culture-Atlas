@@ -1,0 +1,3348 @@
+{
+ "about": "Directed, dated, typed network of the Ford Foundation's documented relationships. Edge types: historical_origin, administrative, programme, financial, pooled_financial, recognition, naming, governance_appearance. An intermediary is joined to a space only by a programme edge marked undocumented_transfer: money is not drawn through it. Shared funding between two spaces is not an edge.",
+ "nodes": [
+  {
+   "id": "wealth:ford-motor-shares",
+   "type": "historical_wealth",
+   "label": "Ford Motor Company shares",
+   "period": "1936-1974"
+  },
+  {
+   "id": "foundation:ford",
+   "type": "foundation",
+   "label": "Ford Foundation"
+  },
+  {
+   "id": "hq:ford",
+   "type": "headquarters",
+   "label": "320 East 43rd Street, New York",
+   "city": "New York",
+   "period": "1968-"
+  },
+  {
+   "id": "office:andean-region",
+   "type": "regional_office",
+   "label": "Andean Region",
+   "city": null
+  },
+  {
+   "id": "office:brazil",
+   "type": "regional_office",
+   "label": "Brazil",
+   "city": null
+  },
+  {
+   "id": "office:china",
+   "type": "regional_office",
+   "label": "China",
+   "city": null
+  },
+  {
+   "id": "office:east-africa",
+   "type": "regional_office",
+   "label": "East Africa",
+   "city": null
+  },
+  {
+   "id": "office:india-nepal-and-sri-lanka",
+   "type": "regional_office",
+   "label": "India, Nepal and Sri Lanka",
+   "city": null
+  },
+  {
+   "id": "office:indonesia",
+   "type": "regional_office",
+   "label": "Indonesia",
+   "city": null
+  },
+  {
+   "id": "office:mexico-and-central-america",
+   "type": "regional_office",
+   "label": "Mexico and Central America",
+   "city": null
+  },
+  {
+   "id": "office:middle-east-and-north-africa",
+   "type": "regional_office",
+   "label": "Middle East and North Africa",
+   "city": "Cairo"
+  },
+  {
+   "id": "office:southern-africa",
+   "type": "regional_office",
+   "label": "Southern Africa",
+   "city": null
+  },
+  {
+   "id": "office:west-africa",
+   "type": "regional_office",
+   "label": "West Africa",
+   "city": "Lagos"
+  },
+  {
+   "id": "programme:act",
+   "type": "programme",
+   "label": "America's Cultural Treasures",
+   "note": "Pooled initiative seeded by the Ford Foundation with other funders (Sept 2020): 20 national grants of $1M to $6M, unrestricted, over four years, plus up to $100,000 each for capacity.",
+   "sources": [
+    "https://fordfoundation.org/the-latest/news-additional-pages/faqs-america-s-cultural-treasures",
+    "https://www.insidephilanthropy.com/home/2020-9-30-behind-fords-bold-effort-to-back-arts-groups-serving-communities-of-color"
+   ]
+  },
+  {
+   "id": "programme:lam",
+   "type": "programme",
+   "label": "Leadership in Art Museums",
+   "note": "Alice L. Walton, Ford, Mellon and Pilot House (May 2023): over $11M to 19 museums for new leadership posts; each funder paid for its own grantees.",
+   "sources": [
+    "https://www.fordfoundation.org/news-and-stories/news-and-press/news/alice-l-walton-foundation-ford-foundation-mellon-foundation-and-pilot-house-philanthropy-announce-investments-for-more-diverse-leadership-in-art-museums"
+   ]
+  },
+  {
+   "id": "programme:build",
+   "type": "programme",
+   "label": "BUILD",
+   "note": "Ford grant type: multi-year general support with money for institutional strengthening.",
+   "sources": []
+  },
+  {
+   "id": "programme:cfe",
+   "type": "programme",
+   "label": "Creativity and Free Expression",
+   "note": "Ford programme (current structure since 2018).",
+   "sources": []
+  },
+  {
+   "id": "intermediary:triangle-arts-trust",
+   "type": "intermediary",
+   "label": "Triangle Arts Trust",
+   "city": "London",
+   "country": "UK"
+  },
+  {
+   "id": "intermediary:foundation-for-detroits-future",
+   "type": "intermediary",
+   "label": "Foundation for Detroit's Future",
+   "city": "Detroit",
+   "country": "USA"
+  },
+  {
+   "id": "intermediary:finca-vigia-foundation",
+   "type": "intermediary",
+   "label": "Finca Vigía Foundation",
+   "city": null,
+   "country": "USA"
+  },
+  {
+   "id": "intermediary:case-sweden-egypt",
+   "type": "intermediary",
+   "label": "Cultural Association Sweden-Egypt (CASE)",
+   "city": null,
+   "country": null
+  },
+  {
+   "id": "intermediary:center-for-curatorial-leadership",
+   "type": "intermediary",
+   "label": "Center for Curatorial Leadership Inc.",
+   "city": "New York",
+   "country": "USA"
+  },
+  {
+   "id": "intermediary:hivos",
+   "type": "intermediary",
+   "label": "Hivos",
+   "city": "The Hague",
+   "country": "Netherlands"
+  },
+  {
+   "id": "person:darren-walker",
+   "type": "individual",
+   "label": "Darren Walker",
+   "role": "President, Ford Foundation (2013-2025)"
+  },
+  {
+   "id": "project:FF-127387",
+   "type": "funded_project",
+   "label": "BUILD support for the foundation and its institutional strengthening",
+   "grant_id": "FF-127387",
+   "cls": "institutional",
+   "location": "Lagos"
+  },
+  {
+   "id": "project:FF-133477",
+   "type": "funded_project",
+   "label": "The 2019 LagosPhoto Festival",
+   "grant_id": "FF-133477",
+   "cls": "festival",
+   "location": "Lagos"
+  },
+  {
+   "id": "project:FF-128932",
+   "type": "funded_project",
+   "label": "The 2017 LagosPhoto Festival",
+   "grant_id": "FF-128932",
+   "cls": "festival",
+   "location": "Lagos"
+  },
+  {
+   "id": "project:FF-126059",
+   "type": "funded_project",
+   "label": "Its move to a new space for making and showing work",
+   "grant_id": "FF-126059",
+   "cls": "capital",
+   "location": "Lagos"
+  },
+  {
+   "id": "project:FF-120417",
+   "type": "funded_project",
+   "label": "A pilot of arts livelihood and vocational training for young people, with exhibitions and mentoring",
+   "grant_id": "FF-120417",
+   "cls": "education",
+   "location": "Lagos"
+  },
+  {
+   "id": "project:FF-130415",
+   "type": "funded_project",
+   "label": "General support, with core support for institutional strengthening",
+   "grant_id": "FF-130415",
+   "cls": "general",
+   "location": "Lagos"
+  },
+  {
+   "id": "project:FF-102159",
+   "type": "funded_project",
+   "label": "A residency and exhibition programme in East Jerusalem and the launch of the Contemporary Art Museum-Palestine",
+   "grant_id": "FF-102159",
+   "cls": "programme",
+   "location": "Jerusalem"
+  },
+  {
+   "id": "project:FF-113971",
+   "type": "funded_project",
+   "label": "The launch of its outreach and learning programme",
+   "grant_id": "FF-113971",
+   "cls": "education",
+   "location": "Beirut"
+  },
+  {
+   "id": "project:FF-119036",
+   "type": "funded_project",
+   "label": "Exhibitions, outreach and capacity, with Lebanese and other Arab artists",
+   "grant_id": "FF-119036",
+   "cls": "programme",
+   "location": "Beirut"
+  },
+  {
+   "id": "project:FF-123401",
+   "type": "funded_project",
+   "label": "More outreach, a new website and regional partnerships",
+   "grant_id": "FF-123401",
+   "cls": "education",
+   "location": "Beirut"
+  },
+  {
+   "id": "project:FF-142847",
+   "type": "funded_project",
+   "label": "Travel for Blanton curators",
+   "grant_id": "FF-142847",
+   "cls": "research",
+   "location": "Austin"
+  },
+  {
+   "id": "project:FF-118833",
+   "type": "funded_project",
+   "label": "Sarah Sze's Triple Point for the US Pavilion, Venice 2013, with a publication and programmes",
+   "grant_id": "FF-118833",
+   "cls": "exhibition",
+   "location": "Venice"
+  },
+  {
+   "id": "project:FF-117513",
+   "type": "funded_project",
+   "label": "Works for the collection for its 40th anniversary (40 Years, 40 Gifts)",
+   "grant_id": "FF-117513",
+   "cls": "acquisition",
+   "location": "Bronx"
+  },
+  {
+   "id": "project:FF-130441",
+   "type": "funded_project",
+   "label": "Purpose not shown in the index",
+   "grant_id": "FF-130441",
+   "cls": "general",
+   "location": "Bronx"
+  },
+  {
+   "id": "project:FF-131908",
+   "type": "funded_project",
+   "label": "General support for its collection, exhibitions and education",
+   "grant_id": "FF-131908",
+   "cls": "general",
+   "location": "Bronx"
+  },
+  {
+   "id": "project:FF-138918",
+   "type": "funded_project",
+   "label": "General support",
+   "grant_id": "FF-138918",
+   "cls": "general",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-136190",
+   "type": "funded_project",
+   "label": "Film and theatre programmes",
+   "grant_id": "FF-136190",
+   "cls": "programme",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-128870",
+   "type": "funded_project",
+   "label": "Diverse Voices, a series in the 2017 NEXT WAVE Festival",
+   "grant_id": "FF-128870",
+   "cls": "programme",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-115407",
+   "type": "funded_project",
+   "label": "The ¡Sí Cuba! Festival",
+   "grant_id": "FF-115407",
+   "cls": "festival",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-114543",
+   "type": "funded_project",
+   "label": "Planning programmes for the new Richard B. Fisher Building (opened 2012)",
+   "grant_id": "FF-114543",
+   "cls": "programme",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-143980",
+   "type": "funded_project",
+   "label": "Youth programmes on art and mental wellbeing",
+   "grant_id": "FF-143980",
+   "cls": "education",
+   "location": "London"
+  },
+  {
+   "id": "project:FF-152645",
+   "type": "funded_project",
+   "label": "Communities of Practice, artist-led peer groups",
+   "grant_id": "FF-152645",
+   "cls": "programme",
+   "location": "London"
+  },
+  {
+   "id": "project:FF-106627",
+   "type": "funded_project",
+   "label": "Education and art projects of the Contemporary Image Collective",
+   "grant_id": "FF-106627",
+   "cls": "programme",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-109441",
+   "type": "funded_project",
+   "label": "An emerging Cairo space for training and exhibitions in film and photography",
+   "grant_id": "FF-109441",
+   "cls": "programme",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-113961",
+   "type": "funded_project",
+   "label": "Programmes, exhibitions and training",
+   "grant_id": "FF-113961",
+   "cls": "programme",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-119050",
+   "type": "funded_project",
+   "label": "Programmes and training on photography and visual culture",
+   "grant_id": "FF-119050",
+   "cls": "programme",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-125467",
+   "type": "funded_project",
+   "label": "Programmes, audience growth and organisational development",
+   "grant_id": "FF-125467",
+   "cls": "institutional",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-131906",
+   "type": "funded_project",
+   "label": "General support ($200,000 in July 2019, $50,000 more in March 2020)",
+   "grant_id": "FF-131906",
+   "cls": "general",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-139015",
+   "type": "funded_project",
+   "label": "General support with core support for technical assistance",
+   "grant_id": "FF-139015",
+   "cls": "general",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-142993",
+   "type": "funded_project",
+   "label": "The Coco Fusco retrospective at MACBA, Barcelona, and El Museo",
+   "grant_id": "FF-142993",
+   "cls": "exhibition",
+   "location": "Barcelona and New York"
+  },
+  {
+   "id": "project:FF-121026",
+   "type": "funded_project",
+   "label": "Transition under new leadership and a strategic plan with the DeVos Institute",
+   "grant_id": "FF-121026",
+   "cls": "institutional",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-120270",
+   "type": "funded_project",
+   "label": "A strategic plan with the DeVos Institute, a press strategy and two exhibitions",
+   "grant_id": "FF-120270",
+   "cls": "institutional",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-118886",
+   "type": "funded_project",
+   "label": "Its biennial The (S) Files 2013",
+   "grant_id": "FF-118886",
+   "cls": "exhibition",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-108523",
+   "type": "funded_project",
+   "label": "More staff before the reopening after its renovation",
+   "grant_id": "FF-108523",
+   "cls": "institutional",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-137530",
+   "type": "funded_project",
+   "label": "Rapid Response for a Better Digital Future, support for artists",
+   "grant_id": "FF-137530",
+   "cls": "programme",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-139325",
+   "type": "funded_project",
+   "label": "Core support for the Rapid Response artist fellowship",
+   "grant_id": "FF-139325",
+   "cls": "programme",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-150430",
+   "type": "funded_project",
+   "label": "Its humanitarian programme for rural communities and farmers; not a culture grant",
+   "grant_id": "FF-150430",
+   "cls": "humanitarian",
+   "location": "Port-au-Prince"
+  },
+  {
+   "id": "project:FF-139016",
+   "type": "funded_project",
+   "label": "Social Bond grant to the college that runs the museum; purpose not shown in the index",
+   "grant_id": "FF-139016",
+   "cls": "general",
+   "location": "Santa Fe"
+  },
+  {
+   "id": "project:FF-133124",
+   "type": "funded_project",
+   "label": "The Indigenous Futurism Initiative, four exhibitions at the Museum of Contemporary Native Arts",
+   "grant_id": "FF-133124",
+   "cls": "exhibition",
+   "location": "Santa Fe"
+  },
+  {
+   "id": "project:FF-145633",
+   "type": "funded_project",
+   "label": "A residency at the 2024 Venice Biennale beside Jeffrey Gibson's US Pavilion",
+   "grant_id": "FF-145633",
+   "cls": "programme",
+   "location": "Venice"
+  },
+  {
+   "id": "project:FF-143277",
+   "type": "funded_project",
+   "label": "Its artist-in-residence programme",
+   "grant_id": "FF-143277",
+   "cls": "programme",
+   "location": "Santa Fe"
+  },
+  {
+   "id": "project:FF-138843",
+   "type": "funded_project",
+   "label": "More places in its artist-in-residence programme",
+   "grant_id": "FF-138843",
+   "cls": "programme",
+   "location": "Santa Fe"
+  },
+  {
+   "id": "project:FF-139283",
+   "type": "funded_project",
+   "label": "Simone Leigh at the US Pavilion, Venice 2022, the survey after it and Loophole of Retreat",
+   "grant_id": "FF-139283",
+   "cls": "exhibition",
+   "location": "Venice"
+  },
+  {
+   "id": "project:FF-112574",
+   "type": "funded_project",
+   "label": "New media platforms for public dialogue on urban redevelopment",
+   "grant_id": "FF-112574",
+   "cls": "programme",
+   "location": "New Delhi"
+  },
+  {
+   "id": "project:FF-148102",
+   "type": "funded_project",
+   "label": "BUILD support",
+   "grant_id": "FF-148102",
+   "cls": "institutional",
+   "location": "New Delhi"
+  },
+  {
+   "id": "project:FF-103380",
+   "type": "funded_project",
+   "label": "A digital network for artists in South Asia, run by Triangle, of which Khoj is a member",
+   "grant_id": "FF-103380",
+   "cls": "programme",
+   "location": "New Delhi"
+  },
+  {
+   "id": "project:FF-145284",
+   "type": "funded_project",
+   "label": "A new Curator of Latinx Art post ($400,000 in March 2023, $250,000 more in May 2024)",
+   "grant_id": "FF-145284",
+   "cls": "institutional",
+   "location": "San Antonio"
+  },
+  {
+   "id": "project:FF-145285",
+   "type": "funded_project",
+   "label": "A new Director of Community Partnerships and Engagement post",
+   "grant_id": "FF-145285",
+   "cls": "institutional",
+   "location": "Chicago"
+  },
+  {
+   "id": "project:FF-122172",
+   "type": "funded_project",
+   "label": "El Salvador's historical archives and new cultural spaces for young people",
+   "grant_id": "FF-122172",
+   "cls": "programme",
+   "location": "San Salvador"
+  },
+  {
+   "id": "project:FF-127504",
+   "type": "funded_project",
+   "label": "Truth and justice for victims of grave rights violations, through legal action, forums and research",
+   "grant_id": "FF-127504",
+   "cls": "research",
+   "location": "San Salvador"
+  },
+  {
+   "id": "project:FF-129132",
+   "type": "funded_project",
+   "label": "Justice for victims, youth leadership and historical memory through the arts",
+   "grant_id": "FF-129132",
+   "cls": "programme",
+   "location": "San Salvador"
+  },
+  {
+   "id": "project:FF-135521",
+   "type": "funded_project",
+   "label": "Purpose not shown in the index ($200,000 in March 2020, $200,000 more in February 2022)",
+   "grant_id": "FF-135521",
+   "cls": "programme",
+   "location": "San Salvador"
+  },
+  {
+   "id": "project:FF-146445",
+   "type": "funded_project",
+   "label": "Purpose not shown in the index",
+   "grant_id": "FF-146445",
+   "cls": "programme",
+   "location": "San Salvador"
+  },
+  {
+   "id": "project:FF-120640",
+   "type": "funded_project",
+   "label": "School workshops, screenings and publications on the risks of undocumented migration",
+   "grant_id": "FF-120640",
+   "cls": "education",
+   "location": "San Salvador"
+  },
+  {
+   "id": "project:FF-152284",
+   "type": "funded_project",
+   "label": "Purpose not shown in the index",
+   "grant_id": "FF-152284",
+   "cls": "general",
+   "location": "Benin City"
+  },
+  {
+   "id": "project:FF-144588",
+   "type": "funded_project",
+   "label": "The first French showing of the touring Faith Ringgold exhibition",
+   "grant_id": "FF-144588",
+   "cls": "exhibition",
+   "location": "Paris"
+  },
+  {
+   "id": "project:FF-142410",
+   "type": "funded_project",
+   "label": "General support ($200,000 in January 2022, then an increase)",
+   "grant_id": "FF-142410",
+   "cls": "general",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-111888",
+   "type": "funded_project",
+   "label": "General support for its work on architectural heritage",
+   "grant_id": "FF-111888",
+   "cls": "general",
+   "location": "Ramallah"
+  },
+  {
+   "id": "project:FF-116441",
+   "type": "funded_project",
+   "label": "A residency, promotion of the 2012 Riwaq Biennale and organisational development",
+   "grant_id": "FF-116441",
+   "cls": "festival",
+   "location": "Ramallah"
+  },
+  {
+   "id": "project:FF-113221",
+   "type": "funded_project",
+   "label": "Operating and core costs, fundraising and training in acting and film",
+   "grant_id": "FF-113221",
+   "cls": "general",
+   "location": "Jenin"
+  },
+  {
+   "id": "project:FF-151943",
+   "type": "funded_project",
+   "label": "A professional development programme for arts workers",
+   "grant_id": "FF-151943",
+   "cls": "programme",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-146167",
+   "type": "funded_project",
+   "label": "Arts Leadership Praxis, training for mid-career curators and educators",
+   "grant_id": "FF-146167",
+   "cls": "education",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-127402",
+   "type": "funded_project",
+   "label": "General support and the renovation of its building",
+   "grant_id": "FF-127402",
+   "cls": "capital",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-126722",
+   "type": "funded_project",
+   "label": "General support with core support for institutional strengthening",
+   "grant_id": "FF-126722",
+   "cls": "general",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-125392",
+   "type": "funded_project",
+   "label": "Purpose not shown in the index",
+   "grant_id": "FF-125392",
+   "cls": "general",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-114195",
+   "type": "funded_project",
+   "label": "A condition survey, appraisal and master plan for its expansion",
+   "grant_id": "FF-114195",
+   "cls": "capital",
+   "location": "New York"
+  },
+  {
+   "id": "project:FF-140725",
+   "type": "funded_project",
+   "label": "Artists from the Global South in the 59th International Art Exhibition",
+   "grant_id": "FF-140725",
+   "cls": "exhibition",
+   "location": "Venice"
+  },
+  {
+   "id": "project:FF-124931",
+   "type": "funded_project",
+   "label": "Works by African artists in All the World's Futures, the 56th Biennale",
+   "grant_id": "FF-124931",
+   "cls": "exhibition",
+   "location": "Venice"
+  },
+  {
+   "id": "project:FF-106626",
+   "type": "funded_project",
+   "label": "General support for exhibitions, partnerships and outreach",
+   "grant_id": "FF-106626",
+   "cls": "general",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-108328",
+   "type": "funded_project",
+   "label": "A long lease on The Factory and the renovation of its spaces",
+   "grant_id": "FF-108328",
+   "cls": "capital",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-109444",
+   "type": "funded_project",
+   "label": "The purchase of The Factory, with general support",
+   "grant_id": "FF-109444",
+   "cls": "capital",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-116397",
+   "type": "funded_project",
+   "label": "General support",
+   "grant_id": "FF-116397",
+   "cls": "general",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-119040",
+   "type": "funded_project",
+   "label": "A new mission statement, management, board and programmes",
+   "grant_id": "FF-119040",
+   "cls": "institutional",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-122122",
+   "type": "funded_project",
+   "label": "Its structure, funding sources, residency and the Rawabet theatre",
+   "grant_id": "FF-122122",
+   "cls": "institutional",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-123406",
+   "type": "funded_project",
+   "label": "A history of the Townhouse, corporate partners, structure and staff",
+   "grant_id": "FF-123406",
+   "cls": "institutional",
+   "location": "Cairo"
+  },
+  {
+   "id": "project:FF-152505",
+   "type": "funded_project",
+   "label": "Core support for the 5th Lagos Biennial",
+   "grant_id": "FF-152505",
+   "cls": "festival",
+   "location": "Lagos"
+  },
+  {
+   "id": "project:FF-142449",
+   "type": "funded_project",
+   "label": "The exhibition Puerto Rico Negrx, on Afro-Puerto Rican art",
+   "grant_id": "FF-142449",
+   "cls": "exhibition",
+   "location": "San Juan"
+  },
+  {
+   "id": "project:FF-135915",
+   "type": "funded_project",
+   "label": "General support",
+   "grant_id": "FF-135915",
+   "cls": "general",
+   "location": "San Juan"
+  },
+  {
+   "id": "project:FF-152320",
+   "type": "funded_project",
+   "label": "General support",
+   "grant_id": "FF-152320",
+   "cls": "general",
+   "location": "Houston"
+  },
+  {
+   "id": "project:FF-142357",
+   "type": "funded_project",
+   "label": "Its 2021 symposium on civil rights",
+   "grant_id": "FF-142357",
+   "cls": "programme",
+   "location": "Houston"
+  },
+  {
+   "id": "project:FF-138143",
+   "type": "funded_project",
+   "label": "Its 2020 endowed lecture, with Charles Blow",
+   "grant_id": "FF-138143",
+   "cls": "programme",
+   "location": "Houston"
+  },
+  {
+   "id": "project:FF-133475",
+   "type": "funded_project",
+   "label": "Soft Power, an international exhibition with new commissions",
+   "grant_id": "FF-133475",
+   "cls": "exhibition",
+   "location": "San Francisco"
+  },
+  {
+   "id": "project:FF-123128",
+   "type": "funded_project",
+   "label": "The Grand Bargain: paid to Detroit's pension systems, so that the museum's collection was not sold and passed to a charitable trust",
+   "grant_id": "FF-123128",
+   "cls": "programme",
+   "location": "Detroit"
+  },
+  {
+   "id": "project:SEC-633cd8c4",
+   "type": "funded_project",
+   "label": "Original construction",
+   "grant_id": "SEC-633cd8c4",
+   "cls": "capital",
+   "location": "Washington"
+  },
+  {
+   "id": "project:SEC-35044065",
+   "type": "funded_project",
+   "label": "A three-year programme for West Berlin's culture and education; $590,000 of it paid for artists and scholars to live in Berlin. The DAAD took the residencies over in 1965",
+   "grant_id": "SEC-35044065",
+   "cls": "programme",
+   "location": "Berlin"
+  },
+  {
+   "id": "project:SEC-85ef81f8",
+   "type": "funded_project",
+   "label": "A grant at the opening of its new headquarters, matched in part by Philip Morris",
+   "grant_id": "SEC-85ef81f8",
+   "cls": "capital",
+   "location": "New York"
+  },
+  {
+   "id": "project:SEC-baa9caa8",
+   "type": "funded_project",
+   "label": "America's Cultural Treasures grant, over four years, announced 22 October 2020 as from the Ford Foundation and partners",
+   "grant_id": "SEC-baa9caa8",
+   "cls": "general",
+   "location": "New York"
+  },
+  {
+   "id": "project:SEC-fa60c1cd",
+   "type": "funded_project",
+   "label": "Total of IRS-reported Ford grants as compiled by Impala; years not given",
+   "grant_id": "SEC-fa60c1cd",
+   "cls": "aggregate",
+   "location": "New York"
+  },
+  {
+   "id": "space:african-artists-foundation-lagos",
+   "type": "recipient",
+   "label": "African Artists' Foundation",
+   "city": "Lagos",
+   "country": "Nigeria",
+   "lat": 6.578,
+   "lon": 3.357
+  },
+  {
+   "id": "space:al-mamal-foundation-jerusalem",
+   "type": "recipient",
+   "label": "Al Ma'mal Foundation for Contemporary Art",
+   "city": "Jerusalem",
+   "country": "Palestine",
+   "lat": 31.7785,
+   "lon": 35.2285
+  },
+  {
+   "id": "space:alvin-ailey-american-dance-theater-new-york",
+   "type": "recipient",
+   "label": "Alvin Ailey American Dance Theater",
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.7669,
+   "lon": -73.987
+  },
+  {
+   "id": "space:bam-new-york",
+   "type": "recipient",
+   "label": "Brooklyn Academy of Music (BAM)",
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.6865,
+   "lon": -73.9777
+  },
+  {
+   "id": "space:beirut-art-center-bac",
+   "type": "recipient",
+   "label": "Beirut Art Center (BAC)",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "lat": 33.88196,
+   "lon": 35.530916
+  },
+  {
+   "id": "space:blanton-museum-of-art-austin",
+   "type": "recipient",
+   "label": "Blanton Museum of Art",
+   "city": "Austin",
+   "country": "USA",
+   "lat": 30.280959,
+   "lon": -97.737462
+  },
+  {
+   "id": "space:britto-arts-trust-dhaka",
+   "type": "recipient",
+   "label": "Britto Arts Trust",
+   "city": "Dhaka",
+   "country": "Bangladesh",
+   "lat": 23.7512,
+   "lon": 90.3785
+  },
+  {
+   "id": "space:bronx-museum-of-the-arts-bronx",
+   "type": "recipient",
+   "label": "Bronx Museum of the Arts",
+   "city": "Bronx",
+   "country": "USA",
+   "lat": 40.831091,
+   "lon": -73.919947
+  },
+  {
+   "id": "space:chisenhale-gallery",
+   "type": "recipient",
+   "label": "Chisenhale Gallery",
+   "city": "London",
+   "country": "UK",
+   "lat": 51.533028,
+   "lon": -0.0397
+  },
+  {
+   "id": "space:contemporary-image-collective-cairo",
+   "type": "recipient",
+   "label": "Contemporary Image Collective",
+   "city": "Cairo",
+   "country": "Egypt",
+   "lat": 30.049834,
+   "lon": 31.240308
+  },
+  {
+   "id": "space:daadgalerie-berlin",
+   "type": "recipient",
+   "label": "daadgalerie",
+   "city": "Berlin",
+   "country": "Germany",
+   "lat": 52.5028,
+   "lon": 13.3912
+  },
+  {
+   "id": "space:detroit-institute-of-arts",
+   "type": "recipient",
+   "label": "Detroit Institute of Arts",
+   "city": "Detroit",
+   "country": "USA",
+   "lat": 42.35951,
+   "lon": -83.06452
+  },
+  {
+   "id": "space:el-museo-del-barrio-new-york",
+   "type": "recipient",
+   "label": "El Museo del Barrio",
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.793121,
+   "lon": -73.951335
+  },
+  {
+   "id": "space:eyebeam-new-york",
+   "type": "recipient",
+   "label": "Eyebeam",
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.678,
+   "lon": -73.944
+  },
+  {
+   "id": "space:fokal-port-au-prince",
+   "type": "recipient",
+   "label": "FOKAL",
+   "city": "Port-au-Prince",
+   "country": "Haiti",
+   "lat": 18.532001,
+   "lon": -72.335187
+  },
+  {
+   "id": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "type": "recipient",
+   "label": "IAIA Museum of Contemporary Native Arts",
+   "city": "Santa Fe",
+   "country": "USA",
+   "lat": 35.687,
+   "lon": -105.937
+  },
+  {
+   "id": "space:institute-of-contemporary-art-boston",
+   "type": "recipient",
+   "label": "Institute of Contemporary Art, Boston",
+   "city": "Boston",
+   "country": "USA",
+   "lat": 42.35287,
+   "lon": -71.04296
+  },
+  {
+   "id": "space:john-f-kennedy-center-for-the-performing-arts",
+   "type": "recipient",
+   "label": "John F. Kennedy Center for the Performing Arts",
+   "city": "Washington",
+   "country": "USA",
+   "lat": 38.895736,
+   "lon": -77.055759
+  },
+  {
+   "id": "space:khalil-sakakini-cultural-center-ramallah",
+   "type": "recipient",
+   "label": "Khalil Sakakini Cultural Center",
+   "city": "Ramallah",
+   "country": "Palestine",
+   "lat": 31.9025,
+   "lon": 35.2012
+  },
+  {
+   "id": "space:khoj-new-delhi",
+   "type": "recipient",
+   "label": "Khoj International Artists' Association",
+   "city": "New Delhi",
+   "country": "India",
+   "lat": 28.528,
+   "lon": 77.246
+  },
+  {
+   "id": "space:lagos-biennial-lagos",
+   "type": "recipient",
+   "label": "Lagos Biennial",
+   "city": "Lagos",
+   "country": "Nigeria",
+   "lat": 6.447,
+   "lon": 3.399
+  },
+  {
+   "id": "space:louvre-paris",
+   "type": "recipient",
+   "label": "Louvre",
+   "city": "Paris",
+   "country": "France",
+   "lat": 48.861147,
+   "lon": 2.338028
+  },
+  {
+   "id": "space:mcnay-art-museum-san-antonio",
+   "type": "recipient",
+   "label": "McNay Art Museum",
+   "city": "San Antonio",
+   "country": "USA",
+   "lat": 29.485338,
+   "lon": -98.457044
+  },
+  {
+   "id": "space:moca-tucson-tucson",
+   "type": "recipient",
+   "label": "MOCA Tucson",
+   "city": "Tucson",
+   "country": "USA",
+   "lat": 32.22,
+   "lon": -110.972
+  },
+  {
+   "id": "space:musee-national-picasso-paris",
+   "type": "recipient",
+   "label": "Musée national Picasso-Paris",
+   "city": "Paris",
+   "country": "France",
+   "lat": 48.85987,
+   "lon": 2.36212
+  },
+  {
+   "id": "space:museo-de-arte-contemporáneo-de-puerto-rico-san-juan",
+   "type": "recipient",
+   "label": "Museo de Arte Contemporáneo de Puerto Rico",
+   "city": "San Juan",
+   "country": "Puerto Rico",
+   "lat": 18.450059,
+   "lon": -66.074386
+  },
+  {
+   "id": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "type": "recipient",
+   "label": "Museo de la Palabra y la Imagen (MUPI)",
+   "city": "San Salvador",
+   "country": "El Salvador",
+   "lat": 13.709102,
+   "lon": -89.204857
+  },
+  {
+   "id": "space:museo-ernest-hemingway-finca-vigia",
+   "type": "recipient",
+   "label": "Museo Ernest Hemingway (Finca Vigía)",
+   "city": "Havana",
+   "country": "Cuba",
+   "lat": 23.067768,
+   "lon": -82.296407
+  },
+  {
+   "id": "space:museum-of-contemporary-art-chicago-mca",
+   "type": "recipient",
+   "label": "Museum of Contemporary Art Chicago (MCA)",
+   "city": "Chicago",
+   "country": "USA",
+   "lat": 41.897222,
+   "lon": -87.621123
+  },
+  {
+   "id": "space:museum-of-west-african-art-mowaa",
+   "type": "recipient",
+   "label": "Museum of West African Art (MOWAA)",
+   "city": "Benin City",
+   "country": "Nigeria",
+   "lat": 6.329,
+   "lon": 5.623
+  },
+  {
+   "id": "space:pica-portland",
+   "type": "recipient",
+   "label": "PICA Portland",
+   "city": "Portland",
+   "country": "USA",
+   "lat": 45.536763,
+   "lon": -122.66609
+  },
+  {
+   "id": "space:recess-brooklyn-new-york",
+   "type": "recipient",
+   "label": "Recess",
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.697352,
+   "lon": -73.968007
+  },
+  {
+   "id": "space:riwaq-biennale-ramallah",
+   "type": "recipient",
+   "label": "Riwaq Biennale",
+   "city": "Ramallah",
+   "country": "Palestine",
+   "lat": 31.903,
+   "lon": 35.204
+  },
+  {
+   "id": "space:rothko-chapel",
+   "type": "recipient",
+   "label": "Rothko Chapel",
+   "city": "Houston",
+   "country": "USA",
+   "lat": 29.73762,
+   "lon": -95.3962
+  },
+  {
+   "id": "space:sfmoma-san-francisco",
+   "type": "recipient",
+   "label": "SFMOMA",
+   "city": "San Francisco",
+   "country": "USA",
+   "lat": 37.786,
+   "lon": -122.401
+  },
+  {
+   "id": "space:the-freedom-theatre",
+   "type": "recipient",
+   "label": "The Freedom Theatre",
+   "city": "Jenin",
+   "country": "Palestine",
+   "lat": 32.463367,
+   "lon": 35.287232
+  },
+  {
+   "id": "space:the-studio-museum-in-harlem",
+   "type": "recipient",
+   "label": "The Studio Museum in Harlem",
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.80842,
+   "lon": -73.94762
+  },
+  {
+   "id": "space:townhouse-gallery-cairo",
+   "type": "recipient",
+   "label": "Townhouse Gallery",
+   "city": "Cairo",
+   "country": "Egypt",
+   "lat": 30.0489,
+   "lon": 31.2384
+  },
+  {
+   "id": "space:vasl-artists-association",
+   "type": "recipient",
+   "label": "Vasl Artists' Association",
+   "city": "Karachi",
+   "country": "Pakistan",
+   "lat": 24.81,
+   "lon": 67.032
+  },
+  {
+   "id": "space:venice-biennale",
+   "type": "recipient",
+   "label": "Venice Biennale",
+   "city": "Venice",
+   "country": "Italy",
+   "lat": 45.431461,
+   "lon": 12.356187
+  }
+ ],
+ "edges": [
+  {
+   "from": "wealth:ford-motor-shares",
+   "to": "foundation:ford",
+   "type": "historical_origin",
+   "period": "1936-1974",
+   "note": "The endowment was built on Ford Motor shares, sold from the 1956 public offering to 1974. It now comes from the endowment's own investments.",
+   "source": "https://en.wikipedia.org/wiki/Ford_Foundation",
+   "verification": "secondary"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "hq:ford",
+   "type": "administrative",
+   "period": "1968-",
+   "source": "https://en.wikipedia.org/wiki/Ford_Foundation",
+   "verification": "secondary"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:andean-region",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:brazil",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:china",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:east-africa",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:india-nepal-and-sri-lanka",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:indonesia",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:mexico-and-central-america",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:middle-east-and-north-africa",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:southern-africa",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "office:west-africa",
+   "type": "administrative",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/grants-database",
+   "verification": "source"
+  },
+  {
+   "from": "programme:build",
+   "to": "project:FF-127387",
+   "type": "programme",
+   "period": "2017-09",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-127387",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:african-artists-foundation-lagos",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2017-09",
+   "awarding_office": "unknown",
+   "grant_id": "FF-127387",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-127387",
+   "verification": "high"
+  },
+  {
+   "from": "space:african-artists-foundation-lagos",
+   "to": "project:FF-127387",
+   "type": "programme",
+   "period": "2017-09",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-127387",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:african-artists-foundation-lagos",
+   "type": "financial",
+   "amount": 100000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-133477",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-133477",
+   "verification": "medium"
+  },
+  {
+   "from": "space:african-artists-foundation-lagos",
+   "to": "project:FF-133477",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-133477",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:african-artists-foundation-lagos",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-128932",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-128932",
+   "verification": "low"
+  },
+  {
+   "from": "space:african-artists-foundation-lagos",
+   "to": "project:FF-128932",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-128932",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:african-artists-foundation-lagos",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-126059",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-126059",
+   "verification": "low"
+  },
+  {
+   "from": "space:african-artists-foundation-lagos",
+   "to": "project:FF-126059",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-126059",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:african-artists-foundation-lagos",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-120417",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-120417",
+   "verification": "low"
+  },
+  {
+   "from": "space:african-artists-foundation-lagos",
+   "to": "project:FF-120417",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-120417",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:african-artists-foundation-lagos",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-130415",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-130415",
+   "verification": "low"
+  },
+  {
+   "from": "space:african-artists-foundation-lagos",
+   "to": "project:FF-130415",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/african-artists-foundation-130415",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:al-mamal-foundation-jerusalem",
+   "type": "financial",
+   "amount": 130000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-102159",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/al-mamal-foundation-for-contemporary-art-102159",
+   "verification": "medium"
+  },
+  {
+   "from": "space:al-mamal-foundation-jerusalem",
+   "to": "project:FF-102159",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/al-mamal-foundation-for-contemporary-art-102159",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:beirut-art-center-bac",
+   "type": "financial",
+   "amount": 60000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-113971",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/beirut-art-center-association-113971",
+   "verification": "medium"
+  },
+  {
+   "from": "space:beirut-art-center-bac",
+   "to": "project:FF-113971",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/beirut-art-center-association-113971",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:beirut-art-center-bac",
+   "type": "financial",
+   "amount": 36000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-119036",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/beirut-art-center-association-119036",
+   "verification": "medium"
+  },
+  {
+   "from": "space:beirut-art-center-bac",
+   "to": "project:FF-119036",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/beirut-art-center-association-119036",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:beirut-art-center-bac",
+   "type": "financial",
+   "amount": 100000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2015-02",
+   "awarding_office": "unknown",
+   "grant_id": "FF-123401",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/beirut-art-center-association-123401",
+   "verification": "high"
+  },
+  {
+   "from": "space:beirut-art-center-bac",
+   "to": "project:FF-123401",
+   "type": "programme",
+   "period": "2015-02",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/beirut-art-center-association-123401",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:blanton-museum-of-art-austin",
+   "type": "financial",
+   "amount": 10000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2022-03",
+   "awarding_office": "unknown",
+   "grant_id": "FF-142847",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/university-of-texas-foundation-142847",
+   "verification": "high"
+  },
+  {
+   "from": "space:blanton-museum-of-art-austin",
+   "to": "project:FF-142847",
+   "type": "programme",
+   "period": "2022-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/university-of-texas-foundation-142847",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bronx-museum-of-the-arts-bronx",
+   "type": "financial",
+   "amount": 500000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2012-10",
+   "awarding_office": "unknown",
+   "grant_id": "FF-118833",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-118833",
+   "verification": "high"
+  },
+  {
+   "from": "space:bronx-museum-of-the-arts-bronx",
+   "to": "project:FF-118833",
+   "type": "programme",
+   "period": "2012-10",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-118833",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bronx-museum-of-the-arts-bronx",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-117513",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-117513",
+   "verification": "low"
+  },
+  {
+   "from": "space:bronx-museum-of-the-arts-bronx",
+   "to": "project:FF-117513",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-117513",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bronx-museum-of-the-arts-bronx",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2018-05",
+   "awarding_office": "unknown",
+   "grant_id": "FF-130441",
+   "restriction": "unknown",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-130441",
+   "verification": "high"
+  },
+  {
+   "from": "space:bronx-museum-of-the-arts-bronx",
+   "to": "project:FF-130441",
+   "type": "programme",
+   "period": "2018-05",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-130441",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bronx-museum-of-the-arts-bronx",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-131908",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-131908",
+   "verification": "low"
+  },
+  {
+   "from": "space:bronx-museum-of-the-arts-bronx",
+   "to": "project:FF-131908",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-bronx-museum-of-the-arts-131908",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bam-new-york",
+   "type": "financial",
+   "amount": 1000000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-138918",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-138918",
+   "verification": "medium"
+  },
+  {
+   "from": "space:bam-new-york",
+   "to": "project:FF-138918",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-138918",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bam-new-york",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2020-03",
+   "awarding_office": "unknown",
+   "grant_id": "FF-136190",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-136190",
+   "verification": "high"
+  },
+  {
+   "from": "space:bam-new-york",
+   "to": "project:FF-136190",
+   "type": "programme",
+   "period": "2020-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-136190",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bam-new-york",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-128870",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-128870",
+   "verification": "low"
+  },
+  {
+   "from": "space:bam-new-york",
+   "to": "project:FF-128870",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-128870",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bam-new-york",
+   "type": "financial",
+   "amount": 150000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-115407",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-115407",
+   "verification": "medium"
+  },
+  {
+   "from": "space:bam-new-york",
+   "to": "project:FF-115407",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-115407",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bam-new-york",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-114543",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-114543",
+   "verification": "low"
+  },
+  {
+   "from": "space:bam-new-york",
+   "to": "project:FF-114543",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-brooklyn-academy-of-music-inc-114543",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:chisenhale-gallery",
+   "type": "financial",
+   "amount": 50000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2022-08",
+   "awarding_office": "unknown",
+   "grant_id": "FF-143980",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/chisenhale-gallery-143980",
+   "verification": "high"
+  },
+  {
+   "from": "space:chisenhale-gallery",
+   "to": "project:FF-143980",
+   "type": "programme",
+   "period": "2022-08",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/chisenhale-gallery-143980",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:chisenhale-gallery",
+   "type": "financial",
+   "amount": 50000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2025-02",
+   "awarding_office": "unknown",
+   "grant_id": "FF-152645",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/chisenhale-gallery-152645",
+   "verification": "high"
+  },
+  {
+   "from": "space:chisenhale-gallery",
+   "to": "project:FF-152645",
+   "type": "programme",
+   "period": "2025-02",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/chisenhale-gallery-152645",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "intermediary:case-sweden-egypt",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "period": null,
+   "grant_id": "FF-106627",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/cultural-association-sweden-egypt-case-106627",
+   "verification": "low"
+  },
+  {
+   "from": "intermediary:case-sweden-egypt",
+   "to": "space:contemporary-image-collective-cairo",
+   "type": "programme",
+   "note": "onward payment not documented",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/cultural-association-sweden-egypt-case-106627",
+   "verification": "undocumented_transfer"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:contemporary-image-collective-cairo",
+   "type": "financial",
+   "amount": 120000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2009-08",
+   "awarding_office": "unknown",
+   "grant_id": "FF-109441",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/contemporary-image-collective-cic-109441",
+   "verification": "high"
+  },
+  {
+   "from": "space:contemporary-image-collective-cairo",
+   "to": "project:FF-109441",
+   "type": "programme",
+   "period": "2009-08",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/contemporary-image-collective-cic-109441",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:contemporary-image-collective-cairo",
+   "type": "financial",
+   "amount": 215000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2011-11",
+   "awarding_office": "unknown",
+   "grant_id": "FF-113961",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-contemporary-image-collective-113961",
+   "verification": "high"
+  },
+  {
+   "from": "space:contemporary-image-collective-cairo",
+   "to": "project:FF-113961",
+   "type": "programme",
+   "period": "2011-11",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-contemporary-image-collective-113961",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:contemporary-image-collective-cairo",
+   "type": "financial",
+   "amount": 240000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2013-11",
+   "awarding_office": "unknown",
+   "grant_id": "FF-119050",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-contemporary-image-collective-119050",
+   "verification": "high"
+  },
+  {
+   "from": "space:contemporary-image-collective-cairo",
+   "to": "project:FF-119050",
+   "type": "programme",
+   "period": "2013-11",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-contemporary-image-collective-119050",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:contemporary-image-collective-cairo",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2015-12",
+   "awarding_office": "unknown",
+   "grant_id": "FF-125467",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-contemporary-image-collective-125467",
+   "verification": "high"
+  },
+  {
+   "from": "space:contemporary-image-collective-cairo",
+   "to": "project:FF-125467",
+   "type": "programme",
+   "period": "2015-12",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-contemporary-image-collective-125467",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "financial",
+   "amount": 250000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2019-07",
+   "awarding_office": "unknown",
+   "grant_id": "FF-131906",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-131906",
+   "verification": "high"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:FF-131906",
+   "type": "programme",
+   "period": "2019-07",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-131906",
+   "verification": "high"
+  },
+  {
+   "from": "programme:act",
+   "to": "project:FF-139015",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-139015",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-139015",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-139015",
+   "verification": "low"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:FF-139015",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-139015",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2025-02",
+   "awarding_office": "unknown",
+   "grant_id": "FF-142993",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-142993",
+   "verification": "high"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:FF-142993",
+   "type": "programme",
+   "period": "2025-02",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-142993",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "financial",
+   "amount": 550000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-121026",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-121026",
+   "verification": "medium"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:FF-121026",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-121026",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-120270",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-120270",
+   "verification": "low"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:FF-120270",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-120270",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-118886",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-118886",
+   "verification": "low"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:FF-118886",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-118886",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-108523",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-108523",
+   "verification": "low"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:FF-108523",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/amigos-del-museo-del-barrio-108523",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:eyebeam-new-york",
+   "type": "financial",
+   "amount": 150000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-137530",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/eyebeam-atelier-inc-137530",
+   "verification": "medium"
+  },
+  {
+   "from": "space:eyebeam-new-york",
+   "to": "project:FF-137530",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/eyebeam-atelier-inc-137530",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:eyebeam-new-york",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-139325",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/eyebeam-atelier-inc-139325",
+   "verification": "low"
+  },
+  {
+   "from": "space:eyebeam-new-york",
+   "to": "project:FF-139325",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/eyebeam-atelier-inc-139325",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:fokal-port-au-prince",
+   "type": "financial",
+   "amount": 1000000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-150430",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fondation-connaissance-et-libert-fokal-150430",
+   "verification": "medium"
+  },
+  {
+   "from": "space:fokal-port-au-prince",
+   "to": "project:FF-150430",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fondation-connaissance-et-libert-fokal-150430",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "type": "financial",
+   "amount": 1605000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2021-02",
+   "awarding_office": "unknown",
+   "grant_id": "FF-139016",
+   "restriction": "unknown",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-139016",
+   "verification": "high"
+  },
+  {
+   "from": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "to": "project:FF-139016",
+   "type": "programme",
+   "period": "2021-02",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-139016",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "type": "financial",
+   "amount": 160000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-133124",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-133124",
+   "verification": "medium"
+  },
+  {
+   "from": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "to": "project:FF-133124",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-133124",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "type": "financial",
+   "amount": 175000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-145633",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-145633",
+   "verification": "medium"
+  },
+  {
+   "from": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "to": "project:FF-145633",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-145633",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "type": "financial",
+   "amount": 90000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2022-08",
+   "awarding_office": "unknown",
+   "grant_id": "FF-143277",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-143277",
+   "verification": "high"
+  },
+  {
+   "from": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "to": "project:FF-143277",
+   "type": "programme",
+   "period": "2022-08",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-143277",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "type": "financial",
+   "amount": 95000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2020-11",
+   "awarding_office": "unknown",
+   "grant_id": "FF-138843",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-138843",
+   "verification": "high"
+  },
+  {
+   "from": "space:iaia-museum-of-contemporary-native-arts-santa-fe",
+   "to": "project:FF-138843",
+   "type": "programme",
+   "period": "2020-11",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-138843",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:institute-of-contemporary-art-boston",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-139283",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-institute-of-contemporary-art-139283",
+   "verification": "low"
+  },
+  {
+   "from": "space:institute-of-contemporary-art-boston",
+   "to": "project:FF-139283",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-institute-of-contemporary-art-139283",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:khoj-new-delhi",
+   "type": "financial",
+   "amount": 152000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-112574",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/khoj-international-artists-association-khoj-112574",
+   "verification": "medium"
+  },
+  {
+   "from": "space:khoj-new-delhi",
+   "to": "project:FF-112574",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/khoj-international-artists-association-khoj-112574",
+   "verification": "medium"
+  },
+  {
+   "from": "programme:build",
+   "to": "project:FF-148102",
+   "type": "programme",
+   "period": "2025-07",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/khoj-international-artists-association-khoj-148102",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:khoj-new-delhi",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2025-07",
+   "awarding_office": "unknown",
+   "grant_id": "FF-148102",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/khoj-international-artists-association-khoj-148102",
+   "verification": "high"
+  },
+  {
+   "from": "space:khoj-new-delhi",
+   "to": "project:FF-148102",
+   "type": "programme",
+   "period": "2025-07",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/khoj-international-artists-association-khoj-148102",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "intermediary:triangle-arts-trust",
+   "type": "financial",
+   "amount": 315000,
+   "currency": "USD",
+   "period": "2006-11",
+   "grant_id": "FF-103380",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/triangle-arts-trust-103380",
+   "verification": "high"
+  },
+  {
+   "from": "intermediary:triangle-arts-trust",
+   "to": "space:khoj-new-delhi",
+   "type": "programme",
+   "note": "onward payment not documented",
+   "period": "2006-11",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/triangle-arts-trust-103380",
+   "verification": "undocumented_transfer"
+  },
+  {
+   "from": "programme:lam",
+   "to": "project:FF-145284",
+   "type": "programme",
+   "period": "2023-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/mcnay-art-museum-145284",
+   "verification": "high"
+  },
+  {
+   "from": "programme:cfe",
+   "to": "project:FF-145284",
+   "type": "programme",
+   "period": "2023-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/mcnay-art-museum-145284",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:mcnay-art-museum-san-antonio",
+   "type": "financial",
+   "amount": 650000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2023-03",
+   "awarding_office": "unknown",
+   "grant_id": "FF-145284",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/mcnay-art-museum-145284",
+   "verification": "high"
+  },
+  {
+   "from": "space:mcnay-art-museum-san-antonio",
+   "to": "project:FF-145284",
+   "type": "programme",
+   "period": "2023-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/mcnay-art-museum-145284",
+   "verification": "high"
+  },
+  {
+   "from": "programme:lam",
+   "to": "project:FF-145285",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museum-of-contemporary-art-chicago-145285",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museum-of-contemporary-art-chicago-mca",
+   "type": "financial",
+   "amount": 650000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-145285",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museum-of-contemporary-art-chicago-145285",
+   "verification": "medium"
+  },
+  {
+   "from": "space:museum-of-contemporary-art-chicago-mca",
+   "to": "project:FF-145285",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museum-of-contemporary-art-chicago-145285",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "type": "financial",
+   "amount": 100000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2014-06",
+   "awarding_office": "unknown",
+   "grant_id": "FF-122172",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-122172",
+   "verification": "high"
+  },
+  {
+   "from": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "to": "project:FF-122172",
+   "type": "programme",
+   "period": "2014-06",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-122172",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "type": "financial",
+   "amount": 110000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2017-02",
+   "awarding_office": "unknown",
+   "grant_id": "FF-127504",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-127504",
+   "verification": "high"
+  },
+  {
+   "from": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "to": "project:FF-127504",
+   "type": "programme",
+   "period": "2017-02",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-127504",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "type": "financial",
+   "amount": 210000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-129132",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-129132",
+   "verification": "medium"
+  },
+  {
+   "from": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "to": "project:FF-129132",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-129132",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "type": "financial",
+   "amount": 400000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2020-03",
+   "awarding_office": "unknown",
+   "grant_id": "FF-135521",
+   "restriction": "unknown",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-135521",
+   "verification": "high"
+  },
+  {
+   "from": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "to": "project:FF-135521",
+   "type": "programme",
+   "period": "2020-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-135521",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2023-04",
+   "awarding_office": "unknown",
+   "grant_id": "FF-146445",
+   "restriction": "unknown",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-146445",
+   "verification": "high"
+  },
+  {
+   "from": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "to": "project:FF-146445",
+   "type": "programme",
+   "period": "2023-04",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-146445",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-120640",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-120640",
+   "verification": "low"
+  },
+  {
+   "from": "space:museo-de-la-palabra-y-la-imagen-mupi",
+   "to": "project:FF-120640",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fundaci-n-museo-de-la-palabra-y-la-imagen-120640",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museum-of-west-african-art-mowaa",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-152284",
+   "restriction": "unknown",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museum-of-west-african-art-ltd-gte-152284",
+   "verification": "low"
+  },
+  {
+   "from": "space:museum-of-west-african-art-mowaa",
+   "to": "project:FF-152284",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museum-of-west-african-art-ltd-gte-152284",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:musee-national-picasso-paris",
+   "type": "financial",
+   "amount": 50000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2022-12",
+   "awarding_office": "unknown",
+   "grant_id": "FF-144588",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/mus-e-national-picasso-paris-144588",
+   "verification": "high"
+  },
+  {
+   "from": "space:musee-national-picasso-paris",
+   "to": "project:FF-144588",
+   "type": "programme",
+   "period": "2022-12",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/mus-e-national-picasso-paris-144588",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:recess-brooklyn-new-york",
+   "type": "financial",
+   "amount": 300000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2022-01",
+   "awarding_office": "unknown",
+   "grant_id": "FF-142410",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/recess-activities-inc-142410",
+   "verification": "high"
+  },
+  {
+   "from": "space:recess-brooklyn-new-york",
+   "to": "project:FF-142410",
+   "type": "programme",
+   "period": "2022-01",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/recess-activities-inc-142410",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:riwaq-biennale-ramallah",
+   "type": "financial",
+   "amount": 250000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2009-11",
+   "awarding_office": "unknown",
+   "grant_id": "FF-111888",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/riwaq-centre-for-architectural-conservation-111888",
+   "verification": "high"
+  },
+  {
+   "from": "space:riwaq-biennale-ramallah",
+   "to": "project:FF-111888",
+   "type": "programme",
+   "period": "2009-11",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/riwaq-centre-for-architectural-conservation-111888",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:riwaq-biennale-ramallah",
+   "type": "financial",
+   "amount": 210000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2012-03",
+   "awarding_office": "unknown",
+   "grant_id": "FF-116441",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/riwaq-centre-for-architectural-conservation-116441",
+   "verification": "high"
+  },
+  {
+   "from": "space:riwaq-biennale-ramallah",
+   "to": "project:FF-116441",
+   "type": "programme",
+   "period": "2012-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/riwaq-centre-for-architectural-conservation-116441",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-freedom-theatre",
+   "type": "financial",
+   "amount": 90000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-113221",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-freedom-theatre-113221",
+   "verification": "medium"
+  },
+  {
+   "from": "space:the-freedom-theatre",
+   "to": "project:FF-113221",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-freedom-theatre-113221",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "financial",
+   "amount": 2000000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-151943",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-151943",
+   "verification": "medium"
+  },
+  {
+   "from": "space:the-studio-museum-in-harlem",
+   "to": "project:FF-151943",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-151943",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "financial",
+   "amount": 1060000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2023-07",
+   "awarding_office": "unknown",
+   "grant_id": "FF-146167",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-146167",
+   "verification": "high"
+  },
+  {
+   "from": "space:the-studio-museum-in-harlem",
+   "to": "project:FF-146167",
+   "type": "programme",
+   "period": "2023-07",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-146167",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-127402",
+   "restriction": "unknown",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-127402",
+   "verification": "low"
+  },
+  {
+   "from": "space:the-studio-museum-in-harlem",
+   "to": "project:FF-127402",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-127402",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-126722",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-126722",
+   "verification": "low"
+  },
+  {
+   "from": "space:the-studio-museum-in-harlem",
+   "to": "project:FF-126722",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-126722",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "financial",
+   "amount": 100000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2015-09",
+   "awarding_office": "unknown",
+   "grant_id": "FF-125392",
+   "restriction": "unknown",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-125392",
+   "verification": "high"
+  },
+  {
+   "from": "space:the-studio-museum-in-harlem",
+   "to": "project:FF-125392",
+   "type": "programme",
+   "period": "2015-09",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-125392",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-114195",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-114195",
+   "verification": "low"
+  },
+  {
+   "from": "space:the-studio-museum-in-harlem",
+   "to": "project:FF-114195",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/the-studio-museum-in-harlem-114195",
+   "verification": "low"
+  },
+  {
+   "from": "programme:cfe",
+   "to": "project:FF-140725",
+   "type": "programme",
+   "period": "2021-08",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fondazione-la-biennale-di-venezia-140725",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:venice-biennale",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2021-08",
+   "awarding_office": "unknown",
+   "grant_id": "FF-140725",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fondazione-la-biennale-di-venezia-140725",
+   "verification": "high"
+  },
+  {
+   "from": "space:venice-biennale",
+   "to": "project:FF-140725",
+   "type": "programme",
+   "period": "2021-08",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fondazione-la-biennale-di-venezia-140725",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:venice-biennale",
+   "type": "financial",
+   "amount": 250000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2015-03",
+   "awarding_office": "unknown",
+   "grant_id": "FF-124931",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fondazione-la-biennale-di-venezia-124931",
+   "verification": "high"
+  },
+  {
+   "from": "space:venice-biennale",
+   "to": "project:FF-124931",
+   "type": "programme",
+   "period": "2015-03",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/fondazione-la-biennale-di-venezia-124931",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:townhouse-gallery-cairo",
+   "type": "financial",
+   "amount": 260000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2008-02",
+   "awarding_office": "unknown",
+   "grant_id": "FF-106626",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-106626",
+   "verification": "high"
+  },
+  {
+   "from": "space:townhouse-gallery-cairo",
+   "to": "project:FF-106626",
+   "type": "programme",
+   "period": "2008-02",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-106626",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:townhouse-gallery-cairo",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-108328",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-108328",
+   "verification": "low"
+  },
+  {
+   "from": "space:townhouse-gallery-cairo",
+   "to": "project:FF-108328",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-108328",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:townhouse-gallery-cairo",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-109444",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-109444",
+   "verification": "low"
+  },
+  {
+   "from": "space:townhouse-gallery-cairo",
+   "to": "project:FF-109444",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-109444",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:townhouse-gallery-cairo",
+   "type": "financial",
+   "amount": 240000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-116397",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-116397",
+   "verification": "medium"
+  },
+  {
+   "from": "space:townhouse-gallery-cairo",
+   "to": "project:FF-116397",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-116397",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:townhouse-gallery-cairo",
+   "type": "financial",
+   "amount": 124000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-119040",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-119040",
+   "verification": "medium"
+  },
+  {
+   "from": "space:townhouse-gallery-cairo",
+   "to": "project:FF-119040",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-119040",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:townhouse-gallery-cairo",
+   "type": "financial",
+   "amount": 170000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-122122",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-122122",
+   "verification": "medium"
+  },
+  {
+   "from": "space:townhouse-gallery-cairo",
+   "to": "project:FF-122122",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-122122",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:townhouse-gallery-cairo",
+   "type": "financial",
+   "amount": 250000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-123406",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-123406",
+   "verification": "medium"
+  },
+  {
+   "from": "space:townhouse-gallery-cairo",
+   "to": "project:FF-123406",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/stiftelsen-the-townhouse-foundation-123406",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:lagos-biennial-lagos",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-152505",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/akete-art-foundation-152505",
+   "verification": "low"
+  },
+  {
+   "from": "space:lagos-biennial-lagos",
+   "to": "project:FF-152505",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/akete-art-foundation-152505",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-arte-contemporáneo-de-puerto-rico-san-juan",
+   "type": "financial",
+   "amount": 208334,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-142449",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museo-de-arte-contemporaneo-de-puerto-rico-inc-142449",
+   "verification": "medium"
+  },
+  {
+   "from": "space:museo-de-arte-contemporáneo-de-puerto-rico-san-juan",
+   "to": "project:FF-142449",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museo-de-arte-contemporaneo-de-puerto-rico-inc-142449",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:museo-de-arte-contemporáneo-de-puerto-rico-san-juan",
+   "type": "financial",
+   "amount": null,
+   "currency": null,
+   "amount_type": null,
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-135915",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museo-de-arte-contemporaneo-de-puerto-rico-inc-135915",
+   "verification": "low"
+  },
+  {
+   "from": "space:museo-de-arte-contemporáneo-de-puerto-rico-san-juan",
+   "to": "project:FF-135915",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/museo-de-arte-contemporaneo-de-puerto-rico-inc-135915",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:rothko-chapel",
+   "type": "financial",
+   "amount": 50000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2024-10",
+   "awarding_office": "unknown",
+   "grant_id": "FF-152320",
+   "restriction": "unrestricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/rothko-chapel-152320",
+   "verification": "high"
+  },
+  {
+   "from": "space:rothko-chapel",
+   "to": "project:FF-152320",
+   "type": "programme",
+   "period": "2024-10",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/rothko-chapel-152320",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:rothko-chapel",
+   "type": "financial",
+   "amount": 50000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2021-12",
+   "awarding_office": "unknown",
+   "grant_id": "FF-142357",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/rothko-chapel-142357",
+   "verification": "high"
+  },
+  {
+   "from": "space:rothko-chapel",
+   "to": "project:FF-142357",
+   "type": "programme",
+   "period": "2021-12",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/rothko-chapel-142357",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:rothko-chapel",
+   "type": "financial",
+   "amount": 15000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": "2020-09",
+   "awarding_office": "unknown",
+   "grant_id": "FF-138143",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/rothko-chapel-138143",
+   "verification": "high"
+  },
+  {
+   "from": "space:rothko-chapel",
+   "to": "project:FF-138143",
+   "type": "programme",
+   "period": "2020-09",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/rothko-chapel-138143",
+   "verification": "high"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:sfmoma-san-francisco",
+   "type": "financial",
+   "amount": 200000,
+   "currency": "USD",
+   "amount_type": "awarded",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "FF-133475",
+   "restriction": "restricted",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/san-francisco-museum-of-modern-art-133475",
+   "verification": "medium"
+  },
+  {
+   "from": "space:sfmoma-san-francisco",
+   "to": "project:FF-133475",
+   "type": "programme",
+   "period": null,
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/san-francisco-museum-of-modern-art-133475",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "intermediary:foundation-for-detroits-future",
+   "type": "financial",
+   "amount": 125000000,
+   "currency": "USD",
+   "period": "2014",
+   "grant_id": "FF-123128",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/foundation-for-detroits-future-123128",
+   "verification": "high"
+  },
+  {
+   "from": "intermediary:foundation-for-detroits-future",
+   "to": "space:detroit-institute-of-arts",
+   "type": "programme",
+   "note": "onward payment not documented",
+   "period": "2014",
+   "source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/foundation-for-detroits-future-123128",
+   "verification": "undocumented_transfer"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:john-f-kennedy-center-for-the-performing-arts",
+   "type": "financial",
+   "amount": 5000000,
+   "currency": "USD",
+   "amount_type": "reported",
+   "period": "1960s",
+   "awarding_office": "unknown",
+   "grant_id": "SEC-633cd8c4",
+   "restriction": "unknown",
+   "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_Center_for_the_Performing_Arts",
+   "verification": "low"
+  },
+  {
+   "from": "space:john-f-kennedy-center-for-the-performing-arts",
+   "to": "project:SEC-633cd8c4",
+   "type": "programme",
+   "period": "1960s",
+   "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_Center_for_the_Performing_Arts",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:daadgalerie-berlin",
+   "type": "financial",
+   "amount": 3000000,
+   "currency": "USD",
+   "amount_type": "reported",
+   "period": "1963",
+   "awarding_office": "unknown",
+   "grant_id": "SEC-35044065",
+   "restriction": "unknown",
+   "source": "https://en.wikipedia.org/wiki/DAAD_Artists-in-Berlin_Program",
+   "verification": "low"
+  },
+  {
+   "from": "space:daadgalerie-berlin",
+   "to": "project:SEC-35044065",
+   "type": "programme",
+   "period": "1963",
+   "source": "https://en.wikipedia.org/wiki/DAAD_Artists-in-Berlin_Program",
+   "verification": "low"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:alvin-ailey-american-dance-theater-new-york",
+   "type": "financial",
+   "amount": 300000,
+   "currency": "USD",
+   "amount_type": "reported",
+   "period": "1990",
+   "awarding_office": "unknown",
+   "grant_id": "SEC-85ef81f8",
+   "restriction": "unknown",
+   "source": "https://www.nytimes.com/1990/06/14/arts/ailey-dance-company-receives-grant.html",
+   "verification": "medium"
+  },
+  {
+   "from": "space:alvin-ailey-american-dance-theater-new-york",
+   "to": "project:SEC-85ef81f8",
+   "type": "programme",
+   "period": "1990",
+   "source": "https://www.nytimes.com/1990/06/14/arts/ailey-dance-company-receives-grant.html",
+   "verification": "medium"
+  },
+  {
+   "from": "programme:act",
+   "to": "project:SEC-baa9caa8",
+   "type": "programme",
+   "period": "2020-10",
+   "source": "https://www.artealdia.com/News/EL-MUSEO-DEL-BARRIO-RECEIVES-4-MILLION-AMERICA-S-CULTURAL-TREASURES-INITIATIVE-GRANT-FROM-THE-FORD-FOUNDATION-AND-PARTNERS",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:el-museo-del-barrio-new-york",
+   "type": "pooled_financial",
+   "amount": 4000000,
+   "currency": "USD",
+   "amount_type": "committed",
+   "period": "2020-10",
+   "awarding_office": "unknown",
+   "grant_id": "SEC-baa9caa8",
+   "restriction": "unrestricted",
+   "source": "https://www.artealdia.com/News/EL-MUSEO-DEL-BARRIO-RECEIVES-4-MILLION-AMERICA-S-CULTURAL-TREASURES-INITIATIVE-GRANT-FROM-THE-FORD-FOUNDATION-AND-PARTNERS",
+   "verification": "medium"
+  },
+  {
+   "from": "space:el-museo-del-barrio-new-york",
+   "to": "project:SEC-baa9caa8",
+   "type": "programme",
+   "period": "2020-10",
+   "source": "https://www.artealdia.com/News/EL-MUSEO-DEL-BARRIO-RECEIVES-4-MILLION-AMERICA-S-CULTURAL-TREASURES-INITIATIVE-GRANT-FROM-THE-FORD-FOUNDATION-AND-PARTNERS",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:bam-new-york",
+   "type": "financial",
+   "amount": 5400000,
+   "currency": "USD",
+   "amount_type": "aggregate",
+   "period": null,
+   "awarding_office": "unknown",
+   "grant_id": "SEC-fa60c1cd",
+   "restriction": "unknown",
+   "source": "https://impala.digital/public/profiles/11-2201344",
+   "verification": "medium"
+  },
+  {
+   "from": "space:bam-new-york",
+   "to": "project:SEC-fa60c1cd",
+   "type": "programme",
+   "period": null,
+   "source": "https://impala.digital/public/profiles/11-2201344",
+   "verification": "medium"
+  },
+  {
+   "from": "foundation:ford",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "naming",
+   "period": "",
+   "note": "The director's post carries its name: Thelma Golden is the Ford Foundation Director and Chief Curator.",
+   "source": "https://www.studiomuseum.org/about",
+   "verification": "source"
+  },
+  {
+   "from": "space:the-studio-museum-in-harlem",
+   "to": "foundation:ford",
+   "type": "recognition",
+   "period": "2016-10",
+   "note": "The Studio Museum in Harlem gave the Ford Foundation an award at its gala on 24 October 2016. Darren Walker, then the foundation's president, accepted it.",
+   "source": "https://www.fordfoundation.org/news-and-stories/stories/darren-walker-accepts-an-award-from-the-studio-museum-on-behalf-of-the-ford-foundation/",
+   "verification": "source"
+  },
+  {
+   "from": "person:darren-walker",
+   "to": "space:the-studio-museum-in-harlem",
+   "type": "governance_appearance",
+   "period": "2016-10",
+   "note": "accepted the award as the foundation's president",
+   "source": "https://www.fordfoundation.org/news-and-stories/stories/darren-walker-accepts-an-award-from-the-studio-museum-on-behalf-of-the-ford-foundation/",
+   "verification": "source"
+  }
+ ]
+}
