@@ -886,6 +886,7 @@
     const el = document.createElement('div');
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
+    el.dataset.influenceSpace = inst.id;   // whose ledger this is, so decorate() can drop it when another space opens
     // One section, its funders inside it, so the title never stands alone (user, 27 Nov 2026). A funder whose gifts here are
     // money alone is listed after, under "Money only", not under "What came with the money".
     const fLine = ([f, ties]) => `<p class="no-indent influence-kind"><a href="#" class="influence-funder-link" data-influence-funder="${esc(f.key)}">${esc(f.name)}</a></p><ul class="d-row-list influence-list">${ties.map(t => lineFor(t, false, null)).join('')}</ul>`;
@@ -1213,6 +1214,12 @@
       }
       // A space's record: the desktop Details page, the phone's record page and its sheet.
       const inst = g('dossierInst') || g('selectedInstitution');
+      // A part left from the space opened before goes (6 Dec 2026: Neue Galerie's sheet kept MoMA's Rockefeller ledger, because
+      // the sheet's part sits beside the summary, outside what a new record rebuilds, so the check below found it and stopped).
+      const drop = (root, id) => root && root.querySelectorAll('.influence-part[data-influence-space]').forEach(el => { if (el.dataset.influenceSpace !== id) el.remove(); });
+      ['desktopDossierRecordBody', 'detailBody'].forEach(id => drop(document.getElementById(id), inst && inst.id));
+      { const sel = g('selectedInstitution'), sm = document.getElementById('dossier-sheet-summary');
+        drop(document.getElementById('dossier-sheet-verified-pane'), sel && sel.id); drop(sm && sm.parentElement, sel && sel.id); }
       ['desktopDossierRecordBody', 'detailBody'].forEach(id => {
         const box = document.getElementById(id);
         if (!box || !box.firstElementChild || box.querySelector('.influence-part')) return;
