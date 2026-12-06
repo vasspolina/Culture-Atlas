@@ -348,19 +348,9 @@
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
     propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
-    us: { label: 'US lobbying', noun: 'US lobbying', what: 'what it spent lobbying the US government in 2025',
-      value: f => (fig(f).us_lobbying || {}).usd || null,
-      text: f => { const u = fig(f).us_lobbying; return u ? fmtMoney(u.usd, 'USD') : ''; } },
-    eu: { label: 'EU lobbying', noun: 'EU lobbying', what: 'what it says it spent lobbying the EU in its last full year',
-      value: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min + e.eur_max) / 2 : null; },
-      text: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min ? `${fmtMoney(e.eur_min, 'EUR')}–${fmtMoney(e.eur_max + 1, 'EUR')}` : `under ${fmtMoney(e.eur_max + 1, 'EUR')}`) : ''; } },
-    // Political giving is not a filter (user, 6 Dec 2026: "Political giving shows sponsors that do that along sponsoring
-    // culture but that can be in just sponsor overview not like a filter"): it stays on each funder's record (politicsRow).
-    // Lobbying of a government outside the US and the EU (Mexico, Russia ...), recorded only where it went through a space:
-    // there is no register to total, so the label names the governments instead of a sum.
-    other: { label: 'Other lobbying', noun: 'lobbying of another government', what: 'which governments it lobbied through a museum',
-      value: () => null,
-      text: f => { const g = [...new Set(tiesFor(f, 'other').flatMap(t => (t.links || []).filter(l => l.measure === 'other').map(l => l.gov)).filter(Boolean))]; return g.length ? `lobbying ${g.length > 1 ? g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1] : g[0]}` : ''; } },
+    // US, EU and Other lobbying are not filters either (user, 6 Dec 2026, asked whether they should follow Political giving
+    // into the funder record: "Yes"): money spent on governments stays on each funder's record (lobbyRow and the
+    // measure-by-measure lines of what its money did at a space).
     // Self-funded left the Influence map (user, 6 Dec 2026: "It shows cultural space rather sponsors"): every filter here is
     // about funders. It is a filter over the museums now (assets/layers.js, SPACE_TEST.self).
   };
@@ -451,7 +441,7 @@
   // The buttons sit in the map's filter row (#gmdChips on a desktop, #gmChips on a phone) and take its place while the mode is
   // on: the space filters have nothing to filter when the map shows funders. assets/layers.js rebuilds that row, so the
   // buttons are put back whenever they go.
-  const MEASURE_COLOURS = { culture: '#ffb066', us: '#8fc1ff', eu: '#d6a8ff', other: '#f2d95c',
+  const MEASURE_COLOURS = { culture: '#ffb066',
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 10.5:1 or better.
     private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8',
     // Propaganda in a pale form of the Propaganda filter's pink (#ff5fa0, index.html), 6 Dec 2026.
