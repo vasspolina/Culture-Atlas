@@ -69,7 +69,7 @@
   // that ended the tie" ...) and the user put eleven of them back the same day, shown the list: "actually keep these".
   // They stay as they are here and in assets/hq-detail.js: this title, Money only, An image clean-up, Galas and perks,
   // Honours and standing, When a museum said no, Where the money comes from, Giving to museums, What art it backs,
-  // Political giving, Funds alongside.
+  // Political giving. (Funds alongside was cut: user, 6 Dec 2026.)
   const TITLE = 'What influence the sponsorship buys';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
   // The order a ledger lists kinds: what was bought first, money alone last.
