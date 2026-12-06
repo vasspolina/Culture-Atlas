@@ -353,7 +353,8 @@
       // The row's title is the relation, not a count ("Funds 1 space": user, 9 Nov 2026, "Slop"); the list under it is the count.
       group('hqConnSpaces', e.kind === 'org' ? 'Funds' : 'Named on', sp, spaceRow);
       if (e.kind === 'org') {
-        group('hqConnFunders', 'Funds alongside', rel.funders, r => officeRow(r.e, r.shared));
+        // No "Funds alongside" row (user, 6 Dec 2026: "Looks like a slop", then "Cut it everywhere"): the other funders on the same
+        // museums, with a count of shared museums, said nothing a visitor could use.
         group('hqConnPeople', 'Named with these museums in the Epstein files', rel.people, r => officeRow(r.e, r.shared));
       }
     }
