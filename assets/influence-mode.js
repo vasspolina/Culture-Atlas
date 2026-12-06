@@ -356,11 +356,8 @@
     // and the links still list under "Lobbying recorded at a museum".
     // Political giving is not a filter (user, 6 Dec 2026: "Political giving shows sponsors that do that along sponsoring
     // culture but that can be in just sponsor overview not like a filter"): it stays on each funder's record (politicsRow).
-    // Lobbying of a government outside the US and the EU (Mexico, Russia ...), recorded only where it went through a space:
-    // there is no register to total, so the label names the governments instead of a sum.
-    other: { label: 'Other lobbying', noun: 'lobbying of another government', what: 'which governments it lobbied through a museum',
-      value: () => null,
-      text: f => { const g = [...new Set(tiesFor(f, 'other').flatMap(t => (t.links || []).filter(l => l.measure === 'other').map(l => l.gov)).filter(Boolean))]; return g.length ? `lobbying ${g.length > 1 ? g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1] : g[0]}` : ''; } },
+    // Other lobbying is not a filter either (user, 6 Dec 2026, asked whether the lobbying filters should follow Political
+    // giving into the funder record: "Yes"): it stays on each funder's record with the other lobbying links.
     // Self-funded left the Influence map (user, 6 Dec 2026: "It shows cultural space rather sponsors"): every filter here is
     // about funders. It is a filter over the museums now (assets/layers.js, SPACE_TEST.self).
   };
@@ -451,7 +448,7 @@
   // The buttons sit in the map's filter row (#gmdChips on a desktop, #gmChips on a phone) and take its place while the mode is
   // on: the space filters have nothing to filter when the map shows funders. assets/layers.js rebuilds that row, so the
   // buttons are put back whenever they go.
-  const MEASURE_COLOURS = { culture: '#ffb066', us: '#8fc1ff', eu: '#d6a8ff', other: '#f2d95c',
+  const MEASURE_COLOURS = { culture: '#ffb066',
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 10.5:1 or better.
     private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8',
     // Propaganda in a pale form of the Propaganda filter's pink (#ff5fa0, index.html), 6 Dec 2026.
