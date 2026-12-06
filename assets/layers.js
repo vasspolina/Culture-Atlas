@@ -1023,8 +1023,11 @@
     refilter();
   }
   window.atlasExitMoney = exitMoney;
-  // The way out shows for the old layer and for Influence mode, which is the money map now.
-  const moneyOn = () => !!L.money || !!(window.isInfluenceModeActive && window.isInfluenceModeActive());
+  // The way out shows for the old layer only. It also showed for Influence mode until the atlas began to open on the
+  // Influence map (user, 6 Dec 2026: "Switch influence map and museums", "So it lands on influence map"): the view a
+  // visitor lands on has nothing to exit, and its button in the top bar, which reads Museums there, is the way across.
+  // Escape no longer leaves it either, or closing a record with the key twice would change the map.
+  const moneyOn = () => !!L.money;
   let moneyExitPlace = null;
   function moneyExitBtn() {
     if (document.getElementById('moneyExitBtn')) { if (moneyExitPlace) moneyExitPlace(); return; }
@@ -1315,6 +1318,21 @@
     const keys = [o.key, ...(o.also || [])];
     return { key: o.key, keys, name: o.n, k: o.k, hq: { n: o.n, c: o.c, co: o.co, lat: o.lat, lon: o.lon, a: o.a }, spaces: spacesOfKeys(keys) };
   }).filter(f => f.spaces.length) : []);
+  // Public funders join the Influence map too (user, 6 Dec 2026: "Add more information to influence map", and of the four
+  // things offered, "Public funders too"): governments, ministries, arts councils and cities, each at its office, with
+  // the spaces its keys reach. One entry per body: the same body can sit under two keys ('artscouncilengland|UK' and
+  // '|United Kingdom'), so offices of one name in one country are one funder, under the first key, with every key's spaces.
+  hq.publicFunders = () => {
+    if (!HQ || !keyIndex) return [];
+    const byBody = new Map();
+    HQ.orgs.filter(o => o.k === 'gov').forEach(o => {
+      const id = o.n + '|' + o.co;
+      let x = byBody.get(id);
+      if (!x) { x = { key: o.key, keys: [], name: o.n, k: 'gov', hq: { n: o.n, c: o.c, co: o.co, lat: o.lat, lon: o.lon, a: o.a } }; byBody.set(id, x); }
+      [o.key, ...(o.also || [])].forEach(k => { if (!x.keys.includes(k)) x.keys.push(k); });
+    });
+    return [...byBody.values()].map(x => Object.assign(x, { spaces: spacesOfKeys(x.keys) })).filter(f => f.spaces.length);
+  };
   // A record's Money map button now opens the mode on that space (see atlasShowMoney below).
   window.atlasHq = hq;
 

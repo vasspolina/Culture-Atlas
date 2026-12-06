@@ -1672,7 +1672,7 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
     text-align:center!important;white-space:nowrap!important;background:transparent!important;color:inherit!important;border:0!important}
   :root.gmd #topInfluenceBtn::before,:root.gmd #topInfluenceBtn::after{display:block!important;position:static!important;height:0!important;margin:0!important;padding:0!important;border:0!important;
     overflow:hidden!important;visibility:hidden!important;white-space:pre!important;pointer-events:none!important;background:none!important;font:inherit!important;letter-spacing:inherit!important;
-    content:"Influence mode";content:"Influence mode" / ""}
+    content:"Influence map";content:"Influence map" / ""}
   :root.gmd #topInfluenceBtn::after{font-style:italic!important}
 }
 @media (max-width:767px){
@@ -2390,4 +2390,32 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   .record-question:not(#sh-x):not(#sh-y):is(:hover,:active){color:var(--sh-hover)!important}
   .record-question:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-green)!important;outline-offset:2px!important}
   .record-question:not(#sh-x):not(#sh-y)::before,.record-question:not(#sh-x):not(#sh-y)::after{content:none!important}
+}
+/* The Influence map is where the atlas opens (6 Dec 2026: "Switch influence map and museums", "So it lands on influence
+   map"), and the same day it took on six more filters: the two sides of the money and four things a funder got.
+   INFLUENCE MAP: THE LINE is the one sentence over the map that says what the dots are (assets/influence-mode.js,
+   explain), shown until a funder is picked or a filter pressed: plain type on a halo of the map's ground, as every name
+   on the map is, with no block, pill or frame, and it takes no press. On a phone the twelve filters are one row that
+   scrolls sideways and fades at its right edge, as the row does over an open record: wrapped, they took five rows off
+   the map. The button that led to the mode is the way across now, named for the other view, and is never pressed. */
+@layer sheet{
+  #influenceLine:not(#sh-x):not(#sh-y){position:absolute!important;z-index:5!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;padding:0!important;
+    width:max-content!important;max-width:min(30em,calc(100% - 2 * var(--sh-pad)))!important;text-align:center!important;text-indent:0!important;text-wrap:balance;
+    pointer-events:none!important;background:none!important;border:0!important;font-family:var(--sh-serif)!important;font-size:var(--sh-s)!important;line-height:var(--sh-s-lh)!important;
+    font-style:normal!important;font-weight:400!important;letter-spacing:normal!important;color:var(--sh-ink)!important;
+    text-shadow:0 0 2px var(--sh-paper),0 0 2px var(--sh-paper),2px 0 0 var(--sh-paper),-2px 0 0 var(--sh-paper),0 2px 0 var(--sh-paper),0 -2px 0 var(--sh-paper),
+      1.5px 1.5px 0 var(--sh-paper),-1.5px 1.5px 0 var(--sh-paper),1.5px -1.5px 0 var(--sh-paper),-1.5px -1.5px 0 var(--sh-paper)!important}
+  #influenceLine[hidden]:not(#sh-x):not(#sh-y){display:none!important}
+  @media (min-width:768px){
+    #influenceLine:not(#sh-x):not(#sh-y){top:calc(var(--sh-pad) + var(--sh-l-lh) + 6px)!important}
+  }
+  @media (max-width:767px){
+    #influenceLine:not(#sh-x):not(#sh-y){top:calc(env(safe-area-inset-top,0px) + 100px)!important}
+    :root:is(.gm-from-chat,.gm-feed-open) #influenceLine:not(#sh-x):not(#sh-y){display:none!important}
+    body.influence-mode-active #gmChips:not(#sh-x):not(#sh-y):not(#sh-z){flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+      overscroll-behavior-x:contain;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;padding-bottom:4px!important;
+      -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+    body.influence-mode-active #gmChips:not(#sh-x):not(#sh-y):not(#sh-z)::-webkit-scrollbar{display:none}
+    body.influence-mode-active #gmChips:not(#sh-x):not(#sh-y):not(#sh-z) > *{flex:none!important}
+  }
 }

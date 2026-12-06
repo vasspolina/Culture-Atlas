@@ -17,6 +17,7 @@ scripts, so most tests load them into a `vm` context and call what they set on t
 | `gossip-voice.test.mjs` | Gossip mode's voice: a journalist who claims no source of its own, read aloud in a woman's voice from the device. |
 | `grounding.test.mjs` | The chat's grounding in the records. |
 | `influence.test.mjs` | Influence mode shows only what `data/influence_review.json` keeps, plus the kept verdicts parked in `data/influence_review_unmatched.json`. |
+| `landing.test.mjs` | Where the atlas opens (`assets/landing.js`): the Influence map for a plain address, the museums for a museum's record, `?mode=museums`, Gossip mode and the Share information form. |
 | `live-feed.test.mjs` | `assets/live.json`: dated, sourced items only. |
 | `name-request.test.mjs`, `names.test.mjs` | Matching a typed space or city name to a record. |
 | `record-questions.test.mjs` | A record's open questions (`assets/record-questions.js`): none the record already answers, two or three for every record, worded by the text rules. |
