@@ -348,9 +348,16 @@
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
     propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
-    // US, EU and Other lobbying are not filters either (user, 6 Dec 2026, asked whether they should follow Political giving
-    // into the funder record: "Yes"): money spent on governments stays on each funder's record (lobbyRow and the
-    // measure-by-measure lines of what its money did at a space).
+    // The US and EU lobbying filters are gone (user, 6 Dec 2026: "If nothing found on eu or us
+    // lobbying politics through the art delete filters, funders need to directly lobby through sponsoring art pieces that
+    // do lobbying"). None of their links showed a funder lobbying through art it sponsored: the 1994 and 2002 City Council
+    // calls, the Kennedy Center's LD-203 donations and Sony's briefing at LACMA were lobbying around a museum, not
+    // through a work. A funder's own lobbying figures stay in its record (lobbyRow, politicsRow),
+    // and the links still list under "Lobbying recorded at a museum".
+    // Political giving is not a filter (user, 6 Dec 2026: "Political giving shows sponsors that do that along sponsoring
+    // culture but that can be in just sponsor overview not like a filter"): it stays on each funder's record (politicsRow).
+    // Other lobbying is not a filter either (user, 6 Dec 2026, asked whether the lobbying filters should follow Political
+    // giving into the funder record: "Yes"): it stays on each funder's record with the other lobbying links.
     // Self-funded left the Influence map (user, 6 Dec 2026: "It shows cultural space rather sponsors"): every filter here is
     // about funders. It is a filter over the museums now (assets/layers.js, SPACE_TEST.self).
   };
