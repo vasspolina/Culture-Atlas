@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoMA Influence Map</title>
+<meta name="description" content="Who funds and governs MoMA, drawn as straight lines from one point to every donor, agency and person.">
+<link rel="canonical" href="https://leavingitonthetable.com/moma-money-map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leaving it on the table">
+<meta property="og:title" content="MoMA Influence Map">
+<meta property="og:description" content="Who funds and governs MoMA, drawn as straight lines from one point to every donor, agency and person.">
+<meta property="og:url" content="https://leavingitonthetable.com/moma-money-map.html">
+<meta property="og:image" content="https://leavingitonthetable.com/assets/icons/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A world map with a dot for each of the 2,116 cultural institutions in the atlas">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<style>
+@font-face{font-family:"Atlas Serif";font-style:normal;font-weight:400;font-display:swap;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("LiberationSerif"),local("Tinos"),local("Tinos-Regular")}
+@font-face{font-family:"Atlas Serif";font-style:italic;font-weight:400;font-display:swap;src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic"),local("LiberationSerif-Italic"),local("Tinos Italic"),local("Tinos-Italic")}
+:root{--paper:#fff;--ink:#000;--line:#83827c;--faint:#dcdcd6;--soft:#f4f4f1;--hover:#59a0f1;
+  --k:1.4;--up:1.1;--s:calc(15px * var(--k));--lead:calc(19px * var(--k) * .85 * var(--up));--s-lh:calc(19px * var(--k));
+  --l:calc(28px * var(--k));--l-lh:calc(32px * var(--k) * var(--up));--pad:calc(16px * var(--k));--map:15px;--map-lh:19px;
+  --serif:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif}
+:root[data-theme="dark"]{--paper:#38383a;--ink:#ebe8e2;--line:#9a9893;--faint:#57575b;--soft:#303032;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:400;font-size:var(--s);line-height:var(--lead);font-synthesis:none;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+a{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,button:hover{color:var(--hover)}
+#top{position:relative;z-index:5;flex:none;display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:#fff}
+:root[data-theme="dark"] #top{background:var(--paper)}
+.back{display:block;padding:calc(4px * var(--k)) var(--pad);color:var(--ink);text-decoration:none;font-size:var(--s);line-height:var(--lead);white-space:nowrap}
+.back:hover{color:var(--hover)}
+.bar{display:block;white-space:nowrap;margin:0;padding:calc(4px * var(--k)) var(--pad);border:0;background:transparent;text-align:left;cursor:pointer;font-size:var(--s);line-height:var(--lead)}
+#b2{margin-left:auto}
+.drop{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);max-height:72vh;overflow:auto;padding:var(--pad)}
+.drop p{margin:0 0 var(--s-lh);max-width:42em}
+.pill{display:inline-flex;align-items:center;gap:.35em;margin:0 6px 6px 0;padding:0 10px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-size:var(--s);line-height:var(--lead);cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill.on{font-style:italic;color:var(--hover);border-color:var(--hover)}
+.pill.sm{white-space:normal;text-align:left}
+#stage{position:relative;flex:1;min-height:0;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+svg#map{display:block;width:100%;flex:1 1 auto;min-height:0;background:var(--paper);touch-action:none;cursor:grab}
+svg#map:active{cursor:grabbing}
+svg#map *:focus{outline:none}
+svg#map g.n:focus-visible circle.hit{stroke:var(--ink);stroke-width:2px;stroke-dasharray:4 3}
+svg#map g.n:hover text.lbl{fill:var(--hover)}
+svg#map .haze{pointer-events:none}
+svg#map .haze{display:none}
+
+svg#map .hazewrap{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+svg#map .haze{transform-box:fill-box;transform-origin:center;animation:breathe 11s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+svg#map g.n,svg#map .ln{transition:opacity .35s ease}
+svg#map path.dot{transform-box:fill-box;transform-origin:center;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+svg#map g.n:hover path.dot,svg#map g.n:focus-visible path.dot{transform:scale(1.45)}
+svg#map .ln.pre{stroke:#000;stroke-width:1.2px;opacity:1}
+svg#map.intro g.n>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+svg#map.intro .ln{animation:fadein 1.1s ease both;animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){svg#map .haze{animation:none}svg#map.intro g.n>*,svg#map.intro .ln{animation:none}svg#map .hazewrap,svg#map path.dot,svg#map g.n,svg#map .ln{transition:none}}
+svg#map .ln{fill:none;stroke:#000;stroke-width:.45px;vector-effect:non-scaling-stroke}
+svg#map .ln.hist{stroke-dasharray:3 2.5}
+svg#map .ln.hot{stroke:#000;stroke-width:1.2px}
+svg#map .ln.side{opacity:.2}
+svg#map .ln.side.hot,svg#map .ln.side.pre{opacity:1}
+:root[data-theme="dark"] svg#map .ln{stroke:var(--ink)}
+svg#map .dot{fill:var(--ink)}
+svg#map .dot.ring{fill:var(--paper);stroke:var(--ink);stroke-width:1.6px}
+svg#map text.lbl .tag{font-style:italic}
+svg#map text.lbl .it{font-style:italic}
+svg#map text.lbl{fill:var(--ink);stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke;font-family:var(--serif);pointer-events:none}
+#mast{position:absolute;left:0;top:0;padding:var(--pad);pointer-events:none;z-index:2;width:max-content;text-align:right}
+#mast h1{margin:0 0 calc(var(--s-lh) / 2);font-weight:400;font-size:calc(var(--l) * .74);line-height:1.15;white-space:nowrap}
+#setl{margin:0;padding:0;list-style:none}
+#setl li{white-space:nowrap}
+.u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+#mast h1 small{font-size:var(--s)}
+#mast .avec{margin:calc(var(--s-lh) / 2) 0 0;white-space:nowrap;text-align:left;width:max-content;margin-left:auto;padding-left:calc(2.3em + .6em);padding-right:0}
+#mast.short .avec{display:none}
+#mast.short h1,#mast.short #setl{display:none}
+#cats{margin:calc(var(--s-lh) / 4) 0 0 auto;padding:0;list-style:none;pointer-events:auto;text-align:left;width:max-content}
+#cats li{margin:0}
+#cats button{display:grid;grid-template-columns:1em 1.3em auto;column-gap:.3em;align-items:baseline;margin:0;padding:0;border:0;background:none;cursor:pointer;font-size:var(--s);line-height:var(--lead);white-space:nowrap;text-align:left;color:var(--ink)}
+#cats .n{color:var(--ink)}
+#cats button{font-size:var(--s);line-height:1.2}
+#cats .w{color:var(--tx)}
+#cats svg{width:.66em;height:.66em;overflow:visible;align-self:baseline;justify-self:start}
+#cats .n{text-align:right;font-variant-numeric:tabular-nums lining-nums}
+#cats li.hd{display:grid;grid-template-columns:1em 1.3em auto;column-gap:.3em;margin:0 0 calc(var(--s-lh) / 4);font-size:var(--s);line-height:1.2;white-space:nowrap}
+#cats button:hover .w{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+#cats button[aria-pressed="true"] .w{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+#cats.some button[aria-pressed="false"]{opacity:.38}
+#zoom{pointer-events:auto;display:flex;padding:0 var(--pad) 0 0;cursor:default}
+#zoom .pill{margin:0 0 0 6px}
+.trow{position:relative;display:flex;justify-content:space-between;align-items:center;padding:6px 0 8px var(--pad);cursor:ns-resize;touch-action:none;pointer-events:auto}
+.trow .grip{position:absolute;left:50%;top:50%;width:46px;height:5px;margin:-2px 0 0 -23px;border-radius:3px;background:var(--line);opacity:.7;transition:opacity .2s,width .2s,margin .2s}
+.trow:hover .grip,.trow.dragging .grip{opacity:1;width:64px;margin-left:-32px}
+#sheet:not(.closed) .trow{background:var(--paper);border-top:1px solid var(--faint)}
+#sheet{flex:none;position:relative;max-height:48%;display:flex;flex-direction:column;z-index:3}
+#tab{pointer-events:auto;margin:0;cursor:pointer;background:var(--paper)}
+#info{pointer-events:auto;background:var(--soft);color:var(--ink);overflow:auto;border-top:1px solid var(--line);flex:1 1 auto;min-height:0}
+#tab{white-space:nowrap}
+#sheet.sized{max-height:none}
+#sheet.closed #info{display:none}
+.row{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;border-bottom:1px solid var(--faint)}
+.row>div{padding:calc(6px * var(--k)) var(--pad)}
+.row>div:first-child{border-right:1px solid var(--faint)}
+.row.full{grid-template-columns:1fr}
+.row.full>div:first-child{border-right:0}
+.row small{opacity:.75}
+.ttl{display:block;font-size:var(--l);line-height:var(--l-lh)}
+.e{display:block;margin:0 0 6px}
+.e .pill{margin-bottom:2px}
+.view{flex:1;min-height:0;overflow:auto;background:var(--paper)}
+.view>p{margin:0;padding:var(--pad);max-width:42em}
+.view h3{margin:0;padding:var(--s-lh) var(--pad) calc(var(--s-lh) / 2);font-size:var(--l);line-height:var(--l-lh);font-weight:400}
+.view .pills{padding:4px 6px 4px var(--pad)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1100px;table-layout:fixed}
+th,td{padding:calc(6px * var(--k)) var(--pad);border-top:1px solid var(--faint);text-align:left;vertical-align:top;font-weight:400}
+th{border-top:1px solid var(--line);font-style:italic}
+td b{font-weight:400}
+tr[data-node]{cursor:pointer}
+tr[data-node]:hover td{color:var(--hover)}
+@media (max-width:700px){:root{--k:1.1}#mast{padding:8px 10px}#cats button{font-size:calc(var(--s) * .9)}.bar,.back{padding-left:7px;padding-right:7px}#mast h1,#setl,#mast .avec{display:none}#cats{margin:0}#cats button{font-size:calc(var(--s) * .9)}#sheet{max-height:44%}.row{grid-template-columns:1fr}.row>div:first-child{border-right:0;padding-bottom:0;font-style:italic}}
+</style>
+  <script src="assets/config.js?v=679" defer></script>
+  <script src="assets/analytics.js?v=679" defer></script>
+</head>
+<body>
+<div id="top">
+  <a class="back" href="./">‹ Leaving it on the table</a>
+  <button class="bar" id="b2" aria-expanded="false"></button>
+  <button class="bar" id="themeBtn" type="button"></button>
+  <button class="bar" id="b1" aria-expanded="false"></button>
+  <div class="drop" id="d1" hidden>
+    <p>Who funds and governs The Museum of Modern Art, drawn from its own donor lists (FY2016–FY2025), IRS filings, bond documents and FEC records. Every line leaves from one point, MoMA, or joins two names that share a documented tie. Each mark is a donor, agency or person; its colour and shape give its group, its size the money tier. Click a mark. Drag to move the map; pinch or scroll to zoom.</p>
+    <p>The Epstein layer (bottom right): two sitting trustees, Leon Black and Glenn Dubin, and the review, subpoenas, Senate inquiry, file releases and protest that followed. Allegations are labelled as allegations; both men deny wrongdoing.</p>
+    <p>The protests at MoMA are on the map too: Strike MoMA (2021), the Guerrilla Girls (2019), the climate occupation (2023) and the Palestine occupation (2024), with the other institutions MoMA's funders also pay for, taken from the Sponsor Atlas. The list under the title shows one group at a time; press more than one to combine them.</p>
+    <p>Open circles and dashed lines are historical. The bottom cluster is the Cold War chain: Rockefeller's wartime agency, MoMA's International Program, and the people who moved between the museum, the CIA's cultural division and its funding fronts. Personnel and money overlap are documented; direct CIA funding of MoMA is not.</p>
+    <p>Donor-list amounts are published tier minimums, not exact gifts. FEC totals sum each person's 100 largest itemized receipts and are lower bounds. Nothing here shows donors' politics or agencies steering programming.</p>
+  </div>
+  <div class="drop" id="d2" hidden><div id="viewpills"></div></div>
+</div>
+<div id="stage">
+  <svg id="map" role="img" aria-label="Network map of MoMA's government, pharmaceutical and right-wing funding ties"></svg>
+  <div id="mast"><h1>MoMA Influence Map <small>2016–2025</small></h1><ul id="setl"><li style="padding-right:1.25em"><i>The Museum of Modern Art</i></li><li style="padding-right:2.5em">11 West 53 Street, New York</li><li style="padding-right:3.75em">Donor lists FY2016–FY2025</li><li style="padding-right:5em">IRS, bond and FEC records</li></ul><ul id="cats" aria-label="Show only"></ul></div>
+
+  <div id="sheet"><div class="trow"><button id="tab" class="pill" type="button"></button><span class="grip" aria-hidden="true"></span><div id="zoom"><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button><button class="pill" id="zfit">Fit</button></div></div><div id="info" aria-live="polite"></div></div>
+</div>
+<section class="view" id="dir" hidden>
+  <p>Every hedge fund, private-equity house, asset manager and family office with a documented MoMA tie: a principal on the board, a corporate membership, or a gift in MoMA's published lists. Click a row to see the firm on the map.</p>
+  <div class="pills" id="types"></div>
+  <div class="tw"><table id="dirtable"><thead><tr><th style="width:17%">Firm</th><th style="width:10%">Type</th><th style="width:11%">Assets under management</th><th style="width:26%">MoMA principal</th><th style="width:24%">Corporate membership / gifts</th><th style="width:12%">Also on the map</th></tr></thead><tbody></tbody></table></div>
+  <p>AUM figures are the latest public numbers found, with their dates; blank means not disclosed or not verified. Membership tiers are MoMA's published minimums.</p>
+</section>
+<section class="view" id="cia" hidden>
+  <p>The people, agencies, fronts and programs that connect MoMA to US wartime propaganda and Cold War cultural operations, 1940–1967. The record shows people, money and aims overlapping, and no direct CIA payment to MoMA. Click a row to see it on the map.</p>
+  <div class="tw"><table id="ciatable"><thead><tr><th style="width:16%">Name</th><th style="width:8%">Kind</th><th style="width:20%">MoMA role</th><th style="width:22%">Government or intelligence role</th><th style="width:26%">Documented tie</th><th style="width:8%">Source</th></tr></thead><tbody></tbody></table></div>
+  <h3>The argument over what it means</h3>
+  <div class="tw"><table id="debate"><thead><tr><th style="width:20%">Author</th><th style="width:20%">Work</th><th>Claim</th></tr></thead><tbody></tbody></table></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+// palette: royal blue, periwinkle, pale cyan, olive-gold, orange, pink, magenta
+const mk=(label,c1,c2)=>({label,c1,c2,color:d3.interpolateRgb(c1,c2)(0.5),grad:`linear-gradient(90deg,${c1},${c2})`,ink:'#161616'});
+const CAT = {
+  gov:mk('Government','#3a5cf8','#3a5cf8'),             // royal blue
+  pharma:mk('Pharma & med-tech','#a9e0e6','#a9e0e6'),   // pale cyan
+  right:mk('Right-wing donor','#ee6c38','#ee6c38'),     // orange
+  hist:mk('Historical','#c6b566','#c6b566'),            // olive-gold
+  epstein:mk('Epstein ties','#ec4fe8','#ec4fe8'),       // magenta
+  protest:mk('Protests','#f6a3c4','#f6a3c4'),          // pink
+  other:mk('Other institutions','#9da8f5','#9da8f5')   // periwinkle
+};
+const colOf=n=>n.id==='moma'?'#ffffff':CAT[primary(n)].color;
+const gradOf=n=>n.id==='moma'?'#ffffff':CAT[primary(n)].color;
+const N = [
+ {id:'moma',label:'The Museum of Modern Art',cats:[],tier:5,role:'New York. FY2024 revenue $324.7M; FY2025 $362.0M.',note:'Reported government grants: $49,965 (FY2020), $20,000 (FY2021), $10.0M (FY2022, federal SVOG), none (FY2023, FY2024).',src:['https://www.moma.org/about/documents-policies','https://projects.propublica.org/nonprofits/organizations/131624100']},
+ // government
+ {id:'nyc',label:'City of New York',cats:['gov'],tier:4,role:'Capital funder; three ex officio board seats',money:'$65M, 1998–2001',note:'The City put $65M into the $650M Taniguchi expansion (opened 2004). The Mayor, Council Speaker and Comptroller sit ex officio on MoMA\'s board. MoMA gets no city operating subsidy; it is not in the Cultural Institutions Group.',src:['https://www.nyc.gov/html/om/html/2001a/pr145-01.html','https://www.moma.org/about/trustees']},
+ {id:'tcr',label:'Trust for Cultural Resources',cats:['gov'],tier:4,role:'NY State public-benefit corporation; conduit bond issuer',money:'~$700M bonds since 1996; $167.7M outstanding (June 2024)',note:'Issued tax-exempt Series 1996, 2000 ($75.75M), 2001 ($235M) and 2016-One-E ($278.4M par) bonds for MoMA. Also administers the Museum Tower tax-equivalency scheme.',src:['https://edc.nyc/sites/default/files/2025-03/Annual%20Report%20for%202024.pdf','https://www.moma.org/docs/about/MoMAFY_24.pdf']},
+ {id:'tower',label:'Museum Tower TEPs',cats:['gov'],tier:3,role:'Property-tax diversion under NY Arts & Cultural Affairs Law',money:'$21.2M owed to MoMA + $163.4M unrecorded interest',note:'The condo tower above MoMA pays no property tax. The Trust collects equivalent payments and routes them to the City, then bond service, then back to MoMA, which advanced $45M between 1980 and 2000.',src:['https://www.moma.org/docs/about/MoMAFY_24.pdf']},
+ {id:'sba',label:'US Small Business Administration',cats:['gov'],tier:4,role:'Shuttered Venue Operators Grant',money:'$10,000,000, July 2021',note:'MoMA\'s only large federal grant on record; disclosed as a subsequent event in the FY2021 audited statements and as government grants on the FY2022 Form 990. No PPP loan appears in any filing.',src:['https://www.moma.org/docs/about/MoMAFY_21.pdf','https://www.moma.org/docs/about/moma_990__fy_2022.pdf']},
+ {id:'nea',label:'National Endowment for the Arts',cats:['gov'],tier:1,role:'Federal grants; named endowment fund',money:'$115,000 in 2008–09; nothing since',note:'USAspending shows three NEA grants (film preservation, architecture) in 2008–09. MoMA carries a "National Endowment for the Arts Endowment Fund" from earlier challenge grants.',src:['https://www.usaspending.gov/']},
+ {id:'dcla',label:'NYC Dept. of Cultural Affairs',cats:['gov'],tier:2,role:'Ex officio on the MoMA PS1 board; PS1 is a CIG member since 1982',note:'The Commissioner, the Queens Borough President and the 26th District Council Member sit on the PS1 board.',src:['https://www.momaps1.org/en/about','https://www.moma.org/about/trustees']},
+ {id:'swiss',label:'Consulate General of Switzerland',cats:['gov'],tier:1,role:'Annual Exhibition Fund donor',money:'FY2016, FY2024, FY2025',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ {id:'qatar',label:'Permanent Mission of Qatar',cats:['gov'],tier:2,role:'Corporate member',money:'$50,000 tier, FY2024',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/250416_MoMA_2025_Annual_Report.pdf']},
+ {id:'foreign',label:'Other foreign cultural agencies',cats:['gov'],tier:1,role:'Exhibition and project funders',money:'FY2016–FY2021',note:'Consulates of Brazil and Spain, Government of Flanders, Japan Foundation, Taiwan Ministry of Culture, Ministério da Cultura do Brasil, Institut Ramon Llull, Pro Helvetia, French Embassy (PS1).',src:['https://www.moma.org/interactives/annualreportFY16/assets/MoMA_2015-16_Donors.pdf']},
+ {id:'sprock',label:'Sharon Percy Rockefeller',cats:['gov'],tier:2,role:'Trustee; President of The International Council',note:'Spouse of former Senator Jay Rockefeller; daughter of Senator Charles Percy.',src:['https://www.moma.org/about/trustees']},
+ {id:'fink',label:'Laurence D. Fink',cats:['gov'],tier:3,role:'Trustee; BlackRock chairman and CEO',money:'FEC 2015–24: $199,900 (mostly Democrats)',note:'Sat on Trump\'s Strategic and Policy Forum in 2017. Targeted by Strike MoMA in 2021 for that and for BlackRock\'s holdings.',src:['https://en.wikipedia.org/wiki/Strategic_and_Policy_Forum','https://www.moma.org/about/trustees']},
+ {id:'blackrock',label:'BlackRock',cats:['gov'],tier:2,role:'Corporate member; the world\'s largest asset manager ($15.3T, June 2026), not a hedge fund',money:'$25,000 tier FY2019–FY2025; $250,000 lead gift, 2016 award luncheon honoring Fink',note:'Hired by the Federal Reserve in March 2020 to run its corporate-credit purchase facilities. Full list of investment firms under Directory.',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ {id:'fed',label:'Federal Reserve',cats:['gov'],tier:1,role:'2020 corporate-credit facilities',note:'BlackRock\'s Financial Markets Advisory unit managed the purchases.',src:['https://en.wikipedia.org/wiki/BlackRock']},
+ {id:'hhs',label:'HHS · BARDA · Operation Warp Speed',cats:['gov','pharma'],tier:3,role:'Federal buyer of MoMA members\' products',money:'$1.95B Pfizer · $1B J&J · $450M Regeneron · up to $629M SIGA',note:'The secondary link between MoMA\'s pharma members and Washington: the 2020 vaccine and antibody purchase agreements, and BARDA\'s smallpox-antiviral stockpile contracts with SIGA.',src:['https://www.npr.org/sections/coronavirus-live-updates/2020/07/22/894184607/u-s-to-get-100-million-doses-of-pfizer-coronavirus-vaccine-in-1-95-billion-deal','https://medicalxpress.com/news/2020-08-billion-vaccine-johnson.html','https://www.biospace.com/regeneron-receives-450-million-barda-contract-for-covid-19-antibody-cocktail','https://www.drugdeliverybusiness.com/siga-lands-629m-barda-contract-to-stockpile-smallpox-treatment/']},
+ {id:'state',label:'US State Department',cats:['gov'],tier:2,role:'Ambassadorships held by MoMA leaders',note:'John Hay Whitney (UK, 1957–61), William A. M. Burden (Belgium, 1959–61). Nelson Rockefeller was Assistant Secretary of State for Latin America, 1944–45. René d\'Harnoncourt sat on the Department\'s Advisory Committee on Art.',src:['https://en.wikipedia.org/wiki/William_A._M._Burden','https://en.wikipedia.org/wiki/John_Hay_Whitney']},
+ {id:'trumpadmin',label:'Trump administration & 2017 inaugural',cats:['right','gov'],tier:3,role:'Where MoMA\'s donors and the executive branch meet',money:'$1M each from Henry Kravis, Steven Cohen and Len Blavatnik to the inaugural',note:'Larry Fink and Stephen Schwarzman sat on the 2017 Strategic and Policy Forum (Schwarzman chaired it). John Paulson was a campaign economic adviser.',src:['https://www.theartnewspaper.com/2017/04/19/art-collector-steven-cohen-gave-dollar1m-to-trump-inauguration','https://www.cnbc.com/2017/04/19/trumps-inaugural-committee-raised-a-record-106-7-million--heres-who-donated.html','https://en.wikipedia.org/wiki/Strategic_and_Policy_Forum']},
+ {id:'gopfunds',label:'Senate & Congressional Leadership Funds',cats:['right'],tier:3,role:'Republican leadership super PACs',note:'Steven Cohen is the top individual donor to both. Ken Griffin has given about $78M to these and allied Republican groups. Steven Tananbaum gives to GOP committees.',src:['https://news.artnet.com/art-world/steve-cohen-republican-donor-1207619','https://floridapolitics.com/archives/454940-ron-desantis-biggest-backer-ken-griffin-spends-big-on-politics/']},
+ // pharma
+ {id:'pfizer',label:'Pfizer Inc.',cats:['pharma'],tier:2,role:'Corporate member every sampled year since FY2016',money:'$25,000 tier; $100,000 at the 2021 award',note:'Leader level in 2018; $25k tier FY2019–FY2025. Employee matching gifts too.',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2020-21_Donors.pdf']},
+ {id:'bourla',label:'Albert Bourla · David Rockefeller Award 2021',cats:['pharma'],tier:2,role:'Honoree, 8 April 2021',money:'Pfizer gave $100,000',note:'MoMA honored Pfizer\'s CEO "accepting on behalf of Pfizer Inc." in a virtual conversation with Marie-Josée Kravis. The event funds MoMA\'s Department of Education.',src:['https://www.moma.org/calendar/events/6946']},
+ {id:'jnj',label:'Johnson & Johnson',cats:['pharma'],tier:2,role:'Corporate member every sampled year',money:'$25,000 tier + matching gifts',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ {id:'axsome',label:'Axsome Therapeutics',cats:['pharma'],tier:2,role:'Corporate member (new)',money:'$50,000 tier, FY2025',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ {id:'ricny',label:'Roche Innovation Center NY',cats:['pharma'],tier:1,role:'Corporate member, Friend level',money:'FY2016–FY2019',src:['https://www.moma.org/momaorg/shared/pdfs/docs/give/2018.10_roster_by_level.pdf']},
+ {id:'roche',label:'Roche (Hoffmann-La Roche)',cats:['pharma'],tier:3,role:'Basel pharma group',note:'The founding family pool holds a majority of Roche voting shares.',src:['https://www.forbes.com/sites/tatianaserafin/2013/01/11/swiss-heiress-moma-trustee-joins-billionaire-ranks/']},
+ {id:'oeri',label:'Maja Oeri',cats:['pharma'],tier:3,role:'Vice Chair of the Board',note:'Great-granddaughter of the Roche founder; about 7.5% of Roche voting equity. Major gifts to the collection; a permanent-collection gallery is named for her and Hans Bodenmann.',src:['https://www.moma.org/about/trustees','https://www.artnews.com/art-collectors/top-200-profiles/maja-oeri/']},
+ {id:'stryker',label:'Jon Stryker',cats:['pharma'],tier:3,role:'Trustee; Jon Stryker Endowment Fund',note:'Heir to Stryker Corporation (orthopaedics and medical devices).',src:['https://www.moma.org/about/trustees']},
+ {id:'strykerco',label:'Stryker Corporation',cats:['pharma'],tier:2,role:'Medical devices',src:[]},
+ {id:'matching',label:'Regeneron · Merck · BMS · Lilly · Vertex',cats:['pharma'],tier:1,role:'Matching-gift programs only',money:'FY2016–FY2024',note:'These companies appear only in the Matching Gifts list, meaning they matched an employee\'s personal gift.',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2018-19_Donors.pdf']},
+ {id:'sackler',label:'Jillian Sackler',cats:['pharma'],tier:1,role:'Individual member, Contributor level+',money:'FY2021, FY2024',note:'Widow of Arthur M. Sackler, who died in 1987 before Purdue launched OxyContin. No Sackler-named space or board role at MoMA.',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/250416_MoMA_2025_Annual_Report.pdf']},
+ {id:'perelman',label:'Ronald O. Perelman',cats:['pharma','right','gov'],tier:2,role:'Trustee until c. 2019; $100,000+ donor FY2019',note:'Republican donor. Controls SIGA Technologies, whose smallpox antiviral TPOXX is sold to the US national stockpile.',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2018-19_Donors.pdf']},
+ {id:'siga',label:'SIGA Technologies',cats:['pharma','gov'],tier:1,role:'US government stockpile contractor',money:'BARDA contract up to $629M (2018)',src:['https://www.drugdeliverybusiness.com/siga-lands-629m-barda-contract-to-stockpile-smallpox-treatment/']},
+ // right-wing
+ {id:'lauderco',label:'Estée Lauder Companies',cats:['right'],tier:1,role:'Corporate member',money:'$25,000 tier',src:[]},
+ {id:'mjk',label:'Marie-Josée Kravis',cats:['right'],tier:4,role:'Chair of the Board since 2021; President 2005–2018',money:'FEC 2015–24: $97,400',note:'Vice Chair of the Hudson Institute; former executive director of the Hudson Institute of Canada.',src:['https://en.wikipedia.org/wiki/Marie-Jos%C3%A9e_Kravis']},
+ {id:'hkravis',label:'Henry R. Kravis',cats:['right'],tier:3,role:'Kravis Studio and chief-curator chair namesake',money:'FEC 2015–24: $2.6M+',note:'$1M to Trump\'s 2017 inaugural; $300,000+ to the RNC in 2016. KKR co-founder.',src:['https://hyperallergic.com/641899/moma-announces-new-board-chair-to-replace-leon-black/']},
+ {id:'hudson',label:'Hudson Institute',cats:['right'],tier:2,role:'Conservative think tank, Washington DC',src:['https://en.wikipedia.org/wiki/Hudson_Institute']},
+ {id:'bass',label:'Sid R. Bass',cats:['right'],tier:3,role:'Vice Chair',money:'FEC 2015–24: $637,668',note:'Texas Bass family, long-time Republican donors.',src:['https://www.moma.org/about/trustees']},
+ {id:'cohen',label:'Steven A. Cohen',cats:['right'],tier:3,role:'Trustee; $50M to the 2019 expansion',money:'$1M to the 2017 inaugural',note:'Republican-only donor since 2010 per Artnet; top individual donor to the Senate Leadership Fund and Congressional Leadership Fund.',src:['https://news.artnet.com/art-world/steve-cohen-republican-donor-1207619','https://www.theartnewspaper.com/2017/04/19/art-collector-steven-cohen-gave-dollar1m-to-trump-inauguration']},
+ {id:'tananbaum',label:'Steven Tananbaum',cats:['right'],tier:3,role:'Trustee; $100,000–$149,999 donor; named curator chair',money:'FEC 2015–24: $672,200',note:'About $250,000 to GOP committees since 2019, including JD Vance\'s 2022 Senate run. GoldenTree founder.',src:['https://www.conservativenewsdaily.net/breaking-news/gop-donors-could-win-billions-after-trump-dismantled-key-puerto-rico-oversight-board/']},
+ {id:'black',label:'Leon D. Black',cats:['right','epstein'],tier:3,role:'Trustee; Chair 2018–2021; $40M to the expansion',money:'FEC 2015–24: $821,600',note:'Mostly Republican giving. Paid Epstein $158M–$170M for tax and estate advice (2012–17); stepped down as Chair in 2021 but remains a trustee. A New York Times investigation (October 2025) of emails showed Epstein structuring Black\'s art transactions for tax purposes, including around the $120M purchase of Munch\'s "The Scream"; Black\'s lawyer says the fees were for legitimate advice. Subject of a Senate Finance Committee inquiry; named in the January 2026 DOJ release; testified to House Oversight in June 2026. DOJ files show Epstein guided his $115M purchase of Picasso\'s "Buste de Femme (Marie-Thérèse)" from Gagosian, a sculpture shown in MoMA\'s 2015 "Picasso Sculpture". In 2023 he paid the US Virgin Islands $62.5M to settle Epstein-related claims; the settlement notes he was not accused of wrongdoing. He also funds Bard College, Dartmouth\'s Black Family Visual Arts Center, Harvard\'s Poetry in America and the Neue Galerie (Leaving it on the table).',src:['https://www.theartnewspaper.com/2021/02/05/toxic-philanthropy-versus-egalitarian-principles-artists-art-workers-and-activists-call-for-leon-blacks-removal-as-moma-board-chairman','https://www.artnews.com/art-news/news/jeffrey-epstein-leon-black-gagosian-picasso-sculpture-1234771752/','https://www.cbsnews.com/news/sen-ron-wyden-leon-black-paid-epstein-170-million-tax-planning/']},
+ {id:'apollo',label:'Apollo Global Management',cats:['right'],tier:2,role:'Corporate member',money:'$50,000+ tier FY2021; Benefactor 2018',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2020-21_Donors.pdf']},
+ {id:'greenberg',label:'Maurice R. Greenberg',cats:['right'],tier:3,role:'Life Trustee',money:'$10M to Right to Rise (Jeb Bush), 2016',note:'Former AIG chief; gave via C.V. Starr & Co.',src:['https://www.cnn.com/2016/01/07/politics/maurice-greenberg-right-to-rise-aig/index.html']},
+ {id:'griffin',label:'Kenneth C. Griffin',cats:['right'],tier:4,role:'East Wing namesake ($40M, 2015); Annual Exhibition Fund donor FY2021–FY2025',money:'$75M–$100M+ to Republicans, 2022 cycle',note:'He also funds Lincoln Center, M+ (Hong Kong), the National Gallery (London), National Gallery Singapore, Pérez Art Museum Miami, The Bass and the Whitney (Leaving it on the table); activists targeted him at the Whitney in 2023, not at MoMA. DeSantis\'s largest donor; third-largest donor of the 2022 midterms. His ex-spouse Anne Dias Griffin is a trustee.',src:['https://www.theartnewspaper.com/2015/12/26/kenneth-griffin-gives-moma-dollar40mone-of-the-new-york-museums-largest-ever-donations','https://www.influencewatch.org/person/ken-griffin/']},
+ {id:'citadel',label:'Citadel',cats:['right'],tier:2,role:'Corporate member',money:'$50,000 tier FY2021–FY2025',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ {id:'adg',label:'Anne Dias Griffin',cats:['right'],tier:2,role:'Trustee',src:['https://www.moma.org/about/trustees']},
+ {id:'zell',label:'Helen Zell',cats:['right'],tier:3,role:'Trustee; Zell Family Foundation $150,000+ FY2025',note:'Widow of Sam Zell, a major Republican donor.',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ {id:'murdoch',label:'Murdoch family · News Corp',cats:['right'],tier:2,role:'Owner of two MoMA corporate members',src:['https://en.wikipedia.org/wiki/Fox_Corporation']},
+ {id:'fox',label:'Fox Corporation · 21st Century Fox',cats:['right'],tier:2,role:'Corporate members',money:'$25,000 tier, FY2016–FY2025',src:['https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ {id:'wsj',label:'The Wall Street Journal',cats:['right'],tier:2,role:'Corporate member',money:'Sponsor 2018; $50,000+ tier FY2021',src:['https://www.moma.org/momaorg/shared/pdfs/docs/give/2018.10_roster_by_level.pdf']},
+ {id:'paulson',label:'Paulson & Co. (John Paulson)',cats:['right'],tier:1,role:'Corporate member, Friend level',money:'FY2016, 2018',note:'John Paulson was a Trump economic adviser and donor.',src:['https://www.moma.org/momaorg/shared/pdfs/docs/give/2018.10_roster_by_level.pdf']},
+ {id:'minor',label:'Schwarzman · Langone · Blavatnik · Loeb · Tepper',cats:['right'],tier:1,role:'Lower-tier donors',money:'$10,000–$99,999 tiers',note:'Christine and Stephen Schwarzman ($50k–$99k, FY2016), Elaine and Ken Langone ($25k, FY2016), Blavatnik Family Foundation ($25k, FY2019), Margaret and Daniel Loeb ($10k–$15k), Appaloosa LP ($10k, FY2016).',src:['https://www.moma.org/interactives/annualreportFY16/assets/MoMA_2015-16_Donors.pdf']},
+ // Epstein ties
+ {id:'epstein',label:'Jeffrey Epstein',cats:['epstein'],tier:4,role:'Financier; convicted sex offender (2008); died in federal custody 2019',note:'Two current MoMA trustees had long financial or personal relationships with him. He was never a MoMA donor or board member on any record found; a similarly named foundation in MoMA\'s lists (Epstein Teicher Philanthropies) is an unrelated Teicher-family fund founded in 1977.',src:['https://en.wikipedia.org/wiki/Jeffrey_Epstein']},
+ {id:'dubin',label:'Glenn Dubin',cats:['epstein'],tier:3,role:'Trustee',money:'FEC 2015–24: $491,589 (mostly Democrats)',note:'Family friend of Epstein since the 1980s; the Dubins appear in Epstein\'s pilot logs at least 18 times between 1996 and 2005. Epstein invested in Highbridge Capital, Dubin\'s firm, saying in a 2011 deposition that his stake grew from $50M–$100M to more than $300M; Dubin\'s representatives say it was far smaller and fully withdrawn. Virginia Giuffre named him in a 2015 filing; he has categorically denied it and says flight records disprove it. Subpoenaed by the US Virgin Islands in 2020 and named in documents unsealed in January 2024. The New York Post reported in October 2019 that MoMA had named a fourth-floor gallery after him and his wife.',src:['https://hyperallergic.com/art-collectors-patrons-named-in-unsealed-epstein-documents/','https://hyperallergic.com/virgin-islands-glenn-dubin-subpoena/','https://en.wikipedia.org/wiki/Glenn_Dubin']},
+ {id:'evadubin',label:'Eva Andersson-Dubin',cats:['epstein'],tier:2,role:'Physician; Dubin Breast Center founder',note:'Dated Epstein in the early 1980s and stayed close to him. Bloomberg (February 2026) reported from the files that she introduced Epstein to hedge-fund managers as late as 2016 and that the correspondence ran until shortly before his death; Mount Sinai opened a review of her Epstein ties in March 2026.',src:['https://www.bloomberg.com/news/features/2026-02-13/how-jeffrey-epstein-got-into-hedge-funds-billionaire-dubins-helped','https://news.bloomberglaw.com/new-york-brief/use-dr-eva-epstein-files-show-reliance-on-dubin-mount-sinai']},
+ {id:'dechert',label:'Dechert review (Jan 2021)',cats:['epstein'],tier:2,role:'Independent review commissioned by Apollo\'s board',money:'$158M paid by Black to Epstein, 2012–17',note:'Found the payments were for tax and estate advice and found no wrongdoing by Black. Black stepped down as Apollo CEO in March 2021 and did not seek re-election as MoMA Chair; his chairmanship ended 1 July 2021.',src:['https://fortune.com/2021/01/26/leon-black-jeffrey-epstein-apollo','https://www.theartnewspaper.com/2021/03/22/momas-board-leader-leon-black-quits-equity-firm-citing-relentless-scrutiny-over-links-to-epstein']},
+ {id:'usvi',label:'US Virgin Islands Attorney General',cats:['epstein','gov'],tier:2,role:'Civil enforcement against the Epstein estate',money:'Black paid $62.5M to settle (2023)',note:'Subpoenaed Black and Dubin in 2020 for Epstein-related records. Black\'s settlement released him from future USVI claims.',src:['https://abcnews.com/US/us-virgin-islands-jeffrey-epstein-related-documents-ny/story?id=72892602','https://en.wikipedia.org/wiki/Leon_Black']},
+ {id:'wyden',label:'Senate Finance Committee (Sen. Wyden)',cats:['epstein','gov'],tier:2,role:'Investigation of Epstein\'s finances, including Black\'s payments, 2023–26; Wyden as Chair to January 2025, then Ranking Member',note:'Wyden unveiled the inquiry in July 2023, asked the IRS in July 2025 why the transactions were never audited (putting the payments at $170M), and wrote to Black again in March 2026 over what the files suggest were "hush money" payments and surveillance of women. An August 2026 committee report turned to the banks that handled Epstein\'s money.',src:['https://www.finance.senate.gov/chairmans-news/wyden-unveils-ongoing-investigation-into-private-equity-billionaire-leon-blacks-tax-planning-and-financial-ties-with-jeffrey-epstein','https://www.finance.senate.gov/continuing-epstein-investigation-wyden-questions-leon-black-over-new-revelations-in-epstein-files-appearance-of-hush-money-payments-and-surveillance-of-women','https://www.theartnewspaper.com/2025/08/19/leon-black-moma-trustee-senator-ron-wyden-investigation-jeffrey-epstein-irs']},
+ {id:'dojfiles',label:'DOJ Epstein files (2025–26)',cats:['epstein','gov'],tier:2,role:'Justice Department releases: February 2025 (pilot flight logs), December 2025 and 30 January 2026 (3 million+ pages) under the Epstein Files Transparency Act',note:'The January 2026 tranche included an apparent diary and emails alleging abuse by Leon Black, which he denies; he told the House Oversight Committee in June 2026 that Epstein "duped" him and sued the committee in September 2026 over a further subpoena. The files also document Epstein\'s financial ties to the Dubins (Bloomberg, February 2026).',src:['https://hyperallergic.com/epstein-files-detail-gruesome-allegations-against-leon-black/','https://www.britannica.com/topic/The-Epstein-Files-A-Timeline/2026-Contempt-delays-and-more-documents','https://www.npr.org/2026/09/03/nx-s1-5955643/leon-black-jeffrey-epstein-lawsuit','https://www.bloomberg.com/news/features/2026-02-13/how-jeffrey-epstein-got-into-hedge-funds-billionaire-dubins-helped']},
+ {id:'strikemoma',label:'Strike MoMA (2021)',cats:['epstein','protest'],tier:2,role:'Ten-week protest campaign, April–June 2021',note:'Followed a letter from 150+ artists demanding Black\'s removal. Named five trustees: Black, Dubin, Tananbaum, Cohen and Fink. The Guerrilla Girls ran an ad outside the museum targeting the Epstein-linked trustees.',src:['https://en.wikipedia.org/wiki/Strike_MoMA','https://news.artnet.com/art-world/guerrilla-girls-moma-jeffrey-epstein-1702119']},
+ {id:'rockefelleru',label:'The Rockefeller University',cats:['epstein'],tier:1,role:'Corporate member',money:'$25,000 tier; Leader 2018',note:'A weak link: Epstein joined its board of trustees in 2000 and left after one term. The university is a long-running MoMA corporate member.',src:['https://www.scribd.com/document/492861047/The-Rockefeller-University-Epstein-Kandel-and-Kissinger-Join-Rockefeller-University-Board-of-Trustees','https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2025_Donors_v2.pdf']},
+ // protests
+ {id:'guerrilla',label:'Guerrilla Girls ad takeover (2019)',cats:['protest','epstein'],tier:2,role:'Billboard and ad campaign, November 2019',note:'Called for Leon Black and Glenn Dubin to be removed from the board and for their galleries to be draped in black. MoMA did not comment.',src:['https://hyperallergic.com/guerrilla-girls-target-moma-trustees-with-ties-to-jeffrey-epstein-in-an-ad-takeover/']},
+ {id:'climate23',label:'Climate occupation (Sept 2023)',cats:['protest'],tier:2,role:'Sit-in that shut MoMA for more than five hours, 17 September 2023',note:'At least 16 climate activists were arrested. The target was Henry Kravis, KKR co-founder, over KKR\'s fossil-fuel holdings; Marie-Josée Kravis chairs the board. Held during the 75,000-strong March to End Fossil Fuels.',src:['https://www.theartnewspaper.com/2023/09/15/museum-modern-art-protesters-climate-change-fossil-fuel-marie-josee-henry-kravis-kkr','https://www.democracynow.org/2023/9/18/headlines/75_000_march_to_end_fossil_fuels_in_nyc_as_hundreds_of_thousands_worldwide_demand_climate_justice']},
+ {id:'gaza24',label:'Palestine occupation (Feb 2024)',cats:['protest'],tier:3,role:'About 500 protesters filled the atrium and shut the galleries, 10 February 2024',note:'Protesters handed out mock pamphlets naming trustees\' investments in Israeli weapons makers; more than 100 cultural workers signed a letter on institutional silence over Gaza.',src:['https://hyperallergic.com/moma-shutters-as-500-protesters-infiltrate-atrium-in-support-of-palestine/','https://www.democracynow.org/2024/2/12/headlines/hundreds_protest_art_institutions_complicity_and_silence_over_gaza_forcing_moma_to_close_doors']},
+ // other institutions the same funders pay for (Sponsor Atlas shared-funder network)
+ {id:'griffinelse',label:'Seven other institutions Griffin funds',cats:['other'],tier:2,role:'From the atlas study of shared funders',note:'Lincoln Center for the Performing Arts; M+, Hong Kong; National Gallery, London; National Gallery Singapore; Pérez Art Museum Miami; The Bass, Miami Beach; Whitney Museum of American Art.',src:['studies.html#network']},
+ {id:'blackelse',label:'Four other institutions Black funds',cats:['other'],tier:2,role:'From the atlas study of shared funders',note:'Bard College; Black Family Visual Arts Center, Dartmouth; Poetry in America, Harvard; Neue Galerie New York.',src:['studies.html#network']},
+ {id:'atlas',label:'Leaving it on the table',cats:['other'],tier:1,role:'Who pays for the cultural spaces on the atlas',note:'MoMA is one pin there, flagged for Epstein links, campaigned names and protest. Only Griffin and Black turn up as MoMA funders at other atlas institutions.',src:['./?inst=MoMA']},
+ // historical: the Rockefellers and the Cold War chain
+ {id:'david',label:'David Rockefeller',cats:['hist'],tier:4,role:'Chairman (1962–72, 1987–93); Chairman Emeritus; $125M bequest (2017)',note:'The David Rockefeller Award, MoMA\'s main corporate honor, is named for him. Chase Manhattan chairman; Council on Foreign Relations chairman. A MoMA trustee from 1948, he had dealings with the CIA, by the agency\'s own chief historian (Robarge, Studies in Intelligence, September 2025): a CIA conference on Latin American intelligence in January 1950; an offer in 1950 from CIA director Walter Bedell Smith to be his executive assistant, which he did not take; arranging to be detailed to the CIA if his reserve unit was called up; and active duty with the CIA for training in 1952 and 1953.',src:['https://news.artnet.com/market/moma-secret-weapon-massive-400m-expansion-1671187','https://www.cia.gov/resources/csi/static/Unclassified-Studies-Extracts-Sep-2025-19Sep2025.pdf']},
+ {id:'drjr',label:'David Rockefeller, Jr.',cats:['hist'],tier:2,role:'Life Trustee',src:['https://www.moma.org/about/trustees']},
+ {id:'rbf',label:'Rockefeller Brothers Fund',cats:['hist'],tier:3,role:'Funded MoMA\'s International Program',money:'$625,000 over five years from 1952',note:'The family fund paid $125,000 a year to launch the program that sent Abstract Expressionism abroad.',src:['https://www.moma.org/explore/inside_out/2010/08/30/what-is-momas-international-program/']},
+ {id:'nelson',label:'Nelson A. Rockefeller',cats:['hist','gov','right'],tier:3,role:'MoMA President (1939–41, 1946–53); NY Governor; US Vice President',note:'Ran the wartime Office of the Coordinator of Inter-American Affairs, then was Assistant Secretary of State (1944–45) and Eisenhower\'s Special Assistant for Cold War strategy (1954–55), chairing the Planning Coordination Group that oversaw CIA covert operations. Called Abstract Expressionism "free enterprise painting".',src:['https://en.wikipedia.org/wiki/Nelson_Rockefeller','https://www.artforum.com/features/abstract-expressionism-weapon-of-the-cold-war-214234/']},
+ {id:'ciaa',label:'Office of the Coordinator of Inter-American Affairs',cats:['hist','gov'],tier:3,role:'Wartime propaganda agency, 1940–45',money:'38 contracts, $1,590,234',note:'MoMA was "a minor war contractor": 38 contracts for cultural materials with the Library of Congress, the Office of War Information and above all Rockefeller\'s CIAA, including 19 exhibitions of American painting shipped around Latin America (Lynes, cited by Cockcroft 1974).',src:['https://www.artforum.com/features/abstract-expressionism-weapon-of-the-cold-war-214234/']},
+ {id:'dharn',label:'René d\'Harnoncourt',cats:['hist','gov'],tier:2,role:'MoMA Director, 1949–67',note:'Acting head of the CIAA Art Section (1943–44) and member of the State Department\'s Advisory Committee on Art before Rockefeller brought him to MoMA in 1944.',src:['https://www.moma.org/research/archives/finding-aids/dHarnoncourtb.html']},
+ {id:'mccray',label:'Porter McCray',cats:['hist'],tier:2,role:'Director of the International Program, 1952–61',note:'Worked at the CIAA during the war; entered the Rockefeller orbit through architect Wallace Harrison.',src:['https://www.artforum.com/features/abstract-expressionism-weapon-of-the-cold-war-214234/']},
+ {id:'intlprog',label:'MoMA International Program',cats:['hist'],tier:3,role:'Circulating exhibitions abroad, from 1952',note:'Sent "The New American Painting" (1958–59) through eight European countries and owned the US pavilion at the Venice Biennale (1954–62), the only privately owned national pavilion. The International Council formed in 1953 to support it.',src:['https://www.moma.org/explore/inside_out/2010/08/30/what-is-momas-international-program/','https://www.moma.org/momaorg/shared/pdfs/docs/press_archives/1812/releases/MOMA_1954_0033_32.pdf']},
+ {id:'braden',label:'Thomas W. Braden',cats:['hist','gov'],tier:2,role:'MoMA executive secretary, April 1948–Nov 1949',note:'Then director of the CIA\'s International Organizations Division (1951–54). His 1967 Saturday Evening Post piece "I\'m Glad the CIA Is \'Immoral\'" described the covert cultural program.',src:['https://en.wikipedia.org/wiki/Tom_Braden']},
+ {id:'cia',label:'CIA International Organizations Division',cats:['hist','gov'],tier:3,role:'Covert cultural funding, 1950s–60s',money:'~$900,000 a year to the Congress for Cultural Freedom',note:'Documented: the division Braden ran paid for the CCF. Its money reached MoMA\'s exhibitions through the Farfield Foundation: it underwrote the CCF\'s 1952 Paris festival, which borrowed from MoMA, and, by Saunders\'s account (The Independent, 1995), paid for the London showing of MoMA\'s "The New American Painting" (Tate, 1959) when the Tate could not. The Tate\'s own account of the show, from its archive, names MoMA\'s International Program and the Arts Council as its organisers and does not mention Farfield money. JSTOR Daily says the CIA "helped finance MoMA\'s international exhibitions". No record found of CIA money paid to MoMA itself. The CIA\'s own chief historian records its ties with David Rockefeller, a MoMA trustee (2025).',src:['https://daily.jstor.org/was-modern-art-really-a-cia-psy-op/','https://www.independent.co.uk/news/world/modern-art-was-cia-weapon-1578808.html','https://www.tate.org.uk/research/publications/modern-american-art-at-tate/essays/new-american-painting','https://www.counterpunch.org/2003/01/11/the-cia-as-art-patron/','https://en.wikipedia.org/wiki/Tom_Braden','https://www.cia.gov/resources/csi/static/Unclassified-Studies-Extracts-Sep-2025-19Sep2025.pdf']},
+ {id:'ccf',label:'Congress for Cultural Freedom',cats:['hist','gov'],tier:3,role:'CIA-funded cultural front, 1950–67',note:'Its 1952 Paris festival "Masterpieces of the Twentieth Century" was underwritten by the Farfield Foundation and drew works from MoMA\'s collection, curated by former MoMA curator James Johnson Sweeney.',src:['https://en.wikipedia.org/wiki/Congress_for_Cultural_Freedom','https://news.artnet.com/art-world/artcurious-cia-art-excerpt-1909623']},
+ {id:'farfield',label:'Farfield Foundation',cats:['hist','gov'],tier:2,role:'CIA funding front',note:'The agency\'s main pass-through for the CCF. Its president, Julius Fleischmann, sat on the board of MoMA\'s International Program; MoMA president William Burden is also described as a Farfield president. By Saunders\'s account (The Independent, 1995) it paid for the London showing of MoMA\'s "The New American Painting" (Tate, 1959). The Tate\'s own account of the show, from its archive, names MoMA\'s International Program and the Arts Council as its organisers and does not mention Farfield money.',src:['https://www.sourcewatch.org/index.php/Farfield_Foundation','https://www.independent.co.uk/news/world/modern-art-was-cia-weapon-1578808.html','https://www.tate.org.uk/research/publications/modern-american-art-at-tate/essays/new-american-painting','https://www.counterpunch.org/2003/01/11/the-cia-as-art-patron/']},
+ {id:'burden',label:'William A. M. Burden',cats:['hist','gov'],tier:3,role:'MoMA President, 1953–59',note:'Assistant Secretary of Commerce for Air (1943–47), Air Force special assistant for R&D (1950–52), Ambassador to Belgium (1959–61). Described by Saunders and CounterPunch as a president of the Farfield Foundation; the president on the record is Julius Fleischmann. Announced MoMA\'s purchase of the Venice pavilion in 1954.',src:['https://en.wikipedia.org/wiki/William_A._M._Burden','https://www.moma.org/docs/press_archives/1843/releases/MOMA_1954_0064_60c.pdf']},
+ {id:'fleischmann',label:'Julius Fleischmann',cats:['hist','gov'],tier:2,role:'Member of the board of MoMA\'s International Program',note:'Cincinnati yeast heir; president of the Farfield Foundation, the CIA\'s pass-through for the Congress for Cultural Freedom (Saunders 1999).',src:['https://www.sourcewatch.org/index.php/Farfield_Foundation']},
+ {id:'usia',label:'US Information Agency',cats:['hist','gov'],tier:3,role:'Circulated MoMA\'s "The Family of Man" abroad, 1955–63',note:'MoMA handed Steichen\'s 503-photograph exhibition to the USIA after its 1955 run; the agency funded and routed it through 37 countries on six continents for eight years, to more than 9 million visitors. A USIS officer in London also helped place MoMA\'s 1956 Tate show.',src:['https://en.wikipedia.org/wiki/The_Family_of_Man','https://www.tate.org.uk/research/publications/modern-american-art-at-tate/essays/modern-art-in-the-united-states']},
+ {id:'filmlib',label:'MoMA Film Library (Iris Barry)',cats:['hist','gov'],tier:2,role:'Wartime contractor to the CIAA',note:'Under its CIAA contract the Film Library produced and re-edited documentaries for Latin America and prepared abridged Nazi propaganda films for study groups.',src:['https://www.moma.org/magazine/articles/1030']},
+ {id:'bunuel',label:'Luis Buñuel',cats:['hist'],tier:1,role:'Chief editor, Film Library, 1941–43',note:'Hired through the CIAA contract to supervise anti-fascist films for Latin America; dismissed in 1943 after Dalí\'s memoir called him an atheist and a man of the left.',src:['https://www.moma.org/magazine/articles/1030']},
+ {id:'sweeney',label:'James Johnson Sweeney',cats:['hist'],tier:1,role:'MoMA Director of Painting & Sculpture, 1945–46',note:'Curated the CCF\'s 1952 Paris exhibition; later ran the Guggenheim.',src:['https://en.wikipedia.org/wiki/James_Johnson_Sweeney']},
+ {id:'whitney',label:'John Hay Whitney',cats:['hist','gov','right'],tier:2,role:'MoMA President (1941–46), Chairman (1946–56)',note:'OSS officer in WWII; Eisenhower\'s Ambassador to the UK; publisher of the New York Herald Tribune.',src:['https://en.wikipedia.org/wiki/John_Hay_Whitney']},
+ {id:'whitneytrust',label:'Whitney Trust',cats:['hist','gov'],tier:2,role:'Charitable trust exposed in 1967 as a CIA conduit',src:['https://en.wikipedia.org/wiki/John_Hay_Whitney']},
+ {id:'oss',label:'Office of Strategic Services',cats:['hist','gov'],tier:1,role:'WWII intelligence agency, CIA predecessor',src:['https://en.wikipedia.org/wiki/Office_of_Strategic_Services']},
+ {id:'paley',label:'William S. Paley',cats:['hist','right'],tier:2,role:'MoMA President and Chairman; CBS founder',src:['https://en.wikipedia.org/wiki/William_S._Paley']},
+ {id:'peterson',label:'Peter G. Peterson',cats:['hist','gov','right'],tier:2,role:'Life Trustee (d. 2018); Nixon\'s Commerce Secretary; Blackstone co-founder',src:['https://en.wikipedia.org/wiki/Peter_G._Peterson']},
+];
+const E = [
+ // government
+ ['nyc','moma','$65M capital grant 1998–2001; three ex officio seats'],['tcr','moma','conduit bonds; $167.7M outstanding'],['tcr','nyc','share of TEPs paid to the City; Comptroller approvals'],['tower','tcr','tax-equivalency payments'],['tower','moma','$21.2M receivable'],['sba','moma','$10M SVOG, 2021'],['nea','moma','$115k grants 2008–09; endowment fund'],['dcla','moma','ex officio on MoMA PS1 board'],['dcla','nyc','city agency'],['swiss','moma','Annual Exhibition Fund'],['qatar','moma','$50k corporate member'],['foreign','moma','exhibition funding'],['sprock','moma','trustee'],
+ ['fink','moma','trustee'],['fink','blackrock','chairman and CEO'],['blackrock','moma','$25k corporate member'],['blackrock','fed','ran 2020 credit facilities'],['fink','trumpadmin','Strategic and Policy Forum 2017'],
+ ['hhs','pfizer','$1.95B vaccine order, July 2020'],['hhs','jnj','$1B vaccine deal, Aug 2020'],['hhs','matching','$450M to Regeneron, 2020'],['hhs','siga','TPOXX stockpile contract, up to $629M'],
+ ['state','whitney','Ambassador to the UK 1957–61'],['state','burden','Ambassador to Belgium 1959–61'],['state','nelson','Asst. Secretary of State 1944–45'],['state','dharn','Advisory Committee on Art'],
+ // pharma
+ ['pfizer','moma','$25k corporate member'],['bourla','pfizer','honoree on behalf of Pfizer'],['bourla','moma','2021 David Rockefeller Award'],['jnj','moma','$25k corporate member'],['axsome','moma','$50k corporate member'],['ricny','moma','Friend-level member'],['ricny','roche','subsidiary'],['roche','oeri','controlling family'],['oeri','moma','Vice Chair; named gallery'],['stryker','moma','trustee; endowment fund'],['strykerco','stryker','family fortune'],['matching','moma','matching gifts'],['sackler','moma','individual member'],['perelman','moma','trustee to c. 2019; $100k+'],['siga','perelman','controlling shareholder'],
+ // right-wing
+ ['lauderco','moma','$25k corporate member'],
+ ['mjk','moma','Chair of the Board'],['hkravis','moma','Kravis Studio; $75k+ yearly'],['hkravis','mjk','spouses'],['hudson','mjk','Vice Chair'],['hkravis','trumpadmin','$1M to the 2017 inaugural'],
+ ['bass','moma','Vice Chair'],['cohen','moma','trustee; $50M'],['cohen','trumpadmin','$1M to the 2017 inaugural'],['cohen','gopfunds','top individual donor'],
+ ['tananbaum','moma','trustee; $100k+'],['tananbaum','gopfunds','GOP committee donor'],
+ ['black','moma','trustee; Chair 2018–21, stepped down over Epstein'],['apollo','black','founder'],['apollo','moma','$50k+ corporate member'],['greenberg','moma','Life Trustee'],
+ ['griffin','moma','East Wing, $40M'],['citadel','griffin','founder'],['citadel','moma','$50k corporate member'],['adg','moma','trustee'],['adg','griffin','former spouses'],['griffin','gopfunds','~$78M to GOP leadership groups'],
+ ['zell','moma','trustee; $150k+'],['murdoch','fox','owner'],['murdoch','wsj','owner'],['fox','moma','$25k corporate member'],['wsj','moma','$50k+ corporate member'],['paulson','moma','Friend-level member'],['paulson','trumpadmin','campaign economic adviser'],['minor','moma','$10k–$99k gifts'],['minor','trumpadmin','Blavatnik $1M inaugural; Schwarzman chaired the Forum'],
+ // Epstein ties
+ ['epstein','black','$158M–$170M for tax advice, 2012–17'],['epstein','dubin','family friend since the 1980s; invested in Highbridge'],['epstein','evadubin','dated, early 1980s'],['evadubin','dubin','spouses'],['dubin','moma','trustee'],['epstein','rockefelleru','trustee for one term from 2000'],['rockefelleru','moma','$25k corporate member'],
+ ['dechert','black','found no wrongdoing'],['dechert','apollo','commissioned by its board'],['usvi','black','$62.5M settlement, 2023'],['usvi','dubin','subpoena, 2020'],['wyden','black','inquiry 2023–26; letters to the IRS'],['dojfiles','black','abuse allegations in the Jan 2026 tranche; denied'],['dojfiles','dubin','flight logs; financial ties'],
+ ['strikemoma','moma','10-week protest, 2021'],['strikemoma','black','demanded removal'],['strikemoma','dubin','demanded removal'],['strikemoma','tananbaum','named'],['strikemoma','cohen','named'],['strikemoma','fink','named'],
+ // historical / Cold War chain
+ ['david','moma','Chairman; $125M bequest; award namesake'],['drjr','moma','Life Trustee'],['drjr','david','son'],['david','nelson','brothers'],['sprock','david','family'],['rbf','david','family fund'],['rbf','nelson','family fund'],['rbf','intlprog','$625,000 grant, 1952–57'],
+ ['nelson','moma','President 1939–41, 1946–53'],['nelson','ciaa','ran the agency 1940–44'],['ciaa','moma','38 wartime contracts, $1.59M'],['dharn','ciaa','acting head, Art Section'],['dharn','moma','Director 1949–67'],['mccray','ciaa','wartime staff'],['mccray','intlprog','founding director'],['intlprog','moma','circulating exhibitions'],
+ ['braden','moma','executive secretary 1948–49'],['braden','cia','director 1951–54'],['cia','ccf','~$900k a year'],['farfield','ccf','funding front'],['farfield','cia','CIA pass-through'],['burden','farfield','president'],['burden','moma','President 1953–59'],['burden','intlprog','bought the Venice pavilion, 1954'],
+ ['fleischmann','farfield','president'],['fleischmann','intlprog','board member'],['usia','moma','toured The Family of Man, 1955–63'],['usia','intlprog','USIS placed the 1956 Tate show'],['filmlib','moma','department'],['filmlib','ciaa','film contract'],['bunuel','filmlib','chief editor 1941–43'],['ccf','sweeney','curated the 1952 Paris festival'],['sweeney','moma','former curator'],['ccf','moma','1952 festival drew on MoMA\'s collection'],
+ ['whitney','moma','President, Chairman'],['whitney','oss','WWII officer'],['whitneytrust','whitney','his charitable trust'],['whitneytrust','cia','exposed 1967 as conduit'],
+ ['paley','moma','President, Chairman'],['peterson','moma','Life Trustee'],
+ // protests and other institutions
+ ['guerrilla','moma','ad takeover, Nov 2019'],['guerrilla','black','demanded removal'],['guerrilla','dubin','demanded removal'],
+ ['climate23','moma','shut the museum 5+ hours'],['climate23','hkravis','target: KKR\'s fossil-fuel holdings'],['climate23','mjk','named as Chair'],
+ ['gaza24','moma','shut the galleries'],
+ ['dubin','moma','fourth-floor gallery named for the Dubins, 2019'],
+ ['griffin','griffinelse','also funds'],['black','blackelse','also funds'],['atlas','moma','one of 944 pins'],['atlas','griffinelse','shared funder'],['atlas','blackelse','shared funder'],
+];
+const FIRMS=[
+ {firm:'Citadel',type:'Hedge fund',aum:'$77B',asof:'Jan 2026',who:'Kenneth C. Griffin, founder and CEO',role:'East Wing namesake ($40M, 2015); annual exhibition donor. Ex-spouse Anne Dias Griffin is a trustee.',member:'$50,000 tier FY2021–FY2025; Partner 2018',node:'citadel',flags:['right']},
+ {firm:'Point72 Asset Management',type:'Hedge fund',aum:'$45.7B',asof:'2026',who:'Steven A. Cohen, founder',role:'Trustee; $50M to the 2019 expansion',member:'',node:'cohen',flags:['right','epstein']},
+ {firm:'GoldenTree Asset Management',type:'Hedge fund',aum:'$65B+',asof:'2026',who:'Steven Tananbaum, founder and CIO',role:'Trustee; Tananbaum curator chair and endowment fund',member:'Lisa and Steven Tananbaum $100,000–$149,999 FY2024',node:'tananbaum',flags:['right','epstein']},
+ {firm:'D1 Capital Partners',type:'Hedge fund',aum:'$24B',asof:'2022',who:'Daniel Sundheim, founder',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'Aragon Global Management',type:'Hedge fund',aum:'',asof:'',who:'Anne Dias Griffin, founder and CEO',role:'Trustee',member:'',node:'adg',flags:['right']},
+ {firm:'Dubin & Co. (formerly Highbridge Capital)',type:'Hedge fund',aum:'',asof:'',who:'Glenn Dubin, co-founder of Highbridge (1992), sold to JPMorgan 2004',role:'Trustee',member:'Eva and Glenn Dubin $100,000+ FY2019; capital campaign donors',node:'dubin',flags:['epstein']},
+ {firm:'Soros Fund Management',type:'Hedge fund',aum:'$25B',asof:'2023',who:'Robert Soros, former deputy chairman',role:'Trustee; Chair of MoMA PS1',member:'Jamie and Robert Soros $100,000–$149,999 FY2025',node:null,flags:[]},
+ {firm:'Sculptor Capital (Och-Ziff)',type:'Hedge fund',aum:'',asof:'sold to Rithm 2023',who:'Daniel S. Och, founder',role:'Trustee through FY2025',member:'Jane and Daniel Och $100,000 FY2016, FY2019; capital campaign donors',node:null,flags:[]},
+ {firm:'Paulson & Co.',type:'Hedge fund',aum:'',asof:'family office since 2020',who:'John Paulson',role:'',member:'Friend level FY2016, 2018',node:'paulson',flags:['right']},
+ {firm:'Appaloosa Management',type:'Hedge fund',aum:'$15.3B',asof:'Jan 2026',who:'David Tepper',role:'',member:'$10,000 FY2016',node:'minor',flags:['right']},
+ {firm:'Third Point',type:'Hedge fund',aum:'$22.6B',asof:'Oct 2025',who:'Daniel Loeb',role:'',member:'Margaret and Daniel Loeb $10,000–$14,999 FY2019, FY2021',node:'minor',flags:['right']},
+ {firm:'Trian Fund Management',type:'Hedge fund',aum:'$7.2B',asof:'2023',who:'Nelson Peltz',role:'',member:'$25,000 FY2016',node:null,flags:[]},
+ {firm:'Coatue Management',type:'Hedge fund',aum:'',asof:'',who:'Philippe Laffont',role:'',member:'$10,000 FY2016',node:null,flags:[]},
+ {firm:'Protégé Partners',type:'Hedge fund',aum:'',asof:'fund of hedge funds',who:'',role:'',member:'Friend level FY2016',node:null,flags:[]},
+ {firm:'Apollo Global Management',type:'Private equity',aum:'$1.05T',asof:'Jun 2026',who:'Leon D. Black, co-founder; CEO until 2021',role:'Trustee; Chair 2018–21',member:'Benefactor 2018; $50,000+ FY2021',node:'apollo',flags:['right','epstein']},
+ {firm:'KKR',type:'Private equity',aum:'$744B',asof:'Dec 2025',who:'Henry R. Kravis, co-founder and co-executive chairman',role:'Spouse of Board Chair Marie-Josée Kravis; Kravis Studio namesake',member:'',node:'hkravis',flags:['right']},
+ {firm:'Blackstone',type:'Private equity',aum:'$1.2T',asof:'Sep 2025',who:'Stephen Schwarzman, co-founder; Peter G. Peterson, co-founder (Life Trustee, d. 2018)',role:'',member:'Christine and Stephen Schwarzman $50,000–$99,999 FY2016',node:'minor',flags:['right']},
+ {firm:'H.I.G. Capital',type:'Private equity',aum:'$74B',asof:'2026',who:'Tony Tamer, co-founder',role:'Trustee; Sandra and Tony Tamer Exhibition Fund',member:'',node:null,flags:[]},
+ {firm:'Grain Management',type:'Private equity',aum:'',asof:'infrastructure',who:'David Grain, founder',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'Tishman Speyer',type:'Real estate',aum:'',asof:'',who:'Jerry I. Speyer, chairman',role:'Chairman Emeritus',member:'$50,000 tier FY2024–FY2025; Partner 2018',node:null,flags:[]},
+ {firm:'AEA Investors',type:'Private equity',aum:'',asof:'',who:'',role:'',member:'Sponsor 2018; Partner FY2016',node:null,flags:[]},
+ {firm:'W Capital Partners',type:'Private equity',aum:'',asof:'secondaries',who:'',role:'',member:'$10,000 FY2025',node:null,flags:[]},
+ {firm:'BlackRock',type:'Asset manager',aum:'$15.3T',asof:'Jun 2026',who:'Laurence D. Fink, chairman and CEO',role:'Trustee',member:'$25,000 tier FY2019–FY2025; Leader 2018; $250,000 lead gift to the 2016 David Rockefeller Award Luncheon honoring Fink',node:'blackrock',flags:['gov']},
+ {firm:'Dimensional Fund Advisors',type:'Asset manager',aum:'$1T+',asof:'Feb 2026',who:'David G. Booth, co-founder and chairman',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'PIMCO',type:'Asset manager',aum:'$2.27T',asof:'Mar 2026',who:'',role:'',member:'$25,000 FY2019',node:null,flags:[]},
+ {firm:'AllianceBernstein',type:'Asset manager',aum:'$905B',asof:'Jun 2026',who:'Peter Kraus, CEO 2008–17, spouse of trustee Jill Kraus',role:'',member:'Sponsor 2018; Leader FY2019; matching gifts',node:null,flags:[]},
+ {firm:'Neuberger Berman',type:'Asset manager',aum:'$558B',asof:'Nov 2025',who:'',role:'',member:'$50,000 tier FY2021, FY2024; Benefactor 2018',node:null,flags:[]},
+ {firm:'First Eagle Investment Management',type:'Asset manager',aum:'',asof:'',who:'',role:'',member:'Benefactor 2018; $10,000 tier FY2021–FY2025',node:null,flags:[]},
+ {firm:'Summit Rock Advisors',type:'Asset manager',aum:'',asof:'OCIO for large families',who:'',role:'',member:'$25,000 tier FY2016–FY2025',node:null,flags:[]},
+ {firm:'GCM Grosvenor',type:'Asset manager',aum:'',asof:'alternatives',who:'',role:'',member:'$5,000 tier FY2021–FY2025; Friend 2018',node:null,flags:[]},
+ {firm:'Hall Capital Partners',type:'Asset manager',aum:'',asof:'',who:'',role:'',member:'Friend 2018; $5,000–$9,999 FY2021',node:null,flags:[]},
+ {firm:'Investec Asset Management (Ninety One)',type:'Asset manager',aum:'',asof:'',who:'',role:'',member:'Benefactor FY2019',node:null,flags:[]},
+ {firm:'Columbia Threadneedle',type:'Asset manager',aum:'',asof:'',who:'',role:'',member:'$10,000–$12,500 FY2019',node:null,flags:[]},
+ {firm:'Macquarie',type:'Asset manager',aum:'',asof:'',who:'',role:'',member:'$25,000 FY2025',node:null,flags:[]},
+ {firm:'Greenhaven Associates',type:'Asset manager',aum:'',asof:'',who:'Edgar Wachenheim III, founder',role:'Treasurer of the Board',member:'Sue and Edgar Wachenheim $200,000 to the 2021 award luncheon',node:null,flags:[]},
+ {firm:'East End Advisors',type:'Asset manager',aum:'',asof:'',who:'Richard E. Salomon, founder',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'Capital Group · Select Equity · Jefferies',type:'Asset manager',aum:'',asof:'',who:'',role:'',member:'matching gifts only',node:null,flags:[]},
+ {firm:'Bass Enterprises',type:'Family office / VC',aum:'',asof:'',who:'Sid R. Bass',role:'Vice Chair',member:'',node:'bass',flags:['right']},
+ {firm:'MSD Capital (now BDT & MSD)',type:'Family office / VC',aum:'',asof:'Dell family office',who:'Glenn Fuhrman, co-founder',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'Ribbit Capital',type:'Family office / VC',aum:'',asof:'fintech VC',who:'Micky Malka, founder',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'Dialectic',type:'Family office / VC',aum:'',asof:'crypto VC',who:'Ryan Zurrer, founder',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'Initialized Capital',type:'Family office / VC',aum:'',asof:'VC',who:'',role:'',member:'$25,000 FY2024',node:null,flags:[]},
+ {firm:'Exor',type:'Family office / VC',aum:'',asof:'Agnelli holding',who:'John Elkann, chairman and CEO',role:'Trustee',member:'',node:null,flags:[]},
+ {firm:'Ehrenkranz & Ehrenkranz',type:'Family office / VC',aum:'',asof:'',who:'Joel S. Ehrenkranz',role:'Trustee',member:'',node:null,flags:[]},
+];
+const CIA=[
+ {name:'Nelson A. Rockefeller',kind:'Person',moma:'Trustee from 1932; President 1939–41 and 1946–53; Chairman 1957–58',gov:'Coordinator of Inter-American Affairs 1940–44; Assistant Secretary of State 1944–45; Eisenhower\'s Special Assistant for Cold War strategy 1954–55; NY Governor 1959–73; US Vice President 1974–77',tie:'MoMA\'s 38 wartime contracts ran through his agency. As Eisenhower\'s special assistant he chaired the Planning Coordination Group that oversaw CIA covert operations. Called Abstract Expressionism "free enterprise painting".',src:'https://www.artforum.com/features/abstract-expressionism-weapon-of-the-cold-war-214234/',node:'nelson'},
+ {name:'Office of the Coordinator of Inter-American Affairs (CIAA)',kind:'Agency',moma:'Client, 1940–45',gov:'Wartime propaganda and cultural agency for Latin America, under Rockefeller',tie:'38 contracts for cultural materials worth $1,590,234, with the CIAA, the Office of War Information and the Library of Congress; 19 exhibitions of American painting shipped around Latin America.',src:'https://www.artforum.com/features/abstract-expressionism-weapon-of-the-cold-war-214234/',node:'ciaa'},
+ {name:'René d\'Harnoncourt',kind:'Person',moma:'Joined 1944 at Rockefeller\'s request; Director 1949–67',gov:'Acting head, CIAA Art Section 1943–44; member, State Department Advisory Committee on Art',tie:'The CIAA\'s art officer became MoMA\'s longest-serving director.',src:'https://www.moma.org/research/archives/finding-aids/dHarnoncourtb.html',node:'dharn'},
+ {name:'Porter McCray',kind:'Person',moma:'Director of Circulating Exhibitions; Director of the International Program 1952–61',gov:'CIAA staff during the war',tie:'Ran the program that sent Abstract Expressionism abroad; Cockcroft compares his role to Braden\'s at the CIA.',src:'https://www.artforum.com/features/abstract-expressionism-weapon-of-the-cold-war-214234/',node:'mccray'},
+ {name:'MoMA International Program and International Council',kind:'Program',moma:'Founded 1952 (Program) and 1953 (Council)',gov:'None formally; took over the government\'s role after the State Department\'s 1947 "Advancing American Art" tour was cancelled under congressional attack',tie:'"The New American Painting" toured eight European countries 1958–59; MoMA owned the US pavilion at the Venice Biennale 1954–62, the only privately owned national pavilion.',src:'https://www.moma.org/explore/inside_out/2010/08/30/what-is-momas-international-program/',node:'intlprog'},
+ {name:'Rockefeller Brothers Fund',kind:'Foundation',moma:'Funder',gov:'Family foundation of the five Rockefeller brothers',tie:'$625,000 over five years from 1 July 1952 ($125,000 a year) to launch the International Program.',src:'https://www.moma.org/explore/inside_out/2010/08/30/what-is-momas-international-program/',node:'rbf'},
+ {name:'MoMA Film Library (Iris Barry)',kind:'Program',moma:'Department, founded 1935',gov:'Contractor to the CIAA, 1941–45',tie:'Produced and re-edited documentaries for Latin America and abridged Nazi propaganda films for US study groups under the wartime contract.',src:'https://www.moma.org/magazine/articles/1030',node:'filmlib'},
+ {name:'Luis Buñuel',kind:'Person',moma:'Chief editor, Film Library, 1941–43',gov:'Paid through the CIAA contract',tie:'Supervised anti-fascist propaganda films for Latin America; dismissed in 1943 after Dalí\'s "The Secret Life" named him an atheist and leftist.',src:'https://www.moma.org/magazine/articles/1030',node:'bunuel'},
+ {name:'"Advancing American Art" (State Department, 1946–47)',kind:'Program',moma:'None; the precedent MoMA replaced',gov:'79 paintings bought and toured by the State Department',tie:'Attacked in Congress as un-American; Truman: "If that\'s art, I\'m a Hottentot." Cancelled spring 1947, sold as surplus in 1948. After this, exporting American art fell to private bodies, chiefly MoMA.',src:'https://www.aaa.si.edu/collections/advancing-american-art-exhibition-records-7109',node:'state'},
+ {name:'US Information Agency',kind:'Agency',moma:'Distribution partner, 1955–63',gov:'Federal overseas information agency, 1953–99',tie:'Took over Steichen\'s "The Family of Man" after its MoMA run and funded its tour to 37 countries and 9 million visitors. After the USIA\'s "100 American Artists" show was cancelled under congressional pressure in 1956, MoMA reconstituted its International Council to take over the export role.',src:'https://en.wikipedia.org/wiki/The_Family_of_Man',node:'usia'},
+ {name:'Julius Fleischmann',kind:'Person',moma:'Board member, International Program',gov:'President of the Farfield Foundation',tie:'The Farfield president sat on the MoMA program\'s board (Saunders 1999). Farfield underwrote the CCF\'s 1952 Paris festival that borrowed from MoMA.',src:'https://www.sourcewatch.org/index.php/Farfield_Foundation',node:'fleischmann'},
+ {name:'Thomas W. Braden',kind:'Person',moma:'Executive secretary, April 1948–November 1949',gov:'Director, CIA International Organizations Division 1951–54',tie:'His 1967 Saturday Evening Post article "I\'m Glad the CIA Is \'Immoral\'" described the division\'s covert funding of the Congress for Cultural Freedom.',src:'https://en.wikipedia.org/wiki/Tom_Braden',node:'braden'},
+ {name:'CIA International Organizations Division',kind:'Agency',moma:'Indirect funder of its exhibitions abroad, through the Farfield Foundation',gov:'Covert cultural and labour-front funding, 1950s–60s',tie:'About $900,000 a year to the Congress for Cultural Freedom. Through the Farfield Foundation it underwrote the CCF\'s 1952 Paris festival, which borrowed from MoMA, and, by Saunders\'s account (The Independent, 1995), the London showing of "The New American Painting" (Tate, 1959), which the Tate\'s archive-based account does not mention. No record found of money paid to MoMA itself.',src:'https://daily.jstor.org/was-modern-art-really-a-cia-psy-op/',node:'cia'},
+ {name:'David Rockefeller',kind:'Person',moma:'Trustee from 1948; Chairman 1962–72 and 1987–93',gov:'US Army intelligence (G-2) 1942–45; Army reserve detailed to the CIA, 1950–54',tie:'The CIA\'s chief historian (2025): a CIA conference on Latin America in January 1950, an offer to be the CIA director\'s executive assistant in 1950, and active duty with the CIA for training in 1952 and 1953.',src:'https://www.cia.gov/resources/csi/static/Unclassified-Studies-Extracts-Sep-2025-19Sep2025.pdf',node:'david'},
+ {name:'Congress for Cultural Freedom',kind:'Front',moma:'Borrower and collaborator, 1952',gov:'CIA-funded cultural organisation, 1950–67',tie:'Its Paris festival "Masterpieces of the Twentieth Century" (April–May 1952), underwritten by the Farfield Foundation, drew works from MoMA\'s collection.',src:'https://news.artnet.com/art-world/artcurious-cia-art-excerpt-1909623',node:'ccf'},
+ {name:'Farfield Foundation',kind:'Front',moma:'Paid for MoMA exhibitions abroad, not MoMA itself',gov:'CIA pass-through foundation, 1952–67',tie:'William Burden served as its president while president of MoMA. By Saunders\'s account (The Independent, 1995) it paid for the London showing of MoMA\'s "The New American Painting" (Tate, 1959); the Tate\'s archive-based account does not mention it.',src:'https://www.sourcewatch.org/index.php/Farfield_Foundation',node:'farfield'},
+ {name:'William A. M. Burden',kind:'Person',moma:'Trustee; President 1953–59; later Chairman',gov:'Assistant Secretary of Commerce for Air 1943–47; Air Force special assistant for R&D 1950–52; Ambassador to Belgium 1959–61',tie:'Described by Saunders and CounterPunch as a Farfield Foundation president (Fleischmann is the president on the record). Announced MoMA\'s purchase of the Venice pavilion in 1954.',src:'https://en.wikipedia.org/wiki/William_A._M._Burden',node:'burden'},
+ {name:'James Johnson Sweeney',kind:'Person',moma:'Director of Painting and Sculpture 1945–46',gov:'None',tie:'Curated the CCF\'s 1952 Paris exhibition, noting the works "could not have been created" under totalitarian regimes.',src:'https://en.wikipedia.org/wiki/James_Johnson_Sweeney',node:'sweeney'},
+ {name:'John Hay Whitney',kind:'Person',moma:'President 1941–46; Chairman 1946–56',gov:'OSS officer in WWII; Ambassador to the UK 1957–61',tie:'His charitable trust was exposed in 1967 as a CIA conduit.',src:'https://en.wikipedia.org/wiki/John_Hay_Whitney',node:'whitney'},
+ {name:'Whitney Trust',kind:'Front',moma:'None directly; Whitney\'s vehicle',gov:'Named in 1967 as a CIA funding conduit',tie:'One of the charitable trusts through which the agency moved money.',src:'https://en.wikipedia.org/wiki/John_Hay_Whitney',node:'whitneytrust'},
+ {name:'Office of Strategic Services',kind:'Agency',moma:'None',gov:'WWII intelligence service, 1942–45; CIA predecessor',tie:'Whitney served in it.',src:'https://en.wikipedia.org/wiki/Office_of_Strategic_Services',node:'oss'},
+ {name:'Alfred H. Barr Jr.',kind:'Person',moma:'Founding Director 1929–43; Director of Collections 1947–67',gov:'None',tie:'Wrote "Is Modern Art Communistic?" (New York Times Magazine, 14 December 1952), the museum\'s public argument that modern art was the enemy of totalitarianism.',src:'https://www.nytimes.com/1952/12/14/archives/is-modern-art-communistic-it-is-nothing-of-the-kind-declares-the.html',node:null},
+];
+const DEBATE=[
+ {who:'Eva Cockcroft',work:'"Abstract Expressionism, Weapon of the Cold War", Artforum, June 1974',claim:'MoMA\'s international program did openly what the CIA did covertly, with the same people, the same funders and the same aims; the museum was the cultural arm of Rockefeller-led Cold War policy.'},
+ {who:'Frances Stonor Saunders',work:'The Cultural Cold War (1999)',claim:'Documents the CCF, Farfield and the personnel overlap (Braden, Burden, Whitney), but states there is no evidence of formal CIA funding of MoMA; the link was shared purpose and shared people.'},
+ {who:'Michael Kimmelman',work:'"Revisiting the Revisionists", MoMA Studies in Modern Art, 1994',claim:'The revisionists overstate MoMA\'s role and coherence; the museum was slow to embrace Abstract Expressionism and its export shows were institutionally, not politically, driven.'},
+];
+// ---------- layout (same sector logic as before) ----------
+const SECT = {right:[-62,30],epstein:[36,58],protest:[62,74],hist:[78,128],gov:[136,236],pharma:[248,338]};
+const R = {5:0,4:250,3:340,2:430,1:520};
+const byId = Object.fromEntries(N.map(n=>[n.id,n]));
+const toMoma = new Set(E.filter(e=>e[1]==='moma'||e[0]==='moma').map(e=>e[0]==='moma'?e[1]:e[0]));
+function primary(n){ return n.cats.includes('hist')?'hist':(n.cats[0]||'moma'); }
+Object.keys(SECT).forEach(c=>{
+  const list=N.filter(n=>primary(n)===c&&toMoma.has(n.id)).sort((a,b)=>b.tier-a.tier);
+  const order=[]; const hi=list.filter(n=>n.tier>=3), lo=list.filter(n=>n.tier<3); const m=Math.max(hi.length,lo.length); for(let i=0;i<m;i++){ if(hi[i]) order.push(hi[i]); if(lo[i]) order.push(lo[i]); }
+  const [a0,a1]=SECT[c]; order.forEach((n,i)=>{ n.ang=(a0+(a1-a0)*((i+0.5)/order.length))*Math.PI/180; n.r=R[n.tier]+((i%2)?30:0); });
+});
+N.forEach(n=>{ if(n.id==='moma'){n.tx=0;n.ty=0;n.fx=0;n.fy=0;} else if(n.r!=null){ n.tx=Math.cos(n.ang)*n.r; n.ty=Math.sin(n.ang)*n.r; } });
+for(let pass=0;pass<3;pass++){
+  N.filter(n=>n.id!=='moma'&&n.r==null).forEach(n=>{
+    const nb=E.filter(e=>e[0]===n.id||e[1]===n.id).map(e=>byId[e[0]===n.id?e[1]:e[0]]).filter(o=>o.id!=='moma'&&o.r!=null);
+    if(!nb.length) return;
+    let sx=0,sy=0,rr=0; nb.forEach(o=>{ sx+=Math.cos(o.ang); sy+=Math.sin(o.ang); rr=Math.max(rr,o.r); });
+    n.ang=Math.atan2(sy,sx); n.r=rr+110; n.tx=Math.cos(n.ang)*n.r; n.ty=Math.sin(n.ang)*n.r;
+  });
+}
+N.filter(n=>n.id!=='moma'&&n.r==null).forEach(n=>{ n.ang=0; n.r=600; n.tx=600; n.ty=0; });
+{ const ORDER=['right','epstein','protest','other','hist','gov','pharma'], start=-70*Math.PI/180, GAPA=.07;
+  const groups=ORDER.map(c=>N.filter(n=>n.id!=='moma'&&primary(n)===c&&toMoma.has(n.id)).sort((a,b)=>b.tier-a.tier)).filter(g=>g.length);
+  const total=groups.reduce((s,g)=>s+g.length,0), span=2*Math.PI-GAPA*groups.length; let a=start;
+  // Inside a group each name takes its own distance, biggest money nearest, evenly from 200 to 760; the angles are dealt
+  // out by a golden step, so the names next to each other round the circle sit at different distances and their labels
+  // do not share a ring.
+  const gcd=(x,y)=>y?gcd(y,x%y):x;
+  groups.forEach(g=>{ const n=g.length, w=span*n/total; let step=Math.max(1,Math.round(n*.618)); while(n>1&&gcd(step,n)!==1) step++;
+    g.forEach((nd,i)=>{ const slot=(i*step)%n; nd.ang=a+w*(slot+.5)/n; nd.r=170+800*(n>1?Math.pow(i/(n-1),.85):0); nd.tx=Math.cos(nd.ang)*nd.r; nd.ty=Math.sin(nd.ang)*nd.r; }); a+=w+GAPA; });
+  N.filter(n=>n.id!=='moma'&&!toMoma.has(n.id)).forEach(n=>{ const nb=E.filter(e=>e[0]===n.id||e[1]===n.id).map(e=>byId[e[0]===n.id?e[1]:e[0]]).filter(o=>toMoma.has(o.id));
+    if(!nb.length) return; let sx=0,sy=0,rr=0; nb.forEach(o=>{ sx+=Math.cos(o.ang); sy+=Math.sin(o.ang); rr=Math.max(rr,o.r); }); n.ang=Math.atan2(sy,sx); n.r=rr+120; n.tx=Math.cos(n.ang)*n.r; n.ty=Math.sin(n.ang)*n.r; }); }
+N.forEach(n=>{ n.label=n.label.replace(/ · /g,' – '); });   // names joined by spaced en dashes, not middle dots
+const links=E.map(([s,t,l])=>({source:s,target:t,label:l}));
+const rad=n=>n.id==='moma'?3:({4:22,3:13,2:4.5,1:2.4})[n.tier];   // area roughly follows the money tier
+const isHist=n=>primary(n)==='hist';
+const ATLAS={gov:['#a2e3ff','#a2e3ff'],pharma:['#ddf94e','#ddf94e'],right:['#fc3930','#fc3930'],epstein:['#ffa0ff','#ffa0ff'],protest:['#ffff3c','#ffff3c'],hist:['#868f67','#868f67'],other:['#c9cac9','#c9cac9']};
+const isDark=()=>document.documentElement.getAttribute('data-theme')==='dark';
+const edgeCol=c=>`color-mix(in srgb,${c} 55%,#000)`;   // the fine edge round a pale mark on white, and its lines when picked
+const SHAPE={gov:'square',pharma:'tri',right:'circle',epstein:'diamond',protest:'down',hist:'circle',other:'square'};
+const OPEN=n=>false;
+// a shape of about the same area as a circle of radius r
+function shapePath(t,r){
+  if(t==='square'){ const a=r*.89; return `M${-a},${-a}H${a}V${a}H${-a}Z`; }
+  if(t==='diamond'){ const a=r*1.25; return `M0,${-a}L${a},0L0,${a}L${-a},0Z`; }
+  if(t==='tri'){ const a=r*1.35; return `M0,${-a}L${a*.866},${a*.5}L${-a*.866},${a*.5}Z`; }
+  if(t==='down'){ const a=r*1.35; return `M0,${a}L${a*.866},${-a*.5}L${-a*.866},${-a*.5}Z`; }
+  return `M${r},0A${r},${r} 0 1,1 ${-r},0A${r},${r} 0 1,1 ${r},0Z`; }
+const shapeOf=n=>n.id==='moma'?'circle':SHAPE[primary(n)];
+const markCol=n=>'var(--ink)';
+const svg=d3.select('#map');
+const hazeGrad=svg.append('defs').append('radialGradient').attr('id','hazeGrad');
+[[0,'#f4fafb',0],[.12,'#f4fafb',.4],[.2,'#dcecf1',.9],[.3,'#f4fafb',.95],[.4,'#dcecf1',.9],[.5,'#c4d6ee',.75],[.64,'#c9daf0',.45],[.8,'#d4e2f3',.14],[1,'#d4e2f3',0]].forEach(([o,c,a])=>hazeGrad.append('stop').attr('offset',o).attr('stop-color',c).attr('stop-opacity',a));
+{ const g=svg.select('defs').empty()?svg.append('defs'):svg.select('defs'), gd=svg.append('defs').append('radialGradient').attr('id','hazeGradDark');
+  [[0,0],[.26,0],[.42,.6],[.55,1],[.7,.6],[.88,.12],[1,0]].forEach(([o,a])=>gd.append('stop').attr('offset',o).attr('stop-color','#9c9c9c').attr('stop-opacity',a)); }
+const hazeWrap=svg.append('g').attr('class','hazewrap'), hazeEl=hazeWrap.append('ellipse').attr('class','haze').attr('fill','url(#hazeGrad)');
+const lineG=svg.append('g'), nodeG=svg.append('g');
+const sim=d3.forceSimulation(N)
+  .force('x',d3.forceX(d=>d.tx).strength(d=>d.id==='moma'?1:.6))
+  .force('y',d3.forceY(d=>d.ty).strength(d=>d.id==='moma'?1:.6))
+  .force('collide',d3.forceCollide(d=>d.id==='moma'?60:rad(d)+30).iterations(3))
+  .force('link',d3.forceLink(links).id(d=>d.id).distance(130).strength(d=>(d.target.id==='moma'||d.source.id==='moma')?0:0.02))
+  .alphaDecay(.04).stop();
+sim.tick(260);
+byId.moma.x=byId.moma.y=0;
+links.forEach(l=>{ l.hist=isHist(l.source)||isHist(l.target); });
+const linkSel=lineG.selectAll('line').data(links).join('line').attr('class',d=>'ln'+(d.hist?' hist':'')+((d.source==='moma'||d.target==='moma'||d.source.id==='moma'||d.target.id==='moma')?'':' side'));
+const nodeSel=nodeG.selectAll('g').data(N).join('g').attr('class',d=>d.id==='moma'?'n hub':'n').attr('cursor','pointer')
+  .attr('tabindex',0).attr('role','button').attr('aria-label',d=>d.label);
+nodeSel.append('title').text(d=>d.label+(d.money?' · '+d.money:'')+(d.role?' · '+d.role:''));
+nodeSel.append('circle').attr('class','hit').attr('fill','transparent');
+nodeSel.append('path').attr('class',d=>'dot'+(d.id!=='moma'&&OPEN(d)?' ring':''));
+let SZ=1;   // marks and names shrink with the room the map gets (fit sets it)
+const FS=d=>(d.id==='moma'?16:({4:21,3:17,2:15,1:13.5})[d.tier])*SZ;
+const tagOf=d=>{ if(d.id==='moma') return ''; const e=E.find(e=>(e[0]===d.id&&e[1]==='moma')||(e[1]===d.id&&e[0]==='moma')); if(!e) return '';
+  let t=e[2].split(/[;(]/)[0].trim(); if(t.length>24) t=t.split(' ').slice(0,3).join(' '); return t; };
+nodeSel.append('text').attr('class','lbl').each(function(d){ const el=d3.select(this), t=tagOf(d);
+  if(d.id==='moma'){ el.append('tspan').attr('class','nm it').text('The Museum of Modern Art'); return; }
+  const tp=Math.max(13,FS(d)*.8), up=FS(d)*.26;   // the raised word: never under 10px, lifted a third of the name's size
+  if(t) el.append('tspan').attr('class','tag').attr('font-size',(tp/FS(d)).toFixed(3)+'em').attr('dy',(-up/tp).toFixed(3)+'em').text(t);
+  el.append('tspan').attr('class','nm').attr('dy',t?(up/FS(d)).toFixed(3)+'em':null).attr('dx',t?'.2em':null).text(d.label); });
+let T=d3.zoomIdentity, AR=1;
+const SX=x=>T.x+x*T.k*AR, SY=y=>T.y+y*T.k;
+function draw(){
+  const s=Math.max(.7,Math.min(2.2,Math.sqrt(T.k/BASEK)))*SZ, fs=15;
+  linkSel.attr('x1',d=>SX(d.source.x)).attr('y1',d=>SY(d.source.y)).attr('x2',d=>SX(d.target.x)).attr('y2',d=>SY(d.target.y));
+  nodeSel.attr('transform',d=>`translate(${SX(d.x).toFixed(1)},${SY(d.y).toFixed(1)})`);
+  { const W0=svg.node().clientWidth, H0=svg.node().clientHeight; hazeEl.attr('cx',SX(0)).attr('cy',SY(0)).attr('rx',W0*.78).attr('ry',H0*.95).attr('fill',document.documentElement.getAttribute('data-theme')==='dark'?'url(#hazeGradDark)':'url(#hazeGrad)'); }
+  nodeSel.select('path.dot').attr('d',d=>shapePath(shapeOf(d),rad(d)*s)).each(function(d){ const c=markCol(d), o=d.id!=='moma'&&OPEN(d); this.style.fill=c; this.style.stroke=''; this.style.strokeWidth=''; });
+  nodeSel.select('circle.hit').attr('r',d=>Math.max(rad(d)*s+3,12));
+  const lbl=nodeSel.select('text.lbl').attr('font-size',d=>FS(d));
+  if(!LW){ LW=new Map(); lbl.each(function(d){ LW.set(d.id,this.getComputedTextLength()/(+this.getAttribute('font-size'))); }); }
+  const vis=d=>{ try{ return visible(d); }catch(e){ return true; } };
+  const W=svg.node().clientWidth, H=svg.node().clientHeight, placed=[], dots=[], g=4, live=N.filter(vis);
+  { const m=document.getElementById('mast'), sr=svg.node().getBoundingClientRect(), mr=m.getBoundingClientRect(); if(mr.width&&getComputedStyle(m).display!=='none') placed.push([mr.left-sr.left,mr.top-sr.top,mr.right-sr.left+8,mr.bottom-sr.top+8]); }   // no map name runs into the title column
+  live.forEach(d=>{ const x=SX(d.x), y=SY(d.y), r=rad(d)*s; d.__sx=x; d.__sy=y; d.__r=r; dots.push([x-r,y-r,x+r,y+r,d.id]); });
+  const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  // with a name clicked, only it and the names it is tied to carry labels; the rest stay as faded dots
+  live.filter(d=>{ d.__lab=null; if(NEAR) return NEAR.has(d.id); return d.id==='moma'||d.tier>=3||T.k>BASEK*1.7; }).sort((a,b)=>(a.id==='moma'?-1:b.id==='moma'?1:b.tier-a.tier)).forEach(d=>{
+    const x=d.__sx, y=d.__sy, r=d.__r+g, h=FS(d)*1.35, w=LW.get(d.id)*FS(d);
+    const c=Math.cos(Math.atan2(d.y,d.x*AR)), out=c<0?-1:1, cand=[];
+    const hor=(side,dy)=>cand.push({k:'h',side,dy,box:side>0?[x+r,y+dy-h/2,x+r+w,y+dy+h/2]:[x-r-w,y+dy-h/2,x-r,y+dy+h/2]});
+    const mid=up=>cand.push({k:'m',up,box:up?[x-w/2,y-r-h,x+w/2,y-r]:[x-w/2,y+r,x+w/2,y+r+h]});
+    if(d.id==='moma'){ mid(true); mid(false); hor(1,0); hor(-1,0); hor(1,-h); hor(-1,-h); hor(1,h); hor(-1,h); }
+    else if(Math.abs(c)<.3){ mid(d.y<0); hor(out,0); hor(-out,0); mid(d.y>=0); hor(out,-h); hor(-out,-h); hor(out,h); hor(-out,h); }
+    else { hor(out,0); hor(out,-h*.9); hor(out,h*.9); mid(d.y<0); mid(d.y>=0); hor(-out,0); hor(out,-h*1.8); hor(out,h*1.8); hor(-out,-h*.9); hor(-out,h*.9); }
+    let best=cand[0], bs=Infinity;
+    for(const p of cand){ const b=p.box; let sc=Math.max(0,-b[0])*h+Math.max(0,b[2]-W)*h+Math.max(0,-b[1])*w+Math.max(0,b[3]-H)*w;
+      for(const q of placed){ if(sc>=bs) break; sc+=ov(b,q); }
+      for(const q of dots){ if(sc>=bs) break; if(q[4]!==d.id) sc+=ov(b,q)*1.5; }
+      if(sc<bs){ bs=sc; best=p; if(sc===0) break; } }
+    if(bs>0&&!NEAR&&d.id!=="moma"&&d.tier<4) return; placed.push(best.box); d.__lab=best;   // no free spot: the label waits for a zoom or a tap, the dot stays
+  });
+  lbl.each(function(d){ const el=d3.select(this), p=d.__lab; el.attr('display',p?null:'none'); if(!p) return; const r=d.__r+g, h=FS(d)*1.35;
+    el.attr('dominant-baseline','central');
+    if(p.k==='h') el.attr('transform',null).attr('x',p.side*r).attr('y',p.dy+.5).attr('text-anchor',p.side>0?'start':'end');
+    else if(p.k==='m') el.attr('transform',null).attr('x',0).attr('y',p.up?-r-h/2:r+h/2).attr('text-anchor','middle');
+    else el.attr('x',0).attr('y',0).attr('text-anchor',p.up?'end':'start').attr('transform',`rotate(90) translate(${p.up?-r:r},0)`);
+  });
+}
+let BASEK=1, LW=null, NEAR=null;
+const zoom=d3.zoom().scaleExtent([.2,12]).on('zoom',e=>{ T=e.transform; draw(); });
+svg.call(zoom).on('dblclick.zoom',null);
+// fit: leave the left column to the title, the top right to the filters, then stretch x to fill
+N.forEach(d=>{ d.x0=d.x; d.y0=d.y; });   // the layout before any nudging; every fit starts again from it
+// Declutter: at the scale the map will be shown, give every name a box (its dot plus its label on the outward side) and
+// push apart the boxes that overlap, mostly up and down, so each name has clear room before the labels are placed.
+function declutter(t,w,h,top,left){
+  const live=N.filter(d=>visible(d)), P=live.map(d=>({d,x:t.x+d.x*t.k*AR,y:t.y+d.y*t.k}));
+  P.forEach(p=>{ const d=p.d, r=rad(d)*SZ+4, fs=FS(d), hh=fs*1.35, lw=(w<700&&d.tier<3)?0:(LW?LW.get(d.id)*fs:d.label.length*7), out=Math.cos(Math.atan2(d.y,d.x*AR))<0?-1:1;
+    p.l=out<0?lw+r:r; p.rt=out<0?r:lw+r; p.u=Math.max(r,hh/2)+2; if(d.id==='moma'){ p.l=p.rt=90; p.u=hh; } });
+  for(let it=0;it<120;it++){ let moved=0;
+    for(let i=0;i<P.length;i++) for(let j=i+1;j<P.length;j++){ const a=P[i], b=P[j];
+      const ox=Math.min(a.x+a.rt,b.x+b.rt)-Math.max(a.x-a.l,b.x-b.l), oy=Math.min(a.y+a.u,b.y+b.u)-Math.max(a.y-a.u,b.y-b.u);
+      if(ox<=0||oy<=0) continue;
+      const fa=a.d.id==='moma'?0:1, fb=b.d.id==='moma'?0:1, s=fa+fb; if(!s) continue;
+      if(oy<ox*1.5){ const dir=(b.y>=a.y?1:-1), m=oy/s*.6; a.y-=dir*m*fa; b.y+=dir*m*fb; }
+      else { const dir=(b.x>=a.x?1:-1), m=ox/s*.6; a.x-=dir*m*fa; b.x+=dir*m*fb; }
+      moved++; }
+    P.forEach(p=>{ p.y=Math.max(top+p.u,Math.min(h-30-p.u,p.y)); p.x=Math.max(left+p.l,Math.min(w-8-p.rt,p.x)); });
+    if(!moved) break; }
+  P.forEach(p=>{ if(p.d.id==='moma') return; p.d.x=(p.x-t.x)/(t.k*AR); p.d.y=(p.y-t.y)/t.k; });
+}
+function fit(animate){
+  const w=svg.node().clientWidth,h=svg.node().clientHeight; if(!w||!h) return;
+  if(!animate) N.forEach(d=>{ d.x=d.x0; d.y=d.y0; });
+  const vis=N.filter(d=>visible(d)), xs=vis.map(d=>d.x), ys=vis.map(d=>d.y);
+  const narrow=w<700, short=h<520, mast=narrow?0:document.getElementById('mast').offsetWidth, padX=narrow?24:Math.min(150,Math.max(36,(w-mast)*.09)), padT=narrow?document.getElementById('mast').offsetHeight+34:(short?24:40), padB=short?24:50; document.getElementById('mast').classList.toggle('short',short&&!narrow);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const aw=w-mast-2*padX, ah=h-padT-padB, ky=ah/Math.max(1,y1-y0), kx=aw/Math.max(1,x1-x0);
+  const ar=narrow?1:Math.max(.8,Math.min(1.9,kx/ky)), k=Math.min(ky,kx/ar);
+  AR=ar; BASEK=k; SZ=Math.max(.6,Math.min(1,Math.min(aw,ah)/650));
+  const t=d3.zoomIdentity.translate(mast+padX+aw/2-(x0+x1)/2*k*ar, padT+ah/2-(y0+y1)/2*k).scale(k);
+  if(!animate){ if(!LW) draw(); declutter(t,w,h,padT-20,mast+8); }
+  (animate?svg.transition().duration(700):svg).call(zoom.transform,t);
+}
+function relayout(){ fit(); }
+new ResizeObserver(()=>fit()).observe(svg.node());
+document.getElementById('zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.3);
+document.getElementById('zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.3);
+document.getElementById('zfit').onclick=()=>{ select(null); fit(true); };
+
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function host(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
+// ---------- top bars ----------
+const b1=document.getElementById('b1'), b2=document.getElementById('b2'), d1=document.getElementById('d1'), d2=document.getElementById('d2');
+function drops(w){ d1.hidden=(w!==1); d2.hidden=(w!==2); b1.textContent='About'; b2.textContent='Views '+(w===2?'↑':'↓'); b1.setAttribute('aria-expanded',String(w===1)); b2.setAttribute('aria-expanded',String(w===2)); }
+b1.onclick=()=>drops(d1.hidden?1:0); b2.onclick=()=>drops(d2.hidden?2:0); drops(0);
+// ---------- category pills (filters) ----------
+// As on the atlas: nothing pressed shows everything; a pressed filter shows only its own group (more than one can be pressed).
+const on={gov:false,pharma:false,right:false,hist:false,epstein:false,protest:false,other:false};
+function visible(n){ if(n.id==='moma') return true; const any=Object.values(on).some(Boolean); return !any||n.cats.some(c=>on[c]); }
+function applyFilter(){ nodeSel.style('display',d=>visible(d)?null:'none'); linkSel.style('display',d=>visible(d.source)&&visible(d.target)?null:'none'); fit(); }
+const catsEl=document.getElementById('cats');
+const WORDS={gov:['government tie','government ties'],pharma:['pharma and med-tech tie','pharma and med-tech ties'],right:['right-wing donor','right-wing donors'],hist:['Cold War tie','Cold War ties'],epstein:['Epstein tie','Epstein ties'],protest:['protest','protests'],other:['other institution','other institutions']};
+const keySvg=c=>{ const col=ATLAS[c][document.documentElement.getAttribute('data-theme')==='dark'?0:1], o=false;
+  return `<svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="${shapePath(SHAPE[c],({circle:6,square:6.74,diamond:4.8,tri:5.6,down:5.6})[SHAPE[c]])}" style="fill:var(--ink);stroke:none"/></svg>`; };
+function renderCats(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark', any=Object.values(on).some(Boolean);
+  const cnt=c=>N.filter(d=>d.id!=='moma'&&primary(d)===c).length;
+  const order=['right','epstein','gov','pharma','protest','hist','other'].sort((a,b)=>cnt(a)-cnt(b));
+  catsEl.classList.toggle('some',any);
+  catsEl.innerHTML='<li class="hd" aria-hidden="true"><span></span><span></span><i>showing</i></li>'+order.map((c,i)=>{ const n=cnt(c), col=ATLAS[c][dark?0:1];
+    const tx='var(--ink)';
+    return `<li><button type="button" data-cat="${c}" aria-pressed="${on[c]}" style="--tx:${tx}">${keySvg(c)}<span class="n">${n}</span><span class="w">${WORDS[c][n===1?0:1]}</span></button></li>`; }).join('');
+  catsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{ on[b.dataset.cat]=!on[b.dataset.cat]; applyFilter(); renderCats(); });
+}
+renderCats();
+// ---------- info sheet ----------
+const info=document.getElementById('info'), sheet=document.getElementById('sheet'), tab=document.getElementById('tab'); let selected=null;
+function setOpen(o){ sheet.classList.toggle('closed',!o); if(!o){ sheet.classList.remove('sized'); sheet.style.height=''; }
+  tab.textContent='Info '+(o?'×':'+'); tab.setAttribute('aria-expanded',String(o)); }
+// Drag the tab up or down to size the sheet (mouse or finger); a tap without moving still opens and closes it.
+// Dragging it down to the tab alone closes it; dragging a closed sheet up opens it.
+// The sheet drags by its whole top row (the grip, the Info button, the space between; not the zoom buttons), with a
+{ let drag=null; const row=tab.parentNode;
+  row.addEventListener('pointerdown',e=>{ if(e.target.closest('#zoom')) return; drag={y:e.clientY,moved:false,onTab:!!e.target.closest('#tab'),h:sheet.offsetHeight}; row.setPointerCapture(e.pointerId); row.classList.add('dragging'); });
+  row.addEventListener('pointermove',e=>{ if(!drag) return; if(!drag.moved&&Math.abs(e.clientY-drag.y)<5) return; drag.moved=true;
+    const stage=document.getElementById('stage').getBoundingClientRect(), th=row.offsetHeight;
+    const hgt=Math.max(th,Math.min(stage.height*.88,drag.h+(drag.y-e.clientY)));
+    if(hgt<=th+24){ setOpen(false); return; }
+    if(sheet.classList.contains('closed')) setOpen(true);
+    sheet.classList.add('sized'); sheet.style.height=hgt+'px'; });
+  const end=()=>{ if(drag&&!drag.moved&&drag.onTab) setOpen(sheet.classList.contains('closed')); drag=null; row.classList.remove('dragging'); };
+  row.addEventListener('pointerup',end); row.addEventListener('pointercancel',()=>{ drag=null; row.classList.remove('dragging'); });
+  tab.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setOpen(sheet.classList.contains('closed')); } }); }
+const row=(k,v)=>`<div class="row"><div>${k}</div><div>${v}</div></div>`;
+const full=v=>`<div class="row full"><div>${v}</div></div>`;
+function intro(){
+  info.innerHTML=full('<span>Click a dot on the map to see who they are, what they gave and who they are tied to.</span>')
+   +row('NYC capital money','$65M, 1998–2001')+row('Largest federal grant on record','$10M (SVOG, 2021)')+row('Tax-exempt bonds outstanding','$167.7M, June 2024')
+   +row('Wartime government contracts','38 contracts, $1.59M, 1940s')+row('Pfizer 2020 federal vaccine order','$1.95B');
+}
+function select(n){
+  selected=n;
+  if(!n){ NEAR=null; draw(); nodeSel.attr('opacity',1); linkSel.classed('hot',false).attr('opacity',1).style('stroke',null); intro(); return; }
+  const near=new Set([n.id]); links.forEach(l=>{ if(l.source.id===n.id) near.add(l.target.id); if(l.target.id===n.id) near.add(l.source.id); });
+  NEAR=near; draw();
+  nodeSel.attr('opacity',d=>near.has(d.id)?1:.22);
+  // the clicked name's lines take the colour of the name at their other end (MoMA's own lines take the clicked name's)
+  const mine=l=>l.source.id===n.id||l.target.id===n.id, other=l=>l.source.id===n.id?l.target:l.source;
+  linkSel.classed('hot',mine).attr('opacity',l=>mine(l)?1:.25);
+  linkSel.filter('.hot').raise();
+  const cats=n.cats.map(c=>CAT[c].label).join(' · ');
+  const my=links.filter(l=>l.source.id===n.id||l.target.id===n.id);
+  const conns=my.map(l=>{ const o=l.source.id===n.id?l.target:l.source; return `<span class="e"><button class="pill sm" data-go="${o.id}">${esc(o.label)}</button> ${esc(l.label)}</span>`; }).join('');
+  const src=(n.src||[]).map(u=>`<a class="pill sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('');
+  info.innerHTML=full('<span class="ttl">'+esc(n.label)+'</span>')
+    +(cats?row('Category',cats):'')+(n.role?row('Role',esc(n.role)):'')+(n.money?row('Money',esc(n.money)):'')+row('Ties',String(my.length))
+    +(n.note?row('Note',esc(n.note)):'')+row('Connections',conns)+(src?row('Sources',src):'');
+  info.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(byId[b.dataset.go]));
+  info.scrollTop=0; setOpen(true);
+}
+
+// ---------- directories ----------
+const TYPES=['Hedge fund','Private equity','Asset manager','Family office / VC','Real estate'];
+const typeOn=Object.fromEntries(TYPES.map(t=>[t,true]));
+const typesEl=document.getElementById('types');
+function renderTypes(){
+  typesEl.innerHTML=TYPES.map(t=>`<button class="pill sm${typeOn[t]?' on':''}" data-t="${esc(t)}">${esc(t)} ${FIRMS.filter(f=>f.type===t).length} ${typeOn[t]?'×':'+'}</button>`).join('');
+  typesEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{ typeOn[b.dataset.t]=!typeOn[b.dataset.t]; renderTypes(); renderDir(); });
+}
+function rowGo(tr){ const go=()=>{ showView('map'); select(byId[tr.dataset.node]); }; tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'){ go(); } }; }
+function renderDir(){
+  const tb=document.querySelector('#dirtable tbody');
+  tb.innerHTML=FIRMS.filter(f=>typeOn[f.type]).map(f=>`<tr ${f.node?`data-node="${f.node}" tabindex="0"`:''}><td><b>${esc(f.firm)}</b></td><td>${esc(f.type)}</td><td>${esc(f.aum||'')}${f.asof?` <small>${esc(f.asof)}</small>`:''}</td><td>${[f.who,f.role].filter(Boolean).map(esc).join('<br>')||''}</td><td>${esc(f.member||'')}</td><td>${f.flags.map(c=>`<span class="dot" style="background:${CAT[c].grad}"></span>${CAT[c].label}`).join('<br>')||''}</td></tr>`).join('');
+  tb.querySelectorAll('tr[data-node]').forEach(rowGo);
+}
+function renderCia(){
+  document.querySelector('#ciatable tbody').innerHTML=CIA.map(r=>`<tr ${r.node?`data-node="${r.node}" tabindex="0"`:''}><td><b>${esc(r.name)}</b></td><td>${esc(r.kind)}</td><td>${esc(r.moma)}</td><td>${esc(r.gov)}</td><td>${esc(r.tie)}</td><td><a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(host(r.src))}</a></td></tr>`).join('');
+  document.querySelector('#debate tbody').innerHTML=DEBATE.map(r=>`<tr><td><b>${esc(r.who)}</b></td><td>${esc(r.work)}</td><td>${esc(r.claim)}</td></tr>`).join('');
+  document.querySelectorAll('#ciatable tr[data-node]').forEach(rowGo);
+}
+renderTypes(); renderDir(); renderCia();
+// ---------- views ----------
+const VIEWS=[['map','Map'],['dir','Investment firms'],['cia','Cold War & CIA']];
+let current='map';
+function showView(v){
+  current=v;
+  document.getElementById('stage').hidden=(v!=='map'); document.getElementById('dir').hidden=(v!=='dir'); document.getElementById('cia').hidden=(v!=='cia');
+  const vp=document.getElementById('viewpills');
+  vp.innerHTML=VIEWS.map(([k,l])=>`<button class="pill${k===v?' on':''}" data-view="${k}">${esc(l)}${k===v?' ×':''}</button>`).join('');
+  vp.querySelectorAll('button').forEach(b=>b.onclick=()=>{ showView(b.dataset.view); drops(0); });
+  if(v==='map') setTimeout(relayout,30);
+  try{ localStorage.setItem('moma-view',v); }catch(e){}
+}
+showView('map');
+try{ const v=localStorage.getItem('moma-view'); if(v==='dir'||v==='cia') showView(v); }catch(e){}
+// ---- interactions ----
+const REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// marks rise in from the centre outward when the page opens
+{ const far=Math.max(...N.map(d=>Math.hypot(d.x,d.y)))||1; nodeSel.style('--d',d=>(Math.hypot(d.x,d.y)/far*.9).toFixed(2)+'s');
+  svg.classed('intro',true); setTimeout(()=>svg.classed('intro',false),2000); }
+// the haze drifts a little toward the pointer
+svg.on('pointermove.haze',e=>{ if(REDUCE) return; const r=svg.node().getBoundingClientRect(), dx=(e.clientX-r.left-r.width/2)*.05, dy=(e.clientY-r.top-r.height/2)*.05; hazeWrap.style('transform',`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`); })
+   .on('pointerleave.haze',()=>hazeWrap.style('transform',null));
+// hover: preview the mark's lines, and show its name if it had no room
+nodeSel.on('mouseenter',function(e,d){ if(selected) return; linkSel.classed('pre',l=>l.source.id===d.id||l.target.id===d.id).filter('.pre').raise();
+    const t=d3.select(this).select('text.lbl'); if(t.attr('display')==='none'){ t.attr('display',null).attr('transform',null).attr('x',d.__r+6).attr('y',.5).attr('text-anchor','start'); this.__peek=true; }
+    d3.select(this).raise(); })
+  .on('mouseleave',function(e,d){ linkSel.classed('pre',false); if(this.__peek){ this.__peek=false; if(!selected) d3.select(this).select('text.lbl').attr('display','none'); } });
+// click: the lines draw out from the clicked mark
+function drawOut(n){ if(REDUCE) return; let i=0;
+  linkSel.filter('.hot').each(function(l){ const x1=+this.getAttribute('x1'), y1=+this.getAttribute('y1'), x2=+this.getAttribute('x2'), y2=+this.getAttribute('y2'), len=Math.hypot(x2-x1,y2-y1);
+    const from=l.source.id===n.id?len:-len;
+    this.animate([{strokeDasharray:`${len} ${len}`,strokeDashoffset:from},{strokeDasharray:`${len} ${len}`,strokeDashoffset:0}],{duration:560,easing:'cubic-bezier(.2,.7,.2,1)',delay:(i++)*22}); }); }
+nodeSel.on('click',(e,d)=>{ e.stopPropagation(); const same=selected&&selected.id===d.id; select(same?null:d); if(!same) drawOut(d); }).on('keydown',(e,d)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(d); } });
+svg.on('click',()=>select(null));
+// Light and dark, as on the atlas: one switch in the head bar, remembered in "atlas-theme", following the system until
+// it is set. The button names the mode it switches to.
+const themeBtn=document.getElementById('themeBtn');
+function syncTheme(){ const dark=document.documentElement.getAttribute('data-theme')==='dark'; themeBtn.textContent=dark?'Light':'Dark'; themeBtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode'); }
+themeBtn.onclick=()=>{ const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',next); try{ localStorage.setItem('atlas-theme',next); }catch(e){} syncTheme(); renderCats(); draw(); if(selected) select(selected); };
+syncTheme();
+setOpen(false); intro();
+</script>
+</body>
+</html>
