@@ -77,6 +77,19 @@ test('every researched entry is in the layer with a kind and its page', () => {
   }
 });
 
+// The map's measures show a funder's lobbying or political giving only at a space a link ties it to (assets/influence-mode.js,
+// tiesFor). Every link, from a review verdict or a researched entry, names a known measure, says what happened in a sentence
+// with its own source, and for lobbying of another government names that government.
+test('every measure link has a known measure, a sentence and a source', () => {
+  const measures = new Set(['us', 'eu', 'politics', 'other']);
+  for (const f of layer.funders) for (const t of f.ties) for (const l of t.links || []) {
+    assert.ok(measures.has(l.measure), `${f.name} at ${t.space_name}: measure ${l.measure}`);
+    assert.ok(l.text && l.text.length > 20 && !/—/.test(l.text), `${f.name} at ${t.space_name}: a sentence with no em dash`);
+    assert.ok(/^https?:\/\//.test(l.source), `${f.name} at ${t.space_name}: a source`);
+    if (l.measure === 'other') assert.ok(l.gov, `${f.name} at ${t.space_name}: the government lobbied`);
+  }
+});
+
 // The sender's side (data/influence_senders.json): every fact is a short sentence with a known kind, a date and its own
 // source, and every key is a funder the layer has, so a misspelt key cannot silently drop a funder's facts.
 test('every sender fact has a known kind, a date and a source', () => {

@@ -35,7 +35,7 @@
   function load() {
     if (DATA) return Promise.resolve(DATA);
     if (loading) return loading;
-    loading = fetch('assets/influence.json?v=36', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    loading = fetch('assets/influence.json?v=37', { cache: 'no-cache' }).then(r => r.json()).then(d => {
       DATA = d;
       d.funders.forEach(f => {
         BY_FUNDER.set(f.key, f);
@@ -688,10 +688,11 @@
         const boxAt = ([dx, dy]) => ({ x: x + dx - 2, y: y + dy - 9, w: w + 4, h: 18 });
         const spot = spots.find(sp => { const b = boxAt(sp); return !off(b) && !hits(b, names) && !hits(b, spaceDots); }); if (!spot) return;
         const box = boxAt(spot); names.push(box);
-        // The name is a link, as it is in the chat: pointed at it turns the link colour, clicked it opens the space.
+        // The name is a link, as it is in the chat, and is set in the link blue (user, 6 Dec 2026: "Make the highlighted
+        // museums blue color font"); pointed at it goes a deeper blue, clicked it opens the space.
         SPACE_HITS.push({ id, box });
         ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(label, x + spot[0], y + spot[1]);
-        ctx.fillStyle = hoverSpace === id ? (isDark() ? '#8bbdf5' : '#1f5fbf') : ink; ctx.fillText(label, x + spot[0], y + spot[1]);
+        ctx.fillStyle = hoverSpace === id ? (isDark() ? '#b9d8fa' : '#143f80') : (isDark() ? '#8bbdf5' : '#1f5fbf'); ctx.fillText(label, x + spot[0], y + spot[1]);
       });
       spaceDots.forEach(b => placed.push(b));
     }

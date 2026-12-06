@@ -719,6 +719,9 @@ def build_layer(cands):
                     'summary': e['summary'], 'quote': e['summary'], 'field': 'research', 'date': e.get('date', ''),
                     'sources': [e['source']], 'check': 'source', 'checked_source': e['source'], 'checked_missing': None,
                     'found': True,
+                    # A researched entry can tie a money measure to the space too (user, 6 Dec 2026: "Add more information
+                    # that influence map filters reflect"): the same [{measure, text, source, gov?}] as a review verdict's.
+                    **({'links': e['links']} if e.get('links') else {}),
                 })
     for f in funders.values():
         f['ties'].sort(key=lambda t: (t['space_name'], t['date']))
