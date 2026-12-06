@@ -1,0 +1,946 @@
+{
+ "key": "ford",
+ "name": "Ford Foundation and Ford Motor",
+ "kind": "family",
+ "hq": {
+  "n": "Ford Foundation",
+  "c": "New York",
+  "co": "United States",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "a": "320 East 43rd Street"
+ },
+ "ties": [
+  {
+   "cid": "76ae57f365",
+   "space": "african-artists-foundation-lagos",
+   "space_name": "African Artists' Foundation",
+   "city": "Lagos",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation's logo is on AAF's list of sponsors and partners.",
+   "quote": "AAF's undated \"Sponsors and Partners\" logos include the Ford Foundation, Open Society Foundations, Mondriaan Fonds, Outset, Goethe-Institut, Alliance Française, the Spanish Embassy, Canon, National Geographic, Vontobel, Nigerian Breweries and Deutsche Bank (stated by the space; only the Goethe-Institut logo has alt text, the other names are read from image file names).",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://africanartists.org/",
+    "https://africanartists.org/about-aaf/",
+    "https://africanartists.org/collaborators/",
+    "https://en.wikipedia.org/wiki/African_Artists%27_Foundation",
+    "https://www.nbplc.com/nb-plc-and-african-artists-foundation-announce-call-for-entries-for-national-art-competition-2016/",
+    "https://businessday.ng/?p=1036094"
+   ],
+   "check": "source",
+   "checked_source": "https://africanartists.org/collaborators/",
+   "checked_missing": null,
+   "unmatched": true
+  },
+  {
+   "cid": "371970781e",
+   "space": "al-mamal-foundation-jerusalem",
+   "space_name": "Al Ma'mal Foundation for Contemporary Art",
+   "city": "Jerusalem",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation's logo is on Al Ma'mal's list of funders.",
+   "quote": "Their labels read Norwegian Ministry, FfAI, British Council, European Union, Sida, DOEN, Qattan, Ford Foundation, IFA, Italian agency for development, Open Society, Pontifical mission, Prince Claus, République française, Swiss Rep Office, UNDP, AECID Spain, 4Cs, Arts of Carved Stones, Australian Council of Arts, Belgium, Bohen Foundation, Campus France, Consul General de France, Darat Al Funun and Dutch NL, plus one unlabelled logo.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://almamal.org/",
+    "https://jerusalemstory.com/en/blog/al-mamal-foundation-contemporary-art-hub-palestinian-art-and-culture-heart-jerusalem",
+    "https://gulfnews.com/amp/story/world%2Fmena%2Fa-cultural-space-in-the-heart-of-jerusalem-1.1518881",
+    "https://www.e-flux.com/announcements/37667/the-jerusalem-show-the-jerusalem-syndrome",
+    "https://www.opendemocracy.net/en/north-africa-west-asia/conquering-spaces-of-complicit-amnesia-i/"
+   ],
+   "check": "source",
+   "checked_source": "https://almamal.org/",
+   "checked_missing": null
+  },
+  {
+   "cid": "89826113b6",
+   "space": "al-mamal-foundation-jerusalem",
+   "space_name": "Al Ma'mal Foundation for Contemporary Art",
+   "city": "Jerusalem",
+   "kinds": [
+    "programme"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation is among the 15 supporters of the 2009 Jerusalem Show.",
+   "quote": "The 2009 Jerusalem Show, organised by the foundation, lists 15 supporters, among them the Ford Foundation, Prince Claus Fund, British Council, Goethe-Institut Ramallah, AECID, the Palestinian Investment Fund, Darat al Funun and the Sharjah Art Foundation (e-flux announcement, October 2009).",
+   "field": "details.funding",
+   "date": "2009",
+   "sources": [
+    "https://almamal.org/",
+    "https://jerusalemstory.com/en/blog/al-mamal-foundation-contemporary-art-hub-palestinian-art-and-culture-heart-jerusalem",
+    "https://gulfnews.com/amp/story/world%2Fmena%2Fa-cultural-space-in-the-heart-of-jerusalem-1.1518881",
+    "https://www.e-flux.com/announcements/37667/the-jerusalem-show-the-jerusalem-syndrome",
+    "https://www.opendemocracy.net/en/north-africa-west-asia/conquering-spaces-of-complicit-amnesia-i/"
+   ],
+   "check": "source",
+   "checked_source": "https://www.e-flux.com/announcements/37667/the-jerusalem-show-the-jerusalem-syndrome",
+   "checked_missing": null
+  },
+  {
+   "cid": "da77d4d0d6",
+   "space": "beirut-art-center-bac",
+   "space_name": "Beirut Art Center (BAC)",
+   "city": "Beirut",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation was a patron in 2011, 2012, 2013 and 2015 to 2017.",
+   "quote": "Foundations and institutions on the donor roll include the Ford Foundation (patron in 2011, 2012, 2013 and 2015 to 2017), the Boghossian Foundation (supporter in 2015 to 2020 and 2022), the Prince Claus Fund (2020, 2022), Mophradat (2021), Arab Fund for Arts and Culture (benefactor 2020, patron 2021, supporter 2025), the Gerda Henkel Stiftung and J.M.",
+   "field": "details.funding",
+   "date": "2011",
+   "sources": [
+    "https://beirutartcenter.org/donate/",
+    "https://beirutartcenter.org/about/",
+    "https://en.wikipedia.org/wiki/Beirut_Art_Center",
+    "https://en.wikipedia.org/wiki/Sharjah_Art_Foundation",
+    "https://en.wikipedia.org/wiki/Qatar_Foundation",
+    "https://en.wikipedia.org/wiki/Carlos_Ghosn"
+   ],
+   "check": "source",
+   "checked_source": "https://beirutartcenter.org/donate/",
+   "checked_missing": null
+  },
+  {
+   "cid": "24abc17bc6",
+   "space": "blanton-museum-of-art-austin",
+   "space_name": "Blanton Museum of Art",
+   "city": "Austin",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Gave $25,000 to $99,999 in 2025, with the Austin City Art Fund, as part of the Chairman's Circle donor group.",
+   "quote": "Chairman's Circle, $25,000 to $99,999, includes Charles Butt, the Ford Foundation with the Austin City Art Fund, and the Carl and Marilynn Thoma Foundation.",
+   "field": "details.funding",
+   "date": "2025",
+   "sources": [
+    "https://blantonmuseum.b-cdn.net/app/uploads/2026/02/2025-Blanton-Impact-Report-Pages-2.1.26.pdf",
+    "https://en.wikipedia.org/wiki/Blanton_Museum_of_Art",
+    "https://en.wikipedia.org/wiki/Eddy_Scurlock",
+    "https://en.wikipedia.org/wiki/Jack_S._Blanton",
+    "https://elc-blog.global.utexas.edu/2026/04/01/museums-to-explore-at-ut-austin/"
+   ],
+   "check": "source",
+   "checked_source": "https://blantonmuseum.b-cdn.net/app/uploads/2026/02/2025-Blanton-Impact-Report-Pages-2.1.26.pdf",
+   "checked_missing": null
+  },
+  {
+   "cid": "2479fa4c65",
+   "space": "britto-arts-trust-dhaka",
+   "space_name": "Britto Arts Trust",
+   "city": "Dhaka",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation is among the partners named on its website.",
+   "quote": "Partners named on its website: Triangle Network, the South Asian Network for Art (Khoj, VASL, Theertha), Bengal Foundation, Gervasuti Foundation, British Council, Gasworks, Ford Foundation and Prince Claus Fund.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://brittoartstrust.com/",
+    "https://brittoartstrust.com/about-britto/",
+    "https://www.on-curating.org/issue-54-reader/britto-arts-trust-tayeba-begum-lipi-and-mahbubur-rahman.html",
+    "https://www.showcase.com.bd/britto-arts-trust-to-represent-bangladesh-in-documenta-fifteen/",
+    "https://www.tate.org.uk/visit/tate-modern/display/performer-and-participant/britto-arts-trust",
+    "https://badatsports.com/?p=52016"
+   ],
+   "check": "source",
+   "checked_source": "https://brittoartstrust.com/about-britto/",
+   "checked_missing": null
+  },
+  {
+   "cid": "84ab186a1c",
+   "space": "bronx-museum-of-the-arts-bronx",
+   "space_name": "Bronx Museum of the Arts",
+   "city": "Bronx",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation is listed among the corporate and foundation supporters.",
+   "quote": "Corporate and foundation supporters, listed without years or amounts, include Bank of America, Con Edison, Bloomberg Philanthropies, Deutsche Bank Americas Foundation, the Andy Warhol Foundation for the Visual Arts, Ford Foundation, Henry Luce Foundation and Rockefeller Brothers Fund.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://bronxmuseum.org/make-a-donation/support/our-supporters/",
+    "https://www.bronxmuseum.org/about",
+    "https://bronxmuseum.org/visit/",
+    "https://en.wikipedia.org/wiki/Bronx_Museum_of_the_Arts",
+    "https://projects.propublica.org/nonprofits/organizations/132709368",
+    "https://imls.gov/grants/awarded/ma-252078-oms-22"
+   ],
+   "check": "source",
+   "checked_source": "https://bronxmuseum.org/make-a-donation/support/our-supporters/",
+   "checked_missing": null
+  },
+  {
+   "cid": "25130ab375",
+   "space": "bam-new-york",
+   "space_name": "Brooklyn Academy of Music (BAM)",
+   "city": "New York",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation has given $5.4 million, by IRS grant data compiled by Impala.",
+   "quote": "Impala, which compiles IRS grant data, lists the BAM Endowment Trust, the Howard Gilman Foundation ($13.3 million in total, 5% of funding), the Ford Foundation ($5.4 million), the Shubert Foundation and the Lawton W.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://www.bam.org/about",
+    "https://en.wikipedia.org/wiki/Brooklyn_Academy_of_Music",
+    "https://projects.propublica.org/nonprofits/organizations/112201344",
+    "https://impala.digital/public/profiles/11-2201344",
+    "https://www.broadwayworld.com/article/Brooklyn-Academy-of-Music-Lays-Off-13-Percent-of-Its-Staff-Reduces-Programming-20230626",
+    "https://mondoweiss.net/2025/02/brooklyn-academy-of-music-drop-batsheva-dance-company-cultural-ambassadors-for-genocide/"
+   ],
+   "check": "source",
+   "checked_source": "https://impala.digital/public/profiles/11-2201344",
+   "checked_missing": null
+  },
+  {
+   "cid": "d753fd9ac5",
+   "space": "chisenhale-gallery",
+   "space_name": "Chisenhale Gallery",
+   "city": "London",
+   "kinds": [
+    "programme"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "£40,430 in the year to March 2024, restricted to social practice with children and young people.",
+   "quote": "Other 2023-24 grants: Asymmetry Art Foundation £74,980, Deborah Roberts £56,059, Ford Foundation £40,430, Teiger Foundation £31,656, Lotus L.",
+   "field": "details.funding",
+   "date": "2024",
+   "sources": [
+    "https://chisenhale.org.uk",
+    "https://en.wikipedia.org/wiki/Chisenhale_Gallery",
+    "https://opencharities.uk/ew/1026175",
+    "https://opencharities.uk/ew/1026175/files/2024-03-31-accounts.md",
+    "https://opencharities.uk/ew/1026175/files/2025-03-31-accounts.md",
+    "https://spectator.com/article/chisenhale-gallery-s-conceptual-critique-of-neoliberalism-is-being-funded-by-high-finance/"
+   ],
+   "check": "source",
+   "checked_source": "https://opencharities.uk/ew/1026175/files/2024-03-31-accounts.md",
+   "checked_missing": null
+  },
+  {
+   "cid": "b8bc19c18c",
+   "space": "el-museo-del-barrio-new-york",
+   "space_name": "El Museo del Barrio",
+   "city": "New York",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "A $4 million grant over four years, announced on 22 October 2020, from its America's Cultural Treasures initiative.",
+   "quote": "Ford Foundation: a $4 million grant paid over four years, announced on 22 October 2020 as part of the $156 million America's Cultural Treasures initiative.",
+   "field": "details.funding",
+   "date": "2020-10",
+   "sources": [
+    "https://en.wikipedia.org/wiki/El_Museo_del_Barrio",
+    "https://www.artealdia.com/News/EL-MUSEO-DEL-BARRIO-RECEIVES-4-MILLION-AMERICA-S-CULTURAL-TREASURES-INITIATIVE-GRANT-FROM-THE-FORD-FOUNDATION-AND-PARTNERS",
+    "https://www.theartnewspaper.com/2021/06/16/over-60-arts-and-culture-groups-receive-funding-from-mackenzie-scott-who-is-giving-away-dollar274bn-of-her-amazon-fortune",
+    "https://www.latinorebels.com/2019/06/13/barrioanniversary/",
+    "https://hyperallergic.com/500266/el-museo-mission/",
+    "https://hyperallergic.com/852278/el-museo-del-barrio-accused-of-removing-work-with-palestinian-flag/"
+   ],
+   "check": "source",
+   "checked_source": "https://www.artealdia.com/News/EL-MUSEO-DEL-BARRIO-RECEIVES-4-MILLION-AMERICA-S-CULTURAL-TREASURES-INITIATIVE-GRANT-FROM-THE-FORD-FOUNDATION-AND-PARTNERS",
+   "checked_missing": null
+  },
+  {
+   "cid": "a7bb0da110",
+   "space": "eyebeam-new-york",
+   "space_name": "Eyebeam",
+   "city": "New York",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation is among Eyebeam's institutional supporters.",
+   "quote": "Eyebeam's support page names its institutional supporters: Atlantic Foundation, Ford Foundation, Jerome Foundation, Arison Arts Foundation, the National Endowment for the Arts, the New York State Council on the Arts, and the New York City Department of Cultural Affairs in partnership with the City Council.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://eyebeam.org/support/",
+    "https://eyebeam.org/about/",
+    "https://projects.propublica.org/nonprofits/organizations/133952075",
+    "https://www.theartnewspaper.com/2025/02/13/eyebeam-employees-artists-pro-palestine-statement",
+    "https://hyperallergic.com/eyebeam-new-bushwick-home-at-20",
+    "https://en.wikipedia.org/wiki/Eyebeam_(organization)"
+   ],
+   "check": "record",
+   "checked_source": null,
+   "checked_missing": null
+  },
+  {
+   "cid": "abbf9fa707",
+   "space": "fokal-port-au-prince",
+   "space_name": "FOKAL",
+   "city": "Port-au-Prince",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "FOKAL names it as a key financial partner in 2024.",
+   "quote": "It names WKKF, Ford and Citi-CAF as the philanthropic donors FOKAL will strengthen relationships with, and credits key financial partnerships in 2024 with WKKF, Citifoundations, the Ford Foundation, the European Union and the Agence Française de Développement.",
+   "field": "details.funding",
+   "date": "2024",
+   "sources": [
+    "https://fokal.org/wp-content/uploads/2026/01/Annual-report-2024_web.pdf",
+    "https://fokal.org/index.php/wp-json/wp/v2/pages/16233",
+    "https://fokal.org",
+    "https://fokal.org/?p=18089",
+    "https://www.cbsnews.com/amp/news/massimadi-lgbt-festival-canceled-in-haiti-amid-threats-to-organizers"
+   ],
+   "check": "source",
+   "checked_source": "https://fokal.org/index.php/wp-json/wp/v2/pages/16233",
+   "checked_missing": null
+  },
+  {
+   "cid": "0b68e74288",
+   "space": "iaia-museum-of-contemporary-native-arts-santa-fe",
+   "space_name": "IAIA Museum of Contemporary Native Arts",
+   "city": "Santa Fe",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "One of 20 recipients in 2020 of America's Cultural Treasures funding, an initiative led by the Ford Foundation.",
+   "quote": "In 2020 the museum was one of 20 recipients of America's Cultural Treasures funding, an initiative led by the Ford Foundation (Wikipedia).",
+   "field": "details.funding",
+   "date": "2020",
+   "sources": [
+    "https://hyperallergic.com/congress-funds-institute-for-american-indian-arts/",
+    "https://projects.propublica.org/nonprofits/api/v2/organizations/850365964.json",
+    "https://en.wikipedia.org/wiki/IAIA_Museum_of_Contemporary_Native_Arts",
+    "https://en.wikipedia.org/wiki/Institute_of_American_Indian_Arts",
+    "https://ictnews.org/news/new-mexico-officials-universities-decry-federal-effort-to-cut-funds-for-colleges-serving-minority-students/"
+   ],
+   "check": "source-partly",
+   "checked_source": "https://en.wikipedia.org/wiki/IAIA_Museum_of_Contemporary_Native_Arts",
+   "checked_missing": "a source beyond Wikipedia"
+  },
+  {
+   "cid": "d3c8f81283",
+   "space": "institute-of-contemporary-art-boston",
+   "space_name": "Institute of Contemporary Art, Boston",
+   "city": "Boston",
+   "kinds": [
+    "programme"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The ICA lists it as a supporter of Leadership in Arts Museums, with the Mellon Foundation, Pilot House Philanthropy and the Alice L. Walton Foundation.",
+   "quote": "Leadership in Arts Museums, a programme supported by Ford Foundation, Mellon Foundation, Pilot House Philanthropy and Alice L.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://www.icaboston.org/visit/",
+    "https://www.icaboston.org/about/",
+    "https://www.icaboston.org/about/history/",
+    "https://www.icaboston.org/collection/",
+    "https://www.icaboston.org/support/",
+    "https://www.icaboston.org/join-give/foundations-government-support/"
+   ],
+   "check": "source",
+   "checked_source": "https://www.icaboston.org/join-give/foundations-government-support/",
+   "checked_missing": null
+  },
+  {
+   "cid": "28afd4b575",
+   "space": "john-f-kennedy-center-for-the-performing-arts",
+   "space_name": "John F. Kennedy Center for the Performing Arts",
+   "city": "Washington",
+   "kinds": [
+    "building"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Gave $5 million towards the original construction.",
+   "quote": "Original construction donors included the Ford Foundation ($5 million) and the Kennedy family (about $500,000); David Rubenstein gave $50 million toward the REACH expansion (Wikipedia).",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://www.kennedy-center.org/",
+    "https://en.wikipedia.org/wiki/John_F._Kennedy_Center_for_the_Performing_Arts",
+    "https://www.democracynow.org/2025/3/31/kennedy_center",
+    "https://www.democracynow.org/2026/6/1/headlines/federal_judge_orders_trumps_name_removed_from_kennedy_center",
+    "https://www.democracynow.org/2026/6/16/kennedy_center_trump",
+    "https://www.democracynow.org/2026/9/16/headlines/trump_s_board_of_trustees_votes_to_close_kennedy_center_for_the_performing_arts"
+   ],
+   "check": "source-partly",
+   "checked_source": "https://en.wikipedia.org/wiki/John_F._Kennedy_Center_for_the_Performing_Arts",
+   "checked_missing": "a source beyond Wikipedia"
+  },
+  {
+   "cid": "9e5a9fe745",
+   "space": "khalil-sakakini-cultural-center-ramallah",
+   "space_name": "Khalil Sakakini Cultural Center",
+   "city": "Ramallah",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Funded the centre at times before 2004, with the Japanese government, UNDP, the EU and Dutch donors.",
+   "quote": "In 2004 Am Johal wrote in Scoop News (\"Culture and Dissent in Palestine\", 23 September 2004) that the centre had at different times received funding from the Japanese government, the UN Development Program, the Ford Foundation, the European Union and Dutch donors.",
+   "field": "details.funding",
+   "date": "2004",
+   "sources": [
+    "https://www.sakakini.org",
+    "https://www.sakakini.org/en/about",
+    "https://www.sakakini.org/en/support-us",
+    "https://en.wikipedia.org/wiki/Khalil_Sakakini_Cultural_Center",
+    "https://www.yazankhalili.com/index.php/writings/the-total-work-of-the-cultural-institution-/",
+    "https://masrifoundation.org/program/khalil-sakakini-cultural",
+    "https://m.scoop.co.nz/stories/HL0409/S00250.htm"
+   ],
+   "check": "source",
+   "checked_source": "https://m.scoop.co.nz/stories/HL0409/S00250.htm",
+   "checked_missing": null
+  },
+  {
+   "cid": "2b74cf3092",
+   "space": "khoj-new-delhi",
+   "space_name": "Khoj International Artists' Association",
+   "city": "New Delhi",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "One of Khoj's three main supporters, with the Prince Claus Fund and Goethe-Institut New Delhi.",
+   "quote": "Khoj's supporters page names its main supporters as the Prince Claus Fund for Culture and Development, Goethe-Institut New Delhi and the Ford Foundation.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://khojstudios.org",
+    "https://khojstudios.org/supporters/",
+    "https://khojstudios.org/our-story/",
+    "https://khojstudios.org/our-policy/",
+    "https://en.wikipedia.org/wiki/KHOJ_(arts_organization)",
+    "https://www.theartnewspaper.com/2025/02/03/khoj-artists-association-in-delhi-holds-fundraising-show-at-perilous-time-for-indias-non-profits"
+   ],
+   "check": "source",
+   "checked_source": "https://khojstudios.org/supporters/",
+   "checked_missing": null
+  },
+  {
+   "cid": "31c2f8555a",
+   "space": "khoj-new-delhi",
+   "space_name": "Khoj International Artists' Association",
+   "city": "New Delhi",
+   "kinds": [
+    "programme"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "With Hivos, funded Pooja Sood's work establishing the South Asian Network for the Arts.",
+   "quote": "It says Hivos and the Ford Foundation funded Sood's work to establish the South Asian Network for the Arts.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://khojstudios.org",
+    "https://khojstudios.org/supporters/",
+    "https://khojstudios.org/our-story/",
+    "https://khojstudios.org/our-policy/",
+    "https://en.wikipedia.org/wiki/KHOJ_(arts_organization)",
+    "https://www.theartnewspaper.com/2025/02/03/khoj-artists-association-in-delhi-holds-fundraising-show-at-perilous-time-for-indias-non-profits"
+   ],
+   "check": "source",
+   "checked_source": "https://www.theartnewspaper.com/2025/02/03/khoj-artists-association-in-delhi-holds-fundraising-show-at-perilous-time-for-indias-non-profits",
+   "checked_missing": null
+  },
+  {
+   "cid": "3e82cd2926",
+   "space": "louvre-paris",
+   "space_name": "Louvre",
+   "city": "Paris",
+   "kinds": [
+    "programme"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "An exhibitions patron on the 2025 patron list.",
+   "quote": "The 2025 patron list names, for exhibitions, Deloitte, Visa, the Ford Foundation and the Terra Foundation for American Art; for the Tuileries redevelopment, Christian Dior Couture, Colas and Moët Hennessy; for the Olympic cauldron, EDF.",
+   "field": "details.funding",
+   "date": "2025",
+   "sources": [
+    "https://www.louvre.fr/soutenir-le-louvre/le-louvre-remercie-ses-mecenes-et-partenaires",
+    "https://en.wikipedia.org/wiki/Louvre",
+    "https://apollo-magazine.com/sackler-name-removed-from-louvre-galleries-after-protests/",
+    "http://www.theartnewspaper.com/2017/03/07/liberty-fraternity-fossil-free-activists-protest-oil-giant-totals-sponsorship-at-louvre",
+    "https://www.linfodurable.fr/culture/le-musee-du-louvre-mis-en-cause-pour-ses-partenariats-avec-totalenergies-29900",
+    "https://www.publicsenat.fr/actualites/politique/louvre-la-cour-des-comptes-etrille-les-choix-strategiques-du-musee-qui-dispose-pourtant-de-beaucoup-dargent"
+   ],
+   "check": "source",
+   "checked_source": "https://www.louvre.fr/soutenir-le-louvre/le-louvre-remercie-ses-mecenes-et-partenaires",
+   "checked_missing": null
+  },
+  {
+   "cid": "4565f59833",
+   "space": "moca-tucson-tucson",
+   "space_name": "MOCA Tucson",
+   "city": "Tucson",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Gave $50,000 and above.",
+   "quote": "Mellon Foundation USD 250,000 and above; Andy Warhol Foundation for the Visual Arts, Ford Foundation, Helen Frankenthaler Foundation, Foundation Teiger and Windgate Foundation USD 50,000 and above; Kasser Family and named individuals USD 25,000 and above.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://moca-tucson.org/about/",
+    "https://moca-tucson.org/support/",
+    "https://moca-tucson.org/visit/",
+    "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art,_Tucson",
+    "https://projects.propublica.org/nonprofits/organizations/860850880",
+    "https://en.wikipedia.org/wiki/Desert_Diamond_Casinos"
+   ],
+   "check": "source",
+   "checked_source": "https://moca-tucson.org/support/",
+   "checked_missing": null
+  },
+  {
+   "cid": "61d148c518",
+   "space": "mcnay-art-museum-san-antonio",
+   "space_name": "McNay Art Museum",
+   "city": "San Antonio",
+   "kinds": [
+    "programme"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Co-funds the $11 million Leadership in Art Museums initiative, which gave the museum $650,000 over five years from May 2023 for a Latinx art curator, collection and exhibitions.",
+   "quote": "Walton Foundation, the Ford Foundation, the Mellon Foundation and Pilot House Philanthropy.",
+   "field": "details.funding",
+   "date": "2023-05",
+   "sources": [
+    "https://projects.propublica.org/nonprofits/organizations/741195277",
+    "https://en.wikipedia.org/wiki/McNay_Art_Museum",
+    "https://en.wikipedia.org/wiki/Marion_Koogler_McNay",
+    "https://www.mcnayart.org/visit/",
+    "https://www.sacurrent.com/arts/san-antonios-mcnay-art-museum-wins-15m-grant-to-cover-expenses-during-the-pandemic-24492499/",
+    "https://sanantonioreport.org/mcnay-art-museum-san-antonio-leadership-in-art-museums-initiative-grant-latinx-curator/"
+   ],
+   "check": "source",
+   "checked_source": "https://sanantonioreport.org/mcnay-art-museum-san-antonio-leadership-in-art-museums-initiative-grant-latinx-curator/",
+   "checked_missing": null
+  },
+  {
+   "cid": "e160dd6836",
+   "space": "museo-ernest-hemingway-finca-vigia",
+   "space_name": "Museo Ernest Hemingway (Finca Vigía)",
+   "city": "Havana",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Is listed among the foundations supporting the US Finca Vigía Foundation, which works on the house's preservation.",
+   "quote": "Foundations: Ford Foundation, Caterpillar Foundation, AT&T Foundation, American Express Philanthropies, Newman's Own Foundation, J.M.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://havanatimes.org/features/caterpillar-donates-us-500000-to-preserve-hemingways-home-in-cuba/",
+    "https://oncubanews.com/en/cuba-usa/u-s-approves-25000-dollar-fund-to-restore-hemingways-house-in-cuba/",
+    "https://oncubanews.com/en/cuba-usa/u-s-foundation-to-donate-workshop-to-hemingway-museum/",
+    "https://es.wikipedia.org/wiki/Consejo_Nacional_de_Patrimonio_Cultural_(Cuba)",
+    "https://en.wikipedia.org/wiki/Finca_Vig%C3%ADa",
+    "https://www.ecured.cu/Museo_Ernest_Hemingway",
+    "https://fincafoundation.org/supporters/"
+   ],
+   "check": "source",
+   "checked_source": "https://fincafoundation.org/supporters/",
+   "checked_missing": null
+  },
+  {
+   "cid": "e9075c248e",
+   "space": "museo-de-la-palabra-y-la-imagen-mupi",
+   "space_name": "Museo de la Palabra y la Imagen (MUPI)",
+   "city": "San Salvador",
+   "kinds": [
+    "building"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "With AGIAMONDO, backed the mortgage loan the museum took to buy the adjacent building. The archive moved there.",
+   "quote": "On 11 January 2026 elsalvador.com reported that the museum bought the adjacent building with a mortgage loan, backed by international cooperation from AGIAMONDO and the Ford Foundation, and moved its archive there.",
+   "field": "details.funding",
+   "date": "2026-01",
+   "sources": [
+    "https://www.museo.com.sv",
+    "https://www.museo.com.sv/sobre-el-museo/",
+    "https://en.wikipedia.org/wiki/Museo_de_la_Palabra_y_la_Imagen",
+    "https://www.elsalvador.com/?p=1258114",
+    "https://www.elsalvador.com/entretenimiento/cultura/el-mupi-lanza-campana-benefica-para-preservar-patrimonio-cultural-salvadoreno-en-un-espacio-renovado/1188289/2024/",
+    "https://www.contrapunto.com.sv/mupi-fortalece-escuelas-de-paz/"
+   ],
+   "check": "source",
+   "checked_source": "https://www.elsalvador.com/?p=1258114",
+   "checked_missing": null
+  },
+  {
+   "cid": "e76b145cff",
+   "space": "museum-of-contemporary-art-chicago-mca",
+   "space_name": "Museum of Contemporary Art Chicago (MCA)",
+   "city": "Chicago",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Among foundations giving $100,000 and above in the year to June 2025.",
+   "quote": "Foundations at 100,000 dollars and above include the Ford Foundation, the Mellon Foundation, Crown Family Philanthropies, Polk Bros.",
+   "field": "details.funding",
+   "date": "2025",
+   "sources": [
+    "https://mcachicago.org/about/annual-reports/2025-annual-report/",
+    "https://mcachicago.org/support/corporate-foundation/",
+    "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Chicago",
+    "https://hyperallergic.com/858510/whitney-museum-entrance-doused-with-fake-blood/"
+   ],
+   "check": "source",
+   "checked_source": "https://mcachicago.org/about/annual-reports/2025-annual-report/",
+   "checked_missing": null
+  },
+  {
+   "cid": "42029631e5",
+   "space": "museum-of-west-african-art-mowaa",
+   "space_name": "Museum of West African Art (MOWAA)",
+   "city": "Benin City",
+   "kinds": [
+    "building"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Among the funders of about $20 million raised by November 2024 towards the campus.",
+   "quote": "About $20 million raised by November 2024 from the Edo state government, the German and Nigerian governments, Gerda Henkel Foundation, GIZ, Open Society Foundation and Ford Foundation, towards a campus expected to cost around $100 million; Mellon granted $3 million for courses (The Art Newspaper).",
+   "field": "details.funding",
+   "date": "2024-11",
+   "sources": [
+    "https://wearemowaa.org/support",
+    "https://apollo-magazine.com/?p=1036066",
+    "https://nannews.ng/who-controls-benins-returned-treasures/",
+    "https://www.museumsassociation.org/museums-journal/news/2025/11/political-row-delays-opening-of-nigerias-museum-of-west-african-art/",
+    "http://www.theartnewspaper.com/2024/11/01/benin-city-museum-opens-first-part-of-planned-campus",
+    "https://www.thisdaylive.com/2026/08/22/mowaa-panel-submits-probe-report-on-ownership-funding-indicts-past-govt/"
+   ],
+   "check": "source-partly",
+   "checked_source": "https://wearemowaa.org/support",
+   "checked_missing": "the $20 million raised towards the campus; The Art Newspaper's report did not load"
+  },
+  {
+   "cid": "cccddf763c",
+   "space": "musee-national-picasso-paris",
+   "space_name": "Musée national Picasso-Paris",
+   "city": "Paris",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Among the patrons thanked in the 2023 annual report.",
+   "quote": "Patrons thanked in 2023: Ford Foundation, Terra Foundation for American Art, Natasha and François-Xavier de Mallmann, Farrow & Ball, Phillips, Cauchard, Fondation Almine et Bernard Ruiz-Picasso pour l'Art; Farrow & Ball and the auction house Phillips were patrons of the 2023 exhibition designed with Paul Smith (annual report 2023).",
+   "field": "details.funding",
+   "date": "2023",
+   "sources": [
+    "https://www.museepicassoparis.fr/fr/informations-pratiques",
+    "https://www.museepicassoparis.fr/fr/etablissement-public-musee-national-picasso-paris/",
+    "https://www.museepicassoparis.fr/fr/mecenat/",
+    "https://www.museepicassoparis.fr/fr/hotel-sale/histoire-musee-picasso-paris/",
+    "https://www.museepicassoparis.fr/fr/collection",
+    "https://www.museepicassoparis.fr/wp-content/uploads/2026/02/Rapport-annuel-dactivite-2023_compressed.pdf"
+   ],
+   "check": "source",
+   "checked_source": "https://www.museepicassoparis.fr/wp-content/uploads/2026/02/Rapport-annuel-dactivite-2023_compressed.pdf",
+   "checked_missing": null
+  },
+  {
+   "cid": "760ce780cc",
+   "space": "pica-portland",
+   "space_name": "PICA Portland",
+   "city": "Portland",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Ford Foundation is in the donor list (beside the unrelated Ford Family Foundation).",
+   "quote": "Foundations named in the donor list: Andy Warhol Foundation for the Visual Arts, Collins Foundation, Ford Family Foundation, Ford Foundation, Jackson Foundation, Japan Foundation, Kinsman Foundation, Marie Lamfrom Charitable Foundation, Miller Foundation, The Parsons Art Foundation, Proteus Fund, SN Charitable Foundation, Vernissage Fund, The Zephyr Charitable Foundation, New England Foundation for the Arts, Oregon Community Foundation, Western Arts Alliance and National Performance Network.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://www.pica.org/support",
+    "https://www.pica.org/about",
+    "https://www.pica.org/tba",
+    "https://projects.propublica.org/nonprofits/organizations/931177971",
+    "https://en.wikipedia.org/wiki/Portland_Institute_for_Contemporary_Art"
+   ],
+   "check": "source",
+   "checked_source": "https://www.pica.org/tba",
+   "checked_missing": null
+  },
+  {
+   "cid": "46d826cc96",
+   "space": "recess-brooklyn-new-york",
+   "space_name": "Recess",
+   "city": "New York",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Made its first grant to Recess in 2022.",
+   "quote": "Other foundations whose first grants the timeline records, with year: VIA Art Fund (2015), Donald and Shelley Rubin Foundation (2017), Pinkerton Foundation (Youth Justice, 2017), Art for Justice Fund (2018), ELMA Philanthropies (2019), Mellon Foundation (2021), Ford Foundation (2022), New York Community Trust (2023).",
+   "field": "details.funding",
+   "date": "2022",
+   "sources": [
+    "https://www.recessart.org/about?locale=en",
+    "https://www.recessart.org/about",
+    "https://www.recessart.org/visit",
+    "https://warholfoundation.org/grants/archive/recess",
+    "https://hyperallergic.com/1041355/a-defiant-gaza-biennale-opens-recess-new-york-city/"
+   ],
+   "check": "source",
+   "checked_source": "https://www.recessart.org/about",
+   "checked_missing": null
+  },
+  {
+   "cid": "1ad33e2ae0",
+   "space": "riwaq-biennale-ramallah",
+   "space_name": "Riwaq Biennale",
+   "city": "Ramallah",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Thanked by Riwaq, which organises the biennale, among funding partners for operational and programme support.",
+   "quote": "The biennale is organised by Riwaq, whose \"Donors & Partners\" page thanks these funding partners for operational and programmatic support: the Arab Fund for Economic and Social Development, ALIPH, Arts Collaboratory, the Cultural Protection Fund of the British Council, UNDP, the Doen Foundation, the European Union (with EuroMed Heritage and the ENPI-CBC tool), Germany through KfW, the French Consulate, the Ford Foundation, the French Development Agency, the Foundation for Arts Initiatives, the Goethe Institute, Hivos, the OPEC Fund for International Development, the Open Society Foundation, the Prince Claus Fund, the Tamari Foundation, the Tides Foundation, the Swedish Government, UNESCO, Wallonie-Bruxelles International, the Walloon Heritage Institute and the Welfare Association.",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://www.riwaq.org/page/9",
+    "https://www.riwaq.org/riwaq-biennale-previous-editions",
+    "https://www.riwaq.org/page/31",
+    "https://www.e-flux.com/directory/72184/riwaq-biennale-palestine/",
+    "https://en.wikipedia.org/wiki/Riwaq_(organization)",
+    "https://opecfund.org/where-we-work/list/assistance-to-civil-society-organizations-in-palestine-phase-iv-riwaq-center-for-architectural-conservation"
+   ],
+   "check": "source",
+   "checked_source": "https://www.riwaq.org/page/9",
+   "checked_missing": null
+  },
+  {
+   "cid": "7a0c092248",
+   "space": "the-freedom-theatre",
+   "space_name": "The Freedom Theatre",
+   "city": "Jenin",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Named a major donor in the 2013 annual report.",
+   "quote": "The 2013 annual report names the Ford Foundation, Sida, AFAC, Medico International and the European Commission as major donors (the theatre's 2013 annual report summary).",
+   "field": "details.funding",
+   "date": "2013",
+   "sources": [
+    "https://thefreedomtheatre.org/?p=31179",
+    "https://thefreedomtheatre.org/donate/",
+    "https://www.aljazeera.com/features/2023/12/20/no-safe-place-jenins-freedom-theatre-raided-daubed-with-star-of-david",
+    "https://www.nhpr.org/2024-01-28/how-a-west-bank-palestinian-theater-went-from-symbol-of-hope-to-casualty-of-war",
+    "https://thejc.com/news/uk-taxpayer-funds-pro-bds-arts-company-founded-by-terrorist-qlghvk0k",
+    "https://old.nordicblacktheatre.no/2023/08/fundraisende-festaften-for-the-freedom-theatre/"
+   ],
+   "check": "source",
+   "checked_source": "https://thefreedomtheatre.org/?p=31179",
+   "checked_missing": null
+  },
+  {
+   "cid": "19f0ac4d21",
+   "space": "the-studio-museum-in-harlem",
+   "space_name": "The Studio Museum in Harlem",
+   "city": "New York",
+   "kinds": [
+    "name"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The director's post carries its name: Thelma Golden is the Ford Foundation Director and Chief Curator.",
+   "quote": "Ford Foundation: the director's post carries its name (museum website).",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://www.studiomuseum.org/about",
+    "https://www.studiomuseum.org/collection",
+    "https://www.studiomuseum.org/archives",
+    "https://www.studiomuseum.org/press/studio-museum-in-harlem-gala-celebrates-the-museums-first-year-in-its-new-home",
+    "https://www.nyc.gov/site/dcla/cultural-funding/city-owned-institutions.page",
+    "https://projects.propublica.org/nonprofits/api/v2/organizations/132590805.json"
+   ],
+   "check": "source",
+   "checked_source": "https://www.studiomuseum.org/about",
+   "checked_missing": null
+  },
+  {
+   "cid": "70b2613223",
+   "space": "the-studio-museum-in-harlem",
+   "space_name": "The Studio Museum in Harlem",
+   "city": "New York",
+   "kinds": [
+    "status"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "The Studio Museum in Harlem gave the Ford Foundation an award at its gala on 24 October 2016. Darren Walker, then the foundation's president, accepted it.",
+   "quote": "The Studio Museum in Harlem gave the Ford Foundation an award at its gala on 24 October 2016. Darren Walker, then the foundation's president, accepted it.",
+   "field": "research",
+   "date": "2016-10",
+   "sources": [
+    "https://www.fordfoundation.org/news-and-stories/stories/darren-walker-accepts-an-award-from-the-studio-museum-on-behalf-of-the-ford-foundation/"
+   ],
+   "check": "source",
+   "checked_source": "https://www.fordfoundation.org/news-and-stories/stories/darren-walker-accepts-an-award-from-the-studio-museum-on-behalf-of-the-ford-foundation/",
+   "checked_missing": null,
+   "found": true
+  },
+  {
+   "cid": "ae763a212a",
+   "space": "vasl-artists-association",
+   "space_name": "Vasl Artists' Association",
+   "city": "Karachi",
+   "kinds": [
+    "money"
+   ],
+   "ended": true,
+   "protest": false,
+   "summary": "Gave intermittent funding, with ASEF, Arts Collaboratory, Hivos and Stichting Doen.",
+   "quote": "She named ASEF, Arts Collaboratory, Hivos, Stichting Doen and the Ford Foundation as international funders that gave intermittent funding until the previous year (ASEF Culture360, Herman Bashiron Mendolicchio).",
+   "field": "details.funding",
+   "date": "",
+   "sources": [
+    "https://vaslart.org",
+    "https://vaslart.org/about-us",
+    "https://vaslart.org/wp-content/uploads/2026/05/Vasl-Artists-Association-Corporate-Compliances-2026.pdf",
+    "https://vaslart.org/exhibition/traces-works-from-the-vasl-archive/",
+    "https://afield.org/person/vasl-artists-association/",
+    "https://culture360.asef.org/insights/interview-adeela-suleman-vasl-artists-collective-karachi-pakistan/"
+   ],
+   "check": "source",
+   "checked_source": "https://culture360.asef.org/insights/interview-adeela-suleman-vasl-artists-collective-karachi-pakistan/",
+   "checked_missing": null
+  },
+  {
+   "cid": "e8601dad5a",
+   "space": "venice-biennale",
+   "space_name": "Venice Biennale",
+   "city": "Venice",
+   "kinds": [
+    "money"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "A Main Donor of the 61st exhibition.",
+   "quote": "The 61st exhibition's donors page lists 46 donors under \"Main Donor\", among them Teiger Foundation, Getty, Ford Foundation, Ammodo, LUMA Foundation, Christian Dior Couture, Samsung Foundation of Culture, Batia and Idan Ofer and The Helis Foundation.",
+   "field": "details.funding",
+   "date": "2026",
+   "sources": [
+    "https://www.labiennale.org/en/art/2026/donors",
+    "https://static.labiennale.org/files/labiennale/Documenti/trasparenza/bilanci/budget-2024-relazione.pdf",
+    "https://en.wikipedia.org/wiki/Venice_Biennale",
+    "https://www.milanoluxurylife.it/venice-biennale-2026-brands-luxury-patronage/",
+    "https://www.euronews.com/culture/2026/07/12/venice-biennale-russian-pavilion-eu-commission-confirms-funding-withdrawal",
+    "https://artreview.com/european-commission-threatens-venice-biennale-funding-over-russian-pavilion/"
+   ],
+   "check": "source",
+   "checked_source": "https://www.labiennale.org/en/art/2026/donors",
+   "checked_missing": null
+  },
+  {
+   "cid": "f88e6c4268",
+   "space": "daadgalerie-berlin",
+   "space_name": "daadgalerie",
+   "city": "Berlin",
+   "kinds": [
+    "programme"
+   ],
+   "ended": false,
+   "protest": false,
+   "summary": "Created the artists-in-Berlin programme in 1963 with an initial donation of three million US dollars.",
+   "quote": "The Ford Foundation created the programme in 1963 with an initial donation of three million US dollars (Wikipedia).",
+   "field": "details.funding",
+   "date": "1963",
+   "sources": [
+    "https://www.berliner-kuenstlerprogramm.de",
+    "https://www.berliner-kuenstlerprogramm.de/de/besuch/",
+    "https://en.wikipedia.org/wiki/DAAD_Artists-in-Berlin_Program",
+    "https://taz.de/Neueroeffnung-der-daadgalerie-in-Berlin/!5371599"
+   ],
+   "check": "source-partly",
+   "checked_source": "https://en.wikipedia.org/wiki/DAAD_Artists-in-Berlin_Program",
+   "checked_missing": "a source beyond Wikipedia",
+   "unmatched": true
+  }
+ ],
+ "sender": {
+  "made_from": "The Ford Foundation was set up in 1936 by Edsel Ford, son of the Ford Motor Company's founder, with Ford money; it is independent of the company, and every tie in this ledger is the foundation's.",
+  "facts": [
+   {
+    "kind": "scale",
+    "text": "The Ford Foundation reported total assets of $16,791,366,964 at the end of 2023 and $607,405,678 in grants paid that year, in its Form 990-PF.",
+    "date": "2023",
+    "source": "https://projects.propublica.org/nonprofits/api/v2/organizations/131684331.json"
+   }
+  ],
+  "figures": {
+   "culture": {
+    "largest_gift": {
+     "text": "$5.4 million to the Brooklyn Academy of Music, by IRS grant data compiled by Impala",
+     "amount": 5400000.0,
+     "currency": "USD",
+     "source": "https://impala.digital/public/profiles/11-2201344"
+    },
+    "spaces": 32,
+    "entries": 34
+   },
+   "political": {
+    "usd": 170500,
+    "rep_usd": 78500,
+    "dem_usd": 92000,
+    "cycle": "2023-24",
+    "committee": "FORD MOTOR COMPANY CIVIC ACTION FUND",
+    "source": "https://www.fec.gov/data/committee/C00046474/?cycle=2024",
+    "fund_of": "Ford Motor"
+   }
+  }
+ }
+}

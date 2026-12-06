@@ -2213,15 +2213,6 @@
   "checked_source": "https://give.asianart.org/institutional-partnerships/",
   "checked_on": "2026-11-17"
  },
- "526df839f7": {
-  "kinds": [
-   "money"
-  ],
-  "summary": "Is listed among the museum's corporate and foundation supporters.",
-  "check": "source",
-  "checked_source": "https://bronxmuseum.org/make-a-donation/support/our-supporters/",
-  "checked_on": "2026-11-17"
- },
  "4502f0d803": {
   "kinds": [
    "money"
@@ -3298,15 +3289,6 @@
   "summary": "Is named as a supporter of the library.",
   "check": "source",
   "checked_source": "https://assets.publishing.service.gov.uk/media/6a57634e6d6d5c7e2845c9c0/British_Library_Annual_Report_and_Accounts_2025-26_WEB_NAO_14_July_v2.pdf",
-  "checked_on": "2026-11-17"
- },
- "90295474fd": {
-  "kinds": [
-   "money"
-  ],
-  "summary": "Is listed among the company and foundation donors.",
-  "check": "source",
-  "checked_source": "https://bronxmuseum.org/make-a-donation/support/our-supporters/",
   "checked_on": "2026-11-17"
  },
  "ac12d914af": {
@@ -12708,9 +12690,6 @@
   "checked_on": "2026-11-17",
   "checked_quote": "Netflix New England Foundation for the Arts Hannah Newman Phong Nguyen NIKE Eric Nordstrom"
  },
- "4555105300": {
-  "drop": "the same tie as another kept entry for this space (240e457454)"
- },
  "453821e6fb": {
   "drop": "the Hermitage's Nike donor circle, named for the goddess"
  },
@@ -13058,22 +13037,24 @@
   "kinds": [
    "money"
   ],
-  "summary": "Gave $25,000 to $99,999 in 2025, with the Austin City Art Fund, as part of the Chairman's Circle donor group.",
+  "summary": "The 2025 impact report lists \"the Ford Foundation with the Austin City Art Fund\" in the $25,000 to $99,999 band. It does not say how the gift was split.",
   "date": "2025",
   "check": "source",
   "checked_source": "https://blantonmuseum.b-cdn.net/app/uploads/2026/02/2025-Blanton-Impact-Report-Pages-2.1.26.pdf",
   "checked_on": "2026-11-17",
-  "checked_quote": "Chairman’s Circle $25,000–$99,999 ... Ford Foundation and Austin City Art Fund"
+  "checked_quote": "Chairman’s Circle $25,000–$99,999 ... Ford Foundation and Austin City Art Fund",
+  "checked_missing": "the split between the two names; Ford's database shows one grant for the Blanton since 2006, $10,000 in 2022 to the University of Texas Foundation for curators' travel"
  },
  "2479fa4c65": {
   "kinds": [
    "money"
   ],
-  "summary": "The Ford Foundation is among the partners named on its website.",
+  "summary": "Britto's website names the Ford Foundation among its partners. No Ford grant to Britto appears in the foundation's database since 2006.",
   "check": "source",
   "checked_source": "https://brittoartstrust.com/about-britto/",
   "checked_on": "2026-11-17",
-  "checked_quote": "USA based Ford Foundation & fFAI"
+  "checked_quote": "USA based Ford Foundation & fFAI",
+  "checked_missing": "a grant to Britto; Ford funded Triangle Arts Trust's South Asian artists' network (2006 to 2008), of which Britto is a member, and no onward payment is documented"
  },
  "5f7e7c5b3b": {
   "drop": "the same tie as another kept entry for this space (2479fa4c65)"
@@ -13097,18 +13078,20 @@
   "check": "source",
   "checked_source": "https://opencharities.uk/ew/1026175/files/2024-03-31-accounts.md",
   "checked_on": "2026-11-17",
-  "checked_quote": "The Ford Foundation - 40,430 ... Ford Foundation - Funding for social practice with children & young people."
+  "checked_quote": "The Ford Foundation - 40,430 ... Ford Foundation - Funding for social practice with children & young people.",
+  "checked_missing": "Ford's database shows $50,000 approved in August 2022 for youth programmes on art and mental wellbeing, likely the same grant as the £40,430 in the accounts; it is counted once"
  },
  "b8bc19c18c": {
   "kinds": [
    "money"
   ],
-  "summary": "A $4 million grant over four years, announced on 22 October 2020, from its America's Cultural Treasures initiative.",
+  "summary": "Received $4 million over four years from America's Cultural Treasures, announced 22 October 2020 as a grant of the Ford Foundation and its partners.",
   "date": "2020-10",
   "check": "source",
   "checked_source": "https://www.artealdia.com/News/EL-MUSEO-DEL-BARRIO-RECEIVES-4-MILLION-AMERICA-S-CULTURAL-TREASURES-INITIATIVE-GRANT-FROM-THE-FORD-FOUNDATION-AND-PARTNERS",
   "checked_on": "2026-11-17",
-  "checked_quote": "A part of America's Cultural Treasures, an unprecedented $156 million initiative by the Ford Foundation and partners, the grant will be distributed to the Museum over the next four years."
+  "checked_quote": "A part of America's Cultural Treasures, an unprecedented $156 million initiative by the Ford Foundation and partners, the grant will be distributed to the Museum over the next four years.",
+  "checked_missing": "the Ford Foundation's own share of the pooled grant; the grant is unrestricted, so no exhibition is tied to it"
  },
  "fb34bf0555": {
   "drop": "the same tie as another kept entry for this space (b8bc19c18c)"
@@ -13130,7 +13113,8 @@
   "check": "source",
   "checked_source": "https://fokal.org/index.php/wp-json/wp/v2/pages/16233",
   "checked_on": "2026-11-17",
-  "checked_quote": "FOKAL receives funding from international institutions, including the Kellogg Foundation , the Ford Foundation , the European Union , and the French Development Agency (AFD)"
+  "checked_quote": "FOKAL receives funding from international institutions, including the Kellogg Foundation , the Ford Foundation , the European Union , and the French Development Agency (AFD)",
+  "checked_missing": "what Ford's money pays for at FOKAL; the one grant found in Ford's database ($1M) is for rural humanitarian work, not the cultural centre"
  },
  "fa786d5211": {
   "drop": "about ruangrupa, the founding collective, on Wikipedia's word; no Ford gift to Gudskul stated"
@@ -13139,13 +13123,13 @@
   "kinds": [
    "money"
   ],
-  "summary": "One of 20 recipients in 2020 of America's Cultural Treasures funding, an initiative led by the Ford Foundation.",
-  "date": "2020",
-  "check": "source-partly",
-  "checked_source": "https://en.wikipedia.org/wiki/IAIA_Museum_of_Contemporary_Native_Arts",
+  "summary": "Ford's database lists a $1,605,000 grant to the Institute of American Indian Arts, the college that runs the museum, for 2021 to 2024.",
+  "date": "2021-02",
+  "check": "source",
+  "checked_source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/institute-of-american-indian-arts-139016",
   "checked_on": "2026-11-17",
   "checked_quote": "In 2020, the museum was one of 20 recipients for funding from the Ford Foundation 's America's Cultural Treasures philanthropic initiative.",
-  "checked_missing": "a source beyond Wikipedia"
+  "checked_missing": "whether this is the America's Cultural Treasures grant Wikipedia names; the grant's purpose"
  },
  "d10cedc998": {
   "drop": "the same tie as another kept entry for this space (7ff6fb7160)"
@@ -13154,11 +13138,12 @@
   "kinds": [
    "programme"
   ],
-  "summary": "The ICA lists it as a supporter of Leadership in Arts Museums, with the Mellon Foundation, Pilot House Philanthropy and the Alice L. Walton Foundation.",
+  "summary": "The ICA lists the Ford Foundation as a supporter of the Leadership in Art Museums programme, which four foundations fund.",
   "check": "source",
   "checked_source": "https://www.icaboston.org/join-give/foundations-government-support/",
   "checked_on": "2026-11-17",
-  "checked_quote": "Leadership in Arts Museums, supported by Ford Foundation, Mellon Foundation, Pilot House Philanthropy and Alice L. Walton Foundation"
+  "checked_quote": "Leadership in Arts Museums, supported by Ford Foundation, Mellon Foundation, Pilot House Philanthropy and Alice L. Walton Foundation",
+  "checked_missing": "whether the ICA's own Leadership in Art Museums grant came from Ford; each funder paid its own grantees"
  },
  "28afd4b575": {
   "kinds": [
@@ -13169,7 +13154,7 @@
   "checked_source": "https://en.wikipedia.org/wiki/John_F._Kennedy_Center_for_the_Performing_Arts",
   "checked_on": "2026-11-17",
   "checked_quote": "Donations also comprised a significant portion of funding, including $5 million from the Ford Foundation",
-  "checked_missing": "a source beyond Wikipedia"
+  "checked_missing": "the year of the gift and a primary source (Ford annual reports or the Rockefeller Archive Center)"
  },
  "9e5a9fe745": {
   "kinds": [
@@ -13183,7 +13168,8 @@
   "extra_sources": [
    "https://m.scoop.co.nz/stories/HL0409/S00250.htm"
   ],
-  "checked_beyond_record": true
+  "checked_beyond_record": true,
+  "checked_missing": "years and amounts; a 2004 article is the only source, and no grant appears in Ford's database since 2006"
  },
  "2b74cf3092": {
   "kinds": [
@@ -13223,10 +13209,10 @@
   "kinds": [
    "programme"
   ],
-  "summary": "Co-funds the $11 million Leadership in Art Museums initiative, which gave the museum $650,000 over five years from May 2023 for a Latinx art curator, collection and exhibitions.",
-  "date": "2023-05",
+  "summary": "Gave $650,000 for a new Curator of Latinx Art post through the Leadership in Art Museums initiative: $400,000 in March 2023, $250,000 more in May 2024.",
+  "date": "2023-03",
   "check": "source",
-  "checked_source": "https://sanantonioreport.org/mcnay-art-museum-san-antonio-leadership-in-art-museums-initiative-grant-latinx-curator/",
+  "checked_source": "https://www.fordfoundation.org/work/our-grants/awarded-grants/grants-database/mcnay-art-museum-145284",
   "checked_on": "2026-11-17",
   "checked_quote": "The $11 million initiative is a partnership of the Alice L. Walton Foundation , Ford Foundation , Mellon Foundation and Pilot House Philanthropy."
  },
@@ -13249,7 +13235,8 @@
   "check": "source",
   "checked_source": "https://www.museepicassoparis.fr/wp-content/uploads/2026/02/Rapport-annuel-dactivite-2023_compressed.pdf",
   "checked_on": "2026-11-17",
-  "checked_quote": "Ford Foundation (in the patrons thanked in the 2023 activity report)"
+  "checked_quote": "Ford Foundation (in the patrons thanked in the 2023 activity report)",
+  "checked_missing": "the 2023 report gives no amount; Ford's database shows $50,000 approved in December 2022 for the Faith Ringgold exhibition, likely the same gift"
  },
  "21b20bdbb7": {
   "drop": "the same tie as another kept entry for this space (cccddf763c)"
@@ -13263,7 +13250,8 @@
   "check": "source",
   "checked_source": "https://www.elsalvador.com/?p=1258114",
   "checked_on": "2026-11-17",
-  "checked_quote": "la compra de un inmueble anexo mediante un crédito hipotecario, con el respaldo de la cooperación internacional de AGIAMONDO y la Fundación Ford"
+  "checked_quote": "la compra de un inmueble anexo mediante un crédito hipotecario, con el respaldo de la cooperación internacional de AGIAMONDO y la Fundación Ford",
+  "checked_missing": "the size and terms of the guarantee; Ford's database lists programme grants to the Fundación Museo de la Palabra y la Imagen from 2014"
  },
  "755b3b561f": {
   "drop": "the same tie as another kept entry for this space (e9075c248e)"
@@ -13272,7 +13260,7 @@
   "kinds": [
    "money"
   ],
-  "summary": "Is listed among the foundations supporting the US Finca Vigía Foundation, which works on the house's preservation.",
+  "summary": "Listed among the supporters of the US Finca Vigía Foundation, which works on the house's preservation. No payment from that foundation to the museum is tied to Ford's gift.",
   "check": "source",
   "checked_source": "https://fincafoundation.org/supporters/",
   "checked_on": "2026-11-17",
@@ -13280,7 +13268,9 @@
   "extra_sources": [
    "https://fincafoundation.org/supporters/"
   ],
-  "checked_beyond_record": true
+  "checked_beyond_record": true,
+  "via": "Finca Vigía Foundation",
+  "checked_missing": "what the Ford gift paid for and when"
  },
  "e76b145cff": {
   "kinds": [
@@ -13303,13 +13293,10 @@
   "checked_source": "https://wearemowaa.org/support",
   "checked_on": "2026-11-17",
   "checked_quote": "Senior Leadership Circle Eric Idiahi Ford Foundation Gerda Henkel Foundation",
-  "checked_missing": "the $20 million raised towards the campus; The Art Newspaper's report did not load"
+  "checked_missing": "Ford's share of the $20 million; the database lists a grant to Museum of West African Art Ltd/Gte with no amount shown"
  },
  "28eaa11297": {
   "drop": "a memorandum the minister said was about to be signed; the record says the refit stalled, no gift stated"
- },
- "73e31cd8e0": {
-  "drop": "a planned refit that stalled; no gift stated (see 28eaa11297)"
  },
  "760ce780cc": {
   "kinds": [
@@ -13319,7 +13306,8 @@
   "check": "source",
   "checked_source": "https://www.pica.org/tba",
   "checked_on": "2026-11-17",
-  "checked_quote": "[img:The Ford Foundation logo]"
+  "checked_quote": "[img:The Ford Foundation logo]",
+  "checked_missing": "a Ford Foundation grant to PICA in the foundation's database; IRS-based listings show the unrelated Ford Family Foundation of Oregon as a large PICA funder"
  },
  "46d826cc96": {
   "kinds": [
@@ -13343,7 +13331,8 @@
   "check": "source",
   "checked_source": "https://www.riwaq.org/page/9",
   "checked_on": "2026-11-17",
-  "checked_quote": "French Consulate ... Ford Foundation French Development Agency (FDA)"
+  "checked_quote": "French Consulate ... Ford Foundation French Development Agency (FDA)",
+  "checked_missing": "the years; Ford's database shows $250,000 general support (2009 to 2011) and $210,000 for a residency and the 2012 Riwaq Biennale (2012 to 2013)"
  },
  "7a0c092248": {
   "kinds": [
@@ -13363,11 +13352,15 @@
   "kinds": [
    "name"
   ],
-  "summary": "The director's post carries its name: Thelma Golden is the Ford Foundation Director and Chief Curator.",
+  "summary": "The director's post is endowed by the Ford Foundation: Thelma Golden is the Ford Foundation Director and Chief Curator.",
   "check": "source",
   "checked_source": "https://www.studiomuseum.org/about",
   "checked_on": "2026-11-17",
-  "checked_quote": "Thelma Golden is the Ford Foundation Director and Chief Curator of the Studio"
+  "checked_quote": "Thelma Golden is the Ford Foundation Director and Chief Curator of the Studio",
+  "extra_sources": [
+   "https://www.studiomuseum.org/press/ford-foundation-endows-position-of-director-and-chief-curator"
+  ],
+  "checked_missing": "the amount and date of the endowment gift"
  },
  "55c8dd1656": {
   "drop": "the same tie as another kept entry for this space (19f0ac4d21)"
@@ -13381,7 +13374,8 @@
   "check": "source",
   "checked_source": "https://culture360.asef.org/insights/interview-adeela-suleman-vasl-artists-collective-karachi-pakistan/",
   "checked_on": "2026-11-17",
-  "checked_quote": "t year we received on-and-off funding from the Asia Europe Foundation (ASEF), Arts Collaboratory, Hivos, Stiching Deon, Ford Foundation"
+  "checked_quote": "t year we received on-and-off funding from the Asia Europe Foundation (ASEF), Arts Collaboratory, Hivos, Stiching Deon, Ford Foundation",
+  "checked_missing": "a grant to Vasl in Ford's database since 2006; Ford funded Triangle Arts Trust's South Asian network, of which Vasl is a member, and no onward payment is documented"
  },
  "e8601dad5a": {
   "kinds": [
@@ -13392,7 +13386,8 @@
   "check": "source",
   "checked_source": "https://www.labiennale.org/en/art/2026/donors",
   "checked_on": "2026-11-17",
-  "checked_quote": "Main Donor Teiger Foundation The Hearthland Foundation Getty Lambent Foundation Ford Foundation"
+  "checked_quote": "Main Donor Teiger Foundation The Hearthland Foundation Getty Lambent Foundation Ford Foundation",
+  "checked_missing": "the amount; Ford's database shows earlier grants to the Biennale: $250,000 in 2015 and $200,000 in 2021"
  },
  "065fa0a9d2": {
   "drop": "the same tie as another kept entry for this space (51767d48ea)"
@@ -13875,9 +13870,6 @@
   "checked_on": "2026-11-17",
   "checked_quote": "Main Donor Teiger Foundation The Hearthland Foundation Getty Lambent Foundation"
  },
- "f6ad51cbc1": {
-  "drop": "the same tie as another kept entry for this space (fa756a02df)"
- },
  "c8bf43412a": {
   "kinds": [
    "access"
@@ -13923,9 +13915,6 @@
   "checked_source": "https://www.sfmoma.org/ways-to-give/corporate-engagement/foundation-and-government-support/",
   "checked_on": "2026-11-17",
   "checked_quote": "Evelyn and Walter Haas, Jr. Fund The Hearst Foundations Institute of Museum and Library Services"
- },
- "7281c33261": {
-  "drop": "the same tie as another kept entry for this space (e1493dda25)"
  },
  "0e3a4ae5a3": {
   "kinds": [
@@ -14574,15 +14563,6 @@
   "checked_source": "https://www.flwright.org/about/robie-house-conservation-management-plan",
   "checked_on": "2026-11-17",
   "checked_quote": "Major funders of the restoration include: Alphawood Foundation Chicago, Pritzker Foundation, Hickory Foundation, Walton Family Foundation"
- },
- "7e67f7c488": {
-  "kinds": [
-   "money"
-  ],
-  "summary": "Walmart is on the 2026 sponsor page.",
-  "date": "2026",
-  "check": "record",
-  "checked_note": "the sponsor page's logos carry no names in the text read"
  },
  "1d8a3e59b4": {
   "drop": "background on Walmart's 2019 FCPA settlement, not a tie"
@@ -16217,9 +16197,6 @@
   "checked_on": "2026-11-17",
   "checked_quote": "John Goodwin Google, Inc. B Max Grad"
  },
- "3ec336ed16": {
-  "drop": "the same tie as another kept entry for this space (565bb47a1c)"
- },
  "3d7d716887": {
   "kinds": [
    "programme"
@@ -16547,9 +16524,6 @@
   "checked_source": "https://fokal.org/wp-content/uploads/2026/01/Annual-report-2024_web.pdf",
   "checked_on": "2026-11-17",
   "checked_quote": "successfully obtaining key financial partnerships with WKKF, Citifoundations, the Ford Foundation"
- },
- "5d0681abad": {
-  "drop": "the same tie as another kept entry for this space (ae3ce4ea85)"
  },
  "4e9a2f2745": {
   "kinds": [
@@ -17047,9 +17021,6 @@
   "checked_on": "2026-11-17",
   "checked_quote": "Dane Nelson Netflix New England Foundation for the Arts"
  },
- "10e274379d": {
-  "drop": "the same tie as another kept entry for this space (f777433e32)"
- },
  "d70eb54d60": {
   "kinds": [
    "programme"
@@ -17487,9 +17458,6 @@
   "checked_source": "https://www.mellon.org/grant-details/museo-de-arte-contemporaneo-de-puerto-rico-inc.-20454601",
   "checked_on": "2026-11-17",
   "checked_quote": "Grant to support general operations Location San Juan, Puerto Rico, United States Amount $1,000,000 Year 2023"
- },
- "4187ed4e2c": {
-  "drop": "the same tie as another kept entry for this space (7aa77f2230)"
  },
  "75fdf1b20f": {
   "kinds": [
@@ -18140,9 +18108,6 @@
   "checked_on": "2026-11-17",
   "checked_quote": "Deutsche Bank Americas Foundation"
  },
- "71e6cd3fac": {
-  "drop": "the same tie as another kept entry for this space (523ca3e67e)"
- },
  "23cbf1d062": {
   "drop": "the same tie as another kept entry for this space (523ca3e67e)"
  },
@@ -18404,9 +18369,6 @@
   "checked_quote": "Henkel AG & Co. KGaA"
  },
  "c1a7ca4247": {
-  "drop": "the Gerda Henkel Stiftung, a private foundation set up by Lisa Maskell in her mother's memory, not Henkel the company"
- },
- "79f6b379b0": {
   "drop": "the Gerda Henkel Stiftung, a private foundation set up by Lisa Maskell in her mother's memory, not Henkel the company"
  },
  "34c7913c4e": {
@@ -25015,16 +24977,6 @@
  "23c1c9f4ff": {
   "drop": "the same tie as another kept entry for this space"
  },
- "68b215c0c9": {
-  "kinds": [
-   "money"
-  ],
-  "summary": "On the museum’s sponsor page (undated logos).",
-  "check": "source",
-  "checked_source": "https://www.museomac.org/apoya/patrocinio",
-  "checked_on": "2026-11-17",
-  "checked_quote": "[logo grid, image file SPONSOR_LOGO_10_bc5a9596d6.jpg: POPULAR] beside the Instituto de Cultura Puertorriqueña, Henry Luce, Ford, Teiger and Mellon foundations"
- },
  "2f9b707079": {
   "kinds": [
    "access"
@@ -25822,9 +25774,6 @@
   "summary": "The Arison Arts Foundation is an institutional supporter.",
   "check": "record"
  },
- "ec26e10d69": {
-  "drop": "the same tie as another kept entry for this space"
- },
  "a9e11247bb": {
   "drop": "the same tie as another kept entry for this space"
  },
@@ -26300,5 +26249,179 @@
   "summary": "A donor to the Europe 1600-1815 galleries, 2015.",
   "check": "record",
   "date": "2015"
+ },
+ "12f4384d71": {
+  "drop": "the same tie as another kept entry for this space"
+ },
+ "f4752e5604": {
+  "kinds": [
+   "money"
+  ],
+  "summary": "On the museum’s sponsor page (undated logos).",
+  "check": "source",
+  "checked_source": "https://www.museomac.org/apoya/patrocinio",
+  "checked_on": "2026-11-17",
+  "checked_quote": "[logo grid, image file SPONSOR_LOGO_10_bc5a9596d6.jpg: POPULAR] beside the Instituto de Cultura Puertorriqueña, Henry Luce, Ford, Teiger and Mellon foundations"
+ },
+ "cfd1e92456": {
+  "kinds": [
+   "money"
+  ],
+  "summary": "Is listed among the museum's corporate and foundation supporters.",
+  "check": "source",
+  "checked_source": "https://bronxmuseum.org/make-a-donation/support/our-supporters/",
+  "checked_on": "2026-11-17"
+ },
+ "a6e1f38152": {
+  "kinds": [
+   "money"
+  ],
+  "summary": "Is listed among the company and foundation donors.",
+  "check": "source",
+  "checked_source": "https://bronxmuseum.org/make-a-donation/support/our-supporters/",
+  "checked_on": "2026-11-17"
+ },
+ "6661a2ed50": {
+  "drop": "the same tie as another kept entry for this space (ae3ce4ea85)"
+ },
+ "f88f12bcd6": {
+  "drop": "the same tie as another kept entry for this space (523ca3e67e)"
+ },
+ "80ff4c840c": {
+  "drop": "the same tie as another kept entry for this space (fa756a02df)"
+ },
+ "0aee4c832a": {
+  "drop": "the same tie as another kept entry for this space (565bb47a1c)"
+ },
+ "02ae92ecb3": {
+  "drop": "the Gerda Henkel Stiftung, a private foundation set up by Lisa Maskell in her mother's memory, not Henkel the company"
+ },
+ "e1d361ee76": {
+  "drop": "the same tie as another kept entry for this space (7aa77f2230)"
+ },
+ "fb3a359c75": {
+  "drop": "the same tie as another kept entry for this space (f777433e32)"
+ },
+ "bf2eb178a8": {
+  "drop": "the same tie as another kept entry for this space (240e457454)"
+ },
+ "ada43ca449": {
+  "kinds": [
+   "money"
+  ],
+  "summary": "Walmart is on the 2026 sponsor page.",
+  "date": "2026",
+  "check": "record",
+  "checked_note": "the sponsor page's logos carry no names in the text read"
+ },
+ "3257d2afe7": {
+  "kinds": [
+   "programme"
+  ],
+  "summary": "LagosPhoto, the festival AAF runs, names the Ford Foundation among its principal sponsors on its \"Festival 2025\" page.",
+  "date": "2025",
+  "check": "record",
+  "checked_missing": "the edition the page covers"
+ },
+ "09bcad925b": {
+  "drop": "the same tie as 3257d2afe7"
+ },
+ "cd7e4fee5d": {
+  "drop": "the same tie as another kept entry for this space (371970781e)"
+ },
+ "f91ff2f97f": {
+  "kinds": [
+   "building"
+  ],
+  "summary": "Gave $300,000, which a Philip Morris gift helped match, when Ailey's new headquarters opened in June 1990.",
+  "date": "1990-06",
+  "check": "record",
+  "checked_missing": "the grant's date and terms; the New York Times report of 14 June 1990 is the source"
+ },
+ "d22f2456e3": {
+  "kinds": [
+   "money"
+  ],
+  "summary": "Named among donors in the library's 2009-10 annual report overview.",
+  "date": "2009",
+  "check": "record",
+  "checked_missing": "amount and purpose"
+ },
+ "b51699c632": {
+  "drop": "the grants are entered one by one from Ford's database (data/ford_audit/grants.json)"
+ },
+ "7083af85f5": {
+  "drop": "the same grants, entered from the database"
+ },
+ "0de001cd7a": {
+  "kinds": [
+   "programme"
+  ],
+  "ended": true,
+  "date": "1963",
+  "summary": "Began a three-year West Berlin programme in 1963 with $3 million; $590,000 paid for artists and scholars to live in Berlin. The DAAD took the residencies over in 1965.",
+  "check": "source-partly",
+  "checked_source": "https://en.wikipedia.org/wiki/DAAD_Artists-in-Berlin_Program",
+  "checked_missing": "the Ford Foundation Annual Report 1963 (p. 49), which Wikipedia cites"
+ },
+ "3586965890": {
+  "drop": "the same tie as 0de001cd7a"
+ },
+ "7308fbe201": {
+  "drop": "the same tie as another kept entry for this space (3e82cd2926)"
+ },
+ "0cec9697a4": {
+  "drop": "the same tie as another kept entry for this space (4565f59833)"
+ },
+ "9b2f787f49": {
+  "kinds": [
+   "money"
+  ],
+  "summary": "Gave $25,000 or more in the year to 2025, in the Chairman's Circle.",
+  "date": "2025",
+  "check": "record",
+  "checked_missing": "the exact sum; Ford's database shows $50,000 general support approved in October 2024, likely the same gift"
+ },
+ "d47bafaa57": {
+  "kinds": [
+   "programme"
+  ],
+  "summary": "Supports LUM's research project on the Jáuregui family and the community of Soras, Ayacucho (LUM Memoria 2023).",
+  "date": "2023",
+  "check": "record",
+  "checked_missing": "amount and dates; no grant to LUM was found in Ford's database"
+ },
+ "a33dc20cba": {
+  "drop": "the same tie as the research project entry"
+ },
+ "1829b7c3ff": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "71f19c0915": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "5c17eafe67": {
+  "drop": "the grants are entered one by one from Ford's database (data/ford_audit/grants.json)"
+ },
+ "d9a7a3e6dc": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "780621886d": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "edd53d00b1": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "805cedf38f": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "64859a6ad6": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "d6f3ff185a": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
+ },
+ "6a47175fea": {
+  "drop": "the short funding line repeats the record's detailed line or the grants entered from the database"
  }
 }

@@ -1,0 +1,158 @@
+{
+ "about": "Computed by tools/ford_audit.py from grants.json. \"Culture\" leaves out the one humanitarian grant (FOKAL). Unknown amounts are counted apart and never as zero. Pooled, aggregate, intermediary and secondary rows are listed apart and not summed.",
+ "database_grants_direct": 80,
+ "database_grants_direct_culture": 79,
+ "unique_recipients_culture": 29,
+ "unique_spaces_culture": 28,
+ "documented_usd_culture": 15585334,
+ "grants_with_amount_culture": 56,
+ "grants_without_amount_culture": 23,
+ "median_grant_usd_culture": 200000.0,
+ "documented_usd_all_direct": 16585334,
+ "by_country": {
+  "USA": {
+   "grants": 38,
+   "documented_usd": 10410000,
+   "unknown_amounts": 13
+  },
+  "Egypt": {
+   "grants": 11,
+   "documented_usd": 1819000,
+   "unknown_amounts": 2
+  },
+  "El Salvador": {
+   "grants": 6,
+   "documented_usd": 1020000,
+   "unknown_amounts": 1
+  },
+  "Palestine": {
+   "grants": 4,
+   "documented_usd": 680000,
+   "unknown_amounts": 0
+  },
+  "Italy": {
+   "grants": 2,
+   "documented_usd": 450000,
+   "unknown_amounts": 0
+  },
+  "India": {
+   "grants": 2,
+   "documented_usd": 352000,
+   "unknown_amounts": 0
+  },
+  "Nigeria": {
+   "grants": 8,
+   "documented_usd": 300000,
+   "unknown_amounts": 6
+  },
+  "Puerto Rico": {
+   "grants": 2,
+   "documented_usd": 208334,
+   "unknown_amounts": 1
+  },
+  "Lebanon": {
+   "grants": 3,
+   "documented_usd": 196000,
+   "unknown_amounts": 0
+  },
+  "UK": {
+   "grants": 2,
+   "documented_usd": 100000,
+   "unknown_amounts": 0
+  },
+  "France": {
+   "grants": 1,
+   "documented_usd": 50000,
+   "unknown_amounts": 0
+  }
+ },
+ "by_class": {
+  "institutional": {
+   "grants": 11,
+   "documented_usd": 2994000
+  },
+  "festival": {
+   "grants": 5,
+   "documented_usd": 460000
+  },
+  "capital": {
+   "grants": 5,
+   "documented_usd": 0
+  },
+  "education": {
+   "grants": 6,
+   "documented_usd": 1270000
+  },
+  "general": {
+   "grants": 17,
+   "documented_usd": 4345000
+  },
+  "programme": {
+   "grants": 22,
+   "documented_usd": 4628000
+  },
+  "research": {
+   "grants": 2,
+   "documented_usd": 120000
+  },
+  "exhibition": {
+   "grants": 10,
+   "documented_usd": 1768334
+  },
+  "acquisition": {
+   "grants": 1,
+   "documented_usd": 0
+  }
+ },
+ "kept_apart": [
+  {
+   "grant_id": "FF-106627",
+   "space": "contemporary-image-collective-cairo",
+   "amount": null,
+   "why": "intermediary"
+  },
+  {
+   "grant_id": "FF-103380",
+   "space": "khoj-new-delhi",
+   "amount": 315000,
+   "why": "intermediary"
+  },
+  {
+   "grant_id": "FF-123128",
+   "space": "detroit-institute-of-arts",
+   "amount": 125000000,
+   "why": "intermediary"
+  },
+  {
+   "grant_id": "SEC-633cd8c4",
+   "space": "john-f-kennedy-center-for-the-performing-arts",
+   "amount": 5000000,
+   "why": "secondary source"
+  },
+  {
+   "grant_id": "SEC-35044065",
+   "space": "daadgalerie-berlin",
+   "amount": 3000000,
+   "why": "secondary source"
+  },
+  {
+   "grant_id": "SEC-85ef81f8",
+   "space": "alvin-ailey-american-dance-theater-new-york",
+   "amount": 300000,
+   "why": "secondary source"
+  },
+  {
+   "grant_id": "SEC-baa9caa8",
+   "space": "el-museo-del-barrio-new-york",
+   "amount": 4000000,
+   "why": "pooled"
+  },
+  {
+   "grant_id": "SEC-fa60c1cd",
+   "space": "bam-new-york",
+   "amount": 5400000,
+   "why": "secondary source"
+  }
+ ],
+ "funding_dependence": "Not computed: no recipient income for the matching years was gathered in this audit."
+}
