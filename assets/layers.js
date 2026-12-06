@@ -26,6 +26,16 @@
     return k;
   }
   window.atlasSelfKinds = selfKinds;
+  // Self-funded (moved here from the Influence map, user, 6 Dec 2026: "It shows cultural space rather sponsors"): a space
+  // pays its own way when either
+  //   - its accounts (the record's `finance`, read from a filed annual report) show at least half its income earned:
+  //     tickets, shop, hire, sales, the money a place makes itself rather than is given; or
+  //   - its record says in its own words that sales, visitors or artists pay for it, and names no private funder: the
+  //     three below, read by hand on 18 Nov 2026 from the records' funding lines.
+  // "Artist-run" alone is not enough (Khoj names the Ford Foundation, Urban Shaman runs on the Canada Council), nor is
+  // "self-funded by its founder": a founder's own fortune is private money too. tests/influence.test.mjs checks these ids.
+  const SELF_RECORDS = ['the-factory-contemporary-arts-centre-ho-chi-minh-city', 'taipei-contemporary-art-center-taipei', 'le-cube-independent-art-room-rabat'];
+  const isSelfFunded = i => { const f = i && i.finance; return !!(i && ((f && f.income > 0 && f.earned != null && f.earned / f.income >= 0.5) || SELF_RECORDS.includes(i.id))); };
   // The pale colours above are the fills of the name blocks (black text on them is 7:1 or better) and read on the black
   // ground of dark mode. On the white ground of light mode they measure 1.2 to 3:1, so the lines, rings and dots that carry
   // the data are drawn in a deeper step of the same hue there: 3.05:1 or better against white at the 0.8 alpha they are drawn at.
@@ -152,6 +162,7 @@
     propaganda: i => !!(i.propaganda && i.propaganda.length),
     openbooks: i => isOpenBooks(i),
     artist: i => selfKinds(i).artist,
+    self: i => isSelfFunded(i),
     // Spaces with artists' images (user, 13 Nov 2026: "add filter that has places with images by artists"): the spaces the
     // cultural space critique collection names, from assets/critique-gallery-data.js.
     images: i => !!(i && window.CRITIQUE_GALLERY && window.CRITIQUE_GALLERY.spaces[i.id])
@@ -1495,6 +1506,7 @@
       set('propaganda', `${formatCount(ALL_INSTITUTIONS.filter(i => (i.propaganda || []).length).length)}\u00a0museums`);
       set('independent', `${formatCount(ALL_INSTITUTIONS.filter(i => selfKinds(i).independent).length)}\u00a0museums`);
       set('artist', `${formatCount(ALL_INSTITUTIONS.filter(i => selfKinds(i).artist).length)}\u00a0museums`);
+      set('self', `${formatCount(ALL_INSTITUTIONS.filter(isSelfFunded).length)}\u00a0museums`);
       if (window.CRITIQUE_GALLERY) set('images', `${formatCount(ALL_INSTITUTIONS.filter(SPACE_TEST.images).length)}\u00a0museums`);
       set('openbooks', `${formatCount(ALL_INSTITUTIONS.filter(isOpenBooks).length)}\u00a0museums`);
     }

@@ -2421,3 +2421,8 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     body.influence-mode-active #gmChips:not(#sh-x):not(#sh-y):not(#sh-z) > *{flex:none!important}
   }
 }
+/* INFLUENCE MAP: THE FIVE LENSES (user, 6 Dec 2026: "then five dimensions"). Under a picked funder's first line in the chat,
+   a row of pills reads the funder by Reach, Selection, Dependence, Power or Network (assets/influence-lenses.js). The pill
+   for the lens in use is filled in ink, as a pressed filter is. */
+:root[data-theme] .influence-chat .influence-lenses{margin:0 0 var(--sh-gap,12px) 0}
+:root[data-theme] .influence-chat .influence-lenses .curator-followup-pill[aria-pressed="true"]{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}

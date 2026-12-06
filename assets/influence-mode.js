@@ -35,7 +35,7 @@
   function load() {
     if (DATA) return Promise.resolve(DATA);
     if (loading) return loading;
-    loading = fetch('assets/influence.json?v=40', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    loading = fetch('assets/influence.json?v=41', { cache: 'no-cache' }).then(r => r.json()).then(d => {
       DATA = d;
       d.funders.forEach(f => {
         BY_FUNDER.set(f.key, f);
@@ -192,9 +192,18 @@
   }
   const spacesOf = f => new Set(mapSpaces(f, 'culture').keys());
   let pickedSpaces = null;
+  // The lens the picked funder is read through (assets/influence-lenses.js, user, 6 Dec 2026: "then five dimensions"):
+  // under Reach every museum of the funder's is in ink; under the other four only the museums that lens is about.
+  let LENS = 'reach', lensIds = null;
+  const pickedMap = () => {
+    const m = mapSpaces(picked);
+    if (!lensIds) return m;
+    return new Map([...m].filter(([id]) => lensIds.has(id)));
+  };
   // A space opened some other way (the search, the chat, a record) stays on the map too, so its pin has somewhere to be.
   window.atlasModeKeep = () => (on && DATA ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || i === g('selectedInstitution')))) : null);
   function pick(f) {
+    LENS = 'reach'; lensIds = null;
     picked = f; pickedSpaces = f ? spacesOf(f) : null;
     if (f) understood();
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
@@ -336,6 +345,8 @@
   // A funder known only from the MoMA study names MoMA instead of "1 museum" (user, 17 Nov 2026: "keep working on this"),
   // so the CIA or a trustee does not read as a museum funder at large.
   const cultureText = f => { const n = cultureSpaces(f); if (n === 1 && f.study) return 'MoMA'; return museums(n); };
+  // The government a link says was lobbied: its own `gov`, or the United States or the EU for a link filed under those.
+  const govOf = l => l.gov || ({ us: 'the United States', eu: 'the EU' })[l.measure] || '';
   const MEASURES = {
     // A funder with no hand-sourced figures yet (the private fortunes added 17 Nov 2026) counts the spaces its kept entries
     // name, which is how the sourced figure is counted too; culture is never a missing filing, so never a hollow dot.
@@ -350,60 +361,19 @@
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
     propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
-    us: { label: 'US lobbying', noun: 'US lobbying', what: 'what it spent lobbying the US government in 2025',
-      value: f => (fig(f).us_lobbying || {}).usd || null,
-      text: f => { const u = fig(f).us_lobbying; return u ? fmtMoney(u.usd, 'USD') : ''; } },
-    eu: { label: 'EU lobbying', noun: 'EU lobbying', what: 'what it says it spent lobbying the EU in its last full year',
-      value: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min + e.eur_max) / 2 : null; },
-      text: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min ? `${fmtMoney(e.eur_min, 'EUR')}–${fmtMoney(e.eur_max + 1, 'EUR')}` : `under ${fmtMoney(e.eur_max + 1, 'EUR')}`) : ''; } },
-    // Political giving adds two kinds of filing, told apart in the label: what the company's political fund (its PAC) gave US
-    // candidates, and what the people behind a family or individual funder gave in personal contributions (FEC individual
-    // contributions, 2023 and 2024, to candidates, parties and political groups, super PACs included). A company's
-    // executives are not counted as the company.
-    politics: { label: 'Political giving', noun: 'political giving', what: 'what its company political fund gave US candidates in 2023 and 2024, and what the people behind it gave personally',
-      value: f => (((fig(f).political || {}).usd || 0) + ((fig(f).personal || {}).usd || 0)) || null,
-      text: f => {
-        const p = fig(f).political, q = fig(f).personal, parts = [];
-        if (q) parts.push(`${fmtMoney(q.usd, 'USD')} personal`);
-        if (p) parts.push(`${fmtMoney(p.usd, 'USD')} company fund${p.rep_usd != null ? `, ${Math.round(100 * p.rep_usd / p.usd)}% Republican` : ''}`);
-        return parts.join('; ');
-      } },
-    // Lobbying of a government outside the US and the EU (Mexico, Russia ...), recorded only where it went through a space:
-    // there is no register to total, so the label names the governments instead of a sum.
-    other: { label: 'Other lobbying', noun: 'lobbying of another government', what: 'which governments it lobbied through a museum',
+    // One Lobbying filter (user, 6 Dec 2026: "just add filter lobbying", naming Philip Morris's calls through New York arts
+    // groups, Chevron's and Amazon's Kennedy Center gifts on their lobbying reports and Sony's briefing for LACMA, "and check
+    // other sponsors on that too"). Earlier that day the US, EU, Political giving and Other lobbying filters had gone. A
+    // funder counts at a space where a link says it lobbied a government through that space or a show it paid for:
+    // getting the space to call officials, a gift reported as lobbying, a briefing for the museum's ask, a sponsored festival
+    // used to court a government it wanted licences from. Hospitality, openings, board seats and leases are not lobbying
+    // and stay in the ledger as access. Political giving and the lobbying totals are on neither the map nor the record.
+    lobbying: { label: 'Lobbying', noun: 'lobbying', what: 'which governments it lobbied through a museum',
       value: () => null,
-      text: f => { const g = [...new Set(tiesFor(f, 'other').flatMap(t => (t.links || []).filter(l => l.measure === 'other').map(l => l.gov)).filter(Boolean))]; return g.length ? `lobbying ${g.length > 1 ? g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1] : g[0]}` : ''; } },
-    // The places that pay their own way, the other side of the map (user, 18 Nov 2026: "add tab about the places that have
-    // no funding, self funded institions"; of three readings offered, "Pays its own way"). It is a measure of spaces, not of
-    // funders, so no funder is drawn under it: the spaces it names are rings with their names, the rest of the world faint.
-    self: { label: 'Self-funded', noun: 'self-funding', what: 'the places that pay their own way',
-      value: () => null, text: () => '' },
+      text: f => { const g = [...new Set(tiesFor(f, 'lobbying').flatMap(t => (t.links || []).map(govOf)).filter(Boolean))]; return g.length ? `lobbying ${g.length > 1 ? g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1] : g[0]}` : ''; } },
+    // Self-funded left the Influence map (user, 6 Dec 2026: "It shows cultural space rather sponsors"): every filter here is
+    // about funders. It is a filter over the museums now (assets/layers.js, SPACE_TEST.self).
   };
-  // A space pays its own way when either
-  //   - its accounts (the record's `finance`, read from a filed annual report) show at least half its income earned:
-  //     tickets, shop, hire, sales, the money a place makes itself rather than is given; or
-  //   - its record says in its own words that sales, visitors or artists pay for it, and names no private funder: the
-  //     three below, read by hand on 18 Nov 2026 from the records' funding lines.
-  // "Artist-run" alone is not enough: Khoj names the Ford Foundation and Sangeeta Jindal, the Lagos Biennial Terra and Ford,
-  // Urban Shaman runs on the Canada Council. Nor is "self-funded by its founder": a founder's own fortune is private money
-  // too (Ishara, Fabrika's paper mill, Bandjoun Station's coffee plantations), and Kupalaŭcy's record names projects paid
-  // through a politician's foundation. tests/influence.test.mjs checks that these ids are records.
-  const SELF_RECORDS = ['the-factory-contemporary-arts-centre-ho-chi-minh-city', 'taipei-contemporary-art-center-taipei', 'le-cube-independent-art-room-rabat'];
-  let SELF = null;
-  function selfFunded() {
-    if (SELF) return SELF;
-    const insts = g('ALL_INSTITUTIONS') || []; if (!insts.length) return new Map();
-    SELF = new Map();
-    insts.forEach(i => {
-      const f = i.finance;
-      if (f && f.income > 0 && f.earned != null && f.earned / f.income >= 0.5) {
-        const pct = Math.round(100 * f.earned / f.income);
-        SELF.set(i.id, { name: i.name, why: `earns ${pct}% of its income itself${f.fy ? ` (${f.fy} accounts)` : ''}`, source: f.url || '', share: f.earned / f.income });
-      }
-    });
-    SELF_RECORDS.forEach(id => { const i = insts.find(q => q.id === id); if (i && !SELF.has(id)) SELF.set(id, { name: i.name, why: (i.funding || '').split(/(?<=\.)\s/).find(x => /self-funded|sales|paid by artists/i.test(x)) || i.funding || '', source: (i.sources || [])[0] || '', share: null }); });
-    return SELF;
-  }
   let MEASURE = 'culture';
   // A money measure shows only where a record ties it to a space (user, 17 Nov 2026: "the lobbying need to appear only if it
   // was shown at that particular cultural space not that the company does lobbying in general, same for other filters").
@@ -413,7 +383,7 @@
   // giving at a space by definition, so every tie counts for it. A funder with no linked tie is not drawn under the measure,
   // and a picked funder's lines go only to the linked spaces.
   // Under a filter for what a funder got, a tie counts when the ledger gives it that kind.
-  const tiesFor = (f, m = MEASURE) => WHOLE[m] ? f.ties : GOT[m] ? f.ties.filter(t => (t.kinds || []).includes(m)) : f.ties.filter(t => (t.links || []).some(l => l.measure === m));
+  const tiesFor = (f, m = MEASURE) => WHOLE[m] ? f.ties : GOT[m] ? f.ties.filter(t => (t.kinds || []).includes(m)) : f.ties.filter(t => (t.links || []).some(l => m === 'lobbying' ? l.measure !== 'politics' : l.measure === m));
   const shown = f => mapSpaces(f).size > 0;
   // ---- The field: the money as presence, its absence as fading ----
   // (user, 18 Nov 2026: "Maybe it's a little bit about fading out where the money doesn't go? And not using the lines as
@@ -444,12 +414,11 @@
   const inkStep = (n, max) => n ? Math.max(1, Math.round(STEPS * Math.log(1 + n) / Math.log(1 + max))) : 0;
   const stepAlpha = k => k ? 0.3 + 0.7 * k / STEPS : FAINT;
   function field(ctx, project, r, cx, cy, ink, insts) {
-    const R = reach(), sel = g('selectedInstitution'), paths = [], selfOn = MEASURE === 'self' && !picked;
+    const R = reach(), sel = g('selectedInstitution'), paths = [];
     insts.forEach(i => {
       if (typeof i.lat !== 'number' || i === sel || (pickedSpaces && pickedSpaces.has(i.id))) return;
-      if (selfOn && selfFunded().has(i.id)) return;
       const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front) return;
-      const k = picked || selfOn ? 0 : inkStep(R.by.get(i.id) || 0, R.max);
+      const k = picked ? 0 : inkStep(R.by.get(i.id) || 0, R.max);
       (paths[k] || (paths[k] = [])).push(pt);
     });
     ctx.fillStyle = ink;
@@ -471,16 +440,6 @@
   }
   function sayMeasure() {
     const M = MEASURES[MEASURE];
-    if (MEASURE === 'self') {
-      // The accounts first, those that earn most of their income at the top, then the records read by hand.
-      const list = [...selfFunded()].sort((a, b) => (b[1].share == null ? -1 : b[1].share) - (a[1].share == null ? -1 : a[1].share));
-      const items = list.map(([id, x]) => `<li><a href="#" class="influence-space-link" data-influence-space="${esc(id)}">${esc(x.name)}</a>: ${esc(x.why)}${x.source ? ` <a class="influence-meta" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(host(x.source))}</a>` : ''}</li>`).join('');
-      // The list is kept out of assets/repeats.js: its lines differ by the place's name only (the National Theatre and English
-      // National Ballet both earn 64% in their 2024-25 accounts on the same register), so the pass took one for a repeat. And
-      // they are places, not all museums: an orchestra, a ballet, a college and a festival pay their own way too.
-      say(`<div class="influence-chat"><p class="no-indent">Self-funded: ${list.length} places that earn most of their own income. Their accounts show at least half of it comes from tickets, shops, venue hire and sales, or their record says sales and artists fund them. Money from a founder is not counted as earned income.</p><ul class="influence-funders" data-repeat-ok>${items}</ul></div>`);
-      return;
-    }
     // A measure that counts museums (Culture, its two sides, what a funder got) says its top six; a money measure lists
     // every funder with the museums its record ties the money to.
     const counted = !!(WHOLE[MEASURE] || GOT[MEASURE] || COUNTED[MEASURE]);
@@ -502,7 +461,7 @@
   // The buttons sit in the map's filter row (#gmdChips on a desktop, #gmChips on a phone) and take its place while the mode is
   // on: the space filters have nothing to filter when the map shows funders. assets/layers.js rebuilds that row, so the
   // buttons are put back whenever they go.
-  const MEASURE_COLOURS = { culture: '#ffb066', us: '#8fc1ff', eu: '#d6a8ff', politics: '#f4b6c8', other: '#f2d95c', self: '#7fd1ae',
+  const MEASURE_COLOURS = { culture: '#ffb066', lobbying: '#f2d95c',
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 10.5:1 or better.
     private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8',
     // Propaganda in a pale form of the Propaganda filter's pink (#ff5fa0, index.html), 6 Dec 2026.
@@ -516,7 +475,7 @@
         // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
         // atlas.css (.has-color + --layer-color): a pale wash off, the full fill on. Black text on every fill measures 10.9:1 or better.
         b.style.setProperty('--layer-color', MEASURE_COLOURS[k]); b.classList.add('has-color');
-        b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : k === 'self' ? `Show ${M.what}` : `${M.label} at a museum`;
+        b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : `${M.label} at a museum`;
         // A chip leaves one-space mode (user, 20 Nov 2026: "when i click filter map need to show spaces back and get out of
         // one space mode"): the space opened by its Money map button, or a funder picked, lets go, so the measure is read
         // across every space on the map rather than round the one.
@@ -565,7 +524,7 @@
       const byId = new Map(insts.map(i => [i.id, i]));
       const hovInst = g('hoveredInstitution'), pointed = hoverSpace || (hovInst && hovInst.id);
       ctx.strokeStyle = ink; ctx.lineWidth = 1;
-      mapSpaces(picked).forEach((x, id) => {
+      pickedMap().forEach((x, id) => {
         if (!LINES && x.open && x.direct !== false && id !== pointed) return;
         const i = byId.get(id); if (!i || typeof i.lat !== 'number') return;
         ctx.setLineDash(x.direct === false ? [1, 3] : x.open ? [] : [4, 4]);
@@ -680,10 +639,7 @@
     // in influence mode"). They are placed before the other funders' names, so those give way to them; a space whose
     // every place is taken by another name waits for the map to be zoomed in, as a funder's name does.
     const museumDots = [];
-    // Under Self-funded, with no funder picked, the places that pay their own way take the picked funder's part: rings with
-    // their names, which open the place.
-    const ringNames = picked ? new Map([...mapSpaces(picked)].map(([id, x]) => [id, x.name]))
-      : MEASURE === 'self' ? new Map([...selfFunded()].map(([id, x]) => [id, x.name])) : null;
+    const ringNames = picked ? new Map([...pickedMap()].map(([id, x]) => [id, x.name])) : null;
     if (ringNames) {
       const byId = new Map(insts.map(i => [i.id, i]));
       const spaceNames = ringNames;
@@ -854,7 +810,7 @@
       measureButtons();
       if (!landing) greet();
     } else {
-      picked = null; pickedSpaces = null; hover = null; hoverSpace = null; MEASURE = 'culture'; paintMeasureButtons();
+      picked = null; pickedSpaces = null; LENS = 'reach'; lensIds = null; hover = null; hoverSpace = null; MEASURE = 'culture'; paintMeasureButtons();
       say('<p class="no-indent">The map now shows the museums. Pick one to see who funds it.</p>');
     }
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
@@ -933,6 +889,8 @@
   }
   // A funder named in the chat or in a ledger opens its record, which then leads with what it got.
   document.addEventListener('click', ev => {
+    const lens = ev.target.closest && ev.target.closest('[data-influence-lens]');
+    if (lens) { ev.preventDefault(); setLens(lens.getAttribute('data-influence-lens-funder'), lens.getAttribute('data-influence-lens')); return; }
     const b = ev.target.closest && ev.target.closest('[data-influence-funder]');
     if (b) { ev.preventDefault(); openFunder(b.getAttribute('data-influence-funder')); return; }
     const s = ev.target.closest && ev.target.closest('[data-influence-space]');
@@ -966,11 +924,83 @@
     const list = [...mapSpaces(f, 'culture')].map(([id, x]) => ({ id, name: x.name, city: city.get(id) || '', open: x.open })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
     if (!list.length) return;
     const rows = list.map(x => `<li><a href="#" class="influence-space-link" data-influence-space="${esc(x.id)}">${esc(x.name)}</a>${x.city || !x.open ? `<span class="influence-meta">${x.city ? ', ' + esc(x.city) : ''}${x.open ? '' : ', ended'}</span>` : ''}</li>`).join('');
-    const art = artLine(f);
+    const L = lensesOf(f), r = L && L.reach;
+    const where = r && r.countries.length ? ` in ${plural(r.cities, 'city', 'cities')} and ${plural(r.countries.length, 'country', 'countries')}` : '';
+    const most = r && r.countries.length > 1 ? `Most in ${r.countries.slice(0, 3).map(([c, n]) => `${c} ${n}`).join(', ')}.` : '';
     say(`<div class="influence-chat">
-<p class="no-indent">${esc(f.name)}: ${plural(list.length, 'museum')}.</p>${art ? `
-<p class="no-indent">${esc(art)}</p>` : ''}
+<p class="no-indent">${esc(f.name)}: ${plural(list.length, 'museum')}${esc(where)}.${most ? ' ' + esc(most) : ''}</p>${lensButtons(f, L, 'reach')}
 <ul class="influence-funders">${rows}</ul>
+</div>`);
+  }
+
+  // ---- The five dimensions (assets/influence-lenses.js) ----
+  // How many funders on the map reach each museum, the funding maps' as well as the ledger's, public and private: a museum
+  // with one is one where the atlas records no other funder.
+  let COUNTS = null;
+  function funderCounts() {
+    const key = DATA.funders.length + ':' + merged + ':' + studyMerged;
+    if (COUNTS && COUNTS.key === key) return COUNTS.by;
+    const by = new Map();
+    DATA.funders.forEach(x => mapSpaces(x, 'culture').forEach((_, id) => by.set(id, (by.get(id) || 0) + 1)));
+    COUNTS = { key, by };
+    return by;
+  }
+  function lensesOf(f) {
+    const Ls = window.AtlasLenses; if (!Ls) return null;
+    const spaces = mapSpaces(f, 'culture');
+    const insts = new Map((g('ALL_INSTITUTIONS') || []).map(i => [i.id, i]));
+    const out = {
+      reach: Ls.reachOf(spaces, insts),
+      art: artGroups(f),
+      dependence: Ls.dependenceOf(f.ties, spaces, funderCounts()),
+      power: Ls.powerOf(f.ties),
+      network: Ls.networkOf(f.ties)
+    };
+    out.list = Ls.available(out);
+    return out;
+  }
+  // The lens buttons under a picked funder's first line. Only the lenses with something to show are offered, and none
+  // at all when Reach is the only one.
+  function lensButtons(f, L, current) {
+    if (!L || L.list.length < 2) return '';
+    return `
+<div class="influence-lenses" role="group" aria-label="Read ${esc(f.name)} by">${L.list.map(l => `<button type="button" class="curator-followup-pill" data-influence-lens="${esc(l.key)}" data-influence-lens-funder="${esc(f.key)}" aria-pressed="${l.key === current}" title="${esc(l.title)}">${esc(l.label)}</button>`).join('')}</div>`;
+  }
+  const spaceLink = x => `<a href="#" class="influence-space-link" data-influence-space="${esc(x.id)}">${esc(x.name)}</a>`;
+  const names = list => list.map(spaceLink).join(', ');
+  function setLens(key, k) {
+    const f = BY_FUNDER.get(key); if (!f) return;
+    if (picked !== f) openFunder(key);
+    const L = lensesOf(f); if (!L || !L.list.some(l => l.key === k)) return;
+    LENS = k;
+    lensIds = k === 'dependence' ? L.dependence.ids : k === 'power' ? L.power.ids : k === 'network' ? L.network.ids
+      : k === 'selection' ? new Set([...L.art].filter(([a]) => a !== 'none').flatMap(([, l]) => l.map(x => x.id))) : null;
+    pickedSpaces = lensIds ? new Set([...spacesOf(f)].filter(id => lensIds.has(id))) : spacesOf(f);
+    if (typeof window.atlasRefilter === 'function') window.atlasRefilter(); else if (window.scheduleRender) window.scheduleRender();
+    if (k === 'reach') { sayFunderSpaces(f); return; }
+    sayLens(f, L, k);
+  }
+  function sayLens(f, L, k) {
+    const title = window.AtlasLenses.LENSES.find(l => l.key === k).title;
+    let body = '';
+    if (k === 'selection') {
+      const keys = [...ART_KEYS, ...NOT_ART].filter(a => L.art.has(a));
+      body = `<ul class="influence-funders">${keys.map(a => `<li><span class="lead-in">${esc(artLabel(a))} ${L.art.get(a).length}.</span> ${names(L.art.get(a))}</li>`).join('')}</ul>`
+        + (L.art.has('none') ? `<p class="no-indent influence-meta">The atlas does not yet say what ${plural(L.art.get('none').length, 'other museum')} show${L.art.get('none').length === 1 ? 's' : ''}.</p>` : '');
+    } else if (k === 'dependence') {
+      const d = L.dependence, parts = [];
+      if (d.sole.length) parts.push(`<p class="no-indent">The only funder the atlas records at ${plural(d.sole.length, 'museum')}: ${names(d.sole)}.</p>`);
+      if (d.repeat.length) parts.push(`<p class="no-indent">Gave in more than one year at ${plural(d.repeat.length, 'museum')}:</p><ul class="influence-funders">${d.repeat.map(x => `<li>${spaceLink(x)}<span class="influence-meta">, ${x.first} to ${x.last}</span></li>`).join('')}</ul>`);
+      body = parts.join('');
+    } else if (k === 'power') {
+      body = `<ul class="influence-funders">${L.power.groups.map(gr => `<li><span class="lead-in">${esc(label(gr.kind))} ${gr.spaces.length}.</span> ${names(gr.spaces)}</li>`).join('')}</ul>`;
+    } else if (k === 'network') {
+      const lead = L.network.govs.length ? `<p class="no-indent">Governments reached through its museums: ${esc(L.network.govs.join(', '))}.</p>` : '';
+      body = lead + `<ul class="influence-funders">${L.network.lines.map(x => `<li>${spaceLink(x)}: ${esc(x.text)}${x.source ? ` <a class="influence-meta" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(host(x.source))}</a>` : ''}</li>`).join('')}</ul>`;
+    }
+    say(`<div class="influence-chat" data-repeat-ok>
+<p class="no-indent">${esc(f.name)}, ${esc(title.toLowerCase())}.</p>${lensButtons(f, L, k)}
+${body}
 </div>`);
   }
   let openFor = null;   // the funder whose record the ledger was asked for, so the ledger finds it even under another spelling
@@ -1134,85 +1164,14 @@
     return row('Giving to museums', '', `<ul class="d-row-list influence-list"><li class="influence-entry"><p class="no-indent">${esc(body)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li></ul>`);
   }
 
-  // What it spent lobbying the US government and the EU, back on the record (user, 28 Nov 2026: "add us and eu lobbying
-  // ... if that exists"; it was taken out on 17 Nov 2026). Drawn only where data/influence_senders.json holds a figure:
-  // US from the Lobbying Disclosure Act reports, EU from the Transparency Register, each with its own source. No filing
-  // is not the same as nothing spent, so a funder with neither figure has no row.
-  function lobbyRow(f) {
-    const u = fig(f).us_lobbying, e = fig(f).eu_lobbying;
-    if (!u && !e) return '';
-    const line = (text, src) => `<li class="influence-entry"><p class="no-indent">${esc(text)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li>`;
-    let lis = '';
-    if (u && u.usd) {
-      lis += line(u.outside_only
-        ? `US government: outside lobbying firms reported ${fmtMoney(u.usd, 'USD')} in fees from it in ${u.year}.`
-        : `US government: it reported ${fmtMoney(u.usd, 'USD')} of lobbying in ${u.year}${u.filer ? `, filed as ${u.filer}` : ''}.`, u.source);
-    }
-    if (e && e.eur_max) {
-      const amount = e.eur_min ? `${fmtMoney(e.eur_min, 'EUR')} to ${fmtMoney(e.eur_max + 1, 'EUR')}` : `under ${fmtMoney(e.eur_max + 1, 'EUR')}`;
-      lis += line(`European Union: it declared ${amount} of lobbying costs for ${e.period}.`, e.source);
-    }
-    return lis ? row('US and EU lobbying', '', `<ul class="d-row-list influence-list">${lis}</ul>`) : '';
-  }
-
-  // Political giving, back on the record beside the lobbying (user, 28 Nov 2026: "add political giving if that exists").
-  // Two kinds of filing, told apart: what the company's political fund (its PAC) gave US candidates, and what the people
-  // behind a family or individual funder gave in personal contributions, both from Federal Election Commission reports
-  // for 2023 and 2024. Drawn only where data/influence_senders.json holds a figure; a company's executives are not
-  // counted as the company.
-  function politicsRow(f) {
-    const p = fig(f).political, q = fig(f).personal, uk = fig(f).uk_political, au = fig(f).au_political;
-    if (!p && !q && !uk && !au) return '';
-    const line = (text, src) => `<li class="influence-entry"><p class="no-indent">${esc(text)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li>`;
-    const years = c => String(c || '2023-24') === '2023-24' ? '2023 and 2024' : String(c);
-    let lis = '';
-    if (p && p.usd) {
-      const split = p.rep_usd != null ? ` ${fmtMoney(p.rep_usd, 'USD')} went to Republicans and ${fmtMoney(p.dem_usd || 0, 'USD')} to Democrats.` : '';
-      // `fund_of` names the company where the funder is not simply that company (Microsoft's fund on "Bill Gates and
-      // Microsoft", Ford Motor's on "Ford Foundation and Ford Motor", a US arm such as Beam Suntory).
-      lis += line(`${p.fund_of ? `The political fund of ${p.fund_of}` : 'Its company political fund'} gave US candidates ${fmtMoney(p.usd, 'USD')} in ${years(p.cycle)}.${split}`, p.source);
-    }
-    ((q && q.people) || []).forEach(x => {
-      if (!x.usd) return;
-      // Recipients are named only where the largest gift is a large one; three $7k gifts say nothing about $301k.
-      const top = (x.top || []).length && x.top[0].usd >= 25000 ? x.top.filter(t => t.usd >= 25000).slice(0, 3).map(t => `${t.name} (${fmtMoney(t.usd, 'USD')})`) : [];
-      lis += line(`${x.name} gave ${fmtMoney(x.usd, 'USD')} in personal political contributions in ${years(q.cycle)}.${top.length ? ` The largest went to ${top.length > 1 ? top.slice(0, -1).join(', ') + ' and ' + top[top.length - 1] : top[0]}.` : ''}`, x.source);
-    });
-    // UK donations to political parties, from the Electoral Commission's register (28 Nov 2026), donor by donor: a bequest
-    // and a gift in kind are said as such.
-    ((uk && uk.donors) || []).forEach(x => {
-      if (!x.gbp) return;
-      const n = x.n > 1 ? `${x.n} donations` : 'one donation';
-      const text = x.bequest ? `${x.name}'s estate left ${fmtMoney(x.gbp, 'GBP')} to ${x.party}, a bequest the party accepted in 2023.`
-        : x.in_kind ? `${x.name} gave ${x.party} ${fmtMoney(x.gbp, 'GBP')} in kind in ${years(uk.period)}: ${x.in_kind} (${n}).`
-        : `${x.name} gave ${fmtMoney(x.gbp, 'GBP')} to ${x.party} in ${years(uk.period)} (${n}).`;
-      lis += line(text, x.source);
-    });
-    // Australian donations, from the donor's own returns to the Australian Electoral Commission for the two financial
-    // years to June 2025 (28 Nov 2026): the total, then the split between Labor and the Liberal and National parties, and
-    // any other recipient by name.
-    ((au && au.donors) || []).forEach(x => {
-      if (!x.aud) return;
-      const parts = [];
-      if (x.labor_aud) parts.push(`${fmtMoney(x.labor_aud, 'AUD')} to Labor`);
-      if (x.coalition_aud) parts.push(`${fmtMoney(x.coalition_aud, 'AUD')} to the Liberal and National parties`);
-      (x.other || []).forEach(o => parts.push(`${fmtMoney(o.aud, 'AUD')} to ${o.to}`));
-      const split = parts.length > 1 ? `: ${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts.length ? `, ${parts[0].replace(/^A\$[^ ]+ /, 'all ')}` : '';
-      lis += line(`${x.name} reported ${fmtMoney(x.aud, 'AUD')} in political donations in Australia in the two years to June 2025${split}.`, x.source);
-    });
-    // A US personal figure counts only gifts where the donor reported the company or foundation as employer, so it can be
-    // a floor; the row says so instead of letting a small sum read as the whole.
-    const floor = q && (q.people || []).length ? '<p class="no-indent influence-meta">US personal figures count only gifts where the donor reported their company or foundation as employer, so a total can be lower than what the person gave.</p>' : '';
-    return lis ? row('Political giving', '', `<ul class="d-row-list influence-list">${lis}</ul>${floor}`) : '';
-  }
-
-  // What the records say its lobbying or political money did at a space, measure by measure, each with its source.
+  // Lobbying done through a space or a show the funder paid for, each with its source (the Lobbying filter's links).
+  // Hospitality, openings and board seats stay in the ledger as access, not here; political giving is not shown.
   function linkRows(f) {
-    const items = f.ties.flatMap(t => (t.links || []).map(l => ({ t, l })));
+    const items = f.ties.flatMap(t => (t.links || []).filter(l => l.measure !== 'politics').map(l => ({ t, l })));
     if (!items.length) return '';
-    const what = { us: 'US lobbying', eu: 'EU lobbying', politics: 'Political giving', other: 'Other lobbying' };
+    const what = { us: 'Lobbying, United States', eu: 'Lobbying, EU', politics: 'Political giving', other: 'Lobbying' };
     const lis = items.map(({ t, l }) => `<li class="influence-entry"><p class="no-indent"><span class="influence-who"><a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a></span> <span class="lead-in">${esc(what[l.measure] || l.measure)}${l.gov ? `, ${esc(l.gov)}` : ''}.</span> ${esc(l.text)}</p>${l.source ? `<p class="no-indent influence-meta"><a href="${esc(l.source)}" target="_blank" rel="noopener noreferrer">${esc(host(l.source))}</a></p>` : ''}</li>`);
-    return row('Lobbying recorded at a museum', '', foldList(lis));
+    return row('Lobbying through a museum', '', foldList(lis));
   }
   // ---- What art the money pays for ----
   // Reader feedback (user, 19 Nov 2026): "see what kind of influence they're buying. I.e. are they funding modern art,
@@ -1310,8 +1269,9 @@
     let html = c.came;
     html += compareRow(f);
     html += artRow(f);
-    html += lobbyRow(f);
-    html += politicsRow(f);
+    // No lobbying or political giving totals and no lobbying around a museum (user, 6 Dec 2026: "fix this ... the records
+    // keep each funder's lobbying and political giving totals"; "funders need to directly lobby through sponsoring art pieces
+    // that do lobbying"): the record keeps only lobbying done through a space or a show it paid for (linkRows).
     html += linkRows(f);
     html += senderRows(f);
     html += c.money;

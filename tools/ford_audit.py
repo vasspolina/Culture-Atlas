@@ -526,6 +526,8 @@ def apply_found(rows):
         via = f" to {r['via']}" if r['via'] else (f" to {r['grantee_legal_name']}" if r['grantee_legal_name'] != (r['space_name'] or '') else '')
         summary = f"{amt}{via}{when}: {r['purpose'][0].lower() + r['purpose'][1:]}."
         kinds = ['building'] if r['class'] == 'capital' else ['programme'] if r['class'] in ('exhibition', 'festival', 'programme', 'education', 'research') else ['money']
+        if r['via']:
+            kinds = ['money']   # paid to another body: nothing documented came with it at the space (and no Power lens entry)
         e = {'kinds': kinds, 'summary': summary, 'date': r['approved'] or '', 'source': r['source'], 'ended': r['status'] == 'historical',
              'grant': {k: r[k] for k in ('grant_id', 'grantee_legal_name', 'amount', 'currency', 'amount_type', 'approved', 'start', 'end', 'status',
                                          'class', 'restriction', 'programme', 'channel', 'via', 'read_via', 'confidence', 'unknown')}}
@@ -631,6 +633,13 @@ def main():
     json.dump(st, open(os.path.join(OUT, 'stats.json'), 'w'), ensure_ascii=False, indent=1)
     orig = json.load(open(os.path.join(OUT, 'original', 'influence_ford.json')))
     json.dump(relationships(rows, orig), open(os.path.join(OUT, 'relationships.json'), 'w'), ensure_ascii=False, indent=1)
+    # A second run finds the record edits already made: the log keeps the first run's before and after.
+    prev_path = os.path.join(OUT, 'record_changes.json')
+    if os.path.exists(prev_path):
+        prev = json.load(open(prev_path))
+        rec_changes = rec_changes or prev.get('records', [])
+        review_changes = review_changes if len(review_changes) >= len(prev.get('review', [])) else prev['review']
+        prof = prof or prev.get('profiles', [])
     json.dump({'records': rec_changes, 'review': review_changes, 'sender': sender, 'profiles': prof},
               open(os.path.join(OUT, 'record_changes.json'), 'w'), ensure_ascii=False, indent=1)
     print(f"{len(rows)} grant rows ({st['database_grants_direct']} direct from the database), {len(rec_changes)} record fields, {len(review_changes)} verdicts changed")
