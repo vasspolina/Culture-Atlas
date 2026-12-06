@@ -22,6 +22,7 @@ scripts, so most tests load them into a `vm` context and call what they set on t
 | `name-request.test.mjs`, `names.test.mjs` | Matching a typed space or city name to a record. |
 | `record-questions.test.mjs` | A record's open questions (`assets/record-questions.js`): none the record already answers, two or three for every record, worded by the text rules. |
 | `release.test.mjs` | The page reloads itself when its release differs from the live one. |
+| `critic-answer.test.mjs` | A question about critics is answered from the record's own press pieces (`assets/critic-answer.js`). |
 | `plain-words.test.mjs` | Stock phrases are taken out of a chat answer (`assets/plain-words.js`); quoted words, names and figures stay. |
 | `repeats.test.mjs` | A sentence is never shown twice. Also run by the deploy workflow. |
 | `typeset.test.mjs` | `assets/typeset.js`: a quotation inside a quotation takes the inner marks, and setting a text twice changes nothing. |

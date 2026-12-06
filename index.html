@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1049"></script>
+  <script src="assets/load-image-data.js?v=1050"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,19 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1049">
-  <link rel="stylesheet" href="assets/sheet.css?v=1049">
-  <script src="assets/config.js?v=1049"></script>
-  <script src="assets/analytics.js?v=1049"></script>
-  <script src="assets/subtopic.js?v=1049"></script>
-  <script src="assets/record-questions.js?v=1049"></script>
-  <script src="assets/landing.js?v=1049"></script>
-  <script src="assets/names.js?v=1049"></script>
-  <script src="assets/grounding.js?v=1049"></script>
-  <script src="assets/repeats.js?v=1049"></script>
-  <script src="assets/plain-words.js?v=1049"></script>
-  <script src="assets/intro-narration.js?v=1049"></script>
-  <script src="assets/first-search.js?v=1049"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1050">
+  <link rel="stylesheet" href="assets/sheet.css?v=1050">
+  <script src="assets/config.js?v=1050"></script>
+  <script src="assets/analytics.js?v=1050"></script>
+  <script src="assets/subtopic.js?v=1050"></script>
+  <script src="assets/record-questions.js?v=1050"></script>
+  <script src="assets/landing.js?v=1050"></script>
+  <script src="assets/names.js?v=1050"></script>
+  <script src="assets/grounding.js?v=1050"></script>
+  <script src="assets/repeats.js?v=1050"></script>
+  <script src="assets/plain-words.js?v=1050"></script>
+  <script src="assets/critic-answer.js?v=1050"></script>
+  <script src="assets/intro-narration.js?v=1050"></script>
+  <script src="assets/first-search.js?v=1050"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -177,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1049"></script>
+  <script src="assets/load-image.js?v=1050"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1213,8 +1214,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1049"></script>
-  <script src="assets/money-ids.js?v=1049"></script>
+  <script src="assets/institutions.js?v=1050"></script>
+  <script src="assets/money-ids.js?v=1050"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11133,14 +11134,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1049';
+    const ATLAS_RELEASE = 'culture-atlas-v1050';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1049').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1050').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -19024,6 +19025,23 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         return;
       }
       // The critical frames (data/research_attach/institutional_critiques.json): quotations with author, title, publication and date, one frame per museum type.
+      // What critics say about one museum is printed from its record (assets/critic-answer.js): the pieces in the art press,
+      // each with its outlet, title, link and what it says, then the critics the record quotes. The model answered this with
+      // commentary of its own and named no critic (6 Dec 2026), so it is not asked. A question that also asks about money,
+      // or one about theory, still goes on to the model and the frames below.
+      if (target && window.AtlasCritics && AtlasCritics.asksOnly(query) && AtlasCritics.has(target)) {
+        focus(target);
+        const c = AtlasCritics.parts(target, 6);
+        const li = (it) => {
+          const o = it.url ? `<a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.outlet || 'Source')}</a>` : escapeHtml(it.outlet);
+          const said = it.points.map(t => escapeHtml(proseEnd(t))).join('<br>');
+          return `<li class="flex items-start gap-2_5"><div class="flex-1 min-w-0">${o}${it.title ? ', ' + escapeHtml(proseEnd(it.title)) + ' ' : (it.date ? ` (${escapeHtml(it.date)})` : '') + ': '}${said}</div></li>`;
+        };
+        const list = c.items.length ? `<ul class="curator-bullet-list space-y-2 my-2_5 pl-0_5">${c.items.map(li).join('')}</ul>` : '';
+        const more = c.more ? `<p>${c.more} more ${c.more === 1 ? 'piece is' : 'pieces are'} in Details, under In the art press.</p>` : '';
+        answer(`<p>${formatInstLink(target)}${c.overall ? ': ' + escapeHtml(proseEnd(c.overall)) : '.'}</p>${list}${more}${c.note ? `<p>${escapeHtml(proseEnd(c.note))}</p>` : ''}`, chipsAbout(target, 3, [/\bcritics?\b/i]));
+        return;
+      }
       if (target && asks(/\b(critics?|critiques?|criticism|theor(?:y|ists?)|critical frames?)\b/) && await askModel()) return;
       if (asks(/\b(critics?|critiques?|criticism|theor(?:y|ists?)|critical frames?)\b/)) {
         if (target) {
@@ -21744,7 +21762,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const flagOf = (i) => (i.flags || []).filter(f => flagWords[f]);
       const hasEpstein = (i) => (i.epstein_records || []).length > 0 || ((i.flags || []).includes('Epstein-linked') && !!i.why_flagged);
       const hasAccounts = (i) => ((i.gossip_data || {}).accounts || []).length > 0;
-      const hasCritique = (i) => (i.visual_critiques || []).some(v => v && v.kind === 'theory');
+      const hasCritique = (i) => (i.visual_critiques || []).some(v => v && v.kind === 'theory') || !!(window.AtlasCritics && AtlasCritics.has(i));
       // Fourteen records carry the protest flag while their text says none was found; those are not asked about a protest.
       const hasProtest = (i) => !!i.why_flagged && !/\b(no|never) protest/i.test(i.why_flagged) && (i.flags || []).some(f => /protest|boycott|dropped under pressure/i.test(f));
       const hasGrade = (i) => !!i.grade && !!i.grade_basis;
@@ -21865,7 +21883,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const moneyQ = (i) => hasMoney(i) ? `Who funds ${i.name} and with how much?` : '';
       const gradeQ = (i) => i.grade && i.grade_basis ? `Why is ${i.name} graded ${gradeLetter(i.grade)}?` : '';
       const staffQ = (i) => ((i.gossip_data || {}).accounts || []).length ? `What do employees report at ${i.name}?` : '';
-      const criticQ = (i) => (i.visual_critiques || []).some(v => v.kind === 'theory') ? `What do critics say about ${i.name}?` : '';
+      const criticQ = (i) => (i.visual_critiques || []).some(v => v.kind === 'theory') || (window.AtlasCritics && AtlasCritics.has(i)) ? `What do critics say about ${i.name}?` : '';
       const epsteinQ = (i) => (i.epstein_records || []).length ? `What is ${i.name}’s Epstein link?` : '';
       // Gossip questions (notes/gossip-criteria.md): one per space whose record reports something, a watch line that passes the
       // gossip test included. Their answer is a balloon, so they take the gossip fill (tier G), as do the employee-account questions.
@@ -23695,27 +23713,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1049"></script>
-<script src="assets/note-aids.js?v=1049" defer></script>
-<script src="assets/place-list.js?v=1049" defer></script>
-<script src="assets/chat-share.js?v=1049" defer></script>
-<script src="assets/note-files.js?v=1049" defer></script>
-<script src="assets/funding-views.js?v=1049"></script>
-<script src="assets/years.js?v=1049"></script>
-<script src="assets/layers.js?v=1049"></script>
-<script src="assets/critique-gallery-data.js?v=1049"></script>
-<script src="assets/critique-captions.js?v=1049"></script>
-<script src="assets/critique-gallery.js?v=1049"></script>
-<script src="assets/hq-detail.js?v=1049"></script>
-<script src="assets/influence-lenses.js?v=1049"></script>
-<script src="assets/influence-mode.js?v=1049"></script>
-<script src="assets/bubbles.js?v=1049" defer></script>
-<script src="assets/phone-maps.js?v=1049"></script>
-<script src="assets/desktop-maps.js?v=1049"></script>
-<script src="assets/chat-resize.js?v=1049"></script>
-<script src="assets/frame-refusers.js?v=1049"></script>
-<script src="assets/link-pane.js?v=1049"></script>
-<script src="assets/tab-suggest.js?v=1049"></script>
-<script src="assets/permalinks.js?v=1049"></script>
+<script src="assets/typeset.js?v=1050"></script>
+<script src="assets/note-aids.js?v=1050" defer></script>
+<script src="assets/place-list.js?v=1050" defer></script>
+<script src="assets/chat-share.js?v=1050" defer></script>
+<script src="assets/note-files.js?v=1050" defer></script>
+<script src="assets/funding-views.js?v=1050"></script>
+<script src="assets/years.js?v=1050"></script>
+<script src="assets/layers.js?v=1050"></script>
+<script src="assets/critique-gallery-data.js?v=1050"></script>
+<script src="assets/critique-captions.js?v=1050"></script>
+<script src="assets/critique-gallery.js?v=1050"></script>
+<script src="assets/hq-detail.js?v=1050"></script>
+<script src="assets/influence-lenses.js?v=1050"></script>
+<script src="assets/influence-mode.js?v=1050"></script>
+<script src="assets/bubbles.js?v=1050" defer></script>
+<script src="assets/phone-maps.js?v=1050"></script>
+<script src="assets/desktop-maps.js?v=1050"></script>
+<script src="assets/chat-resize.js?v=1050"></script>
+<script src="assets/frame-refusers.js?v=1050"></script>
+<script src="assets/link-pane.js?v=1050"></script>
+<script src="assets/tab-suggest.js?v=1050"></script>
+<script src="assets/permalinks.js?v=1050"></script>
 </body>
 </html>
