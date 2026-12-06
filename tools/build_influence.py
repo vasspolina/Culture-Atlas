@@ -302,7 +302,9 @@ FUNDERS = [
     # what private money buys. Keys reuse assets/hq.json's office keys where it has one.
     ('mellon', 'Mellon (the Mellon Foundation and the Mellon family funds)', 'family', r'Mellon'),
     ('andywarhol', 'Andy Warhol Foundation', 'family', r'Warhol Foundation|Andy Warhol Foundation'),
-    ('ford', 'Ford Foundation and Ford Motor', 'family', r'Ford Foundation|Ford Motor|Ford Fund'),
+    # The Ford Foundation alone (Ford audit, 6 Dec 2026): the company, its Ford Motor Company Fund and its PAC are other bodies
+    # and no record ties them to a space; "Ford Fund" and "Ford Motor" no longer match. Kind 'found': no family governs it.
+    ('ford', 'Ford Foundation', 'found', r'Ford Foundation|Fundación Ford|Fondation Ford|Fundação Ford'),
     ('getty', 'Getty (J. Paul Getty Trust and the Getty family)', 'family', r'\bGetty\b(?! Images)'),
     ('rockefellerbrothers', 'Rockefeller family and foundations', 'family', r'Rockefeller'),
     ('luce', 'Henry Luce Foundation', 'family', r'Luce Foundation|Henry Luce'),
@@ -695,6 +697,8 @@ def build_layer(cands):
             # What ties a money measure to this space (assets/influence-mode.js shows US lobbying, EU lobbying or political
             # giving only at a space a record links it to): [{measure: 'us' | 'eu' | 'politics', text, source}].
             **({'links': v['links']} if v.get('links') else {}),
+            # Money that reached the space through another body (Ford audit): the map draws no direct money line for it.
+            **({'via': v['via']} if v.get('via') else {}),
             **({'unmatched': True} if unmatched else {}),
         })
     # What came with the money, researched on the web for the funders whose ledger held money alone (user, 27 Nov 2026:
@@ -722,6 +726,10 @@ def build_layer(cands):
                     # A researched entry can tie a money measure to the space too (user, 6 Dec 2026: "Add more information
                     # that influence map filters reflect"): the same [{measure, text, source, gov?}] as a review verdict's.
                     **({'links': e['links']} if e.get('links') else {}),
+                    # A grant from a funder's own database (Ford audit, 6 Dec 2026): amount, dates, class, restriction, channel and
+                    # what is not known, for the record to show. `via` names a body the money went through.
+                    **({'grant': e['grant']} if e.get('grant') else {}),
+                    **({'via': e['grant']['via']} if e.get('grant', {}).get('via') else {}),
                 })
     for f in funders.values():
         f['ties'].sort(key=lambda t: (t['space_name'], t['date']))

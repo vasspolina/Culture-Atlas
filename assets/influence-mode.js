@@ -35,7 +35,7 @@
   function load() {
     if (DATA) return Promise.resolve(DATA);
     if (loading) return loading;
-    loading = fetch('assets/influence.json?v=40', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    loading = fetch('assets/influence.json?v=41', { cache: 'no-cache' }).then(r => r.json()).then(d => {
       DATA = d;
       d.funders.forEach(f => {
         BY_FUNDER.set(f.key, f);
@@ -184,7 +184,9 @@
       mapSpaces(f, 'culture').forEach((x, id) => { if (P.has(id)) out.set(id, x); });
       return (c[m] = out);
     }
-    tiesFor(f, m).forEach(t => { const x = out.get(t.space) || { name: t.space_name, open: false }; if (!t.ended) x.open = true; out.set(t.space, x); });
+    // `direct`: some tie here is not money passed through another body (Ford audit). A space reached only through one is
+    // drawn dotted, so no direct money line runs from the funder to it.
+    tiesFor(f, m).forEach(t => { const x = out.get(t.space) || { name: t.space_name, open: false, direct: false }; if (!t.ended) x.open = true; if (!t.via) x.direct = true; out.set(t.space, x); });
     if (WHOLE[m]) (f.moneySpaces || []).forEach(q => { if (!out.has(q.id)) out.set(q.id, { name: q.name, open: true }); });
     return (c[m] = out);
   }
@@ -523,9 +525,9 @@
       const hovInst = g('hoveredInstitution'), pointed = hoverSpace || (hovInst && hovInst.id);
       ctx.strokeStyle = ink; ctx.lineWidth = 1;
       pickedMap().forEach((x, id) => {
-        if (!LINES && x.open && id !== pointed) return;
+        if (!LINES && x.open && x.direct !== false && id !== pointed) return;
         const i = byId.get(id); if (!i || typeof i.lat !== 'number') return;
-        ctx.setLineDash(x.open ? [] : [4, 4]);
+        ctx.setLineDash(x.direct === false ? [1, 3] : x.open ? [] : [4, 4]);
         arc(ctx, project, r, cx, cy, picked.hq, i);
       });
       ctx.setLineDash([]);
@@ -1018,9 +1020,48 @@ ${body}
     const where = withSpace ? `<a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a>${t.city ? `<span class="influence-meta">, ${esc(t.city)}</span>` : ''}` : '';
     return `<li class="influence-entry">
 <p class="no-indent">${who || where ? `<span class="influence-who">${who || where}</span> ` : ''}${kinds ? `<span class="lead-in">${esc(kinds)}.</span> ` : ''}${esc(t.summary)}</p>
-<p class="no-indent influence-meta">${[t.date ? esc(String(t.date).slice(0, 10)) : '', marks ? `<span class="influence-mark">${esc(marks)}</span>` : '', src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a>` : ''].filter(Boolean).join(' – ')}</p>
+<p class="no-indent influence-meta">${[t.date ? esc(String(t.date).slice(0, 10)) : '', marks ? `<span class="influence-mark">${esc(marks)}</span>` : '', src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a>` : ''].filter(Boolean).join(' – ')}</p>${grantMeta(t)}
 </li>`;
   };
+  // What a connection holds beyond its sentence (Ford audit, 6 Dec 2026: "When a user selects a connection, explain ... what
+  // is documented ... what remains unknown ... where the evidence can be checked"). A grant from the funder's database
+  // gives its kind of support and its channel; any tie may say what its sources leave out. Nothing is printed where the
+  // data holds nothing, so a tie with no gaps recorded keeps its two lines.
+  const RESTRICT = { unrestricted: 'Unrestricted', restricted: 'Tied to the purpose stated' };
+  const KIND_OF = { general: 'general support', exhibition: 'an exhibition', acquisition: 'acquisitions', capital: 'a building or space', education: 'education', institutional: 'the organisation itself', research: 'research', programme: 'a programme', festival: 'a festival or biennial', humanitarian: 'work outside culture' };
+  function grantMeta(t) {
+    const gr = t.grant;
+    const bits = [];
+    if (gr) {
+      if (KIND_OF[gr.class]) bits.push('For ' + KIND_OF[gr.class]);
+      if (RESTRICT[gr.restriction]) bits.push(RESTRICT[gr.restriction]);
+      if (gr.amount_type === 'awarded') bits.push('amount awarded, not paid');
+      if (gr.grantee_legal_name && t.space_name && gr.grantee_legal_name !== t.space_name && !gr.via) bits.push('grantee ' + gr.grantee_legal_name);
+    }
+    if (t.via) bits.push('through ' + t.via + ', with no onward payment documented');
+    const gaps = gr ? (gr.unknown || []).filter(x => x !== 'amount paid') : [];
+    const missing = [...gaps, ...(t.checked_missing ? [t.checked_missing] : [])];
+    let html = bits.length ? `<p class="no-indent influence-meta">${esc(bits.join('; '))}.</p>` : '';
+    if (missing.length) html += `<p class="no-indent influence-meta">Not known: ${esc(missing.join('; '))}.</p>`;
+    return html;
+  }
+  // The limits of a funder's records, and the totals its grant entries add up to (Ford audit): each grant once, money
+  // that went through another body left out, unknown amounts counted apart and never as nought.
+  function coverRow(f) {
+    const gs = f.ties.filter(x => x.grant && x.grant.channel === 'direct' && x.grant.class !== 'humanitarian');
+    if (!gs.length) return '';
+    const known = gs.map(x => x.grant.amount).filter(a => typeof a === 'number').sort((a, b) => a - b);
+    const sum = known.reduce((a, b) => a + b, 0);
+    const mid = known.length ? (known.length % 2 ? known[(known.length - 1) / 2] : (known[known.length / 2 - 1] + known[known.length / 2]) / 2) : 0;
+    const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+    const places = new Set(gs.map(x => x.space)).size;
+    const lines = [
+      `${plural(gs.length, 'grant')} to ${plural(places, 'museum')} in the foundation's own database, ${usd(sum)} awarded where the amount is shown; ${plural(gs.length - known.length, 'grant')} show no amount. The median grant is ${usd(mid)}.`,
+      'The database lists grants made since 2006. Older money is known only from annual reports and archives, so a museum with no line here may still have received money.'
+    ];
+    if (f.ties.some(x => x.via)) lines.push('A dotted line on the map is money that went through another body before it reached the museum.');
+    return row('What the records cover', '', lines.map(x => `<p class="no-indent">${esc(x)}</p>`).join(''));
+  }
   // A long list shows its first few lines and folds the rest behind "N more" (user, 20 Nov 2026: "no toggle through
   // content and scroll gets stuck"): a funder like BP ran to sixty entries in one unbroken column on a phone.
   const LIST_KEEP = 3;
@@ -1234,6 +1275,7 @@ ${body}
     html += linkRows(f);
     html += senderRows(f);
     html += c.money;
+    html += coverRow(f);
     html += afterRows(f);
     const pushback = f.ties.filter(x => !x.kinds.length);
     if (pushback.length) html += row('Protests and resignations', '', foldList(pushback.map(x => lineFor(x, true, null))));

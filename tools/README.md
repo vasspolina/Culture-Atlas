@@ -65,6 +65,7 @@ Each description below is the script's own docstring; read the script for detail
 | `build_financing_batches.py` | Cut institutions.json into research batches for data/financing_scale_prompt.md. |
 | `build_funder_logos.py` | Builds the logos the money map sets beside a company's name (assets/funder-logos.png and assets/funder-logos.json). |
 | `build_hq.py` | Builds assets/hq.json: |
+| `ford_audit.py` | The Ford Foundation audit: writes `data/ford_audit/` and applies its corrections; `--layer` rebuilds the influence layer for the Ford and edited lines only, `--links` sets the Ford funder-link counts. |
 | `build_influence.py` | Step 1 of the sender view: |
 | `build_live_feed.py` | Write assets/live.json, the latest reports on the spaces, from institutions.json. |
 | `build_moma_influence.mjs` | Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map (user, 17 Nov 2026: |
