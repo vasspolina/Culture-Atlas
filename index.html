@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1034"></script>
+  <script src="assets/load-image-data.js?v=1035"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,17 +99,18 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1034">
-  <link rel="stylesheet" href="assets/sheet.css?v=1034">
-  <script src="assets/config.js?v=1034"></script>
-  <script src="assets/analytics.js?v=1034"></script>
-  <script src="assets/subtopic.js?v=1034"></script>
-  <script src="assets/record-questions.js?v=1034"></script>
-  <script src="assets/names.js?v=1034"></script>
-  <script src="assets/grounding.js?v=1034"></script>
-  <script src="assets/repeats.js?v=1034"></script>
-  <script src="assets/intro-narration.js?v=1034"></script>
-  <script src="assets/first-search.js?v=1034"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1035">
+  <link rel="stylesheet" href="assets/sheet.css?v=1035">
+  <script src="assets/config.js?v=1035"></script>
+  <script src="assets/analytics.js?v=1035"></script>
+  <script src="assets/subtopic.js?v=1035"></script>
+  <script src="assets/record-questions.js?v=1035"></script>
+  <script src="assets/landing.js?v=1035"></script>
+  <script src="assets/names.js?v=1035"></script>
+  <script src="assets/grounding.js?v=1035"></script>
+  <script src="assets/repeats.js?v=1035"></script>
+  <script src="assets/intro-narration.js?v=1035"></script>
+  <script src="assets/first-search.js?v=1035"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -175,7 +176,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1034"></script>
+  <script src="assets/load-image.js?v=1035"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -225,7 +226,7 @@ return maplibregl$1;
       <!-- New Chat / Reset Quick Actions -->
       <button id="mobileGossipBtn" type="button" onclick="window.toggleGossipMode()" class="whitespace-nowrap" aria-pressed="false">Gossip mode</button>
       <!-- Influence mode (assets/influence-mode.js): the atlas from the funders' side, what the money bought. -->
-      <button id="mobileInfluenceBtn" type="button" onclick="window.toggleInfluenceMode && window.toggleInfluenceMode()" class="whitespace-nowrap" aria-pressed="false">Influence map</button>
+      <button id="mobileInfluenceBtn" type="button" onclick="window.toggleInfluenceMode && window.toggleInfluenceMode()" class="whitespace-nowrap">Influence map</button>
       <button id="mobileThemeBtn" type="button" onclick="window.toggleTheme()" class="whitespace-nowrap" >Dark</button>
       <!-- Details: the record of the selected space, as the desktop's Details tab. Shown once a space is selected, so the sheet can be reopened after Close. -->
       <button id="mobileDetailsBtn" type="button" class="whitespace-nowrap hidden" onclick="if (typeof window.atlasOpenPhoneDetails === 'function') window.atlasOpenPhoneDetails();" aria-label="Museum details">Details</button>
@@ -247,7 +248,7 @@ return maplibregl$1;
     <!-- Right: Unified Action Buttons -->
     <div class="flex items-center gap-2_5 sm-gap-4 shrink-0">
       <button id="topGossipBtn" type="button" onclick="window.toggleGossipMode()" class="hidden md-inline-flex whitespace-nowrap" aria-pressed="false">Gossip mode</button>
-      <button id="topInfluenceBtn" type="button" onclick="window.toggleInfluenceMode && window.toggleInfluenceMode()" class="hidden md-inline-flex whitespace-nowrap" aria-pressed="false">Influence map</button>
+      <button id="topInfluenceBtn" type="button" onclick="window.toggleInfluenceMode && window.toggleInfluenceMode()" class="hidden md-inline-flex whitespace-nowrap">Influence map</button>
       <button id="topThemeBtn" type="button" onclick="window.toggleTheme()" class="hidden md-inline-flex whitespace-nowrap" >Dark</button>
       <!-- The artists' images page (user, 13 Nov 2026: "add button to the pages with images on top"); on a phone it is in the menu (assets/phone-maps.js). -->
       <a id="topImagesBtn" href="artists-images.html" class="hidden md-inline-flex whitespace-nowrap">Images</a>
@@ -1210,8 +1211,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1034"></script>
-  <script src="assets/money-ids.js?v=1034"></script>
+  <script src="assets/institutions.js?v=1035"></script>
+  <script src="assets/money-ids.js?v=1035"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11129,14 +11130,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1034';
+    const ATLAS_RELEASE = 'culture-atlas-v1035';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1034').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1035').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -23651,15 +23652,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const targetGossip = params.get('gossip');
       const targetMode = params.get('mode');
 
-      // ?mode=influence, from the front page (intro.html): Influence map on, once its script has loaded.
-      if (targetMode === 'influence') {
-        let tries = 0;
-        const turnOn = () => {
-          if (typeof window.toggleInfluenceMode === 'function') window.toggleInfluenceMode();
-          else if (++tries < 40) setTimeout(turnOn, 250);
-        };
-        turnOn();
-      }
+      // Which map the page opens on (the Influence map, or the museums for ?mode=museums, a museum's record, Gossip mode
+      // and the Share information form) is decided once, in assets/landing.js, and acted on by assets/influence-mode.js.
+      // ?mode=influence, from the front page (intro.html), is read there too; it used to switch the map from here.
 
       if (targetGossip === '1' || targetGossip === 'true' || targetMode === 'gossip') {
         toggleGossipMode(true);
@@ -23693,26 +23688,26 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1034"></script>
-<script src="assets/note-aids.js?v=1034" defer></script>
-<script src="assets/place-list.js?v=1034" defer></script>
-<script src="assets/chat-share.js?v=1034" defer></script>
-<script src="assets/note-files.js?v=1034" defer></script>
-<script src="assets/funding-views.js?v=1034"></script>
-<script src="assets/years.js?v=1034"></script>
-<script src="assets/layers.js?v=1034"></script>
-<script src="assets/critique-gallery-data.js?v=1034"></script>
-<script src="assets/critique-captions.js?v=1034"></script>
-<script src="assets/critique-gallery.js?v=1034"></script>
-<script src="assets/hq-detail.js?v=1034"></script>
-<script src="assets/influence-mode.js?v=1034"></script>
-<script src="assets/bubbles.js?v=1034" defer></script>
-<script src="assets/phone-maps.js?v=1034"></script>
-<script src="assets/desktop-maps.js?v=1034"></script>
-<script src="assets/chat-resize.js?v=1034"></script>
-<script src="assets/frame-refusers.js?v=1034"></script>
-<script src="assets/link-pane.js?v=1034"></script>
-<script src="assets/tab-suggest.js?v=1034"></script>
-<script src="assets/permalinks.js?v=1034"></script>
+<script src="assets/typeset.js?v=1035"></script>
+<script src="assets/note-aids.js?v=1035" defer></script>
+<script src="assets/place-list.js?v=1035" defer></script>
+<script src="assets/chat-share.js?v=1035" defer></script>
+<script src="assets/note-files.js?v=1035" defer></script>
+<script src="assets/funding-views.js?v=1035"></script>
+<script src="assets/years.js?v=1035"></script>
+<script src="assets/layers.js?v=1035"></script>
+<script src="assets/critique-gallery-data.js?v=1035"></script>
+<script src="assets/critique-captions.js?v=1035"></script>
+<script src="assets/critique-gallery.js?v=1035"></script>
+<script src="assets/hq-detail.js?v=1035"></script>
+<script src="assets/influence-mode.js?v=1035"></script>
+<script src="assets/bubbles.js?v=1035" defer></script>
+<script src="assets/phone-maps.js?v=1035"></script>
+<script src="assets/desktop-maps.js?v=1035"></script>
+<script src="assets/chat-resize.js?v=1035"></script>
+<script src="assets/frame-refusers.js?v=1035"></script>
+<script src="assets/link-pane.js?v=1035"></script>
+<script src="assets/tab-suggest.js?v=1035"></script>
+<script src="assets/permalinks.js?v=1035"></script>
 </body>
 </html>
