@@ -354,54 +354,16 @@
     eu: { label: 'EU lobbying', noun: 'EU lobbying', what: 'what it says it spent lobbying the EU in its last full year',
       value: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min + e.eur_max) / 2 : null; },
       text: f => { const e = fig(f).eu_lobbying; return e ? (e.eur_min ? `${fmtMoney(e.eur_min, 'EUR')}–${fmtMoney(e.eur_max + 1, 'EUR')}` : `under ${fmtMoney(e.eur_max + 1, 'EUR')}`) : ''; } },
-    // Political giving adds two kinds of filing, told apart in the label: what the company's political fund (its PAC) gave US
-    // candidates, and what the people behind a family or individual funder gave in personal contributions (FEC individual
-    // contributions, 2023 and 2024, to candidates, parties and political groups, super PACs included). A company's
-    // executives are not counted as the company.
-    politics: { label: 'Political giving', noun: 'political giving', what: 'what its company political fund gave US candidates in 2023 and 2024, and what the people behind it gave personally',
-      value: f => (((fig(f).political || {}).usd || 0) + ((fig(f).personal || {}).usd || 0)) || null,
-      text: f => {
-        const p = fig(f).political, q = fig(f).personal, parts = [];
-        if (q) parts.push(`${fmtMoney(q.usd, 'USD')} personal`);
-        if (p) parts.push(`${fmtMoney(p.usd, 'USD')} company fund${p.rep_usd != null ? `, ${Math.round(100 * p.rep_usd / p.usd)}% Republican` : ''}`);
-        return parts.join('; ');
-      } },
+    // Political giving is not a filter (user, 6 Dec 2026: "Political giving shows sponsors that do that along sponsoring
+    // culture but that can be in just sponsor overview not like a filter"): it stays on each funder's record (politicsRow).
     // Lobbying of a government outside the US and the EU (Mexico, Russia ...), recorded only where it went through a space:
     // there is no register to total, so the label names the governments instead of a sum.
     other: { label: 'Other lobbying', noun: 'lobbying of another government', what: 'which governments it lobbied through a museum',
       value: () => null,
       text: f => { const g = [...new Set(tiesFor(f, 'other').flatMap(t => (t.links || []).filter(l => l.measure === 'other').map(l => l.gov)).filter(Boolean))]; return g.length ? `lobbying ${g.length > 1 ? g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1] : g[0]}` : ''; } },
-    // The places that pay their own way, the other side of the map (user, 18 Nov 2026: "add tab about the places that have
-    // no funding, self funded institions"; of three readings offered, "Pays its own way"). It is a measure of spaces, not of
-    // funders, so no funder is drawn under it: the spaces it names are rings with their names, the rest of the world faint.
-    self: { label: 'Self-funded', noun: 'self-funding', what: 'the places that pay their own way',
-      value: () => null, text: () => '' },
+    // Self-funded left the Influence map (user, 6 Dec 2026: "It shows cultural space rather sponsors"): every filter here is
+    // about funders. It is a filter over the museums now (assets/layers.js, SPACE_TEST.self).
   };
-  // A space pays its own way when either
-  //   - its accounts (the record's `finance`, read from a filed annual report) show at least half its income earned:
-  //     tickets, shop, hire, sales, the money a place makes itself rather than is given; or
-  //   - its record says in its own words that sales, visitors or artists pay for it, and names no private funder: the
-  //     three below, read by hand on 18 Nov 2026 from the records' funding lines.
-  // "Artist-run" alone is not enough: Khoj names the Ford Foundation and Sangeeta Jindal, the Lagos Biennial Terra and Ford,
-  // Urban Shaman runs on the Canada Council. Nor is "self-funded by its founder": a founder's own fortune is private money
-  // too (Ishara, Fabrika's paper mill, Bandjoun Station's coffee plantations), and Kupalaŭcy's record names projects paid
-  // through a politician's foundation. tests/influence.test.mjs checks that these ids are records.
-  const SELF_RECORDS = ['the-factory-contemporary-arts-centre-ho-chi-minh-city', 'taipei-contemporary-art-center-taipei', 'le-cube-independent-art-room-rabat'];
-  let SELF = null;
-  function selfFunded() {
-    if (SELF) return SELF;
-    const insts = g('ALL_INSTITUTIONS') || []; if (!insts.length) return new Map();
-    SELF = new Map();
-    insts.forEach(i => {
-      const f = i.finance;
-      if (f && f.income > 0 && f.earned != null && f.earned / f.income >= 0.5) {
-        const pct = Math.round(100 * f.earned / f.income);
-        SELF.set(i.id, { name: i.name, why: `earns ${pct}% of its income itself${f.fy ? ` (${f.fy} accounts)` : ''}`, source: f.url || '', share: f.earned / f.income });
-      }
-    });
-    SELF_RECORDS.forEach(id => { const i = insts.find(q => q.id === id); if (i && !SELF.has(id)) SELF.set(id, { name: i.name, why: (i.funding || '').split(/(?<=\.)\s/).find(x => /self-funded|sales|paid by artists/i.test(x)) || i.funding || '', source: (i.sources || [])[0] || '', share: null }); });
-    return SELF;
-  }
   let MEASURE = 'culture';
   // A money measure shows only where a record ties it to a space (user, 17 Nov 2026: "the lobbying need to appear only if it
   // was shown at that particular cultural space not that the company does lobbying in general, same for other filters").
@@ -442,12 +404,11 @@
   const inkStep = (n, max) => n ? Math.max(1, Math.round(STEPS * Math.log(1 + n) / Math.log(1 + max))) : 0;
   const stepAlpha = k => k ? 0.3 + 0.7 * k / STEPS : FAINT;
   function field(ctx, project, r, cx, cy, ink, insts) {
-    const R = reach(), sel = g('selectedInstitution'), paths = [], selfOn = MEASURE === 'self' && !picked;
+    const R = reach(), sel = g('selectedInstitution'), paths = [];
     insts.forEach(i => {
       if (typeof i.lat !== 'number' || i === sel || (pickedSpaces && pickedSpaces.has(i.id))) return;
-      if (selfOn && selfFunded().has(i.id)) return;
       const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front) return;
-      const k = picked || selfOn ? 0 : inkStep(R.by.get(i.id) || 0, R.max);
+      const k = picked ? 0 : inkStep(R.by.get(i.id) || 0, R.max);
       (paths[k] || (paths[k] = [])).push(pt);
     });
     ctx.fillStyle = ink;
@@ -469,16 +430,6 @@
   }
   function sayMeasure() {
     const M = MEASURES[MEASURE];
-    if (MEASURE === 'self') {
-      // The accounts first, those that earn most of their income at the top, then the records read by hand.
-      const list = [...selfFunded()].sort((a, b) => (b[1].share == null ? -1 : b[1].share) - (a[1].share == null ? -1 : a[1].share));
-      const items = list.map(([id, x]) => `<li><a href="#" class="influence-space-link" data-influence-space="${esc(id)}">${esc(x.name)}</a>: ${esc(x.why)}${x.source ? ` <a class="influence-meta" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(host(x.source))}</a>` : ''}</li>`).join('');
-      // The list is kept out of assets/repeats.js: its lines differ by the place's name only (the National Theatre and English
-      // National Ballet both earn 64% in their 2024-25 accounts on the same register), so the pass took one for a repeat. And
-      // they are places, not all museums: an orchestra, a ballet, a college and a festival pay their own way too.
-      say(`<div class="influence-chat"><p class="no-indent">Self-funded: ${list.length} places that earn most of their own income. Their accounts show at least half of it comes from tickets, shops, venue hire and sales, or their record says sales and artists fund them. Money from a founder is not counted as earned income.</p><ul class="influence-funders" data-repeat-ok>${items}</ul></div>`);
-      return;
-    }
     // A measure that counts museums (Culture, its two sides, what a funder got) says its top six; a money measure lists
     // every funder with the museums its record ties the money to.
     const counted = !!(WHOLE[MEASURE] || GOT[MEASURE] || COUNTED[MEASURE]);
@@ -500,7 +451,7 @@
   // The buttons sit in the map's filter row (#gmdChips on a desktop, #gmChips on a phone) and take its place while the mode is
   // on: the space filters have nothing to filter when the map shows funders. assets/layers.js rebuilds that row, so the
   // buttons are put back whenever they go.
-  const MEASURE_COLOURS = { culture: '#ffb066', us: '#8fc1ff', eu: '#d6a8ff', politics: '#f4b6c8', other: '#f2d95c', self: '#7fd1ae',
+  const MEASURE_COLOURS = { culture: '#ffb066', us: '#8fc1ff', eu: '#d6a8ff', other: '#f2d95c',
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 10.5:1 or better.
     private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8',
     // Propaganda in a pale form of the Propaganda filter's pink (#ff5fa0, index.html), 6 Dec 2026.
@@ -514,7 +465,7 @@
         // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
         // atlas.css (.has-color + --layer-color): a pale wash off, the full fill on. Black text on every fill measures 10.9:1 or better.
         b.style.setProperty('--layer-color', MEASURE_COLOURS[k]); b.classList.add('has-color');
-        b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : k === 'self' ? `Show ${M.what}` : `${M.label} at a museum`;
+        b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : `${M.label} at a museum`;
         // A chip leaves one-space mode (user, 20 Nov 2026: "when i click filter map need to show spaces back and get out of
         // one space mode"): the space opened by its Money map button, or a funder picked, lets go, so the measure is read
         // across every space on the map rather than round the one.
@@ -678,10 +629,7 @@
     // in influence mode"). They are placed before the other funders' names, so those give way to them; a space whose
     // every place is taken by another name waits for the map to be zoomed in, as a funder's name does.
     const museumDots = [];
-    // Under Self-funded, with no funder picked, the places that pay their own way take the picked funder's part: rings with
-    // their names, which open the place.
-    const ringNames = picked ? new Map([...mapSpaces(picked)].map(([id, x]) => [id, x.name]))
-      : MEASURE === 'self' ? new Map([...selfFunded()].map(([id, x]) => [id, x.name])) : null;
+    const ringNames = picked ? new Map([...mapSpaces(picked)].map(([id, x]) => [id, x.name])) : null;
     if (ringNames) {
       const byId = new Map(insts.map(i => [i.id, i]));
       const spaceNames = ringNames;
