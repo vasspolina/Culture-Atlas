@@ -75,13 +75,6 @@
   // The order a ledger lists kinds: what was bought first, money alone last.
   const ORDER = ['name', 'seat', 'status', 'programme', 'building', 'access', 'silence', 'licence', 'tax', 'money'];
 
-  function tally(ties) {
-    const n = {};
-    ties.forEach(t => (t.kinds.length ? t.kinds : []).forEach(k => { n[k] = (n[k] || 0) + 1; }));
-    const ended = ties.filter(t => t.ended).length, protest = ties.filter(t => t.protest).length;
-    const spaces = new Set(ties.map(t => t.space)).size;
-    return { n, ended, protest, spaces };
-  }
   // The ledger has no line under its title (user, 17 Nov 2026, of "15 ties with 14 spaces. At 7 it got something back: ...":
   // "do not add this explanation"). The rows below say what it got, kind by kind.
 
@@ -1040,11 +1033,11 @@ ${body}
     if (t.via) bits.push('through ' + t.via + ', with no onward payment documented');
     const gaps = gr ? (gr.unknown || []).filter(x => x !== 'amount paid') : [];
     let html = bits.length ? `<p class="no-indent influence-meta">${esc(bits.join('; '))}.</p>` : '';
-    // "Not known" is for what the funder's database leaves blank. The checker's note is a sentence of its own, printed as
-    // written: it says what the page checked does not give, which is not the same as nobody knowing (user, 7 Dec 2026,
-    // on "in use since December 2003 ... Not known: the date it came into use": "looks like slop").
+    // "Not known" is for what the funder's database leaves blank (user, 7 Dec 2026, on "in use since December 2003 ...
+    // Not known: the date it came into use": "looks like slop"). The checker's note (checked_missing) stays in the data and
+    // is not printed: "The page checked does not say ..." is a note on the research, not a fact about the funder (user,
+    // 7 Dec 2026: "this is slop get rid of these").
     if (gaps.length) html += `<p class="no-indent influence-meta">Not known: ${esc(gaps.join('; '))}.</p>`;
-    if (t.checked_missing) html += `<p class="no-indent influence-meta">${esc(t.checked_missing)}</p>`;
     return html;
   }
   // The limits of a funder's records, and the totals its grant entries add up to (Ford audit): each grant once, money
@@ -1263,7 +1256,6 @@ ${body}
     };
   }
   function funderPart(f) {
-    const t = tally(f.ties);
     const el = document.createElement('div');
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
@@ -1282,7 +1274,8 @@ ${body}
     html += afterRows(f);
     const pushback = f.ties.filter(x => !x.kinds.length);
     if (pushback.length) html += row('Protests and resignations', '', foldList(pushback.map(x => lineFor(x, true, null))));
-    if (t.ended || t.protest) html += `<p class="no-indent influence-meta">${esc([t.ended ? plural(t.ended, 'deal') + ' ended' : '', t.protest ? plural(t.protest, 'deal') + ' drew protest' : ''].filter(Boolean).join('; '))}.</p>`;
+    // No "1 deal ended; 1 deal drew protest." under the protests (user, 7 Dec 2026: "this is slop get rid of these"): the
+    // lines above already say which deals ended and which drew protest.
     el.innerHTML = html;
     return el;
   }
