@@ -35,7 +35,7 @@
   function load() {
     if (DATA) return Promise.resolve(DATA);
     if (loading) return loading;
-    loading = fetch('assets/influence.json?v=41', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    loading = fetch('assets/influence.json?v=42', { cache: 'no-cache' }).then(r => r.json()).then(d => {
       DATA = d;
       d.funders.forEach(f => {
         BY_FUNDER.set(f.key, f);
@@ -51,7 +51,7 @@
     fetch('assets/moma-influence.json?v=8d', { cache: 'no-cache' }).then(r => r.json()).then(d => { STUDY = d; mergeStudy(); }).catch(() => {});
     // What art each funder's money goes to (tools/build_art_periods.py). Read beside the ledger; without it a record
     // simply goes without the row.
-    fetch('assets/art-periods.json?v=2', { cache: 'no-cache' }).then(r => r.json()).then(d => { ART = d; }).catch(() => {});
+    fetch('assets/art-periods.json?v=3', { cache: 'no-cache' }).then(r => r.json()).then(d => { ART = d; }).catch(() => {});
     return loading;
   }
 
@@ -985,8 +985,7 @@
     let body = '';
     if (k === 'selection') {
       const keys = [...ART_KEYS, ...NOT_ART].filter(a => L.art.has(a));
-      body = `<ul class="influence-funders">${keys.map(a => `<li><span class="lead-in">${esc(artLabel(a))} ${L.art.get(a).length}.</span> ${names(L.art.get(a))}</li>`).join('')}</ul>`
-        + (L.art.has('none') ? `<p class="no-indent influence-meta">The atlas does not yet say what ${plural(L.art.get('none').length, 'other museum')} show${L.art.get('none').length === 1 ? 's' : ''}.</p>` : '');
+      body = `<ul class="influence-funders">${keys.map(a => `<li><span class="lead-in">${esc(artLabel(a))} ${L.art.get(a).length}.</span> ${names(L.art.get(a))}</li>`).join('')}</ul>`;
     } else if (k === 'dependence') {
       const d = L.dependence, parts = [];
       if (d.sole.length) parts.push(`<p class="no-indent">The only funder the atlas records at ${plural(d.sole.length, 'museum')}: ${names(d.sole)}.</p>`);
@@ -1040,9 +1039,12 @@ ${body}
     }
     if (t.via) bits.push('through ' + t.via + ', with no onward payment documented');
     const gaps = gr ? (gr.unknown || []).filter(x => x !== 'amount paid') : [];
-    const missing = [...gaps, ...(t.checked_missing ? [t.checked_missing] : [])];
     let html = bits.length ? `<p class="no-indent influence-meta">${esc(bits.join('; '))}.</p>` : '';
-    if (missing.length) html += `<p class="no-indent influence-meta">Not known: ${esc(missing.join('; '))}.</p>`;
+    // "Not known" is for what the funder's database leaves blank. The checker's note is a sentence of its own, printed as
+    // written: it says what the page checked does not give, which is not the same as nobody knowing (user, 7 Dec 2026,
+    // on "in use since December 2003 ... Not known: the date it came into use": "looks like slop").
+    if (gaps.length) html += `<p class="no-indent influence-meta">Not known: ${esc(gaps.join('; '))}.</p>`;
+    if (t.checked_missing) html += `<p class="no-indent influence-meta">${esc(t.checked_missing)}</p>`;
     return html;
   }
   // The limits of a funder's records, and the totals its grant entries add up to (Ford audit): each grant once, money
@@ -1210,7 +1212,6 @@ ${body}
     const g = artGroups(f); if (!g || !g.size) return '';
     const parts = ART_KEYS.filter(k => g.has(k)).map(k => `${artLabel(k).toLowerCase()} ${g.get(k).length}`);
     NOT_ART.filter(k => g.has(k)).forEach(k => parts.push(`${artLabel(k).toLowerCase()} ${g.get(k).length}`));
-    if (g.has('none')) parts.push(`not stated ${g.get('none').length}`);
     return parts.length ? `What art it backs: ${parts.join(', ')}.` : '';
   }
   const ART_SHOWN = 8;
@@ -1221,12 +1222,14 @@ ${body}
   }
   function artRow(f) {
     const g = artGroups(f);
-    // Not drawn when no museum of the funder's says what it shows: a row of "not stated" alone tells nothing.
+    // Not drawn when no museum of the funder's says what it shows.
     if (!g || !g.size || (g.size === 1 && g.has('none'))) return '';
     const line = (lead, list, meta) => `<li class="influence-entry"><p class="no-indent"><span class="lead-in">${esc(lead)}.</span> ${plural(list.length, 'museum')}: ${artNames(list)}</p>${meta ? `<p class="no-indent influence-meta">${esc(meta)}</p>` : ''}</li>`;
     // Every art under its own name: books, music, design and the rest each get a line, as the periods do.
     let lis = [...ART_KEYS, ...NOT_ART].filter(k => g.has(k)).map(k => line(artLabel(k), g.get(k), artSpan(k))).join('');
-    if (g.has('none')) lis += line('Not stated', g.get('none'), 'the atlas does not yet say what these show');
+    // A museum the atlas has not read for its art gets no line (user, 7 Dec 2026, on "Not stated. 1 museum: ACMI / the
+    // atlas does not yet say what these show": "looks like slop or undeveloped feature"). tools/art_periods_by_hand.py
+    // reads the ones the rules could not, so four spaces of 2,116 are left out here.
     return row('What art it backs', '', `<ul class="d-row-list influence-list">${lis}</ul>`);
   }
   // A funder from the funding maps alone has no ledger, but its museums still say what they show.

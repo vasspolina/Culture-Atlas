@@ -144,6 +144,9 @@ test('every entry says how far it is checked, and a checked one names its page',
     assert.ok(['source', 'source-partly', 'record'].includes(t.check), `${f.name} at ${t.space_name}: check ${t.check}`);
     if (t.check !== 'record') assert.ok(/^https?:\/\//.test(t.checked_source || ''), `${f.name} at ${t.space_name}: the page that bears it out`);
     if (t.check === 'source-partly') assert.ok(t.checked_missing && !/—/.test(t.checked_missing), `${f.name} at ${t.space_name}: what the page does not give`);
+    // The page prints the note as written, so it is a whole sentence: a capital first, a full stop last (7 Dec 2026; as
+    // the tail of "Not known:" a note made a stated date look unknown).
+    if (t.checked_missing) assert.ok(/^['‘“"]?[A-Z]/.test(t.checked_missing) && /\.[)’”"']*$/.test(t.checked_missing), `${f.name} at ${t.space_name}: the note is a sentence: ${t.checked_missing}`);
   }
 });
 
