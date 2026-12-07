@@ -494,6 +494,12 @@
 
   // Under the dots: the funding ties.
   const streetUp = () => !STREET && typeof window.getIsCityStreetViewActive === 'function' && window.getIsCityStreetViewActive();
+  // The funder names round the space in focus (the money map's lists). On the street map they also show whenever the Influence
+  // map is on (user, 7 Dec 2026: "make the Influence map button turn on the funder names"): the mode draws its funders on the
+  // globe only (index.html skips it under the street map), so a space opened from its record's Influence map button and seen
+  // close in had a bare pin. On the globe the mode's own names stand, and this stays the money map's alone.
+  const influenceUp = () => !!(window.isInfluenceModeActive && window.isInfluenceModeActive());
+  const moneyNames = () => L.money || (STREET && influenceUp());
   window.atlasLayersDraw = function (ctx, project, r, cx, cy, list, sel, hov, baseRadius) {
     if (streetUp()) return;   // the street map is in front: its own frame draws the layers
     LM = []; LINES = [];
@@ -825,8 +831,8 @@
   }
 
   function drawNodes(ctx, dots, r, baseRadius, sel, hov, gossip, project, cx, cy) {
-    if (!REACH && !L.flags && !L.money && !L.right && !L.epstein && !L.hq && !L.people && !L.propaganda && !L.ties && !L.independent && !L.artist && !L.openbooks && !fvOn()) return;
-    if ((L.money || L.right || L.epstein || L.hq || L.people) && !recById) loadMoney();
+    if (!REACH && !L.flags && !moneyNames() && !L.right && !L.epstein && !L.hq && !L.people && !L.propaganda && !L.ties && !L.independent && !L.artist && !L.openbooks && !fvOn()) return;
+    if ((moneyNames() || L.right || L.epstein || L.hq || L.people) && !recById) loadMoney();
     if ((L.hq || L.people) && !HQ) loadHq();
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     const font = '400 15px "Atlas Serif", "Times New Roman", Times, "EB Garamond", serif';
@@ -914,7 +920,7 @@
     if ((L.hq || L.people) && !influenceOn) drawHq(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, dots);
     if (window.atlasFundingViews && recById) window.atlasFundingViews.over(ctx, dots, r, baseRadius, sel, hov, project, cx, cy, boxes);
 
-    if (L.money) {
+    if (moneyNames()) {
       if (!recById) { ctx.restore(); return; }
       if (!HQ) loadHq();
       if (!LOGOS) loadLogos();
@@ -1119,7 +1125,7 @@
   window.atlasLayersDrawLate = function (ctx, ground) {
     // The exit shows whenever the money map is on, a space in focus or not (html.atlas-money-on in assets/atlas.css).
     if (!STREET) { const el = document.documentElement, mo = moneyOn(); if (el.classList.contains('atlas-money-on') !== mo) el.classList.toggle('atlas-money-on', mo); if (mo) moneyExitBtn(); }
-    const m = L.money && (STREET || !streetUp()) ? MONEY_MODE : null;
+    const m = moneyNames() && (STREET || !streetUp()) ? MONEY_MODE : null;
     if (!m) { if (!STREET) setModeClass(false); return; }
     if (!STREET) setModeClass(true);
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1567,7 +1573,7 @@
     if (!W || !H) return;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    if (!(REACH || L.flags || L.money || L.right || L.epstein || L.hq || L.people || L.propaganda || L.ties || L.independent || L.artist || L.openbooks || fvOn())) { SV.dots = []; LM = []; return; }
+    if (!(REACH || L.flags || L.money || influenceUp() || L.right || L.epstein || L.hq || L.people || L.propaganda || L.ties || L.independent || L.artist || L.openbooks || fvOn())) { SV.dots = []; LM = []; return; }
     const base = 240, r = base * Math.pow(2, map.getZoom() - 7);
     // Points behind the camera on a tilted map project to nonsense; anything far off the canvas is treated as not in front.
     const project = (lon, lat) => { const p = map.project([lon, lat]); return { x: p.x, y: p.y, front: Math.abs(p.x - W / 2) < 6 * W && Math.abs(p.y - H / 2) < 6 * H, depth: 1 }; };
