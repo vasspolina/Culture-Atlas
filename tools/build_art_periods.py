@@ -21,17 +21,24 @@ Impressionism ...", "Major partner of the contemporary galleries") is read the s
 funder's record can say what the gift itself paid for where the gift says so.
 
 Spaces that are not about visual art are given their field from the same words (performing arts, history, science,
-books and film, design, several art forms). A space whose words name neither a period nor a field is left unread: the
-atlas does not say, and the page says so rather than guessing.
+books and film, design, several art forms). A space whose first words the rules cannot parse is read by hand in
+tools/art_periods_by_hand.py, from a sentence of its own record all the same. A space whose words name neither a period
+nor a field is left unread, and the page leaves it out rather than guessing.
 
     python3 -I tools/build_art_periods.py
     node --test tests/art-periods.test.mjs
 """
+import importlib.util
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# The spaces whose first words the rules below cannot parse, read by hand (python3 -I keeps tools/ off the import path).
+_spec = importlib.util.spec_from_file_location('art_periods_by_hand', Path(__file__).with_name('art_periods_by_hand.py'))
+_hand = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_hand)
+BY_HAND = _hand.BY_HAND
 
 PERIODS = [
     ('ancient', 'Ancient art and archaeology', 'before about 500'),
@@ -219,6 +226,25 @@ def read_space(x):
     return None
 
 
+def read_by_hand(x):
+    """A space the rules leave unread, from tools/art_periods_by_hand.py: its field or periods, and the sentence kept."""
+    what, words = BY_HAND[x['id']]
+    ov = (x.get('details') or {}).get('overview') or []
+    sents = [s for para in ov for s in sentences(para)]
+    qs = []
+    for w in ([words] if not isinstance(words, list) else words):
+        if w is None:
+            qs.append(sents[0] if sents else x['name'])
+            continue
+        hit = next((s for s in sents if w in s), None)
+        if hit is None:
+            raise SystemExit(f"{x['id']}: read by hand from words its record no longer holds: {w!r}")
+        qs.append(hit)
+    if isinstance(what, list):
+        return {'p': [ORDER.index(k) for k in what], 'q': qs, 's': 'hand'}
+    return {'f': what, 'q': qs, 's': 'hand'}
+
+
 def main():
     insts = json.loads((ROOT / 'institutions.json').read_text())
     layer = json.loads((ROOT / 'assets/influence.json').read_text())
@@ -226,6 +252,8 @@ def main():
     spaces = {}
     for x in insts:
         r = read_space(x)
+        if not r and x['id'] in BY_HAND:
+            r = read_by_hand(x)
         if not r:
             continue
         if 'p' in r:
