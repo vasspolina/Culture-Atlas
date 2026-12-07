@@ -978,7 +978,9 @@
     ctx.font = SPACE_FONT;
     // Over the head of the drop pin, which stands 34 px above the space's point (the name ran through it at the label's height).
     const nw = ctx.measureText(name).width, ny = d.y - 54;
-    const placed = [{ x: d.x - nw / 2 - 4, y: ny - 15, w: nw + 8, h: 30 }, { x: d.x - 8, y: d.y - 8, w: 16, h: 16 }];
+    // The street map's pin is a 20px glyph with a 1px halo, so the lists keep 12px clear of the point there.
+    const pinR = STREET ? 12 : 8;
+    const placed = [{ x: d.x - nw / 2 - 4, y: ny - 15, w: nw + 8, h: 30 }, { x: d.x - pinR, y: d.y - pinR, w: 2 * pinR, h: 2 * pinR }];
     ctx.font = MONEY_FONT;
     const hit = b => placed.some(o => !(b.x + b.w < o.x || b.x > o.x + o.w || b.y + b.h < o.y || b.y > o.y + o.h));
     const inView = b => b.x >= 2 && b.y >= 2 && b.x + b.w <= W - 2 && b.y + b.h <= H - 2;
@@ -1131,9 +1133,14 @@
     ctx.lineJoin = 'round'; ctx.strokeStyle = halo; ctx.textBaseline = 'middle';
     const dot = (x, y, rad) => { ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); };
     m.lists.forEach(({ g }) => { if (!g.home) dot(g.x, g.y, 3); });
-    dot(m.d.x, m.d.y, 5);
-    ctx.textAlign = 'center'; ctx.font = SPACE_FONT; ctx.lineWidth = 5;
-    ctx.strokeText(m.name, m.d.x, m.ny); ctx.fillStyle = ink; ctx.fillText(m.name, m.d.x, m.ny);
+    // The space's own dot and name, on the globe only. On the street map its pin (the pixel glyph) and its name's bubble are
+    // already there, under this overlay, and the two were drawn again over them: a grey disc on The Bass's yellow glyph and a
+    // second "The Bass" over its bubble (user, 7 Dec 2026: "whats this? fix").
+    if (!STREET) {
+      dot(m.d.x, m.d.y, 5);
+      ctx.textAlign = 'center'; ctx.font = SPACE_FONT; ctx.lineWidth = 5;
+      ctx.strokeText(m.name, m.d.x, m.ny); ctx.fillStyle = ink; ctx.fillText(m.name, m.d.x, m.ny);
+    }
     ctx.textAlign = 'left'; ctx.font = MONEY_FONT; ctx.lineWidth = 4;
     m.lists.forEach(({ lines }) => lines.forEach(l => {
       const col = l.head ? ink : lineCol(COL[l.n[1]]);
