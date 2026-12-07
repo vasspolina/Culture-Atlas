@@ -43,8 +43,11 @@ test('a building, another museum or a library is not read as the art', () => {
   // "a modernist main building", "in the medieval Agnietenklooster": the building's age, not the art's.
   assert.ok(!(s(byName('Art Gallery of Western Australia')).q || []).some((q) => /modernist main building/.test(q)));
   assert.ok(!(s(byName('Centraal Museum')).p || []).includes('old'));
-  // The Prado "absorbed the Museo de Arte Moderno": another museum's name.
-  assert.ok(!(s(byName('Museo del Prado')).p || []).includes('modern'));
+  // The Prado "absorbed the Museo de Arte Moderno": another museum's name, never the quoted sentence.
+  // Its dates come from the collection sentence of 7 Dec 2026 ("12th to the early 20th century").
+  const prado = s(byName('Museo del Prado'));
+  assert.ok(!(prado.q || []).some((q) => /Museo de Arte Moderno/.test(q)));
+  assert.ok((prado.p || []).includes('old'));
   // The Renaissance Society is a contemporary art space.
   assert.deepEqual(s(byName('The Renaissance Society')).p, ['contemporary']);
 });
