@@ -22,7 +22,8 @@ funder's record can say what the gift itself paid for where the gift says so.
 
 Spaces that are not about visual art are given their field from the same words (performing arts, history, science,
 books and film, design, several art forms). A space whose first words the rules cannot parse is read by hand in
-tools/art_periods_by_hand.py, from a sentence of its own record all the same. A space whose words name neither a period
+tools/art_periods_by_hand.py, from a sentence of its own record all the same; so is an art space whose words name no
+period, where a later sentence of its record names one (PERIODS_BY_HAND there). A space whose words name neither a period
 nor a field is left unread, and the page leaves it out rather than guessing.
 
     python3 -I tools/build_art_periods.py
@@ -39,6 +40,7 @@ _spec = importlib.util.spec_from_file_location('art_periods_by_hand', Path(__fil
 _hand = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_hand)
 BY_HAND = _hand.BY_HAND
+PERIODS_BY_HAND = getattr(_hand, 'PERIODS_BY_HAND', {})
 
 PERIODS = [
     ('ancient', 'Ancient art and archaeology', 'before about 500'),
@@ -226,9 +228,9 @@ def read_space(x):
     return None
 
 
-def read_by_hand(x):
-    """A space the rules leave unread, from tools/art_periods_by_hand.py: its field or periods, and the sentence kept."""
-    what, words = BY_HAND[x['id']]
+def read_by_hand(x, table=None):
+    """A space the rules leave unread or undated, from tools/art_periods_by_hand.py: its field or periods, and the sentence kept."""
+    what, words = (table or BY_HAND)[x['id']]
     ov = (x.get('details') or {}).get('overview') or []
     sents = [s for para in ov for s in sentences(para)]
     qs = []
@@ -239,7 +241,8 @@ def read_by_hand(x):
         hit = next((s for s in sents if w in s), None)
         if hit is None:
             raise SystemExit(f"{x['id']}: read by hand from words its record no longer holds: {w!r}")
-        qs.append(hit)
+        if hit not in qs:
+            qs.append(hit)
     if isinstance(what, list):
         return {'p': [ORDER.index(k) for k in what], 'q': qs, 's': 'hand'}
     return {'f': what, 'q': qs, 's': 'hand'}
@@ -254,6 +257,9 @@ def main():
         r = read_space(x)
         if not r and x['id'] in BY_HAND:
             r = read_by_hand(x)
+        # An art space whose words name no period: the period a sentence of its record gives, read by hand.
+        elif r and r.get('f') == 'art' and not r.get('p') and x['id'] in PERIODS_BY_HAND:
+            r = read_by_hand(x, PERIODS_BY_HAND)
         if not r:
             continue
         if 'p' in r:
