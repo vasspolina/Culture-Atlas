@@ -56,7 +56,6 @@
   }
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return ''; } };
   // What came with the money, one plain label per kind, the user's own list (user, 19 Nov 2026: "just keep this not need
   // another column"): no second wording for the influence, and no note under a ledger row's heading. assets/influence.json
   // keeps its own labels and these win. "Its name on something" became "Its name on a building, room or prize" (user, 19 Nov 2026).
@@ -442,7 +441,7 @@
       // says happened there, with its source.
       const items = ranked.map(f => {
         const fig = M.text(f), links = tiesFor(f).flatMap(t => (t.links || []).filter(l => l.measure === MEASURE).map(l => ({ t, l })));
-        const sub = links.map(({ t, l }) => `<li><a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a>: ${esc(l.text)}${l.source ? ` <a class="influence-meta" href="${esc(l.source)}" target="_blank" rel="noopener noreferrer">${esc(host(l.source))}</a>` : ''}</li>`).join('');
+        const sub = links.map(({ t, l }) => `<li><a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a>: ${esc(l.text)}</li>`).join('');
         return `<li><a href="#" class="influence-funder-link" data-influence-funder="${esc(f.key)}">${esc(f.name)}</a>${fig ? ` ${esc(fig)}` : ''}<ul class="influence-funders">${sub}</ul></li>`;
       }).join('');
       say(`<div class="influence-chat"><p class="no-indent">${esc(M.label)} at a museum${items ? '' : ': none'}.</p>${items ? `<ul class="influence-funders">${items}</ul>` : ''}</div>`);
@@ -988,7 +987,7 @@
       body = `<ul class="influence-funders">${L.power.groups.map(gr => `<li><span class="lead-in">${esc(label(gr.kind))} ${gr.spaces.length}.</span> ${names(gr.spaces)}</li>`).join('')}</ul>`;
     } else if (k === 'network') {
       const lead = L.network.govs.length ? `<p class="no-indent">Governments reached through its museums: ${esc(L.network.govs.join(', '))}.</p>` : '';
-      body = lead + `<ul class="influence-funders">${L.network.lines.map(x => `<li>${spaceLink(x)}: ${esc(x.text)}${x.source ? ` <a class="influence-meta" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(host(x.source))}</a>` : ''}</li>`).join('')}</ul>`;
+      body = lead + `<ul class="influence-funders">${L.network.lines.map(x => `<li>${spaceLink(x)}: ${esc(x.text)}</li>`).join('')}</ul>`;
     }
     say(`<div class="influence-chat" data-repeat-ok>
 <p class="no-indent">${esc(f.name)}, ${esc(title.toLowerCase())}.</p>${lensButtons(f, L, k)}
@@ -1003,16 +1002,15 @@ ${body}
   // were notes on the research, not facts about the funder (user, 18 Nov 2026: "notes like founded not founded ... gone").
   // The link is the page that bears it out where there is one.
   const lineFor = (t, withSpace, withFunder) => {
-    const src = t.checked_source || (t.sources || [])[0];
-    const marks = [t.ended ? 'Ended' : '', t.protest ? 'Protested' : ''].filter(Boolean).join(', ');
+    // No line of date, Ended/Protested and source under a tie (user, 7 Dec 2026: "remove the influence-meta lines with
+    // sources too"): the sources stay in the data (sources, checked_source) and are not printed anywhere on the record.
     // No label opens the line (user, 19 Nov 2026: "keep it simple by saying what actually he put the name on, and skipping
     // the title"): the sentence says what the money paid for or what carries the name.
     const kinds = '';
     const who = withFunder ? `<a href="#" class="influence-funder-link" data-influence-funder="${esc(withFunder.key)}">${esc(withFunder.name)}</a>` : '';
     const where = withSpace ? `<a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a>${t.city ? `<span class="influence-meta">, ${esc(t.city)}</span>` : ''}` : '';
     return `<li class="influence-entry">
-<p class="no-indent">${who || where ? `<span class="influence-who">${who || where}</span> ` : ''}${kinds ? `<span class="lead-in">${esc(kinds)}.</span> ` : ''}${esc(t.summary)}</p>
-<p class="no-indent influence-meta">${[t.date ? esc(String(t.date).slice(0, 10)) : '', marks ? `<span class="influence-mark">${esc(marks)}</span>` : '', src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a>` : ''].filter(Boolean).join(' – ')}</p>${grantMeta(t)}
+<p class="no-indent">${who || where ? `<span class="influence-who">${who || where}</span> ` : ''}${kinds ? `<span class="lead-in">${esc(kinds)}.</span> ` : ''}${esc(t.summary)}</p>${grantMeta(t)}
 </li>`;
   };
   // What a connection holds beyond its sentence (Ford audit, 6 Dec 2026: "When a user selects a connection, explain ... what
@@ -1070,8 +1068,7 @@ ${body}
   function studyRows(inst) {
     if (!STUDY || !inst || inst.id !== STUDY.space) return '';
     const line = x => {
-      const src = (x.sources || [])[0];
-      return `<li class="influence-entry"><p class="no-indent"><span class="influence-who">${esc(x.name)}.</span> ${x.role ? `<span class="lead-in">${esc(x.role)}.</span> ` : ''}${x.money ? esc(x.money) + '. ' : ''}${esc(x.note)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li>`;
+      return `<li class="influence-entry"><p class="no-indent"><span class="influence-who">${esc(x.name)}.</span> ${x.role ? `<span class="lead-in">${esc(x.role)}.</span> ` : ''}${x.money ? esc(x.money) + '. ' : ''}${esc(x.note)}</p></li>`;
     };
     const head = row('From the MoMA Influence Map', 'who funds and governs MoMA',
       `${STUDY.museum && STUDY.museum.note ? `<p class="no-indent">${esc(STUDY.museum.role)} ${esc(STUDY.museum.note)}</p>` : ''}<p class="no-indent influence-more"><a href="${esc(STUDY.page)}">Open the study</a></p>`);
@@ -1114,7 +1111,7 @@ ${body}
   ];
   // Lobbying and politics facts are no longer drawn in the record (user, 17 Nov 2026: "only keep relevant info to cultural
   // spaces"); they stay in the data.
-  const factLine = x => `<li class="influence-entry"><p class="no-indent">${esc(x.text)}</p><p class="no-indent influence-meta">${[x.date ? esc(x.date) : '', x.source ? `<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(host(x.source))}</a>` : ''].filter(Boolean).join(' – ')}</p></li>`;
+  const factLine = x => `<li class="influence-entry"><p class="no-indent">${esc(x.text)}</p></li>`;
   function senderRows(f) {
     const s = f.sender; if (!s) return '';
     const facts = s.facts || [];
@@ -1145,14 +1142,14 @@ ${body}
     return row('When a museum said no', '', inner);
   }
 
-  // What it gives culture, with the largest gift the atlas entries state and that gift's source. The lobbying and political
+  // What it gives culture, with the largest gift the atlas entries state. The lobbying and political
   // giving lines that stood beside it were taken out of the record (user, 17 Nov 2026: "delete these, only keep relevant
   // info to cultural spaces"); the figures stay in data/influence_senders.json for the map's measures.
   function compareRow(f) {
-    const c = fig(f).culture || {}, src = c.largest_gift && c.largest_gift.source;
+    const c = fig(f).culture || {};
     const n = cultureSpaces(f);
     const body = `Gives to ${n} ${n === 1 ? 'museum' : 'museums'}.${c.largest_gift ? ` The largest gift is ${c.largest_gift.text}.` : ''}`;
-    return row('Giving to museums', '', `<ul class="d-row-list influence-list"><li class="influence-entry"><p class="no-indent">${esc(body)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li></ul>`);
+    return row('Giving to museums', '', `<ul class="d-row-list influence-list"><li class="influence-entry"><p class="no-indent">${esc(body)}</p></li></ul>`);
   }
 
   // Lobbying done through a space or a show the funder paid for, each with its source (the Lobbying filter's links).
@@ -1161,7 +1158,7 @@ ${body}
     const items = f.ties.flatMap(t => (t.links || []).filter(l => l.measure !== 'politics').map(l => ({ t, l })));
     if (!items.length) return '';
     const what = { us: 'Lobbying, United States', eu: 'Lobbying, EU', politics: 'Political giving', other: 'Lobbying' };
-    const lis = items.map(({ t, l }) => `<li class="influence-entry"><p class="no-indent"><span class="influence-who"><a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a></span> <span class="lead-in">${esc(what[l.measure] || l.measure)}${l.gov ? `, ${esc(l.gov)}` : ''}.</span> ${esc(l.text)}</p>${l.source ? `<p class="no-indent influence-meta"><a href="${esc(l.source)}" target="_blank" rel="noopener noreferrer">${esc(host(l.source))}</a></p>` : ''}</li>`);
+    const lis = items.map(({ t, l }) => `<li class="influence-entry"><p class="no-indent"><span class="influence-who"><a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a></span> <span class="lead-in">${esc(what[l.measure] || l.measure)}${l.gov ? `, ${esc(l.gov)}` : ''}.</span> ${esc(l.text)}</p></li>`);
     return row('Lobbying through a museum', '', foldList(lis));
   }
   // ---- What art the money pays for ----
@@ -1296,8 +1293,7 @@ ${body}
     const entries = (f.study || []).map(n => all.find(x => x.name === n)).filter(Boolean);
     if (!entries.length) return null;
     const lis = entries.map(x => {
-      const src = (x.sources || [])[0];
-      return `<li class="influence-entry"><p class="no-indent">${entries.length > 1 || x.name !== f.name ? `<span class="influence-who">${esc(x.name)}.</span> ` : ''}${x.role ? `<span class="lead-in">${esc(x.role)}.</span> ` : ''}${x.money ? esc(x.money) + '. ' : ''}${esc(x.note)}</p>${src ? `<p class="no-indent influence-meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(host(src))}</a></p>` : ''}</li>`;
+      return `<li class="influence-entry"><p class="no-indent">${entries.length > 1 || x.name !== f.name ? `<span class="influence-who">${esc(x.name)}.</span> ` : ''}${x.role ? `<span class="lead-in">${esc(x.role)}.</span> ` : ''}${x.money ? esc(x.money) + '. ' : ''}${esc(x.note)}</p></li>`;
     }).join('');
     const el = document.createElement('div');
     el.className = 'prose-part d-rows influence-part';
