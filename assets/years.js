@@ -158,6 +158,12 @@
     setTimeout(() => clearInterval(t), 30000);
   }
   document.addEventListener('atlas:filter', () => { tryBuild(); paint(); });
+  // The page's list made again without a filter changing (World view, a city or country opened): only the count is new.
+  document.addEventListener('atlas:list', () => {
+    if (S.year === null) return;
+    const text = shownText();
+    document.querySelectorAll('.sh-years-shown').forEach(el => { if (el.textContent !== text) el.textContent = text; });
+  });
   window.addEventListener('resize', paint);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 

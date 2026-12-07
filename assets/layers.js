@@ -256,7 +256,7 @@
       out.hidden = !on;
     });
   }
-  ['atlas:filter', 'atlas:letter-grade'].forEach(ev => document.addEventListener(ev, () => setTimeout(shownCount, 60)));
+  ['atlas:filter', 'atlas:letter-grade', 'atlas:list'].forEach(ev => document.addEventListener(ev, () => setTimeout(shownCount, 60)));
   // The grade as a filter (user, 10 Nov 2026: "color key needs to be a filter as well"): the colour key's three rows are
   // buttons, one on at a time, pressed again to show every grade. It narrows with whatever other filter is on.
   let GRADE = null;
