@@ -692,7 +692,26 @@
 
   // How many spaces name an office's funder: the bigger the diamond, the wider its reach.
   const orgReach = e => { if (e._reach === undefined) e._reach = keysOf(e).reduce((a, k) => a + (keyIndex.get(k) || []).length, 0); return e._reach; };
-  function drawHq(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes) {
+  // A business's office mark is never drawn on a space's own icon (user, 7 Dec 2026, of the grey dots over Ian Potter in
+  // Melbourne: "dont put dots for bisiness on topp of museum icons"): a mark nearer an icon than SPACE_CLEAR pixels is moved
+  // straight out from it to that distance. Two passes, so a mark pushed off one icon onto the next is moved again.
+  const SPACE_CLEAR = 16;
+  function clearOfSpaces(pts, dots) {
+    if (!pts.length || !dots || !dots.length) return;
+    const grid = new Map(), key = (gx, gy) => gx + ',' + gy;
+    dots.forEach(d => { const x = d.renderX ?? d.x, y = d.renderY ?? d.y, k = key(Math.floor(x / SPACE_CLEAR), Math.floor(y / SPACE_CLEAR));
+      const c = grid.get(k); if (c) c.push([x, y]); else grid.set(k, [[x, y]]); });
+    for (let pass = 0; pass < 2; pass++) pts.forEach(p => {
+      const gx = Math.floor(p[1] / SPACE_CLEAR), gy = Math.floor(p[2] / SPACE_CLEAR);
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) (grid.get(key(gx + a, gy + b)) || []).forEach(([x, y]) => {
+        let dx = p[1] - x, dy = p[2] - y, d = Math.hypot(dx, dy);
+        if (d >= SPACE_CLEAR) return;
+        if (d < 0.01) { dx = 0; dy = -1; d = 1; }
+        p[1] = x + dx / d * SPACE_CLEAR; p[2] = y + dy / d * SPACE_CLEAR;
+      });
+    });
+  }
+  function drawHq(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, dots) {
     if (!HQ) return;
     const focus = hov || sel, rec = focus && recById && recById.get(focus.id);
     const linkedOrgs = new Set(), linkedPeople = new Set();
@@ -726,6 +745,7 @@
       if (drop.size) pts = pts.filter(p => !drop.has(p));
     }
     spreadMarks(pts, r, baseRadius);
+    clearOfSpaces(pts, dots);
     // joins from the focused space
     if (rec && typeof rec.lat === 'number') {
       ctx.lineWidth = 0.8; ctx.globalAlpha = 0.85;
@@ -891,7 +911,7 @@
     // office, public bodies too, and names that knew nothing of the mode's, so the two printed over each other across
     // Europe (user, 17 Nov 2026: "Banca Transilvania" over "Komerční banka", "Puig" under the exit button).
     const influenceOn = !!(window.isInfluenceModeActive && window.isInfluenceModeActive());
-    if ((L.hq || L.people) && !influenceOn) drawHq(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes);
+    if ((L.hq || L.people) && !influenceOn) drawHq(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, dots);
     if (window.atlasFundingViews && recById) window.atlasFundingViews.over(ctx, dots, r, baseRadius, sel, hov, project, cx, cy, boxes);
 
     if (L.money) {
