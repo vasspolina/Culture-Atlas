@@ -93,9 +93,11 @@
     if (S.year === null) return '';
     let on = 0, shut = 0, outline = 0;
     // Counted under every filter on, as the map is (atlasLayerKeep in assets/layers.js has the years in it): with Independent
-    // pressed the line said "24 closed by then" beside "4 spaces shown".
-    const keep = (typeof window.atlasLayerKeep === 'function' && window.atlasLayerKeep()) || window.atlasYearsKeep();
-    records().forEach(i => { if (!keep(i)) return; const m = window.atlasYearMark(i); if (m && m.outline && !m.closed) outline++; else if (m && m.closed) shut++; else on++; });
+    // pressed the line said "24 closed by then" beside "4 spaces shown". The page's own list (filteredList, which "N spaces
+    // shown" counts in assets/layers.js) also has the city or country in view in it: in London the line counted the world.
+    const list = Array.isArray(window.filteredList) ? window.filteredList : null;
+    const keep = list ? () => true : ((typeof window.atlasLayerKeep === 'function' && window.atlasLayerKeep()) || window.atlasYearsKeep());
+    (list || records()).forEach(i => { if (!keep(i)) return; const m = window.atlasYearMark(i); if (m && m.outline && !m.closed) outline++; else if (m && m.closed) shut++; else on++; });
     return `${num(on)} opened by ${S.year}, ${num(shut)} closed by then, ${num(outline)} with no opening year`;
   }
   function setYear(v) {
