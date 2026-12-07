@@ -41,6 +41,7 @@ _hand = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_hand)
 BY_HAND = _hand.BY_HAND
 PERIODS_BY_HAND = getattr(_hand, 'PERIODS_BY_HAND', {})
+COLLECTION_BY_HAND = getattr(_hand, 'COLLECTION_BY_HAND', {})
 
 PERIODS = [
     ('ancient', 'Ancient art and archaeology', 'before about 500'),
@@ -254,7 +255,8 @@ def main():
 
     spaces = {}
     for x in insts:
-        r = read_space(x)
+        # A collection sentence researched and checked by hand wins over the rules' reading of it.
+        r = read_by_hand(x, COLLECTION_BY_HAND) if x['id'] in COLLECTION_BY_HAND else read_space(x)
         if not r and x['id'] in BY_HAND:
             r = read_by_hand(x)
         # An art space whose words name no period: the period a sentence of its record gives, read by hand.
