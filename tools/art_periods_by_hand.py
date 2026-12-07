@@ -650,4 +650,13 @@ COLLECTION_BY_HAND = {
     'yale-university-art-gallery': (['ancient', 'old', 'c19', 'modern', 'contemporary'], 'Its collection runs from ancient times to the present'),
     'yemisi-shyllon-museum-of-art-lagos': (['ancient', 'old', 'c19', 'modern', 'contemporary'], 'Its collection runs from the pre-colonial period to the'),
     'ze-dos-bois-zdb-lisbon': ('mixed', 'It produces and shows contemporary art, with newly commissioned'),
+    # The last 8 art spaces with no period, researched on 7 Dec 2026 (user: "research the last 8 undated ones too").
+    'kaohsiung-museum-of-fine-arts-kaohsiung': (['modern', 'contemporary'], 'A 2023 show from its collection traced Greater Kaohsiung'),
+    'frist-art-museum-nashville': (['c19', 'modern', 'contemporary'], 'Its exhibitions have ranged from The Impressionist Revolution: Monet'),
+    'national-asian-culture-center-acc-gwangju': (['modern', 'contemporary'], "The Asia Culture Museum's permanent exhibition presents the experience"),
+    'mansudae-art-museum-mansudae-art-studio-gallery-798-beijing': (['contemporary'], 'A 2023 exhibition there showed 45 oil paintings, ink'),
+    'tainan-art-museum': (['modern', 'contemporary'], 'The families of Chen Cheng-po, Kuo Po-chuan, Hsu Wu-yung'),
+    'center-for-cuban-studies': (['contemporary'], "Its exhibition Painting Their Lives shows Cuba's self-taught artists"),
+    'palazzo-delle-esposizioni': (['ancient', 'modern'], 'Its exhibitions have included Vita Dulcis, on fear and'),
+    'h-art-museum': (['modern', 'contemporary'], "Its exhibitions have ranged from Jan Dibbets's photographic work"),
 }

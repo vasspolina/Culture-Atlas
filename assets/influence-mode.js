@@ -51,7 +51,7 @@
     fetch('assets/moma-influence.json?v=8d', { cache: 'no-cache' }).then(r => r.json()).then(d => { STUDY = d; mergeStudy(); }).catch(() => {});
     // What art each funder's money goes to (tools/build_art_periods.py). Read beside the ledger; without it a record
     // simply goes without the row.
-    fetch('assets/art-periods.json?v=5', { cache: 'no-cache' }).then(r => r.json()).then(d => { ART = d; }).catch(() => {});
+    fetch('assets/art-periods.json?v=6', { cache: 'no-cache' }).then(r => r.json()).then(d => { ART = d; }).catch(() => {});
     return loading;
   }
 
