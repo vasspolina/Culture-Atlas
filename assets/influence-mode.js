@@ -193,7 +193,11 @@
     return new Map([...m].filter(([id]) => lensIds.has(id)));
   };
   // A space opened some other way (the search, the chat, a record) stays on the map too, so its pin has somewhere to be.
-  window.atlasModeKeep = () => (on && DATA ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || i === g('selectedInstitution')))) : null);
+  // The spaces are hidden from the moment the mode is on, while its entries are still loading too: until 7 Dec 2026 they
+  // were hidden only once the 2.6 MB ledger was in, so the atlas opened on the museums' map, which went when the funders
+  // came (user, 7 Dec 2026: "map on load shows museum map and is flickering"). If the ledger fails to load (`loading` is
+  // cleared), the map shows the spaces again.
+  window.atlasModeKeep = () => (on && (DATA || loading) ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || i === g('selectedInstitution')))) : null);
   function pick(f) {
     LENS = 'reach'; lensIds = null;
     picked = f; pickedSpaces = f ? spacesOf(f) : null;
@@ -795,9 +799,12 @@
     explain();
     if (on) {
       if (!landing && window.atlasCount) window.atlasCount('influence/on');
-      await load();
+      // The spaces go at once (atlasModeKeep), not when the entries are in.
+      const ready = load();
+      if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
+      await ready;
       if (!on) return;   // switched off again while the data loaded
-      if (!DATA && landing) { on = false; document.body.classList.remove('influence-mode-active'); paintButtons(); explain(); return; }
+      if (!DATA && landing) { on = false; document.body.classList.remove('influence-mode-active'); paintButtons(); explain(); if (typeof window.atlasRefilter === 'function') window.atlasRefilter(); return; }
       if (window.atlasHq && window.atlasHq.ready) window.atlasHq.ready(mergeMoney);   // the funding maps: their funders join the map, and a funder's record can open
       measureButtons();
       if (!landing) greet();
