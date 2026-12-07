@@ -1017,8 +1017,8 @@ ${body}
   };
   // What a connection holds beyond its sentence (Ford audit, 6 Dec 2026: "When a user selects a connection, explain ... what
   // is documented ... what remains unknown ... where the evidence can be checked"). A grant from the funder's database
-  // gives its kind of support and its channel; any tie may say what its sources leave out. Nothing is printed where the
-  // data holds nothing, so a tie with no gaps recorded keeps its two lines.
+  // gives its kind of support and its channel. Nothing is printed where the data holds nothing, so a tie keeps its two
+  // lines.
   const RESTRICT = { unrestricted: 'Unrestricted', restricted: 'Tied to the purpose stated' };
   const KIND_OF = { general: 'general support', exhibition: 'an exhibition', acquisition: 'acquisitions', capital: 'a building or space', education: 'education', institutional: 'the organisation itself', research: 'research', programme: 'a programme', festival: 'a festival or biennial', humanitarian: 'work outside culture' };
   function grantMeta(t) {
@@ -1031,14 +1031,10 @@ ${body}
       if (gr.grantee_legal_name && t.space_name && gr.grantee_legal_name !== t.space_name && !gr.via) bits.push('grantee ' + gr.grantee_legal_name);
     }
     if (t.via) bits.push('through ' + t.via + ', with no onward payment documented');
-    const gaps = gr ? (gr.unknown || []).filter(x => x !== 'amount paid') : [];
-    let html = bits.length ? `<p class="no-indent influence-meta">${esc(bits.join('; '))}.</p>` : '';
-    // "Not known" is for what the funder's database leaves blank (user, 7 Dec 2026, on "in use since December 2003 ...
-    // Not known: the date it came into use": "looks like slop"). The checker's note (checked_missing) stays in the data and
-    // is not printed: "The page checked does not say ..." is a note on the research, not a fact about the funder (user,
-    // 7 Dec 2026: "this is slop get rid of these").
-    if (gaps.length) html += `<p class="no-indent influence-meta">Not known: ${esc(gaps.join('; '))}.</p>`;
-    return html;
+    // No "Not known: ..." line and no checker's note: what a source leaves out (unknown) and what the page checked does not
+    // say (checked_missing) stay in the data and are not printed (user, 7 Dec 2026: "this is slop get rid of these";
+    // "remove the Not known lines too").
+    return bits.length ? `<p class="no-indent influence-meta">${esc(bits.join('; '))}.</p>` : '';
   }
   // The limits of a funder's records, and the totals its grant entries add up to (Ford audit): each grant once, money
   // that went through another body left out, unknown amounts counted apart and never as nought.
