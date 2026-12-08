@@ -440,7 +440,8 @@
     insts.forEach(i => {
       if (typeof i.lat !== 'number' || i === sel || (pickedSpaces && pickedSpaces.has(i.id))) return;
       const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front) return;
-      const k = picked ? 0 : inkStep(R.by.get(i.id) || 0, R.max);
+      // The same ink whatever is picked or opened (user, 8 Dec 2026: "dots still change on selection, do not change them").
+      const k = inkStep(R.by.get(i.id) || 0, R.max);
       (paths[k] || (paths[k] = [])).push(pt);
     });
     ctx.fillStyle = ink;
@@ -653,7 +654,9 @@
         return true;
       };
       const put = m => { const k = key(Math.floor(m.x / cell), Math.floor(m.y / cell)); (grid.get(k) || grid.set(k, []).get(k)).push(m); };
-      const rank = f => picked === f ? 3 : hover === f ? 2 : FOCUS && FOCUS.has(f) ? 1 : 0;
+      // Placed in the same order whatever is picked, opened or pointed at, so no dot moves on a selection (user, 8 Dec
+      // 2026: "dots still change on selection, do not change them").
+      const rank = () => 0;
       // A home whose every trial place was taken stays full for the rest of the frame (the grid only fills), so a city's
       // other funders, most of them at the same office, skip the search.
       const next = new Map(), kept = [], full = new Set();
@@ -697,11 +700,12 @@
     // whether the funder dots should give way); the dots keep their one size, as the user asked on 17 Nov 2026.
     const resting = !LINES && !picked && !FOCUS;
     const dot = (m, a) => {
-      const sel = picked === m.f, hov = hover === m.f;
+      const hov = hover === m.f;
       // The picked funder's dot stands on a clear patch of paper: its office can sit on one of its own museums (Jeff Bezos
       // and Amazon on the Seattle Art Museum), and that museum's pin in its grade colour showed round the dot and its ring
       // as a purple bracket (user, 7 Dec 2026: "whats this weird icon??").
-      if (sel) { ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(m.x, m.y, 10, 0, Math.PI * 2); ctx.fillStyle = paper; ctx.fill(); }
+      // No patch of paper round the picked dot since 8 Dec 2026: it hid the dots beside it (user: "dots still change on
+      // selection, do not change them").
       mark(ctx, m.f, m.x, m.y, m.s);
       ctx.globalAlpha = a;
       // Solid ink; a funder with no figure for the measure is hollow. The picked one had a ring round its dot too, which read
@@ -714,7 +718,7 @@
       // grows instead, and one with no figure for the measure is its colour, pale, rather than a paper-filled ring.
       const col = colourOf(m.f);
       if (hov) { ctx.beginPath(); ctx.arc(m.x, m.y, DOT + 1.5, 0, Math.PI * 2); }
-      if (m.none && !sel && !hov) ctx.globalAlpha = a * DIM_DOT;
+      if (m.none && !hov) ctx.globalAlpha = a * DIM_DOT;
       ctx.fillStyle = col; ctx.fill();
       ctx.globalAlpha = 1;
     };
@@ -725,8 +729,10 @@
     // (DIM_DOT), the one picked and its museums' funders stay full.
     // The plain ones are filled a colour at a time, on one path of paper rings, so a few hundred dots are a handful of
     // fills a frame; the picked one, the one pointed at and the hollow ones are drawn one by one.
-    const pale = marks.filter(m => dim(m.f));
-    const plain = marks.filter(m => !dim(m.f) && !m.none && picked !== m.f && hover !== m.f);
+    // Since 8 Dec 2026 no dot goes pale for a selection (user: "dots still change on selection, do not change them"): a
+    // dot looks the same whatever is picked or opened; only the names of the funders not in question go pale.
+    const pale = [];
+    const plain = marks.filter(m => !m.none && hover !== m.f);
     const fillBy = (list, alpha, ring) => {
       if (!list.length) return;
       if (ring) { ctx.beginPath(); list.forEach(m => { ctx.moveTo(m.x + DOT + 1, m.y); ctx.arc(m.x, m.y, DOT + 1, 0, Math.PI * 2); }); ctx.fillStyle = paper; ctx.fill(); }
