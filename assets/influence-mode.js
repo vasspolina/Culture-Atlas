@@ -616,9 +616,11 @@
       ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.setLineDash([]);
       FOCUS.forEach(f => { if (LINES || f === hover) arc(ctx, project, r, cx, cy, f.hq, sel); });
     }
-    // A funder that is not the one in question (the picked funder, or a funder of the space in focus) is drawn pale, name
-    // and dot, unless it is pointed at.
-    const dim = f => !LINES && f !== hover && ((picked && picked !== f) || (FOCUS && !FOCUS.has(f)));
+    // A funder that is not the one in question (the picked funder, or a funder of the space in focus) was drawn pale, name
+    // and dot, unless it was pointed at.
+    // Since 8 Dec 2026 no funder goes pale for a selection, dot or name (user: "dots still change on selection, do not
+    // change them", then "names should not go pale either").
+    const dim = () => false;
     // Marks first, then names, the funders that reach most spaces first, so their names get the best place.
     const marks = [];
     const M = MEASURES[MEASURE];
