@@ -660,7 +660,12 @@
       // to World the row wrapped differently, and a tap where Flagged had been landed on Closed 2006–2026). The row has one
       // width in every view, so each pill stays where it was.
       if (s && s.right > v.left) scaleRoom = Math.round(v.right - Math.min(s.left, s.right - 124));
-      const footRoom = v.width - 2 * pad - scaleRoom;
+      // On the Influence map the row and its colour key run the map's full width, up to the zoom buttons (user, 8 Dec 2026:
+      // "make this full bleed"): kept to the street map's room, the nine filters stood five rows deep in a narrow column
+      // with the right half of the map's foot empty. A street map's scale bar, when one shows, still keeps its room.
+      const ctl = $('gmdMapCtl'), c = ctl && ctl.getClientRects().length ? ctl.getBoundingClientRect() : null;
+      const bleed = document.body.classList.contains('influence-mode-active') && !(s && s.right > v.left) && c && c.left > v.left;
+      const footRoom = bleed ? c.left - v.left - pad - 12 : v.width - 2 * pad - scaleRoom;
       set('--sh-chips-mw', `${Math.round(top ? room : footRoom)}px`);
     }
     placeChips();
