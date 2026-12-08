@@ -1,7 +1,7 @@
 # worker/
 
-The chat proxy: a Cloudflare Worker that answers a conversation with a small open model on Workers AI
-(IBM Granite 4.0 H Micro, set as `CHAT_MODEL` in `index.js`). It serves only `POST /chat`; it takes no
+The chat proxy: a Cloudflare Worker that answers a conversation with an open model on Workers AI
+(OpenAI gpt-oss-120b, set as `CHAT_MODEL` in `index.js`, with IBM Granite 4.0 H Micro as `FALLBACK_MODEL`). It serves only `POST /chat`; it takes no
 notes or reviews (those go to `server/`).
 
 - There is no API key anywhere: the Worker reaches the model through its `AI` binding, and Workers AI
