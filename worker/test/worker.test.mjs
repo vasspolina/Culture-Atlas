@@ -53,6 +53,10 @@ test('chat sends a trimmed conversation to the large model and refuses what it s
   assert.equal(ai.seen[0].model, '@cf/openai/gpt-oss-120b');
   assert.equal(ai.seen[0].input.max_tokens, 4000);
   assert.deepEqual(ai.seen[0].input.reasoning, { effort: 'low' });
+  assert.equal(ai.seen[0].input.reasoning_effort, 'low');
+  const small = await call(e, 'POST', '/chat', { max_tokens: 1200, messages: [{ role: 'user', content: 'Greet me.' }] });
+  assert.equal(small.status, 200);
+  assert.equal(ai.seen[ai.seen.length - 1].input.max_tokens, 4000);   // the large model's reasoning needs the whole cap
   assert.deepEqual(ai.seen[0].input.messages, [{ role: 'system', content: 'Be plain.' }, { role: 'user', content: 'Who funds Tate?' }]);
 
   assert.equal((await call(e, 'POST', '/chat', { messages: [] })).status, 400);
