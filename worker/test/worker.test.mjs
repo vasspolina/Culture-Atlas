@@ -57,7 +57,7 @@ test('chat sends a trimmed conversation to the large model and refuses what it s
 
   assert.equal((await call(e, 'POST', '/chat', { messages: [] })).status, 400);
   assert.equal((await call({ ...env() }, 'POST', '/chat', { messages: [{ role: 'user', content: 'hi' }] })).status, 503);
-  const big = await call(e, 'POST', '/chat', { system: 'x'.repeat(160000), messages: [{ role: 'user', content: 'hi' }] });
+  const big = await call(e, 'POST', '/chat', { system: 'x'.repeat(210000), messages: [{ role: 'user', content: 'hi' }] });
   assert.equal(big.status, 413);
   const foreign = await worker.fetch(new Request('https://w.example/chat', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },

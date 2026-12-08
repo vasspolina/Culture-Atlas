@@ -31,7 +31,7 @@ const CHAT_TEMPERATURE = 0.3;
 const CHAT_MAX_TOKENS = 4000;
 const FALLBACK_MAX_TOKENS = 2000;
 const CHAT_MAX_TURNS = 16;
-const CHAT_MAX_CHARS = 150000;
+const CHAT_MAX_CHARS = 200000;
 const CHATS_PER_HOUR = 30;
 
 export default {
@@ -160,6 +160,7 @@ function corsHeaders(request, env) {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
+    'Access-Control-Expose-Headers': 'X-Chat-Model',
     'Vary': 'Origin'
   } : { 'Vary': 'Origin' };
 }
