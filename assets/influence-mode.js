@@ -571,6 +571,13 @@
   // A name not set last frame appears once it has had a free place three frames running, so a place that opens for one
   // frame as the globe turns does not flash a name on and off.
   let PEND = new Map();
+  // A name no longer jumps to the other side of its dot when its place is lost: it fades out where it stood, and a new name
+  // fades in. On a phone a name that reached the map's edge or a neighbour hopped 100 to 280px across its dot, and the
+  // name whose place it took hopped in turn, several a second while the globe turned (user, 8 Dec 2026: "still
+  // flickering on my phone", "on desctop too"). ALPHA is each name's ink last frame, FADE the names going out (their
+  // text, their place beside the dot, their ink), COOL how many frames a name that went out waits before it may come back.
+  let ALPHA = new Map(), FADE = new Map(), COOL = new Map(), LAST = new Map();
+  const FADE_STEP = 0.2, COOL_FRAMES = 24;
   // How many of the funders known only from the funding maps try for a name in one frame, the widest-reaching first.
   const NAME_TRIES = 300;
   const FONT = '400 15px "Atlas Serif", "Times New Roman", Times, "EB Garamond", serif';
@@ -662,6 +669,14 @@
         // because a neighbour at the same office found no room this frame.
         const last = SPOT.get(m.f);
         if (last && Math.hypot(last[0], last[1]) <= reachPx && free(m.x + last[0], m.y + last[1], GAP - 2)) at = last;
+        // Squeezed out of it (near the globe's rim the projection draws offices together), a dot first edges a pixel or
+        // a few away from it, so it slides instead of hopping to the first free place round its office.
+        if (!at && last) {
+          for (let k = 1; k <= 3 && !at; k++) for (let j = 0; j < 8 && !at; j++) {
+            const dx = last[0] + Math.cos(j * Math.PI / 4) * 1.5 * k, dy = last[1] + Math.sin(j * Math.PI / 4) * 1.5 * k;
+            if (Math.hypot(dx, dy) <= reachPx && free(m.x + dx, m.y + dy, GAP - 2)) at = [dx, dy];
+          }
+        }
         if (!at && full.has(hk) && picked !== m.f) return;
         for (let i = 0; !at; i++) {
           const d = i ? step * Math.sqrt(i) : 0; if (d > reachPx) break;
@@ -821,8 +836,13 @@
     // pale and a name could lie over one; now every dot is drawn in its kind's colour and none overlap, so a name keeps
     // clear of all of them, and of the other names. A funder whose own dot already lies under a name goes without one.
     const inked = [];
-    const NEXT = new Map(), NEXT_PEND = new Map(), was = f => SHOWN.has(f) ? 1 : 0;
+    const NEXT = new Map(), NEXT_PEND = new Map(), NEXT_ALPHA = new Map(), NEXT_LAST = new Map(), was = f => SHOWN.has(f) ? 1 : 0;
     let waiting = false;
+    // The names going out keep their place clear of new names until they are gone, so a name does not fade in over one.
+    const markOf = new Map(marks.map(m => [m.f, m]));
+    const fadeBoxes = [];
+    FADE.forEach((q, f) => { const m = markOf.get(f); if (m) fadeBoxes.push({ x: m.x + q.dx - 2, y: m.y + q.dy - 9, w: q.w + 4, h: 18 }); });
+    const NEXT_COOL = new Map(); COOL.forEach((c, f) => { if (c > 1) NEXT_COOL.set(f, c - 1); });
     marks.slice().sort((a, b) => first(b.f) - first(a.f) || was(b.f) - was(a.f) || b.n - a.n).forEach(m => {
       const { f, x, y, s } = m, sel = picked === f || (FOCUS && FOCUS.has(f)), hov = hover === f;
       if (pickedDone && f === picked) return;
@@ -849,8 +869,16 @@
       const clash = b => off(b) || hits(b, placed) || hits(b, names);
       const prev = SHOWN.get(f), tryOrder = prev != null && spots[prev] ? [spots[prev], ...spots.filter((_, i) => i !== prev)] : spots;
       const stay = prev != null && spots[prev] && !off(boxAt(spots[prev])) && !hits(boxAt(spots[prev]), names) ? spots[prev] : null;
-      const free = stay || tryOrder.find(sp => !clash(boxAt(sp)));
+      // A name set last frame that has lost its place goes out where it stood, fading, and waits before it tries again.
+      if (kept && !stay && !sel && !hov) {
+        const sp0 = spots[prev] || [gap, 0];
+        FADE.set(f, { label, dx: sp0[0], dy: sp0[1], w, lx: x + sp0[0], ly: y + sp0[1], a: ALPHA.has(f) ? ALPHA.get(f) : 1, dim: !!dim(f) });
+        NEXT_COOL.set(f, COOL_FRAMES); waiting = true;
+        HITS.push({ f, x, y, s, label: null }); return;
+      }
+      const free = stay || tryOrder.find(sp => !clash(boxAt(sp)) && (kept || !hits(boxAt(sp), fadeBoxes)));
       if (!free && !sel && !hov) { HITS.push({ f, x, y, s, label: null }); return; }
+      if (!kept && !sel && !hov && COOL.has(f)) { waiting = true; HITS.push({ f, x, y, s, label: null }); return; }
       if (!SHOWN.has(f) && !sel && !hov) {
         const k = (PEND.get(f) || 0) + 1;
         if (k < 3) { NEXT_PEND.set(f, k); waiting = true; HITS.push({ f, x, y, s, label: null }); return; }
@@ -861,15 +889,34 @@
       const clear = free || tryOrder.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), names));
       if (!clear && !hov) { HITS.push({ f, x, y, s, label: null }); return; }
       const spot = clear || spots[0], b = boxAt(spot), lx = x + spot[0], ly = y + spot[1];
-      NEXT.set(f, spots.indexOf(spot));
+      NEXT.set(f, spots.indexOf(spot)); FADE.delete(f);
       names.push(b); inked.push(own);
-      ctx.globalAlpha = dim(f) ? DIM : 1;
+      // A new name comes up over a few frames; the picked, focused or pointed-at one at once.
+      const ink1 = sel || hov ? 1 : Math.min(1, (ALPHA.has(f) ? ALPHA.get(f) : kept ? 1 : 0) + FADE_STEP);
+      NEXT_ALPHA.set(f, ink1); if (ink1 < 1) waiting = true;
+      NEXT_LAST.set(f, { label, dx: spot[0], dy: spot[1], w, lx, ly, a: ink1, dim: !!dim(f) });
+      ctx.globalAlpha = (dim(f) ? DIM : 1) * ink1;
       ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(label, lx, ly);
       ctx.fillStyle = hov && !sel ? (isDark() ? '#8bbdf5' : '#1f5fbf') : ink; ctx.fillText(label, lx, ly);
       ctx.globalAlpha = 1;
       HITS.push({ f, x, y, s, label: b });
     });
-    SHOWN = NEXT; PEND = NEXT_PEND;
+    // Any other name set last frame and not now goes out too: its dot has left the map (over the globe's rim, past its
+    // edge, or with no room left round its office), or the names it tried for ran out.
+    LAST.forEach((q, f) => { if (!NEXT.has(f) && !FADE.has(f)) { FADE.set(f, Object.assign({}, q)); NEXT_COOL.set(f, COOL_FRAMES); } });
+    // The names going out, drawn under nothing new, beside their dots as these move (or where they last stood, once the
+    // dot is gone), until their ink is gone.
+    FADE.forEach((q, f) => {
+      const m = markOf.get(f); q.a -= FADE_STEP;
+      if (q.a <= 0 || NEXT.has(f)) { FADE.delete(f); return; }
+      const lx = m ? m.x + q.dx : q.lx, ly = m ? m.y + q.dy : q.ly; q.lx = lx; q.ly = ly;
+      waiting = true;
+      ctx.globalAlpha = (q.dim ? DIM : 1) * q.a;
+      ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(q.label, lx, ly);
+      ctx.fillStyle = ink; ctx.fillText(q.label, lx, ly);
+      ctx.globalAlpha = 1;
+    });
+    SHOWN = NEXT; PEND = NEXT_PEND; ALPHA = NEXT_ALPHA; COOL = NEXT_COOL; LAST = NEXT_LAST;
     if (waiting && typeof window.scheduleRender === 'function') window.scheduleRender();
     // The picked funder's museums get their own dots, drawn last (user, 17 Nov 2026: "museums lost its dots"). The page's
     // own dot for a space is a 3.5px ring 0.8px thick in its grade's colour, drawn before this layer, so the lines and the
