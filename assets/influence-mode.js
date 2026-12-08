@@ -370,7 +370,9 @@
   const MEASURES = {
     // A funder with no hand-sourced figures yet (the private fortunes added 17 Nov 2026) counts the spaces its kept entries
     // name, which is how the sourced figure is counted too; culture is never a missing filing, so never a hollow dot.
-    culture: { label: 'Culture', what: 'how many museums it gives to',
+    // Its button is Clear all (user, 8 Dec 2026: "Make it into button clean all", of the Culture button), so the chat calls
+    // it All funders.
+    culture: { label: 'All funders', what: 'how many museums it gives to',
       value: f => cultureSpaces(f) || null, text: cultureText },
     private: { label: 'Private money', noun: 'private money', what: 'how many museums it gives to',
       value: f => (isPublic(f) ? null : cultureSpaces(f) || null), text: cultureText },
@@ -465,7 +467,10 @@
     if (on && DATA) sayMeasure();
   }
   // The measure's name in the chat, with the kind pressed: "Culture, companies only".
-  const measureName = M => { const k = KIND && KINDS.find(q => q.key === KIND); return k ? `${M.label}, ${k.plural} only` : M.label; };
+  const measureName = M => {
+    const k = KIND && KINDS.find(q => q.key === KIND); if (!k) return M.label;
+    return MEASURE === 'culture' ? k.plural[0].toUpperCase() + k.plural.slice(1) : `${M.label}, ${k.plural} only`;
+  };
   function sayMeasure() {
     const M = MEASURES[MEASURE];
     // A measure that counts museums (Culture, its two sides, what a funder got) says its top six; a money measure lists
@@ -498,6 +503,7 @@
     [['gmdChips', 'gmd-chip'], ['gmChips', 'gm-filter-chip']].forEach(([id, cls]) => {
       const host = document.getElementById(id); if (!host || host.querySelector('[data-influence-measure]')) return;
       Object.entries(MEASURES).forEach(([k, M]) => {
+        if (k === 'culture') return;   // the Clear all button, after the kinds
         const b = document.createElement('button');
         b.type = 'button'; b.className = cls; b.dataset.influenceMeasure = k; b.textContent = M.label;
         // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
@@ -520,6 +526,14 @@
         b.addEventListener('click', () => { understood(); leaveFocus(); setKind(k.key); });
         host.appendChild(b);
       });
+      // Clear all (user, 8 Dec 2026: "Make it into button clean all"): it was the Culture filter, which shows every funder
+      // and so was what the map shows with no filter on. Pressed, the measure and the kind go back to none; it is faint
+      // while there is nothing to clear.
+      const c = document.createElement('button');
+      c.type = 'button'; c.className = cls + ' ik-clear'; c.dataset.influenceClear = ''; c.textContent = 'Clear all';
+      c.title = 'Clear the filters and show every funder';
+      c.addEventListener('click', () => { understood(); leaveFocus(); KIND = null; MEASURE = 'culture'; setMeasure('culture'); });
+      host.appendChild(c);
       paintMeasureButtons();
     });
   }
@@ -541,6 +555,9 @@
     document.querySelectorAll('[data-influence-measure]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.influenceMeasure === MEASURE)));
     document.querySelectorAll('[data-influence-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.influenceKind === KIND)));
     document.querySelectorAll('#gmdChips,#gmChips').forEach(h => h.classList.toggle('ik-picking', !!KIND));
+    // Clear all is an action, never pressed: the filter row's own painter (assets/layers.js) marks every chip that is not a
+    // layer as pressed when no space filter is on, and runs before this on each atlas:filter.
+    document.querySelectorAll('[data-influence-clear]').forEach(b => { b.classList.toggle('ik-idle', MEASURE === 'culture' && !KIND); b.removeAttribute('aria-pressed'); });
   }
   window.atlasInfluenceMeasure = () => MEASURE;
   window.atlasSetInfluenceMeasure = setMeasure;
