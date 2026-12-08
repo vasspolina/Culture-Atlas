@@ -82,7 +82,9 @@ async function chat(request, env) {
   const convo = system ? [{ role: 'system', content: system }, ...messages] : messages;
   // The large model first; the small one answers when it fails, times out or says nothing. X-Chat-Model names the one that answered.
   const tries = [
-    { model: CHAT_MODEL, ms: CHAT_TIMEOUT_MS, input: { messages: convo, max_tokens: maxTokens, temperature: CHAT_TEMPERATURE, reasoning: { effort: CHAT_REASONING } } },
+    // The large model always gets the whole cap: its reasoning counts against max_tokens, and with the page's 1,200 for the
+    // Gossip greeting it spent all of them thinking and returned no text (8 Dec 2026). The prompt keeps the answer short.
+    { model: CHAT_MODEL, ms: CHAT_TIMEOUT_MS, input: { messages: convo, max_tokens: CHAT_MAX_TOKENS, temperature: CHAT_TEMPERATURE, reasoning_effort: CHAT_REASONING, reasoning: { effort: CHAT_REASONING } } },
     { model: FALLBACK_MODEL, ms: FALLBACK_TIMEOUT_MS, input: { messages: convo, max_tokens: Math.min(maxTokens, FALLBACK_MAX_TOKENS), temperature: CHAT_TEMPERATURE } }
   ];
   let lastError = null;

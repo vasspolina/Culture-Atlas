@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1066"></script>
+  <script src="assets/load-image-data.js?v=1067"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1066">
-  <link rel="stylesheet" href="assets/sheet.css?v=1066">
-  <script src="assets/config.js?v=1066"></script>
-  <script src="assets/analytics.js?v=1066"></script>
-  <script src="assets/subtopic.js?v=1066"></script>
-  <script src="assets/record-questions.js?v=1066"></script>
-  <script src="assets/landing.js?v=1066"></script>
-  <script src="assets/names.js?v=1066"></script>
-  <script src="assets/grounding.js?v=1066"></script>
-  <script src="assets/repeats.js?v=1066"></script>
-  <script src="assets/plain-words.js?v=1066"></script>
-  <script src="assets/critic-answer.js?v=1066"></script>
-  <script src="assets/intro-narration.js?v=1066"></script>
-  <script src="assets/first-search.js?v=1066"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1067">
+  <link rel="stylesheet" href="assets/sheet.css?v=1067">
+  <script src="assets/config.js?v=1067"></script>
+  <script src="assets/analytics.js?v=1067"></script>
+  <script src="assets/subtopic.js?v=1067"></script>
+  <script src="assets/record-questions.js?v=1067"></script>
+  <script src="assets/landing.js?v=1067"></script>
+  <script src="assets/names.js?v=1067"></script>
+  <script src="assets/grounding.js?v=1067"></script>
+  <script src="assets/repeats.js?v=1067"></script>
+  <script src="assets/plain-words.js?v=1067"></script>
+  <script src="assets/critic-answer.js?v=1067"></script>
+  <script src="assets/intro-narration.js?v=1067"></script>
+  <script src="assets/first-search.js?v=1067"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1066"></script>
+  <script src="assets/load-image.js?v=1067"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1214,8 +1214,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1066"></script>
-  <script src="assets/money-ids.js?v=1066"></script>
+  <script src="assets/institutions.js?v=1067"></script>
+  <script src="assets/money-ids.js?v=1067"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -8043,8 +8043,10 @@ return maplibregl$1;
       if (!main.g) return null;   // a record's line is said as the record has it
       const key = aiApiKey || _SYS_KEY;
       const useProxy = !key && !!ATLAS_AI_PROXY_URL;
-      // The chat Worker's small open model pasted headlines and padded the story; the page's own sentences are told instead.
-      if (useProxy || !(key && getEffectiveProvider() === 'anthropic')) return null;
+      // The chat Worker's model tells it too since 8 Dec 2026 (user: "make gossip answers use the new model too"): Granite, the
+      // small model before, pasted headlines and padded the story. The checks below still put the page's own sentences in
+      // place of an answer that strays. A visitor's own key tells it only through Anthropic.
+      if (!useProxy && !(key && getEffectiveProvider() === 'anthropic')) return null;
       const item = (x) => [
         `Museum: ${x.inst.name} (${[x.inst.city, x.inst.country].filter(Boolean).join(', ')})`,
         `Headline: ${x.g.headline}`, `What is said: ${x.g.said}`, `Source: ${gossipAttribution(x.g)}`,
@@ -8054,7 +8056,7 @@ return maplibregl$1;
 Rules: use only the facts in the ITEMS, in your own words. Name who says each thing and when, in reported speech ("Hyperallergic reported in March 2024 that..."). Never state talk, a rumour or an allegation as fact. If an item is denied, say who denies it; if confirmed or resolved, say so. You read the reporting; you never claim a source, a document or an interview of your own (no "my sources", no "I obtained", no "I spoke to", no "I confirmed"). The irony is for institutions and money, never for a named person, and it adds no fact and no verdict. Name each museum exactly as given. Do not invent people, figures, dates or quotes. Do not copy the item's text: quote at most a few words, never a whole sentence. Write: "Gossip mode is on." and then the story. Never write: "Here's", "Here is", "top story", "the tea", "spill", "juicy", "buckle up", "let's", "dug up", "let that sink in", "make of that what you will", "stay tuned", a phrase that announces the story instead of telling it, a contrast of the form "not X but Y", a closing line that repeats the story, dashes, headings, lists, emoji, hedging filler, things grouped in threes for rhythm, or anything about what is unknown or not found.`;
       const user = `ITEMS\n\nThe story:\n${item(main)}`;
       const ctl = typeof AbortController === 'function' ? new AbortController() : null;
-      const timer = ctl ? setTimeout(() => ctl.abort(), 9000) : null;
+      const timer = ctl ? setTimeout(() => ctl.abort(), useProxy ? 20000 : 9000) : null;   // the Worker's model reasons first (8–10 s)
       try {
         const res = await fetch(useProxy ? ATLAS_AI_PROXY_URL : 'https://api.anthropic.com/v1/messages', {
           method: 'POST', signal: ctl ? ctl.signal : undefined,
@@ -8070,10 +8072,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         text = dropGossipStock(text.replace(/\s*\n\s*(?=[^\n]*\?\s*$)/, ' '));
         // The page closes with its own question when the model's is missing or was cut.
         if (text && !/\?\s*$/.test(text)) text = `${text} ${pickOne(GOSSIP_HOOKS)}`;
-        // Too long, or a long passage copied from the item in quotation marks: the page's own sentences are told instead.
+        // Too long, or a long passage copied from the item in quotation marks: the page's own sentences are told instead. The prompt
+        // asks for under 60 words; gpt-oss-120b, which names its sources and dates, runs to about 90, so the bar is 100 (85 before).
         const words = text.split(/\s+/).length;
         const longQuote = /["\u201c\u2018'][^"\u201d\u2019]{90,}["\u201d\u2019']/.test(text);
-        if (!text || words > 85 || longQuote || text.length > 1200 || /^\s*(#|[-*]\s|\d+\.\s)/m.test(text) || !text.includes(main.inst.name) || !/^Gossip mode is on/i.test(text) || GOSSIP_OWN_SOURCE.test(text)) return null;
+        if (!text || words > 100 || longQuote || text.length > 1200 || /^\s*(#|[-*]\s|\d+\.\s)/m.test(text) || !text.includes(main.inst.name) || !/^Gossip mode is on/i.test(text) || GOSSIP_OWN_SOURCE.test(text)) return null;
         return text.split(/\n{2,}/).map(p => `<p class="no-indent">${escapeHtml(p.replace(/\s*\n\s*/g, ' '))}</p>`).join('');
       } catch (e) { return null; } finally { if (timer) clearTimeout(timer); }
     }
@@ -11134,14 +11137,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1066';
+    const ATLAS_RELEASE = 'culture-atlas-v1067';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1066').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1067').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -18850,11 +18853,10 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         // The model took the place in the question as fact ("The Guggenheim Collection in Paris is funded by…") right after
         // the line saying the atlas has none there, so that question is answered from the record.
         if (absentNote) return false;
-        // Gossip about one space is told from the record's own items when the model is the chat Worker's small open model:
-        // it pasted item codes and headlines, dated events wrongly and named junior staff (1 Dec 2026, "fix all the gossip
-        // mode replies"). A visitor's own Anthropic key still gets the model's telling; a money question goes to the model.
-        const smallModel = !(aiApiKey && aiApiKey !== _SYS_KEY);
-        if (smallModel && target && (GOSSIP_ASK.test(query) || (isGossipModeActive && !GOSSIP_MONEY.test(query)))) return false;
+        // Gossip about one space goes to the model too, the chat Worker's included since 8 Dec 2026 (user: "make gossip answers
+        // use the new model too"). Granite, its small model before, pasted item codes and headlines, dated events wrongly and named
+        // junior staff (1 Dec 2026), so gossip was told from the record's own items; gpt-oss-120b now answers, under the same
+        // gossip rules and the same clean-up (dropOwnSourceClaims, cleanGossipAnswer).
           showChatPending('Checking the web for sources');
           const scrapingBadge = document.getElementById('curatorScrapingBadge');
           if (scrapingBadge) scrapingBadge.classList.remove('hidden');
@@ -23781,27 +23783,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1066"></script>
-<script src="assets/note-aids.js?v=1066" defer></script>
-<script src="assets/place-list.js?v=1066" defer></script>
-<script src="assets/chat-share.js?v=1066" defer></script>
-<script src="assets/note-files.js?v=1066" defer></script>
-<script src="assets/funding-views.js?v=1066"></script>
-<script src="assets/years.js?v=1066"></script>
-<script src="assets/layers.js?v=1066"></script>
-<script src="assets/critique-gallery-data.js?v=1066"></script>
-<script src="assets/critique-captions.js?v=1066"></script>
-<script src="assets/critique-gallery.js?v=1066"></script>
-<script src="assets/hq-detail.js?v=1066"></script>
-<script src="assets/influence-lenses.js?v=1066"></script>
-<script src="assets/influence-mode.js?v=1066"></script>
-<script src="assets/bubbles.js?v=1066" defer></script>
-<script src="assets/phone-maps.js?v=1066"></script>
-<script src="assets/desktop-maps.js?v=1066"></script>
-<script src="assets/chat-resize.js?v=1066"></script>
-<script src="assets/frame-refusers.js?v=1066"></script>
-<script src="assets/link-pane.js?v=1066"></script>
-<script src="assets/tab-suggest.js?v=1066"></script>
-<script src="assets/permalinks.js?v=1066"></script>
+<script src="assets/typeset.js?v=1067"></script>
+<script src="assets/note-aids.js?v=1067" defer></script>
+<script src="assets/place-list.js?v=1067" defer></script>
+<script src="assets/chat-share.js?v=1067" defer></script>
+<script src="assets/note-files.js?v=1067" defer></script>
+<script src="assets/funding-views.js?v=1067"></script>
+<script src="assets/years.js?v=1067"></script>
+<script src="assets/layers.js?v=1067"></script>
+<script src="assets/critique-gallery-data.js?v=1067"></script>
+<script src="assets/critique-captions.js?v=1067"></script>
+<script src="assets/critique-gallery.js?v=1067"></script>
+<script src="assets/hq-detail.js?v=1067"></script>
+<script src="assets/influence-lenses.js?v=1067"></script>
+<script src="assets/influence-mode.js?v=1067"></script>
+<script src="assets/bubbles.js?v=1067" defer></script>
+<script src="assets/phone-maps.js?v=1067"></script>
+<script src="assets/desktop-maps.js?v=1067"></script>
+<script src="assets/chat-resize.js?v=1067"></script>
+<script src="assets/frame-refusers.js?v=1067"></script>
+<script src="assets/link-pane.js?v=1067"></script>
+<script src="assets/tab-suggest.js?v=1067"></script>
+<script src="assets/permalinks.js?v=1067"></script>
 </body>
 </html>
