@@ -502,8 +502,16 @@
   function measureButtons() {
     [['gmdChips', 'gmd-chip'], ['gmChips', 'gm-filter-chip']].forEach(([id, cls]) => {
       const host = document.getElementById(id); if (!host || host.querySelector('[data-influence-measure]')) return;
+      // Clear all (user, 8 Dec 2026: "Make it into button clean all", then "put clear all at the start of the row"): it was
+      // the Culture filter, which shows every funder and so was what the map shows with no filter on. Pressed, the measure
+      // and the kind go back to none; it is faint while there is nothing to clear.
+      const c = document.createElement('button');
+      c.type = 'button'; c.className = cls + ' ik-clear'; c.dataset.influenceClear = ''; c.textContent = 'Clear all';
+      c.title = 'Clear the filters and show every funder';
+      c.addEventListener('click', () => { understood(); leaveFocus(); KIND = null; MEASURE = 'culture'; setMeasure('culture'); });
+      host.appendChild(c);
       Object.entries(MEASURES).forEach(([k, M]) => {
-        if (k === 'culture') return;   // the Clear all button, after the kinds
+        if (k === 'culture') return;   // the Clear all button, above
         const b = document.createElement('button');
         b.type = 'button'; b.className = cls; b.dataset.influenceMeasure = k; b.textContent = M.label;
         // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
@@ -526,14 +534,6 @@
         b.addEventListener('click', () => { understood(); leaveFocus(); setKind(k.key); });
         host.appendChild(b);
       });
-      // Clear all (user, 8 Dec 2026: "Make it into button clean all"): it was the Culture filter, which shows every funder
-      // and so was what the map shows with no filter on. Pressed, the measure and the kind go back to none; it is faint
-      // while there is nothing to clear.
-      const c = document.createElement('button');
-      c.type = 'button'; c.className = cls + ' ik-clear'; c.dataset.influenceClear = ''; c.textContent = 'Clear all';
-      c.title = 'Clear the filters and show every funder';
-      c.addEventListener('click', () => { understood(); leaveFocus(); KIND = null; MEASURE = 'culture'; setMeasure('culture'); });
-      host.appendChild(c);
       paintMeasureButtons();
     });
   }
