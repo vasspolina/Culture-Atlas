@@ -294,6 +294,25 @@
     ctx.arc(x, y, DOT, 0, Math.PI * 2);
     ctx.closePath();
   }
+  // Each dot is coloured by what kind of funder it is (user, 8 Dec 2026: "color code them"): a public body, a company, a
+  // foundation, or a family or private donor ('fund' in the funding maps). The colours keep clear of the link blue the
+  // picked funder's museums are named in, and each is a separate hue for the common kinds of colour blindness.
+  const KINDS = [
+    { key: 'gov', label: 'Public body', light: '#16855a', dark: '#5fd39b' },
+    { key: 'corp', label: 'Company', light: '#e0461f', dark: '#ff7a52' },
+    { key: 'found', label: 'Foundation', light: '#c88a00', dark: '#f2c14e' },
+    { key: 'family', label: 'Family or private donor', light: '#8b3fc6', dark: '#c38cf0' }
+  ];
+  const kindOf = f => f.kind === 'gov' || f.kind === 'corp' || f.kind === 'found' ? f.kind : 'family';
+  const colourOf = f => { const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
+  // Dots never overlap (user, 8 Dec 2026: "they overlap ... make them into proper dots"). Every frame each dot looks for a
+  // free place round its office, the widest-reaching first, on a sunflower spiral of trial places; the place it had last
+  // frame is tried first, so a dot does not hop as the globe turns. How far a dot may stand from its office is a distance
+  // on the ground (four times the old spiral's, SPIRAL_RAD), so at world zoom a city keeps a small tight cluster and its
+  // other funders wait for the map to close in, as names do; never less than one ring, never more than 96px.
+  const GAP = 2 * DOT + 2;
+  let SPOT = new Map();
+  let REACH_OF = { key: null, by: new Map() };
   // ---- The measures: cultural giving next to lobbying and political giving ----
   // (user, 17 Nov 2026: "Set cultural giving next to their public lobbying, political donation and sponsorship filings
   // (filters on influence map) ... This is the part that actually answers 'who is at fault?'"). One measure at a time
@@ -396,7 +415,7 @@
   // at 0.3 the pale dots of Europe's hundreds of funders stacked back up into a dark mass round the picked funder's museums.
   // The pale dots are one shape filled once (below), so their ink no longer adds up where they overlap, and they have no
   // outline; 0.2 reads about as 0.15 with an outline did.
-  const FAINT = 0.12, DIM_DOT = 0.2, DIM = 0.35;
+  const FAINT = 0.12, DIM_DOT = 0.3, DIM = 0.35;
   let REACH = null;
   function reach() {
     const key = MEASURE + ':' + DATA.funders.length + ':' + merged + ':' + studyMerged + ':' + !!PROP;
@@ -480,6 +499,7 @@
       });
       paintMeasureButtons();
     });
+    colourKey();
   }
   function leaveFocus() {
     hover = null; hoverSpace = null;
@@ -567,6 +587,45 @@
       // no filing to total): the tie is what the filter shows.
       marks.push({ f, x, y, s, n: v || 0, none: !v && !(linked && MEASURE !== 'culture') });
     });
+    {
+      const reachPx = Math.max(GAP, Math.min(96, r * SPIRAL_RAD * 4)), step = Math.max(2.5, reachPx / 20);
+      const grid = new Map(), cell = GAP, key = (ix, iy) => ix * 65536 + iy;
+      const free = (x, y) => {
+        const ix = Math.floor(x / cell), iy = Math.floor(y / cell);
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+          const l = grid.get(key(ix + a, iy + b)); if (!l) continue;
+          for (const q of l) if ((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < GAP * GAP) return false;
+        }
+        return true;
+      };
+      const put = m => { const k = key(Math.floor(m.x / cell), Math.floor(m.y / cell)); (grid.get(k) || grid.set(k, []).get(k)).push(m); };
+      const rank = f => picked === f ? 3 : hover === f ? 2 : FOCUS && FOCUS.has(f) ? 1 : 0;
+      // A home whose every trial place was taken stays full for the rest of the frame (the grid only fills), so a city's
+      // other funders, most of them at the same office, skip the search.
+      const next = new Map(), kept = [], full = new Set();
+      // A funder's reach is counted once per measure and data load, not in every comparison of every frame.
+      const ck = reach().key; if (REACH_OF.key !== ck) REACH_OF = { key: ck, by: new Map() };
+      marks.forEach(m => { let c = REACH_OF.by.get(m.f); if (c == null) REACH_OF.by.set(m.f, c = cultureSpaces(m.f)); m.c = c; m.r = rank(m.f); });
+      marks.sort((a, b) => b.r - a.r || b.n - a.n || b.c - a.c || (a.f.name < b.f.name ? -1 : 1));
+      marks.forEach(m => {
+        if (m.x < -GAP || m.y < -GAP || m.x > W + GAP || m.y > H + GAP) return;
+        const hk = Math.round(m.x) * 65536 + Math.round(m.y);
+        if (full.has(hk) && picked !== m.f) return;
+        let at = null;
+        const last = SPOT.get(m.f);
+        if (last && Math.hypot(last[0], last[1]) <= reachPx && free(m.x + last[0], m.y + last[1])) at = last;
+        for (let i = 0; !at; i++) {
+          const d = i ? step * Math.sqrt(i) : 0; if (d > reachPx) break;
+          const a = i * 2.39996, dx = Math.cos(a) * d, dy = Math.sin(a) * d;
+          if (free(m.x + dx, m.y + dy)) at = [dx, dy];
+        }
+        // The picked funder is always drawn, at its office if no place is free.
+        if (!at) { full.add(hk); if (picked !== m.f) return; at = [0, 0]; }
+        m.x += at[0]; m.y += at[1]; next.set(m.f, at); put(m); kept.push(m);
+      });
+      SPOT = next;
+      marks.length = 0; kept.forEach(m => marks.push(m));
+    }
     const placed = marks.map(m => ({ x: m.x - m.s - 2, y: m.y - m.s - 2, w: 2 * m.s + 4, h: 2 * m.s + 4 }));
     // At rest (nothing picked, no space in focus) the field is what the map says, so the funders step back: every dot is
     // drawn pale here, and only the funders whose names find a place are set again in full ink once the names are down
@@ -584,20 +643,34 @@
       // Solid ink; a funder with no figure for the measure is hollow. The picked one had a ring round its dot too, which read
       // as one of its museums' rings beside it (ANZ in Melbourne, two rings side by side; user, 7 Dec 2026: "whats happening
       // with icons"): a ring is a museum, a solid dot a funder, and the picked funder is told by every other one going pale.
-      ctx.fillStyle = m.none && !sel && !hov ? paper : ink; ctx.fill();
-      ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.stroke();
+      // A dot in its kind's colour on a thin ring of paper, so it stands clear of the coast and the museums under it; one
+      // with no figure for the measure is a ring in its colour. The one pointed at is ringed in ink.
+      const col = colourOf(m.f);
+      ctx.strokeStyle = paper; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = m.none && !sel && !hov ? paper : col; ctx.fill();
+      ctx.strokeStyle = hov ? ink : col; ctx.lineWidth = hov ? 1.5 : 1; ctx.stroke();
       ctx.globalAlpha = 1;
     };
     // The pale dots are drawn as one shape and filled once, so where they overlap the ink does not add up: drawn one by one,
     // a few hundred funders in one city at 0.15 each stacked into solid black, which on a phone, where a city's spiral is
     // 10px across, made the US and Europe black blots over the field again (user, 18 Nov 2026: "keep working on this").
-    const pale = marks.filter(m => dim(m.f) || (resting && hover !== m.f));
-    if (pale.length) {
-      ctx.beginPath();
-      pale.forEach(m => { ctx.moveTo(m.x + m.s + 0.5, m.y); ctx.arc(m.x, m.y, m.s + 0.5, 0, Math.PI * 2); });
-      ctx.globalAlpha = DIM_DOT; ctx.fillStyle = ink; ctx.fill(); ctx.globalAlpha = 1;
-    }
-    const paleSet = new Set(pale);
+    // The dots no longer overlap, so each is drawn whole in its colour; a funder that is not the one in question goes pale
+    // (DIM_DOT), the one picked and its museums' funders stay full.
+    // The plain ones are filled a colour at a time, on one path of paper rings, so a few hundred dots are a handful of
+    // fills a frame; the picked one, the one pointed at and the hollow ones are drawn one by one.
+    const pale = marks.filter(m => dim(m.f));
+    const plain = marks.filter(m => !dim(m.f) && !m.none && picked !== m.f && hover !== m.f);
+    const fillBy = (list, alpha, ring) => {
+      if (!list.length) return;
+      if (ring) { ctx.beginPath(); list.forEach(m => { ctx.moveTo(m.x + DOT + 1, m.y); ctx.arc(m.x, m.y, DOT + 1, 0, Math.PI * 2); }); ctx.fillStyle = paper; ctx.fill(); }
+      const by = new Map(); list.forEach(m => { const c = colourOf(m.f); (by.get(c) || by.set(c, []).get(c)).push(m); });
+      ctx.globalAlpha = alpha;
+      by.forEach((l, c) => { ctx.beginPath(); l.forEach(m => { ctx.moveTo(m.x + DOT, m.y); ctx.arc(m.x, m.y, DOT, 0, Math.PI * 2); }); ctx.fillStyle = c; ctx.fill(); });
+      ctx.globalAlpha = 1;
+    };
+    fillBy(pale, DIM_DOT, false);
+    fillBy(plain, 1, true);
+    const paleSet = new Set(pale.concat(plain));
     marks.forEach(m => { if (!paleSet.has(m)) dot(m, 1); });
     ctx.font = FONT; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const hits = (b, list) => list.some(q => b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h);
@@ -617,7 +690,7 @@
     });
     // So do the atlas's name over the map on a desktop and the sentence that says what the dots are (explain): with two
     // more rows to stand in, a name reached up under the title (6 Dec 2026).
-    ['gmdTitle', 'influenceLine'].forEach(id => {
+    ['gmdTitle', 'influenceLine', 'influenceKey'].forEach(id => {
       const h = document.getElementById(id); if (!h || h.hidden) return;
       const q = h.getBoundingClientRect(); if (q.width && q.height) names.push({ x: q.left - cr.left - 6, y: q.top - cr.top - 4, w: q.width + 12, h: q.height + 8 });
     });
@@ -692,12 +765,9 @@
     }
     const first = f => picked === f ? 2 : FOCUS && FOCUS.has(f) ? 1 : 0;
     let tried = 0;
-    // More funders are named at world zoom (user, 6 Dec 2026: "More funder names"). At rest every dot is pale and only a
-    // named funder's dot is set again in full ink, so a name need not keep clear of every dot on the map, which left most
-    // of Europe and the east of the United States with no room for one: it keeps clear of the other names and of the dots
-    // of the funders already named (inked), and may lie over a pale dot, its halo round the letters as over a coastline.
-    // A funder whose own dot already lies under a name goes without one, or its ink would show through the letters. With a
-    // funder picked or a space in focus the dots carry the telling, and a name keeps clear of all of them as before.
+    // More funders are named at world zoom (user, 6 Dec 2026: "More funder names"). Until 8 Dec 2026 every dot at rest was
+    // pale and a name could lie over one; now every dot is drawn in its kind's colour and none overlap, so a name keeps
+    // clear of all of them, and of the other names. A funder whose own dot already lies under a name goes without one.
     const inked = [];
     const NEXT = new Map(), NEXT_PEND = new Map(), was = f => SHOWN.has(f) ? 1 : 0;
     let waiting = false;
@@ -721,7 +791,7 @@
       // column, as the names of a crowded coast do on a printed map.
       if (resting) spots.push([gap, 45], [-gap - w, 45], [gap, -45], [-gap - w, -45], [gap, 60], [-gap - w, 60], [gap, -60], [-gap - w, -60]);
       const boxAt = ([dx, dy]) => ({ x: x + dx - 2, y: y + dy - 9, w: w + 4, h: 18 });
-      const clash = b => off(b) || hits(b, resting ? inked : placed) || hits(b, names);
+      const clash = b => off(b) || hits(b, placed) || hits(b, names);
       const prev = SHOWN.get(f), tryOrder = prev != null && spots[prev] ? [spots[prev], ...spots.filter((_, i) => i !== prev)] : spots;
       const free = tryOrder.find(sp => !clash(boxAt(sp)));
       if (!free && !sel && !hov) { HITS.push({ f, x, y, s, label: null }); return; }
@@ -745,10 +815,6 @@
     });
     SHOWN = NEXT; PEND = NEXT_PEND;
     if (waiting && typeof window.scheduleRender === 'function') window.scheduleRender();
-    if (resting) {
-      const named = new Set(HITS.filter(h => h.label).map(h => h.f));
-      marks.forEach(m => { if (named.has(m.f) && hover !== m.f) dot(m, 1); });
-    }
     // The picked funder's museums get their own dots, drawn last (user, 17 Nov 2026: "museums lost its dots"). The page's
     // own dot for a space is a 3.5px ring 0.8px thick in its grade's colour, drawn before this layer, so the lines and the
     // paper halos of the names covered it (Anchorage, Banff) and an Unverified ring, olive on paper, barely showed (MALBA).
@@ -870,6 +936,32 @@
       host.appendChild(el);
     }
     el.hidden = !show;
+    colourKey();
+  }
+  // The colour key for the dots (user, 8 Dec 2026: "color code them"): four rows of a dot and its kind, on the map while the
+  // mode is on. Its look is the "INFLUENCE MAP: THE KEY" block in assets/sheet.css; names keep clear of it.
+  // On a desktop it is the last row of the filter buttons (#gmdChips), which assets/layers.js rebuilds, so it is put back
+  // with the buttons (measureButtons); on a phone it stands over the map, above the chat, beside the locate button.
+  function colourKey() {
+    const desk = document.documentElement.classList.contains('gmd') && document.getElementById('gmdChips');
+    const host = desk || document.getElementById('globeViewport');
+    let el = document.getElementById('influenceKey');
+    if (el && host && el.parentElement !== host) { el.remove(); el = null; }
+    if (!el) {
+      if (!on || !host) return;
+      el = document.createElement('ul');
+      el.id = 'influenceKey';
+      el.setAttribute('aria-label', 'Dot colours');
+      KINDS.forEach(k => {
+        const li = document.createElement('li'), sw = document.createElement('span');
+        sw.className = 'ik-dot'; sw.setAttribute('aria-hidden', 'true');
+        sw.style.setProperty('--ik-light', k.light); sw.style.setProperty('--ik-dark', k.dark);
+        li.appendChild(sw); li.appendChild(document.createTextNode(k.label));
+        el.appendChild(li);
+      });
+      host.appendChild(el);
+    }
+    el.hidden = !on;
   }
   function understood() {
     if (lineSeen) return;
