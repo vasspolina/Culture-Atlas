@@ -57,7 +57,9 @@ GENERIC_GOV={'city government','state government','regional government','governm
 # "Stadt Wien gives an annual subsidy", "Logos include the National Lottery"): the verb and what follows it are cut off, so the
 # name keys with the same funder named elsewhere instead of making a second funder called "...also give" (user, 19 Nov 2026:
 # the Beisheim foundation's page was titled from "Beisheim foundations also give").
-VERB_TAIL_RE=re.compile(r"\s+(?:also\s+|each\s+|both\s+)?(?:gives?|support(?:s)?(?=\s+(?:it|its|the|in)\b)|fund(?:s)?\s+it|leads?\s+support|takes?\s+gifts?|helps?(?=\s+(?:fund|it|pay)\b))\b.*$",re.I)
+# A closing "help" goes too: "Indigenous bodies, Air North and Northwestel help" made a second Northwestel, "Northwestel
+# help", beside the ledger's (8 Dec 2026).
+VERB_TAIL_RE=re.compile(r"\s+(?:also\s+|each\s+|both\s+)?(?:gives?|support(?:s)?(?=\s+(?:it|its|the|in)\b)|fund(?:s)?\s+it|leads?\s+support|takes?\s+gifts?|helps?(?=\s+(?:fund|it|pay)\b|\s*$))\b.*$",re.I)
 VERB_LEAD_RE=re.compile(r"^(?:logos|(?:prize |corporate |main |other )?partners|sponsors|funders|supporters)\s+include\s+(?:the\s+)?",re.I)
 def clean_label(nm):
     nm=VERB_LEAD_RE.sub('',VERB_TAIL_RE.sub('',nm)).strip(' .,;-')
