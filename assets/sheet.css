@@ -1695,8 +1695,8 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 
 body.influence-mode-active .gm-alert-mark:not(#sh-x):not(#sh-y){display:none!important}
 
-body:not(.influence-mode-active) :is(#gmdChips,#gmChips) [data-influence-measure]:not(#sh-x):not(#sh-y){display:none!important}
-body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-measure]):not(#sh-x):not(#sh-y){display:none!important}
+body:not(.influence-mode-active) :is(#gmdChips,#gmChips) :is([data-influence-measure],[data-influence-kind]):not(#sh-x):not(#sh-y){display:none!important}
+body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-measure]):not([data-influence-kind]):not(#sh-x):not(#sh-y){display:none!important}
 .influence-chat ul{list-style:none!important;margin:0 0 var(--sh-gap) 0!important;padding:0!important}
 .influence-chat li::before{content:"\2013\00a0"!important}
 
@@ -2408,21 +2408,17 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     text-shadow:0 0 2px var(--sh-paper),0 0 2px var(--sh-paper),2px 0 0 var(--sh-paper),-2px 0 0 var(--sh-paper),0 2px 0 var(--sh-paper),0 -2px 0 var(--sh-paper),
       1.5px 1.5px 0 var(--sh-paper),-1.5px 1.5px 0 var(--sh-paper),1.5px -1.5px 0 var(--sh-paper),-1.5px -1.5px 0 var(--sh-paper)!important}
   #influenceLine[hidden]:not(#sh-x):not(#sh-y){display:none!important}
-  /* INFLUENCE MAP: THE KEY says what each dot colour is (assets/influence-mode.js, colourKey): a dot and its kind of funder,
-     four to a row where they fit, in the line's plain type. On a desktop it is the last row of the filter buttons; on a
-     phone it stands over the map on the line's halo, above the chat and clear of the locate button, and goes with it. */
-  #influenceKey:not(#sh-x):not(#sh-y){display:flex!important;flex-wrap:wrap!important;gap:0 .9em!important;flex-basis:100%!important;order:99!important;
-    margin:2px 0 0!important;padding:0!important;list-style:none!important;pointer-events:none!important;background:none!important;border:0!important;
-    font-family:var(--sh-serif)!important;font-size:var(--sh-s)!important;line-height:1.35!important;color:var(--sh-ink)!important}
-  #influenceKey[hidden]:not(#sh-x):not(#sh-y){display:none!important}
-  #influenceKey li:not(#sh-x){font:inherit!important;margin:0!important;padding:0!important;text-indent:0!important;white-space:nowrap!important}
-  #influenceKey .ik-dot{display:inline-block;width:8px;height:8px;margin-right:.4em;border-radius:50%;background:var(--ik-light);box-shadow:0 0 0 1.5px var(--sh-paper);vertical-align:.05em}
-  :root[data-theme="dark"] #influenceKey .ik-dot{background:var(--ik-dark)}
-  #gmdChips>#influenceKey:not(#sh-x):not(#sh-y){font-size:15px!important;gap:0 .8em!important}
-  #globeViewport>#influenceKey:not(#sh-x):not(#sh-y){position:fixed!important;z-index:44!important;left:var(--gm-gap,12px)!important;right:calc(var(--gm-gap,12px) * 2 + 52px)!important;
-    bottom:calc(var(--safe-b,0px) + 12px + var(--gm-stack-h,104px) + 12px)!important;
-    text-shadow:0 0 2px var(--sh-paper),0 0 2px var(--sh-paper),2px 0 0 var(--sh-paper),-2px 0 0 var(--sh-paper),0 2px 0 var(--sh-paper),0 -2px 0 var(--sh-paper)!important}
-  :root:is(.gm-sheet,.gm-chat,.gm-feed-open) #globeViewport>#influenceKey:not(#sh-x):not(#sh-y){display:none!important}
+  /* INFLUENCE MAP: THE KINDS are filter buttons (assets/influence-mode.js, measureButtons and setKind), each filled with
+     the colour of its dots on the map (the bright shade in both themes, so black text reads 8:1 or better); the first starts a row of its own. Pressed, a ring of ink
+     round it and the other kinds step back (pressed, a kind keeps its fill: the phone's black pressed chip is not used); pressed again, all kinds. They took the place of the colour key, 8 Dec 2026. Seven ids, to win over
+     the phone's chip rules and the dark theme's pressed chip. */
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik-dark)!important;border-color:var(--ik-dark)!important;color:#000!important;box-shadow:none!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip:hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:1px solid var(--sh-ink)!important;outline-offset:1px!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
+  :root:root:root :is(#gmdChips,#gmChips).ik-picking>button.ik-chip:not([aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
+  :is(#gmdChips,#gmChips)>.ik-break{flex-basis:100%;height:0;margin:0;padding:0}
+  body:not(.influence-mode-active) :is(#gmdChips,#gmChips)>.ik-break{display:none}
+  #gmChips>.ik-break{display:none}
   @media (min-width:768px){
     #influenceLine:not(#sh-x):not(#sh-y){top:calc(var(--sh-pad) + var(--sh-l-lh) + 6px)!important}
   }
