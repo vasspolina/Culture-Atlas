@@ -1,6 +1,6 @@
 // Culture Atlas chat backend: a Cloudflare Worker with one KV namespace.
 //
-// POST /chat answers a conversation with a small open model on Cloudflare Workers AI (the AI binding), so no API key
+// POST /chat answers a conversation with an open model on Cloudflare Workers AI (the AI binding), so no API key
 // exists anywhere and the page never holds one. The model is fixed here whatever the page asks for, the reply length
 // and the conversation size are capped, and each address gets CHATS_PER_HOUR answers an hour. The answer goes back in
 // the shape the page already reads: { content: [{ type: 'text', text }] }.
@@ -16,14 +16,22 @@
 // KV layout:
 //   chat:<hash>    answers sent to one address in the current hour (expires on its own)
 
-// IBM Granite 4.0 H Micro: 3B parameters, a 131,000-token context (the page's grounding runs to about 40,000 tokens),
-// open to every account, $0.017 per million input tokens. Chosen 18 Nov 2026 over Llama 3.1 8B and Llama 3.2 3B,
-// which Workers AI retires on 20 Nov 2026. It does not think before answering, so the cap is all answer.
-const CHAT_MODEL = '@cf/ibm-granite/granite-4.0-h-micro';
+// OpenAI gpt-oss-120b since 8 Dec 2026 (user: "make the chat answers smarter"): a 120B open reasoning model with a
+// 128,000-token context (the page's grounding runs to about 40,000 tokens), $0.35 per million input tokens and $0.75 per
+// million output, about a cent and a half a question. Granite 4.0 H Micro (3B, chosen 18 Nov 2026) lost the thread of a
+// conversation and miscounted the records it was given; it stays as the fallback, so the chat still answers when the large
+// model is busy or fails. The reasoning is kept short (effort "low") so an answer comes back well inside the page's wait,
+// and its tokens count against the cap, so the cap is higher than an answer needs.
+const CHAT_MODEL = '@cf/openai/gpt-oss-120b';
+const CHAT_REASONING = 'low';
+const CHAT_TIMEOUT_MS = 30000;
+const FALLBACK_MODEL = '@cf/ibm-granite/granite-4.0-h-micro';
+const FALLBACK_TIMEOUT_MS = 12000;
 const CHAT_TEMPERATURE = 0.3;
-const CHAT_MAX_TOKENS = 2000;
+const CHAT_MAX_TOKENS = 4000;
+const FALLBACK_MAX_TOKENS = 2000;
 const CHAT_MAX_TURNS = 16;
-const CHAT_MAX_CHARS = 150000;
+const CHAT_MAX_CHARS = 200000;
 const CHATS_PER_HOUR = 30;
 
 export default {
@@ -71,31 +79,57 @@ async function chat(request, env) {
   if (await overLimit(request, env, 'chat:', CHATS_PER_HOUR)) return json({ error: 'Too many questions from here this hour. Try again later.' }, 429);
 
   const maxTokens = Math.min(Math.max(parseInt(body.max_tokens, 10) || CHAT_MAX_TOKENS, 256), CHAT_MAX_TOKENS);
-  const input = { messages: system ? [{ role: 'system', content: system }, ...messages] : messages, max_tokens: maxTokens, temperature: CHAT_TEMPERATURE };
-  let data;
-  try {
-    data = await withTimeout(env.AI.run(CHAT_MODEL, input), 60000);
-  } catch (e) {
-    // The reason goes to the Worker's own log (Cloudflare dashboard), never to the visitor.
-    console.error('workers-ai', CHAT_MODEL, String(e && e.message || e).slice(0, 300));
-    if (e && e.name === 'TimeoutError') return json({ error: 'The model did not answer in time.' }, 504);
-    return json({ error: 'The model could not answer.' }, /capacity|rate|429|neuron/i.test(String(e && e.message)) ? 429 : 502);
+  const convo = system ? [{ role: 'system', content: system }, ...messages] : messages;
+  // The large model first; the small one answers when it fails, times out or says nothing. X-Chat-Model names the one that answered.
+  const tries = [
+    { model: CHAT_MODEL, ms: CHAT_TIMEOUT_MS, input: { messages: convo, max_tokens: maxTokens, temperature: CHAT_TEMPERATURE, reasoning: { effort: CHAT_REASONING } } },
+    { model: FALLBACK_MODEL, ms: FALLBACK_TIMEOUT_MS, input: { messages: convo, max_tokens: Math.min(maxTokens, FALLBACK_MAX_TOKENS), temperature: CHAT_TEMPERATURE } }
+  ];
+  let lastError = null;
+  for (const t of tries) {
+    let data;
+    try {
+      data = await withTimeout(env.AI.run(t.model, t.input), t.ms);
+    } catch (e) {
+      // The reason goes to the Worker's own log (Cloudflare dashboard), never to the visitor.
+      console.error('workers-ai', t.model, String(e && e.message || e).slice(0, 300));
+      lastError = e;
+      continue;
+    }
+    const text = replyText(data);
+    if (text) return json({ content: [{ type: 'text', text }] }, 200, { 'Cache-Control': 'no-store', 'X-Chat-Model': t.model });
+    console.error('workers-ai', t.model, 'empty reply', JSON.stringify(data || null).slice(0, 300));
+    lastError = null;
   }
-  const text = replyText(data);
-  if (!text) {
-    console.error('workers-ai', CHAT_MODEL, 'empty reply', JSON.stringify(data || null).slice(0, 300));
-    return json({ error: 'The model could not answer.' }, 502);
-  }
-  return json({ content: [{ type: 'text', text }] }, 200, { 'Cache-Control': 'no-store' });
+  if (lastError && lastError.name === 'TimeoutError') return json({ error: 'The model did not answer in time.' }, 504);
+  if (lastError) return json({ error: 'The model could not answer.' }, /capacity|rate|429|neuron/i.test(String(lastError.message)) ? 429 : 502);
+  return json({ error: 'The model could not answer.' }, 502);
 }
 
-// Workers AI text models answer as { response }; the newer ones as an OpenAI-style { choices }. Either becomes plain text.
+// Workers AI text models answer as { response }; the newer ones as an OpenAI-style { choices } or a Responses-style
+// { output: [{ type: 'message', content: [{ type: 'output_text', text }] }] }. Any of them becomes plain text; the
+// reasoning a model did before answering (reasoning_content, reasoning items, <think> blocks) is left out.
 function replyText(data) {
   if (!data) return '';
-  if (typeof data === 'string') return data.trim();
-  if (typeof data.response === 'string') return data.response.trim();
+  if (typeof data === 'string') return stripThinking(data);
+  if (typeof data.response === 'string') return stripThinking(data.response);
+  if (data.response && typeof data.response === 'object') return replyText(data.response);
   const msg = data.choices && data.choices[0] && data.choices[0].message;
-  return msg && typeof msg.content === 'string' ? msg.content.trim() : '';
+  if (msg && typeof msg.content === 'string') return stripThinking(msg.content);
+  if (typeof data.output_text === 'string') return stripThinking(data.output_text);
+  if (Array.isArray(data.output)) {
+    const parts = [];
+    for (const item of data.output) {
+      if (!item || item.type !== 'message' || !Array.isArray(item.content)) continue;
+      for (const c of item.content) if (c && (c.type === 'output_text' || c.type === 'text') && typeof c.text === 'string') parts.push(c.text);
+    }
+    return stripThinking(parts.join('\n\n'));
+  }
+  return '';
+}
+
+function stripThinking(s) {
+  return String(s).replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 }
 
 function withTimeout(promise, ms) {
@@ -126,6 +160,7 @@ function corsHeaders(request, env) {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
+    'Access-Control-Expose-Headers': 'X-Chat-Model',
     'Vary': 'Origin'
   } : { 'Vary': 'Origin' };
 }

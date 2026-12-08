@@ -33,12 +33,13 @@ test('the Worker takes no notes: the old note routes are gone', async () => {
 });
 
 // A stand-in for the Workers AI binding that records what it was asked and answers as the model would.
+// answer may be a function of the model, so the large model and the fallback can answer differently.
 function fakeAI(answer = { response: 'Hello.' }) {
   const seen = [];
-  return { seen, async run(model, input) { seen.push({ model, input }); if (answer instanceof Error) throw answer; return answer; } };
+  return { seen, async run(model, input) { seen.push({ model, input }); const a = typeof answer === 'function' ? answer(model) : answer; if (a instanceof Error) throw a; return a; } };
 }
 
-test('chat sends a trimmed conversation to the small model and refuses what it should', async () => {
+test('chat sends a trimmed conversation to the large model and refuses what it should', async () => {
   const ai = fakeAI();
   const e = { ...env(), AI: ai };
   const ok = await call(e, 'POST', '/chat', {
@@ -47,13 +48,16 @@ test('chat sends a trimmed conversation to the small model and refuses what it s
   });
   assert.equal(ok.status, 200);
   assert.deepEqual((await ok.json()).content, [{ type: 'text', text: 'Hello.' }]);
-  assert.equal(ai.seen[0].model, '@cf/ibm-granite/granite-4.0-h-micro');
-  assert.equal(ai.seen[0].input.max_tokens, 2000);
+  assert.equal(ok.headers.get('X-Chat-Model'), '@cf/openai/gpt-oss-120b');
+  assert.equal(ai.seen.length, 1);
+  assert.equal(ai.seen[0].model, '@cf/openai/gpt-oss-120b');
+  assert.equal(ai.seen[0].input.max_tokens, 4000);
+  assert.deepEqual(ai.seen[0].input.reasoning, { effort: 'low' });
   assert.deepEqual(ai.seen[0].input.messages, [{ role: 'system', content: 'Be plain.' }, { role: 'user', content: 'Who funds Tate?' }]);
 
   assert.equal((await call(e, 'POST', '/chat', { messages: [] })).status, 400);
   assert.equal((await call({ ...env() }, 'POST', '/chat', { messages: [{ role: 'user', content: 'hi' }] })).status, 503);
-  const big = await call(e, 'POST', '/chat', { system: 'x'.repeat(160000), messages: [{ role: 'user', content: 'hi' }] });
+  const big = await call(e, 'POST', '/chat', { system: 'x'.repeat(210000), messages: [{ role: 'user', content: 'hi' }] });
   assert.equal(big.status, 413);
   const foreign = await worker.fetch(new Request('https://w.example/chat', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },
@@ -68,6 +72,32 @@ test('chat reads an OpenAI-style answer too, and a failed or empty answer is a 5
   assert.deepEqual((await openai.json()).content, [{ type: 'text', text: 'Tate is funded by...' }]);
   assert.equal((await chatWith({ response: '' })).status, 502);
   assert.equal((await chatWith(new Error('model failed'))).status, 502);
+});
+
+test('chat reads a Responses-style answer and leaves the reasoning out', async () => {
+  const chatWith = (answer) => call({ ...env(), AI: fakeAI(answer) }, 'POST', '/chat', { messages: [{ role: 'user', content: 'hi' }] });
+  const res = await chatWith({ output: [
+    { type: 'reasoning', content: [{ type: 'reasoning_text', text: 'The record says...' }] },
+    { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'TD funds five museums.' }] }
+  ] });
+  assert.deepEqual((await res.json()).content, [{ type: 'text', text: 'TD funds five museums.' }]);
+  const think = await chatWith({ choices: [{ message: { content: '<think>count them</think> Five.', reasoning_content: 'count them' } }] });
+  assert.deepEqual((await think.json()).content, [{ type: 'text', text: 'Five.' }]);
+});
+
+test('the small model answers when the large one fails or says nothing', async () => {
+  for (const big of [new Error('capacity exceeded'), { response: '' }]) {
+    const ai = fakeAI((model) => model === '@cf/openai/gpt-oss-120b' ? big : { response: 'From the fallback.' });
+    const res = await call({ ...env(), AI: ai }, 'POST', '/chat', { messages: [{ role: 'user', content: 'hi' }] });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('X-Chat-Model'), '@cf/ibm-granite/granite-4.0-h-micro');
+    assert.deepEqual((await res.json()).content, [{ type: 'text', text: 'From the fallback.' }]);
+    assert.deepEqual(ai.seen.map(s => s.model), ['@cf/openai/gpt-oss-120b', '@cf/ibm-granite/granite-4.0-h-micro']);
+    assert.equal(ai.seen[1].input.max_tokens, 2000);
+    assert.equal(ai.seen[1].input.reasoning, undefined);
+  }
+  const both = await call({ ...env(), AI: fakeAI(new Error('rate limited 429')) }, 'POST', '/chat', { messages: [{ role: 'user', content: 'hi' }] });
+  assert.equal(both.status, 429);
 });
 
 test('chat is limited per address each hour', async () => {

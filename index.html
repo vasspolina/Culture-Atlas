@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1065"></script>
+  <script src="assets/load-image-data.js?v=1066"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1065">
-  <link rel="stylesheet" href="assets/sheet.css?v=1065">
-  <script src="assets/config.js?v=1065"></script>
-  <script src="assets/analytics.js?v=1065"></script>
-  <script src="assets/subtopic.js?v=1065"></script>
-  <script src="assets/record-questions.js?v=1065"></script>
-  <script src="assets/landing.js?v=1065"></script>
-  <script src="assets/names.js?v=1065"></script>
-  <script src="assets/grounding.js?v=1065"></script>
-  <script src="assets/repeats.js?v=1065"></script>
-  <script src="assets/plain-words.js?v=1065"></script>
-  <script src="assets/critic-answer.js?v=1065"></script>
-  <script src="assets/intro-narration.js?v=1065"></script>
-  <script src="assets/first-search.js?v=1065"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1066">
+  <link rel="stylesheet" href="assets/sheet.css?v=1066">
+  <script src="assets/config.js?v=1066"></script>
+  <script src="assets/analytics.js?v=1066"></script>
+  <script src="assets/subtopic.js?v=1066"></script>
+  <script src="assets/record-questions.js?v=1066"></script>
+  <script src="assets/landing.js?v=1066"></script>
+  <script src="assets/names.js?v=1066"></script>
+  <script src="assets/grounding.js?v=1066"></script>
+  <script src="assets/repeats.js?v=1066"></script>
+  <script src="assets/plain-words.js?v=1066"></script>
+  <script src="assets/critic-answer.js?v=1066"></script>
+  <script src="assets/intro-narration.js?v=1066"></script>
+  <script src="assets/first-search.js?v=1066"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1065"></script>
+  <script src="assets/load-image.js?v=1066"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1214,8 +1214,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1065"></script>
-  <script src="assets/money-ids.js?v=1065"></script>
+  <script src="assets/institutions.js?v=1066"></script>
+  <script src="assets/money-ids.js?v=1066"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11134,14 +11134,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1065';
+    const ATLAS_RELEASE = 'culture-atlas-v1066';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1065').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1066').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -16993,8 +16993,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const hist = (typeof curatorContext !== 'undefined' && curatorContext && curatorContext.history) || [];
       const plain = (html) => { const d = document.createElement('div'); d.innerHTML = String(html || ''); d.querySelectorAll('button,[data-exclude-speech]').forEach(n => n.remove()); return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
       const turns = [];
-      hist.filter(h => h && (h.role === 'user' || h.role === 'assistant')).slice(-9, -1).forEach(h => {
-        const text = plain(h.content).slice(0, 1500);
+      hist.filter(h => h && (h.role === 'user' || h.role === 'assistant')).slice(-13, -1).forEach(h => {
+        const text = plain(h.content).slice(0, 2500);
         if (!text) return;
         if (turns.length && turns[turns.length - 1].role === h.role) turns[turns.length - 1].content += '\n' + text;
         else turns.push({ role: h.role, content: text });
@@ -17072,7 +17072,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const useProxy = !activeKey && !!ATLAS_AI_PROXY_URL;
       if (!activeKey && !useProxy) return null;
       const prov = useProxy ? 'anthropic' : getEffectiveProvider();
-      // Through the Worker the answer comes from the small open model the Worker runs on Workers AI (IBM Granite 4.0 H Micro since 18 Nov 2026), whatever model is named here; a visitor's own key uses the model chosen in settings.
+      // Through the Worker the answer comes from the open model the Worker runs on Workers AI (OpenAI gpt-oss-120b since 8 Dec 2026, with IBM Granite 4.0 H Micro as its fallback), whatever model is named here; a visitor's own key uses the model chosen in settings.
       const model = useProxy ? 'claude-sonnet-5-5' : getEffectiveModel();
 
       // A short reply to the chat's own question ("yes that one", "the second") means what the last answer offered, so it is
@@ -17082,8 +17082,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const wordCount = userPrompt.trim().split(/\s+/).filter(Boolean).length;
       // A question of question words alone ("what for?", "why?", "how much?") asks about the last answer too.
       const bareQuestion = onlyQuestionWords(userPrompt);
-      const isFollowUp = !!lastReply && wordCount <= 6 && (bareQuestion ||
-        /^\s*(yes|yeah|yep|yup|ok|okay|sure|correct|right|exactly|no|that|this|those|these|the (first|second|third|last|other|latter|former)|first|second|third|last|both)\b|\b(that|this|the same|the other) (one|place|space|museum)\b/i.test(userPrompt));
+      const pointsBack = pointsBackAt(userPrompt);
+      const isFollowUp = !!lastReply && ((pointsBack && wordCount <= 14) || wordCount <= 6 && (
+        /^\s*(yes|yeah|yep|yup|ok|okay|sure|correct|right|exactly|no|that|this|those|these|the (first|second|third|last|other|latter|former)|first|second|third|last|both)\b|\b(that|this|the same|the other) (one|place|space|museum)\b/i.test(userPrompt)));
       const retrievalText = isFollowUp ? `${userPrompt} ${lastReply.content}` : userPrompt;
       // The spaces the last reply named in full: when it named exactly one, a follow-up is about that one.
       const namedInReply = isFollowUp ? ALL_INSTITUTIONS.filter(i => i.name.length > 4 && lastReply.content.toLowerCase().includes(i.name.toLowerCase())) : [];
@@ -17103,18 +17104,22 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // An unknown name is grounded on nothing but its nearest record, if one is really near; a looser pick would only be offered as the answer.
       const nearest = unknownName && typeof findFuzzyInstitutionMatch === 'function' ? findFuzzyInstitutionMatch(userPrompt.toLowerCase(), 0.75) : null;
       // A "yes" to a reply that named two or more spaces does not say which: neither the open space nor a guess answers it.
-      const ambiguousFollowUp = isFollowUp && !bareQuestion && !resolvedFollowUp && namedInReply.length >= 2;
-      const relevantInsts = unknownName ? (nearest && nearest.inst ? [nearest.inst] : []) : retrieveGroundingInstitutions(retrievalText, 12, { includeActive: !ambiguousFollowUp });
+      const ambiguousFollowUp = isFollowUp && !pointsBack && !resolvedFollowUp && namedInReply.length >= 2;
+      // "what for?" or "how many of them are in Toronto?" after an answer that named several museums (a funder's list, a
+      // city's) is about those museums and what that answer was about, not about the record open on the map (user, 8 Dec
+      // 2026: after TD's list, "what for?" was answered about the British Museum, opened earlier).
+      const aboutLastReply = isFollowUp && pointsBack && !resolvedFollowUp && namedInReply.length >= 2;
+      const relevantInsts = unknownName ? (nearest && nearest.inst ? [nearest.inst] : []) : retrieveGroundingInstitutions(retrievalText, 12, { includeActive: !ambiguousFollowUp && !aboutLastReply });
       // A question about one museum is not a list (user, 20 Nov 2026: asked who funds the British Museum, the chat opened "1 Grade
       // A" and then described BP's deal; the record is Grade F). The tally counts whichever records hold the question's leftover
       // words ("british", "return"), so it is made only when no museum is named or pointed at, or when the question asks for
       // museums in the plural ("which other museums take BP money?").
       const openInst = (typeof selectedInstitution !== 'undefined' && selectedInstitution) || (typeof curatorContext !== 'undefined' && curatorContext && (curatorContext.activeFocusInst || curatorContext.lastInst)) || null;
-      const aboutOne = mentionedInst || (askingAboutOpen && openInst) || null;
+      const aboutOne = mentionedInst || (askingAboutOpen && !aboutLastReply && openInst) || null;
       const LIST_OF_SPACES = /\b(which|what|list|all|every|any|other|how many)\b[^?]*\b(museums|spaces|galleries|institutions|places|foundations|biennials)\b/i;
-      const themed = unknownName || (aboutOne && !LIST_OF_SPACES.test(userPrompt)) ? null : themeMatches(userPrompt, 40, mentionedInst);
+      const themed = unknownName || aboutLastReply || (aboutOne && !LIST_OF_SPACES.test(userPrompt)) ? null : themeMatches(userPrompt, 40, mentionedInst);
       // What funders got in return: printed by the page from the influence ledger, after the model's answer (chatReturns, below).
-      const returns = unknownName || ambiguousFollowUp ? null : await chatReturns(userPrompt, mentionedInst, openInst);
+      const returns = unknownName || ambiguousFollowUp || aboutLastReply ? null : await chatReturns(userPrompt, mentionedInst, openInst);
       const returnsNote = returns
         ? `<returns_printed>\nThe visitor asks what funders get in return. The page prints that part itself, straight after your answer, from the atlas's ledger of what came with the money (${returns.count} ${returns.count === 1 ? 'entry' : 'entries'}). Answer the rest of the question only${returns.space ? `, from the record of ${returns.space.name}` : ''}: who the funders are and, for a museum, its grade and the case behind it. Write nothing about what funders got, get or bought in return, no sentence saying the record lacks it, and no general-knowledge passage about it.\n</returns_printed>\n\n`
         : '';
@@ -17122,16 +17127,18 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const focusId = (mentionedInst || (typeof selectedInstitution !== 'undefined' && selectedInstitution) || (typeof curatorContext !== 'undefined' && (curatorContext.activeFocusInst || curatorContext.lastInst)) || {}).id;
       const groundedCatalogText = relevantInsts.map((i, n) => formatInstitutionGrounding(i, i.id === focusId || (n === 0 && !!mentionedInst))).join('\n\n') + themedText;
       // A city or country asked about with no space named: every record in it, counted and tallied here, so the answer is about that place.
-      const placeAsked = !mentionedInst && !unknownName ? [...(typeof ALL_CITIES_REGISTRY !== 'undefined' ? ALL_CITIES_REGISTRY : []), ...(typeof ALL_COUNTRIES_REGISTRY !== 'undefined' ? ALL_COUNTRIES_REGISTRY : [])]
+      const placeAsked = !mentionedInst && !unknownName && !aboutLastReply ? [...(typeof ALL_CITIES_REGISTRY !== 'undefined' ? ALL_CITIES_REGISTRY : []), ...(typeof ALL_COUNTRIES_REGISTRY !== 'undefined' ? ALL_COUNTRIES_REGISTRY : [])]
         .filter(c => c && c.name && new RegExp('\\b' + c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(userPrompt)).sort((a, b) => b.name.length - a.name.length)[0] : null;
       const placeText = placeAsked && window.AtlasGrounding
         ? '\n\n' + AtlasGrounding.placeSummary(placeAsked.name, ALL_INSTITUTIONS.filter(i => [i.city, i.country, i.location].some(v => v && v.toLowerCase() === placeAsked.name.toLowerCase() || (v && placeAsked.name.length > 3 && v.toLowerCase().includes(placeAsked.name.toLowerCase())))), GRADE)
         : '';
-      const currentTarget = mentionedInst || (unknownName || ambiguousFollowUp ? null :
+      const currentTarget = mentionedInst || (unknownName || ambiguousFollowUp || aboutLastReply ? null :
                             ((typeof selectedInstitution !== 'undefined' && selectedInstitution) || 
                             (typeof curatorContext !== 'undefined' && (curatorContext.activeFocusInst || curatorContext.lastInst))));
       const followUpNote = ambiguousFollowUp
         ? `<follow_up>\nThe visitor is answering your last reply, which named ${namedInReply.map(i => i.name).join(' and ')}. Their words do not say which. Ask which one in a single sentence and say nothing else.\n</follow_up>\n\n`
+        : aboutLastReply
+        ? `<follow_up>\nThe visitor's question refers back to the last reply in this conversation, which named ${namedInReply.map(i => `${i.name} (${i.city || i.country || 'no city recorded'})`).join('; ')}. "Them", "these" or a bare "what for?" means those museums, and whatever that reply was about (a funder, a city, a grade). Answer about them only, from their records below and the conversation, and count them exactly from that list. Do not bring in a museum the reply did not name.\n</follow_up>\n\n`
         : '';
       // A name no record carries (user, 9 Nov 2026: "when atlas has no record just use llm model to fill in the gap"): the model
       // says so in one sentence, then answers from its own knowledge, with that part opened "From general knowledge," so the
@@ -17146,7 +17153,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // them to add what they know with Share information. Not in gossip mode, and not on an answer that only asks which museum.
       const placeCount = placeAsked ? ALL_INSTITUTIONS.filter(i => [i.city, i.country, i.location].some(v => v && v.toLowerCase().includes(placeAsked.name.toLowerCase()))).length : -1;
       const UNRECORDED_ASK = /\b(?:histor(?:y|ies|ical)|archives?|forgotten|erased|(?:lost|missing) (?:history|lives|stories|voices)|what(?:'s| is) missing|undocumented|unrecorded|oral|indigenous|colonial|nothing (?:here|there)|no (?:museums?|records?)|why (?:so )?(?:few|empty|nothing)|who (?:lived|was here))\b/i;
-      const unrecordedNote = !GOSSIP_ASK.test(userPrompt) && !(typeof isGossipModeActive !== 'undefined' && isGossipModeActive) && !ambiguousFollowUp
+      const unrecordedNote = !GOSSIP_ASK.test(userPrompt) && !(typeof isGossipModeActive !== 'undefined' && isGossipModeActive) && !ambiguousFollowUp && !aboutLastReply
         && (unknownName || (placeAsked && placeCount <= 3) || UNRECORDED_ASK.test(userPrompt))
         ? `<unrecorded_lives>\nThe atlas is thin on what this question touches, or the visitor asked about history or what is missing. Answer the question first, as the other rules say. Then close with the UNRECORDED LIVES paragraph.\n</unrecorded_lives>\n\n`
         : '';
@@ -17334,8 +17341,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
    - Do not claim facts about the intended institution beyond what its record and cited sources support.
 </system_instructions>`;
 
-      // A model that does not answer in 30 seconds gives way to the record answer, so "Thinking" never hangs.
-      const chatSignal = () => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(30000) : undefined;
+      // A model that does not answer in time gives way to the record answer, so "Thinking" never hangs. The Worker gives its large
+      // model 30 seconds and then its small one 12, so a question sent through it waits 45; a visitor's own key waits 30.
+      const chatSignal = () => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(useProxy ? 45000 : 30000) : undefined;
 
       const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
       try {
@@ -17942,6 +17950,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // about TD Bank was answered with a gallery in Zagreb (user, 7 Dec 2026: "the chat answers are still irrelevant").
     const ONLY_QUESTION_WORDS = /^(?:(?:what|why|how|when|where|who|whom|whose|which|for|since|and|or|but|so|then|much|many|long|often|else|exactly|really|is|are|was|were|do|does|did|it|its|they|them|their|that|this|those|these|the|a|an|of|to|in|on|at|about|from|with|by|again|more|ok|okay|yes|no|please)(?![\w&])[\s?!.,]*)+$/i;
     function onlyQuestionWords(text) { return ONLY_QUESTION_WORDS.test(String(text || '').trim()); }
+    // Words that point back at the museums the last answer named ("how many of them are in Toronto?", "which of these is
+    // flagged?"). Such a question is about that answer, not about every museum its other words match (user, 8 Dec 2026: after
+    // TD's five museums, "how many of them are in Toronto?" listed all eight museums in Toronto).
+    const POINTS_BACK = /\b(?:them|those|these|of (?:them|these|those)|each of|either of|both of|the rest|the others|the same ones?)\b/i;
+    function pointsBackAt(text) { return onlyQuestionWords(text) || POINTS_BACK.test(String(text || '')); }
     window.atlasOnlyQuestionWords = onlyQuestionWords;
     function findMentionedInst(text) {
       if (!text) return null;
@@ -18900,6 +18913,14 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       };
 
       if (asks(/^\s*(hi|hello|hey|help|what can you do)\b/)) { guidance(); return; }
+      // A question that points back at the last answer ("how many of them are in Toronto?", "what for?") goes to the model with
+      // the conversation, ahead of the lists the page builds from a question's words and of the city fly-to (pointsBackAt).
+      if (!explicit && pointsBackAt(query) && conversationTurns().some(t => t.role === 'assistant')) {
+        const was = target;
+        target = null;
+        if (await askModel()) return;
+        target = was;
+      }
       const places = [...ALL_CITIES_REGISTRY.map(c => c.name), ...ALL_COUNTRIES_REGISTRY.map(c => c.name)].filter(Boolean);
       const esc = (n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const place = places.filter(n => new RegExp('\\b' + esc(n) + '\\b', 'i').test(query)).sort((a, b) => b.length - a.length)[0];
@@ -23760,27 +23781,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1065"></script>
-<script src="assets/note-aids.js?v=1065" defer></script>
-<script src="assets/place-list.js?v=1065" defer></script>
-<script src="assets/chat-share.js?v=1065" defer></script>
-<script src="assets/note-files.js?v=1065" defer></script>
-<script src="assets/funding-views.js?v=1065"></script>
-<script src="assets/years.js?v=1065"></script>
-<script src="assets/layers.js?v=1065"></script>
-<script src="assets/critique-gallery-data.js?v=1065"></script>
-<script src="assets/critique-captions.js?v=1065"></script>
-<script src="assets/critique-gallery.js?v=1065"></script>
-<script src="assets/hq-detail.js?v=1065"></script>
-<script src="assets/influence-lenses.js?v=1065"></script>
-<script src="assets/influence-mode.js?v=1065"></script>
-<script src="assets/bubbles.js?v=1065" defer></script>
-<script src="assets/phone-maps.js?v=1065"></script>
-<script src="assets/desktop-maps.js?v=1065"></script>
-<script src="assets/chat-resize.js?v=1065"></script>
-<script src="assets/frame-refusers.js?v=1065"></script>
-<script src="assets/link-pane.js?v=1065"></script>
-<script src="assets/tab-suggest.js?v=1065"></script>
-<script src="assets/permalinks.js?v=1065"></script>
+<script src="assets/typeset.js?v=1066"></script>
+<script src="assets/note-aids.js?v=1066" defer></script>
+<script src="assets/place-list.js?v=1066" defer></script>
+<script src="assets/chat-share.js?v=1066" defer></script>
+<script src="assets/note-files.js?v=1066" defer></script>
+<script src="assets/funding-views.js?v=1066"></script>
+<script src="assets/years.js?v=1066"></script>
+<script src="assets/layers.js?v=1066"></script>
+<script src="assets/critique-gallery-data.js?v=1066"></script>
+<script src="assets/critique-captions.js?v=1066"></script>
+<script src="assets/critique-gallery.js?v=1066"></script>
+<script src="assets/hq-detail.js?v=1066"></script>
+<script src="assets/influence-lenses.js?v=1066"></script>
+<script src="assets/influence-mode.js?v=1066"></script>
+<script src="assets/bubbles.js?v=1066" defer></script>
+<script src="assets/phone-maps.js?v=1066"></script>
+<script src="assets/desktop-maps.js?v=1066"></script>
+<script src="assets/chat-resize.js?v=1066"></script>
+<script src="assets/frame-refusers.js?v=1066"></script>
+<script src="assets/link-pane.js?v=1066"></script>
+<script src="assets/tab-suggest.js?v=1066"></script>
+<script src="assets/permalinks.js?v=1066"></script>
 </body>
 </html>
