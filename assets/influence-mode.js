@@ -298,13 +298,18 @@
   // foundation, or a family or private donor ('fund' in the funding maps). The colours keep clear of the link blue the
   // picked funder's museums are named in, and each is a separate hue for the common kinds of colour blindness.
   const KINDS = [
-    { key: 'gov', label: 'Public body', light: '#16855a', dark: '#5fd39b' },
-    { key: 'corp', label: 'Company', light: '#e0461f', dark: '#ff7a52' },
-    { key: 'found', label: 'Foundation', light: '#c88a00', dark: '#f2c14e' },
-    { key: 'family', label: 'Family or private donor', light: '#8b3fc6', dark: '#c38cf0' }
+    { key: 'gov', plural: 'public bodies', label: 'Public body', light: '#16855a', dark: '#5fd39b' },
+    { key: 'corp', plural: 'companies', label: 'Company', light: '#e0461f', dark: '#ff7a52' },
+    { key: 'found', plural: 'foundations', label: 'Foundation', light: '#c88a00', dark: '#f2c14e' },
+    { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#8b3fc6', dark: '#c38cf0' }
   ];
   const kindOf = f => f.kind === 'gov' || f.kind === 'corp' || f.kind === 'found' ? f.kind : 'family';
   const colourOf = f => { const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
+  // The kinds are filters too (user, 8 Dec 2026: "make this all into filters and fill in pills with colors for last 4
+  // filters instead of dots"): the key's four rows became buttons in the filter row, each filled with its dot's colour.
+  // One kind at a time, on top of the measure: pressed, the map keeps only that kind's funders; pressed again, all kinds.
+  let KIND = null;
+  const kindOk = f => !KIND || kindOf(f) === KIND;
   // Dots never overlap (user, 8 Dec 2026: "they overlap ... make them into proper dots"). Every frame each dot looks for a
   // free place round its office, the widest-reaching first, on a sunflower spiral of trial places; the place it had last
   // frame is tried first, so a dot does not hop as the globe turns. How far a dot may stand from its office is a distance
@@ -399,7 +404,7 @@
   // and a picked funder's lines go only to the linked spaces.
   // Under a filter for what a funder got, a tie counts when the ledger gives it that kind.
   const tiesFor = (f, m = MEASURE) => WHOLE[m] ? f.ties : GOT[m] ? f.ties.filter(t => (t.kinds || []).includes(m)) : f.ties.filter(t => (t.links || []).some(l => m === 'lobbying' ? l.measure !== 'politics' : l.measure === m));
-  const shown = f => mapSpaces(f).size > 0;
+  const shown = f => kindOk(f) && mapSpaces(f).size > 0;
   // ---- The field: the money as presence, its absence as fading ----
   // (user, 18 Nov 2026: "Maybe it's a little bit about fading out where the money doesn't go? And not using the lines as
   // much?", after Walid Raad, whose colours and lines withdraw from the artworks; then "do this": "Every space stays on the
@@ -418,10 +423,10 @@
   const FAINT = 0.12, DIM_DOT = 0.3, DIM = 0.35;
   let REACH = null;
   function reach() {
-    const key = MEASURE + ':' + DATA.funders.length + ':' + merged + ':' + studyMerged + ':' + !!PROP;
+    const key = MEASURE + ':' + (KIND || '') + ':' + DATA.funders.length + ':' + merged + ':' + studyMerged + ':' + !!PROP;
     if (REACH && REACH.key === key) return REACH;
     const by = new Map(); let max = 1;
-    DATA.funders.forEach(f => mapSpaces(f).forEach((x, id) => { const n = (by.get(id) || 0) + 1; by.set(id, n); if (n > max) max = n; }));
+    DATA.funders.forEach(f => kindOk(f) && mapSpaces(f).forEach((x, id) => { const n = (by.get(id) || 0) + 1; by.set(id, n); if (n > max) max = n; }));
     return (REACH = { key, by, max });
   }
   // Ink in eight steps, so the field is eight paths a frame and not 1,773.
@@ -453,6 +458,14 @@
     if (window.scheduleRender) window.scheduleRender();
     if (on && DATA) sayMeasure();
   }
+  function setKind(k) {
+    KIND = KINDS.some(q => q.key === k) && k !== KIND ? k : null;
+    paintMeasureButtons();
+    if (window.scheduleRender) window.scheduleRender();
+    if (on && DATA) sayMeasure();
+  }
+  // The measure's name in the chat, with the kind pressed: "Culture, companies only".
+  const measureName = M => { const k = KIND && KINDS.find(q => q.key === KIND); return k ? `${M.label}, ${k.plural} only` : M.label; };
   function sayMeasure() {
     const M = MEASURES[MEASURE];
     // A measure that counts museums (Culture, its two sides, what a funder got) says its top six; a money measure lists
@@ -467,11 +480,11 @@
         const sub = links.map(({ t, l }) => `<li><a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a>: ${esc(l.text)}</li>`).join('');
         return `<li><a href="#" class="influence-funder-link" data-influence-funder="${esc(f.key)}">${esc(f.name)}</a>${fig ? ` ${esc(fig)}` : ''}<ul class="influence-funders">${sub}</ul></li>`;
       }).join('');
-      say(`<div class="influence-chat"><p class="no-indent">${esc(M.label)} at a museum${items ? '' : ': none'}.</p>${items ? `<ul class="influence-funders">${items}</ul>` : ''}</div>`);
+      say(`<div class="influence-chat"><p class="no-indent">${esc(measureName(M))} at a museum${items ? '' : ': none'}.</p>${items ? `<ul class="influence-funders">${items}</ul>` : ''}</div>`);
       return;
     }
     const top = ranked.slice(0, 6).map(f => `<li><a href="#" class="influence-funder-link" data-influence-funder="${esc(f.key)}">${esc(f.name)}</a> ${esc(M.text(f))}</li>`).join('');
-    say(`<div class="influence-chat"><p class="no-indent">${esc(M.label)}: each dot is labelled with ${esc(M.what)}.</p><ul class="influence-funders">${top}</ul></div>`);
+    say(`<div class="influence-chat"><p class="no-indent">${esc(measureName(M))}: each dot is labelled with ${esc(M.what)}.</p><ul class="influence-funders">${top}</ul></div>`);
   }
   // The buttons sit in the map's filter row (#gmdChips on a desktop, #gmChips on a phone) and take its place while the mode is
   // on: the space filters have nothing to filter when the map shows funders. assets/layers.js rebuilds that row, so the
@@ -497,9 +510,18 @@
         b.addEventListener('click', () => { understood(); leaveFocus(); setMeasure(k); });
         host.appendChild(b);
       });
+      // The four kinds, each filled with the colour of its dots on the map (setKind, above), on a row of their own.
+      const br = document.createElement('span'); br.className = 'ik-break'; br.setAttribute('aria-hidden', 'true'); host.appendChild(br);
+      KINDS.forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = cls + ' ik-chip'; b.dataset.influenceKind = k.key; b.textContent = k.label;
+        b.style.setProperty('--ik-light', k.light); b.style.setProperty('--ik-dark', k.dark);
+        b.title = `Show only ${k.plural}`;
+        b.addEventListener('click', () => { understood(); leaveFocus(); setKind(k.key); });
+        host.appendChild(b);
+      });
       paintMeasureButtons();
     });
-    colourKey();
   }
   function leaveFocus() {
     hover = null; hoverSpace = null;
@@ -515,7 +537,11 @@
     }
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
   }
-  function paintMeasureButtons() { document.querySelectorAll('[data-influence-measure]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.influenceMeasure === MEASURE))); }
+  function paintMeasureButtons() {
+    document.querySelectorAll('[data-influence-measure]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.influenceMeasure === MEASURE)));
+    document.querySelectorAll('[data-influence-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.influenceKind === KIND)));
+    document.querySelectorAll('#gmdChips,#gmChips').forEach(h => h.classList.toggle('ik-picking', !!KIND));
+  }
   window.atlasInfluenceMeasure = () => MEASURE;
   window.atlasSetInfluenceMeasure = setMeasure;
 
@@ -651,10 +677,13 @@
       // with icons"): a ring is a museum, a solid dot a funder, and the picked funder is told by every other one going pale.
       // A dot in its kind's colour on a thin ring of paper, so it stands clear of the coast and the museums under it; one
       // with no figure for the measure is a ring in its colour. The one pointed at is ringed in ink.
+      // Plain dots since 8 Dec 2026 (user: "why do the dots have these white fills and outlines??"): no ring of paper round
+      // a dot and no ring of ink round the one pointed at, which read as white rings on the dark map; the one pointed at
+      // grows instead, and one with no figure for the measure is its colour, pale, rather than a paper-filled ring.
       const col = colourOf(m.f);
-      ctx.strokeStyle = paper; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = m.none && !sel && !hov ? paper : col; ctx.fill();
-      ctx.strokeStyle = hov ? ink : col; ctx.lineWidth = hov ? 1.5 : 1; ctx.stroke();
+      if (hov) { ctx.beginPath(); ctx.arc(m.x, m.y, DOT + 1.5, 0, Math.PI * 2); }
+      if (m.none && !sel && !hov) ctx.globalAlpha = a * DIM_DOT;
+      ctx.fillStyle = col; ctx.fill();
       ctx.globalAlpha = 1;
     };
     // The pale dots are drawn as one shape and filled once, so where they overlap the ink does not add up: drawn one by one,
@@ -675,7 +704,7 @@
       ctx.globalAlpha = 1;
     };
     fillBy(pale, DIM_DOT, false);
-    fillBy(plain, 1, true);
+    fillBy(plain, 1, false);
     const paleSet = new Set(pale.concat(plain));
     marks.forEach(m => { if (!paleSet.has(m)) dot(m, 1); });
     ctx.font = FONT; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
@@ -914,7 +943,7 @@
       measureButtons();
       if (!landing) greet();
     } else {
-      picked = null; pickedSpaces = null; LENS = 'reach'; lensIds = null; hover = null; hoverSpace = null; MEASURE = 'culture'; paintMeasureButtons();
+      picked = null; pickedSpaces = null; LENS = 'reach'; lensIds = null; hover = null; hoverSpace = null; MEASURE = 'culture'; KIND = null; paintMeasureButtons();
       say('<p class="no-indent">The map now shows the museums. Pick one to see who funds it.</p>');
     }
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
@@ -948,31 +977,9 @@
     el.hidden = !show;
     colourKey();
   }
-  // The colour key for the dots (user, 8 Dec 2026: "color code them"): four rows of a dot and its kind, on the map while the
-  // mode is on. Its look is the "INFLUENCE MAP: THE KEY" block in assets/sheet.css; names keep clear of it.
-  // On a desktop it is the last row of the filter buttons (#gmdChips), which assets/layers.js rebuilds, so it is put back
-  // with the buttons (measureButtons); on a phone it stands over the map, above the chat, beside the locate button.
-  function colourKey() {
-    const desk = document.documentElement.classList.contains('gmd') && document.getElementById('gmdChips');
-    const host = desk || document.getElementById('globeViewport');
-    let el = document.getElementById('influenceKey');
-    if (el && host && el.parentElement !== host) { el.remove(); el = null; }
-    if (!el) {
-      if (!on || !host) return;
-      el = document.createElement('ul');
-      el.id = 'influenceKey';
-      el.setAttribute('aria-label', 'Dot colours');
-      KINDS.forEach(k => {
-        const li = document.createElement('li'), sw = document.createElement('span');
-        sw.className = 'ik-dot'; sw.setAttribute('aria-hidden', 'true');
-        sw.style.setProperty('--ik-light', k.light); sw.style.setProperty('--ik-dark', k.dark);
-        li.appendChild(sw); li.appendChild(document.createTextNode(k.label));
-        el.appendChild(li);
-      });
-      host.appendChild(el);
-    }
-    el.hidden = !on;
-  }
+  // The colour key that stood here (8 Dec 2026, a dot and its kind in four rows) became the kind filter buttons the same
+  // day (measureButtons). A key left by an older copy of this file is taken away.
+  function colourKey() { const el = document.getElementById('influenceKey'); if (el) el.remove(); }
   function understood() {
     if (lineSeen) return;
     lineSeen = true;

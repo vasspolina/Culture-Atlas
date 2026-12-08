@@ -909,8 +909,12 @@
     }
 
     // Both highlights on: the Epstein square sits to the right of the right-wing one, so a space in both shows both.
-    if (L.right && recById) drawHighlight(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, COL.right, rec => rec.nodes.filter(RIGHT).map(n => n[0]), L.epstein ? -7 : 0, 'circle', 'Right-wing funder', rec => `Who funds ${rec.n}?`, true);
-    if (L.epstein && recById) drawHighlight(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, COL.epstein, epsteinOf, L.right ? 7 : 0, 'circle', 'Named in the Epstein files', rec => `What is ${rec.n}'s Epstein link?`, true);
+    // Neither is drawn under the Influence map, which shows funders and hides the spaces: the Funding connections box it
+    // turns on (turnOn('money')) carries `right`, so every museum with a right-wing funder came up as a salmon disc ringed
+    // in paper over the funders' dots (user, 8 Dec 2026: "why do the dots have these white fills and outlines??").
+    const spacesHidden = influenceUp() && !STREET;
+    if (L.right && recById && !spacesHidden) drawHighlight(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, COL.right, rec => rec.nodes.filter(RIGHT).map(n => n[0]), L.epstein ? -7 : 0, 'circle', 'Right-wing funder', rec => `Who funds ${rec.n}?`, true);
+    if (L.epstein && recById && !spacesHidden) drawHighlight(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, COL.epstein, epsteinOf, L.right ? 7 : 0, 'circle', 'Named in the Epstein files', rec => `What is ${rec.n}'s Epstein link?`, true);
 
     // The offices step aside under Influence mode (assets/influence-mode.js), which draws the private funders at their
     // offices itself and places their names round each other. Left on, this layer drew a second set: coloured dots for every
