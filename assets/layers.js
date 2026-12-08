@@ -1372,12 +1372,17 @@
   // '|United Kingdom'), so offices of one name in one country are one funder, under the first key, with every key's spaces.
   hq.publicFunders = () => {
     if (!HQ || !keyIndex) return [];
-    const byBody = new Map();
+    // The offices spell one country two ways ('UK' and 'United Kingdom', 'USA' and 'United States'): Creative Scotland and
+    // the British Council were two dots each (8 Dec 2026). An office that shares a funding key with a body already set is
+    // that body too.
+    const CO = { UK: 'United Kingdom', USA: 'United States', US: 'United States', Czechia: 'Czech Republic' };
+    const byBody = new Map(), byKey = new Map();
     HQ.orgs.filter(o => o.k === 'gov').forEach(o => {
-      const id = o.n + '|' + o.co;
+      const ks = [o.key, ...(o.also || [])], same = ks.map(k => byKey.get(k)).find(Boolean);
+      const id = same || (o.n + '|' + (CO[o.co] || o.co));
       let x = byBody.get(id);
       if (!x) { x = { key: o.key, keys: [], name: o.n, k: 'gov', hq: { n: o.n, c: o.c, co: o.co, lat: o.lat, lon: o.lon, a: o.a } }; byBody.set(id, x); }
-      [o.key, ...(o.also || [])].forEach(k => { if (!x.keys.includes(k)) x.keys.push(k); });
+      ks.forEach(k => { if (!x.keys.includes(k)) x.keys.push(k); if (!byKey.has(k)) byKey.set(k, id); });
     });
     return [...byBody.values()].map(x => Object.assign(x, { spaces: spacesOfKeys(x.keys) })).filter(f => f.spaces.length);
   };
