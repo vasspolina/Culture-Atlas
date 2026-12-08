@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1064"></script>
+  <script src="assets/load-image-data.js?v=1065"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1064">
-  <link rel="stylesheet" href="assets/sheet.css?v=1064">
-  <script src="assets/config.js?v=1064"></script>
-  <script src="assets/analytics.js?v=1064"></script>
-  <script src="assets/subtopic.js?v=1064"></script>
-  <script src="assets/record-questions.js?v=1064"></script>
-  <script src="assets/landing.js?v=1064"></script>
-  <script src="assets/names.js?v=1064"></script>
-  <script src="assets/grounding.js?v=1064"></script>
-  <script src="assets/repeats.js?v=1064"></script>
-  <script src="assets/plain-words.js?v=1064"></script>
-  <script src="assets/critic-answer.js?v=1064"></script>
-  <script src="assets/intro-narration.js?v=1064"></script>
-  <script src="assets/first-search.js?v=1064"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1065">
+  <link rel="stylesheet" href="assets/sheet.css?v=1065">
+  <script src="assets/config.js?v=1065"></script>
+  <script src="assets/analytics.js?v=1065"></script>
+  <script src="assets/subtopic.js?v=1065"></script>
+  <script src="assets/record-questions.js?v=1065"></script>
+  <script src="assets/landing.js?v=1065"></script>
+  <script src="assets/names.js?v=1065"></script>
+  <script src="assets/grounding.js?v=1065"></script>
+  <script src="assets/repeats.js?v=1065"></script>
+  <script src="assets/plain-words.js?v=1065"></script>
+  <script src="assets/critic-answer.js?v=1065"></script>
+  <script src="assets/intro-narration.js?v=1065"></script>
+  <script src="assets/first-search.js?v=1065"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1064"></script>
+  <script src="assets/load-image.js?v=1065"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -216,7 +216,7 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <header class="pt-safe px-3_5 pb-2_5 z-40 rule-b flex md-hidden items-center justify-between gap-2 shrink-0" id="mobileTopBar">
     <!-- Left: Logo & Space Count Pill -->
-    <button id="mobileTopBrandBtn" type="button" class="flex items-center space-x-2 text-left p-0" onclick="window.location.href = 'intro.html';" title="The front page" aria-label="Leaving it on the table: the front page">
+    <button id="mobileTopBrandBtn" type="button" class="flex items-center space-x-2 text-left p-0" onclick="window.location.href = window.location.pathname;" title="Back to the globe" aria-label="Leaving it on the table: back to the globe">
       <div class="flex flex-col">
         <span class="t-strong flex items-center gap-1_5">
           Leaving it on the table
@@ -240,8 +240,8 @@ return maplibregl$1;
 
   <header class="hidden md-flex w-full h-14 rule-b px-3 sm-px-4 lg-px-6 flex items-center justify-between shrink-0 z-30 max-w-_100vw overflow-hidden gap-2">
     
-    <!-- Left: Brand / Title (opens the front page, intro.html; user, 30 Nov 2026) -->
-    <button id="topBrandLogoBtn" class="shrink-0 min-h-_44px flex items-center gap-2 sm-gap-3 text-left" title="The front page" aria-label="Leaving it on the table: the front page">
+    <!-- Left: Brand / Title (reloads the page to the globe; user, 7 Dec 2026) -->
+    <button id="topBrandLogoBtn" class="shrink-0 min-h-_44px flex items-center gap-2 sm-gap-3 text-left" title="Back to the globe" aria-label="Leaving it on the table: back to the globe">
       <span class="t-lead whitespace-nowrap">Leaving it on the table</span>
       
     </button>
@@ -1214,8 +1214,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1064"></script>
-  <script src="assets/money-ids.js?v=1064"></script>
+  <script src="assets/institutions.js?v=1065"></script>
+  <script src="assets/money-ids.js?v=1065"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11134,14 +11134,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1064';
+    const ATLAS_RELEASE = 'culture-atlas-v1065';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1064').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1065').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -17080,8 +17080,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const turnsSoFar = conversationTurns();
       const lastReply = [...turnsSoFar].reverse().find(t => t.role === 'assistant');
       const wordCount = userPrompt.trim().split(/\s+/).filter(Boolean).length;
-      const isFollowUp = !!lastReply && wordCount <= 6 &&
-        /^\s*(yes|yeah|yep|yup|ok|okay|sure|correct|right|exactly|no|that|this|those|these|the (first|second|third|last|other|latter|former)|first|second|third|last|both)\b|\b(that|this|the same|the other) (one|place|space|museum)\b/i.test(userPrompt);
+      // A question of question words alone ("what for?", "why?", "how much?") asks about the last answer too.
+      const bareQuestion = onlyQuestionWords(userPrompt);
+      const isFollowUp = !!lastReply && wordCount <= 6 && (bareQuestion ||
+        /^\s*(yes|yeah|yep|yup|ok|okay|sure|correct|right|exactly|no|that|this|those|these|the (first|second|third|last|other|latter|former)|first|second|third|last|both)\b|\b(that|this|the same|the other) (one|place|space|museum)\b/i.test(userPrompt));
       const retrievalText = isFollowUp ? `${userPrompt} ${lastReply.content}` : userPrompt;
       // The spaces the last reply named in full: when it named exactly one, a follow-up is about that one.
       const namedInReply = isFollowUp ? ALL_INSTITUTIONS.filter(i => i.name.length > 4 && lastReply.content.toLowerCase().includes(i.name.toLowerCase())) : [];
@@ -17101,7 +17103,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // An unknown name is grounded on nothing but its nearest record, if one is really near; a looser pick would only be offered as the answer.
       const nearest = unknownName && typeof findFuzzyInstitutionMatch === 'function' ? findFuzzyInstitutionMatch(userPrompt.toLowerCase(), 0.75) : null;
       // A "yes" to a reply that named two or more spaces does not say which: neither the open space nor a guess answers it.
-      const ambiguousFollowUp = isFollowUp && !resolvedFollowUp && namedInReply.length >= 2;
+      const ambiguousFollowUp = isFollowUp && !bareQuestion && !resolvedFollowUp && namedInReply.length >= 2;
       const relevantInsts = unknownName ? (nearest && nearest.inst ? [nearest.inst] : []) : retrieveGroundingInstitutions(retrievalText, 12, { includeActive: !ambiguousFollowUp });
       // A question about one museum is not a list (user, 20 Nov 2026: asked who funds the British Museum, the chat opened "1 Grade
       // A" and then described BP's deal; the record is Grade F). The tally counts whichever records hold the question's leftover
@@ -17935,8 +17937,15 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       }
       return there.sort((x, y) => wordsOf(x.name).length - wordsOf(y.name).length || x.name.localeCompare(y.name))[0];
     }
+    // A question made only of question words ("what for?", "why?", "how much?", "since when?") names no space: read as names,
+    // "what for" was WHW (What, How & for Whom), "why" WHW too and "how much" How Art Museum, so a follow-up to an answer
+    // about TD Bank was answered with a gallery in Zagreb (user, 7 Dec 2026: "the chat answers are still irrelevant").
+    const ONLY_QUESTION_WORDS = /^(?:(?:what|why|how|when|where|who|whom|whose|which|for|since|and|or|but|so|then|much|many|long|often|else|exactly|really|is|are|was|were|do|does|did|it|its|they|them|their|that|this|those|these|the|a|an|of|to|in|on|at|about|from|with|by|again|more|ok|okay|yes|no|please)(?![\w&])[\s?!.,]*)+$/i;
+    function onlyQuestionWords(text) { return ONLY_QUESTION_WORDS.test(String(text || '').trim()); }
+    window.atlasOnlyQuestionWords = onlyQuestionWords;
     function findMentionedInst(text) {
       if (!text) return null;
+      if (onlyQuestionWords(text)) return null;
       // A name typed in full is that record, whatever its tier; otherwise the longest name found in the text wins.
       const typed = (text || '').toLowerCase().trim();
       const exact = ALL_INSTITUTIONS.find(i => i.name.toLowerCase() === typed);
@@ -18779,11 +18788,46 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const countB = ALL_INSTITUTIONS.filter(i => i.tier === 'B').length;
       const countU = ALL_INSTITUTIONS.filter(i => i.tier !== 'A' && i.tier !== 'B').length;
       const guidance = () => answer(`<p>Ask about a museum by name, or about a city or a country. I only answer from this atlas: who funds a museum, what has been reported about it, opening hours and prices, and the sources.</p><p>${countA} museums have a source outside the museum, ${countB} are flagged, with the reason, and ${countU} are not checked yet.</p>`);
+      // "Which institutions does X fund?" (the question a funder's office asks in assets/hq-detail.js, and the chips) names a
+      // funder, not a space, and is answered with the spaces the funding lines name it on. The space matcher read a word of
+      // the funder's name as a space ("Bank" in Toronto-Dominion Bank was Kunstforum Wien (Bank Austria)), so the answer was
+      // about a museum in Vienna (user, 7 Dec 2026).
+      const funderAskedIn = async (text) => {
+        const m = text.match(/\b(?:which|what)\s+(?:institutions|museums|spaces|galleries|places)\s+(?:does|do|did)\s+(?:the\s+)?(.+?)\s+(?:fund|funds|back|support|sponsor|give\s+to|pay\s+for)\b/i);
+        if (!m) return null;
+        const asked = m[1].trim().toLowerCase();
+        const fits = (name) => { const n = String(name || '').toLowerCase().replace(/^the\s+/, ''); return n === asked || (n.length >= 4 && (n.includes(asked) && asked.length >= 4 || asked.includes(n))); };
+        const best = (list) => list.slice().sort((a, b) => (b.name.toLowerCase() === asked) - (a.name.toLowerCase() === asked) || b.name.length - a.name.length)[0] || null;
+        const ids = new Set();
+        let name = null;
+        const hq = window.atlasHq;
+        if (hq && typeof hq.funderList === 'function') {
+          if (!hq.funderList().length && window.atlasLayersAPI && typeof atlasLayersAPI.loadMoney === 'function') {
+            await Promise.race([new Promise(res => atlasLayersAPI.loadMoney(res)), new Promise(res => setTimeout(res, 4000))]);
+          }
+          const f = best(hq.funderList().filter(x => fits(x.name)));
+          if (f) { name = f.name; hq.spacesOfKey(f.key).forEach(x => ids.add(x.id)); }
+        }
+        const linked = {};
+        ALL_INSTITUTIONS.forEach(i => (i.funder_links || []).forEach(l => { if (l && l.funder && fits(l.funder)) (linked[l.funder] = linked[l.funder] || []).push(i); }));
+        const ln = best(Object.keys(linked).map(n => ({ name: n })));
+        if (ln) { name = name || ln.name; linked[ln.name].forEach(i => ids.add(i.id)); }
+        if (!name || !ids.size) return null;
+        const insts = ALL_INSTITUTIONS.filter(i => ids.has(i.id)).sort((a, b) => (a.grade || 9) - (b.grade || 9) || a.name.localeCompare(b.name));
+        return insts.length ? { name, insts } : null;
+      };
       const listOf = (items, title, gossip) => {
         if (!items.length) { answer('<p>No museum on the atlas matches.</p>', undefined, false); return; }
         const st = { items, gossip: !!gossip, offset: 0, title };
         answer(`<p>${title}</p>${renderListPage(st)}`, window.atlasListMore ? ['Show more', ...followFor(true)].slice(0, 3) : followFor(true), !!gossip);
       };
+      const funderAsked = await funderAskedIn(query);
+      if (funderAsked) {
+        const n = funderAsked.insts.length;
+        target = null;
+        listOf(funderAsked.insts, `${escapeHtml(funderAsked.name)} funds ${n} ${n === 1 ? 'museum' : 'museums'} on the atlas, best grade first${n > 12 ? '. The first 12' : ''}:`);
+        return;
+      }
 
       // With a model connected (a visitor's key, or the chat Worker) every question that is not a plain list goes to it, so the
       // chat holds a conversation; the record answers below are what answers when no model is there or the model fails.
@@ -23484,11 +23528,12 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     window.exitCityStreetView = exitCityStreetView;
     window.resetGlobeZoom = resetGlobeView;
 
-    // The name in the header opens the front page (intro.html; user, 30 Nov 2026: "create intro page ... when clicked on
-    // logo"); the Reset button, and World view on the map (assets/desktop-maps.js), reset the globe view.
+    // The name in the header reloads the page to the globe, with no space, search or chat carried in the address (user,
+    // 7 Dec 2026: "make leaving on a table title just refresh to the globe"; it opened the front page, intro.html, from
+    // 30 Nov 2026). The Reset button, and World view on the map (assets/desktop-maps.js), reset the globe view in place.
     document.getElementById('topBrandLogoBtn')?.addEventListener('click', (e) => {
       e.preventDefault();
-      window.location.href = 'intro.html';
+      window.location.href = window.location.pathname;
     });
     document.getElementById('topResetBtn')?.addEventListener('click', (e) => {
       e.preventDefault();
@@ -23715,27 +23760,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1064"></script>
-<script src="assets/note-aids.js?v=1064" defer></script>
-<script src="assets/place-list.js?v=1064" defer></script>
-<script src="assets/chat-share.js?v=1064" defer></script>
-<script src="assets/note-files.js?v=1064" defer></script>
-<script src="assets/funding-views.js?v=1064"></script>
-<script src="assets/years.js?v=1064"></script>
-<script src="assets/layers.js?v=1064"></script>
-<script src="assets/critique-gallery-data.js?v=1064"></script>
-<script src="assets/critique-captions.js?v=1064"></script>
-<script src="assets/critique-gallery.js?v=1064"></script>
-<script src="assets/hq-detail.js?v=1064"></script>
-<script src="assets/influence-lenses.js?v=1064"></script>
-<script src="assets/influence-mode.js?v=1064"></script>
-<script src="assets/bubbles.js?v=1064" defer></script>
-<script src="assets/phone-maps.js?v=1064"></script>
-<script src="assets/desktop-maps.js?v=1064"></script>
-<script src="assets/chat-resize.js?v=1064"></script>
-<script src="assets/frame-refusers.js?v=1064"></script>
-<script src="assets/link-pane.js?v=1064"></script>
-<script src="assets/tab-suggest.js?v=1064"></script>
-<script src="assets/permalinks.js?v=1064"></script>
+<script src="assets/typeset.js?v=1065"></script>
+<script src="assets/note-aids.js?v=1065" defer></script>
+<script src="assets/place-list.js?v=1065" defer></script>
+<script src="assets/chat-share.js?v=1065" defer></script>
+<script src="assets/note-files.js?v=1065" defer></script>
+<script src="assets/funding-views.js?v=1065"></script>
+<script src="assets/years.js?v=1065"></script>
+<script src="assets/layers.js?v=1065"></script>
+<script src="assets/critique-gallery-data.js?v=1065"></script>
+<script src="assets/critique-captions.js?v=1065"></script>
+<script src="assets/critique-gallery.js?v=1065"></script>
+<script src="assets/hq-detail.js?v=1065"></script>
+<script src="assets/influence-lenses.js?v=1065"></script>
+<script src="assets/influence-mode.js?v=1065"></script>
+<script src="assets/bubbles.js?v=1065" defer></script>
+<script src="assets/phone-maps.js?v=1065"></script>
+<script src="assets/desktop-maps.js?v=1065"></script>
+<script src="assets/chat-resize.js?v=1065"></script>
+<script src="assets/frame-refusers.js?v=1065"></script>
+<script src="assets/link-pane.js?v=1065"></script>
+<script src="assets/tab-suggest.js?v=1065"></script>
+<script src="assets/permalinks.js?v=1065"></script>
 </body>
 </html>
