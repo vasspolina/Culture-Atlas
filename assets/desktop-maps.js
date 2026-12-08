@@ -218,7 +218,7 @@
       const tb = document.createElement('button');
       tb.type = 'button';
       tb.textContent = 'Leaving it on the table';
-      tb.title = 'The front page';
+      tb.title = 'Back to the globe';
       tb.addEventListener('click', () => { const b = $('topBrandLogoBtn'); if (b) b.click(); });
       title.appendChild(tb);
       document.body.appendChild(title);

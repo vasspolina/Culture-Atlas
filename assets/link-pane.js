@@ -1,7 +1,6 @@
 /* Links open beside the atlas (user, 19 Nov 2026: "make culture atlas open links in the app"). A click on a link that leaves
    the atlas (a source under a chat answer, a funder, press or record link, a place's website) opens the page in a pane at the
-   window's right, over the map, with the chat still in sight at the left. The pane has back and forward (between the pages
-   opened here), reload, the page's host, "Open in new tab" and a close button; its left edge can be dragged, or focused and
+   window's right, over the map, with the chat still in sight at the left. The pane has the page's host, "Open in new tab" and a close button; its left edge can be dragged, or focused and
    moved with the arrow keys. On a phone the pane covers the whole screen.
 
    What still opens a new tab as before: a click with Cmd, Ctrl, Shift or Alt held, a middle click (no click event fires),
@@ -21,7 +20,7 @@
   var root = document.documentElement;
   var phone = window.matchMedia('(max-width: 767px)');
   var KEY = 'atlasWebPaneWidth', MIN = 320, WAIT = 8000;
-  var pane, bar, hint, host, backB, fwdB, reloadB, newTabB, closeB, stage, note, handle;
+  var pane, bar, hint, host, newTabB, closeB, stage, note, handle;
   var stack = [], at = -1, frame = null, timer = 0, opener = null, built = false;
 
   // 1: the host refuses to be framed, 0: it allows it, null: not known (not checked, no answer, or a host that only
@@ -71,15 +70,14 @@
     built = true;
     pane = el('section', { id: 'shWeb', 'class': 'sh-web', role: 'region', 'aria-label': 'Linked page', hidden: '' });
     bar = el('div', { 'class': 'sh-web-bar' });
-    backB = button('sh-web-back', 'Previous linked page', '‹');
-    fwdB = button('sh-web-fwd', 'Next linked page', '›');
-    reloadB = button('sh-web-reload', 'Reload linked page', '↻');
+    // No back, forward or reload buttons (user, 7 Dec 2026: "what are these controls fix delete"): a link clicked in the
+    // atlas opens its page here, and the close button returns to the atlas.
     host = el('span', { 'class': 'sh-web-host', 'aria-live': 'polite' });
     newTabB = el('a', { 'class': 'sh-web-btn sh-web-newtab', target: '_blank', rel: 'noopener noreferrer', 'data-no-pane': '', 'aria-label': 'Open in new tab', title: 'Open in new tab' });
     // On a phone only the arrow shows (sheet.css), so the host keeps its room.
     newTabB.append(el('span', { 'class': 'sh-web-newtab-word', 'aria-hidden': 'true' }, 'Open in new tab '), document.createTextNode('↗'));
     closeB = button('sh-web-close', 'Close linked page', '×');
-    bar.append(backB, fwdB, reloadB, host, newTabB, closeB);
+    bar.append(host, newTabB, closeB);
     // Under the toolbar, for a page whose site is not known to allow framing: a site that refuses still fires the frame's
     // load event and draws an empty frame, which the atlas cannot see. This line says so and gives the link.
     hint = el('p', { 'class': 'sh-web-hint', hidden: '' });
@@ -91,9 +89,6 @@
     pane.append(handle, bar, hint, stage);
     document.body.appendChild(pane);
 
-    backB.addEventListener('click', function () { if (at > 0) show(--at); });
-    fwdB.addEventListener('click', function () { if (at < stack.length - 1) show(++at); });
-    reloadB.addEventListener('click', function () { if (at >= 0) show(at); });
     closeB.addEventListener('click', function () { close(); });
     pane.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
@@ -173,8 +168,6 @@
     host.textContent = hostOf(url);
     host.title = url;
     newTabB.href = url;
-    backB.disabled = i <= 0;
-    fwdB.disabled = i >= stack.length - 1;
     stage.classList.remove('sh-web-loaded');
     var known = framing(hostOf(url));
     hint.hidden = known !== null;

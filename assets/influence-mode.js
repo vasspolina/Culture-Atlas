@@ -500,6 +500,14 @@
   window.atlasSetInfluenceMeasure = setMeasure;
 
   let HITS = [], SPACE_HITS = [], hover = null, hoverSpace = null, FOCUS = null;
+  // The names set in the last frame, each with the place it took round its dot. The names were placed afresh every frame,
+  // so while the globe turned a name that lost its place to a neighbour for one frame came back the next: in a 40-frame
+  // drag the set of names changed in 35 frames and 31 names blinked off and on (user, 7 Dec 2026: "the map is flickering
+  // when rotating"). A name set last frame now tries first, in the place it had, so it stays unless its place is really gone.
+  let SHOWN = new Map();
+  // A name not set last frame appears once it has had a free place three frames running, so a place that opens for one
+  // frame as the globe turns does not flash a name on and off.
+  let PEND = new Map();
   // How many of the funders known only from the funding maps try for a name in one frame, the widest-reaching first.
   const NAME_TRIES = 300;
   const FONT = '400 15px "Atlas Serif", "Times New Roman", Times, "EB Garamond", serif';
@@ -567,12 +575,17 @@
     const resting = !LINES && !picked && !FOCUS;
     const dot = (m, a) => {
       const sel = picked === m.f, hov = hover === m.f;
+      // The picked funder's dot stands on a clear patch of paper: its office can sit on one of its own museums (Jeff Bezos
+      // and Amazon on the Seattle Art Museum), and that museum's pin in its grade colour showed round the dot and its ring
+      // as a purple bracket (user, 7 Dec 2026: "whats this weird icon??").
+      if (sel) { ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(m.x, m.y, 10, 0, Math.PI * 2); ctx.fillStyle = paper; ctx.fill(); }
       mark(ctx, m.f, m.x, m.y, m.s);
       ctx.globalAlpha = a;
-      // Solid ink; a funder with no figure for the measure is hollow, the picked one gets a ring.
+      // Solid ink; a funder with no figure for the measure is hollow. The picked one had a ring round its dot too, which read
+      // as one of its museums' rings beside it (ANZ in Melbourne, two rings side by side; user, 7 Dec 2026: "whats happening
+      // with icons"): a ring is a museum, a solid dot a funder, and the picked funder is told by every other one going pale.
       ctx.fillStyle = m.none && !sel && !hov ? paper : ink; ctx.fill();
       ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.stroke();
-      if (sel) { ctx.beginPath(); ctx.arc(m.x, m.y, DOT + 3, 0, Math.PI * 2); ctx.stroke(); }
       ctx.globalAlpha = 1;
     };
     // The pale dots are drawn as one shape and filled once, so where they overlap the ink does not add up: drawn one by one,
@@ -654,7 +667,7 @@
         if (sp.front) { const w = ctx.measureText(selNow.name || '').width * 1.6 + 24; names.push({ x: sp.x - w / 2, y: sp.y - 70, w, h: 64 }); }
       }
       // A space's own dot is kept clear by every name, its own and the others'.
-      const spaceDots = pts.map(q => ({ x: q.x - 5, y: q.y - 5, w: 10, h: 10 }));
+      const spaceDots = pts.map(q => ({ x: q.x - 9, y: q.y - 9, w: 18, h: 18 }));
       if (pickedMark) spaceDots.push({ x: pickedMark.x - DOT - 5, y: pickedMark.y - DOT - 5, w: 2 * DOT + 10, h: 2 * DOT + 10 });
       pts.forEach(({ id, x, y, label }) => {
         if (!label || (selNow && selNow.id === id)) return;
@@ -686,7 +699,9 @@
     // A funder whose own dot already lies under a name goes without one, or its ink would show through the letters. With a
     // funder picked or a space in focus the dots carry the telling, and a name keeps clear of all of them as before.
     const inked = [];
-    marks.slice().sort((a, b) => first(b.f) - first(a.f) || b.n - a.n).forEach(m => {
+    const NEXT = new Map(), NEXT_PEND = new Map(), was = f => SHOWN.has(f) ? 1 : 0;
+    let waiting = false;
+    marks.slice().sort((a, b) => first(b.f) - first(a.f) || was(b.f) - was(a.f) || b.n - a.n).forEach(m => {
       const { f, x, y, s } = m, sel = picked === f || (FOCUS && FOCUS.has(f)), hov = hover === f;
       if (pickedDone && f === picked) return;
       const own = { x: x - s - 2, y: y - s - 2, w: 2 * s + 4, h: 2 * s + 4 };
@@ -707,14 +722,20 @@
       if (resting) spots.push([gap, 45], [-gap - w, 45], [gap, -45], [-gap - w, -45], [gap, 60], [-gap - w, 60], [gap, -60], [-gap - w, -60]);
       const boxAt = ([dx, dy]) => ({ x: x + dx - 2, y: y + dy - 9, w: w + 4, h: 18 });
       const clash = b => off(b) || hits(b, resting ? inked : placed) || hits(b, names);
-      const free = spots.find(sp => !clash(boxAt(sp)));
+      const prev = SHOWN.get(f), tryOrder = prev != null && spots[prev] ? [spots[prev], ...spots.filter((_, i) => i !== prev)] : spots;
+      const free = tryOrder.find(sp => !clash(boxAt(sp)));
       if (!free && !sel && !hov) { HITS.push({ f, x, y, s, label: null }); return; }
+      if (!SHOWN.has(f) && !sel && !hov) {
+        const k = (PEND.get(f) || 0) + 1;
+        if (k < 3) { NEXT_PEND.set(f, k); waiting = true; HITS.push({ f, x, y, s, label: null }); return; }
+      }
       // Never over another name: a focused or pointed-at funder with no free place takes the first place clear of names. A
       // funder of the space in focus with none (MoMA's two dozen, all in New York) keeps its dot and line and waits for the
       // map to be zoomed in, as any other name does; only the one pointed at insists.
-      const clear = free || spots.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), names));
+      const clear = free || tryOrder.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), names));
       if (!clear && !hov) { HITS.push({ f, x, y, s, label: null }); return; }
       const spot = clear || spots[0], b = boxAt(spot), lx = x + spot[0], ly = y + spot[1];
+      NEXT.set(f, spots.indexOf(spot));
       names.push(b); inked.push(own);
       ctx.globalAlpha = dim(f) ? DIM : 1;
       ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(label, lx, ly);
@@ -722,6 +743,8 @@
       ctx.globalAlpha = 1;
       HITS.push({ f, x, y, s, label: b });
     });
+    SHOWN = NEXT; PEND = NEXT_PEND;
+    if (waiting && typeof window.scheduleRender === 'function') window.scheduleRender();
     if (resting) {
       const named = new Set(HITS.filter(h => h.label).map(h => h.f));
       marks.forEach(m => { if (named.has(m.f) && hover !== m.f) dot(m, 1); });
@@ -731,7 +754,13 @@
     // paper halos of the names covered it (Anchorage, Banff) and an Unverified ring, olive on paper, barely showed (MALBA).
     // Here each is an ink ring 8px across on paper, 1.5px thick: hollow, so it is told from a funder's solid 6px dot.
     ctx.setLineDash([]); ctx.lineWidth = 1.5; ctx.strokeStyle = ink;
+    // A museum under the picked funder's own dot is not ringed again on top of it: the dot and its ring already mark the
+    // place, and the museum's name beside it says which it is.
     museumDots.forEach(({ id, x, y }) => {
+      if (pickedMark && Math.hypot(x - pickedMark.x, y - pickedMark.y) < DOT + 6) return;
+      // The page's own pin for the space, in its grade's colour, lies under this ring and showed round it in green or purple
+      // fragments: a patch of paper covers it first, wide enough for the corners of a flagged space's square pin at full zoom.
+      ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = paper; ctx.fill();
       ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
       ctx.fillStyle = hoverSpace === id ? ink : paper; ctx.fill(); ctx.stroke();
     });
