@@ -104,6 +104,22 @@ test('the small model answers when the large one fails or says nothing', async (
   assert.equal(both.status, 429);
 });
 
+test('a fast request goes to the fast model, with the small one behind it', async () => {
+  const ai = fakeAI();
+  const res = await call({ ...env(), AI: ai }, 'POST', '/chat', { fast: true, max_tokens: 1200, system: 'Greet.', messages: [{ role: 'user', content: 'hi' }] });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('X-Chat-Model'), '@cf/mistralai/mistral-small-3.1-24b-instruct');
+  assert.equal(ai.seen[0].input.max_tokens, 1200);
+  assert.equal(ai.seen[0].input.reasoning, undefined);
+  const slow = fakeAI((model) => model === '@cf/mistralai/mistral-small-3.1-24b-instruct' ? new Error('busy') : { response: 'Fallback.' });
+  const res2 = await call({ ...env(), AI: slow }, 'POST', '/chat', { fast: true, messages: [{ role: 'user', content: 'hi' }] });
+  assert.equal(res2.headers.get('X-Chat-Model'), '@cf/ibm-granite/granite-4.0-h-micro');
+  // fast must be the boolean true: anything else gets the large model
+  const ai3 = fakeAI();
+  await call({ ...env(), AI: ai3 }, 'POST', '/chat', { fast: 'yes', messages: [{ role: 'user', content: 'hi' }] });
+  assert.equal(ai3.seen[0].model, '@cf/openai/gpt-oss-120b');
+});
+
 test('chat is limited per address each hour', async () => {
   const e = { ...env(), AI: fakeAI() };
   let last;

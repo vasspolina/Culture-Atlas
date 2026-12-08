@@ -26,6 +26,13 @@ const CHAT_MODEL = '@cf/openai/gpt-oss-120b';
 const CHAT_REASONING = 'low';
 const CHAT_TIMEOUT_MS = 30000;
 const FALLBACK_MODEL = '@cf/ibm-granite/granite-4.0-h-micro';
+// For a short line the visitor waits on (the Gossip-mode greeting), the page sends fast: true and Mistral Small 3.1 answers:
+// 24B, no reasoning step, 128,000-token context, $0.351 per million input tokens and $0.555 per million output. Chosen 8 Dec
+// 2026 over Llama 4 Scout (as quick, but it wrote "reportedly" and dropped the outlet) and three reasoning models (Gemma 4,
+// GLM 4.7 Flash, gpt-oss-20b), which spent their tokens thinking and returned nothing; gpt-oss-120b took 8 to 25 seconds
+// on the greeting, Mistral 1.3 to 1.6.
+const FAST_MODEL = '@cf/mistralai/mistral-small-3.1-24b-instruct';
+const FAST_TIMEOUT_MS = 10000;
 const FALLBACK_TIMEOUT_MS = 12000;
 const CHAT_TEMPERATURE = 0.3;
 const CHAT_MAX_TOKENS = 4000;
@@ -81,7 +88,10 @@ async function chat(request, env) {
   const maxTokens = Math.min(Math.max(parseInt(body.max_tokens, 10) || CHAT_MAX_TOKENS, 256), CHAT_MAX_TOKENS);
   const convo = system ? [{ role: 'system', content: system }, ...messages] : messages;
   // The large model first; the small one answers when it fails, times out or says nothing. X-Chat-Model names the one that answered.
-  const tries = [
+  const tries = body.fast === true ? [
+    { model: FAST_MODEL, ms: FAST_TIMEOUT_MS, input: { messages: convo, max_tokens: Math.min(maxTokens, FALLBACK_MAX_TOKENS), temperature: CHAT_TEMPERATURE } },
+    { model: FALLBACK_MODEL, ms: FALLBACK_TIMEOUT_MS, input: { messages: convo, max_tokens: Math.min(maxTokens, FALLBACK_MAX_TOKENS), temperature: CHAT_TEMPERATURE } }
+  ] : [
     // The large model always gets the whole cap: its reasoning counts against max_tokens, and with the page's 1,200 for the
     // Gossip greeting it spent all of them thinking and returned no text (8 Dec 2026). The prompt keeps the answer short.
     { model: CHAT_MODEL, ms: CHAT_TIMEOUT_MS, input: { messages: convo, max_tokens: CHAT_MAX_TOKENS, temperature: CHAT_TEMPERATURE, reasoning_effort: CHAT_REASONING, reasoning: { effort: CHAT_REASONING } } },
