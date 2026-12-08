@@ -590,11 +590,15 @@
     {
       const reachPx = Math.max(GAP, Math.min(96, r * SPIRAL_RAD * 4)), step = Math.max(2.5, reachPx / 20);
       const grid = new Map(), cell = GAP, key = (ix, iy) => ix * 65536 + iy;
-      const free = (x, y) => {
+      // A dot keeps the place it had last frame while it still clears its neighbours by a hair (gap - 2: touching, never
+      // overlapping); only a fresh place needs the full gap. Without that slack a dot lost its place to a neighbour the
+      // projection pulled a pixel closer, moved, and pushed the name beside it off for a frame (user, 8 Dec 2026: "the map
+      // titles are flickering").
+      const free = (x, y, gap = GAP) => {
         const ix = Math.floor(x / cell), iy = Math.floor(y / cell);
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
           const l = grid.get(key(ix + a, iy + b)); if (!l) continue;
-          for (const q of l) if ((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < GAP * GAP) return false;
+          for (const q of l) if ((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < gap * gap) return false;
         }
         return true;
       };
@@ -610,10 +614,12 @@
       marks.forEach(m => {
         if (m.x < -GAP || m.y < -GAP || m.x > W + GAP || m.y > H + GAP) return;
         const hk = Math.round(m.x) * 65536 + Math.round(m.y);
-        if (full.has(hk) && picked !== m.f) return;
         let at = null;
+        // Last frame's place is tried before the office is known to be full, so a dot set last frame is not dropped
+        // because a neighbour at the same office found no room this frame.
         const last = SPOT.get(m.f);
-        if (last && Math.hypot(last[0], last[1]) <= reachPx && free(m.x + last[0], m.y + last[1])) at = last;
+        if (last && Math.hypot(last[0], last[1]) <= reachPx && free(m.x + last[0], m.y + last[1], GAP - 2)) at = last;
+        if (!at && full.has(hk) && picked !== m.f) return;
         for (let i = 0; !at; i++) {
           const d = i ? step * Math.sqrt(i) : 0; if (d > reachPx) break;
           const a = i * 2.39996, dx = Math.cos(a) * d, dy = Math.sin(a) * d;
@@ -775,7 +781,10 @@
       const { f, x, y, s } = m, sel = picked === f || (FOCUS && FOCUS.has(f)), hov = hover === f;
       if (pickedDone && f === picked) return;
       const own = { x: x - s - 2, y: y - s - 2, w: 2 * s + 4, h: 2 * s + 4 };
-      if (resting && !hov && hits(own, names)) { HITS.push({ f, x, y, s, label: null }); return; }
+      // A name set last frame stays while its place is clear of other names and the map's edge: a dot that moves under it,
+      // or under which its own dot moves, no longer takes it away for a frame (the halo keeps it readable over a dot).
+      const kept = SHOWN.has(f);
+      if (resting && !hov && !kept && hits(own, names)) { HITS.push({ f, x, y, s, label: null }); return; }
       // The name beside the mark in plain type on a halo of the map's ground, never cut short, moved round the mark
       // until it covers no other name or mark. Where every place is taken (Europe at world zoom) it waits, as a city's
       // name does, and shows once the map is zoomed in or the mark is pointed at; the picked funder's always shows.
@@ -793,7 +802,8 @@
       const boxAt = ([dx, dy]) => ({ x: x + dx - 2, y: y + dy - 9, w: w + 4, h: 18 });
       const clash = b => off(b) || hits(b, placed) || hits(b, names);
       const prev = SHOWN.get(f), tryOrder = prev != null && spots[prev] ? [spots[prev], ...spots.filter((_, i) => i !== prev)] : spots;
-      const free = tryOrder.find(sp => !clash(boxAt(sp)));
+      const stay = prev != null && spots[prev] && !off(boxAt(spots[prev])) && !hits(boxAt(spots[prev]), names) ? spots[prev] : null;
+      const free = stay || tryOrder.find(sp => !clash(boxAt(sp)));
       if (!free && !sel && !hov) { HITS.push({ f, x, y, s, label: null }); return; }
       if (!SHOWN.has(f) && !sel && !hov) {
         const k = (PEND.get(f) || 0) + 1;
