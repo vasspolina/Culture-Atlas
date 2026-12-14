@@ -230,7 +230,10 @@
     });
     // The phone adds its grade chips to the same row (assets/phone-maps.js) and keeps their state itself, so they are left out:
     // painted here they all showed pressed whenever the Images chip was pressed.
-    const paint = () => { const on = window.atlasSpaceFilter(); host.querySelectorAll('button:not([data-grade]):not([data-years])').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer ? b.dataset.layer === on : !on))); };
+    // The influence map's own chips (assets/influence-mode.js) are left to it: marked pressed here, every one of them filled
+    // for a frame on each repaint until it put them back, a blink on every reload (user, 14 Dec 2026: "this is blinking
+    // when page reload, fix").
+    const paint = () => { const on = window.atlasSpaceFilter(); host.querySelectorAll('button:not([data-grade]):not([data-years]):not([data-influence-measure]):not([data-influence-kind]):not([data-influence-clear])').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer ? b.dataset.layer === on : !on))); };
     paint(); document.addEventListener('atlas:filter', paint);
     // The row wraps rather than scrolls (user, 7 Nov 2026: "make the filters row not scroll, fit all on screen"), so its
     // height varies with the width. It is published as --<id>-h on the root, and what sits under the row (the page's name

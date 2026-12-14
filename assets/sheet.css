@@ -2423,7 +2423,10 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   body:not(.influence-mode-active) :is(#gmdChips,#gmChips)>.ik-break{display:none}
   #gmChips>.ik-break{display:none}
   @media (min-width:768px){
-    #influenceLine:not(#sh-x):not(#sh-y){top:calc(var(--sh-pad) + var(--sh-l-lh) + 6px)!important}
+    /* Right under the map's title (its top is var(--sh-pad) * .6 below the bar, its height var(--sh-l-lh) * .8), so the line
+       stands clear of the globe's rim (user, 14 Dec 2026: "the text line needs to go up"); it was var(--sh-pad) +
+       var(--sh-l-lh) + 6px, measured from a larger title, and sat 25px below it, on the globe. */
+    #influenceLine:not(#sh-x):not(#sh-y){top:calc(var(--sh-pad) * .6 + var(--sh-l-lh) * .8 + 3px)!important}
   }
   @media (max-width:767px){
     #influenceLine:not(#sh-x):not(#sh-y){top:calc(env(safe-area-inset-top,0px) + 100px)!important}
