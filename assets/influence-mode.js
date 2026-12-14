@@ -298,11 +298,14 @@
   // Each dot is coloured by what kind of funder it is (user, 8 Dec 2026: "color code them"): a public body, a company, a
   // foundation, or a family or private donor ('fund' in the funding maps). The colours keep clear of the link blue the
   // picked funder's museums are named in, and each is a separate hue for the common kinds of colour blindness.
+  // Violet, aqua, rose and apricot since 14 Dec 2026 (user: "change these colors to the other ones, too obvious choice"),
+  // in place of green, orange, amber and purple. The four differ in lightness as well as hue, so they stay apart for
+  // protan, deutan and tritan sight; black text on each pill fill (`dark`) measures 6.6:1 or better.
   const KINDS = [
-    { key: 'gov', plural: 'public bodies', label: 'Public body', light: '#16855a', dark: '#5fd39b' },
-    { key: 'corp', plural: 'companies', label: 'Company', light: '#e0461f', dark: '#ff7a52' },
-    { key: 'found', plural: 'foundations', label: 'Foundation', light: '#c88a00', dark: '#f2c14e' },
-    { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#8b3fc6', dark: '#c38cf0' }
+    { key: 'gov', plural: 'public bodies', label: 'Public body', light: '#4f15ad', dark: '#9b85ec' },
+    { key: 'corp', plural: 'companies', label: 'Company', light: '#2f93ab', dark: '#82e9f5' },
+    { key: 'found', plural: 'foundations', label: 'Foundation', light: '#c8194f', dark: '#f45a82' },
+    { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#c17a23', dark: '#fea845' }
   ];
   const kindOf = f => f.kind === 'gov' || f.kind === 'corp' || f.kind === 'found' ? f.kind : 'family';
   const colourOf = f => { const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
