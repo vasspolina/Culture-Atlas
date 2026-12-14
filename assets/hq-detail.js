@@ -378,7 +378,7 @@
     if (!PROFILES && e.kind === 'org') loadProfiles(() => { if (openFor === e) fill(e); });
     document.dispatchEvent(new CustomEvent('atlas:record'));   // the address bar follows (assets/permalinks.js)
   }
-  function closeRecord(restore) {
+  function closeRecord(restore, byVisitor) {
     if (!panel || panel.hidden) return;
     panel.hidden = true; panel.replaceChildren();
     if (panel.parentElement) panel.parentElement.classList.remove('is-hq');
@@ -387,9 +387,10 @@
     if (window.atlasPlacePin) { window.atlasPlacePin = null; if (window.atlasDropPinRefresh) window.atlasDropPinRefresh(); }
     if (restore && openFrom && openFrom.isConnected) openFrom.focus();
     openFrom = null;
-    // `closed` says the visitor closed the record (its close button, Escape): the influence map then lets its funder go
-    // (assets/influence-mode.js). A record that gives way to another, or a phone's sheet put down, says nothing.
-    document.dispatchEvent(new CustomEvent('atlas:record', { detail: { closed: !!restore } }));
+    // `closed` says the visitor closed the record (its close button, Escape, or on a phone the sheet's cross or a pull
+    // down, assets/phone-maps.js): the influence map then lets its funder go (assets/influence-mode.js). A record that
+    // gives way to another says nothing.
+    document.dispatchEvent(new CustomEvent('atlas:record', { detail: { closed: !!(restore || byVisitor) } }));
   }
   // ---- A city's place sheet ----
   // A tap on a city opens its sheet, as a maps app opens a place's (user, 11 Nov 2026: "when a place or pin drops the info
@@ -448,7 +449,7 @@
   window.atlasPlaceIsOpen = () => !!(openFor && openFor.place);
 
   // Choosing a space (on the map, in the chat, or from a connection in this record) puts that space's record in the tab.
-  window.atlasHqClose = () => closeRecord(false);
+  window.atlasHqClose = byVisitor => closeRecord(false, byVisitor === true);
   // A click on a funding line (assets/layers.js) opens the line's funder here, with or without a mapped office.
   window.atlasHqOpen = e => openRecord(e, null);
   // The funder whose record is open, by key, for its permanent link (assets/permalinks.js). A person's office or a city has none.
