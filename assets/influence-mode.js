@@ -805,7 +805,7 @@
         const i = byId.get(id); if (!i || typeof i.lat !== 'number') return;
         const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front) return;
         pts.push({ id, x: pt.x, y: pt.y, label: i.name || nm || '' });
-        museumDots.push({ id, x: pt.x, y: pt.y });
+        museumDots.push({ id, x: pt.x, y: pt.y, inst: i });
       });
       // The space in focus is named by the globe itself, above its dot (index.html): it is not named twice here, and that
       // name's place is kept clear: it is set larger than these names and stands above the pin, so the box is wide and tall.
@@ -930,16 +930,23 @@
     // own dot for a space is a 3.5px ring 0.8px thick in its grade's colour, drawn before this layer, so the lines and the
     // paper halos of the names covered it (Anchorage, Banff) and an Unverified ring, olive on paper, barely showed (MALBA).
     // Here each is an ink ring 8px across on paper, 1.5px thick: hollow, so it is told from a funder's solid 6px dot.
-    ctx.setLineDash([]); ctx.lineWidth = 1.5; ctx.strokeStyle = ink;
-    // A museum under the picked funder's own dot is not ringed again on top of it: the dot and its ring already mark the
-    // place, and the museum's name beside it says which it is.
-    museumDots.forEach(({ id, x, y }) => {
-      if (pickedMark && Math.hypot(x - pickedMark.x, y - pickedMark.y) < DOT + 6) return;
-      // The page's own pin for the space, in its grade's colour, lies under this ring and showed round it in green or purple
-      // fragments: a patch of paper covers it first, wide enough for the corners of a flagged space's square pin at full zoom.
-      ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = paper; ctx.fill();
-      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = hoverSpace === id ? ink : paper; ctx.fill(); ctx.stroke();
+    // Since 14 Dec 2026 each is the museum's sign, as the museums map draws a space a filter keeps (user: "this dot still has
+    // weird outline and it have to be a museum sign"): its own pixel glyph in ink on a square tile of its grade's colour
+    // (spaceTile, assets/layers.js), at the size the globe gives a space at this zoom, one step larger under the pointer, so
+    // it lies square over any tile the page drew there. It was an ink ring 8px across on a 20px patch of paper, which showed
+    // as a blank disc on the stippled land.
+    ctx.setLineDash([]);
+    // A museum under the picked funder's own dot is marked too, over the dot: a dot left on the page's tile for the museum
+    // read as a stray mark on an icon, and the funder's name beside it still says where its office is.
+    const zoom = (g('currentRadius') || 1) / (g('baseRadius') || 1);
+    const markR = Math.max(4, Math.min(5.5, 3.7 + zoom * 0.15));
+    const SHAPE = { A: 'circle', B: 'square' };
+    museumDots.forEach(({ id, x, y, inst }) => {
+      const col = typeof window.atlasSpaceInk === 'function' ? window.atlasSpaceInk(inst, !isDark()) : ink;
+      const R = markR + (hoverSpace === id ? 1 : 0);
+      const api = window.atlasLayersAPI;
+      if (api && typeof api.spaceTile === 'function') api.spaceTile(ctx, { inst, x, y, markR: R }, col);
+      else if (typeof window.atlasPaintPixelMark === 'function') window.atlasPaintPixelMark(ctx, inst.name, SHAPE[inst.tier] || 'triangle', x, y, R, col, paper, 1);
     });
     ctx.restore();
   };
