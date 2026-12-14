@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1083"></script>
+  <script src="assets/load-image-data.js?v=1084"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1083">
-  <link rel="stylesheet" href="assets/sheet.css?v=1083">
-  <script src="assets/config.js?v=1083"></script>
-  <script src="assets/analytics.js?v=1083"></script>
-  <script src="assets/subtopic.js?v=1083"></script>
-  <script src="assets/record-questions.js?v=1083"></script>
-  <script src="assets/landing.js?v=1083"></script>
-  <script src="assets/names.js?v=1083"></script>
-  <script src="assets/grounding.js?v=1083"></script>
-  <script src="assets/repeats.js?v=1083"></script>
-  <script src="assets/plain-words.js?v=1083"></script>
-  <script src="assets/critic-answer.js?v=1083"></script>
-  <script src="assets/intro-narration.js?v=1083"></script>
-  <script src="assets/first-search.js?v=1083"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1084">
+  <link rel="stylesheet" href="assets/sheet.css?v=1084">
+  <script src="assets/config.js?v=1084"></script>
+  <script src="assets/analytics.js?v=1084"></script>
+  <script src="assets/subtopic.js?v=1084"></script>
+  <script src="assets/record-questions.js?v=1084"></script>
+  <script src="assets/landing.js?v=1084"></script>
+  <script src="assets/names.js?v=1084"></script>
+  <script src="assets/grounding.js?v=1084"></script>
+  <script src="assets/repeats.js?v=1084"></script>
+  <script src="assets/plain-words.js?v=1084"></script>
+  <script src="assets/critic-answer.js?v=1084"></script>
+  <script src="assets/intro-narration.js?v=1084"></script>
+  <script src="assets/first-search.js?v=1084"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1083"></script>
+  <script src="assets/load-image.js?v=1084"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1214,8 +1214,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1083"></script>
-  <script src="assets/money-ids.js?v=1083"></script>
+  <script src="assets/institutions.js?v=1084"></script>
+  <script src="assets/money-ids.js?v=1084"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11157,14 +11157,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1083';
+    const ATLAS_RELEASE = 'culture-atlas-v1084';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1083').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1084').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11924,6 +11924,16 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
     window.atlasPaintPixelMark = atlasPaintPixelMark;
     window.atlasPixelGlyph = atlasPixelGlyph;
+    // A space's mark as the museums map draws it at rest: its glyph in its tier's shape, filled in its grade's colour, with
+    // an edge of the ground. One painter for every view that draws a museum's own mark, so a museum looks the same on the
+    // museums map and among a picked funder's museums on the Influence map (user, 14 Dec 2026: "the museum tag need to be
+    // always the same, what are these filled sqwares??").
+    const ATLAS_TIER_SHAPE = { A: 'circle', B: 'square', U: 'triangle' };   // circle clean, square flagged, triangle unverified
+    function atlasPaintSpaceMark(ctx, inst, x, y, r, ground, light) {
+      atlasPaintPixelMark(ctx, inst.name, ATLAS_TIER_SHAPE[inst.tier] || 'circle', x, y, r, spaceInk(inst, light), ground, 1);
+    }
+    window.atlasPaintSpaceMark = atlasPaintSpaceMark;
+    window.atlasMarkR = atlasMarkR;
     // How far a name's bubble stands off its mark: the tail's length.
     const ATLAS_TAIL = 6;
     const SEL_RING_OUT = 1.5;   // air round the picked mark (it has no ring since 23 Nov 2026), kept clear by its name's tail and the funders' names
@@ -11981,7 +11991,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const G_LAND_FILL = globeStipple(G_GROUND, G_LINE) || G_LAND;
       const MARK_R = atlasMarkR(currentRadius / baseRadius);
         // Second cue for the tier colour (WCAG 1.4.1): one outline per tier, on the pins and on the blocks.
-        const TIER_SHAPE = { A: 'circle', B: 'square', U: 'triangle' };   // as the street map's marks: circle clean, square flagged, triangle unverified
+        const TIER_SHAPE = ATLAS_TIER_SHAPE;   // as the street map's marks: circle clean, square flagged, triangle unverified
         const TIER_SHAPE_SIZE = { circle: 3 };
       const dt = lastRenderTs ? Math.min(0.1, Math.max(0, (now - lastRenderTs) / 1000)) : 1 / 60;
       lastRenderTs = now;
@@ -13000,6 +13010,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         const shownInstLabels = new Set();
         const instNamesFound = new Set();
         let selMarkOnTop = null;   // set while the picked space is drawn; called again over the Influence map's funders
+        // On the Influence map each mark's painter is kept for the frame, by the space's id: that layer draws its lines and its
+        // names' halos over a picked funder's museums and then sets each museum's mark again on top (assets/influence-mode.js),
+        // with this very painter, so the mark is the one drawn here whatever its state (user, 14 Dec 2026: "the museum tag need
+        // to be always the same").
+        const markPaint = (window.isInfluenceModeActive && window.isInfluenceModeActive()) ? new Map() : null;
+        window.atlasRepaintSpaceMark = (id) => { const f = markPaint && markPaint.get(id); if (!f) return false; f(); return true; };
         // Where the picked space's mark and its ring stand this frame, so the Influence map's funder names keep clear of it.
         window.atlasSelMarkAt = null;
 
@@ -13052,6 +13068,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           };
           paintMark();
           ctx.restore();
+          if (markPaint) markPaint.set(d.inst.id, () => { ctx.save(); ctx.globalAlpha = limbD; paintMark(); ctx.restore(); });
           // The Influence map draws its funders after the spaces, and a funder whose office stands by the picked space put its
           // dots on the picked mark (Kamehameha Schools on the Bishop Museum); the picked mark is drawn again over that layer.
           if (isSel) window.atlasSelMarkAt = { x: d.x, y: d.y, r: shapeR + SEL_RING_OUT };
@@ -23805,27 +23822,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1083"></script>
-<script src="assets/note-aids.js?v=1083" defer></script>
-<script src="assets/place-list.js?v=1083" defer></script>
-<script src="assets/chat-share.js?v=1083" defer></script>
-<script src="assets/note-files.js?v=1083" defer></script>
-<script src="assets/funding-views.js?v=1083"></script>
-<script src="assets/years.js?v=1083"></script>
-<script src="assets/layers.js?v=1083"></script>
-<script src="assets/critique-gallery-data.js?v=1083"></script>
-<script src="assets/critique-captions.js?v=1083"></script>
-<script src="assets/critique-gallery.js?v=1083"></script>
-<script src="assets/hq-detail.js?v=1083"></script>
-<script src="assets/influence-lenses.js?v=1083"></script>
-<script src="assets/influence-mode.js?v=1083"></script>
-<script src="assets/bubbles.js?v=1083" defer></script>
-<script src="assets/phone-maps.js?v=1083"></script>
-<script src="assets/desktop-maps.js?v=1083"></script>
-<script src="assets/chat-resize.js?v=1083"></script>
-<script src="assets/frame-refusers.js?v=1083"></script>
-<script src="assets/link-pane.js?v=1083"></script>
-<script src="assets/tab-suggest.js?v=1083"></script>
-<script src="assets/permalinks.js?v=1083"></script>
+<script src="assets/typeset.js?v=1084"></script>
+<script src="assets/note-aids.js?v=1084" defer></script>
+<script src="assets/place-list.js?v=1084" defer></script>
+<script src="assets/chat-share.js?v=1084" defer></script>
+<script src="assets/note-files.js?v=1084" defer></script>
+<script src="assets/funding-views.js?v=1084"></script>
+<script src="assets/years.js?v=1084"></script>
+<script src="assets/layers.js?v=1084"></script>
+<script src="assets/critique-gallery-data.js?v=1084"></script>
+<script src="assets/critique-captions.js?v=1084"></script>
+<script src="assets/critique-gallery.js?v=1084"></script>
+<script src="assets/hq-detail.js?v=1084"></script>
+<script src="assets/influence-lenses.js?v=1084"></script>
+<script src="assets/influence-mode.js?v=1084"></script>
+<script src="assets/bubbles.js?v=1084" defer></script>
+<script src="assets/phone-maps.js?v=1084"></script>
+<script src="assets/desktop-maps.js?v=1084"></script>
+<script src="assets/chat-resize.js?v=1084"></script>
+<script src="assets/frame-refusers.js?v=1084"></script>
+<script src="assets/link-pane.js?v=1084"></script>
+<script src="assets/tab-suggest.js?v=1084"></script>
+<script src="assets/permalinks.js?v=1084"></script>
 </body>
 </html>
