@@ -1241,9 +1241,9 @@ ${body}
   // i click on sponsor it need to show on map what it is sponsoring right now it doesnt do anything"). Until then only
   // openFunder picked, so those records opened beside a map that did not change. The record's key is looked up as it is,
   // then under the other keys the funding maps hold for the same funder, then by the record's exact name. When the visitor
-  // closes the record (its close button or Escape, assets/hq-detail.js) the funder is let go and the map is whole again:
-  // with the rest faded, a map left pale beside no record read as broken. A record that gives way to a museum's, or a
-  // phone's sheet put down to see the map, keeps the funder picked, as before.
+  // closes the record (its close button or Escape, assets/hq-detail.js; on a phone the sheet's cross or a pull down,
+  // assets/phone-maps.js) the funder is let go and the map is whole again: with the rest faded, a map left pale beside no
+  // record read as broken. A record that gives way to a museum's keeps the funder picked, as before.
   function funderOfRecord() {
     const key = typeof window.atlasHqOpenKey === 'function' ? window.atlasHqOpenKey() : null;
     if (!key || !DATA) return null;
@@ -1260,13 +1260,27 @@ ${body}
   function followRecord() {
     if (!on || !DATA) return;
     const f = funderOfRecord();
-    if (!f || f === picked) return;
+    // No funder's record open and no museum either: the picked funder has nothing beside it, so it is let go. This is the
+    // museum opened from a picked funder's name on the map and then closed; the funder's record had given way to the
+    // museum's, and the map stayed pale round the funder's museums with nothing open (seen on a phone, 14 Dec 2026).
+    if (!f) {
+      const open = typeof window.atlasHqOpenKey === 'function' && window.atlasHqOpenKey();
+      if (picked && !open && !g('selectedInstitution')) { hover = null; hoverSpace = null; pick(null); }
+      return;
+    }
+    if (f === picked) return;
     openFor = f;
     pick(f);
   }
   document.addEventListener('atlas:record', ev => {
     if (ev.detail && ev.detail.closed) { if (on && picked) { hover = null; hoverSpace = null; pick(null); } return; }
     setTimeout(followRecord, 0);
+  });
+  // A phone's sheet closed on a museum leaves that museum selected on the map (its pin and name stay), so the check above
+  // does not see it go: the sheet's cross, which a pull down and Escape press too (assets/phone-maps.js), lets the picked
+  // funder go whatever the sheet held.
+  document.addEventListener('click', ev => {
+    if (on && picked && ev.target && ev.target.closest && ev.target.closest('#close-sheet-btn')) { hover = null; hoverSpace = null; pick(null); }
   });
 
   // ---- The records ----

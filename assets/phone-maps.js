@@ -579,8 +579,11 @@
 
       const sizeBtn = $('sheet-size-btn');
       const closeBtn = $('close-sheet-btn');
-      // The sheet's cross is the only one: on a funder's record (assets/hq-detail.js) it closes that record too.
-      closeBtn?.addEventListener('click', () => { if (sheet.classList.contains('is-hq-sheet') && typeof window.atlasHqClose === 'function') window.atlasHqClose(); });
+      // The sheet's cross is the only one: on a funder's record (assets/hq-detail.js) it closes that record too, and says
+      // the visitor closed it, so the influence map lets the funder go: until 14 Dec 2026 the map stayed pale round the
+      // funder's museums with no record open (the card at peek already leaves the map in sight). A pull down and Escape
+      // close the sheet through this button too.
+      closeBtn?.addEventListener('click', () => { if (sheet.classList.contains('is-hq-sheet') && typeof window.atlasHqClose === 'function') window.atlasHqClose(true); });
       const chrome = $('sheet-drag-handle');
       // Two heights on a phone (user, 20 Nov 2026: "interaction between half sheet and then full sheet ... I like to be able to
       // browse on the map"): a short card over the foot of the map, and the full page. A space or a city chosen on the map
