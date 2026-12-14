@@ -298,14 +298,15 @@
   // Each dot is coloured by what kind of funder it is (user, 8 Dec 2026: "color code them"): a public body, a company, a
   // foundation, or a family or private donor ('fund' in the funding maps). The colours keep clear of the link blue the
   // picked funder's museums are named in, and each is a separate hue for the common kinds of colour blindness.
-  // Violet, aqua, rose and apricot since 14 Dec 2026 (user: "change these colors to the other ones, too obvious choice"),
-  // in place of green, orange, amber and purple. The four differ in lightness as well as hue, so they stay apart for
-  // protan, deutan and tritan sight; black text on each pill fill (`dark`) measures 6.6:1 or better.
+  // Since 14 Dec 2026 the eight values are colours of the Displaay type foundry's typefaces page (user: "change these
+  // colors to the other ones, too obvious choice", then "use colors from here https://displaay.net/typefaces"): violet,
+  // red-orange, aqua and pink, in place of green, orange, amber and purple. The four differ in lightness as well as hue,
+  // so they stay apart for protan, deutan and tritan sight; black text on each pill fill (`dark`) measures 5.8:1 or better.
   const KINDS = [
-    { key: 'gov', plural: 'public bodies', label: 'Public body', light: '#4f15ad', dark: '#9b85ec' },
-    { key: 'corp', plural: 'companies', label: 'Company', light: '#2f93ab', dark: '#82e9f5' },
-    { key: 'found', plural: 'foundations', label: 'Foundation', light: '#c8194f', dark: '#f45a82' },
-    { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#c17a23', dark: '#fea845' }
+    { key: 'gov', plural: 'public bodies', label: 'Public body', light: '#8250ff', dark: '#a26bff' },
+    { key: 'corp', plural: 'companies', label: 'Company', light: '#ff351a', dark: '#ff351a' },
+    { key: 'found', plural: 'foundations', label: 'Foundation', light: '#3b9291', dark: '#b8fbff' },
+    { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#a2124c', dark: '#ffa0ff' }
   ];
   const kindOf = f => f.kind === 'gov' || f.kind === 'corp' || f.kind === 'found' ? f.kind : 'family';
   const colourOf = f => { const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
