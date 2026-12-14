@@ -951,23 +951,25 @@
     // own dot for a space is a 3.5px ring 0.8px thick in its grade's colour, drawn before this layer, so the lines and the
     // paper halos of the names covered it (Anchorage, Banff) and an Unverified ring, olive on paper, barely showed (MALBA).
     // Here each is an ink ring 8px across on paper, 1.5px thick: hollow, so it is told from a funder's solid 6px dot.
-    // Since 14 Dec 2026 each is the museum's sign, as the museums map draws a space a filter keeps (user: "this dot still has
-    // weird outline and it have to be a museum sign"): its own pixel glyph in ink on a square tile of its grade's colour
-    // (spaceTile, assets/layers.js), at the size the globe gives a space at this zoom, one step larger under the pointer, so
-    // it lies square over any tile the page drew there. It was an ink ring 8px across on a 20px patch of paper, which showed
-    // as a blank disc on the stippled land.
+    // On 14 Dec 2026 each became the museum's sign (user: "this dot still has weird outline and it have to be a museum sign"),
+    // first as the tile the museums map gives a space a filter keeps: its glyph in black on a square of its grade's colour.
+    // On grey (no grade) and on the darker grades the black glyph could not be seen, so a museum read as a filled box that
+    // looked like nothing on the museums map (user, the same day: "the museum tag need to be always the same, what are these
+    // filled sqwares??"). Each is now the museum's own mark: the glyph in its grade's colour with an edge of the ground, as
+    // on the museums map. The page drew that mark for the space before this layer and keeps its painter for the frame
+    // (atlasRepaintSpaceMark, index.html); it is called again here, over the lines and the names' halos, so the mark is the
+    // same one in every state. A space the page did not draw this frame (one folded into its city's count, or on the
+    // globe's very rim) gets the same mark from the page's painter for a space at rest (atlasPaintSpaceMark).
     ctx.setLineDash([]);
-    // A museum under the picked funder's own dot is marked too, over the dot: a dot left on the page's tile for the museum
-    // read as a stray mark on an icon, and the funder's name beside it still says where its office is.
+    // A museum under the picked funder's own dot is marked too, over the dot: the funder's name beside it still says where
+    // its office is. The space in focus is left to the page, which sets its larger mark over this layer (selMarkOnTop).
     const zoom = (g('currentRadius') || 1) / (g('baseRadius') || 1);
-    const markR = Math.max(4, Math.min(5.5, 3.7 + zoom * 0.15));
-    const SHAPE = { A: 'circle', B: 'square' };
+    const markR = typeof window.atlasMarkR === 'function' ? window.atlasMarkR(zoom) : Math.max(4, Math.min(5.5, 3.7 + zoom * 0.15));
+    const selInst = g('selectedInstitution');
     museumDots.forEach(({ id, x, y, inst }) => {
-      const col = typeof window.atlasSpaceInk === 'function' ? window.atlasSpaceInk(inst, !isDark()) : ink;
-      const R = markR + (hoverSpace === id ? 1 : 0);
-      const api = window.atlasLayersAPI;
-      if (api && typeof api.spaceTile === 'function') api.spaceTile(ctx, { inst, x, y, markR: R }, col);
-      else if (typeof window.atlasPaintPixelMark === 'function') window.atlasPaintPixelMark(ctx, inst.name, SHAPE[inst.tier] || 'triangle', x, y, R, col, paper, 1);
+      if (selInst && selInst.id === id) return;
+      if (typeof window.atlasRepaintSpaceMark === 'function' && window.atlasRepaintSpaceMark(id)) return;
+      if (typeof window.atlasPaintSpaceMark === 'function') window.atlasPaintSpaceMark(ctx, inst, x, y, markR, paper, !isDark());
     });
     ctx.restore();
   };
