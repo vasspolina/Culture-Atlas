@@ -387,7 +387,9 @@
     if (window.atlasPlacePin) { window.atlasPlacePin = null; if (window.atlasDropPinRefresh) window.atlasDropPinRefresh(); }
     if (restore && openFrom && openFrom.isConnected) openFrom.focus();
     openFrom = null;
-    document.dispatchEvent(new CustomEvent('atlas:record'));
+    // `closed` says the visitor closed the record (its close button, Escape): the influence map then lets its funder go
+    // (assets/influence-mode.js). A record that gives way to another, or a phone's sheet put down, says nothing.
+    document.dispatchEvent(new CustomEvent('atlas:record', { detail: { closed: !!restore } }));
   }
   // ---- A city's place sheet ----
   // A tap on a city opens its sheet, as a maps app opens a place's (user, 11 Nov 2026: "when a place or pin drops the info

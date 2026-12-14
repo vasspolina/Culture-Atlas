@@ -130,6 +130,7 @@
     DATA.funders.forEach(f => { delete f._ms; });
     fan = null;
     mergeStudy();
+    followRecord();   // a record opened from a link before the funding maps were in
     if (window.scheduleRender) window.scheduleRender();
   }
   // MoMA's funders from the MoMA Influence Map study join as dots (user, 17 Nov 2026: "show moma funders as dots on
@@ -440,8 +441,11 @@
     insts.forEach(i => {
       if (typeof i.lat !== 'number' || i === sel || (pickedSpaces && pickedSpaces.has(i.id))) return;
       const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front) return;
-      // The same ink whatever is picked or opened (user, 8 Dec 2026: "dots still change on selection, do not change them").
-      const k = inkStep(R.by.get(i.id) || 0, R.max);
+      // From 8 to 14 Dec 2026 the same ink whatever was picked (user, 8 Dec 2026: "dots still change on selection, do not
+      // change them"), and then a click on a funder showed nothing (user, 14 Dec 2026: "if i click on sponsor it need to
+      // show on map what it is sponsoring right now it doesnt do anything", "the rest needs to fade"). So with a funder
+      // picked every space that is not its own is FAINT again; a space opened on its own still changes nothing here.
+      const k = picked ? 0 : inkStep(R.by.get(i.id) || 0, R.max);
       (paths[k] || (paths[k] = [])).push(pt);
     });
     ctx.fillStyle = ink;
@@ -589,6 +593,8 @@
     const ink = text || (isDark() ? '#e6e1d7' : '#000000'), paper = ground || (isDark() ? '#151412' : '#ffffff');
     const dpr = ctx.getTransform ? (ctx.getTransform().a || 1) : 1, W = ctx.canvas.width / dpr, H = ctx.canvas.height / dpr;
     const insts = g('ALL_INSTITUTIONS') || [];
+    let instMap = null;
+    const instById = id => (instMap || (instMap = new Map(insts.map(i => [i.id, i])))).get(id);
     ctx.save();
     if (!LINES) field(ctx, project, r, cx, cy, ink, insts);
     // The picked funder's ties. A space that ended the tie is a dashed line, a running one solid: shape, not colour, says
@@ -618,9 +624,12 @@
     }
     // A funder that is not the one in question (the picked funder, or a funder of the space in focus) was drawn pale, name
     // and dot, unless it was pointed at.
-    // Since 8 Dec 2026 no funder goes pale for a selection, dot or name (user: "dots still change on selection, do not
-    // change them", then "names should not go pale either").
-    const dim = () => false;
+    // From 8 Dec 2026 no funder went pale for a selection, dot or name (user: "dots still change on selection, do not
+    // change them", then "names should not go pale either"). With nothing pale a picked funder's museums could not be told
+    // from the rest of the map, so since 14 Dec 2026 a picked funder sends every other funder pale again, dot and name
+    // (user: "the rest needs to fade"). The dots still keep their places and get no patch or ring; only their ink changes.
+    // A space opened on its own (FOCUS) still sends nothing pale.
+    const dim = f => !LINES && !!picked && picked !== f && f !== hover;
     // Marks first, then names, the funders that reach most spaces first, so their names get the best place.
     const marks = [];
     const M = MEASURES[MEASURE];
@@ -731,10 +740,10 @@
     // (DIM_DOT), the one picked and its museums' funders stay full.
     // The plain ones are filled a colour at a time, on one path of paper rings, so a few hundred dots are a handful of
     // fills a frame; the picked one, the one pointed at and the hollow ones are drawn one by one.
-    // Since 8 Dec 2026 no dot goes pale for a selection (user: "dots still change on selection, do not change them"): a
-    // dot looks the same whatever is picked or opened; only the names of the funders not in question go pale.
-    const pale = [];
-    const plain = marks.filter(m => !m.none && hover !== m.f);
+    // From 8 to 14 Dec 2026 no dot went pale for a selection (user, 8 Dec: "dots still change on selection, do not change
+    // them"); since 14 Dec the dots of the funders that are not the one picked go pale again (see dim, above).
+    const pale = marks.filter(m => dim(m.f) && !m.none);
+    const plain = marks.filter(m => !dim(m.f) && !m.none && hover !== m.f);
     const fillBy = (list, alpha, ring) => {
       if (!list.length) return;
       if (ring) { ctx.beginPath(); list.forEach(m => { ctx.moveTo(m.x + DOT + 1, m.y); ctx.arc(m.x, m.y, DOT + 1, 0, Math.PI * 2); }); ctx.fillStyle = paper; ctx.fill(); }
@@ -746,7 +755,7 @@
     fillBy(pale, DIM_DOT, false);
     fillBy(plain, 1, false);
     const paleSet = new Set(pale.concat(plain));
-    marks.forEach(m => { if (!paleSet.has(m)) dot(m, 1); });
+    marks.forEach(m => { if (!paleSet.has(m)) dot(m, dim(m.f) ? DIM_DOT : 1); });
     ctx.font = FONT; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const hits = (b, list) => list.some(q => b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h);
     // A place that runs off the map's edge counts as taken, so a long label turns inward.
@@ -788,7 +797,15 @@
       const label = figure ? `${f.name}  ${figure}` : f.name, w = ctx.measureText(label).width, gap = gapFor(x, y, s);
       const spots = [[gap, 0], [-gap - w, 0], [-w / 2, gap + 8], [-w / 2, -gap - 8], [gap, 15], [gap, -15], [-gap - w, 15], [-gap - w, -15], [gap, 30], [-gap - w, 30], [gap, -30], [-gap - w, -30]];
       const boxAt = ([dx, dy]) => ({ x: x + dx - 2, y: y + dy - 9, w: w + 4, h: 18 });
-      const spot = spotFor(spots, boxAt), b = boxAt(spot);
+      // Its museums' signs are drawn last, over the names (below), so the name keeps clear of them where it can: Tata's
+      // name lay under the mark of a museum beside its office in Mumbai and read as a bare "5".
+      const rings = [];
+      pickedMap().forEach((q, id) => {
+        const i = instById(id); if (!i || typeof i.lat !== 'number') return;
+        const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front || Math.hypot(pt.x - x, pt.y - y) < DOT + 6) return;
+        rings.push({ x: pt.x - 9, y: pt.y - 9, w: 18, h: 18 });
+      });
+      const spot = spots.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), rings)) || spotFor(spots, boxAt), b = boxAt(spot);
       names.push(b);
       pickedDone = { label, lx: x + spot[0], ly: y + spot[1], b };
     }
@@ -1219,6 +1236,38 @@ ${body}
 </div>`);
   }
   let openFor = null;   // the funder whose record the ledger was asked for, so the ledger finds it even under another spelling
+  // A funder's record opened some other way than a click on its dot (the search, a link to it, its name in a museum's
+  // record or in the chat) is picked on the map as well, so its museums come up and the rest fades (user, 14 Dec 2026: "if
+  // i click on sponsor it need to show on map what it is sponsoring right now it doesnt do anything"). Until then only
+  // openFunder picked, so those records opened beside a map that did not change. The record's key is looked up as it is,
+  // then under the other keys the funding maps hold for the same funder, then by the record's exact name. When the visitor
+  // closes the record (its close button or Escape, assets/hq-detail.js) the funder is let go and the map is whole again:
+  // with the rest faded, a map left pale beside no record read as broken. A record that gives way to a museum's, or a
+  // phone's sheet put down to see the map, keeps the funder picked, as before.
+  function funderOfRecord() {
+    const key = typeof window.atlasHqOpenKey === 'function' ? window.atlasHqOpenKey() : null;
+    if (!key || !DATA) return null;
+    if (BY_FUNDER.has(key)) return BY_FUNDER.get(key);
+    const hq = window.atlasHq;
+    for (const fn of hq ? [hq.moneyFunders, hq.publicFunders] : []) {
+      const m = typeof fn === 'function' ? fn().find(q => q.key === key || (q.keys || []).includes(key)) : null;
+      const k = m && [m.key].concat(m.keys || []).find(x => BY_FUNDER.has(x));
+      if (k) return BY_FUNDER.get(k);
+    }
+    const ttl = document.getElementById('hqPanelTitle'), name = ttl ? norm(ttl.textContent) : '';
+    return (name && DATA.funders.find(f => norm(f.name) === name)) || null;
+  }
+  function followRecord() {
+    if (!on || !DATA) return;
+    const f = funderOfRecord();
+    if (!f || f === picked) return;
+    openFor = f;
+    pick(f);
+  }
+  document.addEventListener('atlas:record', ev => {
+    if (ev.detail && ev.detail.closed) { if (on && picked) { hover = null; hoverSpace = null; pick(null); } return; }
+    setTimeout(followRecord, 0);
+  });
 
   // ---- The records ----
   // Each line was checked against its source pages (user, 17 Nov 2026: "check the entries against their source pages"); the
