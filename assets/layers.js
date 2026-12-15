@@ -932,7 +932,10 @@
       if (!HQ) loadHq();
       if (!LOGOS) loadLogos();
       MONEY_MODE = null;
-      const rec = moneyRec(sel);
+      // A funder's record in front of the selected space's (assets/influence-mode.js, funderInFront): the Influence map
+      // shows that funder and its museums, so this space's own funders map is not set over it.
+      const funderUp = !STREET && typeof window.atlasInfluenceFunderInFront === 'function' && window.atlasInfluenceFunderInFront();
+      const rec = funderUp ? null : moneyRec(sel);
       if (rec) {
         // The selected space, even with no dot of its own (folded into a cluster).
         let d = dots.find(q => sameInst(q.inst, sel));
