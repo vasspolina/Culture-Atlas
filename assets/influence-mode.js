@@ -198,7 +198,9 @@
   // were hidden only once the 2.6 MB ledger was in, so the atlas opened on the museums' map, which went when the funders
   // came (user, 7 Dec 2026: "map on load shows museum map and is flickering"). If the ledger fails to load (`loading` is
   // cleared), the map shows the spaces again.
-  window.atlasModeKeep = () => (on && (DATA || loading) ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || i === g('selectedInstitution')))) : null);
+  // While a funder's record is in front of that space's in the Details tab (funderInFront, below), the space stays only if
+  // it is one of the funder's: the map shows what the tab shows.
+  window.atlasModeKeep = () => (on && (DATA || loading) ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || (i === g('selectedInstitution') && !funderInFront())))) : null);
   function pick(f) {
     LENS = 'reach'; lensIds = null;
     picked = f; pickedSpaces = f ? spacesOf(f) : null;
@@ -1002,7 +1004,7 @@
       if (sp) { if (typeof window.selectInstitution === 'function') window.selectInstitution(sp, false); return true; }
       const f = hitAt(mx, my); if (!f) return false;
       if (picked === f) { pick(null); if (typeof window.atlasHqClose === 'function') window.atlasHqClose(); return true; }
-      openFunder(f.key);
+      openFunder(f.key, true);
       return true;
     }
   };
@@ -1135,7 +1137,7 @@
     const s = ev.target.closest && ev.target.closest('[data-influence-space]');
     if (s) { ev.preventDefault(); if (typeof window.selectInstitution === 'function') window.selectInstitution(s.getAttribute('data-influence-space'), false); }
   });
-  function openFunder(key) {
+  function openFunder(key, onMap) {
     const f = BY_FUNDER.get(key); if (!f) return;
     const go = () => {
       const hq = window.atlasHq;
@@ -1150,7 +1152,9 @@
       // Its own office layer stays off: the mode draws the funders itself (assets/hq-detail.js reads noLayer).
       if (typeof window.atlasHqOpen === 'function') window.atlasHqOpen(Object.assign({}, e, { noLayer: true }));
       openFor = f;
+      frontKey = hqKey();
       pick(f);
+      if (!onMap) frame(f);
       decorate();
       if (on) sayFunderSpaces(f);
     };
@@ -1263,6 +1267,39 @@ ${body}
     const ttl = document.getElementById('hqPanelTitle'), name = ttl ? norm(ttl.textContent) : '';
     return (name && DATA.funders.find(f => norm(f.name) === name)) || null;
   }
+  // THE MAP SHOWS WHAT THE DETAILS TAB SHOWS (user, 15 Dec 2026, of Stonehage Fleming's record open beside a map of
+  // Chisenhale Gallery and its funders: "looks like a map is not showing whats in details"). A museum stays selected under a
+  // funder's record, so that closing the record gives the museum's back. While it did, the museum's own funders map
+  // (assets/layers.js, the money map: the museum and its funders' names on a clean map) was set over the whole canvas,
+  // picked funder and all, and the map was still close in on the museum. So, while the picked funder's record is the one
+  // in front (frontKey is that record's key), the museum's funders map steps aside (layers.js asks
+  // atlasInfluenceFunderInFront), the museum leaves the map unless the funder funds it (atlasModeKeep), and the map turns
+  // to the funder (frame). Closing the record brings the museum's map back.
+  let frontKey = null;
+  const hqKey = () => (typeof window.atlasHqOpenKey === 'function' && window.atlasHqOpenKey()) || null;
+  function funderInFront() { return !!(on && picked && frontKey && hqKey() === frontKey); }
+  window.atlasInfluenceFunderInFront = funderInFront;
+  // The map turns to a funder picked from its record: its office and its museums, in the world view. Nothing moves when
+  // they are all in view already, or for a click on the funder's dot, which leaves the map where the visitor put it.
+  function frame(f) {
+    if (!on || typeof window.flyTo !== 'function' || !window.getView || !window.getBaseRadius) return;
+    const byId = new Map((g('ALL_INSTITUTIONS') || []).map(i => [i.id, i])), pts = f.hq ? [f.hq] : [];
+    spacesOf(f).forEach(id => { const i = byId.get(id); if (i && typeof i.lat === 'number') pts.push(i); });
+    if (!pts.length) return;
+    const rad = Math.PI / 180, vec = p => { const a = p.lat * rad, b = p.lon * rad; return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)]; };
+    const view = window.getView(), base = window.getBaseRadius(), c = vec(view);
+    const host = document.getElementById('globeViewport'), box = host ? host.getBoundingClientRect() : null;
+    const half = box && box.width ? Math.min(box.width, box.height) * 0.45 : base;
+    const r = Math.max(view.r || base, view.target || 0);
+    // In view: on the near side, clear of the globe's rim and inside the map's frame.
+    const seen = p => { const v = vec(p), d = v[0] * c[0] + v[1] * c[1] + v[2] * c[2]; return d > 0.2 && r * Math.sqrt(Math.max(0, 1 - d * d)) < half; };
+    if (pts.every(seen)) return;
+    // The middle of the office and the museums; a funder whose museums ring the globe has none, so its office is the middle.
+    const m = pts.map(vec).reduce((a, v) => [a[0] + v[0], a[1] + v[1], a[2] + v[2]], [0, 0, 0]), len = Math.hypot(m[0], m[1], m[2]);
+    const mid = len > 0.2 * pts.length ? { lat: Math.asin(m[2] / len) / rad, lon: Math.atan2(m[1], m[0]) / rad } : pts[0];
+    if (typeof window.setTargetRadius === 'function') window.setTargetRadius(base);
+    window.flyTo(mid.lon, mid.lat, base);
+  }
   function followRecord() {
     if (!on || !DATA) return;
     const f = funderOfRecord();
@@ -1274,9 +1311,11 @@ ${body}
       if (picked && !open && !g('selectedInstitution')) { hover = null; hoverSpace = null; pick(null); }
       return;
     }
-    if (f === picked) return;
+    frontKey = hqKey();
+    if (f === picked) { if (window.scheduleRender) window.scheduleRender(); return; }
     openFor = f;
     pick(f);
+    frame(f);
   }
   document.addEventListener('atlas:record', ev => {
     if (ev.detail && ev.detail.closed) { if (on && picked) { hover = null; hoverSpace = null; pick(null); } return; }
