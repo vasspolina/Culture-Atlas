@@ -8856,8 +8856,17 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
     window.xrayWhenSettled = xrayWhenSettled;
 
+    // THE OPEN SPACE'S MARK GIVES WAY TO ITS BUILDING (user, 16 Dec 2026, of the Guggenheim's mark standing in the middle of its
+    // drawn building: "no need of museum dot (symbol at thi point"). While the building view has an outline for the open
+    // space, the drawn building is the mark, and the space's symbol is hidden (assets/atlas.css, .xray-has-building); its
+    // name stays. With no outline found the symbol stays, as the only thing on the place.
+    function xrayMarkSync() {
+      const el = document.getElementById('cityMapContainer');
+      if (el) el.classList.toggle('xray-has-building', !!(XRAY.inst && XRAY.building));
+    }
     function xrayClearDrawing() {
       XRAY.building = null;
+      xrayMarkSync();
       try { const wire = xrayWire(); if (wire) wire.setSegments([]); } catch (e) { /* style not ready */ }
     }
 
@@ -8869,6 +8878,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (!xrayLayersReady()) { XRAY.waiting = true; xrayClearDrawing(); xraySyncModeBar(true); xrayWhenSettled(inst); renderBuildingInsidePanel(inst); return; }
       XRAY.waiting = false;
       XRAY.building = xrayFindBuilding(inst.lon, inst.lat, !!atlasSiteOf(inst));
+      xrayMarkSync();
       xraySyncModeBar(true);
       xrayDraw(inst);
       renderBuildingInsidePanel(inst);

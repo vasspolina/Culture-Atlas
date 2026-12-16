@@ -3876,3 +3876,5 @@ body.gossip-mode-active #cityMapContainer{--wc-ground:#ffeff1;--wc-ink:#000;--wc
   #workspacePanelsWrapper>#desktopDossierColumn{display:none!important}
   #workspacePanelsWrapper>#curatorIntelligenceColumn{display:flex!important}
 }
+/* The open space's symbol gives way to its drawn building (index.html, xrayMarkSync): the building is the mark, the name stays. */
+:is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer.xray-has-building .custom-inst-pin.popup-active :is(.inst-pin-dot,.pin-pulse-aura){visibility:hidden!important}
