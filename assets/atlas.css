@@ -3860,3 +3860,11 @@ body.gossip-mode-active #cityMapContainer{--wc-ground:#ffeff1;--wc-ink:#000;--wc
   :is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer.street-poster .custom-inst-pin.pin-crowded .inst-pin-dot{width:9px!important;height:9px!important;clip-path:none!important;border-radius:50%!important}
   :is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer .custom-inst-pin.pin-crowded:not(.popup-active):not(:hover) .inst-pin-label{opacity:0;pointer-events:none}
 }
+
+/* A mouse drags the phone sheets too (16 Dec 2026; assets/phone-maps.js, mouseDrag): nothing is selected while a sheet
+   follows the mouse, and the bars that move a sheet show the hand. */
+:root.gm-mouse-drag,:root.gm-mouse-drag *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}
+@media (max-width:767px) and (hover:hover) and (pointer:fine){
+  #sheet-drag-handle,#gmFeed .ts-bar,#chatSheetHead,#phoneChatHead{cursor:grab}
+  :is(#sheet-drag-handle,#gmFeed .ts-bar,#chatSheetHead,#phoneChatHead) :is(button,a){cursor:pointer}
+}

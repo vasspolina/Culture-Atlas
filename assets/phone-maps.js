@@ -62,12 +62,54 @@
     return stops.reduce((best, s) => (Math.abs(s.h - h) < Math.abs(best.h - h) ? s : best), low).d;
   }
 
+  // ---- A mouse drags a sheet too (16 Dec 2026) ----
+  // A desktop window under 768px gets the phone layout and has no finger. The sheets listened for touches only, so a mouse
+  // could not move them (user: "bottom sheet cant drag on desctop"). The sheet's own start, move and end run from a mouse
+  // or a pen as well: on.start(x, y, t, target) returns false to refuse, on.move(x, y, t, target, true) returns true once
+  // the sheet is following, on.end(t) lands it. While it follows, nothing is selected and no link or picture is dragged
+  // out of the page; the click a mouse sends when it lets go is swallowed, so a drag is never read as a press.
+  function mouseDrag(el, on) {
+    let down = null, dragged = false;
+    const move = (e) => {
+      if (!down || e.pointerId !== down.id) return;
+      if (!on.move(e.clientX, e.clientY, e.timeStamp, down.target, true)) return;
+      if (!dragged) {
+        dragged = true;
+        root.classList.add('gm-mouse-drag');
+        const sel = window.getSelection && window.getSelection();
+        if (sel && sel.removeAllRanges) sel.removeAllRanges();
+      }
+      e.preventDefault();
+    };
+    const up = (e) => {
+      if (!down || e.pointerId !== down.id) return;
+      down = null;
+      ['pointermove', 'pointerup', 'pointercancel'].forEach((t) => window.removeEventListener(t, t === 'pointermove' ? move : up));
+      on.end(e.timeStamp);
+      if (!dragged) return;
+      root.classList.remove('gm-mouse-drag');
+      const eat = (c) => { c.stopPropagation(); c.preventDefault(); };
+      window.addEventListener('click', eat, true);
+      setTimeout(() => window.removeEventListener('click', eat, true), 0);
+    };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || e.button !== 0 || down || !PHONE()) return;
+      if (on.start(e.clientX, e.clientY, e.timeStamp, e.target, true) === false) return;
+      down = { id: e.pointerId, target: e.target }; dragged = false;
+      ['pointermove', 'pointerup', 'pointercancel'].forEach((t) => window.addEventListener(t, t === 'pointermove' ? move : up));
+    });
+    el.addEventListener('dragstart', (e) => { if (down) e.preventDefault(); });
+  }
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
   }
 
   ready(function () {
+    // The chat's top bar is pulled down with a mouse as it is with a finger (index.html, attachPullToClose).
+    (window.atlasChatPulls || []).forEach((p) => mouseDrag(p.head, p));
+
     const body = document.body;
     const sheet = $('dossier-bottom-sheet');
     const chatDrawer = $('curator-chat-drawer');
@@ -722,21 +764,28 @@
       // A sideways move is left to the rows that scroll sideways (the actions, the tabs).
       let x0 = 0, y0 = null, h0 = 0, dragging = false;
       const speed = dragSpeed();
-      sheet.addEventListener('touchstart', (e) => {
+      // A finger and a mouse share the three steps below (mouseDrag, at the top of this file).
+      const dragStart = (x, y, t, target) => {
         // Opened from the chat, the record is a page of its own at full height: it only scrolls, it is never dragged.
-        if (!PHONE() || e.touches.length !== 1 || viaChat) { y0 = null; return; }
-        if (e.target.closest('input, textarea, select, [contenteditable="true"]')) { y0 = null; return; }
-        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; h0 = sheet.offsetHeight; dragging = false; speed.start(y0, e.timeStamp);
+        if (!PHONE() || viaChat) { y0 = null; return false; }
+        if (target.closest('input, textarea, select, [contenteditable="true"]')) { y0 = null; return false; }
+        x0 = x; y0 = y; h0 = sheet.offsetHeight; dragging = false; speed.start(y0, t);
+        return true;
+      };
+      sheet.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { y0 = null; return; }
+        dragStart(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target);
       }, { passive: true });
-      const onSheetMove = (e) => {
-        if (y0 === null) return;
-        const y = e.touches[0].clientY, d = y - y0;
+      // True once the sheet is following the finger or the mouse.
+      const dragMove = (x, y, t, target) => {
+        if (y0 === null) return false;
+        const d = y - y0;
         if (!dragging) {
-          if (Math.abs(d) < 6) { if (Math.abs(e.touches[0].clientX - x0) >= 6) y0 = null; return; }
-          if (Math.abs(e.touches[0].clientX - x0) > Math.abs(d)) { y0 = null; return; }
-          const inChrome = chrome && chrome.contains(e.target);
+          if (Math.abs(d) < 6) { if (Math.abs(x - x0) >= 6) y0 = null; return false; }
+          if (Math.abs(x - x0) > Math.abs(d)) { y0 = null; return false; }
+          const inChrome = chrome && chrome.contains(target);
           // At full, the record scrolls; only a pull from the top bar moves the sheet (the listener is only there, below).
-          if (detent === 'full' && !inChrome) { y0 = null; return; }
+          if (detent === 'full' && !inChrome) { y0 = null; return false; }
           dragging = true;
           sheet.classList.add('gm-still');
           // The full page is pinned to the whole screen by its own rules, whatever --gm-h says: the pull down followed the
@@ -744,9 +793,12 @@
           // comes off for the length of the pull, and the sheet under it moves; landing at full puts it back.
           if (detent === 'full') pageLook(false);
         }
-        if (e.cancelable) e.preventDefault();
-        speed.move(y, e.timeStamp);
+        speed.move(y, t);
         sheet.style.setProperty('--gm-h', Math.max(64, Math.min(room(), h0 - d)) + 'px');
+        return true;
+      };
+      const onSheetMove = (e) => {
+        if (dragMove(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target) && e.cancelable) e.preventDefault();
       };
       // The listener can stop a scroll, so the browser asks the page before it scrolls the record at all, and waits for the
       // answer while the page is busy: on an iPhone the scroll then stuck. The record opened from the chat is never
@@ -764,19 +816,35 @@
       }
       moveReady = true;
       placeMove();
-      const end = (e) => {
+      const dragEnd = (t) => {
         if (y0 === null) return;
         y0 = null;
         if (!dragging) return;
         dragging = false;
         sheet.classList.remove('gm-still');
-        const to = sheetLanding(sheetStops(DETENTS, heightOf), sheet.offsetHeight, speed.end(e.timeStamp), detent);
+        const to = sheetLanding(sheetStops(DETENTS, heightOf), sheet.offsetHeight, speed.end(t), detent);
         askedFull = false;
         if (to === null) { closeBtn?.click(); return; }
         setDetent(to);
       };
+      const end = (e) => dragEnd(e.timeStamp);
       sheet.addEventListener('touchend', end, { passive: true });
       sheet.addEventListener('touchcancel', end, { passive: true });
+      mouseDrag(sheet, { start: dragStart, move: dragMove, end: dragEnd });
+
+      // The wheel (16 Dec 2026). Below full the sheet moves and does not scroll, so a mouse wheel or a trackpad over the
+      // card did nothing, and with no finger to pull it up the rest of the record could not be reached (user: "the scroll
+      // through content still getting stuck"). A scroll down over the card opens the full page, which then scrolls.
+      // The listener is passive: it never holds up a scroll.
+      let wheelSum = 0, wheelAt = 0;
+      sheet.addEventListener('wheel', (e) => {
+        if (!PHONE() || viaChat || detent === 'full' || dragging || sheet.classList.contains('hidden')) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.timeStamp - wheelAt > 300) wheelSum = 0;
+        wheelAt = e.timeStamp;
+        wheelSum += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        if (wheelSum > 24) { wheelSum = 0; askedFull = false; setDetent('full'); }
+      }, { passive: true });
 
       // ---- Details from the chat, as the Claude app opens an artifact (user, 6 Nov 2026: "function more like Claude with
       // details toggle and back button"; 9 Nov 2026: "chat details into tab") ----
@@ -2142,37 +2210,59 @@
       // As on the record sheet, a drag may start on a headline, a space's name or Share as well (12 Nov 2026); a tap stays a tap.
       let x0 = 0, y0 = null, h0 = 0, dragging = false;
       const speed = dragSpeed();
+      // A finger and a mouse share the three steps below (mouseDrag, at the top of this file).
+      const dragStart = (x, y, t, target) => {
+        if (!PHONE()) { y0 = null; return false; }
+        if (target.closest('input, textarea, select, [contenteditable="true"]')) { y0 = null; return false; }
+        x0 = x; y0 = y; h0 = feed.offsetHeight; dragging = false; speed.start(y0, t);
+        return true;
+      };
       feed.addEventListener('touchstart', (e) => {
-        if (!PHONE() || e.touches.length !== 1) { y0 = null; return; }
-        if (e.target.closest('input, textarea, select, [contenteditable="true"]')) { y0 = null; return; }
-        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; h0 = feed.offsetHeight; dragging = false; speed.start(y0, e.timeStamp);
+        if (e.touches.length !== 1) { y0 = null; return; }
+        dragStart(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target);
       }, { passive: true });
-      feed.addEventListener('touchmove', (e) => {
-        if (y0 === null) return;
-        const y = e.touches[0].clientY, d = y - y0;
+      // True once the sheet is following. At full a mouse moves it from its top bar only: on the reports it selects words.
+      const dragMove = (x, y, t, target, mouse) => {
+        if (y0 === null) return false;
+        const d = y - y0;
         if (!dragging) {
-          if (Math.abs(d) < 6) { if (Math.abs(e.touches[0].clientX - x0) >= 6) y0 = null; return; }
-          if (Math.abs(e.touches[0].clientX - x0) > Math.abs(d)) { y0 = null; return; }
-          if (detent === 'full' && !e.target.closest('.ts-grab') && (d < 0 || feed.scrollTop > 0)) { y0 = null; return; }
+          if (Math.abs(d) < 6) { if (Math.abs(x - x0) >= 6) y0 = null; return false; }
+          if (Math.abs(x - x0) > Math.abs(d)) { y0 = null; return false; }
+          if (detent === 'full' && !target.closest(mouse ? '.ts-bar' : '.ts-grab') && (mouse || d < 0 || feed.scrollTop > 0)) { y0 = null; return false; }
           dragging = true;
           feed.classList.add('gm-still');
         }
-        if (e.cancelable) e.preventDefault();
-        speed.move(y, e.timeStamp);
+        speed.move(y, t);
         feed.style.setProperty('--ts-h', Math.max(64, Math.min(room(), h0 - d)) + 'px');
+        return true;
+      };
+      feed.addEventListener('touchmove', (e) => {
+        if (dragMove(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target, false) && e.cancelable) e.preventDefault();
       }, { passive: false });
-      const dragEnd = (e) => {
+      const dragEnd = (t) => {
         if (y0 === null) return;
         y0 = null;
         if (!dragging) return;
         dragging = false;
         feed.classList.remove('gm-still');
-        const to = sheetLanding(sheetStops(DETENTS, heightOf), feed.offsetHeight, speed.end(e.timeStamp), detent);
+        const to = sheetLanding(sheetStops(DETENTS, heightOf), feed.offsetHeight, speed.end(t), detent);
         if (to === null) { close(false); return; }
         setDetent(to);
       };
-      feed.addEventListener('touchend', dragEnd, { passive: true });
-      feed.addEventListener('touchcancel', dragEnd, { passive: true });
+      const touchEnd = (e) => dragEnd(e.timeStamp);
+      feed.addEventListener('touchend', touchEnd, { passive: true });
+      feed.addEventListener('touchcancel', touchEnd, { passive: true });
+      mouseDrag(feed, { start: dragStart, move: dragMove, end: dragEnd });
+      // The wheel: below full the reports do not scroll, so a scroll down over them opens the next height (16 Dec 2026).
+      let wheelSum = 0, wheelAt = 0;
+      feed.addEventListener('wheel', (e) => {
+        if (!PHONE() || feed.hidden || detent === 'full' || dragging) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.timeStamp - wheelAt > 300) wheelSum = 0;
+        wheelAt = e.timeStamp;
+        wheelSum += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        if (wheelSum > 24) { wheelSum = 0; setDetent('full'); }
+      }, { passive: true });
 
       // Gossip mode and a known location change what is shown.
       const gb = $('mobileGossipBtn');
