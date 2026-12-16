@@ -7393,7 +7393,7 @@ return maplibregl$1;
         if (!mapEl || !cityVectorMap) return;
         mapEl.classList.add('map-zoomed-in');
         mapEl.classList.remove('map-zoomed-out');
-        if (cityVectorMap.getZoom() < 15.2 && typeof hideBuildingXray === 'function') hideBuildingXray();
+        if (cityVectorMap.getZoom() < 15.2 && typeof hideBuildingXray === 'function') hideBuildingXray(true);
       }
       // Where each space's name tag goes: above its mark, else below, right or left, else hidden until hovered. Tags may not cover
       // one another or another space's mark.
@@ -7758,7 +7758,8 @@ return maplibregl$1;
         } catch (e) { /* a layer this map does not have */ }
       });
       // The building view is lines in the same colour as the rest of the map's lines.
-      ['xray-wire', STREET_LINE_ID].forEach(id => { try { const l = cityScreenLayer(id); if (l) l.setColor(line); } catch (e) { /* that layer is not on the map */ } });
+      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', ground); } catch (e) { /* not on this map */ }
+      ['xray-wire', 'xray-shell', STREET_LINE_ID].forEach(id => { try { const l = cityScreenLayer(id); if (l) l.setColor(line); } catch (e) { /* that layer is not on the map */ } });
       if (typeof streetSiteColours === 'function') streetSiteColours();
       if (typeof streetDropPinPaint === 'function') streetDropPinPaint();
     }
@@ -8360,6 +8361,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         openCityStreetView(inst.city, inst.lat, inst.lon);
       }
       XRAY.mode = 'xray';
+      XRAY.fit = inst;   // once its building is known the camera is set to take the whole of it in (xrayFit)
       if (xrayMapIsMock()) { showBuildingXray(inst); return; }
       if (cityVectorMap && typeof cityVectorMap.flyTo === 'function') {
         cityVectorMap.flyTo({ center: [inst.lon, inst.lat], zoom: 17.2, pitch: 55, bearing: 0, duration: 900, essential: true, offset: xrayFlyOffset() });
@@ -8845,6 +8847,20 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
 
     function xrayLayersReady() {
       if (!cityVectorMap || typeof cityVectorMap.getLayer !== 'function' || typeof cityVectorMap.isStyleLoaded !== 'function' || !cityVectorMap.isStyleLoaded()) return false;
+      // The open building's volume, then its edges (tested against the volume, so a wall hides the edges behind it), then the
+      // contents (xray-wire: seen through, as before).
+      if (typeof cityVectorMap.addSource === 'function' && !cityVectorMap.getLayer('xray-volume')) {
+        try {
+          if (!cityVectorMap.getSource('xray-volume')) cityVectorMap.addSource('xray-volume', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          cityVectorMap.addLayer({ id: 'xray-volume', type: 'fill-extrusion', source: 'xray-volume', paint: { 'fill-extrusion-color': '#ffffff', 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } });
+          // No shading: the building is paper with its edges drawn, like the rest of the sheet. (The roofs are level slices,
+          // and under the style's own light every slice's edge showed as a stripe.) This is the only volume the map draws,
+          // so the light is its alone.
+          if (typeof cityVectorMap.setLight === 'function') cityVectorMap.setLight({ anchor: 'viewport', intensity: 0 });
+          const shell = screenLineLayer('xray-shell'); shell.depth = true;
+          cityVectorMap.addLayer(shell);
+        } catch (e) { /* a map that cannot take them: the building stays lines seen through */ }
+      }
       if (!cityVectorMap.getLayer('xray-wire')) cityVectorMap.addLayer(xrayWireLayer());
       applyCityMapGossip(); // after the lines exist, so they take the theme's line colour from the start
       return true;
@@ -8868,6 +8884,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       XRAY.building = null;
       xrayMarkSync();
       try { const wire = xrayWire(); if (wire) wire.setSegments([]); } catch (e) { /* style not ready */ }
+      xrayShellSet([], []);
     }
 
     function showBuildingXray(inst) {
@@ -8877,31 +8894,215 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (xrayMapIsMock()) { XRAY.waiting = false; XRAY.building = null; xraySyncModeBar(true); renderBuildingInsidePanel(inst); return; }
       if (!xrayLayersReady()) { XRAY.waiting = true; xrayClearDrawing(); xraySyncModeBar(true); xrayWhenSettled(inst); renderBuildingInsidePanel(inst); return; }
       XRAY.waiting = false;
-      XRAY.building = xrayFindBuilding(inst.lon, inst.lat, !!atlasSiteOf(inst));
+      // The building as OpenStreetMap maps it in three dimensions, where the atlas holds that (assets/buildings/); the tiles'
+      // footprint and height otherwise, and until the file has come.
+      const mapped = xrayModelOf(inst);
+      XRAY.building = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, !!atlasSiteOf(inst));
+      if (mapped === undefined) xrayModelLoad(inst).then(m => { if (m && XRAY.inst === inst && isCityStreetViewActive) showBuildingXray(inst); });
       xrayMarkSync();
       xraySyncModeBar(true);
+      if (XRAY.fit === inst && XRAY.building) { XRAY.fit = null; xrayFit(XRAY.building); }
       xrayDraw(inst);
       renderBuildingInsidePanel(inst);
       fetchWikidataFacts(inst).then(() => { if (XRAY.inst === inst) { xrayDraw(inst); renderBuildingInsidePanel(inst); } });
     }
     window.showBuildingXray = showBuildingXray;
 
+    // THE BUILDING AS IT IS MAPPED (user, 16 Dec 2026: "lets drow 3 d view of the museum a bit more presise", then, asked how,
+    // "All museums, better data"). Until then the building view drew only the contents: since the street map became the
+    // printed sheet its hairlines leave buildings out, and the shell, which was left to them, was drawn by no one.
+    // Now the open building stands as a volume in the ground's colour with its edges on it, hidden where a wall is in front
+    // (xray-volume, xray-shell), part by part at each part's own heights. Where OpenStreetMap maps the building in three
+    // dimensions the atlas holds that (tools/building_models.py -> assets/buildings/<record id>.json): the parts as mapped,
+    // not snapped to the tile grid, and each part's roof (gabled, hipped, pyramidal, skillion, dome, round, mansard): its
+    // ridge and slopes as lines, over a volume cut in level slices. Every other building is the tiles' footprint and height.
+    let xrayModelIds = null, xrayModelIdsAsked = null;
+    const xrayModels = {};
+    // undefined: not known yet (ask xrayModelLoad); null: the atlas holds none; otherwise the model.
+    function xrayModelOf(inst) {
+      if (!inst || !inst.id) return null;
+      if (xrayModels[inst.id] !== undefined) return xrayModels[inst.id];
+      if (xrayModelIds && !xrayModelIds.has(inst.id)) return null;
+      return undefined;
+    }
+    function xrayModelLoad(inst) {
+      if (!inst || !inst.id || typeof fetch !== 'function') return Promise.resolve(null);
+      if (!xrayModelIdsAsked) xrayModelIdsAsked = fetch('assets/buildings/index.json?v=' + ATLAS_RELEASE.replace(/\D+/g, '')).then(r => (r.ok ? r.json() : [])).catch(() => []).then(ids => { xrayModelIds = new Set(Array.isArray(ids) ? ids : []); });
+      return xrayModelIdsAsked.then(() => {
+        if (xrayModels[inst.id] !== undefined) return xrayModels[inst.id];
+        if (!xrayModelIds.has(inst.id)) return null;
+        return fetch('assets/buildings/' + encodeURIComponent(inst.id) + '.json?v=' + ATLAS_RELEASE.replace(/\D+/g, ''))
+          .then(r => (r.ok ? r.json() : null)).catch(() => null)
+          .then(m => (xrayModels[inst.id] = m && Array.isArray(m.o) && Array.isArray(m.p) && m.p.length ? m : null));
+      });
+    }
+    function xrayFromModel(m) {
+      const parts = m.p.map(q => ({ geometry: { type: 'Polygon', coordinates: q[0] }, base: q[1], height: q[2], roof: q[3] || 0, shape: q[4] || '', dir: q[5], across: !!q[6] }));
+      return { geometry: { type: 'Polygon', coordinates: m.o }, height: Math.max(...parts.map(q => q.height)), base: 0, hasHeight: true, mapped: true, parts };
+    }
+    // A part's roof as lines, and as volumes in level slices. The ring is the part's outer ring; eave and top are metres above
+    // the ground. Worked in metres about the ring's middle, along the box that fits the ring tightest: the ridge runs along
+    // its long side (across it where the part says so, and square to roof:direction where that is mapped).
+    function xrayRoof(ring0, eave, top, q, segs, volumes) {
+      const closed = ring0.length > 1 && ring0[0][0] === ring0[ring0.length - 1][0] && ring0[0][1] === ring0[ring0.length - 1][1];
+      const ring = closed ? ring0.slice(0, -1) : ring0, n = ring.length;
+      if (n < 3 || !(top > eave)) return false;
+      const c = ring.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]), kx = 111320 * Math.cos(c[1] * Math.PI / 180), ky = 111320;
+      const pts = ring.map(p => [(p[0] - c[0]) * kx, (p[1] - c[1]) * ky]);
+      const back = (x, y, z) => [c[0] + x / kx, c[1] + y / ky, z];
+      let box = null;
+      for (let i = 0; i < n; i++) {
+        const a = pts[i], b = pts[(i + 1) % n], len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 0.05) continue;
+        const u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], v = [-u[1], u[0]];
+        let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+        pts.forEach(p => { const s = p[0] * u[0] + p[1] * u[1], t = p[0] * v[0] + p[1] * v[1]; a0 = Math.min(a0, s); a1 = Math.max(a1, s); b0 = Math.min(b0, t); b1 = Math.max(b1, t); });
+        const area = (a1 - a0) * (b1 - b0);
+        if (!box || area < box.area) box = { area, u, v, a0, a1, b0, b1 };
+      }
+      if (!box) return false;
+      const turn = () => { box = { u: box.v, v: [-box.u[0], -box.u[1]], a0: box.b0, a1: box.b1, b0: -box.a1, b1: -box.a0 }; };
+      if (box.a1 - box.a0 < box.b1 - box.b0) turn();
+      const down = typeof q.dir === 'number' ? [Math.sin(q.dir * Math.PI / 180), Math.cos(q.dir * Math.PI / 180)] : null;
+      const ridged = q.shape === 'gabled' || q.shape === 'hipped' || q.shape === 'half-hipped' || q.shape === 'gambrel' || q.shape === 'saltbox' || q.shape === 'round';
+      if (ridged && down ? Math.abs(down[0] * box.u[0] + down[1] * box.u[1]) > Math.abs(down[0] * box.v[0] + down[1] * box.v[1]) : q.across) turn();
+      const { u, v, a0, a1, b0, b1 } = box, bm = (b0 + b1) / 2, am = (a0 + a1) / 2;
+      const at = (s, t, z) => back(s * u[0] + t * v[0], s * u[1] + t * v[1], z);
+      const along = p => p[0] * u[0] + p[1] * u[1];
+      const foot = (p, z) => back(p[0], p[1], z);
+      // The roof as a volume: the map can only stand a shape straight up, so the roof is cut into level slices, each the part
+      // of the outline that the roof still covers at the slice's top (inside the true slope, so the roof's lines stay clear
+      // of it). `cover(c)` is that outline at c of the roof's height: the outline cut by straight limits, or drawn in.
+      const cut = (poly, nx, ny, lim) => {
+        const out = [];
+        for (let i = 0; i < poly.length; i++) {
+          const a = poly[i], b = poly[(i + 1) % poly.length], da = a[0] * nx + a[1] * ny - lim, db = b[0] * nx + b[1] * ny - lim;
+          if (da <= 0) out.push(a);
+          if ((da < 0 && db > 0) || (da > 0 && db < 0)) { const f = da / (da - db); out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); }
+        }
+        return out;
+      };
+      const band = (poly, w, lo, hi) => cut(cut(poly, w[0], w[1], hi), -w[0], -w[1], -lo);   // lo <= p.w <= hi
+      const slices = cover => {
+        if (!volumes) return;
+        const K = 8;
+        for (let k = 1; k <= K; k++) {
+          const r = cover(k < K ? k / K : (K - 0.5) / K);
+          if (r && r.length >= 3) volumes.push({ ring: r.map(p2 => foot(p2, 0)), b: eave + (top - eave) * (k - 1) / K, h: eave + (top - eave) * k / K });
+        }
+      };
+      const half = (b1 - b0) / 2;
+      if (ridged && q.shape !== 'round') {
+        // The ridge along the middle; a hipped roof's ridge stops short of each end by half the width, so the ends slope too.
+        const inset = q.shape === 'hipped' ? Math.min((b1 - b0) / 2, (a1 - a0) / 2) : q.shape === 'half-hipped' ? Math.min((b1 - b0) / 2, (a1 - a0) / 2) * 0.4 : 0;
+        const r0 = a0 + inset, r1 = a1 - inset;
+        if (r1 > r0) segs.push([at(r0, bm, top), at(r1, bm, top)]);
+        pts.forEach(p => segs.push([foot(p, eave), at(Math.max(r0, Math.min(r1, along(p))), bm, top)]));
+        slices(c => { const r = band(pts, v, bm - half * (1 - c), bm + half * (1 - c)); return inset ? band(r, u, a0 + inset * c, a1 - inset * c) : r; });
+      } else if (q.shape === 'pyramidal' || q.shape === 'cone') {
+        pts.forEach(p => segs.push([foot(p, eave), at(am, bm, top)]));
+        const ax = am * u[0] + bm * v[0], ay = am * u[1] + bm * v[1];
+        slices(c => pts.map(p => [ax + (p[0] - ax) * (1 - c), ay + (p[1] - ay) * (1 - c)]));
+      } else if (q.shape === 'skillion') {
+        // One slope: it falls toward roof:direction, across the short side where none is mapped. The walls rise to it.
+        const d = down || v, ts = pts.map(p => p[0] * d[0] + p[1] * d[1]), lo = Math.min(...ts), span = Math.max(...ts) - lo || 1;
+        const z = i => eave + (top - eave) * (1 - (ts[i] - lo) / span);
+        pts.forEach((p, i) => { const k = (i + 1) % n; segs.push([foot(p, z(i)), foot(pts[k], z(k))]); if (z(i) > eave) segs.push([foot(p, eave), foot(p, z(i))]); });
+        slices(c => cut(pts, d[0], d[1], lo + span * (1 - c)));
+      } else if (q.shape === 'mansard') {
+        const inner = pts.map(p => [p[0] * 0.65, p[1] * 0.65]);
+        pts.forEach((p, i) => { segs.push([foot(p, eave), foot(inner[i], top)]); segs.push([foot(inner[i], top), foot(inner[(i + 1) % n], top)]); });
+        slices(c => pts.map(p => [p[0] * (1 - 0.35 * c), p[1] * (1 - 0.35 * c)]));
+      } else if (q.shape === 'round') {
+        // A barrel: an arc across at each end and in the middle, and the line along its crown.
+        segs.push([at(a0, bm, top), at(a1, bm, top)]);
+        [a0, am, a1].forEach(s => { for (let k = 0; k < 10; k++) { const f = t => at(s, bm + (b0 - bm) * Math.cos(t), eave + (top - eave) * Math.sin(t)); segs.push([f(k * Math.PI / 10), f((k + 1) * Math.PI / 10)]); } });
+        slices(c => { const w = half * Math.sqrt(Math.max(0, 1 - c * c)); return band(pts, v, bm - w, bm + w); });
+      } else if (q.shape === 'dome' || q.shape === 'onion') {
+        // Rings that close toward the top, a line up from every few corners, and the same steps as volumes.
+        const STEPS = 6, lvl = k => { const t = k / STEPS * Math.PI / 2; return { k: Math.cos(t), z: eave + (top - eave) * Math.sin(t) }; };
+        const every = Math.max(1, Math.round(n / 12));
+        for (let k = 0; k < STEPS; k++) {
+          const lo = lvl(k), hi = lvl(k + 1);
+          if (k > 0) pts.forEach((p, i) => segs.push([foot([p[0] * lo.k, p[1] * lo.k], lo.z), foot([pts[(i + 1) % n][0] * lo.k, pts[(i + 1) % n][1] * lo.k], lo.z)]));
+          pts.forEach((p, i) => { if (i % every === 0) segs.push([foot([p[0] * lo.k, p[1] * lo.k], lo.z), foot([p[0] * hi.k, p[1] * hi.k], hi.z)]); });
+          if (volumes) volumes.push({ ring: pts.map(p => foot([p[0] * lo.k, p[1] * lo.k], 0)), b: lo.z, h: hi.z });
+        }
+      } else return false;
+      return true;
+    }
+    // The camera takes the whole building in. The building view opens at one zoom, which suits a house; a power station or a
+    // palace ran off the map at it and a kiosk was a speck. The building's length on the ground, with part of its height
+    // (it stands up into the picture under the tilted camera), is given nine tenths of the map's shorter side.
+    // No further out than 15.4: below 15.2 the building view closes (updateCityZoomClasses), so a palace 700 m long runs past
+    // the map's edge and is not closed by its own camera.
+    function xrayFit(b) {
+      if (!cityVectorMap || typeof cityVectorMap.easeTo !== 'function') return;
+      let w = Infinity, e = -Infinity, so = Infinity, no = -Infinity, top = 0;
+      (b.parts && b.parts.length ? b.parts : [b]).forEach(q => {
+        top = Math.max(top, q.height || 0);
+        (q.geometry.type === 'Polygon' ? [q.geometry.coordinates] : q.geometry.coordinates).forEach(rings => (rings[0] || []).forEach(p => { w = Math.min(w, p[0]); e = Math.max(e, p[0]); so = Math.min(so, p[1]); no = Math.max(no, p[1]); }));
+      });
+      if (!(e > w) || !(no > so)) return;
+      const lat = (so + no) / 2, k = Math.cos(lat * Math.PI / 180);
+      const reach = Math.hypot((e - w) * 111320 * k, (no - so) * 111320) + top * 0.4, size = xrayMapSize();
+      const zoom = Math.max(15.4, Math.min(18.6, Math.log2(78271.5 * k * 0.9 * Math.min(size.w, size.h) / Math.max(reach, 10))));
+      const cam = XRAY_CAMERAS[XRAY.mode] || XRAY_CAMERAS.xray;
+      cityVectorMap.easeTo({ center: [(w + e) / 2, lat], zoom, pitch: cam.pitch, bearing: cam.bearing, duration: 700, essential: true, offset: xrayFlyOffset() });
+    }
+    // A wall's lines: its foot, its top, and a standing edge where the wall turns a corner. A curved wall is mapped as many
+    // short straight runs, and an edge at each of them made a fence of it (the Louvre); a turn under 20 degrees gets none.
+    function xrayWallSegments(ring0, base, top, out) {
+      xrayRingSegments(ring0, base, out);
+      xrayRingSegments(ring0, top, out);
+      const closed = ring0.length > 1 && ring0[0][0] === ring0[ring0.length - 1][0] && ring0[0][1] === ring0[ring0.length - 1][1];
+      const ring = closed ? ring0.slice(0, -1) : ring0, n = ring.length, k = Math.cos((ring[0] || [0, 0])[1] * Math.PI / 180);
+      for (let i = 0; i < n; i++) {
+        const a = ring[(i + n - 1) % n], b = ring[i], c = ring[(i + 1) % n];
+        const ux = (b[0] - a[0]) * k, uy = b[1] - a[1], vx = (c[0] - b[0]) * k, vy = c[1] - b[1];
+        const turn = Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy));
+        if (turn > 0.35 || (!closed && (i === 0 || i === n - 1))) out.push([[b[0], b[1], base], [b[0], b[1], top]]);
+      }
+    }
+    function xrayShellSet(segs, volumes) {
+      if (!cityVectorMap || typeof cityVectorMap.getSource !== 'function') return false;
+      let src = null;
+      try { src = cityVectorMap.getSource('xray-volume'); } catch (e) { src = null; }
+      const shell = cityScreenLayer('xray-shell');
+      if (!src || !shell) return false;
+      const shut = r => (r.length && (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1]) ? r.concat([r[0]]) : r).map(p => [p[0], p[1]]);
+      src.setData({ type: 'FeatureCollection', features: volumes.map(w => ({ type: 'Feature', properties: { b: w.b, h: w.h }, geometry: { type: 'Polygon', coordinates: w.rings ? w.rings.map(shut) : [shut(w.ring)] } })) });
+      shell.setSegments(segs);
+      return true;
+    }
+
     function xrayDraw(inst) {
       const b = XRAY.building;
       const wire = xrayWire();
       if (!wire) return;
-      if (!b) { wire.setSegments([]); return; }
+      if (!b) { wire.setSegments([]); xrayShellSet([], []); return; }
       const parts = b.parts && b.parts.length ? b.parts : null;
       const cats = xrayCategories(inst), n = cats.length, h = parts ? Math.max(...parts.map(q => q.height)) : Math.max(b.height, b.base + 3);
-      const segs = [];
-      // The shell: its roof and its standing edges. Its footprint on the ground is the street map's own building line, drawn once.
-      // A building mapped in parts is drawn part by part, each at its own height, so wings and towers keep their different heights.
-      // Since the buildings stand as volumes (15 Nov 2026) the street layer draws every building's edges, this one's among
-      // them, hidden where a wall is in front; the shell is drawn here, seen through, only when that layer has nothing.
-      const street = cityScreenLayer(STREET_LINE_ID), solid = !!(street && street.count) && cityVectorMap.getZoom() >= 16;
-      if (solid) { /* drawn by xray-streets */ }
-      else if (parts) parts.forEach(q => xrayBoxSegments(q.geometry, q.base, q.height, segs, q.base > 0));
-      else xrayBoxSegments(b.geometry, b.base, h, segs, b.base > 0);
+      const segs = [], shell = [], volumes = [];
+      // The shell, part by part, each at its own heights, so wings and towers keep theirs: the walls to the eave as a volume
+      // with a ring at the foot and the eave and a standing edge at every corner, and the roof over them. A part with a
+      // courtyard keeps a flat top: the roof shapes are for a plain outline.
+      (parts || [{ geometry: b.geometry, base: b.base, height: h }]).forEach(q => {
+        const polys = q.geometry.type === 'Polygon' ? [q.geometry.coordinates] : q.geometry.coordinates;
+        polys.forEach(rings => {
+          if (!rings || !rings[0] || rings[0].length < 4) return;
+          const plain = rings.length === 1 && q.roof > 0 && q.shape, eave = plain ? Math.max(q.base, q.height - q.roof) : q.height;
+          const roofed = plain && xrayRoof(rings[0], eave, q.height, q, shell, volumes), wall = roofed ? eave : q.height;
+          if (wall > q.base) {
+            volumes.push({ rings, b: q.base, h: wall });
+            rings.forEach(r => xrayWallSegments(r, q.base, wall, shell));
+          } else rings.forEach(r => xrayRingSegments(r, q.base, shell));
+        });
+      });
+      // The contents (one slab of lines per kind of material the record holds) were drawn inside a shell seen through. In a
+      // building that stands solid they read as more walls, and nothing on the page names them, so they are left out; a map
+      // that cannot take the volume draws the shell and the contents as lines, as before.
+      if (xrayShellSet(shell, volumes)) { wire.setSegments([]); return; }
+      shell.forEach(sg => segs.push(sg));
       const inner = xrayShrink(b.geometry, 0.7), span = h - b.base;
       if (XRAY.mode === 'plan') {
         // From above: one outline per category, each inside the last, all on the roof.
@@ -8945,8 +9146,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
     window.setXrayMode = setXrayMode;
 
-    function hideBuildingXray() {
-      XRAY.inst = null; XRAY.waiting = false; XRAY.mode = 'xray';
+    // keepFit: the map is only passing through the far zooms on its way in to the building (updateCityZoomClasses), so the
+    // camera fit that zoomToBuilding asked for still stands.
+    function hideBuildingXray(keepFit) {
+      XRAY.inst = null; XRAY.waiting = false; XRAY.mode = 'xray'; if (keepFit !== true) XRAY.fit = null;
       xraySyncModeBar(false);
       xrayClearDrawing();
       document.getElementById('buildingInsidePanel')?.classList.add('hidden');
