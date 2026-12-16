@@ -20,7 +20,7 @@ and assets/buildings/index.json, the sorted list of the record ids that have a f
   roof direction: compass degrees the roof falls toward, or null; across: 1 when the ridge runs across the long side.
 With --only the records named are refreshed and the other files are kept.
 Answers are cached in DIR (default: a folder in the system's temporary directory), one file per batch, so a run that
-stops can be started again. Three records a request and six seconds between requests: the public Overpass servers refuse anything quicker.
+stops can be started again. Ten records a request and fifteen seconds between requests: the public Overpass servers refuse anything quicker.
 """
 import hashlib
 import json
@@ -40,8 +40,8 @@ ROOT = Path(__file__).resolve().parent.parent
 UA = 'building-models/1'
 SERVERS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://overpass.openstreetmap.fr/api/interpreter',
            'https://overpass-api.de/api/interpreter']   # the French mirror answers at once; the main server is often busy
-BATCH = 3
-PAUSE_S = 6            # between requests: the mirror answers 429 to anything quicker
+BATCH = 10
+PAUSE_S = 15           # between requests: the mirror answers 429 to anything quicker
 LEVEL_M = 3.2          # a storey, where only the number of levels is mapped
 DEFAULT_M = 8          # a building with neither height nor levels: the page's own default
 NEAR_M = 15            # a pin just off its building still takes it

@@ -97,6 +97,7 @@ Each description below is the script's own docstring; read the script for detail
 | `pack_funder_logos.mjs` | Packs the logos tools/build_funder_logos.py saved into one sheet of one-colour masks: |
 | `pdf_text.py` | Print a PDF's text, one "=====PAGE n=====" header per page (macOS PDFKit; no extra packages). |
 | `site_outlines.py` | The outline of each space's own ground, from OpenStreetMap, for the street map. |
+| `building_models.py` | Each space's building as OpenStreetMap maps it in three dimensions (parts, heights, roofs), for the building view: `assets/buildings/`. |
 | `update_sponsor_atlas.py` | Bring a newer Sponsor Atlas study into the records. |
 | `verify_claims.py` | Check what each record says against the sources it cites. |
 | `wikidata_pins.py` | Second pass for the pins tools/geocode_pins.py could not place: |
