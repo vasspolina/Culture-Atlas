@@ -88,6 +88,11 @@ await browser.close();
 
 const index = {};
 files.forEach((f, i) => { if (result.rects[i]) byPath.get(f.p).forEach(key => { index[key] = result.rects[i]; }); });
+// A file that holds a mark twice takes one of them (16 Dec 2026). Uniqlo's file on Commons is its two squares side by
+// side, the name in katakana and the name in Latin letters: beside the name on the map that read as three logos (user:
+// "uniqlo has 3 different logos"). The key keeps the square at the right, the Latin one, as wide as the cell is high.
+const RIGHT_SQUARE = ['uniqlo'];
+RIGHT_SQUARE.forEach(key => { const r = index[key]; if (r && r[2] > r[3]) index[key] = [r[0] + r[2] - r[3], r[1], r[3], r[3]]; });
 const sorted = Object.fromEntries(Object.keys(index).sort().map(k => [k, index[k]]));
 writeFileSync(path.join(outDir, 'funder-logos.png'), Buffer.from(result.png.split(',')[1], 'base64'));
 writeFileSync(path.join(outDir, 'funder-logos.json'), JSON.stringify(sorted) + '\n');
