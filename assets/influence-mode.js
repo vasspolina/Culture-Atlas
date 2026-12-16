@@ -589,6 +589,15 @@
   // text, their place beside the dot, their ink), COOL how many frames a name that went out waits before it may come back.
   let ALPHA = new Map(), FADE = new Map(), COOL = new Map(), LAST = new Map();
   const FADE_STEP = 0.2, COOL_FRAMES = 24;
+  // A name keeps its place over a dot only while the map moves. Zooming in spreads a city's dots out from the office, and
+  // the names set before the zoom stayed where they were, over the dots that moved under them (user, 16 Dec 2026: "fix
+  // zoom in, the items largelly overlap", then "Names over the dots"). VIEW is the last frame's view, STILL how many
+  // frames it has not changed; once it is still a name over a dot goes out and comes back in a place clear of the dots,
+  // after a shorter wait (COOL_DOT) than a name that lost its place while the globe turned.
+  let VIEW = '', STILL = 0;
+  const COOL_DOT = 6;
+  // The place each of the picked funder's museums' names took last frame, tried first so a name does not hop.
+  let SPACE_SPOT = new Map();
   // How many of the funders known only from the funding maps try for a name in one frame, the widest-reaching first.
   const NAME_TRIES = 300;
   const FONT = '400 15px "Atlas Serif", "Times New Roman", Times, "EB Garamond", serif';
@@ -599,6 +608,9 @@
     const ink = text || (isDark() ? '#e6e1d7' : '#000000'), paper = ground || (isDark() ? '#151412' : '#ffffff');
     const dpr = ctx.getTransform ? (ctx.getTransform().a || 1) : 1, W = ctx.canvas.width / dpr, H = ctx.canvas.height / dpr;
     const insts = g('ALL_INSTITUTIONS') || [];
+    const view = [[0, 0], [90, 0], [0, 90]].map(([lo, la]) => { const q = project(lo, la, r, cx, cy); return Math.round(q.x * 10) + ',' + Math.round(q.y * 10); }).join(';') + ';' + Math.round(r * 10);
+    STILL = view === VIEW ? STILL + 1 : 0; VIEW = view;
+    const settled = STILL >= 2;
     let instMap = null;
     const instById = id => (instMap || (instMap = new Map(insts.map(i => [i.id, i])))).get(id);
     ctx.save();
@@ -772,9 +784,10 @@
     const names = [];
     // The measure buttons sit over the map (#gmdChips on a desktop, #gmChips on a phone), so their places count as taken: a
     // name was set under them ("Samsung (Lee family)" under Other lobbying on a phone, a name cut by Political giving on
-    // a desktop). A hidden row measures nothing and takes no place.
+    // a desktop). A hidden row measures nothing and takes no place. The phone's top buttons (#gmTopBtns) count as well: a
+    // name ran under Gossip mode and Museums (16 Dec 2026).
     const cr = ctx.canvas.getBoundingClientRect();
-    ['gmdChips', 'gmChips'].forEach(id => {
+    ['gmdChips', 'gmChips', 'gmTopBtns'].forEach(id => {
       const h = document.getElementById(id); if (!h) return;
       h.querySelectorAll('button').forEach(b => { const q = b.getBoundingClientRect(); if (q.width && q.height) names.push({ x: q.left - cr.left - 4, y: q.top - cr.top - 4, w: q.width + 8, h: q.height + 8 }); });
     });
@@ -811,7 +824,8 @@
         const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front || Math.hypot(pt.x - x, pt.y - y) < DOT + 6) return;
         rings.push({ x: pt.x - 9, y: pt.y - 9, w: 18, h: 18 });
       });
-      const spot = spots.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), rings)) || spotFor(spots, boxAt), b = boxAt(spot);
+      // A place clear of the other funders' dots too, where there is one; over them only where there is none.
+      const spot = spots.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), rings) && !hits(boxAt(sp), placed)) || spots.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), rings)) || spotFor(spots, boxAt), b = boxAt(spot);
       names.push(b);
       pickedDone = { label, lx: x + spot[0], ly: y + spot[1], b };
     }
@@ -819,6 +833,8 @@
     // in influence mode"). They are placed before the other funders' names, so those give way to them; a space whose
     // every place is taken by another name waits for the map to be zoomed in, as a funder's name does.
     const museumDots = [];
+    const NEXT_SPACE = new Map();
+    let unsettled = false;
     const ringNames = picked ? new Map([...pickedMap()].map(([id, x]) => [id, x.name])) : null;
     if (ringNames) {
       const byId = new Map(insts.map(i => [i.id, i]));
@@ -845,7 +861,14 @@
         const w = ctx.measureText(label).width, gap = 9;
         const spots = [[gap, 0], [-gap - w, 0], [-w / 2, gap + 6], [-w / 2, -gap - 6], [gap, 15], [gap, -15], [-gap - w, 15], [-gap - w, -15], [gap, 30], [-gap - w, 30], [gap, -30], [-gap - w, -30]];
         const boxAt = ([dx, dy]) => ({ x: x + dx - 2, y: y + dy - 9, w: w + 4, h: 18 });
-        const spot = spots.find(sp => { const b = boxAt(sp); return !off(b) && !hits(b, names) && !hits(b, spaceDots); }); if (!spot) return;
+        // Clear of the funders' dots where it can be: last frame's place first, kept over a dot while the map moves, and
+        // a place over the dots (they are pale, and the halo keeps the name readable) only where no other is free.
+        const ok = sp => { const b = boxAt(sp); return !off(b) && !hits(b, names) && !hits(b, spaceDots); };
+        const prev = SPACE_SPOT.get(id), order = prev != null && spots[prev] ? [spots[prev], ...spots.filter((_, k) => k !== prev)] : spots;
+        const held = !settled && prev != null && spots[prev] && ok(spots[prev]) ? spots[prev] : null;
+        const spot = held || order.find(sp => ok(sp) && !hits(boxAt(sp), placed)) || order.find(ok); if (!spot) return;
+        if (held && hits(boxAt(held), placed)) unsettled = true;
+        NEXT_SPACE.set(id, spots.indexOf(spot));
         const box = boxAt(spot); names.push(box);
         // The name is a link, as it is in the chat, and is set in the link blue (user, 6 Dec 2026: "Make the highlighted
         // museums blue color font"); pointed at it goes a deeper blue, clicked it opens the space.
@@ -868,7 +891,8 @@
     // clear of all of them, and of the other names. A funder whose own dot already lies under a name goes without one.
     const inked = [];
     const NEXT = new Map(), NEXT_PEND = new Map(), NEXT_ALPHA = new Map(), NEXT_LAST = new Map(), was = f => SHOWN.has(f) ? 1 : 0;
-    let waiting = false;
+    let waiting = unsettled;
+    SPACE_SPOT = NEXT_SPACE;
     // The names going out keep their place clear of new names until they are gone, so a name does not fade in over one.
     const markOf = new Map(marks.map(m => [m.f, m]));
     const fadeBoxes = [];
@@ -899,12 +923,16 @@
       const boxAt = ([dx, dy]) => ({ x: x + dx - 2, y: y + dy - 9, w: w + 4, h: 18 });
       const clash = b => off(b) || hits(b, placed) || hits(b, names);
       const prev = SHOWN.get(f), tryOrder = prev != null && spots[prev] ? [spots[prev], ...spots.filter((_, i) => i !== prev)] : spots;
-      const stay = prev != null && spots[prev] && !off(boxAt(spots[prev])) && !hits(boxAt(spots[prev]), names) ? spots[prev] : null;
+      const held = prev != null && spots[prev] && !off(boxAt(spots[prev])) && !hits(boxAt(spots[prev]), names) ? spots[prev] : null;
+      // Over a dot it holds only while the map moves (see VIEW); the frames go on until the map is still.
+      const onDot = !!held && hits(boxAt(held), placed);
+      if (onDot && !settled) waiting = true;
+      const stay = onDot && settled ? null : held;
       // A name set last frame that has lost its place goes out where it stood, fading, and waits before it tries again.
       if (kept && !stay && !sel && !hov) {
         const sp0 = spots[prev] || [gap, 0];
         FADE.set(f, { label, dx: sp0[0], dy: sp0[1], w, lx: x + sp0[0], ly: y + sp0[1], a: ALPHA.has(f) ? ALPHA.get(f) : 1, dim: !!dim(f) });
-        NEXT_COOL.set(f, COOL_FRAMES); waiting = true;
+        NEXT_COOL.set(f, onDot ? COOL_DOT : COOL_FRAMES); waiting = true;
         HITS.push({ f, x, y, s, label: null }); return;
       }
       const free = stay || tryOrder.find(sp => !clash(boxAt(sp)) && (kept || !hits(boxAt(sp), fadeBoxes)));
@@ -926,8 +954,11 @@
       const ink1 = sel || hov ? 1 : Math.min(1, (ALPHA.has(f) ? ALPHA.get(f) : kept ? 1 : 0) + FADE_STEP);
       NEXT_ALPHA.set(f, ink1); if (ink1 < 1) waiting = true;
       NEXT_LAST.set(f, { label, dx: spot[0], dy: spot[1], w, lx, ly, a: ink1, dim: !!dim(f) });
+      // The halo keeps its full strength under a pale name, and is wider: at the name's own ink the dotted land showed
+      // through it, and the land's dots are black beside a name at a third of its ink.
+      ctx.globalAlpha = ink1;
+      ctx.lineWidth = dim(f) ? 8 : 4; ctx.strokeStyle = paper; ctx.strokeText(label, lx, ly);
       ctx.globalAlpha = (dim(f) ? DIM : 1) * ink1;
-      ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(label, lx, ly);
       ctx.fillStyle = hov && !sel ? (isDark() ? '#8bbdf5' : '#1f5fbf') : ink; ctx.fillText(label, lx, ly);
       ctx.globalAlpha = 1;
       HITS.push({ f, x, y, s, label: b });
@@ -942,8 +973,9 @@
       if (q.a <= 0 || NEXT.has(f)) { FADE.delete(f); return; }
       const lx = m ? m.x + q.dx : q.lx, ly = m ? m.y + q.dy : q.ly; q.lx = lx; q.ly = ly;
       waiting = true;
+      ctx.globalAlpha = q.a;
+      ctx.lineWidth = q.dim ? 8 : 4; ctx.strokeStyle = paper; ctx.strokeText(q.label, lx, ly);
       ctx.globalAlpha = (q.dim ? DIM : 1) * q.a;
-      ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(q.label, lx, ly);
       ctx.fillStyle = ink; ctx.fillText(q.label, lx, ly);
       ctx.globalAlpha = 1;
     });
