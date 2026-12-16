@@ -3868,3 +3868,11 @@ body.gossip-mode-active #cityMapContainer{--wc-ground:#ffeff1;--wc-ink:#000;--wc
   #sheet-drag-handle,#gmFeed .ts-bar,#chatSheetHead,#phoneChatHead{cursor:grab}
   :is(#sheet-drag-handle,#gmFeed .ts-bar,#chatSheetHead,#phoneChatHead) :is(button,a){cursor:pointer}
 }
+
+/* The phone's chat is the chat column alone (16 Dec 2026). The desktop Details tab sets display on the two columns inline;
+   a window narrowed with that tab open kept it, and the phone's chat was the Details column, or nothing (index.html,
+   setWorkspaceTab). A record on a phone is the sheet over the map. */
+@media (max-width:767px){
+  #workspacePanelsWrapper>#desktopDossierColumn{display:none!important}
+  #workspacePanelsWrapper>#curatorIntelligenceColumn{display:flex!important}
+}

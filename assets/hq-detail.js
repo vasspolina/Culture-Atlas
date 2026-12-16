@@ -448,6 +448,20 @@
   };
   window.atlasPlaceIsOpen = () => !!(openFor && openFor.place);
 
+  // The window crossing between the phone and the desktop layout (16 Dec 2026): the open record moves to that layout's own
+  // place, the sheet on a phone and the Details column on desktop. It used to stay in the column the phone does not show,
+  // so a window narrowed with a funder's record open lost the record.
+  let wideNow = window.innerWidth >= 768;
+  window.addEventListener('resize', () => {
+    const wide = window.innerWidth >= 768;
+    if (wide === wideNow) return;
+    wideNow = wide;
+    if (!panel || panel.hidden || !openFor) return;
+    if (wide) { const sheet = document.getElementById('dossier-bottom-sheet'); if (sheet) sheet.classList.remove('is-hq-sheet'); }
+    const p = ensurePanel();
+    if (p) showDetails(p.parentElement);
+  });
+
   // Choosing a space (on the map, in the chat, or from a connection in this record) puts that space's record in the tab.
   window.atlasHqClose = byVisitor => closeRecord(false, byVisitor === true);
   // A click on a funding line (assets/layers.js) opens the line's funder here, with or without a mapped office.
