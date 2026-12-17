@@ -324,6 +324,7 @@
   // other funders wait for the map to close in, as names do; never less than one ring, never more than 96px.
   const GAP = 2 * DOT + 2;
   let SPOT = new Map();
+  let OFF = new Map();
   let REACH_OF = { key: null, by: new Map() };
   // ---- The measures: cultural giving next to lobbying and political giving ----
   // (user, 17 Nov 2026: "Set cultural giving next to their public lobbying, political donation and sponsorship filings
@@ -665,7 +666,7 @@
       const s = DOT;
       // A funder tied to a space under a money measure is labelled even with no figure (lobbying of other governments has
       // no filing to total): the tie is what the filter shows.
-      marks.push({ f, x, y, s, n: v || 0, none: !v && !(linked && MEASURE !== 'culture') });
+      marks.push({ f, x, y, s, n: v || 0, none: !v && !(linked && MEASURE !== 'culture'), hx: pt.x, hy: pt.y });
     });
     {
       const reachPx = Math.max(GAP, Math.min(96, r * SPIRAL_RAD * 4)), step = Math.max(2.5, reachPx / 20);
@@ -721,6 +722,8 @@
       });
       SPOT = next;
       marks.length = 0; kept.forEach(m => marks.push(m));
+      // How far each dot stands from its office this frame, for a zoom that holds a dot still (atlasInfluenceDot, below).
+      OFF = new Map(); kept.forEach(m => OFF.set(m.f, [m.x - m.hx, m.y - m.hy]));
     }
     const placed = marks.map(m => ({ x: m.x - m.s - 2, y: m.y - m.s - 2, w: 2 * m.s + 4, h: 2 * m.s + 4 }));
     // At rest (nothing picked, no space in focus) the field is what the map says, so the funders step back: every dot is
@@ -1017,6 +1020,25 @@
       if ((inLabel || d <= h.s + 6) && dd < bd) { bd = dd; best = h.f; }
     });
     return best;
+  };
+  // A ZOOM ON A DOT HOLDS THE DOT. A dot is not drawn at its office: it stands wherever it found room beside it, up to
+  // 96px off (above). The wheel and the pinch hold still the ground under the pointer (index.html, zoomAnchor), and the
+  // ground under a dot is not its office, so as the map closed in the office ran away from the pointer by that distance
+  // times the zoom and took the dot with it: 160 to 200px by the closest view, measured, often off the pane (user, 17 Dec
+  // 2026: "its really hard to zoom in on funding dot it slipps of map"). The zoom now asks which dot is under the pointer
+  // (atlasInfluenceDotAt, the nearest within `reach` px) and each frame where its office is and how far the dot stands
+  // from it (atlasInfluenceDot), and turns the map so the dot itself stays put.
+  window.atlasInfluenceDotAt = (mx, my, reach) => {
+    if (!on) return null;
+    let best = null, bd = reach;
+    HITS.forEach(h => { const d = Math.hypot(h.x - mx, h.y - my); if (d <= bd && h.f.hq) { bd = d; best = h; } });
+    return best ? { key: best.f.key, x: best.x, y: best.y } : null;
+  };
+  window.atlasInfluenceDot = key => {
+    if (!on) return null;
+    const f = BY_FUNDER.get(key); if (!f || !f.hq) return null;
+    const o = OFF.get(f); if (!o) return null;
+    return { lon: f.hq.lon, lat: f.hq.lat, dx: o[0], dy: o[1] };
   };
   // The marks drawn last frame, for checking the layer from a test script.
   window.atlasInfluenceMarks = () => HITS.map(h => ({ key: h.f.key, name: h.f.name, x: h.x, y: h.y, s: h.s, label: h.label || null }));
