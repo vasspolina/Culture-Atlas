@@ -4,7 +4,7 @@
 tools/building_models.py takes each space's building as OpenStreetMap maps it. A few landmark buildings are mapped there
 as one flat block (the Guggenheim in New York: no rotunda), and the building view then shows a box. Such a building is
 described here instead, in metres, from photographs and published dimensions, and written in the same form as the mapped
-ones (plus `v`, the bearing the camera looks along when the building opens): assets/buildings/<record id>.json, with the id added to assets/buildings/index.json and to
+ones (plus `v`, the bearing the camera looks along when the building opens, and `g`, the building's mark on the map as rows of cells): assets/buildings/<record id>.json, with the id added to assets/buildings/index.json and to
 assets/buildings/by_hand.json, the list building_models.py reads so that it neither overwrites nor removes these files.
 
 Usage: python3 tools/buildings_by_hand.py
@@ -90,7 +90,17 @@ def guggenheim():
                (-9.6, 9.1), (-2.9, 21.6), (4.5, 35.1)]
     o = [[round(s.lon + e / s.k, 6), round(s.lat + n / 111320, 6)] for e, n in outline]
     # Seen from Fifth Avenue, as in the photographs: the camera looks east across the avenue at the bowl.
-    return {'o': [o + [o[0]]], 'p': p, 'v': 80}
+    # Its mark on the map: the same view as a few cells, the annex behind the bowl's widening bands.
+    mark = ['##.........',
+            '##.########',
+            '##.........',
+            '##..######.',
+            '##.........',
+            '##...####..',
+            '##.........',
+            '###########',
+            '#####.#####']
+    return {'o': [o + [o[0]]], 'p': p, 'v': 80, 'g': mark}
 
 
 BY_HAND = {'solomon-r-guggenheim-museum': guggenheim}

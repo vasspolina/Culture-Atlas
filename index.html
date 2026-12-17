@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1092"></script>
+  <script src="assets/load-image-data.js?v=1093"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1092">
-  <link rel="stylesheet" href="assets/sheet.css?v=1092">
-  <script src="assets/config.js?v=1092"></script>
-  <script src="assets/analytics.js?v=1092"></script>
-  <script src="assets/subtopic.js?v=1092"></script>
-  <script src="assets/record-questions.js?v=1092"></script>
-  <script src="assets/landing.js?v=1092"></script>
-  <script src="assets/names.js?v=1092"></script>
-  <script src="assets/grounding.js?v=1092"></script>
-  <script src="assets/repeats.js?v=1092"></script>
-  <script src="assets/plain-words.js?v=1092"></script>
-  <script src="assets/critic-answer.js?v=1092"></script>
-  <script src="assets/intro-narration.js?v=1092"></script>
-  <script src="assets/first-search.js?v=1092"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1093">
+  <link rel="stylesheet" href="assets/sheet.css?v=1093">
+  <script src="assets/config.js?v=1093"></script>
+  <script src="assets/analytics.js?v=1093"></script>
+  <script src="assets/subtopic.js?v=1093"></script>
+  <script src="assets/record-questions.js?v=1093"></script>
+  <script src="assets/landing.js?v=1093"></script>
+  <script src="assets/names.js?v=1093"></script>
+  <script src="assets/grounding.js?v=1093"></script>
+  <script src="assets/repeats.js?v=1093"></script>
+  <script src="assets/plain-words.js?v=1093"></script>
+  <script src="assets/critic-answer.js?v=1093"></script>
+  <script src="assets/intro-narration.js?v=1093"></script>
+  <script src="assets/first-search.js?v=1093"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1092"></script>
+  <script src="assets/load-image.js?v=1093"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1214,8 +1214,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1092"></script>
-  <script src="assets/money-ids.js?v=1092"></script>
+  <script src="assets/institutions.js?v=1093"></script>
+  <script src="assets/money-ids.js?v=1093"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -8931,6 +8931,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       xraySyncModeBar(true);
       if (XRAY.fit === inst && XRAY.building) { XRAY.fit = null; if (mapped === undefined) XRAY.refit = inst; xrayFit(XRAY.building); }
       xrayDraw(inst);
+      if (XRAY.building) { try { xrayFacadeMark(inst, xrayFacadeGlyph(XRAY.building)); } catch (e) { /* the mark stays as it was */ } }
       xrayTownSync();
       renderBuildingInsidePanel(inst);
       fetchWikidataFacts(inst).then(() => { if (XRAY.inst === inst) { xrayDraw(inst); renderBuildingInsidePanel(inst); } });
@@ -8968,7 +8969,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     function xrayFromModel(m) {
       const parts = m.p.map(q => ({ geometry: { type: 'Polygon', coordinates: q[0] }, base: q[1], height: q[2], roof: q[3] || 0, shape: q[4] || '', dir: q[5], across: !!q[6] }));
       // v: the side a hand-drawn building is best seen from, as the camera's bearing (tools/buildings_by_hand.py).
-      return { geometry: { type: 'Polygon', coordinates: m.o }, height: Math.max(...parts.map(q => q.height)), base: 0, hasHeight: true, mapped: true, parts, view: Number.isFinite(m.v) ? m.v : null };
+      return { geometry: { type: 'Polygon', coordinates: m.o }, height: Math.max(...parts.map(q => q.height)), base: 0, hasHeight: true, mapped: true, parts, view: Number.isFinite(m.v) ? m.v : null, mark: Array.isArray(m.g) ? m.g : null };
     }
     // A part's roof as lines, and as volumes in level slices. The ring is the part's outer ring; eave and top are metres above
     // the ground. Worked in metres about the ring's middle, along the box that fits the ring tightest: the ridge runs along
@@ -9167,10 +9168,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           let b = null;
           try { b = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst)); } catch (e) { b = null; }
           if (!b || !b.geometry) return;
-          had = { segs: [], volumes: [], at: JSON.stringify((xrayRings(b.geometry)[0] || [])[0] || id) };
+          had = { segs: [], volumes: [], at: JSON.stringify((xrayRings(b.geometry)[0] || [])[0] || id), mark: xrayFacadeGlyph(b) };
           xrayShellOf(b, had.segs, had.volumes);
           if (mapped !== undefined) xrayTown.kept.set(id, had);
         }
+        xrayFacadeMark(inst, had.mark);
         // Two spaces in one building: the building is drawn once.
         if (seen.has(had.at)) return;
         seen.add(had.at);
@@ -9181,6 +9183,81 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       xrayTownSet(segs, volumes, key.join('|'));
     }
     window.xrayTownSync = xrayTownSync;
+
+    // A SPACE'S MARK AS ITS OWN FACADE (user, 17 Dec 2026: "make these icons look more like facades of museums its belongs
+    // too"). Close in, the mark was a five-by-five glyph made from the space's name. Once the building is known (its file,
+    // or the tiles), the mark is the building seen from the front on a grid of eleven cells: its long side across, every part
+    // at its own height (a tower stands above a wing, a dome is round, a pitched roof comes to a point), heights drawn
+    // 1.6 times over so a long low building is not a bar, with a door in the middle and windows on every other floor. A
+    // space whose building is not known keeps the glyph of its name.
+    function xrayFacadeGlyph(b) {
+      // A building drawn by hand brings its own mark, drawn by hand too: rows of cells, top row first, '#' filled.
+      if (b.mark && b.mark.length) {
+        const w = Math.max(...b.mark.map(r => r.length)), ox = Math.floor((11 - w) / 2), oy = Math.floor((11 - b.mark.length) / 2);
+        let d = '';
+        b.mark.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === '#') d += `M${ox + c} ${oy + r}h1v1h-1z`; });
+        return d;
+      }
+      const parts = b.parts && b.parts.length ? b.parts : [{ geometry: b.geometry, base: b.base || 0, height: Math.max(b.height || 0, (b.base || 0) + 3), roof: 0, shape: '' }];
+      const rings = [];
+      parts.forEach(q => (q.geometry.type === 'Polygon' ? [q.geometry.coordinates] : q.geometry.coordinates).forEach(poly => { if (poly && poly[0] && poly[0].length > 3) rings.push({ ring: poly[0], q }); }));
+      if (!rings.length) return '';
+      let n = 0, cx = 0, cy = 0;
+      rings.forEach(({ ring }) => ring.forEach(p => { cx += p[0]; cy += p[1]; n++; }));
+      cx /= n; cy /= n;
+      const kx = 111320 * Math.cos(cy * Math.PI / 180), ky = 111320;
+      // The long side: the direction the corners are spread widest along.
+      let sxx = 0, syy = 0, sxy = 0;
+      rings.forEach(({ ring }) => ring.forEach(p => { const x = (p[0] - cx) * kx, y = (p[1] - cy) * ky; sxx += x * x; syy += y * y; sxy += x * y; }));
+      const ang = 0.5 * Math.atan2(2 * sxy, sxx - syy), ux = Math.cos(ang), uy = Math.sin(ang);
+      let lo = Infinity, hi = -Infinity, top = 0;
+      const spans = rings.map(({ ring, q }) => {
+        let a = Infinity, z = -Infinity;
+        ring.forEach(p => { const t = (p[0] - cx) * kx * ux + (p[1] - cy) * ky * uy; a = Math.min(a, t); z = Math.max(z, t); });
+        lo = Math.min(lo, a); hi = Math.max(hi, z); top = Math.max(top, q.height || 0);
+        const roof = q.roof > 0 && q.shape && q.shape !== 'flat' && q.shape !== 'skillion' ? Math.min(q.roof, q.height - q.base) : 0;
+        return { a, z, base: q.base || 0, top: q.height || 0, roof, round: /dome|round|onion/.test(q.shape || '') };
+      });
+      const width = hi - lo;
+      if (!(width > 1) || !(top > 0)) return '';
+      const G = 11, aspect = top / width * 1.6;
+      const cols = aspect <= 1 ? G : Math.max(3, Math.round(G / aspect)), rows = aspect <= 1 ? Math.max(5, Math.round(G * aspect)) : G;
+      const on = Array.from({ length: rows }, () => new Array(cols).fill(false));   // on[0] is the ground floor
+      for (let c = 0; c < cols; c++) {
+        const x = lo + (c + 0.5) / cols * width;
+        for (const sp of spans) {
+          const half = width / cols / 2;
+          if (x < sp.a - half || x > sp.z + half) continue;
+          const t = sp.z > sp.a ? Math.max(0, Math.min(1, (x - sp.a) / (sp.z - sp.a))) : 0.5, d = Math.abs(2 * t - 1);
+          const at = sp.top - sp.roof * (1 - (sp.round ? Math.sqrt(1 - d * d) : 1 - d));
+          for (let r = 0; r < rows; r++) { const z = (r + 0.5) / rows * top; if (z >= sp.base - top / rows / 2 && z <= at + top / rows / 2 && (z <= at || r === 0 || sp.base > 0)) on[r][c] = true; }
+        }
+        if (on.some(row => row[c])) on[0][c] = on[0][c] || !spans.some(sp => sp.base > 0 && x >= sp.a && x <= sp.z && !spans.some(o => o.base === 0 && x >= o.a && x <= o.z));
+      }
+      const full = (r, c) => r >= 0 && r < rows && c >= 0 && c < cols && on[r][c];
+      const holes = [];
+      for (let r = 1; r < rows - 1; r += 2) for (let c = 1; c < cols - 1; c += 2) if (full(r, c) && full(r, c - 1) && full(r, c + 1) && full(r + 1, c) && full(r - 1, c)) holes.push([r, c]);
+      const door = cols >> 1;
+      if (cols >= 5 && full(0, door) && full(1, door) && full(0, door - 1) && full(0, door + 1)) holes.push([0, door]);
+      holes.forEach(([r, c]) => { on[r][c] = false; });
+      const ox = Math.floor((G - cols) / 2), oy = Math.floor((G + rows) / 2);
+      let d = '';
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (on[r][c]) d += `M${ox + c} ${oy - r - 1}h1v1h-1z`;
+      return d;
+    }
+    function xrayFacadeMark(inst, d) {
+      if (!d || !inst) return;
+      const id = String(inst.id || inst.name);
+      let svg = null;
+      try { svg = document.querySelector('#cityMapContainer .custom-inst-pin[data-entity-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"')) + '"] .inst-pin-px'); } catch (e) { svg = null; }
+      if (!svg || svg.getAttribute('data-facade') === d) return;
+      const path = svg.querySelector('path');
+      if (!path) return;
+      svg.setAttribute('viewBox', '0 0 11 11');
+      path.setAttribute('d', d);
+      svg.setAttribute('data-facade', d);
+      svg.parentElement?.classList.add('inst-pin-facade');
+    }
 
     function xrayDraw(inst) {
       const b = XRAY.building;
@@ -11485,14 +11562,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1092';
+    const ATLAS_RELEASE = 'culture-atlas-v1093';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1092').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1093').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -24160,27 +24237,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1092"></script>
-<script src="assets/note-aids.js?v=1092" defer></script>
-<script src="assets/place-list.js?v=1092" defer></script>
-<script src="assets/chat-share.js?v=1092" defer></script>
-<script src="assets/note-files.js?v=1092" defer></script>
-<script src="assets/funding-views.js?v=1092"></script>
-<script src="assets/years.js?v=1092"></script>
-<script src="assets/layers.js?v=1092"></script>
-<script src="assets/critique-gallery-data.js?v=1092"></script>
-<script src="assets/critique-captions.js?v=1092"></script>
-<script src="assets/critique-gallery.js?v=1092"></script>
-<script src="assets/hq-detail.js?v=1092"></script>
-<script src="assets/influence-lenses.js?v=1092"></script>
-<script src="assets/influence-mode.js?v=1092"></script>
-<script src="assets/bubbles.js?v=1092" defer></script>
-<script src="assets/phone-maps.js?v=1092"></script>
-<script src="assets/desktop-maps.js?v=1092"></script>
-<script src="assets/chat-resize.js?v=1092"></script>
-<script src="assets/frame-refusers.js?v=1092"></script>
-<script src="assets/link-pane.js?v=1092"></script>
-<script src="assets/tab-suggest.js?v=1092"></script>
-<script src="assets/permalinks.js?v=1092"></script>
+<script src="assets/typeset.js?v=1093"></script>
+<script src="assets/note-aids.js?v=1093" defer></script>
+<script src="assets/place-list.js?v=1093" defer></script>
+<script src="assets/chat-share.js?v=1093" defer></script>
+<script src="assets/note-files.js?v=1093" defer></script>
+<script src="assets/funding-views.js?v=1093"></script>
+<script src="assets/years.js?v=1093"></script>
+<script src="assets/layers.js?v=1093"></script>
+<script src="assets/critique-gallery-data.js?v=1093"></script>
+<script src="assets/critique-captions.js?v=1093"></script>
+<script src="assets/critique-gallery.js?v=1093"></script>
+<script src="assets/hq-detail.js?v=1093"></script>
+<script src="assets/influence-lenses.js?v=1093"></script>
+<script src="assets/influence-mode.js?v=1093"></script>
+<script src="assets/bubbles.js?v=1093" defer></script>
+<script src="assets/phone-maps.js?v=1093"></script>
+<script src="assets/desktop-maps.js?v=1093"></script>
+<script src="assets/chat-resize.js?v=1093"></script>
+<script src="assets/frame-refusers.js?v=1093"></script>
+<script src="assets/link-pane.js?v=1093"></script>
+<script src="assets/tab-suggest.js?v=1093"></script>
+<script src="assets/permalinks.js?v=1093"></script>
 </body>
 </html>
