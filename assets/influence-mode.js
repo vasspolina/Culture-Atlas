@@ -1034,6 +1034,13 @@
     HITS.forEach(h => { const d = Math.hypot(h.x - mx, h.y - my); if (d <= bd && h.f.hq) { bd = d; best = h; } });
     return best ? { key: best.f.key, x: best.x, y: best.y } : null;
   };
+  // The dot a zoom step holds when there is no pointer to say which (the + and - buttons and keys): the picked funder's,
+  // if it is drawn, or else the dot within `reach` px of the given point (the map's middle).
+  window.atlasInfluenceStepDot = (mx, my, reach) => {
+    if (!on) return null;
+    const h = picked && picked.hq ? HITS.find(q => q.f === picked) : null;
+    return h ? { key: h.f.key, x: h.x, y: h.y } : window.atlasInfluenceDotAt(mx, my, reach);
+  };
   window.atlasInfluenceDot = key => {
     if (!on) return null;
     const f = BY_FUNDER.get(key); if (!f || !f.hq) return null;
