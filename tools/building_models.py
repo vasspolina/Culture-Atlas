@@ -334,6 +334,11 @@ dest = ROOT / 'assets' / 'buildings'
 dest.mkdir(exist_ok=True)
 index = dest / 'index.json'
 have = set(json.load(open(index, encoding='utf-8'))) if index.exists() else set()
+# Buildings drawn by hand (tools/buildings_by_hand.py) are left as they are: not asked for, not overwritten, not removed.
+by_hand = dest / 'by_hand.json'
+kept = set(json.load(open(by_hand, encoding='utf-8'))) if by_hand.exists() else set()
+records = [r for r in records if r['id'] not in kept]
+have |= kept
 asked, failed = set(), 0
 for at in range(0, len(records), BATCH):
     batch = records[at:at + BATCH]
@@ -358,7 +363,7 @@ for at in range(0, len(records), BATCH):
 if not only and not limit and not failed:
     # A whole run: a file whose record is gone from the atlas goes too.
     for f in dest.glob('*.json'):
-        if f.name != 'index.json' and f.stem not in asked:
+        if f.name not in ('index.json', 'by_hand.json') and f.stem not in asked and f.stem not in kept:
             f.unlink()
             have.discard(f.stem)
 json.dump(sorted(have), open(index, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -3878,3 +3878,5 @@ body.gossip-mode-active #cityMapContainer{--wc-ground:#ffeff1;--wc-ink:#000;--wc
 }
 /* The open space's symbol gives way to its drawn building (index.html, xrayMarkSync): the building is the mark, the name stays. */
 :is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer.xray-has-building .custom-inst-pin.popup-active :is(.inst-pin-dot,.pin-pulse-aura){visibility:hidden!important}
+/* A mark that is the space's own facade (index.html, xrayFacadeGlyph): eleven cells of three pixels. */
+:is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer.street-poster .custom-inst-pin .inst-pin-dot.inst-pin-facade{width:33px!important;height:33px!important}
