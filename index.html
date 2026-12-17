@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1091"></script>
+  <script src="assets/load-image-data.js?v=1092"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1091">
-  <link rel="stylesheet" href="assets/sheet.css?v=1091">
-  <script src="assets/config.js?v=1091"></script>
-  <script src="assets/analytics.js?v=1091"></script>
-  <script src="assets/subtopic.js?v=1091"></script>
-  <script src="assets/record-questions.js?v=1091"></script>
-  <script src="assets/landing.js?v=1091"></script>
-  <script src="assets/names.js?v=1091"></script>
-  <script src="assets/grounding.js?v=1091"></script>
-  <script src="assets/repeats.js?v=1091"></script>
-  <script src="assets/plain-words.js?v=1091"></script>
-  <script src="assets/critic-answer.js?v=1091"></script>
-  <script src="assets/intro-narration.js?v=1091"></script>
-  <script src="assets/first-search.js?v=1091"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1092">
+  <link rel="stylesheet" href="assets/sheet.css?v=1092">
+  <script src="assets/config.js?v=1092"></script>
+  <script src="assets/analytics.js?v=1092"></script>
+  <script src="assets/subtopic.js?v=1092"></script>
+  <script src="assets/record-questions.js?v=1092"></script>
+  <script src="assets/landing.js?v=1092"></script>
+  <script src="assets/names.js?v=1092"></script>
+  <script src="assets/grounding.js?v=1092"></script>
+  <script src="assets/repeats.js?v=1092"></script>
+  <script src="assets/plain-words.js?v=1092"></script>
+  <script src="assets/critic-answer.js?v=1092"></script>
+  <script src="assets/intro-narration.js?v=1092"></script>
+  <script src="assets/first-search.js?v=1092"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1091"></script>
+  <script src="assets/load-image.js?v=1092"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1214,8 +1214,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1091"></script>
-  <script src="assets/money-ids.js?v=1091"></script>
+  <script src="assets/institutions.js?v=1092"></script>
+  <script src="assets/money-ids.js?v=1092"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7393,7 +7393,7 @@ return maplibregl$1;
         if (!mapEl || !cityVectorMap) return;
         mapEl.classList.add('map-zoomed-in');
         mapEl.classList.remove('map-zoomed-out');
-        if (cityVectorMap.getZoom() < 15.2 && typeof hideBuildingXray === 'function') hideBuildingXray(true);
+        if (cityVectorMap.getZoom() < 15.2 && typeof hideBuildingXray === 'function') { hideBuildingXray(true); if (typeof xrayTownSync === 'function') xrayTownSync(); }
       }
       // Where each space's name tag goes: above its mark, else below, right or left, else hidden until hovered. Tags may not cover
       // one another or another space's mark.
@@ -7593,6 +7593,13 @@ return maplibregl$1;
       cityVectorMap.on('moveend', () => {
         if (tagFrame) { cancelAnimationFrame(tagFrame); tagFrame = 0; }
         resolveCityMarkerCollisions();
+        if (typeof xrayTownSync === 'function') xrayTownSync();
+      });
+      // And when the tiles have come: a building is found in them.
+      cityVectorMap.on('idle', () => {
+        // The open building too, if it was looked for before its tiles or its grounds had come.
+        try { if (XRAY.inst && !XRAY.building && !XRAY.waiting && xrayFindBuilding(XRAY.inst.lon, XRAY.inst.lat, atlasSiteOf(XRAY.inst))) showBuildingXray(XRAY.inst); } catch (e) { /* drawn on the next rest */ }
+        if (typeof xrayTownSync === 'function') xrayTownSync();
       });
       cityVectorMap.on('rotate', () => {
       });
@@ -8464,6 +8471,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           if (f) break;
         }
         if (!f && !ownGround && cityVectorMap.getLayer && cityVectorMap.getLayer('building')) near = xrayNearestFootprint(pt);
+        // A space with grounds of its own, pinned on its forecourt or its lawn (the Vietnam Military History Museum: the pin
+        // is 100 m in front of the building; user, 17 Dec 2026: "no draving here"): the largest building standing on those
+        // grounds is the space's.
+        if (!f && Array.isArray(ownGround)) near = xrayLargestOnGround(ownGround);
       } catch (e) { f = null; near = null; }
       if (near) f = near.feature;
       if (!f) return null;
@@ -8523,6 +8534,22 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // within 20px of the point (about 18 m at the building view's zoom), or within 90px (about 80 m) and at least 1.6 times
     // nearer than the next one, so a point among many similar buildings is left without an outline, not given a neighbour's.
     const XRAY_REACH_PX = 90, XRAY_SURE_PX = 20, XRAY_SURE_RATIO = 1.6;
+    function xrayLargestOnGround(ground) {
+      if (typeof cityVectorMap.querySourceFeatures !== 'function') return null;
+      const feats = cityVectorMap.querySourceFeatures('openmaptiles', { sourceLayer: 'building' }) || [];
+      const area = ring => { let a = 0; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) a += (ring[j][0] + ring[i][0]) * (ring[j][1] - ring[i][1]); return Math.abs(a); };
+      let best = null, bestA = 0;
+      for (const f of feats) {
+        const g = f.geometry;
+        const polys = !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+        for (const poly of polys) {
+          if (!poly[0] || poly[0].length < 4) continue;
+          const c = xrayCentroid({ type: 'Polygon', coordinates: poly }), a = area(poly[0]);
+          if (a > bestA && ground.some(ring => Array.isArray(ring) && ring.length > 2 && xrayInRing(ring, c[0], c[1]))) { bestA = a; best = { feature: f, geometry: { type: 'Polygon', coordinates: poly } }; }
+        }
+      }
+      return best;
+    }
     function xrayNearestFootprint(pt) {
       const r = XRAY_REACH_PX;
       const feats = cityVectorMap.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['building'] }) || [];
@@ -8897,13 +8924,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // The building as OpenStreetMap maps it in three dimensions, where the atlas holds that (assets/buildings/); the tiles'
       // footprint and height otherwise, and until the file has come.
       const mapped = xrayModelOf(inst);
-      XRAY.building = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, !!atlasSiteOf(inst));
+      XRAY.building = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst));
       // The camera is set again when the file comes, if it was set on the tiles' footprint meanwhile: the file may say which side to look from.
       if (mapped === undefined) xrayModelLoad(inst).then(m => { const again = XRAY.refit === inst; XRAY.refit = null; if (m && XRAY.inst === inst && isCityStreetViewActive) { if (again) XRAY.fit = inst; showBuildingXray(inst); } });
       xrayMarkSync();
       xraySyncModeBar(true);
       if (XRAY.fit === inst && XRAY.building) { XRAY.fit = null; if (mapped === undefined) XRAY.refit = inst; xrayFit(XRAY.building); }
       xrayDraw(inst);
+      xrayTownSync();
       renderBuildingInsidePanel(inst);
       fetchWikidataFacts(inst).then(() => { if (XRAY.inst === inst) { xrayDraw(inst); renderBuildingInsidePanel(inst); } });
     }
@@ -9071,23 +9099,19 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       try { src = cityVectorMap.getSource('xray-volume'); } catch (e) { src = null; }
       const shell = cityScreenLayer('xray-shell');
       if (!src || !shell) return false;
+      xrayOwn.segs = segs; xrayOwn.volumes = volumes;
       const shut = r => (r.length && (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1]) ? r.concat([r[0]]) : r).map(p => [p[0], p[1]]);
-      src.setData({ type: 'FeatureCollection', features: volumes.map(w => ({ type: 'Feature', properties: { b: w.b, h: w.h }, geometry: { type: 'Polygon', coordinates: w.rings ? w.rings.map(shut) : [shut(w.ring)] } })) });
-      shell.setSegments(segs);
+      const all = volumes.concat(xrayTown.volumes);
+      src.setData({ type: 'FeatureCollection', features: all.map(w => ({ type: 'Feature', properties: { b: w.b, h: w.h }, geometry: { type: 'Polygon', coordinates: w.rings ? w.rings.map(shut) : [shut(w.ring)] } })) });
+      shell.setSegments(xrayTown.segs.length ? segs.concat(xrayTown.segs) : segs);
       return true;
     }
-
-    function xrayDraw(inst) {
-      const b = XRAY.building;
-      const wire = xrayWire();
-      if (!wire) return;
-      if (!b) { wire.setSegments([]); xrayShellSet([], []); return; }
+    // A building's shell, part by part, each at its own heights, so wings and towers keep theirs: the walls to the eave as a
+    // volume with a ring at the foot and the eave and a standing edge at every corner, and the roof over them. A part with a
+    // courtyard keeps a flat top: the roof shapes are for a plain outline.
+    function xrayShellOf(b, shell, volumes) {
       const parts = b.parts && b.parts.length ? b.parts : null;
-      const cats = xrayCategories(inst), n = cats.length, h = parts ? Math.max(...parts.map(q => q.height)) : Math.max(b.height, b.base + 3);
-      const segs = [], shell = [], volumes = [];
-      // The shell, part by part, each at its own heights, so wings and towers keep theirs: the walls to the eave as a volume
-      // with a ring at the foot and the eave and a standing edge at every corner, and the roof over them. A part with a
-      // courtyard keeps a flat top: the roof shapes are for a plain outline.
+      const h = parts ? Math.max(...parts.map(q => q.height)) : Math.max(b.height, b.base + 3);
       (parts || [{ geometry: b.geometry, base: b.base, height: h }]).forEach(q => {
         const polys = q.geometry.type === 'Polygon' ? [q.geometry.coordinates] : q.geometry.coordinates;
         polys.forEach(rings => {
@@ -9100,6 +9124,72 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           } else rings.forEach(r => xrayRingSegments(r, q.base, shell));
         });
       });
+      return h;
+    }
+
+    // EVERY SPACE'S BUILDING, ONCE THE MAP IS CLOSE (user, 17 Dec 2026: "it only shows building when i click on it make all
+    // buildings show on zoom"). From the zoom at which the building view stays open (15.2), each space on the sheet has its
+    // building standing, drawn the same way as the open one and in the same two layers, so a wall of one hides the edges of
+    // another. A building is worked out once and kept: from its file where the atlas holds one (assets/buildings/), from the
+    // tiles otherwise, and a file still on its way is drawn from the tiles until it comes. The open building is drawn by
+    // xrayDraw and left out here. Runs where the camera comes to rest and when the tiles have come; the layers are set again
+    // only when the set of buildings changed.
+    const XRAY_TOWN_ZOOM = 15.2, XRAY_TOWN_MAX = 80;
+    const xrayOwn = { segs: [], volumes: [] };
+    const xrayTown = { segs: [], volumes: [], kept: new Map(), key: '', byId: null };
+    function xrayTownSet(segs, volumes, key) {
+      if (key === xrayTown.key) return;
+      xrayTown.segs = segs; xrayTown.volumes = volumes; xrayTown.key = key;
+      xrayShellSet(xrayOwn.segs, xrayOwn.volumes);
+    }
+    function xrayTownSync() {
+      if (!cityVectorMap || !isCityStreetViewActive || typeof cityVectorMap.getZoom !== 'function' || cityVectorMap.getZoom() < XRAY_TOWN_ZOOM) { xrayTownSet([], [], ''); return; }
+      if (!xrayLayersReady() || !cityScreenLayer('xray-shell')) return;
+      if (!xrayTown.byId) { xrayTown.byId = new Map(); ALL_INSTITUTIONS.forEach(i => xrayTown.byId.set(String(i.id || i.name), i)); }
+      const size = xrayMapSize(), near = [];
+      document.querySelectorAll('#cityMapContainer .custom-inst-pin[data-entity-id]').forEach(pin => {
+        if (pin.style.display === 'none') return;
+        const inst = xrayTown.byId.get(pin.getAttribute('data-entity-id'));
+        if (!inst || inst === XRAY.inst || !Number.isFinite(inst.lon) || !Number.isFinite(inst.lat)) return;
+        let pt = null;
+        try { pt = cityVectorMap.project([inst.lon, inst.lat]); } catch (e) { pt = null; }
+        if (!pt || pt.x < -80 || pt.y < -80 || pt.x > size.w + 80 || pt.y > size.h + 80) return;
+        near.push({ inst, d: Math.hypot(pt.x - size.w / 2, pt.y - size.h / 2) });
+      });
+      near.sort((a, b) => a.d - b.d);
+      const segs = [], volumes = [], key = [], seen = new Set();
+      near.slice(0, XRAY_TOWN_MAX).forEach(({ inst }) => {
+        const id = String(inst.id || inst.name);
+        let had = xrayTown.kept.get(id);
+        if (!had) {
+          const mapped = xrayModelOf(inst);
+          if (mapped === undefined) xrayModelLoad(inst).then(m => { if (m) xrayTownSync(); });
+          let b = null;
+          try { b = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst)); } catch (e) { b = null; }
+          if (!b || !b.geometry) return;
+          had = { segs: [], volumes: [], at: JSON.stringify((xrayRings(b.geometry)[0] || [])[0] || id) };
+          xrayShellOf(b, had.segs, had.volumes);
+          if (mapped !== undefined) xrayTown.kept.set(id, had);
+        }
+        // Two spaces in one building: the building is drawn once.
+        if (seen.has(had.at)) return;
+        seen.add(had.at);
+        key.push(id + ':' + had.segs.length);
+        had.segs.forEach(sg => segs.push(sg));
+        had.volumes.forEach(v => volumes.push(v));
+      });
+      xrayTownSet(segs, volumes, key.join('|'));
+    }
+    window.xrayTownSync = xrayTownSync;
+
+    function xrayDraw(inst) {
+      const b = XRAY.building;
+      const wire = xrayWire();
+      if (!wire) return;
+      if (!b) { wire.setSegments([]); xrayShellSet([], []); return; }
+      const cats = xrayCategories(inst), n = cats.length;
+      const segs = [], shell = [], volumes = [];
+      const h = xrayShellOf(b, shell, volumes);
       // The contents (one slab of lines per kind of material the record holds) were drawn inside a shell seen through. In a
       // building that stands solid they read as more walls, and nothing on the page names them, so they are left out; a map
       // that cannot take the volume draws the shell and the contents as lines, as before.
@@ -9154,6 +9244,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       XRAY.inst = null; XRAY.waiting = false; XRAY.mode = 'xray'; if (keepFit !== true) XRAY.fit = null;
       xraySyncModeBar(false);
       xrayClearDrawing();
+      xrayTownSync();
       document.getElementById('buildingInsidePanel')?.classList.add('hidden');
       if (XRAY.hidSheet) {
         XRAY.hidSheet = false;
@@ -11394,14 +11485,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1091';
+    const ATLAS_RELEASE = 'culture-atlas-v1092';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1091').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1092').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -24069,27 +24160,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1091"></script>
-<script src="assets/note-aids.js?v=1091" defer></script>
-<script src="assets/place-list.js?v=1091" defer></script>
-<script src="assets/chat-share.js?v=1091" defer></script>
-<script src="assets/note-files.js?v=1091" defer></script>
-<script src="assets/funding-views.js?v=1091"></script>
-<script src="assets/years.js?v=1091"></script>
-<script src="assets/layers.js?v=1091"></script>
-<script src="assets/critique-gallery-data.js?v=1091"></script>
-<script src="assets/critique-captions.js?v=1091"></script>
-<script src="assets/critique-gallery.js?v=1091"></script>
-<script src="assets/hq-detail.js?v=1091"></script>
-<script src="assets/influence-lenses.js?v=1091"></script>
-<script src="assets/influence-mode.js?v=1091"></script>
-<script src="assets/bubbles.js?v=1091" defer></script>
-<script src="assets/phone-maps.js?v=1091"></script>
-<script src="assets/desktop-maps.js?v=1091"></script>
-<script src="assets/chat-resize.js?v=1091"></script>
-<script src="assets/frame-refusers.js?v=1091"></script>
-<script src="assets/link-pane.js?v=1091"></script>
-<script src="assets/tab-suggest.js?v=1091"></script>
-<script src="assets/permalinks.js?v=1091"></script>
+<script src="assets/typeset.js?v=1092"></script>
+<script src="assets/note-aids.js?v=1092" defer></script>
+<script src="assets/place-list.js?v=1092" defer></script>
+<script src="assets/chat-share.js?v=1092" defer></script>
+<script src="assets/note-files.js?v=1092" defer></script>
+<script src="assets/funding-views.js?v=1092"></script>
+<script src="assets/years.js?v=1092"></script>
+<script src="assets/layers.js?v=1092"></script>
+<script src="assets/critique-gallery-data.js?v=1092"></script>
+<script src="assets/critique-captions.js?v=1092"></script>
+<script src="assets/critique-gallery.js?v=1092"></script>
+<script src="assets/hq-detail.js?v=1092"></script>
+<script src="assets/influence-lenses.js?v=1092"></script>
+<script src="assets/influence-mode.js?v=1092"></script>
+<script src="assets/bubbles.js?v=1092" defer></script>
+<script src="assets/phone-maps.js?v=1092"></script>
+<script src="assets/desktop-maps.js?v=1092"></script>
+<script src="assets/chat-resize.js?v=1092"></script>
+<script src="assets/frame-refusers.js?v=1092"></script>
+<script src="assets/link-pane.js?v=1092"></script>
+<script src="assets/tab-suggest.js?v=1092"></script>
+<script src="assets/permalinks.js?v=1092"></script>
 </body>
 </html>
