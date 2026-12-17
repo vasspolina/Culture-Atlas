@@ -12474,8 +12474,17 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         // so the point that was under the wheel is under it afterwards.
         if (zoomAnchor && !isDragging) {
           const acx = width / 2, acy = globeCY();
-          const before = unproject(zoomAnchor.x, zoomAnchor.y, prevR, acx, acy);
-          if (before) {
+          // Over a funder's dot on the Influence map the dot is what stays still, not the ground under it: the dot stands
+          // beside its office, not on it (assets/influence-mode.js, atlasInfluenceDot), so the office is turned to where
+          // it must be for the dot to be back under the pointer.
+          const dot = zoomAnchor.key && window.atlasInfluenceDot ? window.atlasInfluenceDot(zoomAnchor.key) : null;
+          const dotTo = dot ? screenToView(zoomAnchor.x - dot.dx, zoomAnchor.y - dot.dy, currentRadius, acx, acy) : null;
+          const before = dotTo ? null : unproject(zoomAnchor.x, zoomAnchor.y, prevR, acx, acy);
+          if (dotTo) {
+            const a = geoToView(dot.lon, dot.lat), b = dotTo;
+            const ax = a[1] * b[2] - a[2] * b[1], ay = a[2] * b[0] - a[0] * b[2], az = a[0] * b[1] - a[1] * b[0];
+            turnView(ax, ay, az, toDeg(Math.atan2(Math.hypot(ax, ay, az), a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+          } else if (before) {
             // The point that was under the wheel, where it is now, turned straight back to under the wheel.
             const a = geoToView(before.lon, before.lat);
             const b = screenToView(zoomAnchor.x, zoomAnchor.y, currentRadius, acx, acy);
@@ -23845,6 +23854,16 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // meant to reach the closest globe view does not drop into the street map; it resets once the wheel zooms out again.
     let globeOverZoom = 1;
 
+    // The point a zoom holds still. With a funder's dot within `reach` px of it on the Influence map, the zoom holds that
+    // dot where it stands (12px for a mouse, 24px between two fingers); a zoom already holding that dot keeps the place
+    // it began at, so a run of wheel notches does not let it creep.
+    function dotAnchor(x, y, reach) {
+      const d = window.atlasInfluenceDotAt ? window.atlasInfluenceDotAt(x, y, reach) : null;
+      if (!d) return { x, y };
+      if (zoomAnchor && zoomAnchor.key === d.key) return zoomAnchor;
+      return { x: d.x, y: d.y, key: d.key };
+    }
+
     // Smooth, Gradual Exponential Wheel & Trackpad Zoom (Predictable & Stable)
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
@@ -23873,7 +23892,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       // Zoom about the place under the wheel, when the wheel is over the globe.
       const wrect = canvas.getBoundingClientRect();
       const wx = e.clientX - wrect.left, wy = e.clientY - wrect.top;
-      zoomAnchor = unproject(wx, wy, currentRadius, width / 2, globeCY()) ? { x: wx, y: wy } : null;
+      zoomAnchor = unproject(wx, wy, currentRadius, width / 2, globeCY()) ? dotAnchor(wx, wy, 12) : null;
       if (e.pointerType !== 'touch') lastPointer = { x: e.clientX, y: e.clientY };
 
       if (targetRadius < baseRadius * 1.3 && selectedCountryFilter !== 'all') {
@@ -24097,7 +24116,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - trect.top;
         // Spreading on past the globe's limit, by a quarter again, goes on into the street map.
         if (initialZoomRadius * scale >= getMaxRadius() * 1.25 && globeAtMaxZoom() && zoomPastGlobe(mx, my, HANDOVER_REACH)) { touchDistance = 0; return; }
-        zoomAnchor = unproject(mx, my, currentRadius, width / 2, globeCY()) ? { x: mx, y: my } : null;
+        zoomAnchor = unproject(mx, my, currentRadius, width / 2, globeCY()) ? dotAnchor(mx, my, 24) : null;
         // A twist of the two fingers turns the picture with them: the globe has no up.
         const ang = Math.atan2(e.touches[1].clientY - e.touches[0].clientY, e.touches[1].clientX - e.touches[0].clientX);
         let dA = ang - touchAngle;
