@@ -15,6 +15,7 @@ Each description below is the script's own docstring; read the script for detail
 | Script | What it does |
 |---|---|
 | `import_bureaucracy.py` | Read the agents' output for data/bureaucracy_prompt.md into the records. |
+| `import_changed_works.py` | Attach the cases of works that were altered, removed or cancelled to the records of the spaces where it happened. |
 | `import_details_reports.py` | Details card text from research reports written to data/details_prompt.md. |
 | `import_financing_scale.py` | Read the agents' output for data/financing_scale_prompt.md into the records. |
 | `import_gossip_accounts.py` | Attach the individual accounts retained by data/gossip_research.md (rows R01…, RD01…) to the Atlas records they name. |
