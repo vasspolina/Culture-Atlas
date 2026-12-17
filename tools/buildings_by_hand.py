@@ -1,24 +1,40 @@
 #!/usr/bin/env python3
 """Buildings drawn by hand, for the building view, where OpenStreetMap's own mapping is too plain to draw from.
 
-tools/building_models.py takes each space's building as OpenStreetMap maps it. A few landmark buildings are mapped there
-as one flat block (the Guggenheim in New York: no rotunda), and the building view then shows a box. Such a building is
-described here instead, in metres, from photographs and published dimensions, and written in the same form as the mapped
-ones (plus `v`, the bearing the camera looks along when the building opens, and `g`, the building's mark on the map as rows of cells): assets/buildings/<record id>.json, with the id added to assets/buildings/index.json and to
-assets/buildings/by_hand.json, the list building_models.py reads so that it neither overwrites nor removes these files.
+tools/building_models.py takes each space's building as OpenStreetMap maps it. Many landmark buildings are mapped there
+as one flat block (the Guggenheim in New York: no rotunda) or at one height (the Louvre: 9.6 m, no pyramid), and the
+building view then shows a box. Such a building is described here instead, in metres, from photographs and published
+dimensions: one file each, tools/by_hand/<record id>.py, with a function draw(h) that returns
+    {'o': outline rings, 'p': parts, 'v': bearing the camera looks along when the building opens, 'g': its mark}
+in the form of the mapped ones (assets/buildings/<record id>.json). `h` gives the file what it needs:
+    h.pin                    (lat, lon) of the record
+    h.site(bearing)          a frame in metres at the pin (or h.site(bearing, lat, lon)): .at .ring .box .circle .arc
+    h.part(ring, base, top, roof=0, shape='')    one part; roof is the roof's height, inside base..top
+    h.mapped                 what OpenStreetMap maps (tools/by_hand/mapped/<id>.json: {'o', 'p'}), or None
+    h.load(name)             a JSON file kept beside it in tools/by_hand/mapped/
+Roof shapes the page draws: flat, gabled, hipped, half-hipped, pyramidal, cone, skillion, mansard, round, dome, onion.
+A mark is rows of cells, top row first, '#' filled, at most 11 by 11.
 
-Usage: python3 tools/buildings_by_hand.py
+The ids are added to assets/buildings/index.json and listed in assets/buildings/by_hand.json, which building_models.py
+reads so that it neither overwrites nor removes these files.
+
+Usage: python3 tools/buildings_by_hand.py                    write every hand-drawn building
+       python3 tools/buildings_by_hand.py --check ID [PNG]   build one in memory, check it, print it; PNG: a picture of it
 """
 import json
 import math
+import runpy
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / 'assets' / 'buildings'
+HAND = ROOT / 'tools' / 'by_hand'
+SHAPES = {'', 'flat', 'gabled', 'hipped', 'half-hipped', 'pyramidal', 'cone', 'skillion', 'mansard', 'round', 'dome', 'onion'}
 
 
 class Site:
-    """A local frame in metres: `along` runs with the street the building faces, `out` runs square to it, to its right."""
+    """A local frame in metres: `along` runs with the bearing given, `out` runs square to it, to its right."""
 
     def __init__(self, lat, lon, bearing):
         self.lat, self.lon = lat, lon
@@ -31,6 +47,11 @@ class Site:
         e, n = along * self.u[0] + out * self.v[0], along * self.u[1] + out * self.v[1]
         return [round(self.lon + e / self.k, 6), round(self.lat + n / 111320, 6)]
 
+    def of(self, lonlat):
+        """The other way: (along, out) of a [lon, lat]."""
+        e, n = (lonlat[0] - self.lon) * self.k, (lonlat[1] - self.lat) * 111320
+        return (e * self.u[0] + n * self.u[1], e * self.v[0] + n * self.v[1])
+
     def ring(self, pts):
         r = [self.at(a, o) for a, o in pts]
         return r + [r[0]]
@@ -41,132 +62,163 @@ class Site:
     def circle(self, a, o, radius, n=36):
         return self.ring([(a + radius * math.cos(2 * math.pi * i / n), o + radius * math.sin(2 * math.pi * i / n)) for i in range(n)])
 
+    def arc(self, a, o, r_in, r_out, deg0, deg1, n=24):
+        """A piece of a ring between two radii, from deg0 to deg1 (0 = along, 90 = out)."""
+        t = [math.radians(deg0 + (deg1 - deg0) * i / n) for i in range(n + 1)]
+        outer = [(a + r_out * math.cos(x), o + r_out * math.sin(x)) for x in t]
+        inner = [(a + r_in * math.cos(x), o + r_in * math.sin(x)) for x in reversed(t)]
+        return self.ring(outer + inner)
+
 
 def part(ring, base, top, roof=0, shape=''):
     return [[ring], base, top, roof, shape, None, 0]
 
 
-def guggenheim():
-    """Solomon R. Guggenheim Museum, 1071 Fifth Avenue (Frank Lloyd Wright, 1959; annex Gwathmey Siegel, 1992).
+class Hand:
+    def __init__(self, rec):
+        self.id = rec['id']
+        self.pin = (rec['lat'], rec['lon'])
+        f = HAND / 'mapped' / (rec['id'] + '.json')
+        self.mapped = json.load(open(f, encoding='utf-8')) if f.exists() else None
+        self.part = part
 
-    From the view from Fifth Avenue and 88th Street (Wikimedia Commons, "Solomon R. Guggenheim Museum (48059131351).jpg"),
-    views across the Central Park reservoir, and the dimensions in the building's Wikipedia article: a bowl-shaped main
-    gallery to the south, a four-storey monitor to the north and a ten-storey annex to the northeast; the skylight at about
-    29 m; the annex 9.8 m deep and 41 m tall. The rotunda's place and its top width (39 m) are the circle that the curved
-    side of OpenStreetMap's footprint fits. `along` runs up Fifth Avenue from 88th Street to 89th; `out` runs away from the
-    avenue; the frontage is at out = -12.8, the lot from along = -28.5 to 33.
-    """
-    s = Site(40.782993, -73.958925, 28.5)
-    ra, ro = -9.0, 2.5            # the rotunda's middle
-    p = []
-    # The ground: the glazed drum under the rotunda, set back, and the low wing that runs north to the monitor.
-    p.append(part(s.circle(ra, ro, 13.0), 0, 4.6))
-    p.append(part(s.box(-4, 33, -10.5, 7.4), 0, 4.6))
-    # The long band at the first floor: a wide ring round the rotunda that runs on up the avenue as a bridge to the monitor.
-    p.append(part(s.circle(ra, ro, 17.6), 4.6, 9.4))
-    p.append(part(s.box(-9, 26, -12.8, -2), 4.6, 9.4))
-    # The bowl: four bands, each wider than the one below, with a shadowed gap under each.
-    z = 9.4
-    for radius, height in ((16.3, 3.6), (17.4, 3.6), (18.5, 3.6), (19.5, 4.2)):
-        p.append(part(s.circle(ra, ro, radius - 1.6), z, z + 0.8))
-        p.append(part(s.circle(ra, ro, radius), z + 0.8, z + 0.8 + height))
-        z += 0.8 + height
-    # The roof: a low drum and the skylight's dome, to 29 m.
-    p.append(part(s.circle(ra, ro, 9.4), z, 29.0, 29.0 - z - 0.6, 'dome'))
-    # Behind the bowl on 88th Street: the service block and the stair tower that stands beside the bands.
-    p.append(part(s.box(-28.5, 2.5, 15.5, 21.7), 0, 13.0))
-    p.append(part(s.box(-28.5, -17.5, 16.5, 21.7), 13.0, 21.0))
-    # The monitor: a small drum with one projecting ring, on the corner of 89th Street.
-    ma, mo = 24.0, -4.0
-    p.append(part(s.circle(ma, mo, 7.6, 24), 9.4, 11.4))
-    p.append(part(s.circle(ma, mo, 8.8, 24), 11.4, 13.4))
-    p.append(part(s.circle(ma, mo, 7.6, 24), 13.4, 16.6))
-    # The annex: a thin slab behind the monitor, its broad face to the avenue.
-    p.append(part(s.box(4, 33, 7.4, 17.2), 0, 41.0))
-    # The ground the building stands on, as OpenStreetMap outlines it, in metres east and north of the pin.
-    outline = [(21.4, 26.0), (30.9, 20.6), (23.7, 7.5), (16.2, -5.9), (20.5, -8.2), (19.0, -10.9), (11.1, -25.2), (5.4, -35.4),
-               (2.8, -32.8), (1.6, -33.0), (-12.3, -25.2), (-15.7, -22.5), (-18.4, -19.1), (-22.2, -16.4), (-23.6, -13.9),
-               (-24.1, -11.1), (-23.3, -7.6), (-21.6, -6.5), (-20.5, -2.0), (-19.0, 1.0), (-16.2, 4.7), (-12.6, 7.5),
-               (-9.6, 9.1), (-2.9, 21.6), (4.5, 35.1)]
-    o = [[round(s.lon + e / s.k, 6), round(s.lat + n / 111320, 6)] for e, n in outline]
-    # Seen from Fifth Avenue, as in the photographs: the camera looks east across the avenue at the bowl.
-    # Its mark on the map: the same view as a few cells, the annex behind the bowl's widening bands.
-    mark = ['##.........',
-            '##.########',
-            '##.........',
-            '##..######.',
-            '##.........',
-            '##...####..',
-            '##.........',
-            '###########',
-            '#####.#####']
-    return {'o': [o + [o[0]]], 'p': p, 'v': 80, 'g': mark}
+    def site(self, bearing, lat=None, lon=None):
+        return Site(self.pin[0] if lat is None else lat, self.pin[1] if lon is None else lon, bearing)
+
+    def load(self, name):
+        return json.load(open(HAND / 'mapped' / name, encoding='utf-8'))
 
 
-def louvre():
-    """Louvre, Paris (Lescot, Le Vau, Perrault, Visconti and Lefuel, 1546 to 1880; pyramid I. M. Pei, 1989).
-
-    OpenStreetMap outlines the palace well, with its six inner courts, but gives it one height of 9.6 m and no pyramid, so
-    it stood as a low slab. Here the outline is kept (tools/by_hand_outlines/louvre-paris.json) and stands to the cornice,
-    22 m; on it the pavilions with their tall roofs, where the photographs show them (views across the Cour Napoleon and
-    from the Carrousel, Wikimedia Commons); in the court the glass pyramid at its published size, 35.4 m square and 21.6 m
-    high, and its three small ones. `along` runs from the pyramid east-south-east to the Pavillon de l'Horloge and the Cour
-    Carree; `out` runs south, to the Denon wing and the Seine. The Cour Napoleon lies between out = -62 and out = 64.
-    """
-    s = Site(48.86100, 2.33584, 109.6)
-    outline = json.load(open(ROOT / 'tools' / 'by_hand_outlines' / 'louvre-paris.json', encoding='utf-8'))
-    p = [[outline, 0, 22.0, 0, '', None, 0]]
-    def pavilion(a0, a1, o0, o1, wall, top, shape='mansard'):
-        p.append(part(s.box(a0, a1, o0, o1), 22.0, top, top - wall, shape))
-    # Pavillon de l'Horloge (Sully), at the head of the court: the tallest, under a square dome.
-    pavilion(126, 153, -15, 15, 31, 43, 'dome')
-    # Richelieu and Denon, facing each other across the pyramid.
-    pavilion(-16, 16, -90, -58, 30, 40)
-    pavilion(-16, 16, 60, 92, 30, 40)
-    # The four at the ends of the court's wings: Turgot and Colbert to the north, Mollien and Daru to the south.
-    for a0, a1 in ((-90, -66), (104, 128)):
-        pavilion(a0, a1, -88, -60, 27, 36)
-        pavilion(a0, a1, 62, 90, 27, 36)
-    # Flore on the Seine and Marsan on the rue de Rivoli, at the far ends of the two long wings.
-    pavilion(-378, -350, 114, 145, 30, 41)
-    pavilion(-348, -324, -181, -149, 30, 41)
-    # The gateways through the Seine wing (Lesdiguieres and La Tremoille).
-    pavilion(-169, -156, 121, 141, 27, 32, 'hipped')
-    pavilion(-123, -110, 121, 141, 27, 32, 'hipped')
-    # The Cour Carree: the middles of its north, south and east sides, and its two east corners.
-    pavilion(198, 222, -84, -63, 27, 31, 'hipped')
-    pavilion(198, 222, 62, 86, 27, 31, 'hipped')
-    pavilion(272, 293, -12, 12, 26, 29, 'hipped')
-    p.append(part(s.box(272, 293, -84, -62), 22.0, 26.0))
-    p.append(part(s.box(272, 293, 64, 86), 22.0, 26.0))
-    # The pyramid and its three small ones.
-    p.append(part(s.box(-17.7, 17.7, -17.7, 17.7), 0, 21.6, 21.6, 'pyramidal'))
-    for a, o in ((0, -42), (0, 42), (42, 0)):
-        p.append(part(s.box(a - 4, a + 4, o - 4, o + 4), 0, 4.9, 4.9, 'pyramidal'))
-    # Its mark: the palace with the Horloge pavilion, and the pyramid in front.
-    mark = ['....###....',
-            '#...###...#',
-            '###########',
-            '#.#.#.#.#.#',
-            '###########',
-            '.....#.....',
-            '....#.#....',
-            '...#.#.#...',
-            '..#######..']
-    # Seen from the Carrousel, looking up the court to the Pavillon de l'Horloge.
-    return {'o': outline, 'p': p, 'v': 110, 'g': mark}
+def build(rec):
+    return runpy.run_path(str(HAND / (rec['id'] + '.py')))['draw'](Hand(rec))
 
 
-BY_HAND = {'solomon-r-guggenheim-museum': guggenheim, 'louvre-paris': louvre}
+def check(rec, m):
+    """What is wrong with a model, as a list of sentences; empty when it can be published."""
+    bad = []
+    lat, lon = rec['lat'], rec['lon']
+    k = math.cos(math.radians(lat)) * 111320
+    def far(p):
+        return math.hypot((p[0] - lon) * k, (p[1] - lat) * 111320)
+    if not m.get('o') or not m.get('p'):
+        return ['no outline or no parts']
+    for ring in m['o']:
+        if len(ring) < 4 or ring[0] != ring[-1]:
+            bad.append('an outline ring is not closed or has under 3 corners')
+    for i, q in enumerate(m['p']):
+        if len(q) != 7:
+            bad.append(f'part {i}: not [rings, base, top, roof, shape, direction, across]'); continue
+        rings, base, top, roof, shape = q[0], q[1], q[2], q[3], q[4]
+        if not (top > base >= 0):
+            bad.append(f'part {i}: top {top} is not above base {base}')
+        if roof < 0 or roof > top - base + 1e-6:
+            bad.append(f'part {i}: roof {roof} does not fit between base {base} and top {top}')
+        if shape not in SHAPES:
+            bad.append(f'part {i}: roof shape {shape!r} is not one the page draws')
+        if top > 400:
+            bad.append(f'part {i}: {top} m high')
+        for ring in rings:
+            if len(ring) < 4 or ring[0] != ring[-1]:
+                bad.append(f'part {i}: a ring is not closed or has under 3 corners')
+            if any(far(p) > 1500 for p in ring):
+                bad.append(f'part {i}: a corner is over 1500 m from the pin')
+    g = m.get('g')
+    if g is not None and (not isinstance(g, list) or not g or len(g) > 11 or any(not isinstance(r, str) or len(r) > 11 or set(r) - set('#.') for r in g)):
+        bad.append("the mark is not rows of '#' and '.', at most 11 by 11")
+    if 'v' in m and not (isinstance(m['v'], (int, float)) and 0 <= m['v'] < 360):
+        bad.append('v is not a bearing from 0 to 360')
+    return bad
 
-DEST.mkdir(exist_ok=True)
-records = {r['id'] for r in json.load(open(ROOT / 'institutions.json', encoding='utf-8')) if r.get('id')}
-index = DEST / 'index.json'
-have = set(json.load(open(index, encoding='utf-8'))) if index.exists() else set()
-for rid, draw in BY_HAND.items():
-    assert rid in records, f'{rid} is not a record'
-    json.dump(draw(), open(DEST / (rid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    have.add(rid)
-json.dump(sorted(have), open(index, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-json.dump(sorted(BY_HAND), open(DEST / 'by_hand.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(f'{len(BY_HAND)} drawn by hand: {", ".join(sorted(BY_HAND))}')
+
+def picture(rec, m, path):
+    """The model as the page will stand it, seen from the side it opens on and from behind, and from above."""
+    from PIL import Image, ImageDraw
+    lat, lon = rec['lat'], rec['lon']
+    k = math.cos(math.radians(lat)) * 111320
+    prisms = []   # (ring in metres east/north, base, top)
+    for q in m['p']:
+        ring = [((p[0] - lon) * k, (p[1] - lat) * 111320) for p in q[0][0][:-1]]
+        base, top, roof, shape = q[1], q[2], q[3], q[4]
+        if roof > 0 and shape and shape not in ('flat', 'skillion'):
+            eave, n = top - roof, 6
+            cx, cy = sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
+            if eave > base:
+                prisms.append((ring, base, eave))
+            for i in range(n):
+                c = (i + 1) / n
+                f = math.sqrt(max(0, 1 - c * c)) if shape in ('dome', 'round', 'onion') else 1 - (0.35 * c if shape == 'mansard' else c * 0.92)
+                prisms.append(([(cx + (x - cx) * f, cy + (y - cy) * f) for x, y in ring], eave + roof * i / n, eave + roof * c))
+        else:
+            prisms.append((ring, base, top))
+    W, H = 760, 560
+    img = Image.new('RGB', (W * 2, H * 2), 'white')
+    d = ImageDraw.Draw(img)
+    views = [(m.get("v", 0), 24, 'as it opens (looking along v)'), ((m.get("v", 0) + 180) % 360, 24, 'from behind'),
+             ((m.get("v", 0) + 90) % 360, 24, 'from its left side'), (m.get('v', 0), 89, 'from above')]
+    for n, (bearing, elev, label) in enumerate(views):
+        ox, oy = (n % 2) * W, (n // 2) * H
+        b, e = math.radians(bearing), math.radians(elev)
+        def proj(x, y, z):
+            # right = square to the bearing; depth = along it
+            r = x * math.cos(b) - y * math.sin(b)
+            f = x * math.sin(b) + y * math.cos(b)
+            return (r, f * math.sin(e) + z * math.cos(e), f)
+        pts = [proj(x, y, z) for ring, lo, hi in prisms for x, y in ring for z in (lo, hi)]
+        x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+        y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+        s = min((W - 40) / max(x1 - x0, 1), (H - 60) / max(y1 - y0, 1))
+        def px(p):
+            return (ox + 20 + (p[0] - x0) * s, oy + H - 20 - (p[1] - y0) * s)
+        faces = []
+        for ring, lo, hi in prisms:
+            nn = len(ring)
+            for i in range(nn):
+                a, c = ring[i], ring[(i + 1) % nn]
+                quad = [proj(a[0], a[1], lo), proj(c[0], c[1], lo), proj(c[0], c[1], hi), proj(a[0], a[1], hi)]
+                faces.append((sum(p[2] for p in quad) / 4 - hi * 0.001, [px(p) for p in quad], (238, 238, 238)))
+            roofp = [proj(x, y, hi) for x, y in ring]
+            faces.append((sum(p[2] for p in roofp) / nn - hi * math.tan(e) * 0.9 - 0.01, [px(p) for p in roofp], (255, 255, 255)))
+        for _, poly, fill in sorted(faces, key=lambda f: -f[0]):
+            d.polygon(poly, fill=fill, outline=(60, 60, 60))
+        d.text((ox + 8, oy + 6), f'{label}; bearing {bearing:.0f}', fill=(160, 0, 120))
+    img.save(path)
+
+
+def main():
+    records = {r['id']: r for r in json.load(open(ROOT / 'institutions.json', encoding='utf-8')) if r.get('id')}
+    ids = sorted(f.stem for f in HAND.glob('*.py'))
+    if '--check' in sys.argv:
+        i = sys.argv.index('--check')
+        rid = sys.argv[i + 1]
+        rec = records[rid]
+        m = build(rec)
+        bad = check(rec, m)
+        tops = [q[2] for q in m['p']]
+        print(f"{rid}: {len(m['p'])} parts, tallest {max(tops)} m, opens looking along {m.get('v')}")
+        for row in m.get('g') or ['(no mark)']:
+            print('   ' + row)
+        for b in bad:
+            print('WRONG: ' + b)
+        if len(sys.argv) > i + 2:
+            picture(rec, m, sys.argv[i + 2])
+            print('picture: ' + sys.argv[i + 2])
+        sys.exit(1 if bad else 0)
+    DEST.mkdir(exist_ok=True)
+    index = DEST / 'index.json'
+    have = set(json.load(open(index, encoding='utf-8'))) if index.exists() else set()
+    done = []
+    for rid in ids:
+        assert rid in records, f'{rid} is not a record'
+        m = build(records[rid])
+        bad = check(records[rid], m)
+        assert not bad, f'{rid}: ' + '; '.join(bad)
+        json.dump(m, open(DEST / (rid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        have.add(rid)
+        done.append(rid)
+    json.dump(sorted(have), open(index, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(sorted(done), open(DEST / 'by_hand.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(f'{len(done)} drawn by hand')
+
+
+if __name__ == '__main__':
+    main()
