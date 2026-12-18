@@ -8,7 +8,7 @@
                 to a record only where the record's own text names it, as tools/attach_research.py does.
 
   case wording  eight Bellingcat and WikiLeaks notes the records worded differently (data/research_attach/case_decisions.json had them
-                say a source "does not report on" the museum) take the artifact's wording, on the user's instruction of 19 Oct 2026;
+                say a source "does not report on" the museum) take the artifact's wording;
                 the note keeps its sources and its title, and its date becomes the source's own date.
 Usage: python3 tools/attach_artifact_findings.py && python3 tools/clean_data.py && python3 tools/embed_data.py
 """

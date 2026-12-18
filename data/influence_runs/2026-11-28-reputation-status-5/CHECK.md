@@ -3,8 +3,8 @@
 You check the researchers' entries before they reach the public atlas. Read BRIEF.md in this folder first: it says
 what counts as an entry and how it is written. Then read, and hold every entry to:
 
-- /Users/polinavasilyeva/culture-atlas/sponsor-atlas/work/ubatch/CHECKER.md (editorial rules, binding)
-- /Users/polinavasilyeva/culture-atlas/sponsor-atlas/work/ubatch/SLOP.md (text-slop rules, binding; ignore its output
+- ../sponsor-atlas/work/ubatch/CHECKER.md (editorial rules, binding)
+- ../sponsor-atlas/work/ubatch/SLOP.md (text-slop rules, binding; ignore its output
   format, use the one below)
 
 These entries name living people and say things about their reputations, so the bar is strict. For every entry in

@@ -54,7 +54,7 @@ Run `npm install` once if `node_modules` is missing, then `npm test`. Everything
 
 ### 7. Publish
 
-Commit, push the branch, and open a pull request titled `Daily reports <date>: <n> items (release <n>)` that lists each item with its space, headline and first address, and what was left out. Merge it once it is mergeable (user's instruction, 15 November 2026: the daily update publishes by itself). The merge deploys the site. A day with nothing added still commits its log line and merges it, so the log shows the search was made.
+Commit, push the branch, and open a pull request titled `Daily reports <date>: <n> items (release <n>)` that lists each item with its space, headline and first address, and what was left out. Merge it once it is mergeable: the daily update publishes by itself. The merge deploys the site. A day with nothing added still commits its log line and merges it, so the log shows the search was made.
 
 If `main` has moved and the pull request conflicts (another release was merged the same day), do not resolve the generated files by hand. Start again from the new `main` and run the tool again with the same items file.
 

@@ -1,52 +1,49 @@
-# Leaving it on the table
+# Culture Atlas
 
-Culture Atlas makes information about cultural spaces easier to find and share. It brings together public records for 2,091 museums and cultural spaces in 156 countries, with links to the sources. Journalists, researchers and visitors can use it to find out who funds a space and check the evidence for themselves.
+Culture Atlas collects public records on 2,091 museums and cultural spaces in 156 countries, each linked to its source. Journalists, researchers and visitors can use it to see who funds a space and check the evidence themselves.
 
-A venue can be open today and still have little or no information online. Through Undocumented History, anyone can tell the Atlas about a space missing from the map or add information about a place already listed, such as who funded it, who ran it or what happened there. People can type or speak their contribution, and a person reviews each one before it appears on the map. Artists, venue staff and local communities can use it to put what they know on the public record.
+Through Undocumented History, anyone can add a space missing from the map or information about one already listed, such as who funded it, who ran it or what happened there. Contributions can be typed or spoken, and each is reviewed by a person before it is published.
 
-Live: https://vasspolina.github.io/Culture-Atlas/
+**Live:** https://vasspolina.github.io/Culture-Atlas/
 
-## Run it locally
+## Run locally
 
-No build step and no dependencies. From the repository root:
+No build step or dependencies. From the repository root:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open [http://localhost:8080](http://localhost:8080).
+Then open http://localhost:8080.
 
-To try the Share information form against a local backend, run the report API (see [docs/api.md](docs/api.md)) and set `window.ATLAS_REPORT_API_URL` in `assets/config.js` to its local address; add the page's local origin to `ALLOWED_ORIGINS`.
+To test the Share information form against a local backend, run the report API ([docs/api.md](docs/api.md)), set `window.ATLAS_REPORT_API_URL` in `assets/config.js` to its address, and add the page's local origin to `ALLOWED_ORIGINS`.
 
 ## Project structure
 
 ```
-Culture-Atlas/
-├── index.html          # The whole app, edited in place. The only copy of the atlas page.
-├── money-maps.html     # The money maps page (assets/money-maps.*, built by tools/build_money_maps.py)
-├── reports-admin.html # Moderation page for whistleblower reviews
-├── worker/           # The chat proxy (Cloudflare Worker) and its tests
-├── server/            # Express API for whistleblower reviews
-├── prisma/            # Prisma schema and SQLite database (database file is ignored)
-├── editor/            # The data editor for institutions.json (run tools/editor.py; not deployed)
-├── sw.js               # Service worker (network-first for the page, same-origin cache only)
-├── manifest.json       # PWA manifest
-├── assets/ fonts/      # atlas.css, maplibre-gl.css, images and the typefaces the page loads
-├── institutions.json   # Dataset
-├── docs/               # Feature, design, API, data and deploy documentation
-├── data/               # Research sources, papers, corrections and the inputs behind the dataset (see data/README.md for what every file is)
-├── tools/              # Data pipeline: clean_data (which calls grade_funding), embed_data, build_money_maps, the importers and verify_claims
-└── .github/workflows/  # Deploy to gh-pages on push to main
+index.html         The atlas app
+reports-admin.html Moderation page for whistleblower reviews
+assets/, fonts/    Styles, scripts, images, typefaces, and the money-map data
+institutions.json  The dataset
+server/            Express API for whistleblower reviews
+prisma/            Prisma schema (the SQLite database file is not committed)
+worker/            Chat proxy (Cloudflare Worker) and its tests
+editor/            Local editor for institutions.json (run tools/editor.py; not deployed)
+tools/             Data pipeline: cleaning, grading, embedding, money maps, importers, claim checks
+data/              Research sources and inputs behind the dataset (see data/README.md)
+docs/              Feature, design, API, data and deployment documentation
+sw.js              Service worker (network-first, same-origin cache)
+.github/workflows/ Tests, and deployment to GitHub Pages on push to main
 ```
 
 ## Documentation
 
 | Doc | Covers |
 |---|---|
-| [docs/features.md](docs/features.md) | What the atlas does: chat, globe and map, money maps, studies, influence and gossip modes |
-| [docs/design.md](docs/design.md) | The design sheet, layout rules, and how to edit the page |
-| [docs/api.md](docs/api.md) | Whistleblower reviews, the report API, the Claude chat proxy |
-| [docs/data.md](docs/data.md) | Dataset schema, what the page may show, ratings, verification, the data editor |
+| [docs/features.md](docs/features.md) | Chat, globe and map, money maps, studies, influence and gossip modes |
+| [docs/design.md](docs/design.md) | Layout rules and how to edit the page |
+| [docs/api.md](docs/api.md) | Whistleblower reviews, the report API, the chat proxy |
+| [docs/data.md](docs/data.md) | Dataset schema, display rules, ratings, verification, the data editor |
 | [docs/deploying.md](docs/deploying.md) | Deploying to GitHub Pages |
-| [data/README.md](data/README.md) | Every research file behind the dataset |
+| [data/README.md](data/README.md) | The research files behind the dataset |
 | [tools/README.md](tools/README.md) | The data pipeline scripts |

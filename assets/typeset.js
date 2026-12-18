@@ -199,7 +199,7 @@
     return (l && l.getAttribute('lang')) || document.documentElement.lang || 'en';
   }
 
-  // A grade is named bold, in its own colour (user's instruction, 20 Oct 2026), wherever an answer or a record names it:
+  // A grade is named bold, in its own color, wherever an answer or a record names it:
   // "Grade B", "grade B", "graded B", "rating B". The letter must be a capital, so "graded a little" is left alone; only
   // "grade" reads an old number (Grade 4) as its letter, so "rating 4 out of 5" is left alone; a range (Grade D-F) stays plain.
   // The person's own question, buttons and the landing questions keep their own colour.

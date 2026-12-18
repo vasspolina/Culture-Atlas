@@ -1,7 +1,7 @@
 # Checker job (run r3)
 
-Follow "The checker prompt" at the end of /Users/polinavasilyeva/culture-atlas/wt-bureaucracy-2/data/bureaucracy_prompt.md.
-Read that whole file first. Substitutions: DATE = 2026-10-26, WORKTREE = /Users/polinavasilyeva/culture-atlas/wt-bureaucracy-2,
+Follow "The checker prompt" at the end of data/bureaucracy_prompt.md.
+Read that whole file first. Substitutions: DATE = 2026-10-26, WORKTREE = <repository root>,
 RUN = r3, BATCH = the batch id you were given, BUDGET = 8 web searches.
 Write data/bureaucracy_runs/r3/check/<BATCH>.json, one entry per record that has a governance or red_tape
 block; a fault record carries the full `corrected` record. Edit no other file. If the sandbox refuses a

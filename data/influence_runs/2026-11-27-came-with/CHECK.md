@@ -3,8 +3,8 @@
 You check the researchers' entries before they reach the public atlas. Read BRIEF.md in this folder first: it
 says what counts as an entry and how it is written. Then read, and hold every entry to:
 
-- /Users/polinavasilyeva/culture-atlas/sponsor-atlas/work/ubatch/CHECKER.md (editorial rules, binding)
-- /Users/polinavasilyeva/culture-atlas/sponsor-atlas/work/ubatch/SLOP.md (the text-slop rules, binding; ignore its
+- ../sponsor-atlas/work/ubatch/CHECKER.md (editorial rules, binding)
+- ../sponsor-atlas/work/ubatch/SLOP.md (the text-slop rules, binding; ignore its
   output format, use the one below)
 
 For every entry in your result files (`results/cwN.json`), open its `source` yourself and decide:

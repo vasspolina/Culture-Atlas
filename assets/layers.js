@@ -146,7 +146,7 @@
   }
   let recById = null, keyIndex = null, keyKind = null, web = null, loading = false;
 
-  // ---- The filters narrow the spaces on the map (user's instruction, 6 Nov 2026) ----
+  // ---- The filters narrow the spaces on the map ----
   // A map layer about spaces (the six under "Filters") is also a filter: with one on, the map draws only the spaces it is
   // about, over every grade, since the grade switch alone would hide most of them (a propaganda space is rarely graded
   // clean). A widest-reaching funder switched on narrows that further, to the spaces it funds. With nothing on, the map is

@@ -55,7 +55,7 @@ files about disputes at cultural spaces; nothing is published until you have che
 against its source.
 
 Read first, all binding: `RUN.md` in this folder; `sponsor-atlas/work/ubatch/SLOP.md` and
-`CHECKER.md` (in /Users/polinavasilyeva/culture-atlas/); the "House rules" section of
+`CHECKER.md` (in the folder above the repository); the "House rules" section of
 `data/details_prompt.md` at the repository root.
 
 Check the findings files that the logs `findings/<batch>-log.json` of your batches mark with

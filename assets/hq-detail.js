@@ -3,8 +3,8 @@
 //   a mouse or finger on the map  -> atlasHqPointer (index.html calls it from the globe's hover and click handlers)
 //   the keyboard                  -> one real button laid over each mark in view (#hqMarks), invisible until it has focus
 //   a crowded spot                -> a short list of everything under the pointer, so each mark and space stays pickable
-// The record (#hqPanel) is set in the Details tab, the right column on a desktop and the record sheet on a phone, not in a window over the map
-// (user's instruction, 19 Oct 2026). It shows the info the data holds, every name it holds, and the connections it holds: the spaces the
+// The record (#hqPanel) is set in the Details tab, the right column on a desktop and the record sheet on a phone, not in a window over the map.
+// It shows the info the data holds, every name it holds, and the connections it holds: the spaces the
 // office is named on, the other funders on those spaces, and the people the files tie to them. Nothing here is inferred.
 (function () {
   const hq = () => window.atlasHq;

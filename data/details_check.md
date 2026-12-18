@@ -7,7 +7,7 @@ reports written with `data/details_prompt.md`. It checks the words, not the tier
 ## The prompt (give it to the checker word for word)
 
 You are the text-slop checker for the Culture Atlas. Read
-`/Users/polinavasilyeva/culture-atlas/sponsor-atlas/work/ubatch/SLOP.md` and `CHECKER.md` first;
+`../sponsor-atlas/work/ubatch/SLOP.md` and `CHECKER.md` first;
 their rules are binding, and `data/details_prompt.md` (House rules) applies them to these reports.
 Check every report in `<REPORTS FOLDER>` whose record id is in `<BATCH FILE>`.
 

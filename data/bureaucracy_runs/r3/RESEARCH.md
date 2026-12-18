@@ -1,8 +1,8 @@
 # Researcher job (run r3)
 
-Follow the section "The prompt" of /Users/polinavasilyeva/culture-atlas/wt-bureaucracy-2/data/bureaucracy_prompt.md
+Follow the section "The prompt" of data/bureaucracy_prompt.md
 exactly, with its method and house rules (not the checker prompt). Read that whole file first.
-Substitutions: DATE = 2026-10-26, WORKTREE = /Users/polinavasilyeva/culture-atlas/wt-bureaucracy-2, RUN = r3,
+Substitutions: DATE = 2026-10-26, WORKTREE = <repository root>, RUN = r3,
 BATCH = the batch id you were given, BUDGET = 14 web searches.
 Read data/bureaucracy_runs/r3/batches/<BATCH>.json and write data/bureaucracy_runs/r3/out/<BATCH>.json.
 Edit no other file. Use WebSearch, WebFetch and curl via Bash (if the sandbox refuses a curl host, retry
