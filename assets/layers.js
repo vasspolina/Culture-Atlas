@@ -160,6 +160,8 @@
     // Independent before Propaganda: this order is the chips' order over the map (user, 1 Dec 2026: "put independent first").
     independent: i => selfKinds(i).independent,
     propaganda: i => !!(i.propaganda && i.propaganda.length),
+    // Spaces where a work was altered, taken off display or cancelled before opening (a record's `changed_works`).
+    changed: i => !!(i.changed_works && i.changed_works.length),
     openbooks: i => isOpenBooks(i),
     artist: i => selfKinds(i).artist,
     self: i => isSelfFunded(i),
@@ -1552,6 +1554,7 @@
     if (typeof ALL_INSTITUTIONS !== 'undefined') {
       set('flags', `${formatCount(ALL_INSTITUTIONS.filter(i => i.flags && i.flags.length).length)}`);
       set('propaganda', `${formatCount(ALL_INSTITUTIONS.filter(i => (i.propaganda || []).length).length)}\u00a0museums`);
+      set('changed', `${formatCount(ALL_INSTITUTIONS.filter(i => (i.changed_works || []).length).length)}\u00a0museums`);
       set('independent', `${formatCount(ALL_INSTITUTIONS.filter(i => selfKinds(i).independent).length)}\u00a0museums`);
       set('artist', `${formatCount(ALL_INSTITUTIONS.filter(i => selfKinds(i).artist).length)}\u00a0museums`);
       set('self', `${formatCount(ALL_INSTITUTIONS.filter(isSelfFunded).length)}\u00a0museums`);
