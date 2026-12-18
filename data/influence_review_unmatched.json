@@ -114,42 +114,6 @@
    "alike": 0.33
   }
  },
- "3cf58f6f45": {
-  "verdict": {
-   "kinds": [],
-   "summary": "Activists disrupted the Met Opera’s Carmen on 21 November 2025, demanding the Koch names come down.",
-   "protest": true,
-   "date": "2025-11-21",
-   "check": "source",
-   "checked_source": "https://operawire.com/?p=105239",
-   "checked_on": "2026-11-17",
-   "checked_quote": "the group’s stated aim was to call on Lincoln Center to remove donor naming affiliations tied to Koch Industries, Chevron, and Texaco."
-  },
-  "was": {
-   "funder": "right:koch",
-   "funder_name": "Koch",
-   "funder_kind": "family",
-   "space": "lincoln-center-for-the-performing-arts",
-   "space_name": "Lincoln Center for the Performing Arts",
-   "city": "New York",
-   "field": "watch",
-   "text": "Activists disrupted the Met Opera's Carmen on 21 November 2025, demanding Lincoln Center remove Koch names.",
-   "date": "2025",
-   "sources": [
-    "https://operawire.com/?p=105239",
-    "https://www.aol.com/news/trio-disrupts-nyc-met-opera-001833298.html",
-    "https://www.lincolncenter.org/campus-fund/our-supporters",
-    "https://www.democracynow.org/2010/8/25/the_new_yorker___billionaire",
-    "https://wikileaks.org/clinton-emails/emailid/29728"
-   ]
-  },
-  "closest": {
-   "cid": "825e0e28e5",
-   "field": "watch",
-   "text": "They demanded Lincoln Center remove Koch names.",
-   "alike": 0.56
-  }
- },
  "25f77c7884": {
   "verdict": {
    "drop": true,
@@ -207,81 +171,6 @@
    "alike": 0.7
   }
  },
- "117bea5714": {
-  "verdict": {
-   "kinds": [
-    "programme"
-   ],
-   "summary": "Its sponsorship set the 2025 programme at four exhibitions.",
-   "date": "2025-06",
-   "check": "record"
-  },
-  "was": {
-   "funder": "hyundaimotor",
-   "funder_name": "Hyundai Motor",
-   "funder_kind": "corp",
-   "space": "nam-june-paik-art-center-yongin",
-   "space_name": "Nam June Paik Art Center",
-   "city": "Yongin",
-   "field": "details.funding",
-   "text": "The Gyeonggi Ilbo (June 2025) reports that the 2025 programme was set at four exhibitions \"thanks to Hyundai Motor's sponsorship\" (translation from the Korean), against an exhibition budget of 510 million won.",
-   "date": "2025",
-   "sources": [
-    "https://njp.ggcf.kr/",
-    "https://njpart.ggcf.kr/",
-    "https://njpart.ggcf.kr/pages/architecture",
-    "https://english.gg.go.kr/blog/daily-news/2956/",
-    "https://english.gg.go.kr/nam-june-paik-art-center/",
-    "https://en.wikipedia.org/wiki/Nam_June_Paik_Art_Center"
-   ]
-  },
-  "closest": {
-   "cid": "99043bcd23",
-   "field": "details.funding",
-   "text": "The 2025 programme reached four exhibitions \"thanks to Hyundai Motor's sponsorship\" (Kyeonggi Ilbo editorial, own translation).",
-   "alike": 0.55
-  }
- },
- "7f331f4fa8": {
-  "verdict": {
-   "kinds": [
-    "name",
-    "programme"
-   ],
-   "summary": "Runs the Hyundai Translocal Series, an exchange with the Pinacoteca de São Paulo opening in November 2026.",
-   "date": "2026-06",
-   "check": "source-partly",
-   "checked_source": "https://njpart.ggcf.kr/",
-   "checked_missing": "The page checked does not give the exchange with the Pinacoteca de São Paulo.",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Exhibition Hyundai Translocal Series: Via Satellite - Moon, Echo, Mosquitoes, and Memes Nov 5, 2026— Mar 28, 2027"
-  },
-  "was": {
-   "funder": "hyundaimotor",
-   "funder_name": "Hyundai Motor",
-   "funder_kind": "corp",
-   "space": "nam-june-paik-art-center-yongin",
-   "space_name": "Nam June Paik Art Center",
-   "city": "Yongin",
-   "field": "details.funding",
-   "text": "Hyundai Motor money reaching the centre today: Hyundai Motor Group (23 June 2026) says it runs the Hyundai Translocal Series, launched in 2025, in which the centre and the Pinacoteca de Sao Paulo co-organise an exhibition opening in November 2026; the Herald (22 June 2026) describes Hyundai Motor as the series' organiser and does not say Hyundai sponsors the centre directly.",
-   "date": "2026",
-   "sources": [
-    "https://njp.ggcf.kr/",
-    "https://njpart.ggcf.kr/",
-    "https://njpart.ggcf.kr/pages/architecture",
-    "https://english.gg.go.kr/blog/daily-news/2956/",
-    "https://english.gg.go.kr/nam-june-paik-art-center/",
-    "https://en.wikipedia.org/wiki/Nam_June_Paik_Art_Center"
-   ]
-  },
-  "closest": {
-   "cid": "300aa84478",
-   "field": "details.funding",
-   "text": "Hyundai Motor runs the Hyundai Translocal Series, launched in 2025, and supports partner institutions' multi-year research, commissions, exhibitions and publications; the centre and the Pinacoteca de São Paulo co-organised its November 2026 exhibition (Hyundai Motor Group, 23 June 2026).",
-   "alike": 0.5
-  }
- },
  "eb3667357c": {
   "verdict": {
    "kinds": [
@@ -324,47 +213,6 @@
    "field": "funding",
    "text": "Hyundai Motor sponsored its series from 2014 to February 2024; LG Electronics sponsors the OLED Series from 2025.",
    "alike": 0.33
-  }
- },
- "ba7da134b5": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The Hyundai Motor Series ended in February 2024.",
-   "date": "2024-02",
-   "ended": true,
-   "check": "source-partly",
-   "checked_source": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000000309",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Now in its 10th edition, MMCA Hyundai Motor Series provides substantial support for large-scale exhibitions.",
-   "checked_beyond_record": true,
-   "checked_missing": "The page checked does not say that the series ended: it gives the 10th show's run to 25 February 2024 but does not call it the last.",
-   "extra_sources": [
-    "https://www.hyundai.com/worldwide/en/newsroom/detail/0000000309"
-   ]
-  },
-  "was": {
-   "funder": "hyundaimotor",
-   "funder_name": "Hyundai Motor",
-   "funder_kind": "corp",
-   "space": "national-museum-of-modern-and-contemporary-art-mmca",
-   "space_name": "National Museum of Modern and Contemporary Art (MMCA)",
-   "city": "Seoul",
-   "field": "watch",
-   "text": "Hyundai Motor sponsored its series to February 2024.",
-   "date": "2024",
-   "sources": [
-    "https://magazine.hankyung.com/money/article/202309187863c",
-    "https://www.lg.com/global/newsroom/news/media-entertainment-solution/mmcaxlg-oled-series-kicks-off-to-bring-digital-art-closer-to-the-public/",
-    "https://en.wikipedia.org/wiki/Hyundai_Alabama_child_labor_allegations"
-   ]
-  },
-  "closest": {
-   "cid": "9122434e9e",
-   "field": "funding",
-   "text": "Hyundai Motor sponsored its series from 2014 to February 2024; LG Electronics sponsors the OLED Series from 2025.",
-   "alike": 0.63
   }
  },
  "f1733ce6c5": {
@@ -505,44 +353,6 @@
    "alike": 0.38
   }
  },
- "e855c5a4ef": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "Founded in 2005 and owned by Mikhelson.",
-   "check": "source",
-   "date": "2005",
-   "checked_on": "2026-11-17",
-   "checked_source": "https://m.vk.ru/@vsevsamare-galereya-viktoriya-20-let-na-peredovoi-samarskogo-iskusstva",
-   "checked_quote": "В 2005 году в Самаре открыла двери художественная галерея «Виктория». Она была основана предпринимателем из Новокуйбышевска Леонидом Михельсоном"
-  },
-  "was": {
-   "funder": "leonidmikhelsonvac",
-   "funder_name": "Leonid Mikhelson / V-A-C",
-   "funder_kind": "family",
-   "space": "victoria-gallery-samara",
-   "space_name": "Victoria Gallery",
-   "city": "Samara",
-   "field": "details.funding",
-   "text": "The gallery is private, founded and owned by Mikhelson (gallery website, Kommersant FM).",
-   "date": "",
-   "sources": [
-    "https://gallery-victoria.ru/",
-    "https://gallery-victoria.ru/about/",
-    "https://m.vk.ru/@vsevsamare-galereya-viktoriya-20-let-na-peredovoi-samarskogo-iskusstva",
-    "https://snob.ru/news/samarskaia-galereia-viktoriia-otkroetsia-posle-masshtabnoi-rekonstruktsii/",
-    "https://www.kommersant.ru/doc/8497660",
-    "http://www.theartnewspaper.com/2022/05/19/venice-gets-political-how-the-art-worlds-biggest-stage-has-become-a-focal-point-for-ukrainian-protests"
-   ]
-  },
-  "closest": {
-   "cid": "f79cdf44bb",
-   "field": "details.funding",
-   "text": "The gallery describes itself as a private institution founded by Mikhelson (gallery website); Kommersant FM calls him number three on the Russian Forbes list and the owner of all the art bodies named after his daughter.",
-   "alike": 0.49
-  }
- },
  "316b735f04": {
   "verdict": {
    "drop": "background on the funder, not a tie to this space"
@@ -601,43 +411,6 @@
    "field": "details.overview",
    "text": "Founded in 2005 by Leonid Mikhelson, a businessman from Novokuybyshevsk, with Lyudmila Patrati as its first director (VK long read, Vse v Samare).",
    "alike": 0.66
-  }
- },
- "533392a1f9": {
-  "verdict": {
-   "kinds": [
-    "name"
-   ],
-   "summary": "Named for his daughter Victoria.",
-   "check": "source",
-   "checked_on": "2026-11-17",
-   "checked_source": "https://www.kommersant.ru/doc/8497660",
-   "checked_quote": "Все художественные структуры, которыми владеет третий номер российского Forbes Леонид Михельсон, связаны с именем его дочери"
-  },
-  "was": {
-   "funder": "leonidmikhelsonvac",
-   "funder_name": "Leonid Mikhelson / V-A-C",
-   "funder_kind": "family",
-   "space": "victoria-gallery-samara",
-   "space_name": "Victoria Gallery",
-   "city": "Samara",
-   "field": "details.overview",
-   "text": "Named for Mikhelson's daughter Victoria, a name shared with the V-A-C Foundation (Kommersant FM).",
-   "date": "",
-   "sources": [
-    "https://gallery-victoria.ru/",
-    "https://gallery-victoria.ru/about/",
-    "https://m.vk.ru/@vsevsamare-galereya-viktoriya-20-let-na-peredovoi-samarskogo-iskusstva",
-    "https://snob.ru/news/samarskaia-galereia-viktoriia-otkroetsia-posle-masshtabnoi-rekonstruktsii/",
-    "https://www.kommersant.ru/doc/8497660",
-    "http://www.theartnewspaper.com/2022/05/19/venice-gets-political-how-the-art-worlds-biggest-stage-has-become-a-focal-point-for-ukrainian-protests"
-   ]
-  },
-  "closest": {
-   "cid": "f87afb1852",
-   "field": "details.overview",
-   "text": "Named, like Mikhelson's other art bodies, after his daughter Victoria (Kommersant FM).",
-   "alike": 0.58
   }
  },
  "918a298b17": {
@@ -801,45 +574,6 @@
    "alike": 0.45
   }
  },
- "6a277a339e": {
-  "verdict": {
-   "kinds": [
-    "name",
-    "programme"
-   ],
-   "summary": "Its name is on the Bank Windhoek Triennial, which the gallery calls Namibia's biggest visual art competition. It sponsors the 2025/2026 edition.",
-   "date": "2025",
-   "check": "source",
-   "checked_source": "https://nagn.org.na/projects/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "The 2025/2026 Bank Windhoek Triennial is Namibia’s biggest visual art competition, hosted by the National Art Gallery of Namibia (NAGN) in partnership with Bank"
-  },
-  "was": {
-   "funder": "bankwindhoek",
-   "funder_name": "Bank Windhoek (Capricorn Group)",
-   "funder_kind": "corp",
-   "space": "national-art-gallery-of-namibia-windhoek",
-   "space_name": "National Art Gallery of Namibia",
-   "city": "Windhoek",
-   "field": "details.overview",
-   "text": "Hosts the Bank Windhoek Triennial, \"Namibia's biggest visual art competition\" (NAGN's words).",
-   "date": "",
-   "sources": [
-    "https://nagn.org.na/",
-    "https://nagn.org.na/projects/",
-    "https://nagn.org.na/2025-2026-bank-windhoek-triennial-art-competition/",
-    "https://en.wikipedia.org/wiki/National_Art_Gallery_of_Namibia",
-    "https://wiki.ncac.org/Namibia_Sun_Pictures_(exhibition)",
-    "https://article19.org/resources/artist-alert-march-2014"
-   ]
-  },
-  "closest": {
-   "cid": "238117973e",
-   "field": "details.overview",
-   "text": "The 2025/2026 Bank Windhoek Triennial opened on 18 August 2026 with 277 submissions; Josef Madisia won (Bank Windhoek).",
-   "alike": 0.42
-  }
- },
  "efca3b1ca9": {
   "verdict": {
    "drop": "the same tie as another kept entry for this space"
@@ -868,41 +602,6 @@
    "field": "details.funding",
    "text": "Mmegi reported earlier figures of P1.5 million from the ministry for studios and P654,908 from DTC for the gallery, while the FNB Foundation paid for the coffee shop (Mmegi, 30 October 2013), and later put the cost to renovate the old gallery at P250,000 (Mmegi, 24 July 2014).",
    "alike": 0.42
-  }
- },
- "ecf34967aa": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "As the FNB Foundation, it gave P250,000 toward the 2013 to 2014 refit.",
-   "date": "2014",
-   "check": "source",
-   "checked_source": "https://dailynews.gov.bw/news-detail/13565",
-   "checked_on": "2026-11-17",
-   "checked_quote": "FNB Foundation P250 000"
-  },
-  "was": {
-   "funder": "fnbfirstrand",
-   "funder_name": "FNB (FirstRand)",
-   "funder_kind": "corp",
-   "space": "thapong-visual-arts-centre-gaborone",
-   "space_name": "Thapong Visual Arts Centre",
-   "city": "Gaborone",
-   "field": "funding",
-   "text": "Partners: HB Botswana (2024), BTC Foundation (2018), DTC Botswana and FNB Foundation (2014).",
-   "date": "2024",
-   "sources": [
-    "https://dailynews.gov.bw/news-detail/13565",
-    "https://dailynews.gov.bw/news-detail/78920",
-    "https://dailynews.gov.bw/news-detail/45561"
-   ]
-  },
-  "closest": {
-   "cid": "8edba7f408",
-   "field": "funding",
-   "text": "Partners: HB Botswana (2023), BTC Foundation (2018), DTC Botswana and FNB Foundation (2014).",
-   "alike": 0.99
   }
  },
  "0553c18c96": {
@@ -1139,81 +838,6 @@
    "field": "watch",
    "text": "Founder Marisa Chearavanont is married to Soopakij Chearavanont, chairman of CP Group, whose CP Foods faced slavery claims in its prawn feed chain in 2014.",
    "alike": 0.56
-  }
- },
- "86645c5506": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "Founded by Marisa Chearavanont, wife of CP Group chairman Soopakij Chearavanont.",
-   "check": "source",
-   "checked_source": "https://artasiapacific.com/news/private-art-space-takes-over-factory-in-bangkok-s-chinatown",
-   "checked_on": "2026-11-17",
-   "checked_quote": "The initiative is spearheaded by art philanthropist Marisa Chearavanont, spouse to chairman Soopakij Chearavanont of the Charoen Pokphand Group, Thailand’s largest private company."
-  },
-  "was": {
-   "funder": "cpgroup",
-   "funder_name": "Chearavanont family (CP Group)",
-   "funder_kind": "family",
-   "space": "bangkok-kunsthalle",
-   "space_name": "Bangkok Kunsthalle",
-   "city": "Bangkok",
-   "field": "details.funding",
-   "text": "Marisa Chearavanont is married to Soopakij Chearavanont, chairman of the Charoen Pokphand (CP) Group, which ArtReview calls Thailand's largest agribusiness (ArtAsiaPacific; ArtReview).",
-   "date": "",
-   "sources": [
-    "https://khaoyaiart.org/",
-    "https://en.wikipedia.org/wiki/Bangkok_Kunsthalle",
-    "https://www.timeout.com/bangkok/art/bangkok-kunsthalle-1",
-    "https://artasiapacific.com/news/private-art-space-takes-over-factory-in-bangkok-s-chinatown",
-    "https://artreview.com/will-the-new-bangkok-kunsthalle-fire-up-the-art-scene/",
-    "https://www.artbasel.com/stories/kunsthalle-art-forest-turn-thailand-into-southeast-asia-premier-art-hub"
-   ]
-  },
-  "closest": {
-   "cid": "af353d2c16",
-   "field": "details.funding",
-   "text": "Marisa Chearavanont is married to Soopakij Chearavanont, chairman of the Charoen Pokphand (CP) Group, which ArtAsiaPacific calls Thailand's largest private company and ArtReview Thailand's largest agribusiness.",
-   "alike": 0.76
-  }
- },
- "53f2a3cf6d": {
-  "verdict": {
-   "kinds": [
-    "name",
-    "building"
-   ],
-   "summary": "Runs the museum, which carries its name and sits in its global headquarters in Seoul.",
-   "check": "source",
-   "checked_source": "https://www.wmagazine.com/culture/seoul-korea-travel-guide-art-museums-galleries-frieze",
-   "checked_on": "2026-11-17",
-   "checked_quote": "it’s not only the headquarters of Korean cosmetics giant Amorepacific, it also houses one of Seoul’s most impressive museums"
-  },
-  "was": {
-   "funder": "amorepacific",
-   "funder_name": "Amorepacific",
-   "funder_kind": "corp",
-   "space": "amorepacific-museum-of-art-seoul",
-   "space_name": "Amorepacific Museum of Art",
-   "city": "Seoul",
-   "field": "details.funding",
-   "text": "The museum's website is run by Amorepacific Corp. and the museum sits in the company's headquarters (museum site; W Magazine).",
-   "date": "",
-   "sources": [
-    "https://apma.amorepacific.com/index.do",
-    "https://apma.amorepacific.com/contents/exhibition/4128332/view.do",
-    "https://www.utusan.com.my/pr-newswire-en/2025/12/amorepacific-museum-of-art-announces-2026-exhibition-program/",
-    "https://www.wmagazine.com/culture/seoul-korea-travel-guide-art-museums-galleries-frieze",
-    "https://artessere.com/amore-pacific-museum-of-art",
-    "https://en.wikipedia.org/wiki/Amorepacific"
-   ]
-  },
-  "closest": {
-   "cid": "19fd68a399",
-   "field": "details.funding",
-   "text": "The museum site is run by Amorepacific Corp.",
-   "alike": 0.52
   }
  },
  "0f75a32dc4": {
@@ -1525,46 +1149,6 @@
   },
   "closest": null
  },
- "bb085bd17d": {
-  "verdict": {
-   "kinds": [
-    "name",
-    "programme"
-   ],
-   "summary": "Its name is on the MMCA x LG OLED Series, which it sponsors under a multi-year partnership. The first show ran from August 2025.",
-   "date": "2025-08",
-   "check": "source-partly",
-   "checked_source": "https://www.lg.com/global/newsroom/news/media-entertainment-solution/mmcaxlg-oled-series-kicks-off-to-bring-digital-art-closer-to-the-public/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "LG Electronics (LG) announces “MMCA×LG OLED Series 2025 – TZUSOO,” the inaugural exhibition of a multi-year partnership with the National Museum of Modern and Contemporary Art, Korea (MMCA)",
-   "checked_missing": "The page checked does not use the words title sponsor; it gives the series its name and calls it a multi-year partnership."
-  },
-  "was": {
-   "funder": "lg",
-   "funder_name": "LG",
-   "funder_kind": "corp",
-   "space": "national-museum-of-modern-and-contemporary-art-mmca",
-   "space_name": "National Museum of Modern and Contemporary Art (MMCA)",
-   "city": "Seoul",
-   "field": "details.funding",
-   "text": "LG Electronics is title sponsor of the MMCA x LG OLED Series, a multi-year partnership whose first exhibition, TZUSOO, ran from 1 August 2025 to 1 February 2026 (LG newsroom, 31 July 2025).",
-   "date": "2025",
-   "sources": [
-    "https://en.wikipedia.org/wiki/National_Museum_of_Modern_and_Contemporary_Art",
-    "https://magazine.hankyung.com/money/article/202309187863c",
-    "https://www.lg.com/global/newsroom/news/media-entertainment-solution/mmcaxlg-oled-series-kicks-off-to-bring-digital-art-closer-to-the-public/",
-    "https://en.wikipedia.org/wiki/Hyundai_Alabama_child_labor_allegations",
-    "http://www.theartnewspaper.com/news/korean-artists-protest-appointment-of-former-barcelona-museum-director-due-to-censorship-concerns",
-    "https://artreview.com/director-of-south-koreas-mmca-museums-steps-down-amid-alleged-political-pressure"
-   ]
-  },
-  "closest": {
-   "cid": "efe95e12c3",
-   "field": "details.funding",
-   "text": "LG Electronics: title sponsor of the MMCA x LG OLED Series, a multi-year partnership with one new work a year in Seoul Box; the first, by TZUSOO, opened in August 2025 on 88 LG OLED screens (LG, 31 July 2025).",
-   "alike": 0.72
-  }
- },
  "2a8c05a7d4": {
   "verdict": {
    "drop": "the same tie as another kept entry for this space"
@@ -1683,44 +1267,6 @@
    "field": "funding",
    "text": "Pola Art Foundation, set up in May 1996 with the personal assets of Tsuneshi Suzuki of the family that founded Pola; a public-interest foundation since July 2010.",
    "alike": 0.39
-  }
- },
- "ce554bfaf6": {
-  "verdict": {
-   "kinds": [
-    "programme"
-   ],
-   "summary": "Became the gallery's technology sponsor in 2025, supporting exhibitions through the year and upgrading the front-of-house digital screens.",
-   "date": "2025",
-   "check": "source",
-   "checked_source": "https://www.galerierudolfinum.cz/wp-content/uploads/Galerie_Rudolfinum_2025_vyrocni_zprava_EN.pdf",
-   "checked_on": "2026-11-17",
-   "checked_quote": "as the gallery’s Technology Partner, Samsung provided vital exhibition support throughout 2025 and upgraded the gallery’s front-of-house digital sites."
-  },
-  "was": {
-   "funder": "samsung",
-   "funder_name": "Samsung (Lee family)",
-   "funder_kind": "corp",
-   "space": "galerie-rudolfinum-prague",
-   "space_name": "Galerie Rudolfinum",
-   "city": "Prague",
-   "field": "details.funding",
-   "text": "Samsung became the gallery's Technology Partner in 2025 with the exhibition Poetics of Encryption, providing exhibition support throughout 2025 and upgrading the gallery's front-of-house digital sites (annual report 2025); the partners page lists Samsung as Technology Partner.",
-   "date": "2025",
-   "sources": [
-    "https://www.galerierudolfinum.cz/en/",
-    "https://www.galerierudolfinum.cz/en/history/",
-    "https://www.galerierudolfinum.cz/wp-content/uploads/Galerie_Rudolfinum_2025_vyrocni_zprava_EN.pdf",
-    "https://www.galerierudolfinum.cz/en/partners/",
-    "https://www.galerierudolfinum.cz/en/about-gallery/vstupne/",
-    "https://abakus.cz/en/"
-   ]
-  },
-  "closest": {
-   "cid": "3966ac052f",
-   "field": "details.funding",
-   "text": "It provided exhibition support throughout 2025 and upgraded the gallery's front-of-house digital sites (annual report 2025); the partners page lists Samsung as Technology Partner.",
-   "alike": 0.76
   }
  },
  "e1dc6a5202": {
@@ -2086,44 +1632,6 @@
   },
   "closest": null
  },
- "845b0dc12c": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "Founded by He Jianfeng, son of Midea's founder He Xiangjian, who commissioned the RMB 220 million Tadao Ando building in 2015.",
-   "date": "2015",
-   "check": "source",
-   "checked_source": "https://artasiapacific.com/news/new-museum-highlighting-guangzhou-art-finally-to-open-in-october",
-   "checked_on": "2026-11-17",
-   "checked_quote": "He Jianfeng, son of billionaire He Xiangjian who is founder of the electronics manufacturer Midea Group, commissioned architect Tadao Ando to design the RMB 220 million (USD 31 million), 16,000-square-meter museum in 2015"
-  },
-  "was": {
-   "funder": "midea",
-   "funder_name": "He family (Midea)",
-   "funder_kind": "family",
-   "space": "he-art-museum-foshan",
-   "space_name": "He Art Museum",
-   "city": "Foshan",
-   "field": "details.overview",
-   "text": "Founded by He Jianfeng and his father He Xiangjian, founder of Midea Group.",
-   "date": "",
-   "sources": [
-    "https://hem.org/",
-    "https://www.e-flux.com/announcements/348735/soft-launch",
-    "https://www.aljazeera.com/news/2020/12/7/in-industrial-foshan-he-art-museum-joins-chinas-arts",
-    "https://artasiapacific.com/news/new-museum-highlighting-guangzhou-art-finally-to-open-in-october",
-    "https://en.wikipedia.org/wiki/He_Art_Museum",
-    "https://www.midea.com.cn/en/about-midea/news/news-2020-07-09"
-   ]
-  },
-  "closest": {
-   "cid": "ab5c9ef33b",
-   "field": "details.overview",
-   "text": "Founded by the collector He Jianfeng, son of Midea founder He Xiangjian; it opened on 1 October 2020 after Covid-19 delayed it from March (ArtAsiaPacific; The Art Newspaper).",
-   "alike": 0.46
-  }
- },
  "a17db3c89c": {
   "verdict": {
    "drop": "the same tie as another kept entry for this space (founded by the He family of Midea)"
@@ -2384,42 +1892,6 @@
   },
   "closest": null
  },
- "2f5aeace83": {
-  "verdict": {
-   "kinds": [
-    "programme"
-   ],
-   "summary": "$64,000 in 2022 for a works-on-paper show.",
-   "date": "2022",
-   "check": "source",
-   "checked_source": "https://www.getty.edu/projects/paper-project/grants-awarded/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "develop an exhibition and publication ... through the lens of MAC Lima's works on paper collection. Exhibition support: $64,000"
-  },
-  "was": {
-   "funder": "getty",
-   "funder_name": "Getty (J. Paul Getty Trust and the Getty family)",
-   "funder_kind": "family",
-   "space": "mac-lima-lima",
-   "space_name": "MAC Lima",
-   "city": "Lima",
-   "field": "funding",
-   "text": "The Getty Foundation gave $64,000 in 2022 for a works-on-paper show.",
-   "date": "2022",
-   "sources": [
-    "https://maclima.pe/",
-    "https://maclima.pe/auspicios-mac-lima/",
-    "https://www.getty.edu/projects/paper-project/grants-awarded/",
-    "https://en.wikipedia.org/wiki/J._Paul_Getty_Trust"
-   ]
-  },
-  "closest": {
-   "cid": "375f9b7037",
-   "field": "details.funding",
-   "text": "The Getty Foundation's Paper Project gave a one-off grant of 64,000 US dollars in its 2022 round for an exhibition and publication on MAC Lima's prints and drawings, led by Gómez Echeverri and Giuliana Vidarte Basurco (Getty Foundation).",
-   "alike": 0.38
-  }
- },
  "1892ee38ad": {
   "verdict": {
    "drop": "the same tie as another kept entry for this space (2f5aeace83)"
@@ -2446,118 +1918,6 @@
    "field": "details.funding",
    "text": "The Getty Foundation's Paper Project gave a one-off grant of 64,000 US dollars in its 2022 round for an exhibition and publication on MAC Lima's prints and drawings, led by Gómez Echeverri and Giuliana Vidarte Basurco (Getty Foundation).",
    "alike": 0.24
-  }
- },
- "1973f61344": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "The Walton Family Foundation made three endowments totalling $800 million, announced on 4 May 2011: $350 million for operations, $325 million for acquisitions and $125 million for capital improvements.",
-   "date": "2011-05",
-   "check": "source",
-   "checked_source": "https://talkbusiness.net/2011/05/walton-family-donates-800-million-to-crystal-bridges-museum/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Walton Family donates $800 million to Crystal Bridges Museum"
-  },
-  "was": {
-   "funder": "waltonfamily",
-   "funder_name": "Walton family (Walmart)",
-   "funder_kind": "family",
-   "space": "crystal-bridges",
-   "space_name": "Crystal Bridges",
-   "city": "Bentonville",
-   "field": "details.funding",
-   "text": "2011 endowment: the Walton Family Foundation made three endowments totalling $800 million, announced on 4 May 2011: $350 million for operations, $325 million for acquisitions and $125 million for capital improvements (Talk Business, The City Wire staff).",
-   "date": "2011",
-   "sources": [
-    "https://crystalbridges.org/about/",
-    "https://crystalbridges.org/visit/",
-    "https://en.wikipedia.org/wiki/Crystal_Bridges_Museum_of_American_Art",
-    "https://en.wikipedia.org/wiki/Walmart",
-    "https://talkbusiness.net/2011/05/walton-family-donates-800-million-to-crystal-bridges-museum/",
-    "https://talkbusiness.net/2023/08/7m-grant-keeps-crystal-bridges-admission-free-through-2028/"
-   ]
-  },
-  "closest": {
-   "cid": "b0df81f0c5",
-   "field": "details.funding",
-   "text": "The Walton Family Foundation made three endowments that total $800 million, announced on 4 May 2011: $350 million for operations, $325 million for acquisitions and $125 million for capital improvements (Talk Business, The City Wire staff).",
-   "alike": 0.95
-  }
- },
- "a46814a880": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "Gave two paintings by Étienne Dinet in 2012.",
-   "date": "2012",
-   "check": "source-partly",
-   "checked_source": "https://fr.wikipedia.org/wiki/Musée_national_des_Beaux-Arts_d'Alger",
-   "checked_quote": "En 2012, la banque française BNP Paribas à travers sa filiale en Algérie, a donné deux tableaux du peintre orientaliste Étienne Dinet",
-   "checked_missing": "Only Wikipedia supports this.",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "bnpparibas",
-   "funder_name": "BNP Paribas",
-   "funder_kind": "corp",
-   "space": "mus-e-national-des-beaux-arts-d-alger-algiers",
-   "space_name": "Musée National des Beaux-Arts d'Alger",
-   "city": "Algiers",
-   "field": "details.funding",
-   "text": "Gifts: Sonatrach handed over 174 canvases by Juanita Guccione in 2012, and BNP Paribas gave two Étienne Dinet paintings in 2012 (French Wikipedia).",
-   "date": "2012",
-   "sources": [
-    "https://en.wikipedia.org/wiki/National_Museum_of_Fine_Arts_of_Algiers",
-    "https://fr.wikipedia.org/wiki/Musée_national_des_Beaux-Arts_d'Alger",
-    "https://www.modernism.ro/2024/12/22/musee-national-des-beaux-arts-dalger/",
-    "https://artessere.com/algeria-le-musee-national-des-beaux-arts"
-   ]
-  },
-  "closest": {
-   "cid": "27b7bbbb5a",
-   "field": "details.funding",
-   "text": "In April 2012 the director general of BNP Paribas El Djazaïr gave the museum two Étienne Dinet paintings, \"L'aveugle\" and \"L'embuscade\" (Echorouk, 7 April 2012).",
-   "alike": 0.4
-  }
- },
- "6a724cd51e": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "Sparebankstiftelsen DNB is one of the museum's six partners.",
-   "check": "source",
-   "checked_source": "https://www.nasjonalmuseet.no/en/about-the-national-museum/partnership/",
-   "checked_quote": "Lise M Stolt-Nielsen and family ... Sparebankstiftelsen DNB ... Stiftelsen Scheibler",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "dnb",
-   "funder_name": "DNB and Sparebankstiftelsen DNB",
-   "funder_kind": "corp",
-   "space": "nasjonalmuseet-national-museum-of-norway",
-   "space_name": "Nasjonalmuseet (National Museum of Norway)",
-   "city": "Oslo",
-   "field": "details.funding",
-   "text": "The museum lists six partners: AKO Foundation, the Fredriksen Family Collection, Lise M Stolt-Nielsen and family, Sparebankstiftelsen DNB, Stiftelsen Scheibler and Viking.",
-   "date": "",
-   "sources": [
-    "https://www.nasjonalmuseet.no/en/about-the-national-museum/partnership/",
-    "https://www.nasjonalmuseet.no/en/about-the-national-museum/partnership/the-fredriksen-collaboration",
-    "https://en.wikipedia.org/wiki/National_Museum_of_Norway",
-    "https://kunstkritikk.com/the-national-museum-of-norway-linked-to-russia/",
-    "https://kunstkritikk.com/artists-fight-the-fredriksen-collaboration",
-    "https://apollo-magazine.com/?p=1035836"
-   ]
-  },
-  "closest": {
-   "cid": "6dfaedb4cb",
-   "field": "details.funding",
-   "text": "Sparebankstiftelsen DNB: long-term art loans and exhibitions, plus NOK 6 million over three years to buy Norwegian contemporary art (annual report 2024); NOK 12 million in 2022 (Kunstkritikk).",
-   "alike": 0.2
   }
  },
  "0dea105ac9": {
@@ -2678,44 +2038,6 @@
    "field": "details.funding",
    "text": "ERSTE Foundation is described as the main partner of tranzit.org on the 2026 MODEM exhibition page.",
    "alike": 0.45
-  }
- },
- "9a6c89f972": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "ERSTE Foundation / Kontakt Collection is on its list of supporters for each year from 2023 to 2026.",
-   "date": "2023",
-   "check": "source",
-   "checked_source": "https://www.whw.hr/o-nama/podrska/",
-   "checked_quote": "Podrška za 2026. godinu ... Zaklada ERSTE / zbirka Kontakt",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "erstebank",
-   "funder_name": "Erste Group and ERSTE Foundation",
-   "funder_kind": "corp",
-   "space": "whw-galerija-nova-zagreb",
-   "space_name": "WHW (What, How & for Whom) / Galerija Nova",
-   "city": "Zagreb",
-   "field": "details.funding",
-   "text": "WHW's support page lists the same supporters for each year from 2023 to 2026: the Kultura Nova Foundation, the Ministry of Culture and Media of the Republic of Croatia, the City of Zagreb (City Office for Culture, Inter-City and International Cooperation and Civil Society), the Croatian Audiovisual Centre, the Office for Associations of the Government of the Republic of Croatia, the EU Creative Europe programme, ERSTE Foundation / Kontakt Collection, the Foundation for Arts Initiatives, the Trust for Mutual Understanding and the Erasmus+ programme (Agency for Mobility and EU Programmes).",
-   "date": "2023",
-   "sources": [
-    "https://www.whw.hr",
-    "https://www.whw.hr/o-nama/podrska/",
-    "https://www.whw.hr/o-nama/galerija-nova/",
-    "https://www.whw.hr/o-nama/kontakt/",
-    "https://www.whw.hr/en/?p=3843",
-    "https://www.whw.hr/en/?p=13"
-   ]
-  },
-  "closest": {
-   "cid": "98e1d84e36",
-   "field": "details.funding",
-   "text": "WHW's support page lists the same funders for 2025 and 2026: the Kultura Nova Foundation, the Ministry of Culture and Media, the City of Zagreb's Office for Culture, the Government Office for Associations, the EU's Creative Europe and Erasmus+ programmes, ERSTE Foundation / Kontakt Collection, the Foundation for Arts Initiatives and the Trust for Mutual Understanding.",
-   "alike": 0.7
   }
  },
  "954bd37976": {
@@ -3130,41 +2452,6 @@
   },
   "closest": null
  },
- "7ccc3b299c": {
-  "verdict": {
-   "kinds": [
-    "programme"
-   ],
-   "summary": "Henkel Corporation co-sponsored the exhibition “Styling Identities: Hair's Tangled Histories” (March to August 2024).",
-   "date": "2024-03",
-   "check": "record"
-  },
-  "was": {
-   "funder": "henkel",
-   "funder_name": "Henkel",
-   "funder_kind": "corp",
-   "space": "wadsworth-atheneum-museum-of-art-hartford",
-   "space_name": "Wadsworth Atheneum Museum of Art",
-   "city": "Hartford",
-   "field": "details.funding",
-   "text": "Roberts Foundation, the Henkel Corporation and Travelers.",
-   "date": "",
-   "sources": [
-    "https://projects.propublica.org/nonprofits/organizations/60653111",
-    "http://web.archive.org/web/20241118203019/https://www.thewadsworth.org/annual-reports/annual-report-2024/fy24-philanthropy/",
-    "http://web.archive.org/web/20241119144748/https://www.thewadsworth.org/annual-reports/annual-report-2024/exhibitions-sponsors/",
-    "http://web.archive.org/web/20241118203019/https://www.thewadsworth.org/annual-reports/annual-report-2024/",
-    "https://www.oilmonster.com/company/viking-fuel-oil-company/64874",
-    "https://en.wikipedia.org/wiki/Wadsworth_Atheneum"
-   ]
-  },
-  "closest": {
-   "cid": "105deef317",
-   "field": "details.funding",
-   "text": "\"Styling Identities: Hair's Tangled Histories\" (21 March to 11 August 2024) was sponsored by the Hartford Foundation for Public Giving, the Henkel Corporation, The Edward C. & Ann T.",
-   "alike": 0.38
-  }
- },
  "6be171b1fc": {
   "verdict": {
    "drop": "the founder's wealth came from advising AGAM, an importer of Mercedes-Benz; not Mercedes-Benz money"
@@ -3224,44 +2511,6 @@
    "alike": 0.82
   }
  },
- "7b3d234ceb": {
-  "verdict": {
-   "kinds": [
-    "name",
-    "building"
-   ],
-   "summary": "Owns the museum network, run under its Progetto Cultura.",
-   "check": "source",
-   "checked_source": "https://www.lapresse.it/ambiente/2025/03/02/torino-attivisti-di-extinction-rebellion-occupano-sala-in-gallerie-ditalia/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Intesa Sanpaolo, banca proprietaria del museo"
-  },
-  "was": {
-   "funder": "intesasanpaolo",
-   "funder_name": "Intesa Sanpaolo",
-   "funder_kind": "corp",
-   "space": "gallerie-d-italia",
-   "space_name": "Gallerie d'Italia",
-   "city": "Milan",
-   "field": "details.funding",
-   "text": "Owned and run by Intesa Sanpaolo under its Progetto Cultura, conceived by Giovanni Bazoli, now honorary chairman, and part of a business plan that commits €1.5 billion to Italian communities by 2027 (Intesa Sanpaolo).",
-   "date": "2027",
-   "sources": [
-    "https://gallerieditalia.com/it/milano/",
-    "https://gallerieditalia.com/it/milano/pianifica-la-tua-visita/",
-    "https://it.wikipedia.org/wiki/Gallerie_d%27Italia",
-    "https://group.intesasanpaolo.com/it/newsroom/tutte-le-news/news/2024/gallerie-d-italia-750mila-visitatori",
-    "https://www.lapresse.it/ambiente/2025/03/02/torino-attivisti-di-extinction-rebellion-occupano-sala-in-gallerie-ditalia/",
-    "https://www.lindipendente.online/2025/05/10/intesa-sanpaolo-si-conferma-la-prima-banca-italiana-per-investimenti-nelle-fossili/"
-   ]
-  },
-  "closest": {
-   "cid": "4da03a4bc3",
-   "field": "details.funding",
-   "text": "Owner and operator: Intesa Sanpaolo, under its Progetto Cultura, a multi-year plan conceived by its president emeritus Giovanni Bazoli; it sits inside a programme that commits 1.5 billion euros to projects in Italy by 2027 (Finestre sull'Arte, 2024).",
-   "alike": 0.6
-  }
- },
  "9c8e661336": {
   "verdict": {
    "drop": "the same tie as another kept entry for this space (owned and run by the bank)"
@@ -3290,43 +2539,6 @@
    "field": "why_flagged",
    "text": "Extinction Rebellion occupied its Turin site in 2025 over owner Intesa Sanpaolo's fossil loans; Italy's privacy authority fined Intesa in 2026.",
    "alike": 0.33
-  }
- },
- "c113b79661": {
-  "verdict": {
-   "kinds": [
-    "licence"
-   ],
-   "summary": "Customers of the Intesa Sanpaolo group get in free.",
-   "check": "source",
-   "checked_source": "https://gallerieditalia.com/it/milano/pianifica-la-tua-visita/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Gratuito Under 26, Scolaresche, Clienti Gruppo Intesa Sanpaolo"
-  },
-  "was": {
-   "funder": "intesasanpaolo",
-   "funder_name": "Intesa Sanpaolo",
-   "funder_kind": "corp",
-   "space": "gallerie-d-italia",
-   "space_name": "Gallerie d'Italia",
-   "city": "Milan",
-   "field": "details.overview",
-   "text": "Milan opens Tuesday to Sunday, 9:30am to 7pm. €6 full, €3 reduced, free for under-26s, school groups and Intesa Sanpaolo customers.",
-   "date": "",
-   "sources": [
-    "https://gallerieditalia.com/it/milano/",
-    "https://gallerieditalia.com/it/milano/pianifica-la-tua-visita/",
-    "https://it.wikipedia.org/wiki/Gallerie_d%27Italia",
-    "https://group.intesasanpaolo.com/it/newsroom/tutte-le-news/news/2024/gallerie-d-italia-750mila-visitatori",
-    "https://www.lapresse.it/ambiente/2025/03/02/torino-attivisti-di-extinction-rebellion-occupano-sala-in-gallerie-ditalia/",
-    "https://www.lindipendente.online/2025/05/10/intesa-sanpaolo-si-conferma-la-prima-banca-italiana-per-investimenti-nelle-fossili/"
-   ]
-  },
-  "closest": {
-   "cid": "ce761e75c6",
-   "field": "details.overview",
-   "text": "Tickets cost 6 euros, 3 euros reduced, and are free for under-26s, school groups, Intesa Sanpaolo customers, and a disabled visitor with one companion; it arranges visits for people with motor, cognitive and sensory disabilities (museum website, archived November 2026).",
-   "alike": 0.4
   }
  },
  "69974cb3a3": {
@@ -3745,37 +2957,6 @@
    "alike": 0.53
   }
  },
- "9a9368f78b": {
-  "verdict": {
-   "kinds": [
-    "seat"
-   ],
-   "summary": "One of the museum foundation's five founders, with a seat on its board; the museum keeps 10,000 of its photographs.",
-   "check": "record"
-  },
-  "was": {
-   "funder": "storenorske",
-   "funder_name": "Store Norske (state coal miner)",
-   "funder_kind": "corp",
-   "space": "svalbard-museum-longyearbyen",
-   "space_name": "Svalbard Museum",
-   "city": "Longyearbyen",
-   "field": "tier_note",
-   "text": "The state coal miner Store Norske is one of the foundation's five founders and sits on its board.",
-   "date": "",
-   "sources": [
-    "https://no.wikipedia.org/wiki/Svalbard_museum",
-    "https://data.brreg.no/regnskapsregisteret/regnskap/989469266",
-    "https://dms-cf-08.dimu.org/file/019EBwjX26WY1"
-   ]
-  },
-  "closest": {
-   "cid": "cb22e48b0a",
-   "field": "why_flagged",
-   "text": "The coal company Store Norske is one of the foundation's five founders, who appoint the board; the chair sits for Store Norske (museum, 2025).",
-   "alike": 0.68
-  }
- },
  "cb549d9f2e": {
   "verdict": {
    "drop": "the same tie as another kept entry for this space"
@@ -3981,41 +3162,6 @@
    "field": "details.overview",
    "text": "On site: exhibitions of contemporary art, photography and painting; CEDOAL, a documentation centre on Latin American arts and literatures founded in 2001; CAP, a pedagogical centre since 2008; C+C Espacio, a comic centre opened in 2003; and C-Musical, begun in 2013, which keeps an audio collection of Bolivian music and hosts concerts (Patiño foundation website).",
    "alike": 0.41
-  }
- },
- "6be09f9e38": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The Sigrid Rausing Trust supported it from 2020 to 2024, £280,000 in all.",
-   "check": "record",
-   "date": "2020"
-  },
-  "was": {
-   "funder": "sigridrausingtrust",
-   "funder_name": "Rausing family",
-   "funder_kind": "family",
-   "space": "center-for-cultural-decontamination-czkd-belgrade",
-   "space_name": "Center for Cultural Decontamination (CZKD)",
-   "city": "Belgrade",
-   "field": "details.funding",
-   "text": "Sigrid Rausing Trust: lists CZKD as a grantee, supported from 2020 to 2024, with a total of £280,000 in previous grants (Sigrid Rausing Trust grantee profile).",
-   "date": "2020",
-   "sources": [
-    "https://czkd.org",
-    "https://www.sigrid-rausing-trust.org/grantee/center-for-cultural-decontamination-ckzd/",
-    "https://www.mott.org/grants/201300226/",
-    "https://www.mott.org/grants/201300226-01/",
-    "https://en.wikipedia.org/wiki/Centre_for_Cultural_Decontamination",
-    "https://www.slobodnaevropa.org/a/centar_za_kulturnu_dekontaminaciju/1953211.html"
-   ]
-  },
-  "closest": {
-   "cid": "6709d4e005",
-   "field": "details.funding",
-   "text": "Sigrid Rausing Trust: lists CZKD as a grantee from 2020 to 2024, with £280,000 in previous grants (grantee profile).",
-   "alike": 0.84
   }
  },
  "023416bbc4": {
@@ -4234,79 +3380,6 @@
    "alike": 0.33
   }
  },
- "c892c19059": {
-  "verdict": {
-   "kinds": [
-    "programme",
-    "name"
-   ],
-   "summary": "Its free digital guide in 40 languages runs on Bloomberg Connects.",
-   "check": "source",
-   "checked_source": "https://proa.org/esp/information.php",
-   "checked_on": "2026-11-17",
-   "checked_quote": "La experiencia digital de Bloomberg Connects es posible gracias al apoyo de Bloomberg Philanthropies.",
-   "corrected": "The record said who pays is not said; the page says Bloomberg Philanthropies makes the guide possible."
-  },
-  "was": {
-   "funder": "bloomberg",
-   "funder_name": "Bloomberg Philanthropies",
-   "funder_kind": "family",
-   "space": "fundación-proa-buenos-aires",
-   "space_name": "Fundación PROA",
-   "city": "Buenos Aires",
-   "field": "details.funding",
-   "text": "Proa offers a free Bloomberg Connects digital guide in 40 languages (stated by the space); the page does not say who pays for it.",
-   "date": "",
-   "sources": [
-    "https://proa.org/esp/information.php",
-    "https://proa.org/esp/information-who-we-are.php",
-    "https://proa.org/eng/new-building-texts.php",
-    "https://es.wikipedia.org/wiki/Fundaci%C3%B3n_Proa",
-    "https://www.tecpetrol.com/es/comunidad",
-    "https://es.wikipedia.org/wiki/Tecpetrol"
-   ]
-  },
-  "closest": {
-   "cid": "28999d5414",
-   "field": "details.funding",
-   "text": "Proa offers a free Bloomberg Connects digital guide in 40 languages (stated by the space).",
-   "alike": 0.82
-  }
- },
- "ff561a195e": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "A corporate supporter in 2025 to 2026, alongside BAE Systems.",
-   "date": "2025",
-   "check": "source",
-   "checked_source": "https://assets.publishing.service.gov.uk/media/6a7c7363bbafcd1db3b6e49c/Imperial_War_Museum_Annual_Report_and_Accounts_2025_to_2026.pdf",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "bloomberg",
-   "funder_name": "Bloomberg Philanthropies",
-   "funder_kind": "family",
-   "space": "imperial-war-museum",
-   "space_name": "Imperial War Museum",
-   "city": "London",
-   "field": "details.funding",
-   "text": "Corporate supporters named for 2025-26: BAE Systems, Bloomberg Philanthropies, HCA Healthcare, J-Leon Philanthropies and John Lewis Partnership, among others; trusts include The Clore Duffield Foundation, The Foyle Foundation, The John S Cohen Foundation and The Gerry Holdsworth Special Forces Charity.",
-   "date": "2025",
-   "sources": [
-    "https://www.gov.uk/government/publications/imperial-war-museum-annual-report-and-accounts-2025-to-2026",
-    "https://assets.publishing.service.gov.uk/media/6a7c7363bbafcd1db3b6e49c/Imperial_War_Museum_Annual_Report_and_Accounts_2025_to_2026.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2025/02/imperial-war-museums-medal-exhibition-closing-to-make-way-for-post-wwii-galleries/"
-   ]
-  },
-  "closest": {
-   "cid": "9288e8cfdf",
-   "field": "details.funding",
-   "text": "Corporate supporters named for 2025-26: BAE Systems, Bloomberg Philanthropies, HCA Healthcare, J-Leon Philanthropies and John Lewis Partnership, among others; trusts include The Clore Duffield Foundation, The Foyle Foundation, The John S Cohen Foundation and The Gerry Holdsworth Special Forces Charity (annual report 2025-26).",
-   "alike": 0.96
-  }
- },
  "f1dcf07f53": {
   "verdict": {
    "drop": true,
@@ -4358,79 +3431,6 @@
    "field": "case_note",
    "text": "The show coincided with new US Senate sanctions on Russia, where BP holds a large stake in Rosneft.",
    "alike": 0.82
-  }
- },
- "7b98050342": {
-  "verdict": {
-   "kinds": [
-    "programme"
-   ],
-   "summary": "A gift to Elisa New, brokered by Epstein and not disclosed by Harvard.",
-   "check": "source",
-   "checked_on": "2026-11-17",
-   "checked_source": "https://www.thecrimson.com/article/2025/12/12/poetry-show-pulled/",
-   "checked_quote": "a donation of an unspecified amount of money to New from Leon D. Black, an executive at private equity behemoth Apollo, brokered by Epstein"
-  },
-  "was": {
-   "funder": "leonblack",
-   "funder_name": "Leon Black (Apollo)",
-   "funder_kind": "family",
-   "space": "poetry-in-america-harvard-cambridge",
-   "space_name": "Poetry in America (Harvard)",
-   "city": "Cambridge",
-   "field": "details.funding",
-   "text": "Leon Black, an Apollo executive, gave New a gift that Epstein brokered (Crimson); no page opened gives its amount or date.",
-   "date": "",
-   "sources": [
-    "https://www.poetryinamerica.org/",
-    "https://www.thecrimson.com/article/2025/12/12/poetry-show-pulled/",
-    "https://indepthnh.org/2024/06/20/elisa-new-poetry-in-america/",
-    "https://www.bostonglobe.com/2025/12/18/metro/epstein-summers-harvard-asu-poetry/",
-    "https://en.wikipedia.org/wiki/Elisa_New",
-    "https://projects.propublica.org/nonprofits/organizations/810902953"
-   ]
-  },
-  "closest": {
-   "cid": "5a781381fa",
-   "field": "details.funding",
-   "text": "Leon Black, an Apollo executive, gave New a gift that Epstein brokered (Crimson).",
-   "alike": 0.8
-  }
- },
- "653f47ffd9": {
-  "verdict": {
-   "kinds": [
-    "name"
-   ],
-   "summary": "Winton Capital Management is listed among the Fellows of the Ashmolean, the museum's list of major donors.",
-   "check": "source",
-   "checked_on": "2026-11-17",
-   "checked_source": "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-   "checked_quote": "Fellows of the Ashmolean ... Winton Capital Management"
-  },
-  "was": {
-   "funder": "wintoncapitalmanagement",
-   "funder_name": "David Harding (Winton)",
-   "funder_kind": "family",
-   "space": "ashmolean-museum",
-   "space_name": "Ashmolean Museum",
-   "city": "Oxford",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone.",
-   "date": "",
-   "sources": [
-    "https://www.ashmolean.org/plan-your-visit",
-    "https://www.ashmolean.org/about",
-    "https://www.ashmolean.org/history-ashmolean",
-    "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2026/03/ashmolean-returns-16th-century-bronze-taken-from-hindu-temple/"
-   ]
-  },
-  "closest": {
-   "cid": "e608fd4079",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone (annual review 2024-25).",
-   "alike": 0.98
   }
  },
  "7f6a20964c": {
@@ -4842,41 +3842,6 @@
    "alike": 0.82
   }
  },
- "5f25ca5672": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "One of the corporate supporters named for 2025-26.",
-   "date": "2025",
-   "check": "source",
-   "checked_source": "https://assets.publishing.service.gov.uk/media/6a7c7363bbafcd1db3b6e49c/Imperial_War_Museum_Annual_Report_and_Accounts_2025_to_2026.pdf",
-   "checked_quote": "Corporate BAE Systems Bedfordshire Police Sports and Social Club Bloomberg Philanthropies",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "baesystems",
-   "funder_name": "BAE Systems",
-   "funder_kind": "corp",
-   "space": "imperial-war-museum",
-   "space_name": "Imperial War Museum",
-   "city": "London",
-   "field": "details.funding",
-   "text": "Corporate supporters named for 2025-26: BAE Systems, Bloomberg Philanthropies, HCA Healthcare, J-Leon Philanthropies and John Lewis Partnership, among others; trusts include The Clore Duffield Foundation, The Foyle Foundation, The John S Cohen Foundation and The Gerry Holdsworth Special Forces Charity.",
-   "date": "2025",
-   "sources": [
-    "https://www.gov.uk/government/publications/imperial-war-museum-annual-report-and-accounts-2025-to-2026",
-    "https://assets.publishing.service.gov.uk/media/6a7c7363bbafcd1db3b6e49c/Imperial_War_Museum_Annual_Report_and_Accounts_2025_to_2026.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2025/02/imperial-war-museums-medal-exhibition-closing-to-make-way-for-post-wwii-galleries/"
-   ]
-  },
-  "closest": {
-   "cid": "0134d98f6a",
-   "field": "details.funding",
-   "text": "Corporate supporters named for 2025-26: BAE Systems, Bloomberg Philanthropies, HCA Healthcare, J-Leon Philanthropies and John Lewis Partnership, among others; trusts include The Clore Duffield Foundation, The Foyle Foundation, The John S Cohen Foundation and The Gerry Holdsworth Special Forces Charity (annual report 2025-26).",
-   "alike": 0.96
-  }
- },
  "8d30ca991d": {
   "verdict": {
    "drop": "says the sponsors page does not list Erste Bank"
@@ -4952,152 +3917,6 @@
   },
   "closest": null
  },
- "1d5e4d6260": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The Lord Rothschild (Jacob Rothschild, of the English branch) is a Fellow of the Ashmolean, a list of its major benefactors.",
-   "check": "source",
-   "checked_source": "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-   "checked_quote": "Fellows of the Ashmolean ... The Rt Hon the Lord Rothschild OM",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "rothschild",
-   "funder_name": "Rothschild family",
-   "funder_kind": "family",
-   "space": "ashmolean-museum",
-   "space_name": "Ashmolean Museum",
-   "city": "Oxford",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone.",
-   "date": "",
-   "sources": [
-    "https://www.ashmolean.org/plan-your-visit",
-    "https://www.ashmolean.org/about",
-    "https://www.ashmolean.org/history-ashmolean",
-    "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2026/03/ashmolean-returns-16th-century-bronze-taken-from-hindu-temple/"
-   ]
-  },
-  "closest": {
-   "cid": "3ead43174e",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone (annual review 2024-25).",
-   "alike": 0.98
-  }
- },
- "7ccdb57e4c": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The Rothschild Foundation is among the trusts and foundations thanked for 2024-25.",
-   "date": "2024",
-   "check": "source",
-   "checked_source": "https://assets.publishing.service.gov.uk/media/69d7a7c069de22b2bf86f6b5/The_Wallace_Collection_ARA_24-25_Web_Accessible.pdf",
-   "checked_quote": "The Rose Foundation The Rothschild Foundation The Tavolozza Foundation",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "rothschild",
-   "funder_name": "Rothschild family",
-   "funder_kind": "family",
-   "space": "the-wallace-collection",
-   "space_name": "The Wallace Collection",
-   "city": "London",
-   "field": "details.funding",
-   "text": "Named trusts and foundations thanked for 2024-25 include The National Lottery Heritage Fund, The Clore Duffield Foundation, The Rothschild Foundation, The Lord Leonard and Lady Estelle Wolfson Foundation, The Deborah Loeb Brice Foundation, The John Armitage Charitable Trust, John Lyon's Charity, The Ampersand Foundation and The Tavolozza Foundation; other named supporters include Sotheby's, TrinityBridge, Victoria Miro and The Wallace Collection in America.",
-   "date": "2024",
-   "sources": [
-    "https://www.wallacecollection.org/visit/",
-    "https://www.gov.uk/government/publications/the-wallace-collection-annual-report-and-accounts-2024-to-2025",
-    "https://assets.publishing.service.gov.uk/media/69d7a7c069de22b2bf86f6b5/The_Wallace_Collection_ARA_24-25_Web_Accessible.pdf",
-    "https://www.theartnewspaper.com/2019/09/24/where-theres-a-will-theres-a-way-the-wallace-collection-lifts-loan-restrictions",
-    "https://www.museumsassociation.org/museums-journal/news/2021/02/wallace-collection-library-and-archive-no-longer-at-risk-of-closure/"
-   ]
-  },
-  "closest": {
-   "cid": "7b0a74c1ff",
-   "field": "details.funding",
-   "text": "Named trusts and foundations thanked for 2024-25 include The National Lottery Heritage Fund, The Clore Duffield Foundation, The Rothschild Foundation, The Lord Leonard and Lady Estelle Wolfson Foundation, The Deborah Loeb Brice Foundation, The John Armitage Charitable Trust, John Lyon's Charity, The Ampersand Foundation and The Tavolozza Foundation; other named supporters include Sotheby's, TrinityBridge, Victoria Miro and The Wallace Collection in America (annual report 2024-25).",
-   "alike": 0.97
-  }
- },
- "b1053be64e": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The late Lord Sainsbury and Sir Timothy Sainsbury are Fellows of the Ashmolean, its roll of major benefactors.",
-   "check": "source",
-   "checked_source": "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-   "checked_quote": "Fellows of the Ashmolean ... The late Lord Sainsbury KG ... The Rt Hon Sir Timothy Sainsbury",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "sainsbury",
-   "funder_name": "Sainsbury family",
-   "funder_kind": "family",
-   "space": "ashmolean-museum",
-   "space_name": "Ashmolean Museum",
-   "city": "Oxford",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone.",
-   "date": "",
-   "sources": [
-    "https://www.ashmolean.org/plan-your-visit",
-    "https://www.ashmolean.org/about",
-    "https://www.ashmolean.org/history-ashmolean",
-    "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2026/03/ashmolean-returns-16th-century-bronze-taken-from-hindu-temple/"
-   ]
-  },
-  "closest": {
-   "cid": "1379e1f84c",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone (annual review 2024-25).",
-   "alike": 0.98
-  }
- },
- "c891fe11d7": {
-  "verdict": {
-   "kinds": [
-    "programme"
-   ],
-   "summary": "The museum page links its collection on Google Arts & Culture.",
-   "check": "source",
-   "checked_source": "https://www.pinakothek.de/de/alte-pinakothek",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Die Alte Pinakothek auf Google Arts & Culture"
-  },
-  "was": {
-   "funder": "google",
-   "funder_name": "Google (Alphabet)",
-   "funder_kind": "corp",
-   "space": "alte-pinakothek",
-   "space_name": "Alte Pinakothek",
-   "city": "Munich",
-   "field": "details.funding",
-   "text": "No reports found of corporate sponsors of the Alte Pinakothek on the pages read; the museum page names Google Arts & Culture as a partner and Cedon as operator of the shop.",
-   "date": "",
-   "sources": [
-    "https://www.pinakothek.de/de/alte-pinakothek",
-    "https://www.pinakothek.de/de/besuch/alte-pinakothek",
-    "https://www.pinakothek.de/de/museum/sammlung",
-    "https://www.pinakothek.de/de/museum/foerdervereine-und-stiftungen",
-    "https://www.pinakothek.de/de/provenienzforschung",
-    "https://www.pinakothek.de/en/statement-feb-2025"
-   ]
-  },
-  "closest": {
-   "cid": "47b55883fd",
-   "field": "details.funding",
-   "text": "The museum page names Google Arts & Culture as a partner and Cedon as operator of the shop.",
-   "alike": 0.68
-  }
- },
  "9295f27f2d": {
   "verdict": {
    "drop": "Coca-Cola FEMSA, the FEMSA group's bottler, not The Coca-Cola Company; FEMSA ties belong under FEMSA"
@@ -5126,43 +3945,6 @@
    "field": "details.wider_context",
    "text": "Coca-Cola FEMSA is a named sponsor of the festival.",
    "alike": 0.72
-  }
- },
- "8903a830cb": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The Andrew W Mellon Foundation is listed among the Fellows of the Ashmolean, the museum's list of major donors.",
-   "check": "source",
-   "checked_source": "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Fellows of the Ashmolean ... The Andrew W Mellon Foundation",
-   "checked_note": "The review's columns run together in the text; the Mellon Foundation sits among the Fellows the record lists."
-  },
-  "was": {
-   "funder": "mellon",
-   "funder_name": "Mellon (the Mellon Foundation and the Mellon family funds)",
-   "funder_kind": "family",
-   "space": "ashmolean-museum",
-   "space_name": "Ashmolean Museum",
-   "city": "Oxford",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone.",
-   "date": "",
-   "sources": [
-    "https://www.ashmolean.org/plan-your-visit",
-    "https://www.ashmolean.org/about",
-    "https://www.ashmolean.org/history-ashmolean",
-    "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2026/03/ashmolean-returns-16th-century-bronze-taken-from-hindu-temple/"
-   ]
-  },
-  "closest": {
-   "cid": "a37a10e7ba",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone (annual review 2024-25).",
-   "alike": 0.98
   }
  },
  "e50640365f": {
@@ -5344,262 +4126,6 @@
   },
   "closest": null
  },
- "9e26f99933": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The Garfield Weston Foundation is listed among the Fellows of the Ashmolean, the museum's list of major donors.",
-   "check": "source",
-   "checked_source": "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-   "checked_on": "2026-11-17",
-   "checked_quote": "The late Lord Sainsbury KG The Garfield Weston Foundation The Rt Hon Sir Timothy Sainsbury"
-  },
-  "was": {
-   "funder": "garfieldweston",
-   "funder_name": "Weston family (Garfield Weston Foundation, Loblaw)",
-   "funder_kind": "family",
-   "space": "ashmolean-museum",
-   "space_name": "Ashmolean Museum",
-   "city": "Oxford",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone.",
-   "date": "",
-   "sources": [
-    "https://www.ashmolean.org/plan-your-visit",
-    "https://www.ashmolean.org/about",
-    "https://www.ashmolean.org/history-ashmolean",
-    "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2026/03/ashmolean-returns-16th-century-bronze-taken-from-hindu-temple/"
-   ]
-  },
-  "closest": {
-   "cid": "508f0d5c8f",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone (annual review 2024-25).",
-   "alike": 0.98
-  }
- },
- "29641ca572": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "Its logo is shown under Our Partners on PHI's Partners Circle page.",
-   "check": "source",
-   "checked_source": "https://phi.ca/en/partners-circle/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "Our Partners [logo linking to https://www.hydroquebec.com/]",
-   "checked_note": "the logo carries no alt text; the link target is hydroquebec.com"
-  },
-  "was": {
-   "funder": "hydroquebec",
-   "funder_name": "Hydro-Québec",
-   "funder_kind": "corp",
-   "space": "phi-foundation",
-   "space_name": "PHI Foundation",
-   "city": "Montréal",
-   "field": "details.funding",
-   "text": "The page shows logos for SiriusXM, Solotech, Davies, Hydro-Québec, Silvercreek and JodoinLamarrePratte under \"Our Partners\" and does not say they are Circle members (phi.ca).",
-   "date": "",
-   "sources": [
-    "https://phi.ca/en/about/",
-    "https://phi.ca",
-    "https://phi.ca/en/partners-circle/",
-    "https://www.canada.ca/en/office-infrastructure/news/2022/04/the-government-of-canada-and-the-government-of-quebec-announce-more-than-266-million-for-the-creation-of-a-new-cultural-institution--phi-contemporain.html",
-    "https://canadianart.ca/interviews/phoebe-greenberg-dhcart/",
-    "https://www.theglobeandmail.com/arts/art-and-architecture/montreals-dhcart-is-a-private-gallery-with-a-publicpurpose/article33423075/"
-   ]
-  },
-  "closest": {
-   "cid": "43787eead8",
-   "field": "details.funding",
-   "text": "The page shows logos for SiriusXM, Solotech, Davies, Hydro-Québec, Silvercreek and JodoinLamarrePratte under \"Our Partners\".",
-   "alike": 0.83
-  }
- },
- "d4475db760": {
-  "verdict": {
-   "kinds": [
-    "name"
-   ],
-   "summary": "Hans and Märit Rausing are named among the Ashmolean's Fellows, its list of major benefactors.",
-   "check": "record"
-  },
-  "was": {
-   "funder": "sigridrausingtrust",
-   "funder_name": "Rausing family",
-   "funder_kind": "family",
-   "space": "ashmolean-museum",
-   "space_name": "Ashmolean Museum",
-   "city": "Oxford",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone.",
-   "date": "",
-   "sources": [
-    "https://www.ashmolean.org/plan-your-visit",
-    "https://www.ashmolean.org/about",
-    "https://www.ashmolean.org/history-ashmolean",
-    "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2026/03/ashmolean-returns-16th-century-bronze-taken-from-hindu-temple/"
-   ]
-  },
-  "closest": {
-   "cid": "ff7c09496d",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone (annual review 2024-25).",
-   "alike": 0.98
-  }
- },
- "9bff324051": {
-  "verdict": {
-   "kinds": [
-    "name"
-   ],
-   "summary": "The Wolfson Foundation is named among the Fellows of the Ashmolean, its roll of major benefactors.",
-   "check": "record"
-  },
-  "was": {
-   "funder": "wolfson",
-   "funder_name": "Wolfson family (Wolfson Foundation)",
-   "funder_kind": "family",
-   "space": "ashmolean-museum",
-   "space_name": "Ashmolean Museum",
-   "city": "Oxford",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone.",
-   "date": "",
-   "sources": [
-    "https://www.ashmolean.org/plan-your-visit",
-    "https://www.ashmolean.org/about",
-    "https://www.ashmolean.org/history-ashmolean",
-    "https://www.ashmolean.org/sitefiles/ashmolean-annual-review-2024-5.pdf",
-    "https://www.museumsassociation.org/museums-journal/news/2026/03/ashmolean-returns-16th-century-bronze-taken-from-hindu-temple/"
-   ]
-  },
-  "closest": {
-   "cid": "c1a7f307ea",
-   "field": "details.funding",
-   "text": "Fellows of the Ashmolean, the museum's roll of major benefactors, include The Al Thani Collection Foundation and His Highness Sheikh Hamad bin Abdullah Al Thani, His Royal Highness Crown Prince Sultan bin Abdul Aziz Al-Saud, The Andrew W Mellon Foundation, The Clore Duffield Foundation, The Garfield Weston Foundation, the Leon Levy Foundation, the late Professor Hans Rausing and Mrs Märit Rausing, The Lord Rothschild, the late Lord Sainsbury, Sir Timothy Sainsbury, The Sarikhani Family, Mr Yousef Jameel, Baron Lorne Thyssen-Bornemisza, Winton Capital Management and Lord and Lady Wolfson of Marylebone (annual review 2024-25).",
-   "alike": 0.98
-  }
- },
- "e692c0d682": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "The Lord Leonard and Lady Estelle Wolfson Foundation is thanked for 2024-25.",
-   "check": "record",
-   "date": "2024"
-  },
-  "was": {
-   "funder": "wolfson",
-   "funder_name": "Wolfson family (Wolfson Foundation)",
-   "funder_kind": "family",
-   "space": "the-wallace-collection",
-   "space_name": "The Wallace Collection",
-   "city": "London",
-   "field": "details.funding",
-   "text": "Named trusts and foundations thanked for 2024-25 include The National Lottery Heritage Fund, The Clore Duffield Foundation, The Rothschild Foundation, The Lord Leonard and Lady Estelle Wolfson Foundation, The Deborah Loeb Brice Foundation, The John Armitage Charitable Trust, John Lyon's Charity, The Ampersand Foundation and The Tavolozza Foundation; other named supporters include Sotheby's, TrinityBridge, Victoria Miro and The Wallace Collection in America.",
-   "date": "2024",
-   "sources": [
-    "https://www.wallacecollection.org/visit/",
-    "https://www.gov.uk/government/publications/the-wallace-collection-annual-report-and-accounts-2024-to-2025",
-    "https://assets.publishing.service.gov.uk/media/69d7a7c069de22b2bf86f6b5/The_Wallace_Collection_ARA_24-25_Web_Accessible.pdf",
-    "https://www.theartnewspaper.com/2019/09/24/where-theres-a-will-theres-a-way-the-wallace-collection-lifts-loan-restrictions",
-    "https://www.museumsassociation.org/museums-journal/news/2021/02/wallace-collection-library-and-archive-no-longer-at-risk-of-closure/"
-   ]
-  },
-  "closest": {
-   "cid": "9e8d1a59be",
-   "field": "details.funding",
-   "text": "Named trusts and foundations thanked for 2024-25 include The National Lottery Heritage Fund, The Clore Duffield Foundation, The Rothschild Foundation, The Lord Leonard and Lady Estelle Wolfson Foundation, The Deborah Loeb Brice Foundation, The John Armitage Charitable Trust, John Lyon's Charity, The Ampersand Foundation and The Tavolozza Foundation; other named supporters include Sotheby's, TrinityBridge, Victoria Miro and The Wallace Collection in America (annual report 2024-25).",
-   "alike": 0.97
-  }
- },
- "e6965258e6": {
-  "verdict": {
-   "kinds": [
-    "name"
-   ],
-   "summary": "The Sackler name was on rooms and endowments until 2022.",
-   "ended": true,
-   "date": "2022",
-   "check": "source",
-   "checked_source": "https://blooloop.com/museum/news/british-museum-removes-sackler-family-name/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "The Sackler name will now be removed from any galleries, rooms and endowments supported by the family.",
-   "checked_beyond_record": true,
-   "extra_sources": [
-    "https://blooloop.com/museum/news/british-museum-removes-sackler-family-name/"
-   ]
-  },
-  "was": {
-   "funder": "sacklerfamily",
-   "funder_name": "Sackler family",
-   "funder_kind": "family",
-   "space": "british-museum-london",
-   "space_name": "British Museum",
-   "city": "London",
-   "field": "why_flagged",
-   "text": "The Sackler name came off its rooms and endowments in 2022.",
-   "date": "2022",
-   "sources": [
-    "https://www.museumsassociation.org/museums-journal/news/2023/12/british-museum-announces-new-50m-bp-deal-to-fund-masterplan/",
-    "https://wikileaks.org/gifiles/docs/18/1875115_iran-france-iran-freezes-ties-with-louvre-museum-.html",
-    "https://assets.publishing.service.gov.uk/media/6a5f44bc077674c806e04a1f/E03588178_British_Museum_ARA_2025-26_Accessible_v3.pdf",
-    "https://www.theartnewspaper.com/2025/02/28/british-museum-science-museum-under-increasing-pressure-to-scrap-bp-sponsorship-after-oil-giant-drops-climate-targets",
-    "https://en.wikipedia.org/wiki/List_of_things_named_after_the_Sackler_family"
-   ]
-  },
-  "closest": {
-   "cid": "9150ea6395",
-   "field": "why_flagged",
-   "text": "BP gives £50M over ten years, announced 19 December 2023; the Sackler name came off its rooms and endowments in 2022.",
-   "alike": 0.66
-  }
- },
- "006247e344": {
-  "verdict": {
-   "kinds": [
-    "name"
-   ],
-   "summary": "The Sackler name came off in July 2019 after a P.A.I.N. protest.",
-   "ended": true,
-   "protest": true,
-   "date": "2019-07",
-   "check": "source",
-   "checked_source": "https://apollo-magazine.com/sackler-name-removed-from-louvre-galleries-after-protests/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "the Louvre has removed the Sackler name from its galleries, the Art Newspaper reports. The exact circumstances are still unclear. On 1 July PAIN, the opioid crisis activism group led by artist Nan Goldin, led a protest"
-  },
-  "was": {
-   "funder": "sacklerfamily",
-   "funder_name": "Sackler family",
-   "funder_kind": "family",
-   "space": "louvre-paris",
-   "space_name": "Louvre",
-   "city": "Paris",
-   "field": "watch",
-   "text": "Sackler name came off in July 2019 after a PAIN protest.",
-   "date": "2019",
-   "sources": [
-    "https://apollo-magazine.com/sackler-name-removed-from-louvre-galleries-after-protests/",
-    "http://www.theartnewspaper.com/2017/03/07/liberty-fraternity-fossil-free-activists-protest-oil-giant-totals-sponsorship-at-louvre",
-    "https://www.louvre.fr/soutenir-le-louvre/le-louvre-remercie-ses-mecenes-et-partenaires",
-    "https://wikileaks.org/plusd/cables/10RIYADH31_a.html",
-    "https://wikileaks.org/saudi-cables/doc123958.html",
-    "https://wikileaks.org/saudi-cables/doc120158.html"
-   ]
-  },
-  "closest": {
-   "cid": "4df13ea570",
-   "field": "funding",
-   "text": "The Sackler name came off the Sackler Wing of Oriental Antiquities in July 2019.",
-   "alike": 0.51
-  }
- },
  "988693fc3f": {
   "verdict": {
    "kinds": [
@@ -5637,79 +4163,6 @@
    "field": "watch",
    "text": "Koch from the board.",
    "alike": 0.5
-  }
- },
- "7d78457bc2": {
-  "verdict": {
-   "kinds": [
-    "money"
-   ],
-   "summary": "Leonard Lauder’s 2008 gift of $131 million, the largest in the museum’s history.",
-   "date": "2008",
-   "check": "source",
-   "checked_source": "https://en.wikipedia.org/wiki/Whitney_Museum_of_American_Art",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "lauder",
-   "funder_name": "Lauder family",
-   "funder_kind": "family",
-   "space": "whitney-museum-of-american-art",
-   "space_name": "Whitney Museum of American Art",
-   "city": "New York",
-   "field": "details.funding",
-   "text": "Lauder's 2008 gift of $131 million was the largest donation in the museum's history (Wikipedia).",
-   "date": "2008",
-   "sources": [
-    "https://whitney.org/visit",
-    "https://whitney.org/exhibitions/2026-biennial",
-    "https://en.wikipedia.org/wiki/Whitney_Museum_of_American_Art",
-    "https://projects.propublica.org/nonprofits/organizations/131789318",
-    "https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-and-whitney-museum-announce-10-year-partnership-to-support-a-new-outdoor-exhibition-project-and-the-whitney-biennial-0000000409",
-    "https://www.theartnewspaper.com/2019/07/25/whitney-museum-vice-chairman-warren-kanders-steps-down-after-months-of-protests"
-   ]
-  },
-  "closest": {
-   "cid": "0c3abfcec7",
-   "field": "details.funding",
-   "text": "Lauder gave $131 million in March 2008 through his American Contemporary Art Foundation, the largest donation in the museum's history (Chronicle of Philanthropy).",
-   "alike": 0.59
-  }
- },
- "49b55b8967": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "Gave $75 million to the capital campaign in May 2017. The Bloomberg administration had appropriated $75 million of public money before he left office in 2013.",
-   "date": "2017-05",
-   "check": "source",
-   "checked_source": "https://www.6sqft.com/michael-bloomberg-gives-75-million-to-hudson-yards-arts-center-the-shed/",
-   "checked_on": "2026-11-17"
-  },
-  "was": {
-   "funder": "bloomberg",
-   "funder_name": "Bloomberg Philanthropies",
-   "funder_kind": "family",
-   "space": "the-shed",
-   "space_name": "The Shed",
-   "city": "New York",
-   "field": "details.funding",
-   "text": "Bloomberg: $75 million to the capital campaign in May 2017, which brought it to $421 million of a $500 million goal (6sqft, 24 May 2017).",
-   "date": "2017",
-   "sources": [
-    "https://internationalartsmanager.com/budget-and-staff-cuts-at-the-shed/",
-    "https://broadwayworld.com/off-broadway/article/The-Shed-Announces-Change-in-Leadership-20230112",
-    "https://www.6sqft.com/michael-bloomberg-gives-75-million-to-hudson-yards-arts-center-the-shed/",
-    "https://groundbreakcarolinas.com/the-shed-announces-naming-of-the-darla-moore-gallery-following-transformative-25-million-gift/",
-    "https://www.attractionsmanagement.com/attractions-news/The-Shed-opens-to-the-public-with-concert-series-directed-by-Steve-McQueen/341428"
-   ]
-  },
-  "closest": {
-   "cid": "9e80108bea",
-   "field": "details.funding",
-   "text": "Bloomberg: $75 million to the capital campaign by May 2017, which brought it to $421 million of a $500 million goal, and $130 million of his own money by July 2023 (6sqft, 24 May 2017; The New York Times via ArtDaily, July 2023).",
-   "alike": 0.74
   }
  },
  "172304c589": {
@@ -5822,87 +4275,6 @@
    "alike": 0.83
   }
  },
- "1cc9ed2763": {
-  "verdict": {
-   "kinds": [
-    "programme"
-   ],
-   "summary": "Pays for the Lightning Fund grants that LACE passes on. In 2026 nine artists got $6,000 each and one collective $7,500.",
-   "date": "2026-02",
-   "check": "source",
-   "checked_source": "https://warholfoundation.org/2026/02/09/announcing-the-2026-lightning-fund-and-jacki-apple-awards/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "The sixth LACE Lightning Fund open call was part of a regional regranting fund made possible by The Andy Warhol Foundation for the Visual Arts.",
-   "extra_sources": [
-    "https://warholfoundation.org/2026/02/09/announcing-the-2026-lightning-fund-and-jacki-apple-awards/"
-   ],
-   "checked_beyond_record": true
-  },
-  "was": {
-   "funder": "andywarhol",
-   "funder_name": "Andy Warhol Foundation",
-   "funder_kind": "family",
-   "space": "lace-los-angeles",
-   "space_name": "LACE (Los Angeles Contemporary Exhibitions)",
-   "city": "Los Angeles",
-   "field": "details.funding",
-   "text": "It also makes LACE's Lightning Fund regrants possible; in the 2026 round LACE ran the open call and the fund gave $6,000 each to nine artists and $7,500 to one collective (Warhol Foundation, 9 February 2026).",
-   "date": "2026",
-   "sources": [
-    "https://welcometolace.org/about/",
-    "https://welcometolace.org/about/visit",
-    "https://welcometolace.org/lace/announcing-the-renovation-of-lace",
-    "https://welcometolace.org/lace/warhol-foundation-awards-lace/",
-    "https://welcometolace.org/lace/lace-receives-the-ruth-foundation-for-the-arts-2025-2028-core-grant/",
-    "https://welcometolace.org/lace/lace-receives-the-teiger-foundation-2025-grant/"
-   ]
-  },
-  "closest": {
-   "cid": "012bcbd23f",
-   "field": "details.funding",
-   "text": "The Foundation also funds the Lightning Fund, a regional regranting fund that LACE administers; in the 2026 round LACE ran the open call and the fund gave $6,000 each to nine artists and $7,500 to one collective (Warhol Foundation, 9 February 2026).",
-   "alike": 0.83
-  }
- },
- "23b4ffaec5": {
-  "verdict": {
-   "kinds": [
-    "building"
-   ],
-   "summary": "David Rockefeller gave $77 million in cash toward the 2002 to 2004 expansion and pledged $100 million to the endowment in 2005.",
-   "date": "2005",
-   "check": "source-partly",
-   "checked_source": "https://en.wikipedia.org/wiki/Museum_of_Modern_Art",
-   "checked_on": "2026-11-17",
-   "checked_quote": "An $858 million capital campaign funded the 2002–04 expansion, with David Rockefeller donating $77 million in cash. [ 127 ] In 2005, Rockefeller pledged an additional $100 million toward the museum's endowment.",
-   "checked_missing": "Only Wikipedia supports this."
-  },
-  "was": {
-   "funder": "rockefellerbrothers",
-   "funder_name": "Rockefeller family and foundations",
-   "funder_kind": "family",
-   "space": "moma-the-museum-of-modern-art",
-   "space_name": "MoMA (The Museum of Modern Art)",
-   "city": "New York",
-   "field": "details.funding",
-   "text": "David Rockefeller gave $77 million toward the 2002 to 2004 expansion and pledged $100 million to the endowment in 2005 (Wikipedia).",
-   "date": "2002",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Museum_of_Modern_Art",
-    "https://projects.propublica.org/nonprofits/organizations/131624100",
-    "https://www.theartnewspaper.com/2025/08/19/leon-black-moma-trustee-senator-ron-wyden-investigation-jeffrey-epstein-irs",
-    "https://www.cbsnews.com/news/sen-ron-wyden-leon-black-paid-epstein-170-million-tax-planning/",
-    "https://hyperallergic.com/when-will-moma-dump-leon-black/",
-    "https://www.thenation.com/article/activism/moma-gaza-protest/"
-   ]
-  },
-  "closest": {
-   "cid": "d8796f386a",
-   "field": "details.funding",
-   "text": "David Rockefeller gave $77 million toward the 2002 to 2004 expansion (Chronicle of Philanthropy) and pledged $100 million to the endowment in 2005 (The Art Newspaper, May 2005).",
-   "alike": 0.81
-  }
- },
  "7736ddb782": {
   "verdict": {
    "drop": "Facebook or Instagram named only as where a post appeared: a platform, not a funder"
@@ -5963,43 +4335,6 @@
    ]
   },
   "closest": null
- },
- "d24097b2ce": {
-  "verdict": {
-   "kinds": [
-    "seat"
-   ],
-   "summary": "Jonathan Tisch chairs the board.",
-   "date": "2026",
-   "check": "source",
-   "checked_source": "https://groundbreakcarolinas.com/the-shed-announces-naming-of-the-darla-moore-gallery-following-transformative-25-million-gift/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "said Jonathan Tisch , chair of The Shed’s Board of Directors"
-  },
-  "was": {
-   "funder": "tisch",
-   "funder_name": "Tisch family (Loews)",
-   "funder_kind": "family",
-   "space": "the-shed",
-   "space_name": "The Shed",
-   "city": "New York",
-   "field": "details.overview",
-   "text": "Dan Doctoroff was the first board chair; Jonathan Tisch chairs the board and Meredith 'Max' Hodges is chief executive (GroundBreak Carolinas, 30 April 2026).",
-   "date": "2026",
-   "sources": [
-    "https://internationalartsmanager.com/budget-and-staff-cuts-at-the-shed/",
-    "https://broadwayworld.com/off-broadway/article/The-Shed-Announces-Change-in-Leadership-20230112",
-    "https://www.6sqft.com/michael-bloomberg-gives-75-million-to-hudson-yards-arts-center-the-shed/",
-    "https://groundbreakcarolinas.com/the-shed-announces-naming-of-the-darla-moore-gallery-following-transformative-25-million-gift/",
-    "https://www.attractionsmanagement.com/attractions-news/The-Shed-opens-to-the-public-with-concert-series-directed-by-Steve-McQueen/341428"
-   ]
-  },
-  "closest": {
-   "cid": "14b2011eae",
-   "field": "watch",
-   "text": "Tisch has chaired the board since April 2022 and Meredith 'Max' Hodges has been chief executive since October 2023 (BroadwayWorld, 29 April 2022; Form 990, 2023).",
-   "alike": 0.53
-  }
  },
  "bb1a3a768a": {
   "verdict": {
@@ -6170,40 +4505,6 @@
    "alike": 0.47
   }
  },
- "84422c601b": {
-  "verdict": {
-   "kinds": [],
-   "summary": "Direnal-Istanbul (Resistanbul) criticised the 2009 edition over its sponsor Koç Holding.",
-   "date": "2009",
-   "protest": true,
-   "check": "source-partly",
-   "checked_source": "https://www.afterall.org/articles/13th-istanbul-biennial-a-retreat-to-the-institution/",
-   "checked_on": "2026-11-17",
-   "checked_quote": "During the 2009 edition, the curators and participants of the Istanbul Biennial faced criticism by the movement Direnal-Istanbul (Resistanbul) with regards to its corporate sponsor Koç Holdings",
-   "checked_missing": "The page checked does not say that the criticism took the form of a protest at the opening."
-  },
-  "was": {
-   "funder": "itsincludesoilrefinertpra",
-   "funder_name": "Koç family (Koç Holding)",
-   "funder_kind": "family",
-   "space": "istanbul-biennial-iksv",
-   "space_name": "Istanbul Biennial (İKSV)",
-   "city": "Istanbul",
-   "field": "watch",
-   "text": "Direnal-Istanbul protested Koç's sponsorship when the 2009 edition opened.",
-   "date": "2009",
-   "sources": [
-    "https://www.afterall.org/articles/13th-istanbul-biennial-a-retreat-to-the-institution/",
-    "https://en.wikipedia.org/wiki/Ko%C3%A7_Holding"
-   ]
-  },
-  "closest": {
-   "cid": "da29ae7f57",
-   "field": "watch",
-   "text": "Direnal-Istanbul protested Koç's sponsorship at the 2009 opening. İKSV ended the 18th edition after one leg in December 2025 when curator Christine Tohmé stepped down.",
-   "alike": 0.56
-  }
- },
  "4b7ac58efb": {
   "verdict": {
    "kinds": [],
@@ -6295,46 +4596,6 @@
    "field": "funding",
    "text": "Gucci and BMW sponsor it, the Mellon Foundation funds fellowships and the board pays.",
    "alike": 0.64
-  }
- },
- "715c8e7234": {
-  "verdict": {
-   "kinds": [
-    "name",
-    "seat"
-   ],
-   "summary": "David Koch, a board member, backed the Hall of Human Origins, which carries his name (opened 2010).",
-   "date": "2010",
-   "check": "source-partly",
-   "checked_source": "https://www.democracynow.org/2015/3/26/why_is_climate_denier_david_koch",
-   "checked_missing": "The page checked does not say that the hall opened in 2010.",
-   "checked_on": "2026-11-17",
-   "checked_quote": "David Koch is a board member of both the American Museum of Natural History and the Smithsonian National Museum of Natural History."
-  },
-  "was": {
-   "funder": "right:koch",
-   "funder_name": "Koch",
-   "funder_kind": "family",
-   "space": "national-museum-of-natural-history-smithsonian",
-   "space_name": "National Museum of Natural History (Smithsonian)",
-   "city": "Washington",
-   "field": "funding",
-   "text": "Koch, a board member, backed the Hall of Human Origins, which carries his name.",
-   "date": "",
-   "sources": [
-    "https://www.wusf.org/2025-08-12/white-house-calls-for-a-comprehensive-review-of-eight-smithsonian-museums",
-    "https://www.salon.com/2015/03/24/scientists_to_museums_stop_taking_money_from_climate_deniers/",
-    "https://www.democracynow.org/2015/3/26/why_is_climate_denier_david_koch",
-    "https://www.democracynow.org/2025/8/13/headlines/white_house_orders_smithsonian_to_align_exhibitions_with_trumps_views",
-    "https://wikileaks.org/clinton-emails/emailid/29728",
-    "https://wikileaks.org/podesta-emails/emailid/54906"
-   ]
-  },
-  "closest": {
-   "cid": "ee1734f424",
-   "field": "funding",
-   "text": "Koch, who died in 2019, gave $15 million for the Hall of Human Origins named for him.",
-   "alike": 0.55
   }
  },
  "3e770d1bb8": {
