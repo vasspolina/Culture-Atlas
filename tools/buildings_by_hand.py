@@ -19,6 +19,7 @@ The ids are added to assets/buildings/index.json and listed in assets/buildings/
 reads so that it neither overwrites nor removes these files.
 
 Usage: python3 tools/buildings_by_hand.py                    write every hand-drawn building
+       python3 tools/buildings_by_hand.py --skip ID,ID       the same, leaving some out
        python3 tools/buildings_by_hand.py --check ID [PNG]   build one in memory, check it, print it; PNG: a picture of it
 """
 import json
@@ -203,6 +204,10 @@ def main():
             picture(rec, m, sys.argv[i + 2])
             print('picture: ' + sys.argv[i + 2])
         sys.exit(1 if bad else 0)
+    # --skip ID,ID: leave these out (a file still being written)
+    if '--skip' in sys.argv:
+        skip = set(sys.argv[sys.argv.index('--skip') + 1].split(','))
+        ids = [i for i in ids if i not in skip]
     DEST.mkdir(exist_ok=True)
     index = DEST / 'index.json'
     have = set(json.load(open(index, encoding='utf-8'))) if index.exists() else set()
