@@ -1,0 +1,277 @@
+[
+ {
+  "id": "muvec-mestre",
+  "name": "MUVEC - Casa delle Contemporaneità",
+  "location": "Mestre, Italy",
+  "city": "Mestre",
+  "country": "Italy",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Fondazione Musei Civici di Venezia runs it and states it is fully self-financed; the mayor of Venice is its vice president. The Candiani refurbishment was worth five million euros.",
+  "watch": "Opened on 25 April 2026 inside the Centro Culturale Candiani with 50 works from the civic collections held at Ca' Pesaro.",
+  "sources": [
+   "https://www.visitmuve.it/en/fondazione/",
+   "https://muvemestre.visitmuve.it/en/muvec/",
+   "https://muvemestre.visitmuve.it/en/visitor-information/",
+   "https://www.finestresullarte.info/en/museums/muvec-the-civic-museums-foundation-s-new-house-of-contemporaries-opens-in-mestre",
+   "https://www.initaly.it/en/articolo/mestre-inaugura-il-muvec-al-centro-candiani-nuova-casa-per-larte-12987"
+  ],
+  "lat": 45.4945574,
+  "lon": 12.2399762,
+  "website": "https://muvemestre.visitmuve.it/en/muvec/",
+  "visit_url": "https://muvemestre.visitmuve.it/en/visitor-information/",
+  "address": "Piazzale Candiani, 30174 Mestre",
+  "year_founded": 2026,
+  "opening_hours": "Closed Mon. 15 Sep 2026 to 14 Feb 2027: 10:00 to 19:00, Sat to 22:00 from 31 Oct; 15 Feb to 31 Mar 2027: 10:00 to 17:00; 1 Apr to 14 Sep 2027: 10:00 to 18:00",
+  "admission_fee": "EUR 7; reduced EUR 3.50; free for Venetian citizens and residents and for children up to 5",
+  "aliases": [
+   "MUVEC",
+   "MUVEC House of contemporaneity",
+   "MUVE Mestre"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Centro%20Culturale%20Candiani%20Mestre"
+    ],
+    "basis": "OpenStreetMap, name lookup of the Centro Culturale Candiani, the building that houses it",
+    "retrieved": "2026-12-18"
+   },
+   "address": {
+    "urls": [
+     "https://muvemestre.visitmuve.it/en/visitor-information/"
+    ],
+    "retrieved": "2026-12-18"
+   },
+   "year_founded": {
+    "urls": [
+     "https://www.visitmuve.it/en/fondazione/"
+    ],
+    "basis": "'opened on April 25, 2026' (Fondazione Musei Civici di Venezia page)",
+    "retrieved": "2026-12-18"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://muvemestre.visitmuve.it/en/visitor-information/"
+    ],
+    "retrieved": "2026-12-18"
+   }
+  },
+  "funders": [
+   "Fondazione Musei Civici di Venezia"
+  ],
+  "verification": "Second check, 18 Dec 2026: opened the foundation's page (self-financed, Gribaudi president, mayor Simone Venturini vice president, opened 25 April 2026), the MUVEC page (50 works, Candiani history), the visitor page (address, hours, prices), Finestre sull'Arte (1 Apr 2026) and in-italy.it (7 May 2026, five million euros, payer not named). The Nominatim hit is the Centro Culturale Candiani building.",
+  "changed": true
+ },
+ {
+  "id": "musee-de-la-photographie-et-des-arts-visuels-casablanca",
+  "name": "Musée de la Photographie et des Arts Visuels de Casablanca",
+  "location": "Casablanca, Morocco",
+  "city": "Casablanca",
+  "country": "Morocco",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Moroccan State began it within its old medina programme; Fondation Nationale des Musées has run it since a January 2026 agreement with Wilaya of Casablanca-Settat and Agence Urbaine de Casablanca.",
+  "watch": "Tadao Ando designed it, and the foundation calls it his only building in Africa. It opened on 23 June 2026 with the exhibition CASA.",
+  "sources": [
+   "https://fnm.ma/uploads/press-releases/communiquedepresseinaugurationdumuseedelaphotographieetdesartsvisuelsacasablanca-6a391cdf85c1e.pdf",
+   "https://fnm.ma/museums/54",
+   "https://en.le360.ma/culture/casablanca-opens-museum-of-photography-and-visual-arts-in-the-heart-of-the-medina_3OHTWIGMRJCCXGZU5YY6C7JUUY/",
+   "https://fr.le360.ma/culture/la-fondation-nationale-des-musees-prend-les-renes-du-musee-de-la-photographie-et-des-arts-visuels_QDF3LZ6WOBGXJFARRCKGINIZFI/"
+  ],
+  "lat": 33.6022103,
+  "lon": -7.6197633,
+  "website": "https://fnm.ma/museums/54",
+  "visit_url": "https://fnm.ma/museums/54",
+  "address": "Rue Larache, Ancienne médina, Casablanca",
+  "year_founded": 2026,
+  "opening_hours": "Mon to Sun 10:00 to 18:00; closed Tue",
+  "admission_fee": "MAD 25 Moroccan adults; MAD 50 foreigners",
+  "aliases": [
+   "Museum of Photography and Visual Arts",
+   "متحف الفوتوغرافيا والفنون البصرية"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Rue%20Larache%2C%20Ancienne%20M%C3%A9dina%2C%20Casablanca"
+    ],
+    "basis": "OpenStreetMap, street lookup: the midpoint of Rue Larache in the Ancienne Medina, the street the foundation gives as the address; OpenStreetMap has no object for the museum",
+    "retrieved": "2026-12-18"
+   },
+   "address": {
+    "urls": [
+     "https://fnm.ma/museums/54"
+    ],
+    "retrieved": "2026-12-18"
+   },
+   "year_founded": {
+    "urls": [
+     "https://fnm.ma/uploads/press-releases/communiquedepresseinaugurationdumuseedelaphotographieetdesartsvisuelsacasablanca-6a391cdf85c1e.pdf"
+    ],
+    "basis": "inaugurated Tuesday 23 June 2026 (FNM press release)",
+    "retrieved": "2026-12-18"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://fnm.ma/museums/54"
+    ],
+    "retrieved": "2026-12-18"
+   }
+  },
+  "funders": [
+   "Moroccan State",
+   "Fondation Nationale des Musées"
+  ],
+  "verification": "Second check, 18 Dec 2026: read the text of the FNM press release PDF (23 June 2026, 'initiées par l'État marocain', the State's medina programme, the January 2026 agreement and its four signatories), the FNM museum page (address, hours, prices, Ando) and two le360 reports (31 Jan and 30 Jun 2026). No opened page gives a cost or names the body that paid for the building. The pin is the midpoint of Rue Larache, not the building.",
+  "changed": true
+ },
+ {
+  "id": "karakoy-palas-istanbul",
+  "name": "Karaköy Palas",
+  "location": "Istanbul, Turkey",
+  "city": "Istanbul",
+  "country": "Turkey",
+  "tier": "B",
+  "flags": [
+   "Arms and defence"
+  ],
+  "why_flagged": "Baykar, which bought the building for the foundation, lists the Bayraktar TB2 UCAV among its aircraft. Its board chairman Selçuk Bayraktar chairs KÜME's board of trustees.",
+  "size": "S",
+  "funding": "KÜME, the Culture and Civilization Foundation, runs it; Baykar bought the building and the foundation's workspaces for it, KÜME board chair Abdullah Eren said in April 2026.",
+  "watch": "Culture minister Mehmet Nuri Ersoy spoke at the 25 April 2026 opening. Giulio Mongeri designed the 1920 block, for years a bank branch.",
+  "sources": [
+   "https://www.cnnturk.com/turkiye/kume-karakoy-palasta-mumkun-temasiyla-artikume-2025-ve-odak-sergilerini-tanitti-2420797",
+   "https://www.hurriyet.com.tr/gundem/106-yillik-karakoy-palas-yeniden-hayat-buldu-43159239",
+   "https://baykartech.com/en/about/",
+   "https://www.dailysabah.com/arts/kume-foundation-opens-karakoy-palas-as-permanent-site-for-art/news",
+   "https://www.dailysabah.com/arts/contact-exhibition-opens-at-istanbuls-historic-karakoy-palace/news",
+   "https://kumevakfi.org/merkezler/karakoy-palas"
+  ],
+  "lat": 41.0231946,
+  "lon": 28.9755472,
+  "website": "https://kumevakfi.org/merkezler/karakoy-palas",
+  "visit_url": "https://kumevakfi.org/merkezler/karakoy-palas",
+  "address": "Kemeraltı Caddesi, Karaköy, Beyoğlu, Istanbul",
+  "year_founded": 2026,
+  "opening_hours": "Daily 10:00 to 19:00 (Daily Sabah, for the exhibition Temas, August 2026)",
+  "admission_fee": "",
+  "aliases": [
+   "Karaköy Palace",
+   "KÜME Karaköy Palas"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Karak%C3%B6y%20Palas%2C%20Istanbul"
+    ],
+    "basis": "OpenStreetMap, name lookup (node 3132606948, Karaköy Palas, Karaköy, Beyoğlu); the node has no address tag and the geocoder attaches the nearest street, Necatibey Caddesi",
+    "retrieved": "2026-12-18"
+   },
+   "address": {
+    "urls": [
+     "https://kureansiklopedi.com/detay/karakoy-palas-1cc07",
+     "https://kumevakfi.org/merkezler/karakoy-palas"
+    ],
+    "retrieved": "2026-12-18",
+    "basis": "Kemeraltı Street, Karaköy, Beyoğlu (Küre Ansiklopedi); the foundation's page gives only 'Karaköy, Beyoğlu / İstanbul'"
+   },
+   "year_founded": {
+    "urls": [
+     "https://www.dailysabah.com/arts/kume-foundation-opens-karakoy-palas-as-permanent-site-for-art/news",
+     "https://www.hurriyet.com.tr/gundem/106-yillik-karakoy-palas-yeniden-hayat-buldu-43159239"
+    ],
+    "basis": "opened as an art venue on 25 April 2026, to the public on 26 April (Daily Sabah, Hürriyet); the block dates from 1920",
+    "retrieved": "2026-12-18"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://www.dailysabah.com/arts/contact-exhibition-opens-at-istanbuls-historic-karakoy-palace/news"
+    ],
+    "retrieved": "2026-12-18"
+   }
+  },
+  "funders": [
+   "KÜME (Kültür Medeniyet Vakfı)",
+   "Baykar"
+  ],
+  "verification": "Second check, 18 Dec 2026: opened CNN Türk (26 Apr 2026) for Abdullah Eren's thanks to Baykar, which 'bought the workspaces and Karaköy Palas for the KÜME Foundation'; Hürriyet (25 Apr 2026) for Selçuk Bayraktar as chair of KÜME's trustees; baykartech.com for his post as board chairman and the TB2 UCAV; Daily Sabah (17 Apr and 18 Aug 2026); kumevakfi.org; Küre Ansiklopedi for Kemeraltı Street, Mongeri, 1920 and the banks. The purchase rests on Eren's statement alone.",
+  "changed": true
+ },
+ {
+  "id": "national-gallery-of-kosovo",
+  "name": "National Gallery of Kosovo",
+  "location": "Pristina, Kosovo",
+  "city": "Pristina",
+  "country": "Kosovo",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Acting Prime Minister Albin Kurti called the renovation finished in July 2026 an investment of more than €1.6m. Ministry of Culture and Tourism implemented it and supports the reopening exhibition.",
+  "watch": "Reopened on 9 July 2026 with 400 square metres of new collection storage. Alisa Gojani Berisha is acting director.",
+  "sources": [
+   "https://kryeministri.rks-gov.net/en/news/sdsfsdfdg/",
+   "https://www.e-flux.com/announcements/6787625/not-all-people-exist-in-the-same-now",
+   "https://www.e-flux.com/directory/71754/national-gallery-of-kosovo",
+   "https://www.galeriakombetare-rks.com/en",
+   "https://www.galeriakombetare-rks.com/en/exhibition/62/not-all-people-exist-same-now",
+   "https://kosovotwopointzero.com/en/halilaj-we-cannot-delay-access"
+  ],
+  "lat": 42.6571089,
+  "lon": 21.1640315,
+  "website": "https://www.galeriakombetare-rks.com/en",
+  "visit_url": "https://www.galeriakombetare-rks.com/en",
+  "address": "Str. Agim Ramadani, no. 360, 10000 Prishtinë, Kosova",
+  "year_founded": 1979,
+  "opening_hours": "Tue to Fri 10:00 to 18:00; Sat and Sun 10:00 to 17:00",
+  "admission_fee": "",
+  "aliases": [
+   "Galeria Kombëtare e Kosovës",
+   "National Gallery of Kosova",
+   "NGK"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Galeria%20e%20Arteve%20e%20Kosov%C3%ABs",
+     "https://museumforall.eu/museum/pristina-the-national-gallery-of-kosovo/"
+    ],
+    "basis": "OpenStreetMap, name lookup (way 124916224, Galeria e Arteve te Kosovës, Prishtinë); the plus code M547+RHF that Museum for All gives for the National Gallery decodes to the same building",
+    "retrieved": "2026-12-18"
+   },
+   "address": {
+    "urls": [
+     "https://www.e-flux.com/announcements/6787625/not-all-people-exist-in-the-same-now",
+     "https://www.e-flux.com/directory/71754/national-gallery-of-kosovo"
+    ],
+    "retrieved": "2026-12-18"
+   },
+   "year_founded": {
+    "urls": [
+     "https://www.e-flux.com/directory/71754/national-gallery-of-kosovo",
+     "https://www.galeriakombetare-rks.com/en/rreth-nesh"
+    ],
+    "basis": "'established in 1979' (the gallery's About page); 'founded in 1979' (its e-flux directory entry)",
+    "retrieved": "2026-12-18"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://www.galeriakombetare-rks.com/en",
+     "https://www.e-flux.com/announcements/6787625/not-all-people-exist-in-the-same-now"
+    ],
+    "retrieved": "2026-12-18"
+   }
+  },
+  "funders": [
+   "Government of the Republic of Kosovo",
+   "Ministry of Culture and Tourism of the Republic of Kosovo"
+  ],
+  "verification": "Second check, 18 Dec 2026: opened the Prime Minister's Office page of 9 July 2026 (the €1.6m, the storage, the acting director, thanks to the ministry for carrying out the works), the gallery's e-flux announcement and directory entry (ministry support, address, 1979), the gallery's own site (hours, 1979) and Kosovo 2.0 (31 Jul 2026). The OpenStreetMap building is confirmed by the plus code on museumforall.eu.",
+  "changed": true
+ }
+]
