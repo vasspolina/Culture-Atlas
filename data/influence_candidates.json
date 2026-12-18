@@ -8113,7 +8113,7 @@
   "sources": []
  },
  {
-  "cid": "9a7dd1c09a",
+  "cid": "f86f12cccc",
   "funder": "baesystems",
   "funder_name": "BAE Systems",
   "funder_kind": "corp",
@@ -8121,10 +8121,9 @@
   "space_name": "Australian War Memorial",
   "city": "Canberra",
   "field": "why_flagged",
-  "text": "ABC News reported on 10 March 2025 that the Memorial has accepted sponsorship from the weapons manufacturers Boeing, Lockheed Martin, Thales, BAE Systems and Northrop Grumman, and that its director said it would continue to do so.",
+  "text": "ABC News reported on 10 March 2025 that it had accepted funding from the weapons makers Boeing, Lockheed Martin, Thales, BAE Systems and Northrop Grumman, and that its director would continue to accept it.",
   "kinds": [
-   "seat",
-   "programme"
+   "seat"
   ],
   "ended": false,
   "protest": false,
@@ -8133,7 +8132,8 @@
    "https://www.awm.gov.au/collection",
    "https://www.abc.net.au/news/2025-03-10/australia-war-memorial-weapons-manufacturer-funding-four-corners/105015850",
    "https://www.abc.net.au/mediawatch/episodes/memorial/107178160",
-   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948"
+   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948",
+   "https://www.awm.gov.au/get-involved/support/corporate-partnership"
   ]
  },
  {
@@ -22442,6 +22442,30 @@
   ]
  },
  {
+  "cid": "56b9358703",
+  "funder": "bmw",
+  "funder_name": "BMW",
+  "funder_kind": "corp",
+  "space": "neue-nationalgalerie-berlin",
+  "space_name": "Neue Nationalgalerie",
+  "city": "Berlin",
+  "field": "funding",
+  "text": "BMW has been exclusive partner of the Preis der Nationalgalerie since 2006.",
+  "kinds": [
+   "programme"
+  ],
+  "ended": false,
+  "protest": false,
+  "date": "2006",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Neue_Nationalgalerie",
+   "https://en.wikipedia.org/wiki/Staatliche_Museen_zu_Berlin",
+   "https://hyperallergic.com/nan-goldin-speaks-out-on-censorship-of-berlin-show",
+   "https://www.berliner-zeitung.de/article/museum-berlin-modern-wasserschaden-verzoegert-eroeffnung-bis-2030-10032339",
+   "https://newsroom.bmwgroup.com/global/maurizio-cattelan-receives-the-preis-der-nationalgalerie-2026-bmw-supports-the-award-since-2006-underlining-its-vision-that-artistic-thinking-inspires-innovation-and-social-change"
+  ]
+ },
+ {
   "cid": "9424bc92d9",
   "funder": "bmw",
   "funder_name": "BMW",
@@ -23240,7 +23264,7 @@
   "sources": []
  },
  {
-  "cid": "e31ab0dbba",
+  "cid": "32449f4faf",
   "funder": "boeing",
   "funder_name": "Boeing",
   "funder_kind": "corp",
@@ -23248,10 +23272,31 @@
   "space_name": "Australian War Memorial",
   "city": "Canberra",
   "field": "why_flagged",
-  "text": "ABC News reported on 10 March 2025 that the Memorial has accepted sponsorship from the weapons manufacturers Boeing, Lockheed Martin, Thales, BAE Systems and Northrop Grumman, and that its director said it would continue to do so.",
+  "text": "Its partners page, updated 8 July 2026, lists Boeing, Leidos Australia and Northrop Grumman Australia.",
+  "kinds": [],
+  "ended": false,
+  "protest": false,
+  "date": "2026",
+  "sources": [
+   "https://www.awm.gov.au/collection",
+   "https://www.abc.net.au/news/2025-03-10/australia-war-memorial-weapons-manufacturer-funding-four-corners/105015850",
+   "https://www.abc.net.au/mediawatch/episodes/memorial/107178160",
+   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948",
+   "https://www.awm.gov.au/get-involved/support/corporate-partnership"
+  ]
+ },
+ {
+  "cid": "2e39729888",
+  "funder": "boeing",
+  "funder_name": "Boeing",
+  "funder_kind": "corp",
+  "space": "australian-war-memorial",
+  "space_name": "Australian War Memorial",
+  "city": "Canberra",
+  "field": "why_flagged",
+  "text": "ABC News reported on 10 March 2025 that it had accepted funding from the weapons makers Boeing, Lockheed Martin, Thales, BAE Systems and Northrop Grumman, and that its director would continue to accept it.",
   "kinds": [
-   "seat",
-   "programme"
+   "seat"
   ],
   "ended": false,
   "protest": false,
@@ -23260,7 +23305,8 @@
    "https://www.awm.gov.au/collection",
    "https://www.abc.net.au/news/2025-03-10/australia-war-memorial-weapons-manufacturer-funding-four-corners/105015850",
    "https://www.abc.net.au/mediawatch/episodes/memorial/107178160",
-   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948"
+   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948",
+   "https://www.awm.gov.au/get-involved/support/corporate-partnership"
   ]
  },
  {
@@ -33204,7 +33250,7 @@
   "space": "art-institute-of-chicago-chicago",
   "space_name": "Art Institute of Chicago",
   "city": "Chicago",
-  "field": "watch",
+  "field": "why_flagged",
   "text": "Crown family and Kenneth Griffin money; 68 arrests at a 2024 encampment.",
   "kinds": [],
   "ended": false,
@@ -35769,7 +35815,9 @@
   "sources": [
    "https://biennaledakar.org/sponsors-et-partenaires/",
    "https://senego.com/avenir-de-la-biennale-de-dakar-le-ministre-amadou-ba-est-formel-le-modele-doit-etre-change_1901850.html",
-   "https://contemporaryand.com/magazines/in-the-wake-of-dakart-biennale-2024-a-momentum-for-reflection/"
+   "https://contemporaryand.com/magazines/in-the-wake-of-dakart-biennale-2024-a-momentum-for-reflection/",
+   "https://lesoleil.sn/actualites/arts-et-culture/dakart-2026-bassirou-diomaye-faye-fait-de-la-culture-une-superstructure-de-souverainete/",
+   "https://fr.allafrica.com/stories/202611200317.html"
   ]
  },
  {
@@ -51908,7 +51956,28 @@
   "date": "",
   "sources": [
    "https://www.fondation-h.com/en/about",
-   "https://www.fondation-h.com"
+   "https://www.fondation-h.com",
+   "https://www.billionaires.africa/2026/07/21/malagasy-billionaire-hassanein-hiridjees-fondation-h-to-close-paris-art-space-in-september/"
+  ]
+ },
+ {
+  "cid": "55ca8ec0ca",
+  "funder": "hiridjee",
+  "funder_name": "Hiridjee family (Axian)",
+  "funder_kind": "family",
+  "space": "fondation-h-antananarivo",
+  "space_name": "Fondation H",
+  "city": "Antananarivo",
+  "field": "funding",
+  "text": "He is chief executive of the Axian Group, active in telecommunications, energy, real estate and financial services.",
+  "kinds": [],
+  "ended": false,
+  "protest": false,
+  "date": "",
+  "sources": [
+   "https://www.fondation-h.com/en/about",
+   "https://www.fondation-h.com",
+   "https://www.billionaires.africa/2026/07/21/malagasy-billionaire-hassanein-hiridjees-fondation-h-to-close-paris-art-space-in-september/"
   ]
  },
  {
@@ -68055,11 +68124,12 @@
    "https://www.awm.gov.au/collection",
    "https://www.abc.net.au/news/2025-03-10/australia-war-memorial-weapons-manufacturer-funding-four-corners/105015850",
    "https://www.abc.net.au/mediawatch/episodes/memorial/107178160",
-   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948"
+   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948",
+   "https://www.awm.gov.au/get-involved/support/corporate-partnership"
   ]
  },
  {
-  "cid": "2a660449d7",
+  "cid": "01cf975dae",
   "funder": "lockheedmartin",
   "funder_name": "Lockheed Martin",
   "funder_kind": "corp",
@@ -68067,10 +68137,9 @@
   "space_name": "Australian War Memorial",
   "city": "Canberra",
   "field": "why_flagged",
-  "text": "ABC News reported on 10 March 2025 that the Memorial has accepted sponsorship from the weapons manufacturers Boeing, Lockheed Martin, Thales, BAE Systems and Northrop Grumman, and that its director said it would continue to do so.",
+  "text": "ABC News reported on 10 March 2025 that it had accepted funding from the weapons makers Boeing, Lockheed Martin, Thales, BAE Systems and Northrop Grumman, and that its director would continue to accept it.",
   "kinds": [
-   "seat",
-   "programme"
+   "seat"
   ],
   "ended": false,
   "protest": false,
@@ -68079,7 +68148,8 @@
    "https://www.awm.gov.au/collection",
    "https://www.abc.net.au/news/2025-03-10/australia-war-memorial-weapons-manufacturer-funding-four-corners/105015850",
    "https://www.abc.net.au/mediawatch/episodes/memorial/107178160",
-   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948"
+   "https://www.abc.net.au/news/2026-06-23/parliament-adjourns-for-official-opening-war-memorial-extension/106827948",
+   "https://www.awm.gov.au/get-involved/support/corporate-partnership"
   ]
  },
  {
@@ -87217,6 +87287,58 @@
   ]
  },
  {
+  "cid": "ba63369a49",
+  "funder": "pritzkerfamily",
+  "funder_name": "Pritzker family (Hyatt)",
+  "funder_kind": "family",
+  "space": "art-institute-of-chicago-chicago",
+  "space_name": "Art Institute of Chicago",
+  "city": "Chicago",
+  "field": "watch",
+  "text": "Thomas Pritzker, named in Epstein documents unsealed in 2024, was a trustee until 2022.",
+  "kinds": [
+   "name",
+   "seat"
+  ],
+  "ended": false,
+  "protest": false,
+  "date": "2024",
+  "sources": [
+   "https://blockclubchicago.org/2024/05/05/68-arrested-after-art-institute-asks-police-to-clear-pro-palestinian-encampment/",
+   "https://hyperallergic.com/art-collectors-patrons-named-in-unsealed-epstein-documents/",
+   "https://chicagomaroon.com/50751/news/uchicago-trustee-pritzker-planned-visits-to-epsteins-island-advised-on-island-staffing/",
+   "https://www.pbs.org/newshour/nation/thomas-pritzker-steps-down-from-hyatt-board-saying-he-deeply-regrets-association-with-epstein",
+   "https://projects.propublica.org/nonprofits/organizations/362167725",
+   "https://en.wikipedia.org/wiki/Art_Institute_of_Chicago"
+  ]
+ },
+ {
+  "cid": "f6cc1bfa99",
+  "funder": "pritzkerfamily",
+  "funder_name": "Pritzker family (Hyatt)",
+  "funder_kind": "family",
+  "space": "art-institute-of-chicago-chicago",
+  "space_name": "Art Institute of Chicago",
+  "city": "Chicago",
+  "field": "why_flagged",
+  "text": "Thomas Pritzker, a former chairman named in Epstein documents unsealed in January 2024, was last on its trustee list dated 27 June 2022.",
+  "kinds": [
+   "name",
+   "seat"
+  ],
+  "ended": false,
+  "protest": false,
+  "date": "2024",
+  "sources": [
+   "https://blockclubchicago.org/2024/05/05/68-arrested-after-art-institute-asks-police-to-clear-pro-palestinian-encampment/",
+   "https://hyperallergic.com/art-collectors-patrons-named-in-unsealed-epstein-documents/",
+   "https://chicagomaroon.com/50751/news/uchicago-trustee-pritzker-planned-visits-to-epsteins-island-advised-on-island-staffing/",
+   "https://www.pbs.org/newshour/nation/thomas-pritzker-steps-down-from-hyatt-board-saying-he-deeply-regrets-association-with-epstein",
+   "https://projects.propublica.org/nonprofits/organizations/362167725",
+   "https://en.wikipedia.org/wiki/Art_Institute_of_Chicago"
+  ]
+ },
+ {
   "cid": "f7ad904409",
   "funder": "pritzkerfamily",
   "funder_name": "Pritzker family (Hyatt)",
@@ -91310,7 +91432,7 @@
   "space": "art-institute-of-chicago-chicago",
   "space_name": "Art Institute of Chicago",
   "city": "Chicago",
-  "field": "watch",
+  "field": "why_flagged",
   "text": "Crown family and Kenneth Griffin money; 68 arrests at a 2024 encampment.",
   "kinds": [],
   "ended": false,
@@ -92834,7 +92956,7 @@
   ]
  },
  {
-  "cid": "715c8e7234",
+  "cid": "ee1734f424",
   "funder": "right:koch",
   "funder_name": "Koch",
   "funder_kind": "family",
@@ -92842,14 +92964,13 @@
   "space_name": "National Museum of Natural History (Smithsonian)",
   "city": "Washington",
   "field": "funding",
-  "text": "Koch, a board member, backed the Hall of Human Origins, which carries his name.",
+  "text": "Koch, who died in 2019, gave $15 million for the Hall of Human Origins named for him.",
   "kinds": [
-   "name",
-   "seat"
+   "name"
   ],
   "ended": false,
   "protest": false,
-  "date": "",
+  "date": "2019",
   "sources": [
    "https://www.wusf.org/2025-08-12/white-house-calls-for-a-comprehensive-review-of-eight-smithsonian-museums",
    "https://www.salon.com/2015/03/24/scientists_to_museums_stop_taking_money_from_climate_deniers/",
@@ -100356,7 +100477,7 @@
   ]
  },
  {
-  "cid": "3e770d1bb8",
+  "cid": "3573afc58b",
   "funder": "santos",
   "funder_name": "Santos",
   "funder_kind": "corp",
@@ -100364,10 +100485,9 @@
   "space_name": "Brisbane Festival",
   "city": "Brisbane",
   "field": "watch",
-  "text": "Santos GLNG backed the festival's City of Lights laser show in 2012 and 2013; the festival's partnerships page quotes casino operator The Star Entertainment Group.",
+  "text": "Santos GLNG backed the City of Lights show in 2012 and 2013.",
   "kinds": [
-   "programme",
-   "access"
+   "programme"
   ],
   "ended": false,
   "protest": false,
@@ -100382,7 +100502,7 @@
   ]
  },
  {
-  "cid": "85265a572c",
+  "cid": "19eafe5a93",
   "funder": "santos",
   "funder_name": "Santos",
   "funder_kind": "corp",
@@ -100390,7 +100510,7 @@
   "space_name": "Brisbane Festival",
   "city": "Brisbane",
   "field": "why_flagged",
-  "text": "The Queensland ministerial diary records the Arts Minister at the launch of Santos GLNG City of Lights in conjunction with Brisbane Festival on 7 September 2013, and the festival's partnerships page, retrieved 17 November 2026, carries a partner quote from The Star Entertainment Group, a casino operator (Wikipedia).",
+  "text": "The Queensland ministerial diary records the Arts Minister at the launch of Santos GLNG City of Lights in conjunction with Brisbane Festival on 7 September 2013, and the festival's partnerships page, retrieved 17 November 2026, carried a partner quote from The Star Entertainment Group, a casino operator (Wikipedia).",
   "kinds": [
    "programme",
    "access"
@@ -104820,7 +104940,9 @@
   "sources": [
    "https://biennaledakar.org/sponsors-et-partenaires/",
    "https://senego.com/avenir-de-la-biennale-de-dakar-le-ministre-amadou-ba-est-formel-le-modele-doit-etre-change_1901850.html",
-   "https://contemporaryand.com/magazines/in-the-wake-of-dakart-biennale-2024-a-momentum-for-reflection/"
+   "https://contemporaryand.com/magazines/in-the-wake-of-dakart-biennale-2024-a-momentum-for-reflection/",
+   "https://lesoleil.sn/actualites/arts-et-culture/dakart-2026-bassirou-diomaye-faye-fait-de-la-culture-une-superstructure-de-souverainete/",
+   "https://fr.allafrica.com/stories/202611200317.html"
   ]
  },
  {
@@ -119814,6 +119936,27 @@
    "https://en.wikipedia.org/wiki/Manchester_Museum",
    "https://apollo-magazine.com/manchester-museum-renovation-south-asia-gallery/",
    "https://manchestermill.co.uk/manchester-museum-is-now-unmissable/"
+  ]
+ },
+ {
+  "cid": "bcef29175c",
+  "funder": "wolfson",
+  "funder_name": "Wolfson family (Wolfson Foundation)",
+  "funder_kind": "family",
+  "space": "manchester-museum",
+  "space_name": "Manchester Museum",
+  "city": "Manchester",
+  "field": "funding",
+  "text": "DCMS and the Wolfson Foundation gave £200,000 in April 2026 to redevelop the Vivarium.",
+  "kinds": [],
+  "ended": false,
+  "protest": false,
+  "date": "2026",
+  "sources": [
+   "https://www.museum.manchester.ac.uk",
+   "https://journals.le.ac.uk/ojs1/index.php/mas/article/view/78",
+   "https://www.gov.uk/government/news/local-museums-receive-4-million-to-improve-accessibility-to-arts-and-culture",
+   "https://www.museumsassociation.org/museums-journal/news/2026/04/manchester-museum-gets-200000-for-vivarium-redevelopment/"
   ]
  },
  {

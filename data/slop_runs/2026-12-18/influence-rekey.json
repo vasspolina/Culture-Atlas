@@ -647,5 +647,16 @@
   "field": "details.funding",
   "before": "The Sigrid Rausing Trust lists a grant to support the four company members who sought asylum in the UK, among them Kaliada, Khalezin and Shcherban, and records support in 2012 to 2014 and previous grants of 50,000 pounds in total.",
   "after": "The Sigrid Rausing Trust lists a grant to support the four company members who sought asylum in the UK, among them Natalia Kaliada, Nikolai Khalezin and Vladimir Shcherban, and records support in 2012 to 2014 and previous grants of 50,000 pounds in total."
+ },
+ {
+  "from": "85265a572c",
+  "to": "19eafe5a93",
+  "how": "near",
+  "alike": 1.0,
+  "space": "brisbane-festival-brisbane",
+  "funder": "santos",
+  "field": "why_flagged",
+  "before": "The Queensland ministerial diary records the Arts Minister at the launch of Santos GLNG City of Lights in conjunction with Brisbane Festival on 7 September 2013, and the festival's partnerships page, retrieved 17 November 2026, carries a partner quote from The Star Entertainment Group, a casino operator (Wikipedia).",
+  "after": "The Queensland ministerial diary records the Arts Minister at the launch of Santos GLNG City of Lights in conjunction with Brisbane Festival on 7 September 2013, and the festival's partnerships page, retrieved 17 November 2026, carried a partner quote from The Star Entertainment Group, a casino operator (Wikipedia)."
  }
 ]
