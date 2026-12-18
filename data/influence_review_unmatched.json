@@ -1919,9 +1919,9 @@
    "funder": "gazprom",
    "funder_name": "Gazprom",
    "funder_kind": "corp",
-   "space": "state-hermitage-museum-spb",
-   "space_name": "The State Hermitage Museum",
-   "city": "Saint Petersburg",
+   "space": "state-hermitage-museum-st-petersburg",
+   "space_name": "State Hermitage Museum",
+   "city": "St Petersburg",
    "field": "details.funding",
    "text": "Gazprom was general sponsor of the permanent exhibition \"Peter the Great Gallery\", which opened in the Winter Palace on 14 January 2022; the chairman of Gazprom's management board, Alexey Miller, attended the opening, and Gazprom helped restore the ivory chandelier (Komsomolskaya Pravda, 17 January 2022).",
    "date": "2022",
@@ -1957,9 +1957,9 @@
    "funder": "gazprom",
    "funder_name": "Gazprom",
    "funder_kind": "corp",
-   "space": "state-hermitage-museum-spb",
-   "space_name": "The State Hermitage Museum",
-   "city": "Saint Petersburg",
+   "space": "state-hermitage-museum-st-petersburg",
+   "space_name": "State Hermitage Museum",
+   "city": "St Petersburg",
    "field": "details.funding",
    "text": "Two more halls opened on 21 June 2022 with Gazprom's support, and Piotrovsky thanked the company (AK&M, reprinting a Gazprom press release, 21 June 2022).",
    "date": "2022",
@@ -1987,9 +1987,9 @@
    "funder": "gazprom",
    "funder_name": "Gazprom",
    "funder_kind": "corp",
-   "space": "state-hermitage-museum-spb",
-   "space_name": "The State Hermitage Museum",
-   "city": "Saint Petersburg",
+   "space": "state-hermitage-museum-st-petersburg",
+   "space_name": "State Hermitage Museum",
+   "city": "St Petersburg",
    "field": "funding",
    "text": "Federal budget of the Russian Federation and state corporate sponsorships (VTB Bank, Gazprom).",
    "date": "",
@@ -2073,9 +2073,9 @@
    "funder": "vtb",
    "funder_name": "VTB",
    "funder_kind": "corp",
-   "space": "state-hermitage-museum-spb",
-   "space_name": "The State Hermitage Museum",
-   "city": "Saint Petersburg",
+   "space": "state-hermitage-museum-st-petersburg",
+   "space_name": "State Hermitage Museum",
+   "city": "St Petersburg",
    "field": "funding",
    "text": "Federal budget of the Russian Federation and state corporate sponsorships (VTB Bank, Gazprom).",
    "date": "",
@@ -5516,6 +5516,604 @@
    "field": "details.funding",
    "text": "Named trusts and foundations thanked for 2024-25 include The National Lottery Heritage Fund, The Clore Duffield Foundation, The Rothschild Foundation, The Lord Leonard and Lady Estelle Wolfson Foundation, The Deborah Loeb Brice Foundation, The John Armitage Charitable Trust, John Lyon's Charity, The Ampersand Foundation and The Tavolozza Foundation; other named supporters include Sotheby's, TrinityBridge, Victoria Miro and The Wallace Collection in America (annual report 2024-25).",
    "alike": 0.97
+  }
+ },
+ "e6965258e6": {
+  "verdict": {
+   "kinds": [
+    "name"
+   ],
+   "summary": "The Sackler name was on rooms and endowments until 2022.",
+   "ended": true,
+   "date": "2022",
+   "check": "source",
+   "checked_source": "https://blooloop.com/museum/news/british-museum-removes-sackler-family-name/",
+   "checked_on": "2026-11-17",
+   "checked_quote": "The Sackler name will now be removed from any galleries, rooms and endowments supported by the family.",
+   "checked_beyond_record": true,
+   "extra_sources": [
+    "https://blooloop.com/museum/news/british-museum-removes-sackler-family-name/"
+   ]
+  },
+  "was": {
+   "funder": "sacklerfamily",
+   "funder_name": "Sackler family",
+   "funder_kind": "family",
+   "space": "british-museum-london",
+   "space_name": "British Museum",
+   "city": "London",
+   "field": "why_flagged",
+   "text": "The Sackler name came off its rooms and endowments in 2022.",
+   "date": "2022",
+   "sources": [
+    "https://www.museumsassociation.org/museums-journal/news/2023/12/british-museum-announces-new-50m-bp-deal-to-fund-masterplan/",
+    "https://wikileaks.org/gifiles/docs/18/1875115_iran-france-iran-freezes-ties-with-louvre-museum-.html",
+    "https://assets.publishing.service.gov.uk/media/6a5f44bc077674c806e04a1f/E03588178_British_Museum_ARA_2025-26_Accessible_v3.pdf",
+    "https://www.theartnewspaper.com/2025/02/28/british-museum-science-museum-under-increasing-pressure-to-scrap-bp-sponsorship-after-oil-giant-drops-climate-targets",
+    "https://en.wikipedia.org/wiki/List_of_things_named_after_the_Sackler_family"
+   ]
+  },
+  "closest": {
+   "cid": "9150ea6395",
+   "field": "why_flagged",
+   "text": "BP gives £50M over ten years, announced 19 December 2023; the Sackler name came off its rooms and endowments in 2022.",
+   "alike": 0.66
+  }
+ },
+ "006247e344": {
+  "verdict": {
+   "kinds": [
+    "name"
+   ],
+   "summary": "The Sackler name came off in July 2019 after a P.A.I.N. protest.",
+   "ended": true,
+   "protest": true,
+   "date": "2019-07",
+   "check": "source",
+   "checked_source": "https://apollo-magazine.com/sackler-name-removed-from-louvre-galleries-after-protests/",
+   "checked_on": "2026-11-17",
+   "checked_quote": "the Louvre has removed the Sackler name from its galleries, the Art Newspaper reports. The exact circumstances are still unclear. On 1 July PAIN, the opioid crisis activism group led by artist Nan Goldin, led a protest"
+  },
+  "was": {
+   "funder": "sacklerfamily",
+   "funder_name": "Sackler family",
+   "funder_kind": "family",
+   "space": "louvre-paris",
+   "space_name": "Louvre",
+   "city": "Paris",
+   "field": "watch",
+   "text": "Sackler name came off in July 2019 after a PAIN protest.",
+   "date": "2019",
+   "sources": [
+    "https://apollo-magazine.com/sackler-name-removed-from-louvre-galleries-after-protests/",
+    "http://www.theartnewspaper.com/2017/03/07/liberty-fraternity-fossil-free-activists-protest-oil-giant-totals-sponsorship-at-louvre",
+    "https://www.louvre.fr/soutenir-le-louvre/le-louvre-remercie-ses-mecenes-et-partenaires",
+    "https://wikileaks.org/plusd/cables/10RIYADH31_a.html",
+    "https://wikileaks.org/saudi-cables/doc123958.html",
+    "https://wikileaks.org/saudi-cables/doc120158.html"
+   ]
+  },
+  "closest": {
+   "cid": "4df13ea570",
+   "field": "funding",
+   "text": "The Sackler name came off the Sackler Wing of Oriental Antiquities in July 2019.",
+   "alike": 0.51
+  }
+ },
+ "988693fc3f": {
+  "verdict": {
+   "kinds": [
+    "seat"
+   ],
+   "summary": "In 2015, 15 groups campaigned to remove Koch from the board.",
+   "protest": true,
+   "date": "2015",
+   "check": "source",
+   "checked_source": "https://www.salon.com/2015/03/24/scientists_to_museums_stop_taking_money_from_climate_deniers/",
+   "checked_on": "2026-11-17",
+   "checked_quote": "a group of 15 non-profits launched a campaign of their own to get the Smithsonian, as well as the American Museum of Natural History, to boot David Koch from their boards of directors."
+  },
+  "was": {
+   "funder": "right:koch",
+   "funder_name": "Koch",
+   "funder_kind": "family",
+   "space": "national-museum-of-natural-history-smithsonian",
+   "space_name": "National Museum of Natural History (Smithsonian)",
+   "city": "Washington",
+   "field": "watch",
+   "text": "In 2015, 15 groups campaigned to remove Koch from the board.",
+   "date": "2015",
+   "sources": [
+    "https://www.wusf.org/2025-08-12/white-house-calls-for-a-comprehensive-review-of-eight-smithsonian-museums",
+    "https://www.salon.com/2015/03/24/scientists_to_museums_stop_taking_money_from_climate_deniers/",
+    "https://www.democracynow.org/2015/3/26/why_is_climate_denier_david_koch",
+    "https://www.democracynow.org/2025/8/13/headlines/white_house_orders_smithsonian_to_align_exhibitions_with_trumps_views",
+    "https://wikileaks.org/clinton-emails/emailid/29728",
+    "https://wikileaks.org/podesta-emails/emailid/54906"
+   ]
+  },
+  "closest": {
+   "cid": "5360cf80bd",
+   "field": "watch",
+   "text": "Koch from the board.",
+   "alike": 0.5
+  }
+ },
+ "7d78457bc2": {
+  "verdict": {
+   "kinds": [
+    "money"
+   ],
+   "summary": "Leonard Lauder’s 2008 gift of $131 million, the largest in the museum’s history.",
+   "date": "2008",
+   "check": "source",
+   "checked_source": "https://en.wikipedia.org/wiki/Whitney_Museum_of_American_Art",
+   "checked_on": "2026-11-17"
+  },
+  "was": {
+   "funder": "lauder",
+   "funder_name": "Lauder family",
+   "funder_kind": "family",
+   "space": "whitney-museum-of-american-art",
+   "space_name": "Whitney Museum of American Art",
+   "city": "New York",
+   "field": "details.funding",
+   "text": "Lauder's 2008 gift of $131 million was the largest donation in the museum's history (Wikipedia).",
+   "date": "2008",
+   "sources": [
+    "https://whitney.org/visit",
+    "https://whitney.org/exhibitions/2026-biennial",
+    "https://en.wikipedia.org/wiki/Whitney_Museum_of_American_Art",
+    "https://projects.propublica.org/nonprofits/organizations/131789318",
+    "https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-and-whitney-museum-announce-10-year-partnership-to-support-a-new-outdoor-exhibition-project-and-the-whitney-biennial-0000000409",
+    "https://www.theartnewspaper.com/2019/07/25/whitney-museum-vice-chairman-warren-kanders-steps-down-after-months-of-protests"
+   ]
+  },
+  "closest": {
+   "cid": "0c3abfcec7",
+   "field": "details.funding",
+   "text": "Lauder gave $131 million in March 2008 through his American Contemporary Art Foundation, the largest donation in the museum's history (Chronicle of Philanthropy).",
+   "alike": 0.59
+  }
+ },
+ "49b55b8967": {
+  "verdict": {
+   "kinds": [
+    "building"
+   ],
+   "summary": "Gave $75 million to the capital campaign in May 2017. The Bloomberg administration had appropriated $75 million of public money before he left office in 2013.",
+   "date": "2017-05",
+   "check": "source",
+   "checked_source": "https://www.6sqft.com/michael-bloomberg-gives-75-million-to-hudson-yards-arts-center-the-shed/",
+   "checked_on": "2026-11-17"
+  },
+  "was": {
+   "funder": "bloomberg",
+   "funder_name": "Bloomberg Philanthropies",
+   "funder_kind": "family",
+   "space": "the-shed",
+   "space_name": "The Shed",
+   "city": "New York",
+   "field": "details.funding",
+   "text": "Bloomberg: $75 million to the capital campaign in May 2017, which brought it to $421 million of a $500 million goal (6sqft, 24 May 2017).",
+   "date": "2017",
+   "sources": [
+    "https://internationalartsmanager.com/budget-and-staff-cuts-at-the-shed/",
+    "https://broadwayworld.com/off-broadway/article/The-Shed-Announces-Change-in-Leadership-20230112",
+    "https://www.6sqft.com/michael-bloomberg-gives-75-million-to-hudson-yards-arts-center-the-shed/",
+    "https://groundbreakcarolinas.com/the-shed-announces-naming-of-the-darla-moore-gallery-following-transformative-25-million-gift/",
+    "https://www.attractionsmanagement.com/attractions-news/The-Shed-opens-to-the-public-with-concert-series-directed-by-Steve-McQueen/341428"
+   ]
+  },
+  "closest": {
+   "cid": "9e80108bea",
+   "field": "details.funding",
+   "text": "Bloomberg: $75 million to the capital campaign by May 2017, which brought it to $421 million of a $500 million goal, and $130 million of his own money by July 2023 (6sqft, 24 May 2017; The New York Times via ArtDaily, July 2023).",
+   "alike": 0.74
+  }
+ },
+ "172304c589": {
+  "verdict": {
+   "drop": true,
+   "why": "Says the space was not a target or has no Bloomberg money."
+  },
+  "was": {
+   "funder": "bloomberg",
+   "funder_name": "Bloomberg Philanthropies",
+   "funder_kind": "family",
+   "space": "whitechapel-gallery",
+   "space_name": "Whitechapel Gallery",
+   "city": "London",
+   "field": "why_flagged",
+   "text": "Bloomberg Philanthropies is campaigned against elsewhere, not at Whitechapel.",
+   "date": "",
+   "sources": [
+    "https://findthatcharity.uk/orgid/GB-CHC-312162",
+    "https://www.whitechapelgallery.org/support/",
+    "https://www.whitechapelgallery.org/about/press/2025-art-icon-gala/"
+   ]
+  },
+  "closest": null
+ },
+ "13b5dab884": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space"
+  },
+  "was": {
+   "funder": "kanderses",
+   "funder_name": "Warren Kanders",
+   "funder_kind": "family",
+   "space": "whitney-museum-of-american-art",
+   "space_name": "Whitney Museum of American Art",
+   "city": "New York",
+   "field": "watch",
+   "text": "Kanders resigned 2019 after protests; Crown family trustee targeted 2025.",
+   "date": "2019",
+   "sources": [
+    "https://whitney.org/about/support",
+    "https://www.nytimes.com/2019/07/25/arts/design/warren-kanders-resigns-whitney-museum.html",
+    "https://www.theartnewspaper.com/2019/07/25/whitney-museum-vice-chairman-warren-kanders-steps-down-after-months-of-protests",
+    "https://www.theartnewspaper.com/2026/02/10/david-ross-resigns-school-visual-arts-jeffrey-epstein-files",
+    "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/02/04/david-a-ross-resigns-from-school-of-visual-arts-after-ties-to-jeffrey-epstein-surface",
+    "https://hyperallergic.com/warren-kanders-resigns/"
+   ]
+  },
+  "closest": {
+   "cid": "3a69464d72",
+   "field": "watch",
+   "text": "Warren Kanders resigned in 2019 after protests.",
+   "alike": 0.62
+  }
+ },
+ "4e9f3c592f": {
+  "verdict": {
+   "drop": "the seat is on MoMA's board, kept in MoMA's ledger"
+  },
+  "was": {
+   "funder": "leonblack",
+   "funder_name": "Leon Black (Apollo)",
+   "funder_kind": "family",
+   "space": "moma-ps1",
+   "space_name": "MoMA PS1",
+   "city": "New York",
+   "field": "watch",
+   "text": "Leon Black still a trustee after Epstein payments; Fink, Crown and Dubin named in Strike MoMA and the 2024 sit-in.",
+   "date": "2024",
+   "sources": [
+    "https://www.momaps1.org/about/support",
+    "https://www.artforum.com/news/strike-moma-campaign-demands-museums-reinvention-246949/",
+    "https://www.theartnewspaper.com/2025/08/19/leon-black-moma-trustee-senator-ron-wyden-investigation-jeffrey-epstein-irs"
+   ]
+  },
+  "closest": {
+   "cid": "c597033faa",
+   "field": "watch",
+   "text": "Leon Black still a trustee after Jeffrey Epstein payments; Larry Fink, Paula H.",
+   "alike": 0.61
+  }
+ },
+ "4408560d38": {
+  "verdict": {
+   "drop": "background on the funder, not a tie to this space"
+  },
+  "was": {
+   "funder": "texaf",
+   "funder_name": "Texaf",
+   "funder_kind": "corp",
+   "space": "texaf-bilembo",
+   "space_name": "Texaf Bilembo",
+   "city": "Kinshasa",
+   "field": "details.funding",
+   "text": "Where Texaf's money comes from: in 2025, 85.2% of net sales were Kinshasa property rental, 11.7% a sandstone quarry and 3.1% digital.",
+   "date": "2025",
+   "sources": [
+    "https://www.texaf-bilembo.com",
+    "https://www.texaf-bilembo.com/qui-sommes-nous",
+    "https://www.texaf.be/en/csr",
+    "https://www.texaf.be/en/node/42",
+    "https://www.marketscreener.com/quote/stock/TEXAF-S-A-10015067/company/",
+    "https://en.wikipedia.org/wiki/TEXAF"
+   ]
+  },
+  "closest": {
+   "cid": "3424881014",
+   "field": "details.funding",
+   "text": "In 2025, 85.2% of Texaf's net sales were Kinshasa property rental, 11.7% a sandstone quarry and 3.1% digital.",
+   "alike": 0.83
+  }
+ },
+ "1cc9ed2763": {
+  "verdict": {
+   "kinds": [
+    "programme"
+   ],
+   "summary": "Pays for the Lightning Fund grants that LACE passes on. In 2026 nine artists got $6,000 each and one collective $7,500.",
+   "date": "2026-02",
+   "check": "source",
+   "checked_source": "https://warholfoundation.org/2026/02/09/announcing-the-2026-lightning-fund-and-jacki-apple-awards/",
+   "checked_on": "2026-11-17",
+   "checked_quote": "The sixth LACE Lightning Fund open call was part of a regional regranting fund made possible by The Andy Warhol Foundation for the Visual Arts.",
+   "extra_sources": [
+    "https://warholfoundation.org/2026/02/09/announcing-the-2026-lightning-fund-and-jacki-apple-awards/"
+   ],
+   "checked_beyond_record": true
+  },
+  "was": {
+   "funder": "andywarhol",
+   "funder_name": "Andy Warhol Foundation",
+   "funder_kind": "family",
+   "space": "lace-los-angeles",
+   "space_name": "LACE (Los Angeles Contemporary Exhibitions)",
+   "city": "Los Angeles",
+   "field": "details.funding",
+   "text": "It also makes LACE's Lightning Fund regrants possible; in the 2026 round LACE ran the open call and the fund gave $6,000 each to nine artists and $7,500 to one collective (Warhol Foundation, 9 February 2026).",
+   "date": "2026",
+   "sources": [
+    "https://welcometolace.org/about/",
+    "https://welcometolace.org/about/visit",
+    "https://welcometolace.org/lace/announcing-the-renovation-of-lace",
+    "https://welcometolace.org/lace/warhol-foundation-awards-lace/",
+    "https://welcometolace.org/lace/lace-receives-the-ruth-foundation-for-the-arts-2025-2028-core-grant/",
+    "https://welcometolace.org/lace/lace-receives-the-teiger-foundation-2025-grant/"
+   ]
+  },
+  "closest": {
+   "cid": "012bcbd23f",
+   "field": "details.funding",
+   "text": "The Foundation also funds the Lightning Fund, a regional regranting fund that LACE administers; in the 2026 round LACE ran the open call and the fund gave $6,000 each to nine artists and $7,500 to one collective (Warhol Foundation, 9 February 2026).",
+   "alike": 0.83
+  }
+ },
+ "23b4ffaec5": {
+  "verdict": {
+   "kinds": [
+    "building"
+   ],
+   "summary": "David Rockefeller gave $77 million in cash toward the 2002 to 2004 expansion and pledged $100 million to the endowment in 2005.",
+   "date": "2005",
+   "check": "source-partly",
+   "checked_source": "https://en.wikipedia.org/wiki/Museum_of_Modern_Art",
+   "checked_on": "2026-11-17",
+   "checked_quote": "An $858 million capital campaign funded the 2002–04 expansion, with David Rockefeller donating $77 million in cash. [ 127 ] In 2005, Rockefeller pledged an additional $100 million toward the museum's endowment.",
+   "checked_missing": "Only Wikipedia supports this."
+  },
+  "was": {
+   "funder": "rockefellerbrothers",
+   "funder_name": "Rockefeller family and foundations",
+   "funder_kind": "family",
+   "space": "moma-the-museum-of-modern-art",
+   "space_name": "MoMA (The Museum of Modern Art)",
+   "city": "New York",
+   "field": "details.funding",
+   "text": "David Rockefeller gave $77 million toward the 2002 to 2004 expansion and pledged $100 million to the endowment in 2005 (Wikipedia).",
+   "date": "2002",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Museum_of_Modern_Art",
+    "https://projects.propublica.org/nonprofits/organizations/131624100",
+    "https://www.theartnewspaper.com/2025/08/19/leon-black-moma-trustee-senator-ron-wyden-investigation-jeffrey-epstein-irs",
+    "https://www.cbsnews.com/news/sen-ron-wyden-leon-black-paid-epstein-170-million-tax-planning/",
+    "https://hyperallergic.com/when-will-moma-dump-leon-black/",
+    "https://www.thenation.com/article/activism/moma-gaza-protest/"
+   ]
+  },
+  "closest": {
+   "cid": "d8796f386a",
+   "field": "details.funding",
+   "text": "David Rockefeller gave $77 million toward the 2002 to 2004 expansion (Chronicle of Philanthropy) and pledged $100 million to the endowment in 2005 (The Art Newspaper, May 2005).",
+   "alike": 0.81
+  }
+ },
+ "7736ddb782": {
+  "verdict": {
+   "drop": "Facebook or Instagram named only as where a post appeared: a platform, not a funder"
+  },
+  "was": {
+   "funder": "zuckerberg",
+   "funder_name": "Meta (Zuckerberg)",
+   "funder_kind": "corp",
+   "space": "state-hermitage-museum-st-petersburg",
+   "space_name": "State Hermitage Museum",
+   "city": "St Petersburg",
+   "field": "report",
+   "text": "The paper reported on 3 October 2022 that Dimitri Ozerkov, head of the contemporary art department, announced his resignation on Instagram on 2 October 2022, and wrote \"I decided to quit after the war started\" and that the interview \"catalysed\" his decision.",
+   "date": "2022-10-03",
+   "sources": [
+    "https://www.theartnewspaper.com/2022/10/03/state-hermitage-museum-curator-quits-over-russias-war-in-ukraine",
+    "https://www.theartnewspaper.com/2022/06/24/no-one-can-interfere-with-our-offensive-hermitage-director-mikhail-piotrovsky-compares-russian-export-of-culture-to-countrys-operation-in-ukraine"
+   ]
+  },
+  "closest": null
+ },
+ "9fdfd6c8bc": {
+  "verdict": {
+   "kinds": [
+    "seat"
+   ],
+   "summary": "Nancy Carrington Crown, of the Crown family, is a vice president of the board; activists targeted the family's General Dynamics ties in the lobby in 2025.",
+   "protest": true,
+   "date": "2025",
+   "check": "source-partly",
+   "checked_source": "https://whitney.org/about/trustees",
+   "checked_on": "2026-11-17",
+   "checked_quote": "Vice Presidents Paul Arnhold Nancy Carrington Crown Pamella G. DeVos",
+   "extra_sources": [
+    "https://whitney.org/about/trustees"
+   ],
+   "checked_beyond_record": true,
+   "checked_note": "Hyperallergic, 27 May 2025: 'Demonstrators pointed to museum trustees’ links to Zionist entities and weapons used by Israel against Palestinians.' https://hyperallergic.com/1015804/protest-targets-whitney-museum-board-ties-after-canceled-performance/",
+   "checked_missing": "The page checked does not give the 2025 protest naming her: Hyperallergic's report of 27 May 2025 loaded only in part and does not show her name."
+  },
+  "was": {
+   "funder": "crownfamily",
+   "funder_name": "Crown family (Henry Crown and Company)",
+   "funder_kind": "family",
+   "space": "whitney-museum-of-american-art",
+   "space_name": "Whitney Museum of American Art",
+   "city": "New York",
+   "field": "watch",
+   "text": "Kanders resigned 2019 after protests; Crown family trustee targeted 2025.",
+   "date": "2019",
+   "sources": [
+    "https://whitney.org/about/support",
+    "https://www.nytimes.com/2019/07/25/arts/design/warren-kanders-resigns-whitney-museum.html",
+    "https://www.theartnewspaper.com/2019/07/25/whitney-museum-vice-chairman-warren-kanders-steps-down-after-months-of-protests",
+    "https://www.theartnewspaper.com/2026/02/10/david-ross-resigns-school-visual-arts-jeffrey-epstein-files",
+    "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/02/04/david-a-ross-resigns-from-school-of-visual-arts-after-ties-to-jeffrey-epstein-surface",
+    "https://hyperallergic.com/warren-kanders-resigns/"
+   ]
+  },
+  "closest": null
+ },
+ "d24097b2ce": {
+  "verdict": {
+   "kinds": [
+    "seat"
+   ],
+   "summary": "Jonathan Tisch chairs the board.",
+   "date": "2026",
+   "check": "source",
+   "checked_source": "https://groundbreakcarolinas.com/the-shed-announces-naming-of-the-darla-moore-gallery-following-transformative-25-million-gift/",
+   "checked_on": "2026-11-17",
+   "checked_quote": "said Jonathan Tisch , chair of The Shed’s Board of Directors"
+  },
+  "was": {
+   "funder": "tisch",
+   "funder_name": "Tisch family (Loews)",
+   "funder_kind": "family",
+   "space": "the-shed",
+   "space_name": "The Shed",
+   "city": "New York",
+   "field": "details.overview",
+   "text": "Dan Doctoroff was the first board chair; Jonathan Tisch chairs the board and Meredith 'Max' Hodges is chief executive (GroundBreak Carolinas, 30 April 2026).",
+   "date": "2026",
+   "sources": [
+    "https://internationalartsmanager.com/budget-and-staff-cuts-at-the-shed/",
+    "https://broadwayworld.com/off-broadway/article/The-Shed-Announces-Change-in-Leadership-20230112",
+    "https://www.6sqft.com/michael-bloomberg-gives-75-million-to-hudson-yards-arts-center-the-shed/",
+    "https://groundbreakcarolinas.com/the-shed-announces-naming-of-the-darla-moore-gallery-following-transformative-25-million-gift/",
+    "https://www.attractionsmanagement.com/attractions-news/The-Shed-opens-to-the-public-with-concert-series-directed-by-Steve-McQueen/341428"
+   ]
+  },
+  "closest": {
+   "cid": "14b2011eae",
+   "field": "watch",
+   "text": "Tisch has chaired the board since April 2022 and Meredith 'Max' Hodges has been chief executive since October 2023 (BroadwayWorld, 29 April 2022; Form 990, 2023).",
+   "alike": 0.53
+  }
+ },
+ "bb1a3a768a": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space (8104d0c0a7)"
+  },
+  "was": {
+   "funder": "tisch",
+   "funder_name": "Tisch family (Loews)",
+   "funder_kind": "family",
+   "space": "the-shed",
+   "space_name": "The Shed",
+   "city": "New York",
+   "field": "watch",
+   "text": "An independent nonprofit arts centre in Hudson Yards that opened in April 2019, with Dan Doctoroff as first board chair and Jonathan Tisch as chair now (Attractions Management, 5 April 2019; GroundBreak Carolinas, 30 April 2026).",
+   "date": "2019",
+   "sources": [
+    "https://internationalartsmanager.com/budget-and-staff-cuts-at-the-shed/",
+    "https://broadwayworld.com/off-broadway/article/The-Shed-Announces-Change-in-Leadership-20230112",
+    "https://www.6sqft.com/michael-bloomberg-gives-75-million-to-hudson-yards-arts-center-the-shed/",
+    "https://groundbreakcarolinas.com/the-shed-announces-naming-of-the-darla-moore-gallery-following-transformative-25-million-gift/",
+    "https://www.attractionsmanagement.com/attractions-news/The-Shed-opens-to-the-public-with-concert-series-directed-by-Steve-McQueen/341428"
+   ]
+  },
+  "closest": {
+   "cid": "553cd3d89d",
+   "field": "funding",
+   "text": "Griffin $25 million (The Real Deal, 3 April 2019), Jonathan and Lizzie Tisch $27.5 million (The New York Times via ArtDaily, July 2023), and founding board member Darla Moore an unrestricted $25 million in 2026 (GroundBreak Carolinas, 30 April 2026).",
+   "alike": 0.39
+  }
+ },
+ "9f36850730": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space (d2eb4fdbda)"
+  },
+  "was": {
+   "funder": "omv",
+   "funder_name": "OMV",
+   "funder_kind": "corp",
+   "space": "kunsthistorisches-museum",
+   "space_name": "Kunsthistorisches Museum",
+   "city": "Vienna",
+   "field": "watch",
+   "text": "General partner OMV is an oil and gas company.",
+   "date": "",
+   "sources": [
+    "https://www.khm.at/en/visit",
+    "https://www.khm.at/fileadmin/pdf_KHM/berichte/KHM_JB_GB_2023_WEB.pdf",
+    "https://www.vol.at/record-year-for-the-khm-in-vienna-preparations-for-major-renovation/9795263",
+    "https://www.theartnewspaper.com/2019/10/04/uffizis-eike-schmidt-reveals-why-he-cancelled-move-to-kunsthistorisches-museum-at-the-eleventh-hour",
+    "https://www.theartnewspaper.com/2022/11/15/climate-activists-in-vienna-pour-oil-over-gustav-klimt-painting-in-vienna",
+    "https://www.khm.at/en"
+   ]
+  },
+  "closest": null
+ },
+ "27824a479a": {
+  "verdict": {
+   "drop": true,
+   "why": "Same tie as a kept entry, or context only."
+  },
+  "was": {
+   "funder": "chevron",
+   "funder_name": "Chevron",
+   "funder_kind": "corp",
+   "space": "perth-festival-perth",
+   "space_name": "Perth Festival",
+   "city": "Perth",
+   "field": "funding",
+   "text": "Of $24.8M income in 2022-23, $7.7M was a Lotterywest grant and $1.6M corporate sponsorship (financial report); Chevron sponsored it until 2023.",
+   "date": "2022",
+   "sources": [
+    "https://www.perthfestival.com.au/media/spwpqr3f/financial-papersfy23-perth-international-arts-festival-limited-financial-report.pdf",
+    "https://www.perthfestival.com.au/support-us/our-partners/",
+    "https://www.perthfestival.com.au/information/about-us/",
+    "https://cms.perthfestival.com.au/media/fimjqfea/webperth-festival-2025-impact-report-perth-festival-culture-counts-160625.pdf",
+    "https://lotterywest.wa.gov.au/lotterywest/media-centre/perth-festival-set-to-delight-audiences-with-lotterywest-support",
+    "https://www.artshub.com.au/?p=2587270"
+   ]
+  },
+  "closest": {
+   "cid": "379d607f04",
+   "field": "funding",
+   "text": "Lotterywest gave $9.6M for the 2026 festival, Chevron sponsored it until 2023.",
+   "alike": 0.56
+  }
+ },
+ "1a0c670378": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space (f21d022d41)"
+  },
+  "was": {
+   "funder": "thomson",
+   "funder_name": "Thomson family (Woodbridge, Thomson Reuters)",
+   "funder_kind": "family",
+   "space": "art-gallery-of-ontario",
+   "space_name": "Art Gallery of Ontario",
+   "city": "Toronto",
+   "field": "funding",
+   "text": "Ken Thomson gave $50M in capital; Dani Reiss C$35M to the expansion.",
+   "date": "",
+   "sources": [
+    "https://www.thecanadianencyclopedia.ca/en/article/art-gallery-of-ontario",
+    "https://www.theartnewspaper.com/2026/09/02/art-gallery-ontario-director-stephan-jost-stepping-down",
+    "https://www.theartnewspaper.com/2024/03/27/art-gallery-ontario-workers-strike-museum-closes",
+    "https://www.theartnewspaper.com/2023/12/01/art-gallery-ontario-wanda-nanibush-departure-letters",
+    "https://www.theartnewspaper.com/2024/01/24/art-gallery-of-ontario-under-pressure-to-explain-indigenous-art-curators-ousting",
+    "https://artsandculture.google.com/partner/art-gallery-of-ontario"
+   ]
+  },
+  "closest": {
+   "cid": "a25a5be5a2",
+   "field": "funding",
+   "text": "Ken Thomson gave $50M.",
+   "alike": 0.49
   }
  }
 }

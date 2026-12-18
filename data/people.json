@@ -39144,32 +39144,6 @@
   "checked": true
  },
  {
-  "id": "state-hermitage-museum-spb",
-  "name": "The State Hermitage Museum",
-  "city": "Saint Petersburg",
-  "country": "Russia",
-  "people": [
-   {
-    "name": "Михаил Борисович Пиотровский",
-    "role": "director",
-    "title": "Генеральный директор Государственного Эрмитажа",
-    "current": true,
-    "since": "1992",
-    "until": null,
-    "left_because": null,
-    "next_post": null,
-    "previously": [],
-    "pay": null,
-    "sources": [
-     "https://manege.spb.ru/supervisory-board"
-    ]
-   }
-  ],
-  "basis": "The Hermitage site would not load; the Manege board page, which already lists the Tretyakov director appointed in January 2026, names Mikhail Piotrovsky as general director of the Hermitage since 1992.",
-  "run": "p2",
-  "checked": true
- },
- {
   "id": "state-hermitage-museum-st-petersburg",
   "name": "State Hermitage Museum",
   "city": "St Petersburg",
@@ -39180,7 +39154,7 @@
     "role": "director",
     "title": "генеральный директор Государственного Эрмитажа",
     "current": true,
-    "since": null,
+    "since": "1992",
     "until": null,
     "left_because": null,
     "next_post": null,
@@ -39188,7 +39162,8 @@
     "pay": null,
     "sources": [
      "https://www.kommersant.ru/doc/8039315",
-     "https://www.agents.media/direktor-ermitazha-nazval-zakrytie-muzeya-gulaga-tozhe-sohraneniem-istoricheskoj-pamyati/"
+     "https://www.agents.media/direktor-ermitazha-nazval-zakrytie-muzeya-gulaga-tozhe-sohraneniem-istoricheskoj-pamyati/",
+     "https://manege.spb.ru/supervisory-board"
     ]
    }
   ],
