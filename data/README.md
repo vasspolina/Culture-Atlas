@@ -34,6 +34,7 @@ research agents (prompts below) -> data/*_runs/ -> tools/import_*.py / merge_*.p
 | `gossip_items.json` | Dated, sourced reports (press, staff and visitor posts, documents) that feed each record's Gossip data and the latest-reports feed. | `tools/add_reports.py`, `attach_gossip.py`, `build_live_feed.py` |
 | `gossip_research.md` | Working notes behind the gossip items. | `tools/import_gossip_accounts.py`, `import_gossip_findings.py` |
 | `culture-atlas-gossip-dataset.json`, `culture-atlas-gossip-research.md` | The expanded Gossip Mode research set of 9 Oct 2026 (25 cases, 22 institutions) with its methodology. Kept as the source document. | read by people; no script |
+| `changed_works.json`, `changed_works_pins.json`, `changed_works_runs/` | Cases of works that were altered, taken off display or cancelled before opening, each as its dated steps with the page every step is taken from; the spaces they needed (documenta); and the converted research batches with the lists of cases left out and why. | `tools/import_changed_works.py` |
 | `propaganda.json`, `propaganda_pins.json` | Cases of cultural funding used for state or corporate image-making, and the spaces they pin to. | `tools/import_propaganda.py`, `import_propaganda_pins.py` |
 | `space_lobbying.json` | Lobbying records (US and EU) per space. | `tools/attach_space_lobbying.py` |
 | `critique_additions.json` | The 29 additional artists' critique images (source page, credit, date, story) added after the original collection. | `tools/add_critique_images.py` |
