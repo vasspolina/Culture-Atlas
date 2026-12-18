@@ -7,11 +7,19 @@ tints the mask in the company colour, so no logo brings its own colours onto the
 
     python3 tools/build_funder_logos.py            # look up, download, pack
     python3 tools/build_funder_logos.py --pack     # pack again from the cache, no network
+    python3 tools/build_funder_logos.py --add      # only the names with no logo in the sheet yet: look up, download, and
+                                                   # set them under the logos the sheet has (tools/append_funder_logos.py)
 
 A name can match the wrong Wikidata item, so every match is written to data/funder_logos_sources.json with the item's
 label and description: read it after a run. WRONG lists the names that must not take a logo (a wrong match, or a body
 whose logo on Commons is not its own); PICK names the item for a name the search gets wrong.
 The logos are trade marks of their owners, shown to identify the funder; the source file of each is in the sources file.
+
+On 17 Dec 2026 (user: "look for more logos for the other companies") the 489 companies still without a logo were looked
+up again with more spellings (more legal forms cut off, "The" and "PJSC" dropped from the front, "&" for "and") in twenty
+languages. Every match was read by hand; the ones that are the right company are in data/funder_logos_picks.json (name ->
+Wikidata item), which PICK takes in, so a run finds them again by their item and not by their name. The rest have no
+logo on Wikidata: Danone, ING, DBS, Wesfarmers and Gagosian among them.
 """
 import json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 
@@ -25,12 +33,29 @@ UA = 'funder-logo-lookup/1.0 (static site build script)'
 WRONG = {
     'KPBS Public Media (San Diego State University)',  # matched San Diego State University; the station has no logo on Wikidata
     'Vlaamse Gemeenschapscommissie (VGC)',  # matched Video Games Chronicle; the commission has no logo on Wikidata
+    # Read by hand on 17 Dec 2026, from the wider search.
+    'Aqualand',  # the Australian developer; matched a chain of water parks
+    'Banco de la Producción S.A.',  # Banpro of Nicaragua; matched Produbanco of Ecuador
+    'Century Bank',  # the bank in Santa Fe; matched the Century Bank of New England
+    'Dulux (AkzoNobel)',  # matched AkzoNobel, whose mark is not Dulux's
+    'Golden Harvest Group',  # the Bangladeshi group; matched the Hong Kong film company
+    'Heaven Hill Distilleries, Inc.',  # its "logo" on Wikidata is a photograph of the distillery
+    'MPB',  # the British camera reseller; matched Mississippi Public Broadcasting
+    'MillerKnoll, Inc.',  # matched Herman Miller, one of its two brands
+    'Phillips',  # the auction house; matched Philips
+    'Scotiabank',  # its logo on Wikidata is the French one, "Banque Scotia"
+    'Viking Holdings Ltd',  # the cruise line; matched a football club, a car and a tyre
+    'Wiener Städtische Versicherung AG',  # matched Vienna Insurance Group, its parent, whose mark is another
 }
 PICK = {
     'Citadel (Ken Griffin)': 'Q2974366',  # Citadel LLC, not the television series
     'Global Media & Entertainment Limited (Global)': 'Q5570585',  # the British media company, not Canada's Global TV
     'UniCredit Bank S.A. (Romania)': 'Q4682050',  # UniCredit Bank Romania, not the Hungarian bank
 }
+# The matches of 17 Dec 2026, each read by hand (see the note above).
+PICKS_FILE = os.path.join(ROOT, 'data', 'funder_logos_picks.json')
+if os.path.exists(PICKS_FILE):
+    PICK.update({n: q for n, q in json.load(open(PICKS_FILE, encoding='utf-8')).items() if n not in PICK})
 
 SUFFIX = re.compile(r'(,?\s+(AG|SA|S\.A\.|S\.A\.B\. de C\.V\.|Inc\.?|LLC|Ltd\.?|Limited|Corporation|Company|Co\.|plc|S\.p\.A\.|SE|'
                     r'AG & Co\. KGaA|AKTIENGESELLSCHAFT|Aktiengesellschaft|N\.V\.|Nyrt\.|a\.s\.|A/S|AD|K\.S\.C\.P\.|U\.A\.|eG|Zrt\.|Kft\.))+$')
@@ -70,6 +95,13 @@ def sparql(q):
             print('  query retry', e); time.sleep(15 * (attempt + 1))
 
 
+def alt_of(r, first):
+    """The item's full logo, where it has a small one too and they are two files."""
+    if not (r.get('small') and r.get('logo')): return None
+    f = urllib.parse.unquote(r['logo']['value'].rsplit('/', 1)[1]).replace('_', ' ')
+    return f if f != first else None
+
+
 def lookup_all(names):
     """Every name's Wikidata item in one batch of queries: an item whose label or alias is one of the name's spellings
     and that has a logo. Where several match, the one with the most Wikipedia articles, a small logo before a big one."""
@@ -92,6 +124,7 @@ def lookup_all(names):
             f = urllib.parse.unquote((r.get('small') or r['logo'])['value'].rsplit('/', 1)[1]).replace('_', ' ')
             m = {'item': r['i']['value'].rsplit('/', 1)[1], 'label': r.get('label', {}).get('value', ''),
                  'description': r.get('desc', {}).get('value', ''), 'file': f, 'links': int(r['links']['value'])}
+            if alt_of(r, f): m['alt'] = alt_of(r, f)
             for n in spell.get(r['s']['value'], ()):
                 if n not in best or m['links'] > best[n]['links']: best[n] = m
         time.sleep(2)
@@ -106,7 +139,9 @@ def lookup_all(names):
             q = r['i']['value'].rsplit('/', 1)[1]
             f = urllib.parse.unquote((r.get('small') or r['logo'])['value'].rsplit('/', 1)[1]).replace('_', ' ')
             for n in picked:
-                if PICK[n] == q: best[n] = {'item': q, 'label': r.get('label', {}).get('value', ''), 'description': r.get('desc', {}).get('value', ''), 'file': f, 'links': 0}
+                if PICK[n] == q:
+                    best[n] = {'item': q, 'label': r.get('label', {}).get('value', ''), 'description': r.get('desc', {}).get('value', ''), 'file': f, 'links': 0}
+                    if alt_of(r, f): best[n]['alt'] = alt_of(r, f)
     return best
 
 
@@ -125,20 +160,32 @@ def download(fname, dest):
             time.sleep(20 * (attempt + 1))
 
 
+def wanted(o):
+    """A company, or a person or family whose company was picked by hand (the map draws a logo for both kinds)."""
+    return o['k'] == 'corp' or (o['k'] == 'priv' and o['n'] in PICK)
+
+
 def main():
     os.makedirs(CACHE, exist_ok=True)
-    orgs = json.load(open(os.path.join(ROOT, 'assets', 'hq.json'), encoding='utf-8'))['org']
+    add = '--add' in sys.argv
+    assets = os.path.join(ROOT, 'assets')
+    orgs = json.load(open(os.path.join(assets, 'hq.json'), encoding='utf-8'))['org']
+    # With --add the sheet stays as it is and only the names with an office that has no logo in it are looked up.
+    have = set(json.load(open(os.path.join(assets, 'funder-logos.json'), encoding='utf-8'))) if add else set()
     if '--pack' not in sys.argv:
-        names = sorted({o['n'] for o in orgs.values() if o['k'] == 'corp'} - WRONG)
+        names = sorted({o['n'] for k, o in orgs.items() if wanted(o) and k not in have} - WRONG)
         matches = lookup_all(names)
-        found = {}
+        found = json.load(open(SOURCES, encoding='utf-8')) if add else {}
         for n in names:
             m = matches.get(n)
             if not m: print('no logo:', n); continue
-            dest = os.path.join(CACHE, norm(n) + '.img')
-            if not os.path.exists(dest):
-                if not download(m['file'], dest): continue
-                time.sleep(1.5)
+            # The small logo, and the full one beside it where the item has both: the packer that adds to the sheet
+            # takes the second when the first leaves no mark (Netflix's icon is a solid block, its word is not).
+            for f, ext in ((m['file'], '.img'), (m.get('alt'), '.alt.img')):
+                dest = os.path.join(CACHE, norm(n) + ext)
+                if f and not os.path.exists(dest):
+                    if download(f, dest): time.sleep(1.5)
+            if not os.path.exists(os.path.join(CACHE, norm(n) + '.img')): continue
             found[n] = m
             print('ok:', n, '=', m['label'], '|', m['description'], '|', m['file'])
             with open(SOURCES, 'w', encoding='utf-8') as f:
@@ -148,12 +195,14 @@ def main():
     jobs = []
     for key, o in orgs.items():
         m = src.get(o['n'])
-        if o['k'] != 'corp' or not m or o['n'] in WRONG: continue
+        if not wanted(o) or not m or o['n'] in WRONG or key in have: continue
         path = os.path.join(CACHE, norm(o['n']) + '.img')
-        if os.path.exists(path): jobs.append({'key': key, 'name': o['n'], 'path': path})
+        alt = os.path.join(CACHE, norm(o['n']) + '.alt.img')
+        if os.path.exists(path): jobs.append({'key': key, 'name': o['n'], 'path': path, 'paths': [path] + ([alt] if os.path.exists(alt) else [])})
     jobs_path = os.path.join(CACHE, 'jobs.json')
     json.dump(jobs, open(jobs_path, 'w', encoding='utf-8'))
-    subprocess.run(['node', os.path.join(ROOT, 'tools', 'pack_funder_logos.mjs'), jobs_path, os.path.join(ROOT, 'assets')], check=True)
+    if add: subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'append_funder_logos.py'), jobs_path, assets], check=True)
+    else: subprocess.run(['node', os.path.join(ROOT, 'tools', 'pack_funder_logos.mjs'), jobs_path, assets], check=True)
 
 
 if __name__ == '__main__':
