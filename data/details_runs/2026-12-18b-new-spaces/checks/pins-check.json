@@ -1,0 +1,90 @@
+[
+ {
+  "id": "muvec-mestre",
+  "holds": true,
+  "changes": "Row text unchanged; verification line rewritten. Details report: 'created with the city administration' cut, the 50 works credited to the MUVEC page, Candiani dates and the Mestre spaces corrected to the pages' wording.",
+  "opened": [
+   "https://www.visitmuve.it/en/fondazione/",
+   "https://muvemestre.visitmuve.it/en/muvec/",
+   "https://muvemestre.visitmuve.it/en/visitor-information/",
+   "https://www.finestresullarte.info/en/museums/muvec-the-civic-museums-foundation-s-new-house-of-contemporaries-opens-in-mestre",
+   "https://www.initaly.it/en/articolo/mestre-inaugura-il-muvec-al-centro-candiani-nuova-casa-per-larte-12987"
+  ],
+  "reason": "Tier A holds: the foundation's own page says it is 'fully self-financed in all its activities' and names the mayor of Venice as vice president. The five million euros is in-italy.it's figure and no page says who paid it."
+ },
+ {
+  "id": "musee-de-la-photographie-et-des-arts-visuels-casablanca",
+  "holds": true,
+  "changes": "Funding reworded to the press release ('within its old medina programme'); watch credits the Ando claim to the foundation; funders cut to the State and the foundation; coordinates basis says the pin is the street midpoint. Details report: logos line, 'three floors' and two absence sentences cut.",
+  "opened": [
+   "https://fnm.ma/uploads/press-releases/communiquedepresseinaugurationdumuseedelaphotographieetdesartsvisuelsacasablanca-6a391cdf85c1e.pdf",
+   "https://fnm.ma/museums/54",
+   "https://en.le360.ma/culture/casablanca-opens-museum-of-photography-and-visual-arts-in-the-heart-of-the-medina_3OHTWIGMRJCCXGZU5YY6C7JUUY/",
+   "https://fr.le360.ma/culture/la-fondation-nationale-des-musees-prend-les-renes-du-musee-de-la-photographie-et-des-arts-visuels_QDF3LZ6WOBGXJFARRCKGINIZFI/"
+  ],
+  "reason": "Tier A kept on the foundation's release: the State began the medina programme the museum belongs to and a national foundation runs it. No page gives a cost or the paying body, and the pin is the midpoint of Rue Larache because OpenStreetMap has no object for the building; both are open points."
+ },
+ {
+  "id": "karakoy-palas-istanbul",
+  "holds": true,
+  "changes": "Tier, flag and text unchanged. Address kept as Kemeraltı Caddesi with its basis written out; coordinates basis explains the Necatibey label; verification rewritten. Details report: one repeated line cut, the purchase credited to the foundation's own account.",
+  "opened": [
+   "https://www.cnnturk.com/turkiye/kume-karakoy-palasta-mumkun-temasiyla-artikume-2025-ve-odak-sergilerini-tanitti-2420797",
+   "https://www.hurriyet.com.tr/gundem/106-yillik-karakoy-palas-yeniden-hayat-buldu-43159239",
+   "https://baykartech.com/en/about/",
+   "https://www.dailysabah.com/arts/kume-foundation-opens-karakoy-palas-as-permanent-site-for-art/news",
+   "https://www.dailysabah.com/arts/contact-exhibition-opens-at-istanbuls-historic-karakoy-palace/news",
+   "https://kumevakfi.org/merkezler/karakoy-palas",
+   "https://kumevakfi.org/",
+   "https://kureansiklopedi.com/detay/karakoy-palas-1cc07"
+  ],
+  "reason": "Arms and defence holds: the foundation's board chair said in public that Baykar bought the building for it, Baykar's chairman chairs the foundation's trustees, and Baykar's site lists armed drones. No second source confirms the purchase. The OpenStreetMap node has no address tag, so Necatibey is the geocoder's nearest street and does not contradict Kemeraltı."
+ },
+ {
+  "id": "basilica-cistern-istanbul",
+  "holds": false,
+  "changes": "Dropped. Two errors in the Details report corrected (the 1 April date is when the city learned of the title change; Tersane is not named as at risk).",
+  "opened": [
+   "https://www.haberturk.com/bakim-calismalari-tamamlandi-yerebatan-sarnici-yeniden-acildi-3889783",
+   "https://www.sozcu.com.tr/mahkeme-yerebatan-in-ibb-den-alinmasina-ikinci-kez-dur-dedi-p325229",
+   "https://bianet.org/haber/yerebatan-sarnici-nin-ibb-den-alinmasina-durdurma-karari-320196",
+   "https://bianet.org/haber/yerebatan-sarnici-ibbden-alindi-318441",
+   "https://www.theartnewspaper.com/2026/02/20/turkeys-heritage-power-grab-new-law-threatens-istanbuls-opposition-run-cultural-sites",
+   "https://www.ntv.com.tr/turkiye/yerebatan-sarnici-yeniden-acildi-1727460",
+   "https://www.evrensel.net/haber/6008255/serefiye-sarnicinin-vakiflara-devri-hakkinda-yurutmeyi-durdurma-karari-verildi",
+   "https://www.radarturkiye.com/blog/yerebatan-sarnici",
+   "https://www.alomaliye.com/2026/11/03/yerebatan-sarnicinda-ziyaret-saatleri-degisiyor/"
+  ],
+  "reason": "No official page of the present operator was found, so website, hours and founding year stay unsourced; art shows are stated only for the former city operator. The takeover is not State censorship or punishment under CHECKER.md: the central state neither paid for nor controlled the site before June 2026, and the act was aimed at the municipality."
+ },
+ {
+  "id": "national-gallery-of-kosovo",
+  "holds": true,
+  "changes": "Funding reworded: 'public investment' replaced by Kurti's own words and the ministry's role in the works. Coordinates confirmed and basis rewritten; year and hours sources extended. Details report: 'first storage facility', the minister's attendance and 'February 2025' corrected.",
+  "opened": [
+   "https://kryeministri.rks-gov.net/en/news/sdsfsdfdg/",
+   "https://www.e-flux.com/announcements/6787625/not-all-people-exist-in-the-same-now",
+   "https://www.e-flux.com/directory/71754/national-gallery-of-kosovo",
+   "https://www.galeriakombetare-rks.com/en",
+   "https://www.galeriakombetare-rks.com/en/exhibition/62/not-all-people-exist-same-now",
+   "https://www.galeriakombetare-rks.com/en/rreth-nesh",
+   "https://www.galeriakombetare-rks.com/en/contact",
+   "https://kosovotwopointzero.com/en/halilaj-we-cannot-delay-access",
+   "https://www.arabnews.pk/node/2627499",
+   "https://museumforall.eu/museum/pristina-the-national-gallery-of-kosovo/"
+  ],
+  "reason": "Tier A holds on the Prime Minister's Office page: the head of government presents the €1.6m as the government's investment and thanks the ministry for carrying it out. The building is the right one: the plus code a second page gives for the gallery decodes to within about 10 metres of the OpenStreetMap hit."
+ },
+ {
+  "id": "old-acropolis-museum-athens",
+  "holds": false,
+  "changes": "Dropped. Details report left as written.",
+  "opened": [
+   "https://www.finestresullarte.info/musei/grecia-riapre-dopo-vent-anni-vecchio-museo-acropoli-atene",
+   "https://www.theartnewspaper.com/2026/11/27/after-nearly-two-decades-the-old-acropolis-museum-in-athens-re-opens",
+   "https://en.protothema.gr/2026/11/22/acropolis-museums-old-museum-reopens-after-major-renovation-with-four-new-exhibitions/",
+   "https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c1d1"
+  ],
+  "reason": "Three searches found no official page for the reopened museum, so address, hours, website and operator stay unsourced. Finestre sull'Arte's wording also leaves open whether €6.2m is the total or the EU share alone, and The Art Newspaper places the casts room in the new museum, not this one."
+ }
+]

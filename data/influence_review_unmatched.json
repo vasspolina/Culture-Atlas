@@ -6115,5 +6115,186 @@
    "text": "Ken Thomson gave $50M.",
    "alike": 0.49
   }
+ },
+ "4a547307d9": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space"
+  },
+  "was": {
+   "funder": "oyebode",
+   "funder_name": "Aisha and Gbenga Oyebode",
+   "funder_kind": "family",
+   "space": "yemisi-shyllon-museum-of-art-lagos",
+   "space_name": "Yemisi Shyllon Museum of Art",
+   "city": "Lagos",
+   "field": "funding",
+   "text": "University museum opened 2019, endowed by collector Prince Yemisi Shyllon; free entry from June 2026 paid by Aisha and Gbenga Oyebode.",
+   "date": "2019",
+   "sources": [
+    "https://leadership.ng/pan-atlantic-university-shyllon-museum-offer-free-access-to-public/",
+    "https://www.billionaires.africa/2025/10/18/gbenga-oyebode-nigeria-660-million-palm-oil-giant/",
+    "https://news.mongabay.com/2021/11/at-a-certified-palm-oil-plantation-in-nigeria-soldiers-and-conflict-over-land/"
+   ]
+  },
+  "closest": {
+   "cid": "9a9bba521e",
+   "field": "funding",
+   "text": "Aisha and Gbenga Oyebode pay for free entry from June 2026.",
+   "alike": 0.34
+  }
+ },
+ "691f39441d": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space"
+  },
+  "was": {
+   "funder": "shyllon",
+   "funder_name": "Yemisi Shyllon",
+   "funder_kind": "family",
+   "space": "yemisi-shyllon-museum-of-art-lagos",
+   "space_name": "Yemisi Shyllon Museum of Art",
+   "city": "Lagos",
+   "field": "funding",
+   "text": "University museum opened 2019, endowed by collector Prince Yemisi Shyllon; free entry from June 2026 paid by Aisha and Gbenga Oyebode.",
+   "date": "2019",
+   "sources": [
+    "https://leadership.ng/pan-atlantic-university-shyllon-museum-offer-free-access-to-public/",
+    "https://www.billionaires.africa/2025/10/18/gbenga-oyebode-nigeria-660-million-palm-oil-giant/",
+    "https://news.mongabay.com/2021/11/at-a-certified-palm-oil-plantation-in-nigeria-soldiers-and-conflict-over-land/"
+   ]
+  },
+  "closest": {
+   "cid": "e6ffdf7307",
+   "field": "funding",
+   "text": "Endowed by collector Prince Yemisi Shyllon.",
+   "alike": 0.47
+  }
+ },
+ "84422c601b": {
+  "verdict": {
+   "kinds": [],
+   "summary": "Direnal-Istanbul (Resistanbul) criticised the 2009 edition over its sponsor Koç Holding.",
+   "date": "2009",
+   "protest": true,
+   "check": "source-partly",
+   "checked_source": "https://www.afterall.org/articles/13th-istanbul-biennial-a-retreat-to-the-institution/",
+   "checked_on": "2026-11-17",
+   "checked_quote": "During the 2009 edition, the curators and participants of the Istanbul Biennial faced criticism by the movement Direnal-Istanbul (Resistanbul) with regards to its corporate sponsor Koç Holdings",
+   "checked_missing": "The page checked does not say that the criticism took the form of a protest at the opening."
+  },
+  "was": {
+   "funder": "itsincludesoilrefinertpra",
+   "funder_name": "Koç family (Koç Holding)",
+   "funder_kind": "family",
+   "space": "istanbul-biennial-iksv",
+   "space_name": "Istanbul Biennial (İKSV)",
+   "city": "Istanbul",
+   "field": "watch",
+   "text": "Direnal-Istanbul protested Koç's sponsorship when the 2009 edition opened.",
+   "date": "2009",
+   "sources": [
+    "https://www.afterall.org/articles/13th-istanbul-biennial-a-retreat-to-the-institution/",
+    "https://en.wikipedia.org/wiki/Ko%C3%A7_Holding"
+   ]
+  },
+  "closest": {
+   "cid": "da29ae7f57",
+   "field": "watch",
+   "text": "Direnal-Istanbul protested Koç's sponsorship at the 2009 opening. İKSV ended the 18th edition after one leg in December 2025 when curator Christine Tohmé stepped down.",
+   "alike": 0.56
+  }
+ },
+ "4b7ac58efb": {
+  "verdict": {
+   "kinds": [],
+   "summary": "On 10 May 2013 activists wearing Koç banners lay down during a biennial performance and were escorted out by security.",
+   "date": "2013-05",
+   "protest": true,
+   "check": "source",
+   "checked_source": "https://art-leaks.org/2013/06/12/istanbul-biennial-protests-foreshadowed-battle-for-gezi-park/",
+   "checked_on": "2026-11-17",
+   "checked_quote": "On May 10, activists wearing Koç banners and the names of gentrifying neighborhoods on their shirts laid down in the middle of a performance by Brussels-based artist duo Vermeir & Heiremans . The protesters were escorted out by security",
+   "extra_sources": [
+    "https://art-leaks.org/2013/06/12/istanbul-biennial-protests-foreshadowed-battle-for-gezi-park/"
+   ],
+   "checked_beyond_record": true
+  },
+  "was": {
+   "funder": "itsincludesoilrefinertpra",
+   "funder_name": "Koç family (Koç Holding)",
+   "funder_kind": "family",
+   "space": "istanbul-biennial-iksv",
+   "space_name": "Istanbul Biennial (İKSV)",
+   "city": "Istanbul",
+   "field": "watch",
+   "text": "In 2013 protesters wore Koç banners.",
+   "date": "2013",
+   "sources": [
+    "https://www.afterall.org/articles/13th-istanbul-biennial-a-retreat-to-the-institution/",
+    "https://en.wikipedia.org/wiki/Ko%C3%A7_Holding"
+   ]
+  },
+  "closest": {
+   "cid": "da29ae7f57",
+   "field": "watch",
+   "text": "Direnal-Istanbul protested Koç's sponsorship at the 2009 opening. İKSV ended the 18th edition after one leg in December 2025 when curator Christine Tohmé stepped down.",
+   "alike": 0.23
+  }
+ },
+ "97c1804a3c": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space (4d1e299086)"
+  },
+  "was": {
+   "funder": "kering",
+   "funder_name": "Kering (Pinault family)",
+   "funder_kind": "corp",
+   "space": "zeitz-mocaa",
+   "space_name": "Zeitz MOCAA",
+   "city": "Cape Town",
+   "field": "funding",
+   "text": "Jochen Zeitz donated the collection he had loaned; sponsors include Gucci and BMW, the Mellon Foundation funds fellowships, and the board now pays.",
+   "date": "",
+   "sources": [
+    "https://zeitzmocaa.museum/about-us/",
+    "https://zeitzmocaa.museum",
+    "https://www.press.bmwgroup.com/south-africa/article/detail/T0445019EN/",
+    "https://www.theartnewspaper.com/2024/04/22/how-koyo-kouoh-is-getting-zeitz-mocaa-museum-back-on-track"
+   ]
+  },
+  "closest": {
+   "cid": "8bfee202cb",
+   "field": "funding",
+   "text": "Gucci and BMW sponsor it, the Mellon Foundation funds fellowships and the board pays.",
+   "alike": 0.64
+  }
+ },
+ "1000d19f2d": {
+  "verdict": {
+   "drop": "the same tie as another kept entry for this space (7d7dad37ff)"
+  },
+  "was": {
+   "funder": "mellon",
+   "funder_name": "Mellon (the Mellon Foundation and the Mellon family funds)",
+   "funder_kind": "family",
+   "space": "zeitz-mocaa",
+   "space_name": "Zeitz MOCAA",
+   "city": "Cape Town",
+   "field": "funding",
+   "text": "Jochen Zeitz donated the collection he had loaned; sponsors include Gucci and BMW, the Mellon Foundation funds fellowships, and the board now pays.",
+   "date": "",
+   "sources": [
+    "https://zeitzmocaa.museum/about-us/",
+    "https://zeitzmocaa.museum",
+    "https://www.press.bmwgroup.com/south-africa/article/detail/T0445019EN/",
+    "https://www.theartnewspaper.com/2024/04/22/how-koyo-kouoh-is-getting-zeitz-mocaa-museum-back-on-track"
+   ]
+  },
+  "closest": {
+   "cid": "b468dca83b",
+   "field": "funding",
+   "text": "Gucci and BMW sponsor it, the Mellon Foundation funds fellowships and the board pays.",
+   "alike": 0.64
+  }
  }
 }
