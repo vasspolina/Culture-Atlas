@@ -1630,12 +1630,14 @@ ${body}
     // gives no count ("1 museum:"): the names and the "N more" under them say it (user, 19 Dec 2026, "delete repetition").
     const span = k => { const s = k === 'c19' ? '' : artSpan(k); return s ? ` (${s})` : ''; };
     const ids = new Set(keys.flatMap(k => g.get(k).map(x => x.id)));
-    // One museum is named once, with all it shows ("Museo Nacional de Arte: the 1800s and modern art"), not on a line of
-    // each period.
+    // One museum is named once, in a sentence of all it shows ("Museo Nacional de Arte shows art of the 1800s and modern
+    // art"), not on a line of each period. A label lowercased into that sentence does not always name an art ("the 1800s",
+    // "every period", "period not stated": user, 19 Dec 2026, slop check), so those three are worded for it.
     if (ids.size === 1) {
-      const what = keys.map(k => artLabel(k).toLowerCase() + span(k));
+      const inLine = { c19: 'art of the 1800s', all: 'art of every period', art: 'art' };
+      const what = keys.map(k => (inLine[k] || artLabel(k).toLowerCase()) + span(k));
       const list = what.length > 1 ? `${what.slice(0, -1).join(', ')} and ${what[what.length - 1]}` : what[0];
-      return row('What art it backs', '', `<p class="no-indent">${artNames([g.get(keys[0])[0]])}: ${esc(list)}.</p>`);
+      return row('What art it backs', '', `<p class="no-indent">${artNames([g.get(keys[0])[0]])} shows ${esc(list)}.</p>`);
     }
     const line = k => `<li class="influence-entry"><p class="no-indent"><span class="lead-in">${esc(artLabel(k) + span(k))}.</span> ${artNames(g.get(k))}</p></li>`;
     return row('What art it backs', '', `<ul class="d-row-list influence-list">${keys.map(line).join('')}</ul>`);
