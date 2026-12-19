@@ -189,7 +189,7 @@ FIX = {
                    'checked_missing': "Ford funded Triangle Arts Trust's South Asian artists' network (2006 to 2008), of which Britto is a member; no grant to Britto and no onward payment is documented.",
                    'kinds': ['money']},
     'ae763a212a': {'checked_missing': "No grant to Vasl appears in Ford's database since 2006. Ford funded Triangle Arts Trust's South Asian network, of which Vasl is a member, and no onward payment is documented."},
-    '24abc17bc6': {'summary': "The 2025 impact report lists \"the Ford Foundation with the Austin City Art Fund\" in the $25,000 to $99,999 band. It does not say how the gift was split.",
+    '24abc17bc6': {'summary': "The 2025 impact report lists \"the Ford Foundation with the Austin City Art Fund\" in the $25,000 to $99,999 band.",
                    'checked_missing': "The split between the two names is not known. Ford's database shows one grant for the Blanton since 2006, $10,000 in 2022 to the University of Texas Foundation for curators' travel."},
     'b8bc19c18c': {'summary': "Received $4 million over four years from America's Cultural Treasures, announced 22 October 2020 as a grant of the Ford Foundation and its partners.",
                    'checked_missing': "The Ford Foundation's own share of the pooled grant is not known. The grant is unrestricted, so no exhibition is tied to it."},
@@ -517,14 +517,21 @@ def apply_found(rows):
     for r in rows:
         if not r['grant_id'].startswith('FF-'):
             continue
-        amt = f"${r['amount']:,}" if r['amount'] is not None else 'An amount not shown'
+        # No "An amount not shown" opener and no "purpose not shown in the index" (user, 19 Dec 2026, slop check of the funder
+        # card): a grant with no amount is "A grant", one with no purpose ends at its dates.
+        amt = f"${r['amount']:,}" if r['amount'] is not None else 'A grant'
         when = ''
         if r['start'] and r['end']:
             when = f", {r['start']} to {r['end']}"
         elif r['approved']:
             when = f", approved {r['approved']}"
         via = f" to {r['via']}" if r['via'] else (f" to {r['grantee_legal_name']}" if r['grantee_legal_name'] != (r['space_name'] or '') else '')
-        summary = f"{amt}{via}{when}: {r['purpose'][0].lower() + r['purpose'][1:]}."
+        purpose = re.sub(r';? ?purpose not shown in the index', '', r['purpose'], flags=re.I).strip()
+        # The first letter is lowered only for a common word: "Simone Leigh at the US Pavilion" and "Diverse Voices" keep it.
+        words = purpose.split(' ', 2)
+        if purpose and not (len(words) > 1 and words[1][:1].isupper()):
+            purpose = purpose[0].lower() + purpose[1:]
+        summary = f"{amt}{via}{when}: {purpose}." if purpose else f"{amt}{via}{when}."
         kinds = ['building'] if r['class'] == 'capital' else ['programme'] if r['class'] in ('exhibition', 'festival', 'programme', 'education', 'research') else ['money']
         if r['via']:
             kinds = ['money']   # paid to another body: nothing documented came with it at the space (and no Power lens entry)
