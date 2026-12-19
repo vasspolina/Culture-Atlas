@@ -407,7 +407,8 @@
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
     propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
-    changed: got('changed', 'Altered or removed', 'how many museums it funds where a work was altered, taken off display or cancelled'),
+    // Named Cancelled art on 19 Dec 2026 (user: "not clear naming", of Altered or removed).
+    changed: got('changed', 'Cancelled art', 'how many museums it funds that cancelled a show or took down or changed a work'),
     // One Lobbying filter (user, 6 Dec 2026: "just add filter lobbying", naming Philip Morris's calls through New York arts
     // groups, Chevron's and Amazon's Kennedy Center gifts on their lobbying reports and Sony's briefing for LACMA, "and check
     // other sponsors on that too"). Earlier that day the US, EU, Political giving and Other lobbying filters had gone. A
@@ -555,6 +556,9 @@
         b.addEventListener('click', () => { understood(); leaveFocus(); setMeasure(k); });
         host.appendChild(b);
       });
+      // On a phone the row is one line that scrolls sideways, and Cancelled art came eighth, three screens to the right
+      // (user, 19 Dec 2026: "show it on the phone too"). There it comes first after Clear all; a desktop row wraps whole.
+      if (id === 'gmChips') { const ca = host.querySelector('[data-influence-measure="changed"]'); if (ca) host.insertBefore(ca, c.nextSibling); }
       // The four kinds, each filled with the colour of its dots on the map (setKind, above), on a row of their own.
       const br = document.createElement('span'); br.className = 'ik-break'; br.setAttribute('aria-hidden', 'true'); host.appendChild(br);
       KINDS.forEach(k => {
