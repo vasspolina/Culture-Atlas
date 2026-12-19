@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1160"></script>
+  <script src="assets/load-image-data.js?v=1161"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1160">
-  <link rel="stylesheet" href="assets/sheet.css?v=1160">
-  <script src="assets/config.js?v=1160"></script>
-  <script src="assets/analytics.js?v=1160"></script>
-  <script src="assets/subtopic.js?v=1160"></script>
-  <script src="assets/record-questions.js?v=1160"></script>
-  <script src="assets/landing.js?v=1160"></script>
-  <script src="assets/names.js?v=1160"></script>
-  <script src="assets/grounding.js?v=1160"></script>
-  <script src="assets/repeats.js?v=1160"></script>
-  <script src="assets/plain-words.js?v=1160"></script>
-  <script src="assets/critic-answer.js?v=1160"></script>
-  <script src="assets/intro-narration.js?v=1160"></script>
-  <script src="assets/first-search.js?v=1160"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1161">
+  <link rel="stylesheet" href="assets/sheet.css?v=1161">
+  <script src="assets/config.js?v=1161"></script>
+  <script src="assets/analytics.js?v=1161"></script>
+  <script src="assets/subtopic.js?v=1161"></script>
+  <script src="assets/record-questions.js?v=1161"></script>
+  <script src="assets/landing.js?v=1161"></script>
+  <script src="assets/names.js?v=1161"></script>
+  <script src="assets/grounding.js?v=1161"></script>
+  <script src="assets/repeats.js?v=1161"></script>
+  <script src="assets/plain-words.js?v=1161"></script>
+  <script src="assets/critic-answer.js?v=1161"></script>
+  <script src="assets/intro-narration.js?v=1161"></script>
+  <script src="assets/first-search.js?v=1161"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1160"></script>
+  <script src="assets/load-image.js?v=1161"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1216,8 +1216,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1160"></script>
-  <script src="assets/money-ids.js?v=1160"></script>
+  <script src="assets/institutions.js?v=1161"></script>
+  <script src="assets/money-ids.js?v=1161"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -9250,8 +9250,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (on[r][c]) d += `M${ox + c} ${oy - r - 1}h1v1h-1z`;
       return d;
     }
+    // Off since 19 Dec 2026: every space keeps its dot, square or triangle (user: "lets change back icons to dots triangles
+    // and sqwares"), so a mark no longer turns into its building's facade once the building is found.
+    const XRAY_FACADE_MARKS = false;
     function xrayFacadeMark(inst, d) {
-      if (!d || !inst) return;
+      if (!XRAY_FACADE_MARKS || !d || !inst) return;
       const id = String(inst.id || inst.name);
       let svg = null;
       try { svg = document.querySelector('#cityMapContainer .custom-inst-pin[data-entity-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"')) + '"] .inst-pin-px'); } catch (e) { svg = null; }
@@ -9674,14 +9677,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         dotEl.style.background = 'transparent';
         dotEl.style.border = `1px solid var(--g${gradeKey(inst)})`; // a hollow ring in the grade's colour, like its label
         dotEl.style.boxShadow = 'none';
-        // Close in, the mark is the space's own pixel glyph, the same one the globe draws (atlasPixelGlyph), in its grade's
-        // colour (user, 1 Dec 2026: "make those on zoom to show also"). atlas.css shows it on the street map in place of the
-        // solid circle, square or triangle.
-        if (typeof window.atlasPixelGlyph === 'function') {
-          const pg = window.atlasPixelGlyph(String(inst.name || ''), inst.tier === 'A' ? 'circle' : inst.tier === 'B' ? 'square' : 'triangle');
-          let pd = '';
-          pg.forEach((row, r) => row.forEach((on, c) => { if (on) pd += `M${c} ${r}h1v1h-1z`; }));
-          dotEl.innerHTML = `<svg class="inst-pin-px" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="${pd}"/></svg>`;
+        // Close in, the mark is a solid dot, square or triangle by its tier, the same shape the globe draws, in its grade's
+        // colour (user, 19 Dec 2026: "lets change back icons to dots triangles and sqwares"; it was the space's pixel glyph
+        // from 1 Dec 2026). atlas.css shows it on the street map.
+        {
+          const shapeD = inst.tier === 'A' ? 'M0.2 2.5a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0z'
+            : inst.tier === 'B' ? 'M0.4 0.4h4.2v4.2h-4.2z'
+            : 'M2.5 0.1L4.9 4.5H0.1z';
+          dotEl.innerHTML = `<svg class="inst-pin-px" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path d="${shapeD}"/></svg>`;
         }
 
         if (selectedInstitution && selectedInstitution.name === inst.name) pinEl.classList.add('popup-active');
@@ -11567,14 +11570,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1160';
+    const ATLAS_RELEASE = 'culture-atlas-v1161';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1160').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1161').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12309,27 +12312,28 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       pixelGlyphs.set(key, g);
       return g;
     }
-    // Paints a space's glyph centred on (x, y), about 2r across, on whole pixels so its edges stay sharp. `edge` strokes the
-    // glyph's outline (the ground round a filled mark, the ink of a hollow one).
-    function atlasPaintPixelMark(ctx, name, shape, x, y, r, fill, edge, lineWidth) {
-      const g = atlasPixelGlyph(String(name || ''), shape);
-      const c = Math.max(2, Math.round(2.3 * r / 5));
-      const ox = Math.round(x - 2.5 * c), oy = Math.round(y - 2.5 * c);
-      const on = (rr, cc) => rr >= 0 && rr < 5 && cc >= 0 && cc < 5 && g[rr][cc];
+    // Paints a space's mark centred on (x, y), about 2r across: a solid dot, square or triangle by its tier (user, 19 Dec 2026:
+    // "lets change back icons to dots triangles and sqwares"). The pixel glyphs of 1 Dec 2026 (atlasPixelGlyph, kept above)
+    // are no longer drawn. `edge` strokes the outline (the ground round a filled mark, the ink of a hollow one). The name is
+    // kept in the signature so every caller stays as it was.
+    function atlasTierShapePath(ctx, shape, x, y, r) {
       ctx.beginPath();
-      for (let rr = 0; rr < 5; rr++) for (let cc = 0; cc < 5; cc++) if (g[rr][cc]) ctx.rect(ox + cc * c, oy + rr * c, c, c);
+      if (shape === 'square') { const h = r * 0.9; ctx.rect(x - h, y - h, 2 * h, 2 * h); return; }
+      if (shape === 'triangle') {
+        const t = r * 1.12;
+        ctx.moveTo(x, y - t);
+        ctx.lineTo(x + t * 0.866, y + t * 0.5 + r * 0.12);
+        ctx.lineTo(x - t * 0.866, y + t * 0.5 + r * 0.12);
+        ctx.closePath();
+        return;
+      }
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    }
+    function atlasPaintPixelMark(ctx, name, shape, x, y, r, fill, edge, lineWidth) {
+      atlasTierShapePath(ctx, shape, x, y, r);
       ctx.fillStyle = fill; ctx.fill();
       if (!edge) return;
-      ctx.beginPath();
-      for (let rr = 0; rr < 5; rr++) for (let cc = 0; cc < 5; cc++) {
-        if (!g[rr][cc]) continue;
-        const x0 = ox + cc * c, y0 = oy + rr * c, x1 = x0 + c, y1 = y0 + c;
-        if (!on(rr - 1, cc)) { ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); }
-        if (!on(rr + 1, cc)) { ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); }
-        if (!on(rr, cc - 1)) { ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); }
-        if (!on(rr, cc + 1)) { ctx.moveTo(x1, y0); ctx.lineTo(x1, y1); }
-      }
-      ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+      ctx.lineJoin = 'miter';
       ctx.strokeStyle = edge; ctx.lineWidth = lineWidth || 1; ctx.stroke();
     }
     window.atlasPaintPixelMark = atlasPaintPixelMark;
@@ -24298,27 +24302,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1160"></script>
-<script src="assets/note-aids.js?v=1160" defer></script>
-<script src="assets/place-list.js?v=1160" defer></script>
-<script src="assets/chat-share.js?v=1160" defer></script>
-<script src="assets/note-files.js?v=1160" defer></script>
-<script src="assets/funding-views.js?v=1160"></script>
-<script src="assets/years.js?v=1160"></script>
-<script src="assets/layers.js?v=1160"></script>
-<script src="assets/critique-gallery-data.js?v=1160"></script>
-<script src="assets/critique-captions.js?v=1160"></script>
-<script src="assets/critique-gallery.js?v=1160"></script>
-<script src="assets/hq-detail.js?v=1160"></script>
-<script src="assets/influence-lenses.js?v=1160"></script>
-<script src="assets/influence-mode.js?v=1160"></script>
-<script src="assets/bubbles.js?v=1160" defer></script>
-<script src="assets/phone-maps.js?v=1160"></script>
-<script src="assets/desktop-maps.js?v=1160"></script>
-<script src="assets/chat-resize.js?v=1160"></script>
-<script src="assets/frame-refusers.js?v=1160"></script>
-<script src="assets/link-pane.js?v=1160"></script>
-<script src="assets/tab-suggest.js?v=1160"></script>
-<script src="assets/permalinks.js?v=1160"></script>
+<script src="assets/typeset.js?v=1161"></script>
+<script src="assets/note-aids.js?v=1161" defer></script>
+<script src="assets/place-list.js?v=1161" defer></script>
+<script src="assets/chat-share.js?v=1161" defer></script>
+<script src="assets/note-files.js?v=1161" defer></script>
+<script src="assets/funding-views.js?v=1161"></script>
+<script src="assets/years.js?v=1161"></script>
+<script src="assets/layers.js?v=1161"></script>
+<script src="assets/critique-gallery-data.js?v=1161"></script>
+<script src="assets/critique-captions.js?v=1161"></script>
+<script src="assets/critique-gallery.js?v=1161"></script>
+<script src="assets/hq-detail.js?v=1161"></script>
+<script src="assets/influence-lenses.js?v=1161"></script>
+<script src="assets/influence-mode.js?v=1161"></script>
+<script src="assets/bubbles.js?v=1161" defer></script>
+<script src="assets/phone-maps.js?v=1161"></script>
+<script src="assets/desktop-maps.js?v=1161"></script>
+<script src="assets/chat-resize.js?v=1161"></script>
+<script src="assets/frame-refusers.js?v=1161"></script>
+<script src="assets/link-pane.js?v=1161"></script>
+<script src="assets/tab-suggest.js?v=1161"></script>
+<script src="assets/permalinks.js?v=1161"></script>
 </body>
 </html>

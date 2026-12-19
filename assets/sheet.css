@@ -2397,6 +2397,9 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   .record-question:not(#sh-x):not(#sh-y):is(:hover,:active){color:var(--sh-hover)!important}
   .record-question:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-green)!important;outline-offset:2px!important}
   .record-question:not(#sh-x):not(#sh-y)::before,.record-question:not(#sh-x):not(#sh-y)::after{content:none!important}
+  /* A paragraph break under the title, the same line of space as between two questions (user, 19 Dec 2026: "add
+     paragraph break after title"). */
+  :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row.is-questions .d-row-head:not(#sh-x):not(#sh-y){margin-bottom:var(--sh-s-lh)!important}
 }
 /* The Influence map is where the atlas opens (6 Dec 2026: "Switch influence map and museums", "So it lands on influence
    map"), and the same day it took on six more filters: the two sides of the money and four things a funder got.
