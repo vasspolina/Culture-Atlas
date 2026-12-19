@@ -213,6 +213,8 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
 
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) :is(.d-rows,.d-row,.prose-part){border:0!important;padding:0!important;margin:0!important;display:block!important;background:transparent!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-head{display:block!important;margin:var(--sh-s-lh) 0 var(--sh-gap)!important;padding:0!important;border:0!important}
+/* A row with no title (Size and money, user 19 Dec 2026) keeps the space a title's top margin gave it, so its points do not run on from the row above. */
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-untitled>.d-row-list{margin-top:var(--sh-s-lh)!important}
 
 #dossier-bottom-sheet #gmFull section.d-row.gm-same-as-tab>.d-row-head{display:none!important}
 
