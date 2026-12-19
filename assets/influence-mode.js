@@ -1445,7 +1445,8 @@ ${body}
       if (gr.amount_type === 'awarded') bits.push('amount awarded, not paid');
       if (gr.grantee_legal_name && t.space_name && gr.grantee_legal_name !== t.space_name && !gr.via) bits.push('grantee ' + gr.grantee_legal_name);
     }
-    if (t.via) bits.push('through ' + t.via + ', with no onward payment documented');
+    // No ", with no onward payment documented" after the body (user, 19 Dec 2026, slop check of the funder card).
+    if (t.via) bits.push('through ' + t.via);
     // No "Not known: ..." line and no checker's note: what a source leaves out (unknown) and what the page checked does not
     // say (checked_missing) stay in the data and are not printed (user, 7 Dec 2026: "this is slop get rid of these";
     // "remove the Not known lines too").
@@ -1462,8 +1463,9 @@ ${body}
     const usd = n => '$' + Math.round(n).toLocaleString('en-US');
     const places = new Set(gs.map(x => x.space)).size;
     const lines = [
-      `${plural(gs.length, 'grant')} to ${plural(places, 'museum')} in the foundation's own database, ${usd(sum)} awarded where the amount is shown; ${plural(gs.length - known.length, 'grant')} show no amount. The median grant is ${usd(mid)}.`,
-      'The database lists grants made since 2006. Older money is known only from annual reports and archives, so a museum with no line here may still have received money.'
+      // The grants with no amount are not counted out loud, and the line on older money that a museum "may still have"
+      // received is gone (user, 19 Dec 2026, slop check: an absence and a hedge).
+      `${plural(gs.length, 'grant')} to ${plural(places, 'museum')} in the foundation's own database, made since 2006${known.length ? `: ${usd(sum)} across the ${plural(known.length, 'grant')} with an amount${known.length > 1 ? `, a median of ${usd(mid)}` : ''}` : ''}.`
     ];
     if (f.ties.some(x => x.via)) lines.push('A dotted line on the map is money that went through another body before it reached the museum.');
     return row('What the records cover', '', lines.map(x => `<p class="no-indent">${esc(x)}</p>`).join(''));
@@ -1514,7 +1516,7 @@ ${body}
     el.dataset.influenceSpace = inst.id;   // whose ledger this is, so decorate() can drop it when another space opens
     // One section, its funders inside it, so the title never stands alone (user, 27 Nov 2026). A funder whose gifts here are
     // money alone is listed after, not under "What influence the sponsorship buys". That list was titled "Money only" until
-    // 19 Dec 2026 (user: the title is redundant, "do museums"): its lines say what the money was ("with no amount"). Alone
+    // 19 Dec 2026 (user: the title is redundant, "do museums"): its lines say what the money was. Alone
     // it has no title; after the influence section it is "Other funders".
     const fLine = ([f, ties]) => `<p class="no-indent influence-kind"><a href="#" class="influence-funder-link" data-influence-funder="${esc(f.key)}">${esc(f.name)}</a></p><ul class="d-row-list influence-list">${ties.map(t => lineFor(t, false, null)).join('')}</ul>`;
     const all = [...byF.entries()];
@@ -1751,7 +1753,7 @@ ${body}
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
     el.setAttribute('aria-label', 'At MoMA');
-    el.innerHTML = row('At MoMA', 'from the MoMA Influence Map', `<ul class="d-row-list influence-list">${lis}</ul><p class="no-indent influence-more"><a href="#" class="influence-space-link" data-influence-space="${esc(STUDY.space)}">MoMA</a> – <a href="${esc(STUDY.page)}">Open the study</a></p>`);
+    el.innerHTML = row('At MoMA', 'from the MoMA Influence Map', `<ul class="d-row-list influence-list">${lis}</ul><p class="no-indent influence-more"><a href="#" class="influence-space-link" data-influence-space="${esc(STUDY.space)}">MoMA</a>. <a href="${esc(STUDY.page)}">Open the study</a>.</p>`);
     return el;
   }
   // The funder's own record (assets/hq-detail.js) has a "Where the money comes from" of its own, from its profile; the
