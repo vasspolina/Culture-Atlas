@@ -176,8 +176,9 @@
     // Private money and Public money are Culture for one side only: a funder of the other side reaches nothing under them.
     if (!inSide(f, m)) return (c[m] = out);
     // Propaganda: the museums it funds that a state or regime has used for propaganda, now or in the past (propSpaces).
-    if (m === 'propaganda') {
-      const P = propSpaces(); if (!P) return out;
+    // Altered or removed: the museums it funds where a work was altered, taken off display or cancelled (changedSpaces).
+    if (m === 'propaganda' || m === 'changed') {
+      const P = m === 'changed' ? changedSpaces() : propSpaces(); if (!P) return out;
       mapSpaces(f, 'culture').forEach((x, id) => { if (P.has(id)) out.set(id, x); });
       return (c[m] = out);
     }
@@ -368,7 +369,18 @@
     PROP = new Map(insts.filter(i => i && i.propaganda && i.propaganda.length).map(i => [i.id, i]));
     return PROP;
   }
-  const COUNTED = { propaganda: 1 };
+  // Altered or removed (user, 19 Dec 2026: "i still do not see it on atlas", of the Altered or removed filter, which was on
+  // the museums' filter row only and so not on the map the atlas opens on): the map keeps only the funders of museums where
+  // a work was altered, taken off display or cancelled before opening (a record's `changed_works`, the same list as the
+  // Altered or removed filter over the museums, assets/layers.js), each labelled with how many such museums it funds.
+  let CHANGED = null;
+  function changedSpaces() {
+    if (CHANGED) return CHANGED;
+    const insts = g('ALL_INSTITUTIONS') || []; if (!insts.length) return null;
+    CHANGED = new Map(insts.filter(i => i && i.changed_works && i.changed_works.length).map(i => [i.id, i]));
+    return CHANGED;
+  }
+  const COUNTED = { propaganda: 1, changed: 1 };
   // The figure beside a funder's name is the number alone (user, 6 Dec 2026: "Do not say 1 museum, just say number"). It
   // read "1 museum" or "14 museums" until then, on every name on the map. What the number counts is said once, by the
   // sentence over the map (LINE) and by the chat's line for each filter.
@@ -395,6 +407,7 @@
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
     propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
+    changed: got('changed', 'Altered or removed', 'how many museums it funds where a work was altered, taken off display or cancelled'),
     // One Lobbying filter (user, 6 Dec 2026: "just add filter lobbying", naming Philip Morris's calls through New York arts
     // groups, Chevron's and Amazon's Kennedy Center gifts on their lobbying reports and Sony's briefing for LACMA, "and check
     // other sponsors on that too"). Earlier that day the US, EU, Political giving and Other lobbying filters had gone. A
@@ -437,7 +450,7 @@
   const FAINT = 0.12, DIM_DOT = 0.3, DIM = 0.35;
   let REACH = null;
   function reach() {
-    const key = MEASURE + ':' + (KIND || '') + ':' + DATA.funders.length + ':' + merged + ':' + studyMerged + ':' + !!PROP;
+    const key = MEASURE + ':' + (KIND || '') + ':' + DATA.funders.length + ':' + merged + ':' + studyMerged + ':' + !!PROP + ':' + !!CHANGED;
     if (REACH && REACH.key === key) return REACH;
     const by = new Map(); let max = 1;
     DATA.funders.forEach(f => kindOk(f) && mapSpaces(f).forEach((x, id) => { const n = (by.get(id) || 0) + 1; by.set(id, n); if (n > max) max = n; }));
@@ -514,7 +527,9 @@
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 10.5:1 or better.
     private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8',
     // Propaganda in a pale form of the Propaganda filter's pink (#ff5fa0, index.html), 6 Dec 2026.
-    propaganda: '#ffb3d1' };
+    propaganda: '#ffb3d1',
+    // Altered or removed in a pale form of its filter's magenta (#f04bff, index.html), 19 Dec 2026: black text on it 13.3:1.
+    changed: '#f7b8ff' };
   function measureButtons() {
     [['gmdChips', 'gmd-chip'], ['gmChips', 'gm-filter-chip']].forEach(([id, cls]) => {
       const host = document.getElementById(id); if (!host || host.querySelector('[data-influence-measure]')) return;
