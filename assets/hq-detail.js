@@ -322,9 +322,10 @@
     add(fact(e.kind === 'person' ? 'Role' : 'Note', e.w));
     if (pf && pf.site) add(fact('Website', link(pf.site)));
     else if (e.s && !(pf && pf.src && pf.src.length)) add(fact('Source', link(e.s)));
-    const info = row('hqInfoT', where(e) || 'Record', e.a || '', facts);
+    // A record with no place, address, note or website has no info row: it was a bare "Record" title with nothing under it.
+    const info = where(e) || e.a || facts.childElementCount ? row('hqInfoT', where(e) || 'Record', e.a || '', facts) : null;
     const head = h('div', { class: 'record-head head-sheet rule-b hq-sheet' }, title,
-      h('div', { class: 'head-grid' }, h('div', { class: 'head-side record-actions record-action-row' }, ask), h('div', { class: 'head-main' }, h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Info' }, info))));
+      h('div', { class: 'head-grid' }, h('div', { class: 'head-side record-actions record-action-row' }, ask), h('div', { class: 'head-main' }, info ? h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Info' }, info) : null)));
 
     const rows = h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Names and connections' });
     // A row is shown only when it has something in it: no 'no other name', 'no space', 'None' lines (user, 3 Nov 2026).
@@ -340,7 +341,16 @@
       if (pf) {
         const said = [pf.what, pf.arts].filter(Boolean);
         if (said.length) rows.append(row('hqWhatT', e.kind === 'person' || e.kindLabel === 'Individual donor' ? 'Who this is' : 'What it is', '', h('div', { class: 'hq-prose' }, said.map(t => h('p', { class: 'no-indent', text: t })))));
-        if (pf.money) rows.append(row('hqMoneyT', 'Where the money comes from', '', h('div', { class: 'hq-prose' }, h('p', { class: 'no-indent', text: pf.money }))));
+        // A sentence that says where the money comes from ("BP's money comes from producing ... oil and gas") needs no title
+        // saying it too (user, 19 Dec 2026: "these titles are redundand"); a line that does not ("Car sales: revenue of ...")
+        // keeps it. Both are marked hq-money, so the influence map's record can take them in (assets/influence-mode.js).
+        if (pf.money) {
+          const prose = h('div', { class: 'hq-prose' }, h('p', { class: 'no-indent', text: pf.money }));
+          const plain = /\b(?:money|fortune|endowment|income|wealth|budget)\b(?: [\w’']+){0,2} (?:comes|came)(?: \w+)? from\b|\b(?:makes|made|draws|drew|earns|earned) (?:its|his|her|their) money\b/i.test(pf.money);
+          const sec = plain ? h('section', { class: 'd-row d-row-plain' }, prose) : row('hqMoneyT', 'Where the money comes from', '', prose);
+          sec.classList.add('hq-money');
+          rows.append(sec);
+        }
         if (pf.facts && pf.facts.length) rows.append(row('hqFactsT', 'On record', '', listOf(pf.facts, f => h('li', { class: 'hq-fact' },
           h('span', { text: f.t }), f.d || f.s ? h('span', { class: 'hq-s' }, f.d ? f.d : '', f.d && f.s ? ' – ' : '', f.s ? link(f.s) : '') : null), LIST_SHOWN)));
         if (pf.src && pf.src.length) rows.append(row('hqSrcT', 'Sources', '', h('ul', { class: 'd-row-list hq-src' }, pf.src.map(u => h('li', null, link(u))))));
