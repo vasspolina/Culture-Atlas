@@ -3849,6 +3849,8 @@ body.gossip-mode-active #cityMapContainer{--wc-ground:#ffeff1;--wc-ink:#000;--wc
 :is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer.street-poster .custom-inst-pin[data-tier="U"] .inst-pin-dot{width:22px!important;height:19px!important;border-radius:0!important;clip-path:polygon(50% 0,100% 100%,0 100%)}
 
 #cityMapContainer .inst-pin-px{display:none}
+/* Full zoom (the building view): the name tag only, no mark under it (index.html, updateCityZoomClasses). */
+:is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer.map-full-zoom .custom-inst-pin .inst-pin-dot{visibility:hidden!important}
 :is(#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1#wc1,html) #cityMapContainer.street-poster .custom-inst-pin .inst-pin-dot:has(.inst-pin-px){width:20px!important;height:20px!important;border:0!important;border-radius:0!important;clip-path:none!important;background:transparent!important}
 #cityMapContainer.street-poster .inst-pin-px{display:block;width:100%;height:100%;fill:var(--wc-mark);filter:drop-shadow(1px 0 0 var(--wc-ground,#fff)) drop-shadow(-1px 0 0 var(--wc-ground,#fff)) drop-shadow(0 1px 0 var(--wc-ground,#fff)) drop-shadow(0 -1px 0 var(--wc-ground,#fff))}
 
