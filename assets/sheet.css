@@ -1683,6 +1683,9 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 .influence-part{border-top:1px solid var(--sh-rule)!important;margin-top:var(--sh-gap)!important;padding-top:var(--sh-gap)!important}
 .influence-part .influence-list{list-style:none!important;margin:0!important;padding:0!important}
 .influence-part .influence-entry{margin:0 0 calc(var(--sh-gap) * 2) 0!important}
+/* A record row with no title (assets/influence-mode.js row(), assets/hq-detail.js): its words say what they are, so it
+   takes no number in the 01, 02 ... count of the titled rows (19 Dec 2026). */
+.d-row.d-row-plain{counter-increment:none!important}
 
 .influence-part .influence-kind{margin:0 0 var(--sh-gap) 0!important}
 .influence-part .influence-entry>p:first-child::before{content:"\2013\00a0"!important}
@@ -2262,6 +2265,8 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root:root:root .influence-part .d-row-title:not(#ia1):not(#ia2):not(#ia3){color:var(--sh-ink-2)!important;font-style:normal!important}
   :root:root:root .influence-part .influence-kind:not(#ia1):not(#ia2):not(#ia3){margin:0!important}
   :root:root:root .influence-part .influence-list:not(#ia1):not(#ia2):not(#ia3){margin:4px 0 0!important}
+  /* Paragraphs inside one row (the lines that open a funder's record) are spaced as a row's head is from its text. */
+  :root:root:root .influence-part .d-row>p+p:not(#ia1):not(#ia2):not(#ia3){margin-top:12px!important}
   :root:root:root .influence-part .influence-list:not(#ia1):not(#ia2):not(#ia3)+.influence-kind{margin-top:20px!important}
   :root:root:root .influence-part .influence-entry:not(#ia1):not(#ia2):not(#ia3){margin:0!important}
   :root:root:root .influence-part .influence-entry:not(#ia1):not(#ia2):not(#ia3)+.influence-entry{margin-top:12px!important}

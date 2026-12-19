@@ -66,9 +66,13 @@
   // The ledger's title (user, 27 Nov 2026: "rename it nto What influence does museum sponsorship buy or similar"); it was
   // "What came with the money". On 28 Nov 2026 the row titles were made plain labels ("What the funder got", "Museums
   // that ended the tie" ...) and the user put eleven of them back the same day, shown the list: "actually keep these".
-  // They stay as they are here and in assets/hq-detail.js: this title, Money only, An image clean-up, Galas and perks,
-  // Honours and standing, When a museum said no, Where the money comes from, Giving to museums, What art it backs,
-  // Political giving. (Funds alongside was cut: user, 6 Dec 2026.)
+  // They stay as they are here and in assets/hq-detail.js: this title, An image clean-up, Galas and perks, Honours and
+  // standing, When a museum said no, What art it backs, Political giving. (Funds alongside was cut: user, 6 Dec 2026.)
+  // A funder's record lost three more on 19 Dec 2026 (user, on Interceramic: "these titles are redundand: Where the money
+  // comes from, Money only, and Giving to museums / Gives to 1 museum"; "sometimes the title is not neded"): its record
+  // opens with untitled lines (where the money comes from, how many museums it gives to, and its gifts when nothing came
+  // with any of them), and "Where the money comes from" is kept only over words that do not say it themselves. A museum's
+  // record still lists money-only funders under "Money only".
   const TITLE = 'What influence the sponsorship buys';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
   // The order a ledger lists kinds: what was bought first, money alone last.
@@ -1401,9 +1405,10 @@ ${body}
     // the title"): the sentence says what the money paid for or what carries the name.
     const kinds = '';
     const who = withFunder ? `<a href="#" class="influence-funder-link" data-influence-funder="${esc(withFunder.key)}">${esc(withFunder.name)}</a>` : '';
-    const where = withSpace ? `<a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a>${t.city ? `<span class="influence-meta">, ${esc(t.city)}</span>` : ''}` : '';
+    // A full stop ends the name and the city, so the sentence after them does not run on ("Mexico City Its logo is ...").
+    const where = withSpace ? `<a href="#" class="influence-space-link" data-influence-space="${esc(t.space)}">${esc(t.space_name)}</a>${t.city ? `<span class="influence-meta">, ${esc(t.city)}.</span>` : '.'}` : '';
     return `<li class="influence-entry">
-<p class="no-indent">${who || where ? `<span class="influence-who">${who || where}</span> ` : ''}${kinds ? `<span class="lead-in">${esc(kinds)}.</span> ` : ''}${esc(t.summary)}</p>${grantMeta(t)}
+<p class="no-indent">${who || where ? `<span class="influence-who">${who ? who + '.' : where}</span> ` : ''}${kinds ? `<span class="lead-in">${esc(kinds)}.</span> ` : ''}${esc(t.summary)}</p>${grantMeta(t)}
 </li>`;
   };
   // What a connection holds beyond its sentence (Ford audit, 6 Dec 2026: "When a user selects a connection, explain ... what
@@ -1452,7 +1457,11 @@ ${body}
     const fold = rest ? `<li class="d-row-fold"><details><summary><span class="fold-closed">${lines.length - LIST_KEEP} more</span><span class="fold-open">Fewer</span></summary><ul class="d-row-list influence-list">${rest}</ul></details></li>` : '';
     return `<ul class="d-row-list influence-list">${shown}${fold}</ul>`;
   };
-  const row = (title, sub, inner, titleHtml) => `<section class="d-row" role="group"><div class="d-row-head"><h3 class="d-row-title">${titleHtml || esc(title)}</h3>${sub ? `<p class="d-row-sub no-indent">${esc(sub)}</p>` : ''}</div>${inner}</section>`;
+  // A row with no title is drawn without a head: its words say what they are (19 Dec 2026). It takes no number in the
+  // record's 01, 02 ... count (assets/sheet.css, .d-row-plain).
+  const row = (title, sub, inner, titleHtml) => (title || titleHtml)
+    ? `<section class="d-row" role="group"><div class="d-row-head"><h3 class="d-row-title">${titleHtml || esc(title)}</h3>${sub ? `<p class="d-row-sub no-indent">${esc(sub)}</p>` : ''}</div>${inner}</section>`
+    : `<section class="d-row d-row-plain">${inner}</section>`;
 
   // What the MoMA Influence Map study says (user, 17 Nov 2026: "add moma money map to moma on our influence map ... just
   // add info ... skip visualisation"): its entries group by group, each with its role, money, note and first source, as the
@@ -1498,22 +1507,25 @@ ${body}
 
   // The sender's side, from data/influence_senders.json: what the money is made from, what else it pays for, and what the
   // sources say happened to the money after a space said no. Each fact carries its own source, read on its page.
-  const FACT_ROWS = [
-    ['harm', 'Where the money comes from', null],
-    ['scale', 'Size of its business', 'in one year']
-  ];
   // Lobbying and politics facts are no longer drawn in the record (user, 17 Nov 2026: "only keep relevant info to cultural
   // spaces"); they stay in the data.
   const factLine = x => `<li class="influence-entry"><p class="no-indent">${esc(x.text)}</p></li>`;
-  function senderRows(f) {
+  const MONEY_TITLE = 'Where the money comes from';
+  // Words that say where the money comes from themselves need no title over them (user, 19 Dec 2026). A line such as "Car
+  // sales: revenue of KRW 186.3 trillion ..." (a funder profile, assets/hq-detail.js) does not, and keeps it.
+  const saysMoney = t => /\b(?:money|fortune|endowment|income|wealth|budget)\b(?: [\w’']+){0,2} (?:comes|came)(?: \w+)? from\b|\b(?:makes|made|draws|drew|earns|earned) (?:its|his|her|their) money\b/i.test(t);
+  // What the money is made from, the harm the sources tie to that business, and the size of the business, as one block that
+  // opens the record. The size had a row of its own, "Size of its business / in one year", whose sentence already gives
+  // the year. The block is untitled; oneMoneyRow gives it its title if a profile line it takes in needs one.
+  function moneyRow(f) {
     const s = f.sender; if (!s) return '';
-    const facts = s.facts || [];
-    return FACT_ROWS.map(([k, title, sub]) => {
-      const list = facts.filter(x => x.kind === k);
-      const lead = k === 'harm' && s.made_from ? `<p class="no-indent">${esc(s.made_from)}</p>` : '';
-      if (!list.length && !lead) return '';
-      return row(title, sub || '', `${lead}${list.length ? `<ul class="d-row-list influence-list">${list.map(factLine).join('')}</ul>` : ''}`);
-    }).join('');
+    // The business, then its size, then the harm.
+    const facts = ['scale', 'harm'].flatMap(k => (s.facts || []).filter(x => x.kind === k));
+    const lead = s.made_from ? `<p class="no-indent">${esc(s.made_from)}</p>` : '';
+    if (!facts.length && !lead) return '';
+    // Sentences of one paragraph run, not a dashed list: they describe one business.
+    const inner = lead + facts.map(x => `<p class="no-indent">${esc(x.text)}</p>`).join('');
+    return (s.made_from && saysMoney(s.made_from) ? row('', '', inner) : row(MONEY_TITLE, '', inner)).replace('<section ', '<section data-influence-row="money" ');
   }
   // The section is drawn only when the records hold something on what came after a refusal: a tie dated after it, or what a
   // source says happened next (user, 17 Nov 2026: "do not publish sections that lack the info, only add section if there is
@@ -1538,11 +1550,14 @@ ${body}
   // What it gives culture, with the largest gift the atlas entries state. The lobbying and political
   // giving lines that stood beside it were taken out of the record (user, 17 Nov 2026: "delete these, only keep relevant
   // info to cultural spaces"); the figures stay in data/influence_senders.json for the map's measures.
-  function compareRow(f) {
+  // One untitled line (user, 19 Dec 2026: "Giving to museums / Gives to 1 museum" is redundant): the count where there is
+  // more than one museum, which the lines below do not add up for the reader. A funder of one museum gets no line: its one
+  // gift is printed below, and its largest gift is that gift.
+  function givingRow(f) {
     const c = fig(f).culture || {};
     const n = cultureSpaces(f);
-    const body = `Gives to ${n} ${n === 1 ? 'museum' : 'museums'}.${c.largest_gift ? ` The largest gift is ${c.largest_gift.text}.` : ''}`;
-    return row('Giving to museums', '', `<ul class="d-row-list influence-list"><li class="influence-entry"><p class="no-indent">${esc(body)}</p></li></ul>`);
+    if (n < 2) return '';
+    return row('', '', `<p class="no-indent">${esc(`Gives to ${n} museums.${c.largest_gift ? ` The largest gift is ${c.largest_gift.text}.` : ''}`)}</p>`);
   }
 
   // Lobbying done through a space or a show the funder paid for, each with its source (the Lobbying filter's links).
@@ -1603,13 +1618,25 @@ ${body}
     const g = artGroups(f);
     // Not drawn when no museum of the funder's says what it shows.
     if (!g || !g.size || (g.size === 1 && g.has('none'))) return '';
-    const line = (lead, list, meta) => `<li class="influence-entry"><p class="no-indent"><span class="lead-in">${esc(lead)}.</span> ${plural(list.length, 'museum')}: ${artNames(list)}</p>${meta ? `<p class="no-indent influence-meta">${esc(meta)}</p>` : ''}</li>`;
-    // Every art under its own name: books, music, design and the rest each get a line, as the periods do.
-    let lis = [...ART_KEYS, ...NOT_ART].filter(k => g.has(k)).map(k => line(artLabel(k), g.get(k), artSpan(k))).join('');
-    // A museum the atlas has not read for its art gets no line (user, 7 Dec 2026, on "Not stated. 1 museum: ACMI / the
-    // atlas does not yet say what these show": "looks like slop or undeveloped feature"). tools/art_periods_by_hand.py
-    // reads the ones the rules could not, so four spaces of 2,116 are left out here.
-    return row('What art it backs', '', `<ul class="d-row-list influence-list">${lis}</ul>`);
+    // Every art under its own name: books, music, design and the rest each get a line, as the periods do. A museum the
+    // atlas has not read for its art gets no line (user, 7 Dec 2026, on "Not stated. 1 museum: ACMI / the atlas does not
+    // yet say what these show": "looks like slop or undeveloped feature"). tools/art_periods_by_hand.py reads the ones the
+    // rules could not, so four spaces of 2,116 are left out here.
+    const keys = [...ART_KEYS, ...NOT_ART].filter(k => g.has(k));
+    if (!keys.length) return '';
+    // The years follow a period's name in brackets, except where the name says them ("The 1800s", 1800 to 1900). A line
+    // gives no count ("1 museum:"): the names and the "N more" under them say it (user, 19 Dec 2026, "delete repetition").
+    const span = k => { const s = k === 'c19' ? '' : artSpan(k); return s ? ` (${s})` : ''; };
+    const ids = new Set(keys.flatMap(k => g.get(k).map(x => x.id)));
+    // One museum is named once, with all it shows ("Museo Nacional de Arte: the 1800s and modern art"), not on a line of
+    // each period.
+    if (ids.size === 1) {
+      const what = keys.map(k => artLabel(k).toLowerCase() + span(k));
+      const list = what.length > 1 ? `${what.slice(0, -1).join(', ')} and ${what[what.length - 1]}` : what[0];
+      return row('What art it backs', '', `<p class="no-indent">${artNames([g.get(keys[0])[0]])}: ${esc(list)}.</p>`);
+    }
+    const line = k => `<li class="influence-entry"><p class="no-indent"><span class="lead-in">${esc(artLabel(k) + span(k))}.</span> ${artNames(g.get(k))}</p></li>`;
+    return row('What art it backs', '', `<ul class="d-row-list influence-list">${keys.map(line).join('')}</ul>`);
   }
   // A funder from the funding maps alone has no ledger, but its museums still say what they show.
   function artPart(f) {
@@ -1636,26 +1663,35 @@ ${body}
     };
     const came = ORDER.filter(k => k !== 'money').map(block).filter(Boolean);
     const money = block('money');
+    // The money-only gifts had the title "Money only" (user, 19 Dec 2026: redundant). With nothing else on the record they
+    // need none: they are the funder's gifts, listed under the lines that open it. After the influence section they are
+    // "Other gifts", the gifts that bought nothing the records state.
     return {
       came: came.length ? row(TITLE, '', came.map(({ k, ties }) => `<p class="no-indent influence-kind"><span class="lead-in">${esc(label(k))}.</span></p>${foldList(ties.map(x => lineFor(x, true, null)))}`).join('')) : '',
-      money: money ? row(label('money'), '', foldList(money.ties.map(x => lineFor(x, true, null)))) : ''
+      money: money ? row(came.length ? 'Other gifts' : '', '', foldList(money.ties.map(x => lineFor(x, true, null)))) : ''
     };
   }
+  // The record reads from the funder to its gifts: where its money comes from and how many museums it gives to, then what
+  // the gifts bought, then what art they back (user, 19 Dec 2026: "organise the text for each entry"). Untitled rows come
+  // first, as a titled row's head would otherwise seem to hold the untitled row after it.
   function funderPart(f) {
     const el = document.createElement('div');
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
     const c = cameRows(f);
-    el.setAttribute('aria-label', c.came ? TITLE : 'Giving to museums');
-    let html = c.came;
-    html += compareRow(f);
+    el.setAttribute('aria-label', c.came ? TITLE : 'Gifts to museums');
+    const money = moneyRow(f), moneyPlain = money.includes('d-row-plain');
+    let html = moneyPlain ? money : '';
+    html += givingRow(f);
+    if (!c.came) html += c.money;
+    if (!moneyPlain) html += money;
+    html += c.came;
+    if (c.came) html += c.money;
     html += artRow(f);
     // No lobbying or political giving totals and no lobbying around a museum (user, 6 Dec 2026: "fix this ... the records
     // keep each funder's lobbying and political giving totals"; "funders need to directly lobby through sponsoring art pieces
     // that do lobbying"): the record keeps only lobbying done through a space or a show it paid for (linkRows).
     html += linkRows(f);
-    html += senderRows(f);
-    html += c.money;
     html += coverRow(f);
     html += afterRows(f);
     const pushback = f.ties.filter(x => !x.kinds.length);
@@ -1698,16 +1734,68 @@ ${body}
   // The funder's own record (assets/hq-detail.js) has a "Where the money comes from" of its own, from its profile; the
   // ledger's row of that name says it from the sender facts. Two sections of one title (user, 20 Nov 2026: "content
   // repetition"): the record's words join the ledger's row, unless they say the same, and its own section goes.
+  // Since 19 Dec 2026 either row may be untitled (saysMoney), so the two are found by their marks, not by their titles.
   function oneMoneyRow(panel, part) {
-    const own = panel.querySelector('#hqMoneyT'), sec = own && own.closest('section');
+    const sec = panel.querySelector('section.hq-money');
+    if (!sec || part.contains(sec)) return;
+    let inner = part.querySelector('[data-influence-row="money"]');
     // Compared letter by letter, spaces aside: the typesetter may already have tied the record's last two words with a
-    // no-break space when the ledger's row, just built, still has a plain one, and the two titles then never matched.
-    const mine = own && [...part.querySelectorAll('.d-row-title')].find(t => norm(t.textContent) === norm(own.textContent));
-    if (!sec || !mine) return;
-    const inner = mine.closest('section'), have = norm(inner.textContent);
-    let at = inner.querySelector('.d-row-head');
-    sec.querySelectorAll('.hq-prose p').forEach(p => { if (!have.includes(norm(p.textContent))) { at.after(p); at = p; } });
+    // no-break space when the ledger's row, just built, still has a plain one.
+    const have = inner ? norm(inner.textContent) : '';
+    // A profile line whose words are nearly all in the row already says nothing new: Ford's "An endowment built on Ford
+    // Motor Company shares, sold from the 1956 public offering to 1974 ..." under the ledger's "endowed with Ford Motor
+    // Company shares, which it sold from the 1956 public offering to 1974".
+    const words = t => String(t).toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) || [];
+    const known = new Set(inner ? words(inner.textContent) : []);
+    const repeats = p => { const w = words(p.textContent); return !w.length || w.filter(x => known.has(x)).length / w.length >= 0.7; };
+    const add = [...sec.querySelectorAll('.hq-prose p')].filter(p => !have.includes(norm(p.textContent)) && !repeats(p));
     sec.remove();
+    if (!add.length) return;
+    const plain = !inner || inner.classList.contains('d-row-plain');
+    if (!inner) {
+      inner = document.createElement('section');
+      inner.className = 'd-row d-row-plain';
+      inner.dataset.influenceRow = 'money';
+      part.prepend(inner);
+    }
+    // The profile's words go after the ledger's first sentence, which names the business they add figures to.
+    let at = inner.querySelector(':scope > p') || inner.querySelector(':scope > .d-row-head');
+    add.forEach(p => { if (at) at.after(p); else inner.prepend(p); at = p; });
+    // A profile line that does not say where the money comes from ("Car sales: revenue of ...") needs the title, and the
+    // row then goes after the untitled ones.
+    if (plain && add.some(p => !saysMoney(p.textContent))) {
+      inner.classList.remove('d-row-plain');
+      inner.setAttribute('role', 'group');
+      inner.insertAdjacentHTML('afterbegin', `<div class="d-row-head"><h3 class="d-row-title">${esc(MONEY_TITLE)}</h3></div>`);
+      const next = [...part.children].find(s => s !== inner && !s.classList.contains('d-row-plain'));
+      if (next) part.insertBefore(inner, next); else part.append(inner);
+    }
+  }
+  // The record's "Funds" list (assets/hq-detail.js) names every museum whose funding line names the funder, with that line;
+  // the ledger above already gives most of them with a sentence of its own (user, 19 Dec 2026: "delete repetition"). A
+  // museum the ledger has a gift at leaves the list, which keeps the ones the ledger does not have, as "Also funds", and
+  // goes when none is left.
+  function oneFundsRow(panel, part, f) {
+    const own = panel.querySelector('#hqConnSpaces'), sec = own && own.closest('section');
+    if (!sec || !f || !f.ties) return;
+    const listed = new Set(f.ties.map(t => t.space));
+    const lis = [...sec.querySelectorAll('li[data-space]')];
+    const gone = lis.filter(li => listed.has(li.dataset.space));
+    if (!gone.length) return;
+    gone.forEach(li => li.remove());
+    const left = lis.length - gone.length;
+    if (!left) { sec.remove(); return; }
+    // A person's record titles the list "Named on" (assets/hq-detail.js).
+    own.textContent = norm(own.textContent) === 'funds' ? 'Also funds' : 'Also named on';
+    // "Show all N" counted the list before the cut: what is left is shown whole, as oneFactsRow does.
+    sec.querySelectorAll('li[data-space]').forEach(li => { li.hidden = false; });
+    const more = sec.querySelector('.hq-more'); if (more) more.remove();
+  }
+  // The profile's "What it is" (or "Who this is") came after every ledger row, below the protests. It opens the record
+  // instead, and the untitled lines on the money and the museums read under it (user, 19 Dec 2026: "organise the text").
+  function oneWhatRow(panel, part) {
+    const own = panel.querySelector('#hqWhatT'), sec = own && own.closest('section');
+    if (sec && !part.contains(sec)) part.prepend(sec);
   }
   // The record's "On record" list (assets/hq-detail.js) holds every dated fact of the sender; the ledger's rows print some of
   // them first. A fact the ledger already says leaves that list, and a list left empty takes its section with it (user,
@@ -1736,7 +1824,7 @@ ${body}
         // A record titled with its bare key ("bajaj") takes the ledger's name.
         const ttl = panel.querySelector('#hqPanelTitle');
         if (f && ttl && f.name && norm(ttl.textContent) === norm(f.key)) ttl.textContent = f.name;
-        if (f && !f.moneyOnly && head) { const part = funderPart(f); head.after(part); oneMoneyRow(panel, part); oneFactsRow(panel, part); }
+        if (f && !f.moneyOnly && head) { const part = funderPart(f); head.after(part); oneMoneyRow(panel, part); oneFactsRow(panel, part); oneFundsRow(panel, part, f); oneWhatRow(panel, part); }
         else if (f && f.study && head) { const part = studyFunderPart(f); if (part) head.after(part); }
         else if (f && f.moneyOnly && head) { const part = artPart(f); if (part) head.after(part); }
       }
