@@ -72,7 +72,7 @@
   // comes from, Money only, and Giving to museums / Gives to 1 museum"; "sometimes the title is not neded"): its record
   // opens with untitled lines (where the money comes from, how many museums it gives to, and its gifts when nothing came
   // with any of them), and "Where the money comes from" is kept only over words that do not say it themselves. A museum's
-  // record still lists money-only funders under "Money only".
+  // record lost "Money only" the same day (spacePart).
   const TITLE = 'What influence the sponsorship buys';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
   // The order a ledger lists kinds: what was bought first, money alone last.
@@ -1494,14 +1494,16 @@ ${body}
     el.setAttribute('role', 'region');
     el.dataset.influenceSpace = inst.id;   // whose ledger this is, so decorate() can drop it when another space opens
     // One section, its funders inside it, so the title never stands alone (user, 27 Nov 2026). A funder whose gifts here are
-    // money alone is listed after, under "Money only", not under "What came with the money".
+    // money alone is listed after, not under "What influence the sponsorship buys". That list was titled "Money only" until
+    // 19 Dec 2026 (user: the title is redundant, "do museums"): its lines say what the money was ("with no amount"). Alone
+    // it has no title; after the influence section it is "Other funders".
     const fLine = ([f, ties]) => `<p class="no-indent influence-kind"><a href="#" class="influence-funder-link" data-influence-funder="${esc(f.key)}">${esc(f.name)}</a></p><ul class="d-row-list influence-list">${ties.map(t => lineFor(t, false, null)).join('')}</ul>`;
     const all = [...byF.entries()];
     const came = all.filter(([, ties]) => ties.some(t => !(t.kinds.length === 1 && t.kinds[0] === 'money')));
     const money = all.filter(x => !came.includes(x));
-    el.setAttribute('aria-label', came.length ? TITLE : label('money'));
+    el.setAttribute('aria-label', came.length ? TITLE : 'Funders');
     el.innerHTML = (came.length ? row(TITLE, '', came.map(fLine).join('')) : '') +
-      (money.length ? row(label('money'), '', money.map(fLine).join('')) : '') + study;
+      (money.length ? row(came.length ? 'Other funders' : '', '', money.map(fLine).join('')) : '') + study;
     return el;
   }
 
