@@ -20,6 +20,15 @@ up again with more spellings (more legal forms cut off, "The" and "PJSC" dropped
 languages. Every match was read by hand; the ones that are the right company are in data/funder_logos_picks.json (name ->
 Wikidata item), which PICK takes in, so a run finds them again by their item and not by their name. The rest have no
 logo on Wikidata: Danone, ING, DBS, Wesfarmers and Gagosian among them.
+
+On 20 Dec 2026 (user: "find logos for the remaining companies on Commons") those were looked for on Commons itself.
+Its full-text search refused the requests as too busy, so the files came from two lookups that do not use it: the files
+on each company's Wikipedia article (English, German, French and the language of its country) whose name says "logo",
+and Commons file names that begin with the company's name. Every candidate was read by hand; 35 are the company's own
+mark and draw cleanly as one colour. They are in data/funder_logos_commons.json (name -> Commons file), which a run
+takes when Wikidata has no logo for the name. Left out: marks that are white letters on a block of colour (Mastercard,
+American Express, Dulux, Stadtwerke Düsseldorf), a parent's or a sister company's mark (LVMH for Moët Hennessy, Be Charge
+for Eni Plenitude, AXA Equitable for AXA), and files of another body with the same name.
 """
 import json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 
@@ -56,6 +65,9 @@ PICK = {
 PICKS_FILE = os.path.join(ROOT, 'data', 'funder_logos_picks.json')
 if os.path.exists(PICKS_FILE):
     PICK.update({n: q for n, q in json.load(open(PICKS_FILE, encoding='utf-8')).items() if n not in PICK})
+# Name -> Commons file, for names with no logo on Wikidata whose file was found on Commons and read by hand.
+COMMONS_FILE = os.path.join(ROOT, 'data', 'funder_logos_commons.json')
+COMMONS = json.load(open(COMMONS_FILE, encoding='utf-8')) if os.path.exists(COMMONS_FILE) else {}
 
 SUFFIX = re.compile(r'(,?\s+(AG|SA|S\.A\.|S\.A\.B\. de C\.V\.|Inc\.?|LLC|Ltd\.?|Limited|Corporation|Company|Co\.|plc|S\.p\.A\.|SE|'
                     r'AG & Co\. KGaA|AKTIENGESELLSCHAFT|Aktiengesellschaft|N\.V\.|Nyrt\.|a\.s\.|A/S|AD|K\.S\.C\.P\.|U\.A\.|eG|Zrt\.|Kft\.))+$')
@@ -175,6 +187,10 @@ def main():
     if '--pack' not in sys.argv:
         names = sorted({o['n'] for k, o in orgs.items() if wanted(o) and k not in have} - WRONG)
         matches = lookup_all(names)
+        for n in names:
+            if n in COMMONS and n not in matches:
+                matches[n] = {'description': 'Commons file found by name and read by hand, 20 Dec 2026', 'file': COMMONS[n],
+                              'item': None, 'label': n, 'links': 0}
         found = json.load(open(SOURCES, encoding='utf-8')) if add else {}
         for n in names:
             m = matches.get(n)

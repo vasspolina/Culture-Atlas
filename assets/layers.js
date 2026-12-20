@@ -370,7 +370,7 @@
       const img = new Image();
       img.onload = () => { LOGOS = { idx, img }; repaint(); };
       img.onerror = () => { logosLoading = false; };
-      img.src = 'assets/funder-logos.png?v=2';
+      img.src = 'assets/funder-logos.png?v=3';
     }).catch(() => { logosLoading = false; });
   }
   // The logo of a funder node: only a company's, by its office key (a funder's spelling key leads to its office).
