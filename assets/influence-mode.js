@@ -1681,13 +1681,30 @@ ${body}
     const line = k => `<li class="influence-entry"><p class="no-indent"><span class="lead-in">${esc(artLabel(k) + span(k))}.</span> ${artNames(g.get(k))}</p></li>`;
     return row('What art it backs', '', `<ul class="d-row-list influence-list">${keys.map(line).join('')}</ul>`);
   }
+  // Cancelled art (user, 21 Dec 2026: "add the cancelled art section to the funder page"): each museum the funder gives to
+  // where a show was cancelled or a work taken down or changed (a record's `changed_works`, the Cancelled art filter's
+  // list), with the work, what was done to it and the decision in one sentence. The steps, the documents and the sources
+  // are on the museum's own record, which the name opens; the funder's record prints no sources (7 Dec 2026).
+  const CW_OUT = { altered: 'Altered', removed: 'Taken off display', cancelled: 'Cancelled before opening' };
+  function cancelledRow(f) {
+    const C = changedSpaces(); if (!C) return '';
+    const lis = [...mapSpaces(f, 'culture').keys()].filter(id => C.has(id)).flatMap(id => {
+      const i = C.get(id);
+      return i.changed_works.map(c => {
+        const d = (c.steps || []).find(st => st.stage === 'decision');
+        const what = `${c.work}${c.artist ? `, ${c.artist}` : ''}${c.year ? ` (${c.year})` : ''}.`;
+        return `<li class="influence-entry"><p class="no-indent"><span class="influence-who"><a href="#" class="influence-space-link" data-influence-space="${esc(i.id)}">${esc(i.name)}</a>.</span> ${esc(what)}${CW_OUT[c.outcome] ? ` <span class="lead-in">${esc(CW_OUT[c.outcome])}.</span>` : ''}${d && d.text ? ` ${esc(d.text)}` : ''}</p></li>`;
+      });
+    });
+    return lis.length ? row('Cancelled art', '', foldList(lis)) : '';
+  }
   // A funder from the funding maps alone has no ledger, but its museums still say what they show.
   function artPart(f) {
-    const html = artRow(f); if (!html) return null;
+    const cw = cancelledRow(f), art = artRow(f), html = cw + art; if (!html) return null;
     const el = document.createElement('div');
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
-    el.setAttribute('aria-label', 'What art it backs');
+    el.setAttribute('aria-label', cw && art ? 'Cancelled art, and what art it backs' : cw ? 'Cancelled art' : 'What art it backs');
     el.innerHTML = html;
     return el;
   }
@@ -1730,6 +1747,7 @@ ${body}
     if (!moneyPlain) html += money;
     html += c.came;
     if (c.came) html += c.money;
+    html += cancelledRow(f);
     html += artRow(f);
     // No lobbying or political giving totals and no lobbying around a museum (user, 6 Dec 2026: "fix this ... the records
     // keep each funder's lobbying and political giving totals"; "funders need to directly lobby through sponsoring art pieces
