@@ -189,6 +189,10 @@
     return (c[m] = out);
   }
   const spacesOf = f => new Set(mapSpaces(f, 'culture').keys());
+  // The museums of a picked funder that stay on the map. Under Propaganda or Cancelled art only the museums that filter is
+  // about stay (user, 21 Dec 2026: "canceled art filter is not working": Arts Council England, picked under Cancelled art,
+  // kept every museum it funds on the map, not the three where a work was cancelled or changed).
+  const keptSpaces = f => (COUNTED[MEASURE] ? new Set(mapSpaces(f).keys()) : spacesOf(f));
   let pickedSpaces = null;
   // The lens the picked funder is read through (assets/influence-lenses.js, user, 6 Dec 2026: "then five dimensions"):
   // under Reach every museum of the funder's is in ink; under the other four only the museums that lens is about.
@@ -208,7 +212,7 @@
   window.atlasModeKeep = () => (on && (DATA || loading) ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || (i === g('selectedInstitution') && !funderInFront())))) : null);
   function pick(f) {
     LENS = 'reach'; lensIds = null;
-    picked = f; pickedSpaces = f ? spacesOf(f) : null;
+    picked = f; pickedSpaces = f ? keptSpaces(f) : null;
     if (f) understood();
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
     else if (window.scheduleRender) window.scheduleRender();
@@ -1302,7 +1306,7 @@
     LENS = k;
     lensIds = k === 'dependence' ? L.dependence.ids : k === 'power' ? L.power.ids : k === 'network' ? L.network.ids
       : k === 'selection' ? new Set([...L.art].filter(([a]) => a !== 'none').flatMap(([, l]) => l.map(x => x.id))) : null;
-    pickedSpaces = lensIds ? new Set([...spacesOf(f)].filter(id => lensIds.has(id))) : spacesOf(f);
+    pickedSpaces = lensIds ? new Set([...keptSpaces(f)].filter(id => lensIds.has(id))) : keptSpaces(f);
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter(); else if (window.scheduleRender) window.scheduleRender();
     if (k === 'reach') { sayFunderSpaces(f); return; }
     sayLens(f, L, k);
@@ -1368,7 +1372,7 @@ ${body}
   function frame(f) {
     if (!on || typeof window.flyTo !== 'function' || !window.getView || !window.getBaseRadius) return;
     const byId = new Map((g('ALL_INSTITUTIONS') || []).map(i => [i.id, i])), pts = f.hq ? [f.hq] : [];
-    spacesOf(f).forEach(id => { const i = byId.get(id); if (i && typeof i.lat === 'number') pts.push(i); });
+    keptSpaces(f).forEach(id => { const i = byId.get(id); if (i && typeof i.lat === 'number') pts.push(i); });
     if (!pts.length) return;
     const rad = Math.PI / 180, vec = p => { const a = p.lat * rad, b = p.lon * rad; return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)]; };
     const view = window.getView(), base = window.getBaseRadius(), c = vec(view);
