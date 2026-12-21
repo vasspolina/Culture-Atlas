@@ -377,7 +377,12 @@
     closeChooser(false);
     if (!keepFocusOrigin) openFrom = from;
     openFor = e;
-    if (!e.noOffice && !e.noLayer) hq().showLayer(e);   // Influence mode draws its own funders and asks for no office layer
+    // Influence mode draws its own funders and asks for no office layer. A funder opened there from its link (?funder=) or
+    // the search asked for none either, and got one: the office layer's box is Funding connections, so the whole filter came
+    // on with it and every flagged museum of the funder's sat on an orange tile (user, 21 Dec 2026: "why is there a yellow
+    // otline"). While the mode is on no office layer is turned on, whoever opens the record.
+    const influenceOn = typeof window.isInfluenceModeActive === 'function' && window.isInfluenceModeActive();
+    if (!e.noOffice && !e.noLayer && !influenceOn) hq().showLayer(e);
     hq().select(e);
     fill(e);
     p.hidden = false;
