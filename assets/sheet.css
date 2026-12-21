@@ -2422,12 +2422,14 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
      the colour of its dots on the map (the bright shade in both themes, so black text reads 8:1 or better); the first starts a row of its own. Pressed, a ring of ink
      round it and the other kinds step back (pressed, a kind keeps its fill: the phone's black pressed chip is not used); pressed again, all kinds. They took the place of the colour key, 8 Dec 2026. Seven ids, to win over
      the phone's chip rules and the dark theme's pressed chip. */
-  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik-dark)!important;border-color:var(--ik-dark)!important;color:#000!important;box-shadow:none!important}
-  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip:hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:1px solid var(--sh-ink)!important;outline-offset:1px!important}
-  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
+    /* Since 21 Dec 2026 (user: "make it white background with purple outline, means inverted on hover, do not do the black
+     hover") the kinds are paper chips with a violet ring and violet type; hovered or pressed, they invert to violet with
+     paper type. No ink outline. The same day the rest of the row took the same look (user: "do the same for the
+     other filter chips"): the measures and Clear all, which stays faint while nothing is on. */
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--sh-violet)!important;color:var(--sh-violet)!important;box-shadow:none!important;outline:0!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):is(:hover,[aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-violet)!important;border-color:var(--sh-violet)!important;color:var(--sh-paper)!important;outline:0!important}
   :root:root:root :is(#gmdChips,#gmChips).ik-picking>button.ik-chip:not([aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
-  /* Clear all, first in the row (it was the Culture filter): a plain chip in ink, faint while nothing is on. */
-  :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:transparent!important;border-color:var(--sh-ink)!important;color:var(--sh-ink)!important}
+  /* Clear all, first in the row (it was the Culture filter): faint while nothing is on. */
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear.ik-idle:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
   :is(#gmdChips,#gmChips)>.ik-break{flex-basis:100%;height:0;margin:0;padding:0}
   body:not(.influence-mode-active) :is(#gmdChips,#gmChips)>.ik-break{display:none}
