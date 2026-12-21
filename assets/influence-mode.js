@@ -851,9 +851,16 @@
         rings.push({ x: pt.x - 9, y: pt.y - 9, w: 18, h: 18 });
       });
       // A place clear of the other funders' dots too, where there is one; over them only where there is none.
-      const spot = spots.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), rings) && !hits(boxAt(sp), placed)) || spots.find(sp => !off(boxAt(sp)) && !hits(boxAt(sp), rings)) || spotFor(spots, boxAt), b = boxAt(spot);
+      // Where its museums crowd round its office, as the Weston family's dozen do round London, every place within 30px
+      // lay on a pin and the name was set over them (user, 21 Dec 2026: "fix", of "Weston family (Garfield Weston
+      // Foundation, Loblaw)" across its London pins). It now looks further out, in rows above and below, before it would
+      // lie on a pin, and a hairline joins it to its dot when it stands off.
+      const far = [];
+      for (let d = 45; d <= 135; d += 15) [d, -d].forEach(dy => far.push([gap, dy], [-gap - w, dy], [-w / 2, dy]));
+      const clearOf = (sp, dots) => !off(boxAt(sp)) && !hits(boxAt(sp), rings) && (!dots || !hits(boxAt(sp), placed));
+      const spot = spots.find(sp => clearOf(sp, true)) || spots.find(sp => clearOf(sp)) || far.find(sp => clearOf(sp, true)) || far.find(sp => clearOf(sp)) || spotFor(spots, boxAt), b = boxAt(spot);
       names.push(b);
-      pickedDone = { label, lx: x + spot[0], ly: y + spot[1], b };
+      pickedDone = { label, lx: x + spot[0], ly: y + spot[1], b, lead: Math.abs(spot[1]) > 30 };
     }
     // The picked funder's spaces are named on the map (user, 17 Nov 2026: "show names of the museums when i click on dots
     // in influence mode"). They are placed before the other funders' names, so those give way to them; a space whose
@@ -905,7 +912,14 @@
       spaceDots.forEach(b => placed.push(b));
     }
     if (pickedDone) {
-      const { label, lx, ly, b } = pickedDone;
+      const { label, lx, ly, b, lead } = pickedDone;
+      if (lead) {
+        const { x, y } = pickedMark, ex = Math.max(b.x, Math.min(x, b.x + b.w)), ey = y < b.y ? b.y : b.y + b.h, d = Math.hypot(ex - x, ey - y);
+        if (d > DOT + 4) {
+          ctx.beginPath(); ctx.moveTo(x + (ex - x) * (DOT + 2) / d, y + (ey - y) * (DOT + 2) / d); ctx.lineTo(ex, ey);
+          ctx.strokeStyle = ink; ctx.lineWidth = 0.75; ctx.stroke();
+        }
+      }
       ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(label, lx, ly);
       ctx.fillStyle = ink; ctx.fillText(label, lx, ly);
       HITS.push({ f: picked, x: pickedMark.x, y: pickedMark.y, s: pickedMark.s, label: b });
