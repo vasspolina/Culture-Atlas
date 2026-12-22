@@ -10,3 +10,6 @@ coverage/
 /prisma/*.db-journal
 __pycache__/
 *.pyc
+
+# The iOS app (app/): the copied site and installed packages
+/app/www/
