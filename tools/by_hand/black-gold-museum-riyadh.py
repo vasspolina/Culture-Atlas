@@ -15,11 +15,14 @@ about 10 m, the glazed ground floor set back under the north overhang, and each 
 16 to 20 m (the north-facing clerestories are the dark slots on the satellite image). Positions are in metres east and
 north of the record's pin, which sits in the middle of the courtyard, about 110 m south-east of the library.
 `along` runs north and `out` runs east (a frame at bearing 0 on the pin).
+
+The frame stays at the record's former pin (24.8752459, 46.7220524), which the offsets below are measured from; the pin
+itself now sits on the building.
 """
 
 
 def draw(h):
-    s = h.site(0)
+    s = h.site(0, 24.8752459, 46.7220524)
     part = h.part
 
     def P(e, n):

@@ -15,12 +15,15 @@ Published: the plan and the 12,000 m2 gross area (ArchEyes). Estimated from the 
 the colonnades and the walls under the domes about 3.8 m high, the studio domes 7 to 7.5 m at the crown, the three large
 domes 8.5 to 9 m, the lanterns about 2 m above the crown; the lecture block 7 m; the galleries 5 m.
 `along` runs east and `out` runs south from the pin; the helper below takes metres east and north of the pin.
+
+The frame stays at the record's former pin (23.089, -82.447), which the offsets below are measured from; the pin
+itself now sits on the building.
 """
 import math
 
 
 def draw(h):
-    s = h.site(90)
+    s = h.site(90, 23.089, -82.447)
     part = h.part
 
     def pt(e, n):
