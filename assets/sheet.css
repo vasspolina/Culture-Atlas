@@ -2477,3 +2477,29 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
    for the lens in use is filled in ink, as a pressed filter is. */
 :root[data-theme] .influence-chat .influence-lenses{margin:0 0 var(--sh-gap,12px) 0}
 :root[data-theme] .influence-chat .influence-lenses .curator-followup-pill[aria-pressed="true"]{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+
+/* DETAILS, NOTHING OPEN: the Details tab was a blank column until a museum was picked. It says what goes there and, on the
+   Influence map, where the museums are not drawn as pins, offers the map that has them. */
+@layer sheet{
+  #desktopDossierEmpty{display:none}
+  /* Empty, or holding only the closed funder and city page, which stays in the column hidden (assets/hq-detail.js). */
+  #desktopDossierRecordBody:not(:has(>:not([hidden])))~#desktopDossierEmpty{display:block}
+  #desktopDossierEmpty :is(p,button){margin:0!important;font-family:var(--sh-serif)!important;font-size:var(--sh-s)!important;line-height:var(--sh-s-lh)!important;color:var(--sh-ink)!important}
+  #desktopDossierEmpty button{display:none;margin-top:var(--sh-gap)!important;padding:0!important;min-height:24px;background:none!important;border:0!important;text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+  body.influence-mode-active #desktopDossierEmpty button{display:block}
+  #desktopDossierEmpty button:hover{color:var(--sh-hover)!important}
+  #desktopDossierEmpty button:focus-visible{outline:2px solid currentColor!important;outline-offset:3px!important}
+}
+/* The reports list, with no report under the filter on: the sentence wraps; the one-line cut is for a report's date and space. */
+@layer sheet{
+  :root.gmd #shReports .sh-report-meta.sh-reports-empty:not(#sh-x){white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+}
+/* PHONE FILTER CHIPS: 23px tall, under the 24px a touch target needs. The chip looks the same; its touch area takes the
+   row's height, 44px, and the row's foot is deeper so the area is not clipped. */
+@layer sheet{
+  @media (max-width:767px){
+    :root:is(.gm-map,.gm-chat):not(.gm-from-chat) body #gmChips:not(#sh-x):not(#sh-y):not(#sh-z){padding-bottom:13px!important}
+    #gmChips .gm-filter-chip:not(#sh-x):not(#sh-y){position:relative!important;overflow:visible!important}
+    #gmChips .gm-filter-chip:not(#sh-x):not(#sh-y)::after{content:""!important;display:block!important;position:absolute!important;inset:-8px -3px -13px!important;width:auto!important;height:auto!important;background:none!important;border:0!important}
+  }
+}

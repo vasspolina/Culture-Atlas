@@ -210,6 +210,10 @@
   // While a funder's record is in front of that space's in the Details tab (funderInFront, below), the space stays only if
   // it is one of the funder's: the map shows what the tab shows.
   window.atlasModeKeep = () => (on && (DATA || loading) ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || (i === g('selectedInstitution') && !funderInFront())))) : null);
+  // The same for the lists beside the map (assets/desktop-maps.js): the picked funder's museums, or null for no filter.
+  window.atlasModeListKeep = () => { const kept = on && pickedSpaces; return kept ? (i => !!(i && kept.has(i.id))) : null; };
+  // Names the picked funder, so a list is written again when one funder follows another.
+  window.atlasModeListKey = () => (on && picked ? picked.name : '');
   function pick(f) {
     LENS = 'reach'; lensIds = null;
     picked = f; pickedSpaces = f ? keptSpaces(f) : null;
@@ -1151,7 +1155,8 @@
       if (!landing) greet();
     } else {
       picked = null; pickedSpaces = null; LENS = 'reach'; lensIds = null; hover = null; hoverSpace = null; MEASURE = 'culture'; KIND = null; paintMeasureButtons();
-      say('<p class="no-indent">The map now shows the museums. Pick one to see who funds it.</p>');
+      // `quiet`: a city opened from the list (assets/desktop-maps.js) has its own page to say what the map shows.
+      if (!(opts && opts.quiet)) say('<p class="no-indent">The map now shows the museums. Pick one to see who funds it.</p>');
     }
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
     decorate();

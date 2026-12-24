@@ -799,6 +799,11 @@ return maplibregl$1;
         <!-- Scrollable Dossier Body -->
         <div id="desktopDossierBody" class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-4">
           <div id="desktopDossierRecordBody"></div>
+          <!-- Shown by assets/sheet.css (DETAILS, NOTHING OPEN) only while no record shows above. -->
+          <div id="desktopDossierEmpty">
+            <p>No museum is open. Pick one on the map and its record shows here.</p>
+            <button type="button" id="desktopDossierEmptyBtn" onclick="document.getElementById('topInfluenceBtn')?.click();">Show the museums on the map</button>
+          </div>
           <div id="desktopDossierInside" class="hidden pt-3 rule-t space-y-1_5"></div>
         </div>
       </section>
