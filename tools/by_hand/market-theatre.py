@@ -21,6 +21,9 @@ roofs (16 and 15 m), the octagon's walls (11 m) and roof (16 m) and its lantern 
 `along` runs east along the hall, toward Margaret Mcingana Street (the east fronts stand at along = 52 to 54); `out`
 runs south, across the hall toward Mary Fitzgerald Square; the hall lies between out = 81 and 124, the Indian Fruit
 Market north of it, out = 48 to 83.
+
+The frame stays at the record's former pin (-26.2008, 28.03166), which the offsets below are measured from; the pin
+itself now sits on the building.
 """
 
 OUTLINE = [(46.5, 49.3), (49.9, 54.5), (58.8, 48.5), (66.5, 53.4), (62.1, 76.8), (53.7, 82.5), (54.3, 121.2),
@@ -37,7 +40,7 @@ LOW = [(-10.0, 77.3), (-0.2, 77.3), (-0.2, 74.1), (19.2, 73.9), (15.6, 68.9), (2
 
 
 def draw(h):
-    s = h.site(83.6)
+    s = h.site(83.6, -26.2008, 28.03166)
     part = h.part
     p = []
     # The long market hall: two spans under curved roofs, and a lean-to on its west end.

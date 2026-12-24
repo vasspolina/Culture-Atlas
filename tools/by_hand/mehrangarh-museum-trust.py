@@ -14,6 +14,9 @@ walls 26 m, the inner west wall 22 m and the outer wall 12 m.
 
 The frame is square to the compass: `along` runs north and `out` runs east from the pin, which sits in the open
 ground just west of the great court, inside the walls. The palace lies 50 to 180 m north and 50 to 150 m east of it.
+
+The frame stays at the record's former pin (26.298, 73.01837), which the offsets below are measured from; the pin
+itself now sits on the building.
 """
 import math
 
@@ -51,7 +54,7 @@ def band(pts, width):
 
 
 def draw(h):
-    s = h.site(0)
+    s = h.site(0, 26.298, 73.01837)
     part = h.part
 
     def ring(pts):

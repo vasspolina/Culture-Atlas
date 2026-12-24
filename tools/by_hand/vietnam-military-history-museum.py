@@ -17,6 +17,9 @@ colonnade (about 4.5 m, estimated from the photographs) and the Victory Tower at
 thang" (height 45 m published; plinth about 14 m across and a star-shaped shaft tapering from about 7 m to 3 m,
 estimated from the drone views). The building's axis runs at a bearing of 13 degrees, square to the avenue; the camera
 looks along it, from the square at the colonnade.
+
+The frame stays at the record's former pin (21.011587, 105.754706), which the offsets below are measured from; the pin
+itself now sits on the building.
 """
 
 import math
@@ -69,7 +72,7 @@ TOP = [(1.3, -116.3), (11.2, -126.2), (19.4, -134.7), (25.3, -142.2), (29.3, -14
 
 def draw(h):
     # along = east, out = south, from the pin; a point (east, north) is (east, -north) here.
-    s = h.site(90)
+    s = h.site(90, 21.011587, 105.754706)
     part = h.part
 
     def en(pts):

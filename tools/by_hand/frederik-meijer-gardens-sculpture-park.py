@@ -19,6 +19,9 @@ outline, to a metre or two.
 
 `along` runs east from the pin, `out` runs south from it: the conservatory lies between along 81 and 120, out 49 to
 95; the fountain court is centred at along 153, out 98.5; the Welcome Center fills along 133 to 192, out 120 to 175.
+
+The frame stays at the record's former pin (42.98002, -85.58562), which the offsets below are measured from; the pin
+itself now sits on the building.
 """
 
 OUTLINE = [[
@@ -56,7 +59,7 @@ OUTLINE = [[
 
 
 def draw(h):
-    s = h.site(90)          # along = metres east of the pin, out = metres south of it
+    s = h.site(90, 42.98002, -85.58562)          # along = metres east of the pin, out = metres south of it
     part = h.part
 
     def box(e0, e1, n0, n1):
