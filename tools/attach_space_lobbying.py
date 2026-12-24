@@ -2,7 +2,8 @@
 """Attach each space's own lobbying (data/space_lobbying.json) to its record as `lobbying`.
 
 The record's Lobbying row reads it (index.html, proseLobbyingRow). Only lobbying filed by or for the space as the client
-is attached; a funder's lobbying is not. US entries carry the years, the reported total and the latest full year's figure,
+is attached; a funder's lobbying is not. Entries from other national registers (`other`: Germany, Ireland, the UK) carry the
+sentences the record prints. US entries carry the years, the reported total and the latest full year's figure,
 the outside firms (the space itself when it files in house), what the latest reports say it lobbied on, and the latest
 report as the source. EU entries carry the register's own words and the LobbyFacts datacard.
 
@@ -51,12 +52,15 @@ def main():
     for x in src['eu']:
         attached[x['space']] = {'register': 'eu', 'filed_as': x['filed_as'][0], 'registered': x['registered'],
             'declared': x['declared'], 'source': x['source']}
+    for x in src.get('other', []):   # other national registers: the sentences are kept as written in the data file
+        if x['space'] not in attached:
+            attached[x['space']] = {'register': 'other', 'register_name': x['register'], 'lines': x['lines'], 'source': x['source']}
     missing = [k for k in attached if k not in by_id]
     if missing: sys.exit(f'not in institutions.json: {missing}')
     for r in recs:
         r.pop('lobbying', None)
         if r.get('id') in attached: r['lobbying'] = attached[r['id']]
-    print(f"{len(attached)} records get a lobbying entry ({len(src['us'])} US, {len(src['eu'])} EU)")
+    print(f"{len(attached)} records get a lobbying entry ({len(src['us'])} US, {len(src['eu'])} EU, {len(src.get('other', []))} other registers)")
     if apply:
         with open(DATA, 'w', encoding='utf-8') as fh:
             json.dump(recs, fh, indent=2, ensure_ascii=True)
