@@ -312,12 +312,13 @@
   // Since 14 Dec 2026 the eight values are colours of the Displaay type foundry's typefaces page (user: "change these
   // colors to the other ones, too obvious choice", then "use colors from here https://displaay.net/typefaces"): violet,
   // red-orange, aqua and pink, in place of green, orange, amber and purple. The four differ in lightness as well as hue,
-  // so they stay apart for protan, deutan and tritan sight; black text on each pill fill (`dark`) measures 5.8:1 or better.
+  // so they stay apart for protan, deutan and tritan sight; black text on each `dark` measures 5.8:1 or better, and `on`,
+  // the pill's type on `light`, 4.5:1 or better.
   const KINDS = [
-    { key: 'gov', plural: 'public bodies', label: 'Public body', light: '#8250ff', dark: '#a26bff' },
-    { key: 'corp', plural: 'companies', label: 'Company', light: '#ff351a', dark: '#ff351a' },
-    { key: 'found', plural: 'foundations', label: 'Foundation', light: '#3b9291', dark: '#b8fbff' },
-    { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#a2124c', dark: '#ffa0ff' }
+    { key: 'gov', plural: 'public bodies', label: 'Public body', light: '#8250ff', on: '#fff', dark: '#a26bff' },
+    { key: 'corp', plural: 'companies', label: 'Company', light: '#ff351a', on: '#000', dark: '#ff351a' },
+    { key: 'found', plural: 'foundations', label: 'Foundation', light: '#3b9291', on: '#000', dark: '#b8fbff' },
+    { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#a2124c', on: '#fff', dark: '#ffa0ff' }
   ];
   const kindOf = f => f.kind === 'gov' || f.kind === 'corp' || f.kind === 'found' ? f.kind : 'family';
   const colourOf = f => { const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
@@ -568,7 +569,7 @@
       KINDS.forEach(k => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = cls + ' ik-chip'; b.dataset.influenceKind = k.key; b.textContent = k.label;
-        b.style.setProperty('--ik-light', k.light); b.style.setProperty('--ik-dark', k.dark);
+        b.style.setProperty('--ik-light', k.light); b.style.setProperty('--ik-dark', k.dark); b.style.setProperty('--ik-on', k.on);
         b.title = `Show only ${k.plural}`;
         b.addEventListener('click', () => { understood(); leaveFocus(); setKind(k.key); });
         host.appendChild(b);

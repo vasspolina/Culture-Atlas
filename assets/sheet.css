@@ -2418,6 +2418,16 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     text-shadow:0 0 2px var(--sh-paper),0 0 2px var(--sh-paper),2px 0 0 var(--sh-paper),-2px 0 0 var(--sh-paper),0 2px 0 var(--sh-paper),0 -2px 0 var(--sh-paper),
       1.5px 1.5px 0 var(--sh-paper),-1.5px 1.5px 0 var(--sh-paper),1.5px -1.5px 0 var(--sh-paper),-1.5px -1.5px 0 var(--sh-paper)!important}
   #influenceLine[hidden]:not(#sh-x):not(#sh-y){display:none!important}
+  /* A funder's or a city's record in the side panel: its close button is a 44px outlined square, its right edge on the end
+     of the record's rule and its top on the first line, with the cross centred in it (user, 24 Dec 2026: "it needs to be
+     bigger and alligned", "and in a sqware"). It was squashed to 44 by 22 with no edge, the cross 12px short of the rule. */
+  #hqPanel#hqPanel.is-details .hq-head:not(#sh-x):not(#sh-y)>div:first-child{padding-right:60px!important}
+  #hqPanel#hqPanel.is-details .hq-close:not(#sh-x):not(#sh-y):not(#sh-z){position:absolute!important;top:0!important;right:0!important;box-sizing:border-box!important;
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
+    border:1px solid var(--sh-ink)!important;border-radius:0!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important}
+  #hqPanel#hqPanel.is-details .hq-close:not(#sh-x):not(#sh-y):not(#sh-z) svg{display:block!important;width:40px!important;height:40px!important;margin:0!important;stroke-width:1.2!important}
+  #hqPanel#hqPanel.is-details .hq-close:hover:not(#sh-x):not(#sh-y):not(#sh-z){background:var(--sh-violet)!important;border-color:var(--sh-violet)!important;color:var(--sh-paper)!important}
+  #hqPanel#hqPanel.is-details .hq-close:focus-visible:not(#sh-x):not(#sh-y):not(#sh-z){outline:2px solid var(--sh-hover,var(--sh-ink))!important;outline-offset:2px!important}
   /* INFLUENCE MAP: THE KINDS are filter buttons (assets/influence-mode.js, measureButtons and setKind), each filled with
      the colour of its dots on the map (the bright shade in both themes, so black text reads 8:1 or better); the first starts a row of its own. Pressed, a ring of ink
      round it and the other kinds step back (pressed, a kind keeps its fill: the phone's black pressed chip is not used); pressed again, all kinds. They took the place of the colour key, 8 Dec 2026. Seven ids, to win over
@@ -2429,6 +2439,18 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--sh-violet)!important;color:var(--sh-violet)!important;box-shadow:none!important;outline:0!important}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):is(:hover,[aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-violet)!important;border-color:var(--sh-violet)!important;color:var(--sh-paper)!important;outline:0!important}
   :root:root:root :is(#gmdChips,#gmChips).ik-picking>button.ik-chip:not([aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
+  /* Colour coded again (user, 24 Dec 2026: "the filters on influense map are not color coded anymore, can you color code
+     it"): each filter is filled with its own colour, a kind with the very colour of its dots in the theme shown
+     (--ik-light, --ik-dark), a measure with its MEASURE_COLOURS (assets/influence-mode.js). Hovered, a filter inverts to
+     paper with a ring of its colour, not black; pressed, it keeps its fill and gains a ring. Clear all stays violet. */
+  :root :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-light);--ik-ring:var(--ik-light);--ik-type:var(--ik-on)}
+  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik:var(--layer-color);--ik-ring:color-mix(in srgb,var(--layer-color) 62%,#000);--ik-type:#000}
+  :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-dark);--ik-ring:var(--ik-dark);--ik-type:#000}
+  :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik-ring:var(--layer-color)}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important;box-shadow:none!important;outline:0!important}
+  @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik-ring)!important;color:var(--sh-ink)!important}}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure])[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important;outline:2px solid var(--ik-ring)!important;outline-offset:2px!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
   /* Clear all, first in the row (it was the Culture filter): faint while nothing is on. */
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear.ik-idle:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
   :is(#gmdChips,#gmChips)>.ik-break{flex-basis:100%;height:0;margin:0;padding:0}
