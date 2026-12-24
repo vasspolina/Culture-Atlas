@@ -1,5 +1,5 @@
 {
- "about": "Lobbying filed by or for cultural spaces in this atlas, as the client, from public registers. Built 17 Nov 2026 by matching all 1,727 spaces against the US Lobbying Disclosure Act database (lda.gov API, every filing since 1999) and the EU Transparency Register export of 16 Nov 2026. Each match was checked by hand; namesakes were removed (Triple Canopy the defence contractor, Recess the CBD drinks company, the Fresno Metropolitan Museum). US amounts are what each report states: an outside firm's income from the space, or the space's own expenses when it files itself (its own figure already includes the firms it paid, so the two are not added). A report under $5,000 states no amount and counts as $0. 2026 holds the quarters filed so far. EU entries in the public or NGO categories declare a total budget, not a lobbying cost. Not covered: state and city lobbying registers, the UK, Ireland, Scotland and Canada.",
+ "about": "Lobbying filed by or for cultural spaces in this atlas, as the client, from public registers. Built 17 Nov 2026 by matching all 1,727 spaces against the US Lobbying Disclosure Act database (lda.gov API, every filing since 1999) and the EU Transparency Register export of 16 Nov 2026. Each match was checked by hand; namesakes were removed (Triple Canopy the defence contractor, Recess the CBD drinks company, the Fresno Metropolitan Museum). US amounts are what each report states: an outside firm's income from the space, or the space's own expenses when it files itself (its own figure already includes the firms it paid, so the two are not added). A report under $5,000 states no amount and counts as $0. 2026 holds the quarters filed so far. EU entries in the public or NGO categories declare a total budget, not a lobbying cost. Not covered: state and city lobbying registers, the UK, Ireland, Scotland and Canada. Added 24 Dec 2026 under `other`: the German Bundestag's Lobbyregister, Ireland's Register of Lobbying and the UK Register of Consultant Lobbyists, each entry opened on that day, where the space itself is the registrant or the named client; each carries the sentences the record prints. A company that owns a museum and lobbies for its own trade (BMW AG, Adolf Würth GmbH) is left out. Canada's and Scotland's registers sit behind a security check and were not read.",
  "us": [
   {
    "space": "american-museum-of-natural-history-new-york",
@@ -1841,6 +1841,118 @@
    ],
    "declared": "The trust, not the museum, is registered: it lobbies on FP10, HERA, the Green Deal and the EU global and mental health strategies. Total budget EUR 1.8bn declared.",
    "source": "https://www.lobbyfacts.eu/datacard/wellcome-trust?rid=912723313554-37"
+  },
+  {
+   "space": "ars-electronica-center-linz",
+   "name": "Ars Electronica Center (through its operator, Ars Electronica Linz GmbH & Co KG)",
+   "register": "EU Transparency Register",
+   "filed_as": [
+    "Ars Electronica Linz GmbH & Co KG"
+   ],
+   "id": "902408815139-24",
+   "registered": "2014-12-04",
+   "category": "",
+   "staff_fte": 0.5,
+   "interests": [],
+   "declared": "Lobbies on Creative Europe 2021 to 2027, EU cultural heritage policy, Artificial Intelligence for Europe, the Green Deal and the digital strategy; declares a EUR 27.1M budget for 2025, EUR 8.8M of it from the City of Linz.",
+   "source": "https://www.lobbyfacts.eu/datacard/ars-electronica-linz-gmbh-co-kg?rid=902408815139-24"
+  }
+ ],
+ "other": [
+  {
+   "space": "deutsches-museum",
+   "register": "Lobbyregister of the German Bundestag",
+   "id": "R003818",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Deutsches Museum has been on the German Bundestag's lobby register since March 2022 and declared EUR 1 to 10,000 spent on it in 2025.",
+    "It talks with federal ministries, the Chancellery, the Federal President's office and members of the Bundestag about institutional and project funding."
+   ],
+   "source": "https://www.lobbyregister.bundestag.de/suche/R003818/86631"
+  },
+  {
+   "space": "national-gallery-of-ireland",
+   "register": "Register of Lobbying (Ireland)",
+   "id": "3259",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "National Gallery of Ireland has filed 34 returns on Ireland's Register of Lobbying for January 2023 to August 2026.",
+    "They seek funding for major exhibitions, capital investment in its Master Development Plan and matched government funding for its Schools Programme."
+   ],
+   "source": "https://www.lobbying.ie/organisation/3259/national-gallery-of-ireland"
+  },
+  {
+   "space": "abbey-theatre",
+   "register": "Register of Lobbying (Ireland)",
+   "id": "1554",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Abbey Theatre has filed 39 returns on Ireland's Register of Lobbying for September 2015 to August 2026, 15 of them nil.",
+    "The others concern public funds for the theatre and the business case for its redevelopment under Project Ireland 2040."
+   ],
+   "source": "https://www.lobbying.ie/organisation/1554/abbey-theatre"
+  },
+  {
+   "space": "project-arts-centre-dublin",
+   "register": "Register of Lobbying (Ireland)",
+   "id": "780",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Project Arts Centre has filed 34 returns on Ireland's Register of Lobbying for September 2015 to August 2026, 28 of them nil.",
+    "The others sought funding for its 50th anniversary, capital investment in its East Essex Street building and more funding for the independent arts sector."
+   ],
+   "source": "https://www.lobbying.ie/organisation/780/project-arts-centre"
+  },
+  {
+   "space": "pallas-projects-dublin",
+   "register": "Register of Lobbying (Ireland)",
+   "id": "1874",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Pallas Projects Ltd has filed 31 returns on Ireland's Register of Lobbying for January 2017 to August 2026, 18 of them nil.",
+    "The others lobby Dublin City Council and the arts department for zoning, council buildings and capital funding for artists' studios in Dublin 8."
+   ],
+   "source": "https://www.lobbying.ie/organisation/1874/pallas-projects-ltd"
+  },
+  {
+   "space": "va-london",
+   "register": "Register of Consultant Lobbyists (UK)",
+   "id": "a081o000019pluMAAQ",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Policy Connect Limited declared the Victoria and Albert Museum as a lobbying client in six quarters from January 2018 to June 2019 on the UK Register of Consultant Lobbyists, which records no subject and no money."
+   ],
+   "source": "https://orcl.my.site.com/CLR_Client_Profile?Id=a081o000019pluMAAQ"
+  },
+  {
+   "space": "royal-ballet-and-opera-london",
+   "register": "Register of Consultant Lobbyists (UK)",
+   "id": "a08P200001LnzU1IAJ",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Anacta Strategies UK Limited declared Royal Ballet & Opera House as a lobbying client for July to September 2026 on the UK Register of Consultant Lobbyists, which records no subject and no money."
+   ],
+   "source": "https://orcl.my.site.com/CLR_Client_Profile?Id=a08P200001LnzU1IAJ"
+  },
+  {
+   "space": "national-theatre-london",
+   "register": "Register of Consultant Lobbyists (UK)",
+   "id": "a084J000003RrRsQAK",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Brunswick Group Advisory Limited declared The National Theatre as a lobbying client for April to June 2020 on the UK Register of Consultant Lobbyists, which records no subject and no money."
+   ],
+   "source": "https://orcl.my.site.com/CLR_Client_Profile?Id=a084J000003RrRsQAK"
+  },
+  {
+   "space": "design-museum-london",
+   "register": "Register of Consultant Lobbyists (UK)",
+   "id": "a081o00001Tl74qAAB",
+   "retrieved": "2026-12-24",
+   "lines": [
+    "Two firms declared the Design Museum as a lobbying client on the UK Register of Consultant Lobbyists, which records no subject and no money: Policy Connect Limited in two quarters of 2017 and 2018, and Hanbury Strategy and Communications Limited in six quarters from October 2018 to March 2020."
+   ],
+   "source": "https://orcl.my.site.com/CLR_Client_Profile?Id=a081o00001Tl74qAAB"
   }
  ]
 }
