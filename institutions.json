@@ -23830,7 +23830,7 @@
       "level_basis": ""
     },
     "year_founded": 1984,
-    "address": "261 boulevard Raspail, 75014 Paris",
+    "address": "2 place du Palais-Royal, 75001 Paris",
     "field_sources": {
       "year_founded": {
         "urls": [
@@ -23841,10 +23841,11 @@
       },
       "address": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1284688"
+          "https://www.fondationcartier.com/en/practical-information",
+          "https://www.fondationcartier.com/en/plan-your-visit"
         ],
-        "basis": "Wikidata, street address (P6375); the record's own text gives the same street and number",
-        "retrieved": "2026-11-20"
+        "basis": "the foundation's practical information page; it opened there on 25 October 2025",
+        "retrieved": "2026-12-24"
       }
     },
     "flags": [
@@ -40128,8 +40129,8 @@
     "city": "London",
     "country": "UK",
     "location": "London, UK",
-    "lat": 51.5284,
-    "lon": -0.0637,
+    "lat": 51.5322769,
+    "lon": -0.0516415,
     "tier": "A",
     "size": "S",
     "funding": "Arts Council England and British Council, with non-commercial trusts.",
@@ -40142,7 +40143,7 @@
     "aliases": [
       "auto italia"
     ],
-    "address": "44 Old Bethnal Green Rd, London E2 8PB, United Kingdom",
+    "address": "44 Bonner Road, London E2 9JS, United Kingdom",
     "visit_url": "https://autoitaliasoutheast.org/visit/",
     "audit_dossier_url": "https://register-of-charities.charitycommission.gov.uk/charity-search?p_p_id=uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet&p_p_lifecycle=0&_uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet_keywords=Auto%20Italia%20South%20East",
     "statutory_filings_url": "https://register-of-charities.charitycommission.gov.uk/charity-search?p_p_id=uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet&p_p_lifecycle=0&_uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet_keywords=Auto%20Italia%20South%20East",
@@ -40220,6 +40221,23 @@
       "net_assets": 94784,
       "source_kind": "Companies House",
       "url": "https://files.opencharities.uk/ew/1151979/2025-03-31-accounts.pdf"
+    },
+    "field_sources": {
+      "address": {
+        "urls": [
+          "https://autoitaliasoutheast.org/",
+          "https://find-and-update.company-information.service.gov.uk/company/07490255"
+        ],
+        "basis": "the gallery's website; Companies House gives the same registered office",
+        "retrieved": "2026-12-24"
+      },
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/ui/search.html?q=44+Bonner+Road%2C+London+E2+9JS"
+        ],
+        "basis": "OpenStreetMap, address lookup: Bonner Road, Globe Town, Bethnal Green (street, not house number)",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -46620,7 +46638,7 @@
       "SAVVY Contemporary",
       "SAVVY Berlin"
     ],
-    "address": "Reinickendorfer Str. 110, 13347 Berlin, Germany",
+    "address": "Reinickendorfer Str. 17, 13347 Berlin, Germany",
     "highlight": "SAVVY Contemporary is an artistic organisation and discursive platform that runs the long-term project Colonial Neighbours.",
     "visit_url": "https://savvy-contemporary.com/en/visit/",
     "audit_dossier_url": "https://www.bundesanzeiger.de/pub/de/suchergebnis?1&fulltext=SAVVY%20Contemporary%3A%20The%20Laboratory%20of%20Form-Ideas",
@@ -46680,7 +46698,7 @@
     ],
     "details": {
       "overview": [
-        "Independent artistic organisation and discursive platform at Reinickendorfer Stra\u00dfe 17 in Berlin-Wedding, where it has been located since 2016. It calls itself \"the laboratory of form-ideas\" and has around 25 members (stated by the space).",
+        "Independent artistic organisation and discursive platform at Reinickendorfer Stra\u00dfe 17 in Berlin-Wedding, where it has been since 2020. It calls itself \"the laboratory of form-ideas\" and has around 25 members (stated by the space).",
         "Founded in 2009 in Berlin-Neuk\u00f6lln. Bonaventure Soh Bejeng Ndikung was artistic director until 2022, Renan Laru-an from 2023 to 2025. Lema Sikod and Lynhan Balatbat-Helbock are now executive directors (SAVVY website).",
         "Wikipedia calls Ndikung the first director of SAVVY Contemporary and says he was to take over the Haus der Kulturen der Welt (HKW) in Berlin on 1 January 2023. The board page of SAVVY friends e.V., the space's friends' association, names him as founder and chairperson of SAVVY Contemporary.",
         "The space situates itself \"at the threshold of the West and the non-West\", and works on exhibitions, research, sonic and visual cultures and embodied knowledges.",
@@ -46743,10 +46761,17 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/2838303231"
+          "https://nominatim.openstreetmap.org/ui/search.html?q=Reinickendorfer+Stra%C3%9Fe+17%2C+Berlin"
         ],
-        "basis": "OpenStreetMap, address lookup: 110, Reinickendorfer Stra\u00dfe, Maxg\u00e4rten, Antonkiez, Wedding, Mitte, Berlin, 13347, Deutschland",
-        "retrieved": "2026-11-03"
+        "basis": "OpenStreetMap, address lookup: 17, Reinickendorfer Stra\u00dfe, Gesundbrunnen, Berlin, 13347",
+        "retrieved": "2026-12-24"
+      },
+      "address": {
+        "urls": [
+          "https://savvy-contemporary.com/en/contact/"
+        ],
+        "basis": "the space's contact page",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -51262,8 +51287,8 @@
     "city": "Amsterdam",
     "country": "Netherlands",
     "location": "Amsterdam, Netherlands",
-    "lat": 52.360826,
-    "lon": 4.887797,
+    "lat": 52.3621554,
+    "lon": 4.8837824,
     "tier": "U",
     "size": "M",
     "funding": "Creative Europe Programme of the European Union, Creative Industries Fund NL, Amsterdam Fund for the Arts (AFK) and Paradiso support it.",
@@ -51276,7 +51301,7 @@
     "aliases": [
       "Sonic Acts Amsterdam"
     ],
-    "address": "Weteringschans 109, 1017 SB Amsterdam, Netherlands",
+    "address": "Weteringschans 6-8, 1017 SG Amsterdam, Netherlands",
     "highlight": "An interdisciplinary arts organisation based in Amsterdam that runs a biennial festival and the Sonic Acts Academy.",
     "visit_url": "https://sonicacts.com/portal/about",
     "audit_dossier_url": "https://openkvk.nl/zoeken?q=Sonic%20Acts",
@@ -51342,10 +51367,17 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/12574052814"
+          "https://nominatim.openstreetmap.org/ui/search.html?q=Weteringschans+6%2C+Amsterdam"
         ],
-        "basis": "OpenStreetMap, address lookup: Uberall, 109, Weteringschans, Centrum, Amsterdam, Noord-Holland, Nederland, 1017 SB, Nederland",
-        "retrieved": "2026-11-03"
+        "basis": "OpenStreetMap, address lookup: Paradiso, 6, Weteringschans, Amsterdam, 1017 SG",
+        "retrieved": "2026-12-24"
+      },
+      "address": {
+        "urls": [
+          "https://sonicacts.com/info"
+        ],
+        "basis": "Sonic Acts' contact and foundation address, in the Paradiso building; it names no public space of its own",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -56304,8 +56336,8 @@
     "city": "Zagreb",
     "country": "Croatia",
     "location": "Zagreb, Croatia",
-    "lat": 45.811095,
-    "lon": 15.975861,
+    "lat": 45.8119939,
+    "lon": 15.9761368,
     "tier": "U",
     "size": "S",
     "funding": "Its supporters page names Zaklada Kultura Nova, the Ministarstvo kulture i medija Republike Hrvatske and the Foundation for Arts Initiatives.",
@@ -56321,7 +56353,7 @@
       "Galerija Nova",
       "What How and for Whom"
     ],
-    "address": "Nikole Tesle 7, 10000 Zagreb, Croatia",
+    "address": "Bogovi\u0107eva 1, 10000 Zagreb, Croatia",
     "highlight": "WHW is a curatorial collective founded in 1999 in Zagreb. Galerija Nova is a nonprofit city gallery founded in 1975.",
     "visit_url": "https://www.whw.hr/o-nama/",
     "tier_note": "No source outside the museum is recorded.",
@@ -56332,6 +56364,7 @@
         "From 2003 to 2023 WHW ran Galerija Nova, a non-profit gallery in central Zagreb owned by the City of Zagreb (WHW).",
         "Galerija Nova was founded in 1975 by the artists Ljerka \u0160ibenik and Mladen Gali\u0107 as part of the Centre for Cultural Activities of the Socialist Youth of Zagreb; it moved from Teslina 1 to Mihanovi\u0107eva 28 in 1979 and to Teslina 7 in 1992 (WHW).",
         "In May 2023 WHW announced that the Teslina 7 premises had been returned to a private owner under a restitution decision and that the owner had asked the gallery to leave; later 2023 shows moved to HDLU, the Ribnjak Youth Centre and POGON (WHW).",
+        "Since then Galerija Nova has had no working space of its own. In November 2026 WHW wrote that its new gallery space in Dra\u0161kovi\u0107eva ulica was still not in use, and its programme ran in partner venues such as POGON Jedinstvo; the address on this record is WHW's office (WHW).",
         "In 2018 WHW launched WHW Akademija, a free, independent study programme for young artists (WHW).",
         "\u0106urlin, Ili\u0107 and Sabolovi\u0107 were artistic directors of Kunsthalle Wien from June 2019 to June 2024, and in August 2024 were named artistic directors of Skulptur Projekte M\u00fcnster 2027 (WHW).",
         "Its exhibitions at Galerija Nova included Vlatka Horvat's Tvoja zemlja ne postoji in 2016 and Mangelos: Manifesti, teze, projekti i bilje\u0161ke in 2019 (WHW)."
@@ -56423,10 +56456,17 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/1917299848"
+          "https://nominatim.openstreetmap.org/ui/search.html?q=Bogovi%C4%87eva+1%2C+Zagreb"
         ],
-        "basis": "OpenStreetMap, address lookup: Zagreba\u010dko kazali\u0161te mladih, 7, Ulica Nikole Tesle, Mjesni odbor Cvjetni trg, Gradska \u010detvrt Donji grad, Zagreb, Grad Zagreb, 10000, Hrvatska",
-        "retrieved": "2026-11-03"
+        "basis": "OpenStreetMap, address lookup: Zgrada Napretkove zadruge, 1, Bogovi\u0107eva ulica, Zagreb",
+        "retrieved": "2026-12-24"
+      },
+      "address": {
+        "urls": [
+          "https://www.whw.hr/o-nama/kontakt/"
+        ],
+        "basis": "WHW's contact page (office address); Galerija Nova has had no working venue since it left Teslina 7 in 2023",
+        "retrieved": "2026-12-24"
       }
     }
   },
