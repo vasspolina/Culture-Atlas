@@ -27,3 +27,7 @@ npm run open
 `npm run sync` copies the site again and updates the Xcode project; run it after every change to the site. In Xcode,
 pick a simulator or a device and press Run. For the App Store: set your team under Signing & Capabilities, raise the
 version and build number, then Product → Archive and upload from the Organizer.
+
+To check that it compiles without opening Xcode: `ios/App/build-sim.sh` builds for the iOS Simulator into
+`ios/App/build/` (ignored) and prints the path of `App.app`. It needs the iOS platform installed
+(`xcodebuild -downloadPlatform iOS`, about 8.4 GB).
