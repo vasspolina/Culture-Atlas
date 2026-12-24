@@ -342,7 +342,7 @@
       if (!map) return;
       const country = g('selectedCountryFilter'), city = g('selectedCityFilter'), sel = g('selectedInstitution');
       const filter = typeof window.atlasSpaceFilter === 'function' ? window.atlasSpaceFilter() : null;
-      const keep = typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep() : null;
+      const keep = typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep(true) : null;
       const grade = typeof window.atlasGradeFilter === 'function' ? window.atlasGradeFilter() : null;
       const scope = country + '|' + city;
       if (scope !== idxScope) { idxScope = scope; idxQuery = ''; idxFind.value = ''; }
@@ -350,7 +350,7 @@
       // and one in Massachusetts, and the list showed both under one name.
       const near = (name, place) => { const own = map.get(low(name)) || []; return typeof window.atlasCityInsts === 'function' ? window.atlasCityInsts(name, place).filter((i) => own.includes(i)) : own; };
       const picked = city && city !== 'all' && typeof window.atlasCityPlace === 'function' ? window.atlasCityPlace(city) : null;
-      const k = [country, city, picked ? picked.lat + ',' + picked.lon : '', sel && sel.name, filter, grade, typeof window.atlasLetterGrade === 'function' ? window.atlasLetterGrade() : '', keep ? 1 : 0, typeof window.atlasLayerKeep, idxQuery].join('|');
+      const k = [country, city, picked ? picked.lat + ',' + picked.lon : '', sel && sel.name, filter, grade, typeof window.atlasLetterGrade === 'function' ? window.atlasLetterGrade() : '', keep ? 1 : 0, typeof window.atlasLayerKeep, typeof window.atlasModeListKey === 'function' ? window.atlasModeListKey() : '', idxQuery].join('|');
       if (!force && k === idxKey) return;
       idxKey = k;
       const q = norm(idxQuery).trim();
@@ -377,6 +377,9 @@
         idxFind.placeholder = 'Find a city';
         if (inCountry && !q) frag.appendChild(back());
         rows.filter((x) => hit(x.c.name)).forEach((x) => frag.appendChild(idxRow(x.c.name, String(x.n), '', false, () => {
+          // The Influence map keeps museum pins off, so a city picked here opened on a street map with none. With no funder
+          // picked, a city in this list is a list of museums, so the map changes to the museums first.
+          if (document.body.classList.contains('influence-mode-active') && !(window.atlasModeListKey && window.atlasModeListKey()) && typeof window.toggleInfluenceMode === 'function') window.toggleInfluenceMode(false, { quiet: true });
           const open = g('filterByCity'); if (typeof open === 'function') open(x.c.name, true, true, x.c);
         })));
       }
@@ -414,7 +417,7 @@
     function renderReports() {
       const all = Array.isArray(window.atlasReports) ? window.atlasReports : [];
       rep.hidden = !all.length;
-      const keep = typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep() : null;
+      const keep = typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep(true) : null;
       const filter = typeof window.atlasSpaceFilter === 'function' ? window.atlasSpaceFilter() : null;
       const grade = typeof window.atlasGradeFilter === 'function' ? window.atlasGradeFilter() : null;
       const shown = keep ? all.filter((x) => x.inst && keep(x.inst)) : all;

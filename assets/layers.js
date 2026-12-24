@@ -283,12 +283,16 @@
   window.atlasLetterGrade = () => LETTER;
   window.atlasSetLetterGrade = function (n) { n = Number(n); n = (n >= 1 && n <= 5) ? n : null; if (n === LETTER) return;
     LETTER = n; refilter(); document.dispatchEvent(new CustomEvent('atlas:letter-grade', { detail: { grade: n } })); };
-  window.atlasLayerKeep = function () {
+  // `forList`: the column's cities and reports are read beside the map, not drawn on it. The Influence map hides every museum
+  // pin while no funder is picked, and the lists read that as a filter that kept nothing, so the atlas opened on an empty
+  // column. For a list the mode counts only once a funder is picked (atlasModeListKeep, assets/influence-mode.js).
+  window.atlasLayerKeep = function (forList) {
     const on = spaceLayersOn();
     let funded = null;
     if (FILTERS.size && keyIndex) { funded = new Set(); FILTERS.forEach(t => t.keys.forEach(k => (keyIndex.get(k) || []).forEach(id => funded.add(id)))); }
     // A mode over the whole page (Influence mode, assets/influence-mode.js) narrows the map as a filter does, under any filter on.
-    const mode = typeof window.atlasModeKeep === 'function' ? window.atlasModeKeep() : null;
+    const modeKeep = forList === true ? window.atlasModeListKeep : window.atlasModeKeep;
+    const mode = typeof modeKeep === 'function' ? modeKeep() : null;
     // The years (assets/years.js): only the spaces closed in the last twenty years, or the ones opened by the year shown.
     const years = typeof window.atlasYearsKeep === 'function' ? window.atlasYearsKeep() : null;
     if (!on.length && !funded && !GRADE && !LETTER && !mode && !years) return null;
