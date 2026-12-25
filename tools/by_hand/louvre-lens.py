@@ -3,22 +3,28 @@
 A chain of five single-storey boxes, 360 m from end to end, laid on the old pithead of colliery 9, each joined to the
 next only at a corner and turned a little from it: from west to east La Scène (the auditorium), the temporary
 exhibition gallery, the square glass entrance hall in the middle, the Galerie du Temps (120 m long, walls of polished
-aluminium) and the Pavillon de verre. Roofs are flat, the galleries' with rows of skylights. A dark-roofed service
-block stands at the hall's south-east corner, against the west end of the Galerie du Temps.
+aluminium) and the Pavillon de verre. A sixth, smaller block of services stands off the hall's south-east corner,
+against the west end of the Galerie du Temps: aluminium above, a glazed band below, as high as the rest.
+All walls stop at one height. The roofs behind them look flat from the ground but are very low pitches: a hip on
+La Scène and on the Pavillon de verre, a long gable on each gallery, six hipped bays side by side on the hall, with one
+round rooflight. No volume stands above the others and La Scène has no fly tower.
 
-Sources: OpenStreetMap (ways 194620910 to 194620916, traced from the French cadastre of 2012, each volume named), which
-the Esri World Imagery aerial photograph matches edge for edge, so the outlines are used as they are; the Mérimée
-record ACR0001812 (main building 360 m long, glazed façades 6 m high, all five volumes on one level above one
-basement); the museum's own page (the building never rises above six metres while following the gentle slope of the
-ground); Domus and Wallpaper (Galerie du Temps 120 m long). Wikimedia Commons could not be read (rate limited), so
-the heights rest on the published figures and the aerial photograph alone.
+Sources, plan: OpenStreetMap (ways 194620910 to 194620916, traced from the French cadastre of 2012, each volume named),
+which IGN's aerial photograph and laser survey match edge for edge, so the outlines are used as they are.
+Heights: SANAA's façade details (on Divisare) give the wall tops of the Galerie du Temps, the hall and the Pavillon de
+verre as 6.05 m above ground. IGN's LiDAR HD surface and terrain models (read at 0.5 m) give the roofs above the ground
+beside each volume: ridges at 6.5 m on La Scène, 6.3 on the temporary gallery, 6.6 on the hall (its rooflight 6.85),
+6.4 on the Galerie du Temps and 7.05 on the Pavillon de verre; the service block's flat roof lies at 5.85 behind its rim.
+Looks: photographs by Hufton + Crow, Julien Lanoo and others on Divisare, from the south-west garden (service block and
+hall) and from the park to the north-east (hall and galleries), and IGN's aerial photograph.
+Published lengths: 360 m in all (Mérimée ACR0001812), 120 m for the Galerie du Temps.
 
-Published: the 360 m length, the 120 m gallery and the 6 m maximum, given to all five volumes (the aerial photograph
-shows no fly tower over La Scène, only a flat dark roof). Estimated: the Pavillon de verre at 5.5 m and the service
-block at 4.5 m. The floors follow the slope of the site; the model stands every volume on level ground. Left out: the
-separate administration building 160 m south-west and the round restaurant in the park, neither part of the chain.
-No metre frame is used: every part is a mapped outline in [lon, lat]. The chain runs a little north of east (the
-Galerie du Temps at bearing 83); the pin lies inside the entrance hall.
+Estimated: the wall tops of La Scène, the temporary gallery and the service block are taken as the same 6.05 m, which the
+laser survey allows within about 0.2 m. The ground, and the roofs with it, stand about 2 m higher at La Scène than at the
+hall; the model stands every volume on level ground. Left out: the smoke hatches (about 0.3 m) and the grid of glazing
+and sunshades that covers the gallery roofs, which lies in the roof's own plane; the separate administration building
+160 m south-west and the round restaurant in the park, neither part of the chain.
+The frame for the roofs is in metres at the pin: `along` runs east, `out` runs south. The pin lies inside the hall.
 """
 
 HALL = [[2.803841, 50.431023], [2.803848, 50.43099], [2.803873, 50.430879], [2.803896, 50.430777], [2.803948, 50.430489],
@@ -41,17 +47,43 @@ SCENE = [[2.80277, 50.431235], [2.802778, 50.431362], [2.802182, 50.431384], [2.
          [2.802762, 50.43116], [2.80277, 50.431235]]
 
 
+WALL = 6.05     # the top of every wall above the ground beside it
+
+
 def draw(h):
     part = h.part
-    p = [
-        part(SCENE, 0, 6.0),
-        part(TEMPORARY, 0, 6.0),
-        part(HALL, 0, 6.0),
-        part(GALERIE_DU_TEMPS, 0, 6.0),
-        part(PAVILLON_DE_VERRE, 0, 5.5),
-        part(SERVICE, 0, 4.5),
-    ]
+    s = h.site(90)
+
+    def roof(nw, ne, se, sw, north=0.0, south=1.0, edge_n=2.0, edge_s=2.0, ends=2.0):
+        """A four-cornered roof ring inside a volume's four corners: from `north` to `south` of its depth, drawn in from
+        the walls by the metres given (the walls bow by up to 1.8 m, the ridges do not)."""
+        nw, ne, se, sw = (s.of(p) for p in (nw, ne, se, sw))
+
+        def on(a, b, t):
+            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+        depth = ((sw[0] - nw[0]) ** 2 + (sw[1] - nw[1]) ** 2) ** 0.5
+        length = ((ne[0] - nw[0]) ** 2 + (ne[1] - nw[1]) ** 2) ** 0.5
+        t0, t1, e = north + edge_n / depth, south - edge_s / depth, ends / length
+        w0, w1, e0, e1 = on(nw, sw, t0), on(nw, sw, t1), on(ne, se, t0), on(ne, se, t1)
+        return s.ring([on(w0, e0, e), on(w0, e0, 1 - e), on(w1, e1, 1 - e), on(w1, e1, e)])
+
     outline = [SCENE, TEMPORARY, HALL, GALERIE_DU_TEMPS, PAVILLON_DE_VERRE, SERVICE]
+    p = [part(ring, 0, WALL) for ring in outline]
+    p += [
+        part(roof(SCENE[3], SCENE[1], SCENE[5], SCENE[4], edge_n=1, edge_s=1, ends=1), WALL, 6.5, 0.45, 'hipped'),
+        part(roof(TEMPORARY[11], TEMPORARY[8], TEMPORARY[6], TEMPORARY[1]), WALL, 6.3, 0.25, 'gabled'),
+        part(roof(GALERIE_DU_TEMPS[11], GALERIE_DU_TEMPS[7], GALERIE_DU_TEMPS[4], GALERIE_DU_TEMPS[0]), WALL, 6.4, 0.35, 'gabled'),
+        part(roof(PAVILLON_DE_VERRE[3], PAVILLON_DE_VERRE[2], PAVILLON_DE_VERRE[1], PAVILLON_DE_VERRE[0], edge_n=1.5, edge_s=1.5, ends=1.5),
+             WALL, 7.05, 0.85, 'hipped'),
+    ]
+    # The hall's six bays, north to south, split where the laser survey shows the valleys.
+    valleys = [0.0, 0.19, 0.345, 0.5, 0.65, 0.81, 1.0]
+    for i in range(6):
+        p.append(part(roof(HALL[0], HALL[13], HALL[9], HALL[4], valleys[i], valleys[i + 1], 2.0 if i == 0 else 0, 2.0 if i == 5 else 0),
+                      WALL, 6.6, 0.4, 'hipped'))
+    # The round rooflight, 8.6 m across.
+    a, o = s.of([2.804383, 50.430751])
+    p.append(part(s.circle(a, o, 4.3, 24), WALL, 6.85))
     # Its mark on the map: the plan, five boxes touching at their corners, stepping down from west to east.
     mark = ['##.........',
             '#####......',
