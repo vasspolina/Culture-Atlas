@@ -209,7 +209,9 @@
   // cleared), the map shows the spaces again.
   // While a funder's record is in front of that space's in the Details tab (funderInFront, below), the space stays only if
   // it is one of the funder's: the map shows what the tab shows.
-  window.atlasModeKeep = () => (on && (DATA || loading) ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || (i === g('selectedInstitution') && !funderInFront())))) : null);
+  // On the street map no funder is drawn, so with none picked every museum shows there: zooming in from the funders ended on
+  // empty streets under "none of 39 museums shown".
+  window.atlasModeKeep = () => (on && (DATA || loading) && (picked || !g('isCityStreetViewActive')) ? (i => !!(i && ((pickedSpaces && pickedSpaces.has(i.id)) || (i === g('selectedInstitution') && !funderInFront())))) : null);
   // The same for the lists beside the map (assets/desktop-maps.js): the picked funder's museums, or null for no filter.
   window.atlasModeListKeep = () => { const kept = on && pickedSpaces; return kept ? (i => !!(i && kept.has(i.id))) : null; };
   // Names the picked funder, so a list is written again when one funder follows another.
@@ -217,6 +219,7 @@
   function pick(f) {
     LENS = 'reach'; lensIds = null;
     picked = f; pickedSpaces = f ? keptSpaces(f) : null;
+    document.body.classList.toggle('influence-picked', !!f);
     if (f) understood();
     if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
     else if (window.scheduleRender) window.scheduleRender();
@@ -1164,7 +1167,7 @@
       measureButtons();
       if (!landing) greet();
     } else {
-      picked = null; pickedSpaces = null; LENS = 'reach'; lensIds = null; hover = null; hoverSpace = null; MEASURE = 'culture'; KIND = null; paintMeasureButtons();
+      picked = null; pickedSpaces = null; document.body.classList.remove('influence-picked'); LENS = 'reach'; lensIds = null; hover = null; hoverSpace = null; MEASURE = 'culture'; KIND = null; paintMeasureButtons();
       // `quiet`: a city opened from the list (assets/desktop-maps.js) has its own page to say what the map shows.
       if (!(opts && opts.quiet)) say('<p class="no-indent">The map now shows the museums. Pick one to see who funds it.</p>');
     }
