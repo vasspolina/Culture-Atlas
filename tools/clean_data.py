@@ -326,10 +326,13 @@ def clean(records, report=None):
             if len(kept) != len(r['sources']):
                 bump('search_page_sources', len(r['sources']) - len(kept))
                 r['sources'] = kept
-    # a founding year shared by dozens of unrelated museums is a default, not a fact
-    years = collections.Counter(str(r['year_founded']) for r in records if r.get('year_founded'))
-    for r in records:
-        if r.get('year_founded') and years[str(r['year_founded'])] >= 25:
+    # a founding year shared by dozens of unrelated museums is a default, not a fact. The limit grows with the map (2 in
+    # 100 records, never under 25), and a year that cites its own source is neither counted nor removed.
+    unsourced = [r for r in records if r.get('year_founded') and not (r.get('field_sources') or {}).get('year_founded')]
+    years = collections.Counter(str(r['year_founded']) for r in unsourced)
+    limit = max(25, len(records) // 50)
+    for r in unsourced:
+        if years[str(r['year_founded'])] >= limit:
             del r['year_founded']
             bump('year_founded')
     for r in records:

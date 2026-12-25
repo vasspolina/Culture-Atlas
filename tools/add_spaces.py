@@ -7,7 +7,7 @@ A row is refused, and named, when the atlas already holds the space:
   - its id, or the id it would fold into (data/duplicates.json), is taken;
   - its name or an alias equals the name, an alias or a former id of a record within 30 km, accents and case set
     aside (a namesake further away is no duplicate, but the row loses an alias another record already answers to);
-  - a record's pin is within 150 m and the two names share a distinctive word.
+  - a record's pin is within 150 m and the two names share a distinctive word (the city's own name is not one).
 A row with no coordinates, no source or no name is refused too. Fields the pipeline does not keep on a record (the
 checker's working fields) are left behind. Then tools/clean_data.py and tools/embed_data.py run.
 With --reports <folder> the Details reports of the added records (<id>.txt, written to data/details_prompt.md) are
@@ -37,7 +37,8 @@ KEEP = ('name', 'location', 'tier', 'size', 'funding', 'watch', 'flags', 'why_fl
         'field_sources')
 STOP = {'the', 'of', 'and', 'for', 'de', 'del', 'della', 'di', 'du', 'des', 'la', 'le', 'el', 'museum', 'museo',
         'musee', 'museu', 'art', 'arts', 'gallery', 'galerie', 'centre', 'center', 'contemporary', 'modern',
-        'foundation', 'national', 'institute', 'house', 'state', 'fine', 'city', 'in', 'at'}
+        'foundation', 'national', 'institute', 'house', 'state', 'fine', 'city', 'in', 'at', 'macao', 'macau', 'arte', 'artes', 'fundacion',
+        'fondation', 'fondazione', 'banco', 'republica'}
 
 
 def fold(s):
@@ -95,8 +96,9 @@ for row in rows:
         for r in records:
             if abs(r['lat'] - row['lat']) < 0.01 and metres(r['lat'], r['lon'], row['lat'], row['lon']) < 150:
                 theirs = set().union(*(words(n) for n in [r['name']] + (r.get('aliases') or [])))
-                if mine & theirs:
-                    why = f"within 150 m of {r['id']} and shares {', '.join(sorted(mine & theirs)[:3])}"
+                mine_only = mine - words(row.get('city')) - words(r.get('city'))        # two neighbours may both carry the city's name
+                if mine_only & theirs:
+                    why = f"within 150 m of {r['id']} and shares {', '.join(sorted(mine_only & theirs)[:3])}"
                     break
     if why:
         refused.append(f"{row.get('id')}: {why}")
