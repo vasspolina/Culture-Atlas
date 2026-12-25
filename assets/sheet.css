@@ -475,7 +475,7 @@ body.gossip-mode-active #gmFeed .ts-story[data-type="gossip"] :is(.ts-headline,.
 #gmFeed .ts-row dd *{text-transform:none!important;display:inline!important}
 #gmFeed hr,#gmFeed .ts-rule{display:none!important}
 @media (min-width:768px){
-  :root.gmd body #gmFeed:not([hidden]){position:fixed!important;top:calc(var(--sh-head) + 1px)!important;bottom:calc(var(--sh-foot) + 1px)!important;left:0!important;right:auto!important;width:max(var(--sh-col),340px)!important;max-width:none!important;height:auto!important;max-height:none!important;overflow-y:auto!important;border-right:1px solid var(--sh-rule)!important;transform:none!important}
+  :root.gmd body #gmFeed:not([hidden]){position:fixed!important;top:calc(var(--sh-head) + 1px)!important;bottom:calc(var(--sh-foot) + 1px)!important;left:0!important;right:auto!important;width:var(--sh-feed-w,340px)!important;max-width:none!important;height:auto!important;max-height:none!important;overflow-y:auto!important;border-right:1px solid var(--sh-rule)!important;transform:none!important}
 }
 
 #gmToast,#gmLocateNote,.gm-toast{background:var(--sh-stone)!important;color:var(--sh-ink)!important;border:1px solid var(--sh-rule)!important;padding:0 var(--sh-pad)!important;line-height:var(--sh-head)!important}
@@ -617,7 +617,7 @@ main#main .study{border:0!important}
 }
 
 @media (min-width:768px){
-  :root.gmd body #gmFeed:not([hidden]) .ts-pin{position:fixed!important;top:calc(var(--sh-head) + 1px + var(--sh-pad) + (var(--sh-l-lh) - 44px) / 2)!important;left:calc(max(var(--sh-col),340px) - var(--sh-pad) - 36px)!important;right:auto!important;z-index:49!important;background:transparent!important}
+  :root.gmd body #gmFeed:not([hidden]) .ts-pin{position:fixed!important;top:calc(var(--sh-head) + 1px + var(--sh-pad) + (var(--sh-l-lh) - 44px) / 2)!important;left:calc(var(--sh-feed-w,340px) - var(--sh-pad) - 36px)!important;right:auto!important;z-index:49!important;background:transparent!important}
   :root.gmd body #gmFeed:not([hidden]) .ts-bar .gm-bell{margin-right:calc(28px + var(--sh-pad))!important}
 }
 
@@ -2536,4 +2536,39 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     :root.gm-map:has(#layersPanel:not([hidden])) #gmdMapCtl:not(#sh-x):not(#sh-y):not(#sh-z){display:none!important}
     :root.gm-map #gmLocateNote:not(#sh-x):not(#sh-y){right:var(--gm-gap)!important;bottom:calc(var(--safe-b,0px) + 76px + var(--gm-stack-h,104px))!important}
   }
+}
+/* THE REPORTS PANEL'S WIDTH AND CROSS (user, 25 Dec 2026: "I need to be able to adjust and drag any window", and the cross
+   "the same as the cross on the other section that we just designed with the yellow"). With the index column open the panel
+   is exactly as wide as the column, so the column's handle stands on its edge; it was at least 340px and ran past the handle
+   on a window under 1360px. Elsewhere its own handle (assets/chat-resize.js, REPORTS) sets --sh-feed-w. */
+@layer sheet{
+  #shFeedResizeHandle{display:none}
+  @media (min-width:768px){
+    :root.gmd.gm-feed-open #shFeedResizeHandle{display:block!important;position:fixed!important;left:min(calc(var(--sh-feed-w,340px) - 8px),calc(100vw - 16px))!important;top:calc(var(--sh-head) + 1px)!important;bottom:calc(var(--sh-foot) + 1px)!important;width:16px!important;z-index:50!important;cursor:col-resize!important;touch-action:none!important;background:transparent!important}
+    #shFeedResizeHandle::before{content:""!important;position:absolute!important;left:7.5px!important;top:0!important;bottom:0!important;width:1px!important;background:var(--sh-ink)!important;opacity:0!important;transition:opacity .15s ease!important}
+    #shFeedResizeHandle::after{content:""!important;position:absolute!important;left:6px!important;top:50%!important;width:4px!important;height:44px!important;margin-top:-22px!important;border-radius:2px!important;background:color-mix(in srgb,var(--sh-ink) 45%,var(--sh-paper))!important;box-shadow:0 0 0 3px var(--sh-paper)!important;transition:background-color .15s ease,width .15s ease,left .15s ease!important}
+    #shFeedResizeHandle:is(:hover,:focus-visible)::before{opacity:1!important}
+    #shFeedResizeHandle:is(:hover,:focus-visible)::after{left:5px!important;width:6px!important;border-radius:3px!important;background:var(--sh-ink)!important}
+    #shFeedResizeHandle:focus-visible{outline:none!important}
+    #shFeedResizeHandle:focus-visible::after{box-shadow:0 0 0 3px var(--sh-paper),0 0 0 5px var(--sh-outline)!important}
+    /* The funder record's cross (#hqPanel .hq-close, above): a 44px square edged in the top bar's colour, a 20px cross in a
+       1px line, its right edge on the end of the reports' name bands. The drawing here fills 18 of its 24 units, that one 12. */
+    :root.gmd body #gmFeed:not([hidden]) .ts-pin:not(#sh-x){left:calc(var(--sh-feed-w,340px) - var(--sh-pad) - 45px)!important}
+    :root.gmd body #gmFeed:not([hidden]) .ts-bar .gm-bell:not(#sh-x){margin-right:calc(44px + var(--sh-pad) / 2)!important}
+    :root.gmd #gmFeed .ts-pin .gm-feed-close:not(#sh-x):not(#sh-y){box-sizing:border-box!important;border:1px solid var(--sh-top)!important;border-radius:0!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important}
+    :root.gmd #gmFeed .ts-pin .gm-feed-close:not(#sh-x):not(#sh-y) svg{width:26.67px!important;height:26.67px!important;stroke-width:1px!important;stroke-linecap:round!important}
+    :root.gmd #gmFeed .ts-pin .gm-feed-close:not(#sh-x):not(#sh-y) svg line{vector-effect:non-scaling-stroke!important;stroke-width:1px!important}
+    :root.gmd #gmFeed .ts-pin .gm-feed-close:not(#sh-x):not(#sh-y):hover{background:var(--sh-violet)!important;border-color:var(--sh-violet)!important;color:var(--sh-paper)!important}
+    :root.gmd #gmFeed .ts-pin .gm-feed-close:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-hover,var(--sh-ink))!important;outline-offset:2px!important}
+  }
+  @media (min-width:1080px){
+    :root.gmd:not(.sh-col-closed):not(.chat-wide) body #gmFeed:not([hidden]):not(#sh-x){width:var(--sh-col)!important}
+    :root.gmd:not(.sh-col-closed):not(.chat-wide) body #gmFeed:not([hidden]) .ts-pin:not(#sh-x):not(#sh-y){left:calc(var(--sh-col) - var(--sh-pad) - 45px)!important}
+    :root.gmd.gm-feed-open:not(.sh-col-closed):not(.chat-wide) #shFeedResizeHandle{display:none!important}
+  }
+  /* A panel dragged past the chat covers the chat's handle, which stood on top of the reports. */
+  @media (min-width:768px){:root.gmd.gm-feed-open:not(#sh-mid):not(#sh-x) #chatResizeHandle{z-index:48!important}}
+  /* On a phone the round cross lay over the end of "Alert me". */
+  @media (max-width:767px){:root.gm-feed-open #gmFeed .ts-bar .gm-bell:not(#sh-x){margin-right:52px!important}}
+  @media (prefers-reduced-motion:reduce){#shFeedResizeHandle::before,#shFeedResizeHandle::after{transition:none!important}}
 }
