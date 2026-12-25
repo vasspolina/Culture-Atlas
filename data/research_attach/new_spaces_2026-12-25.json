@@ -1,0 +1,205 @@
+[
+ {
+  "id": "south-georgia-museum",
+  "name": "South Georgia Museum",
+  "location": "Grytviken, South Georgia and the South Sandwich Islands",
+  "city": "Grytviken",
+  "country": "South Georgia and the South Sandwich Islands",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "South Georgia Heritage Trust pays; individual donations gave GBP 2,175,791 of GBP 3,069,466 income to July 2025. Government of South Georgia and the South Sandwich Islands looks after the buildings.",
+  "watch": "The restricted Museum Fund spent GBP 145,513 of GBP 1,543,533 trust expenditure. In 2024-25 15,520 people visited, most by cruise ship.",
+  "sources": [
+   "https://opencharities.uk/sc/SC036819/files/2025-07-31-accounts.html",
+   "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC036819",
+   "https://sgmuseum.gs/the-museum/",
+   "https://gov.gs/south-georgia-museum/",
+   "https://sgmuseum.gs/the-museum/visit-the-museum/"
+  ],
+  "lat": -54.2800898,
+  "lon": -36.5076169,
+  "website": "https://sgmuseum.gs",
+  "visit_url": "https://sgmuseum.gs/the-museum/visit-the-museum/",
+  "address": "",
+  "year_founded": 1991,
+  "opening_hours": "",
+  "admission_fee": "Free",
+  "aliases": [
+   "Grytviken Museum"
+  ],
+  "operator": "South Georgia Heritage Trust, on behalf of the Government of South Georgia and the South Sandwich Islands",
+  "claim": "South Georgia and the South Sandwich Islands (United Kingdom); also claimed by Argentina",
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=South+Georgia+Museum+Grytviken"
+    ],
+    "basis": "OpenStreetMap, name lookup (way tagged tourism=museum, Grytviken)",
+    "retrieved": "2026-12-25"
+   },
+   "year_founded": {
+    "urls": [
+     "https://gov.gs/south-georgia-museum/"
+    ],
+    "basis": "established by Nigel Bonner in 1991 as a whaling museum (government page)",
+    "retrieved": "2026-12-25"
+   },
+   "admission_fee": {
+    "urls": [
+     "https://sgmuseum.gs/the-museum/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "South Georgia Heritage Trust",
+   "Government of South Georgia and the South Sandwich Islands",
+   "Friends of South Georgia Island",
+   "Darwin Plus Local"
+  ],
+  "verification": "Opened the OSCR register entry (income and expenditure to 31 July 2025), an HTML mirror of the 2025 accounts (income split, Museum Fund, visitors, shop), the museum's own pages and the government's museum page.",
+  "changed": true,
+  "check_sources": [
+   "https://opencharities.uk/sc/SC036819/files/2025-07-31-accounts.html",
+   "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC036819",
+   "https://gov.gs/south-georgia-museum/"
+  ]
+ },
+ {
+  "id": "antarctica-new-zealand-community-engagement-programme",
+  "name": "Antarctica New Zealand Community Engagement Programme",
+  "location": "Scott Base, Antarctica",
+  "city": "Scott Base",
+  "country": "Antarctica",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Antarctica New Zealand, a Crown entity, gives flights from Christchurch, loaned clothing, field training, bed and board at Scott Base and no money. New Zealand Government funds the agency.",
+  "watch": "Applications for 2026/27 onward are paused. Creative New Zealand co-funded the predecessor, Artists to Antarctica, until 2007 (City Art Reader).",
+  "sources": [
+   "https://www.antarcticanz.govt.nz/media/community-engagement",
+   "https://www.antarcticanz.govt.nz/about-us",
+   "https://antarcticanz.govt.nz/media/news/successful-budget-for-scott-base",
+   "https://www.rnz.co.nz/news/business/521300/antarctica-lower-cost-plan-to-develop-scott-base-released",
+   "https://www.cityart.co.nz/?p=2254"
+  ],
+  "lat": -77.849437,
+  "lon": 166.767281,
+  "website": "https://www.antarcticanz.govt.nz/media/community-engagement",
+  "visit_url": "",
+  "address": "",
+  "year_founded": 2014,
+  "opening_hours": "",
+  "admission_fee": "",
+  "aliases": [
+   "Artists to Antarctica",
+   "Artists and Writers Programme",
+   "Media Programme"
+  ],
+  "operator": "Antarctica New Zealand (New Zealand Antarctic Institute)",
+  "claim": "Ross Dependency (New Zealand)",
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://www.wikidata.org/wiki/Special:EntityData/Q1136714.json"
+    ],
+    "basis": "Wikidata P625 for Scott Base (Q1136714); Nominatim returned no hit for https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Scott+Base+Antarctica",
+    "retrieved": "2026-12-25"
+   },
+   "year_founded": {
+    "urls": [
+     "https://www.cityart.co.nz/?p=2254"
+    ],
+    "basis": "Community Engagement Programme launched in 2014 (City Art Reader, a secondary source; the agency's page gives no year). Predecessor Artists to Antarctica formed after a 1997 trip.",
+    "retrieved": "2026-12-25"
+   },
+   "claim": {
+    "urls": [
+     "https://en.wikipedia.org/wiki/Scott_Base"
+    ],
+    "basis": "Scott Base is in New Zealand's Ross Dependency territorial claim (Wikipedia)",
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "Antarctica New Zealand",
+   "New Zealand Government"
+  ],
+  "verification": "Opened the agency's programme page (support in kind, no money, pause), its about page (Crown entity, 1996 Act), its Budget 2021 news item, RNZ on the 2024 redevelopment reset and City Art Reader on the programme's history.",
+  "changed": true,
+  "check_sources": [
+   "https://www.antarcticanz.govt.nz/media/community-engagement",
+   "https://antarcticanz.govt.nz/media/news/successful-budget-for-scott-base",
+   "https://www.cityart.co.nz/?p=2254"
+  ]
+ },
+ {
+  "id": "museo-casa-moneta",
+  "name": "Museo Casa Moneta",
+  "location": "Laurie Island, Antarctica",
+  "city": "Base Orcadas, Laurie Island",
+  "country": "Antarctica",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Argentine Navy runs and keeps it through its Comando Naval Antártico, paid for by the Argentine state.",
+  "watch": "With Omond House and a cemetery it forms Antarctic Treaty Historic Site and Monument No. 42; Argentina named it a National Historic Place in 2007.",
+  "sources": [
+   "https://www.argentina.gob.ar/armada/museo-casa-moneta",
+   "https://cancilleria.gob.ar/es/iniciativas/dna/antartida-argentina/bases/orcadas",
+   "https://museomaritimo.com/en/orkneys-recovery",
+   "https://en.wikipedia.org/wiki/South_Orkney_Islands"
+  ],
+  "lat": -60.7403,
+  "lon": -44.7425,
+  "website": "https://www.argentina.gob.ar/armada/museo-casa-moneta",
+  "visit_url": "",
+  "address": "",
+  "year_founded": 1905,
+  "opening_hours": "",
+  "admission_fee": "",
+  "aliases": [
+   "Casa Moneta",
+   "Moneta House"
+  ],
+  "operator": "Argentine Navy (Comando Naval Antártico)",
+  "claim": "Argentine Antarctic Territory (Argentina); also claimed by the UK as British Antarctic Territory",
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://www.wikidata.org/wiki/Special:EntityData/Q1440159.json"
+    ],
+    "basis": "Wikidata P625 for Orcadas Station (Q1440159), the base the house stands on; Nominatim returned an unrelated hit in Scotland for https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Base+Orcadas",
+    "retrieved": "2026-12-25"
+   },
+   "year_founded": {
+    "urls": [
+     "https://www.argentina.gob.ar/armada/museo-casa-moneta"
+    ],
+    "basis": "house built in 1905; fitted out for a museum display in the 1990s (Argentine Navy page, which gives no opening date for the museum)",
+    "retrieved": "2026-12-25"
+   },
+   "claim": {
+    "urls": [
+     "https://en.wikipedia.org/wiki/South_Orkney_Islands"
+    ],
+    "basis": "Argentine claim dates from 1925; Britain claims the islands as part of the British Antarctic Territory (Wikipedia)",
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "Argentine Navy"
+  ],
+  "verification": "Opened the Argentine Navy's museum page (depends on the Navy through the Comando Naval Antártico) and the foreign ministry's base page (Navy operates the base since 1952; museum; Historic Site and Monument No. 42).",
+  "changed": true,
+  "check_sources": [
+   "https://www.argentina.gob.ar/armada/museo-casa-moneta",
+   "https://cancilleria.gob.ar/es/iniciativas/dna/antartida-argentina/bases/orcadas",
+   "https://www.gov.uk/world/organisations/british-antarctic-territory"
+  ]
+ }
+]

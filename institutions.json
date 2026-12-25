@@ -261203,7 +261203,7 @@
     "size": "S",
     "sources": [
       "https://en.wikipedia.org/wiki/Discovery_Hut",
-      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3",
+      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities",
       "https://www.rnz.co.nz/news/national/264769/heroic-era-huts,-artefacts-saved",
       "https://nzaht.org/conserve/explorer-bases/scotts-hut-hut-point/",
       "https://nzaht.org/sustain/ways-to-give/support-and-partners/"
@@ -261212,7 +261212,7 @@
     "lon": 166.641697,
     "website": "https://nzaht.org/conserve/explorer-bases/scotts-hut-hut-point/",
     "year_founded": 1902,
-    "funding": "Antarctic Heritage Trust (NZ charity CC24071) took NZ$3.43M in the year to June 2025, NZ$1.54M of it government grants; the Ministry for Culture and Heritage is its core funder.",
+    "funding": "Antarctic Heritage Trust (NZ charity CC24071) took NZ$3.96M in the year to June 2026, NZ$1.54M of it government grants; the Ministry for Culture and Heritage is its core funder.",
     "watch": "The hut stands 300m from the US McMurdo station.",
     "records_note": "The Trust files audited annual returns with New Zealand's Charities Register; its partners page shows funders as logos.",
     "operator": "Antarctic Heritage Trust (New Zealand)",
@@ -261233,7 +261233,7 @@
       "funding_verdict": "Scott's Discovery Hut: charity-run, with close to half its operator's income from the New Zealand government",
       "funding": [
         "Operator: the Antarctic Heritage Trust (New Zealand charity CC24071, Christchurch), which runs the Ross Sea Heritage Restoration Project for the five explorer bases of Scott, Shackleton, Borchgrevink and Hillary; the Princess Royal launched the project in 2002 (Antarctic Heritage Trust).",
-        "In the year to 30 June 2025 the Trust's gross income was NZ$3,433,987: government service grants and contracts NZ$1,536,000, donations NZ$928,581, New Zealand dividends NZ$304,973, membership NZ$39,300 and commercial revenue NZ$36,254. It spent NZ$3,335,082, held investments of NZ$10.3 million and employed 14 full-time staff (Charities Register annual return).",
+        "In the year to 30 June 2026 the Trust's gross income was NZ$3,958,746: government service grants and contracts NZ$1,536,000, donations NZ$799,239, New Zealand dividends NZ$276,842, membership NZ$46,131 and commercial revenue NZ$2,324. It spent NZ$3,971,973, held investments of NZ$9.2 million and employed 16 full-time staff (Charities Register annual return).",
         "The year before, income was NZ$5,027,836, NZ$2,880,138 of it donations (Charities Register).",
         "At the September 2026 launch of its new conservation plans the Trust named the Ministry of Foreign Affairs and Trade and Antarctica New Zealand as its government partners and the Ministry for Culture and Heritage as its core funder; chair Sir Jerry Mateparae said a tough economy made it harder to raise money (Antarctic Heritage Trust).",
         "Key supporters linked on its partners page: Christchurch Airport, the New Zealand Defence Force, The Shackleton Whisky, Staples VR and the Tait Foundation (Antarctic Heritage Trust).",
@@ -261261,7 +261261,7 @@
           "url": "https://nzaht.org/launching-conservation-management-plans/"
         },
         {
-          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3"
+          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities"
         },
         {
           "url": "https://www.rnz.co.nz/news/national/264769/heroic-era-huts,-artefacts-saved"
@@ -261285,7 +261285,7 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Scott%27s_Hut",
       "https://nzherald.co.nz/nz/british-cough-up-for-antarctic-huts/XJX7KF3PUEWYN57UU42DLWIACE",
-      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3",
+      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities",
       "https://nzaht.org/conserve/explorer-bases/scotts-hut-cape-evans/",
       "https://nzaht.org/sustain/ways-to-give/support-and-partners/"
     ],
@@ -261293,7 +261293,7 @@
     "lon": 166.417646,
     "website": "https://nzaht.org/conserve/explorer-bases/scotts-hut-cape-evans/",
     "year_founded": 1911,
-    "funding": "Conserved by New Zealand's Antarctic Heritage Trust (NZ$3.43M income in 2024-25, NZ$1.54M from government). In 2007 the British Government gave \u00a3250,000 towards the restoration of Scott's huts.",
+    "funding": "Conserved by New Zealand's Antarctic Heritage Trust (NZ$3.96M income in 2025-26, NZ$1.54M from government). In 2007 the British Government gave \u00a3250,000 towards the restoration of Scott's huts.",
     "watch": "Heritage Expeditions, the Trust's expedition partner, sails to the Ross Sea huts and donates part of the fare of supporters who book with it.",
     "records_note": "The Trust files audited annual returns with New Zealand's Charities Register and sells the hut's conservation plan on request.",
     "operator": "Antarctic Heritage Trust (New Zealand)",
@@ -261313,7 +261313,7 @@
       ],
       "funding_verdict": "Scott's Hut, Cape Evans: charity-run, close to half from the New Zealand government, with a British government grant toward its restoration",
       "funding": [
-        "Operator: the Antarctic Heritage Trust (New Zealand charity CC24071). Its income in the year to 30 June 2025 was NZ$3,433,987, NZ$1,536,000 of it government grants and contracts (Charities Register annual return).",
+        "Operator: the Antarctic Heritage Trust (New Zealand charity CC24071). Its income in the year to 30 June 2026 was NZ$3,958,746, NZ$1,536,000 of it government grants and contracts (Charities Register annual return).",
         "The Trust names the Ministry of Foreign Affairs and Trade and Antarctica New Zealand as its government partners and the Ministry for Culture and Heritage as its core funder (Antarctic Heritage Trust, September 2026).",
         "In February 2007 the British Government pledged \u00a3250,000 ($703,000) toward the restoration of Scott's and Shackleton's huts, passed through the Trust's British sister trust. The Trust's chair, former Cabinet minister Paul East, said it would let work start on Scott's hut, for which the Trust needed about $9 million, and thanked Prime Minister Helen Clark, who had pressed the case with her British counterpart (NZPA in the New Zealand Herald).",
         "The Getty Foundation made significant funding available for the Ross Sea Heritage Restoration Project around its 2002 launch (Antarctic Heritage Trust).",
@@ -261347,7 +261347,7 @@
           "url": "https://nzaht.org/sustain/ways-to-give/support-and-partners/"
         },
         {
-          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3"
+          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities"
         },
         {
           "url": "https://www.nzherald.co.nz/nz/british-cough-up-for-antarctic-huts/XJX7KF3PUEWYN57UU42DLWIACE/"
@@ -261380,7 +261380,7 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Shackleton%27s_Hut",
       "https://nzherald.co.nz/nz/british-cough-up-for-antarctic-huts/XJX7KF3PUEWYN57UU42DLWIACE",
-      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3",
+      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities",
       "https://nzaht.org/conserve/explorer-bases/shackletons-hut/",
       "https://nzaht.org/sustain/ways-to-give/support-and-partners/"
     ],
@@ -261388,7 +261388,7 @@
     "lon": 166.168286,
     "website": "https://nzaht.org/conserve/explorer-bases/shackletons-hut/",
     "year_founded": 1908,
-    "funding": "Antarctic Heritage Trust (NZ charity CC24071) took NZ$3.43M in the year to June 2025, NZ$1.54M of it government grants; the Ministry for Culture and Heritage is its core funder.",
+    "funding": "Antarctic Heritage Trust (NZ charity CC24071) took NZ$3.96M in the year to June 2026, NZ$1.54M of it government grants; the Ministry for Culture and Heritage is its core funder.",
     "watch": "The Shackleton whisky brand is a listed key supporter of the Trust, which conserved the hut and its 6,000 artefacts.",
     "records_note": "The Trust files audited annual returns with New Zealand's Charities Register and sells the hut's conservation plan on request.",
     "operator": "Antarctic Heritage Trust (New Zealand)",
@@ -261409,7 +261409,7 @@
       ],
       "funding_verdict": "Shackleton's Hut: charity-run, close to half from the New Zealand government, with whisky sales and a whisky brand among its backers",
       "funding": [
-        "Operator: the Antarctic Heritage Trust (New Zealand charity CC24071). Its income in the year to 30 June 2025 was NZ$3,433,987, NZ$1,536,000 of it government grants and contracts and NZ$928,581 donations (Charities Register annual return).",
+        "Operator: the Antarctic Heritage Trust (New Zealand charity CC24071). Its income in the year to 30 June 2026 was NZ$3,958,746, NZ$1,536,000 of it government grants and contracts and NZ$799,239 donations (Charities Register annual return).",
         "The Trust names the Ministry of Foreign Affairs and Trade and Antarctica New Zealand as its government partners and the Ministry for Culture and Heritage as its core funder (Antarctic Heritage Trust, September 2026).",
         "Both editions of the replica whisky, Mackinlay's Rare Old Highland Malt and \"The Journey\" of late 2012, produced \"a substantial donation\" to the Trust's conservation work (Antarctic Heritage Trust).",
         "The Shackleton Whisky brand is listed as a key supporter of the Trust (Antarctic Heritage Trust partners page).",
@@ -261440,7 +261440,7 @@
           "url": "https://nzaht.org/sustain/ways-to-give/support-and-partners/"
         },
         {
-          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3"
+          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities"
         },
         {
           "url": "https://en.wikipedia.org/wiki/Shackleton%27s_Hut"
@@ -261463,7 +261463,7 @@
       "https://www.scoop.co.nz/stories/PA1611/S00504/funding-for-sir-eds-antarctic-hut.htm",
       "https://en.wikipedia.org/wiki/Scott_Base",
       "https://nzaht.org/conserve/explorer-bases/hillarys-hut-scott-base/",
-      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3"
+      "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities"
     ],
     "lat": -77.84995,
     "lon": 166.76451,
@@ -261489,7 +261489,7 @@
       "funding": [
         "The Trust launched its conservation plan at Parliament on 17 March 2015, at a function attended by Prime Minister John Key, and restored the hut over the 2016 to 2017 summer (Antarctic Heritage Trust; New Zealand Government).",
         "2016 appeal: the Trust had raised $784,000 when Arts, Culture and Heritage Minister Maggie Barry announced a $180,000 government grant in November 2016 so the work could go ahead; it covered asbestos removal and the photography and digitisation of 350 objects (RNZ, 27 Nov 2016; New Zealand Government).",
-        "The Trust's accounts for the year to 30 June 2025 show gross income of NZ$3,433,987, with NZ$1,536,000 in government service grants and contracts, NZ$928,581 in donations and NZ$304,973 in interest; costs were NZ$3,335,082 and net assets NZ$10,866,037 (New Zealand Charities Register, CC24071).",
+        "The Trust's accounts for the year to 30 June 2026 show gross income of NZ$3,958,746, with NZ$1,536,000 in government service grants and contracts, NZ$799,239 in donations and NZ$276,842 in dividends; costs were NZ$3,971,973 and net assets NZ$10,852,810 (New Zealand Charities Register, CC24071).",
         "The Trust names the Ministry of Foreign Affairs and Trade and the Ministry for Culture and Heritage as its core funders; MetService as a key programme partner; and Christchurch Airport, the New Zealand Defence Force, The Shackleton Whisky and the Tait Foundation as key supporters (Antarctic Heritage Trust).",
         "Antarctica New Zealand provided logistics for the virtual reality project (Antarctic Heritage Trust)."
       ],
@@ -261523,7 +261523,7 @@
           "url": "https://www.rnz.co.nz/news/national/319040/conservation-work-on-sir-ed's-hut-to-go-ahead"
         },
         {
-          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3"
+          "url": "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=2&$select=YearEnded,TotalGrossIncome,TotalExpenditure,GovernmentServiceDeliveryGrantsContracts,DonationsKoha,MembershipFees,NewZealandDividends,RevenueFromCommercialActivities,Investments,NumberOfFulltimeEmployees,Totalassetslesstotalliabilities"
         },
         {
           "url": "https://en.wikipedia.org/wiki/Scott_Base"
@@ -312208,5 +312208,324 @@
         ]
       }
     ]
+  },
+  {
+    "name": "South Georgia Museum",
+    "location": "Grytviken, South Georgia and the South Sandwich Islands",
+    "tier": "A",
+    "size": "S",
+    "funding": "South Georgia Heritage Trust pays; individual donations gave GBP 2,175,791 of GBP 3,069,466 income to July 2025. Government of South Georgia and the South Sandwich Islands looks after the buildings.",
+    "watch": "The restricted Museum Fund spent GBP 145,513 of GBP 1,543,533 trust expenditure. In 2024-25 15,520 people visited, most by cruise ship.",
+    "sources": [
+      "https://opencharities.uk/sc/SC036819/files/2025-07-31-accounts.html",
+      "https://sgmuseum.gs/the-museum/",
+      "https://gov.gs/south-georgia-museum/",
+      "https://sgmuseum.gs/the-museum/visit-the-museum/"
+    ],
+    "lat": -54.2800898,
+    "lon": -36.5076169,
+    "country": "South Georgia and the South Sandwich Islands",
+    "city": "Grytviken",
+    "website": "https://sgmuseum.gs",
+    "id": "south-georgia-museum",
+    "aliases": [
+      "Grytviken Museum"
+    ],
+    "visit_url": "https://sgmuseum.gs/the-museum/visit-the-museum/",
+    "year_founded": 1991,
+    "admission_fee": "Free",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=South+Georgia+Museum+Grytviken"
+        ],
+        "basis": "OpenStreetMap, name lookup (way tagged tourism=museum, Grytviken)",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://gov.gs/south-georgia-museum/"
+        ],
+        "basis": "established by Nigel Bonner in 1991 as a whaling museum (government page)",
+        "retrieved": "2026-12-25"
+      },
+      "admission_fee": {
+        "urls": [
+          "https://sgmuseum.gs/the-museum/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25",
+    "details": {
+      "overview": [
+        "Museum of the island's history, human heritage and natural history at Grytviken, on the sub-Antarctic island of South Georgia.",
+        "Nigel Bonner established it in 1991 as a whaling museum (Government of South Georgia and the South Sandwich Islands).",
+        "The main house, the Manager's Villa, went up in 1914 for the manager of Grytviken whaling station, his family and staff.",
+        "The South Georgia Heritage Trust (SGHT), a charity on the Scottish register with its base in Dundee, has managed it since July 2006 on behalf of the government, which owns the collections and is responsible for the operational buildings.",
+        "On site: the displays, among them \"We Are All Whalers\" in the Jarvis Room, and a shop.",
+        "Admission is free. There is no visitor accommodation ashore, so most people arrive by cruise ship or yacht; 15,520 came in 2024-25, a record (SGHT accounts)."
+      ],
+      "funding_verdict": "South Georgia Museum: charity-funded: the South Georgia Heritage Trust, whose income is mainly individual donations",
+      "funding": [
+        "SGHT group income was GBP 3,069,466 in the year to 31 July 2025 (2024: GBP 1,633,935) and expenditure GBP 1,543,533 (Scottish Charity Regulator).",
+        "Individual donations gave GBP 2,175,791, trusts GBP 132,623, companies GBP 56,613, an anonymous donor GBP 50,000 and Friends of South Georgia Island, the trust's USA non-profit affiliate, GBP 29,812 (SGHT accounts).",
+        "Most of that money is not for the museum: the accounts state that the bulk of the restricted funds was gathered for projects in 2025 and 2026.",
+        "The restricted Museum Fund, which holds the museum's income and expenses, took in GBP 54,533, spent GBP 145,513 and closed the year at GBP 139,388.",
+        "Grants came to GBP 145,471, all restricted. The grants note lists the Government of South Georgia and the South Sandwich Islands and the Heritage Fund for that year, and ties neither grant to the museum.",
+        "Shop sales were GBP 351,910 and online sales GBP 33,377, through SGHT (Trading) Limited. The accounts state that shop profits \"are used to support SGHT's work and benefit the island\".",
+        "Darwin Plus Local paid for the \"We Are All Whalers\" exhibition (SGHT accounts).",
+        "The accounts thank, without amounts, the Paulsen Foundation and Ferring Industries, the Garfield Weston Foundation, the Headley Trust, the National Lottery Heritage Fund, Darwin Plus, the Tui Care Foundation, Quark Expeditions, Albatros Expeditions, Lindblad Expeditions and Hurtigruten."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The money behind the museum is charitable: gifts to SGHT and a small restricted fund, with the government as owner. Worth a watch: the trust chartered a cruise ship from Swan Hellenic for 4 to 24 November 2026 and takes the passengers' payments through its own shop company.",
+      "sources": [
+        {
+          "url": "https://opencharities.uk/sc/SC036819/files/2025-07-31-accounts.html",
+          "note": "text mirror of the accounts filed with the Scottish Charity Regulator"
+        },
+        {
+          "url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC036819"
+        },
+        {
+          "url": "https://sgmuseum.gs/the-museum/"
+        },
+        {
+          "url": "https://sgmuseum.gs/the-museum/visit-the-museum/"
+        },
+        {
+          "url": "https://sgmuseum.gs/support-us/"
+        },
+        {
+          "url": "https://gov.gs/south-georgia-museum/"
+        }
+      ],
+      "website": "https://sgmuseum.gs",
+      "retrieved": "2026-12-25"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "operator": "South Georgia Heritage Trust, on behalf of the Government of South Georgia and the South Sandwich Islands",
+    "claim": "South Georgia and the South Sandwich Islands (United Kingdom); also claimed by Argentina"
+  },
+  {
+    "name": "Antarctica New Zealand Community Engagement Programme",
+    "location": "Scott Base, Antarctica",
+    "tier": "A",
+    "size": "S",
+    "funding": "Antarctica New Zealand, a Crown entity, gives flights from Christchurch, loaned clothing, field training, bed and board at Scott Base and no money. New Zealand Government funds the agency.",
+    "watch": "Applications for 2026/27 onward are paused. Creative New Zealand co-funded the predecessor, Artists to Antarctica, until 2007 (City Art Reader).",
+    "sources": [
+      "https://www.antarcticanz.govt.nz/media/community-engagement",
+      "https://www.antarcticanz.govt.nz/about-us",
+      "https://antarcticanz.govt.nz/media/news/successful-budget-for-scott-base",
+      "https://www.rnz.co.nz/news/business/521300/antarctica-lower-cost-plan-to-develop-scott-base-released",
+      "https://www.cityart.co.nz/?p=2254"
+    ],
+    "lat": -77.849437,
+    "lon": 166.767281,
+    "country": "Antarctica",
+    "city": "Scott Base",
+    "website": "https://www.antarcticanz.govt.nz/media/community-engagement",
+    "id": "antarctica-new-zealand-community-engagement-programme",
+    "aliases": [
+      "Artists to Antarctica",
+      "Artists and Writers Programme",
+      "Media Programme"
+    ],
+    "year_founded": 2014,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.wikidata.org/wiki/Special:EntityData/Q1136714.json"
+        ],
+        "basis": "Wikidata P625 for Scott Base (Q1136714); Nominatim returned no hit for https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Scott+Base+Antarctica",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.cityart.co.nz/?p=2254"
+        ],
+        "basis": "Community Engagement Programme launched in 2014 (City Art Reader, a secondary source; the agency's page gives no year). Predecessor Artists to Antarctica formed after a 1997 trip.",
+        "retrieved": "2026-12-25"
+      },
+      "claim": {
+        "urls": [
+          "https://en.wikipedia.org/wiki/Scott_Base"
+        ],
+        "basis": "Scott Base is in New Zealand's Ross Dependency territorial claim (Wikipedia)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25",
+    "details": {
+      "overview": [
+        "Programme of Antarctica New Zealand that takes artists, educators, writers and media to Scott Base as the agency's guests.",
+        "Formerly the Media Programme and the Artists and Writers Programme (stated by the agency); City Art Reader dates the single programme to 2014.",
+        "Earlier history (City Art Reader, 2018): three artists went by invitation in 1997, Creative New Zealand then joined the agency to form Artists to Antarctica, and from 2007 to 2014 the agency sent artists by invitation only.",
+        "Antarctica New Zealand is the New Zealand Antarctic Institute, a Crown entity set up under the New Zealand Antarctic Institute Act 1996; New Zealand has kept a permanent presence at Scott Base since 1957.",
+        "Applications for 2026/27 and beyond are paused while the agency redirects resources to Antarctic science and the Scott Base redevelopment; overseas applicants are not supported while the redevelopment runs."
+      ],
+      "funding_verdict": "Antarctica New Zealand Community Engagement Programme: public and in kind: the agency hosts its guests and gives no money",
+      "funding": [
+        "Antarctica New Zealand provides return flights from Christchurch to Scott Base, the loan of extreme cold weather clothing, field skills training, and accommodation and meals at Scott Base.",
+        "It gives no financial assistance towards any proposal; travel to Christchurch, medical tests, equipment insurance and incidental expenses fall to the guest.",
+        "The agency's money comes from the New Zealand Government: Budget 2019 gave it NZD 18.5 million for the developed design of a new Scott Base and Budget 2021 committed NZD 344 million to rebuild the base (stated by the agency).",
+        "By July 2024 the rebuild's cost had risen from NZD 250 million to NZD 498 million, and the government placed NZD 317 million in a tagged contingency (RNZ).",
+        "Creative New Zealand gave the predecessor money and helped select its artists until 2007, when the partnership ended because of budget constraints (City Art Reader, which gives no amounts)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "One piece, from a Christchurch gallery's blog. It asks what the programme lost when open applications gave way to invitations.",
+        "items": [
+          {
+            "outlet": "City Art Reader (City Art Depot)",
+            "title": "Cameron Ralston, \"City Art Reader 4: Art and Antarctica\" (2018)",
+            "url": "https://www.cityart.co.nz/?p=2254",
+            "points": [
+              "Describes \"a tricky relationship between modern artistic practice and the needs of Antarctica New Zealand\".",
+              "Says the invitation years went to artists with \"a wider, more established audience\", and that \"what may have been lost is a critical eye that artists brought\", on colonisation and on exploration narratives.",
+              "Credits the programme with benefits too, such as the art collection the agency kept."
+            ]
+          }
+        ]
+      },
+      "wider_context": [
+        "RNZ called the Scott Base redevelopment \"troubled\" in July 2024: the agency had failed to reach a commercial agreement with its preferred main contractor the year before, and it withheld the breakdown of NZD 181 million of costs as commercially sensitive."
+      ],
+      "bottom_line": "The money is public and reaches artists as logistics, never as cash, so no private sponsor stands behind the programme. Its weak point is that it is paused with no restart date, while the base project that displaced it has nearly doubled in cost. Worth a watch: whether applications reopen once the rebuild is under way.",
+      "sources": [
+        {
+          "url": "https://www.antarcticanz.govt.nz/media/community-engagement"
+        },
+        {
+          "url": "https://www.antarcticanz.govt.nz/about-us"
+        },
+        {
+          "url": "https://antarcticanz.govt.nz/media/news/successful-budget-for-scott-base"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/business/521300/antarctica-lower-cost-plan-to-develop-scott-base-released"
+        },
+        {
+          "url": "https://www.cityart.co.nz/?p=2254"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Scott_Base"
+        }
+      ],
+      "website": "https://www.antarcticanz.govt.nz/media/community-engagement",
+      "retrieved": "2026-12-25"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "operator": "Antarctica New Zealand (New Zealand Antarctic Institute)",
+    "claim": "Ross Dependency (New Zealand)"
+  },
+  {
+    "name": "Museo Casa Moneta",
+    "location": "Laurie Island, Antarctica",
+    "tier": "A",
+    "size": "S",
+    "funding": "Argentine Navy runs and keeps it through its Comando Naval Ant\u00e1rtico, paid for by the Argentine state.",
+    "watch": "With Omond House and a cemetery it forms Antarctic Treaty Historic Site and Monument No. 42; Argentina named it a National Historic Place in 2007.",
+    "sources": [
+      "https://www.argentina.gob.ar/armada/museo-casa-moneta",
+      "https://cancilleria.gob.ar/es/iniciativas/dna/antartida-argentina/bases/orcadas",
+      "https://museomaritimo.com/en/orkneys-recovery",
+      "https://en.wikipedia.org/wiki/South_Orkney_Islands",
+      "https://www.gov.uk/world/organisations/british-antarctic-territory"
+    ],
+    "lat": -60.7403,
+    "lon": -44.7425,
+    "country": "Antarctica",
+    "city": "Base Orcadas, Laurie Island",
+    "website": "https://www.argentina.gob.ar/armada/museo-casa-moneta",
+    "id": "museo-casa-moneta",
+    "aliases": [
+      "Casa Moneta",
+      "Moneta House"
+    ],
+    "year_founded": 1905,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.wikidata.org/wiki/Special:EntityData/Q1440159.json"
+        ],
+        "basis": "Wikidata P625 for Orcadas Station (Q1440159), the base the house stands on; Nominatim returned an unrelated hit in Scotland for https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Base+Orcadas",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.argentina.gob.ar/armada/museo-casa-moneta"
+        ],
+        "basis": "house built in 1905; fitted out for a museum display in the 1990s (Argentine Navy page, which gives no opening date for the museum)",
+        "retrieved": "2026-12-25"
+      },
+      "claim": {
+        "urls": [
+          "https://en.wikipedia.org/wiki/South_Orkney_Islands"
+        ],
+        "basis": "Argentine claim dates from 1925; Britain claims the islands as part of the British Antarctic Territory (Wikipedia)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25",
+    "details": {
+      "overview": [
+        "Wooden house at Base Orcadas on Laurie Island, in the South Orkney Islands, that serves as a museum.",
+        "Built in 1905, a year after the observatory was created, from pieces prefabricated in Buenos Aires and put together in 15 days (Argentine Navy).",
+        "Named for Captain Manuel Moneta, who took part in four campaigns as a technician of the Servicio Meteorol\u00f3gico Nacional between 1923 and 1929.",
+        "In the 1990s it was fitted out for a display set in the 1920s; the house keeps its original construction and layout.",
+        "With Omond House, the stone observatory the Scottish expedition built in 1903, and a nearby cemetery, it forms Historic Site and Monument No. 42 of the Antarctic Treaty; Argentina declared it a National Historic Place by Law 26.294 of 4 December 2007.",
+        "The base stands on the Ibarguren Isthmus, between Scotia Bay and Uruguay Bay."
+      ],
+      "funding_verdict": "Museo Casa Moneta: public: the Argentine Navy, paid for by the Argentine state",
+      "funding": [
+        "The house depends on the Argentine Navy through its Comando Naval Ant\u00e1rtico (stated by the Navy).",
+        "The base passed formally to the Navy in 1952, and the Navy operates it to the present (Argentine foreign ministry).",
+        "Between 2000 and 2004 a heritage project at the base, credited to Ver\u00f3nica Aldazabal and Pablo Pereyra, excavated Omond House and showed some of the objects in one room of the Moneta House (Museo Mar\u00edtimo de Ushuaia)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [
+        "Argentina's claim to the South Orkney Islands dates from 1925, and Britain claims them as part of the British Antarctic Territory; under the 1959 Antarctic Treaty sovereignty claims are held in abeyance (Wikipedia)."
+      ],
+      "bottom_line": "The money is the Argentine state's, through the Navy. The atlas rests that on who runs the house, not on a published budget, which is the weak point.",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/armada/museo-casa-moneta"
+        },
+        {
+          "url": "https://cancilleria.gob.ar/es/iniciativas/dna/antartida-argentina/bases/orcadas"
+        },
+        {
+          "url": "https://museomaritimo.com/en/orkneys-recovery"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/South_Orkney_Islands"
+        }
+      ],
+      "website": "https://www.argentina.gob.ar/armada/museo-casa-moneta",
+      "retrieved": "2026-12-25"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "operator": "Argentine Navy (Comando Naval Ant\u00e1rtico)",
+    "claim": "Argentine Antarctic Territory (Argentina); also claimed by the UK as British Antarctic Territory"
   }
 ]
