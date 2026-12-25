@@ -2446,20 +2446,22 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   /* Colour coded again (user, 24 Dec 2026: "the filters on influense map are not color coded anymore, can you color code
      it"): each filter is filled with its own colour, a kind with the very colour of its dots in the theme shown
      (--ik-light, --ik-dark), a measure with its MEASURE_COLOURS (assets/influence-mode.js). Hovered, a filter inverts to
-     paper with a ring of its colour, not black; pressed, it keeps its fill and gains a ring. Clear all stays violet. */
+     paper with a ring of its colour, not black; pressed, a measure's pale fill comes up to full strength. Clear all stays violet. */
   :root :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-light);--ik-ring:var(--ik-light);--ik-type:var(--ik-on)}
-  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik:var(--layer-color);--ik-ring:color-mix(in srgb,var(--layer-color) 62%,#000);--ik-type:#000}
+  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik:var(--layer-color);--ik-ring:var(--ik-dot);--ik-type:#000}
   :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-dark);--ik-ring:var(--ik-dark);--ik-type:#000}
-  :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik-ring:var(--layer-color)}
+  /* Pressed, a measure fills with the colour its dots take on the map (--ik-dot, MEASURE_DOTS), and the kinds wear it too. */
+  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure][aria-pressed="true"]{--ik:var(--ik-dot)}
+  :root:root :is(#gmdChips,#gmChips).ik-measured>button.ik-chip{--ik:var(--ik-measure);--ik-ring:var(--ik-measure);--ik-type:#000}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important;box-shadow:none!important;outline:0!important}
   @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik-ring)!important;color:var(--sh-ink)!important}}
-  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure])[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important;outline:2px solid var(--ik-ring)!important;outline-offset:2px!important}
-  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
-  /* Pressed and focused, the ink focus ring takes the place of the pressed ring, so a line inside the chip says it is on. */
-  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure])[aria-pressed="true"]:focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){box-shadow:inset 0 0 0 2px var(--ik-type)!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure])[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,.has-color[data-influence-measure]):focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
+  /* One ring at most (user, 25 Dec 2026: "the focus interaction looks like a slop"): the fill says a filter is pressed, and
+     the ink ring above is keyboard focus alone. A pressed, focused filter had a ring outside and a line inside. */
   /* The four kinds are outlines (user, 25 Dec 2026: "make bottom one just color outlines with black text"): a paper chip
-     with a ring of its colour and ink type. Hovered or pressed it fills with that colour; pressed, it also keeps the
-     ring set off from it, above. The measures in the rows over them stay filled. */
+     with a ring of its colour and ink type. Hovered or pressed it fills with that colour. The fill alone says it is
+     pressed, so the only ring a kind ever has is the ink one of keyboard focus. The measures over them stay filled. */
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik)!important;color:var(--sh-ink)!important}
   @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}}
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}

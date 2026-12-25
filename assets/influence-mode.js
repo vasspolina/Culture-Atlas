@@ -325,7 +325,7 @@
     { key: 'family', plural: 'families and private donors', label: 'Family or private donor', light: '#a2124c', on: '#fff', dark: '#ffa0ff' }
   ];
   const kindOf = f => f.kind === 'gov' || f.kind === 'corp' || f.kind === 'found' ? f.kind : 'family';
-  const colourOf = f => { const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
+  const colourOf = f => { if (MEASURE_DOTS[MEASURE]) return MEASURE_DOTS[MEASURE]; const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
   // The kinds are filters too (user, 8 Dec 2026: "make this all into filters and fill in pills with colors for last 4
   // filters instead of dots"): the key's four rows became buttons in the filter row, each filled with its dot's colour.
   // One kind at a time, on top of the measure: pressed, the map keeps only that kind's funders; pressed again, all kinds.
@@ -540,6 +540,11 @@
     propaganda: '#ffb3d1',
     // Altered or removed in a pale form of its filter's magenta (#f04bff, index.html), 19 Dec 2026: black text on it 13.3:1.
     changed: '#f7b8ff' };
+  // Under a filter every dot is that filter's own colour (user, 25 Dec 2026: "filters are not properly color coded", of a
+  // green Public money over violet dots). The pressed button fills with this same value, so the button is the key to the
+  // map: the hue of its pale fill above at full strength, black text on it and the dot on white both readable (4.5:1, 3:1).
+  // With no filter on, the dots are coloured by kind, and the four kind buttons are the key.
+  const MEASURE_DOTS = { lobbying: '#b78a00', private: '#e0742a', public: '#2f9c78', name: '#a86fd0', seat: '#5c86ea', building: '#8f8820', programme: '#d06a55', propaganda: '#e85c95', changed: '#d259e0' };
   function measureButtons() {
     [['gmdChips', 'gmd-chip'], ['gmChips', 'gm-filter-chip']].forEach(([id, cls]) => {
       const host = document.getElementById(id); if (!host || host.querySelector('[data-influence-measure]')) return;
@@ -557,7 +562,7 @@
         b.type = 'button'; b.className = cls; b.dataset.influenceMeasure = k; b.textContent = M.label;
         // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
         // atlas.css (.has-color + --layer-color): a pale wash off, the full fill on. Black text on every fill measures 10.9:1 or better.
-        b.style.setProperty('--layer-color', MEASURE_COLOURS[k]); b.classList.add('has-color');
+        b.style.setProperty('--layer-color', MEASURE_COLOURS[k]); b.style.setProperty('--ik-dot', MEASURE_DOTS[k]); b.classList.add('has-color');
         b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : `${M.label} at a museum`;
         // A chip leaves one-space mode (user, 20 Nov 2026: "when i click filter map need to show spaces back and get out of
         // one space mode"): the space opened by its Money map button, or a funder picked, lets go, so the measure is read
@@ -598,7 +603,12 @@
   function paintMeasureButtons() {
     document.querySelectorAll('[data-influence-measure]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.influenceMeasure === MEASURE)));
     document.querySelectorAll('[data-influence-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.influenceKind === KIND)));
-    document.querySelectorAll('#gmdChips,#gmChips').forEach(h => h.classList.toggle('ik-picking', !!KIND));
+    document.querySelectorAll('#gmdChips,#gmChips').forEach(h => {
+      h.classList.toggle('ik-picking', !!KIND);
+      // Under a filter the kinds narrow its dots, which are all one colour, so their buttons wear that colour too.
+      const dot = MEASURE_DOTS[MEASURE]; h.classList.toggle('ik-measured', !!dot);
+      if (dot) h.style.setProperty('--ik-measure', dot); else h.style.removeProperty('--ik-measure');
+    });
     // Clear all is an action, never pressed: the filter row's own painter (assets/layers.js) marks every chip that is not a
     // layer as pressed when no space filter is on, and runs before this on each atlas:filter.
     document.querySelectorAll('[data-influence-clear]').forEach(b => { b.classList.toggle('ik-idle', MEASURE === 'culture' && !KIND); b.removeAttribute('aria-pressed'); });
