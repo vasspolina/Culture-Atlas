@@ -1,13 +1,15 @@
 """Kunsthistorisches Museum, Vienna (Gottfried Semper and Carl von Hasenauer, 1871 to 1891).
 
-OpenStreetMap outlines the palace well, with its two inner courts, and maps the dome and its four tabernacles, but
-stands everything on one block 30 m high with the domes running from the ground. Here the mapped outline is kept, and
-the block is rebuilt from it as ranges round the two courts, to the balustrade, with the end pavilions and the centre
-pavilions a little higher; over the centre of the front the square podium, the octagonal drum, the dome and its
-lantern, with the four small tabernacle domes at the podium's corners, placed where OpenStreetMap maps them.
-Published: the dome about 60 m high, the front about 170 m long (the mapped outline gives 171 by 73 m). Estimated,
-from the building's proportions as remembered from views across Maria-Theresien-Platz (no photograph was fetched):
-the balustrade at 26 m, the pavilions at 28.5 and 31 m, the podium at 34 m, the drum to 44 m, the tabernacles to 43 m.
+The plan is OpenStreetMap's outline with its two inner courts, which agrees with the city of Vienna's building model
+(Baukoerpermodell, open data) to about half a metre. The heights are measured: from that model and from the city's
+laser surface survey (Oberflaechenmodell, 0.5 m grid), above the ground at 24.0 m on the city's datum. The balustrade
+stands at 28 m all round, the end wings no higher than the ranges; behind it a glazed roof runs round both courts, its
+ridge at 31.3 m and nearer the court than the street; the podium of the dome is at 31.4 m; the drum's cornice is at
+46 m, the dome closes at 55.4 m, the lantern at 60 m, and the bronze Pallas Athena on it reaches 65 m; the four
+tabernacles stand 41 m to their cornice and 44 m to the top. The wing between the courts has a low roof (31 m) and, where it
+meets the back range, a raised strip with machinery on it (32.2 m).
+Photographs from Maria-Theresien-Platz, from the west and from the south-west, and the city's aerial photograph, agree
+with this. Simplified: the round roofs of the tabernacles, the balustrade and its statues, the roof lights.
 `along` runs north-east along the front, towards the Ring; `out` runs south-east, away from the square, from the
 dome's centre: the front stands at out = -18 to -10, the back at out = 51 to 57.
 """
@@ -18,30 +20,37 @@ def draw(h):
     part = h.part
     outline = h.mapped['o']
     # The block round its two courts, to the balustrade: the front and back ranges, the ends, the middle.
-    p = [part(s.box(-70.5, 70.2, -10.6, 9.8), 0, 26.0),
-         part(s.box(-70.5, 70.2, 30.4, 50.6), 0, 26.0),
-         part(s.box(-70.5, -64.5, 9.8, 30.4), 0, 26.0),
-         part(s.box(64.3, 70.2, 9.8, 30.4), 0, 26.0)]
-    # The end wings, which step forward at front and back, a little higher.
+    p = [part(s.box(-70.5, 70.2, -10.6, 9.8), 0, 28.0),
+         part(s.box(-70.5, 70.2, 30.4, 50.6), 0, 28.0),
+         part(s.box(-70.5, -64.5, 9.8, 30.4), 0, 28.0),
+         part(s.box(64.3, 70.2, 9.8, 30.4), 0, 28.0)]
+    # The end wings, which step forward at front and back, at the same height.
     for a0, a1 in ((-85.3, -70.5), (70.2, 84.5)):
-        p.append(part(s.box(a0, a1, -15.2, 55.0), 0, 28.5))
-    # The centre pavilion of the front with its attic, and the smaller one at the back.
-    p.append(part(s.box(-14.8, 14.7, -17.9, 10.0), 0, 31.0))
-    p.append(part(s.box(-14.5, 14.2, 50.6, 56.8), 0, 28.5))
-    # The wing between the courts, behind the dome (the stair hall lies in it).
-    p.append(part(s.box(-14.8, 14.3, 10.0, 50.6), 0, 27.5))
-    # The square podium of the dome.
-    p.append(part(s.box(-11.5, 11.5, -12.0, 11.5), 31.0, 34.0))
+        p.append(part(s.box(a0, a1, -15.2, 55.0), 0, 28.0))
+    # The roof round the courts, behind the balustrade: four runs that meet at the corners.
+    for a0, a1, o0, o1 in ((-79.3, 79.3, -4.0, 9.8), (-79.3, 79.3, 30.4, 44.0),
+                           (-79.3, -64.5, -4.0, 44.0), (64.3, 79.3, -4.0, 44.0)):
+        p.append(part(s.box(a0, a1, o0, o1), 28.0, 31.3, 3.3, 'hipped'))
+    # The centre pavilion of the front, up to the dome's podium, and the one at the back.
+    p.append(part(s.box(-14.8, 14.7, -17.9, 14.6), 0, 31.4))
+    p.append(part(s.box(-14.5, 14.2, 50.6, 56.8), 0, 28.0))
+    # The wing between the courts, behind the dome (the stair hall lies in it), its low roof, and the raised strip.
+    p.append(part(s.box(-14.8, 14.3, 14.6, 30.4), 0, 27.8))
+    p.append([[s.box(-14.8, 14.3, 14.6, 31.5)], 27.8, 31.0, 3.2, 'gabled', None, 1])
+    p.append(part(s.box(-14.8, 14.3, 31.5, 36.5), 28.0, 32.2))
+    # The roof over the back pavilion, falling from the ridge to the back front.
+    p.append([[s.box(-14.5, 14.2, 37.0, 55.4)], 28.0, 31.2, 3.2, 'skillion', 138.1, 0])
     # The octagonal drum and the dome, 18 m across.
     octagon = s.ring([(-3.5, -8.8), (3.7, -8.8), (8.8, -3.8), (8.8, 3.5), (3.7, 8.5), (-3.5, 8.5), (-8.9, 3.5), (-8.9, -3.8)])
-    p.append(part(octagon, 34.0, 44.0))
-    p.append(part(octagon, 44.0, 54.0, 10.0, 'dome'))
-    # The lantern, to 60 m (the bronze Pallas Athena stands on it).
-    p.append(part(s.circle(0, 0, 1.8, 12), 54.0, 60.0, 2.0, 'dome'))
+    p.append(part(octagon, 31.4, 46.0))
+    p.append(part(octagon, 46.0, 55.4, 9.4, 'dome'))
+    # The lantern, and the bronze Pallas Athena on it.
+    p.append(part(s.circle(0, 0, 2.1, 12), 54.8, 60.0, 1.6, 'dome'))
+    p.append(part(s.circle(0, 0, 0.7, 8), 60.0, 65.0))
     # The four tabernacles round the dome.
     for a in (-11.6, 11.6):
         for o in (-12.0, 11.7):
-            p.append(part(s.box(a - 2.8, a + 2.8, o - 2.9, o + 2.9), 31.0, 43.0, 4.0, 'dome'))
+            p.append(part(s.box(a - 2.9, a + 2.9, o - 2.9, o + 2.9), 31.4, 44.0, 3.0, 'dome'))
     # Its mark: the long front with its end pavilions, and the dome between two tabernacles.
     mark = ['.....#.....',
             '....###....',

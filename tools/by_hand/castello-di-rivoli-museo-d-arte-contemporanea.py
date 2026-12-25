@@ -1,32 +1,36 @@
 """Castello di Rivoli, Museo d'Arte Contemporanea, Piazzale Mafalda di Savoia, Rivoli (Turin). The castle as it stands
 is Filippo Juvarra's unfinished rebuilding of the Savoy residence (from 1716), with the Manica Lunga, the 17th-century
 gallery wing by Carlo and Amedeo di Castellamonte, to its south-west; Andrea Bruno restored both for the museum (castle
-opened 1984, Manica Lunga from 1986) and added the steel and glass viewpoint at the top of the castle's bare west wall.
+opened 1984) and added the glass viewpoint high on the castle's bare west wall and the glazed stairs of the wing.
 
 What stands here: the castle is a block 30 m wide that runs 66 m east-north-east from its raw brick west end (the wall
 left where Juvarra's work stopped) to a cross range 62 m long on the east, the side towards Turin, with short steps
-between the two on the north and south. The main block has a pitched roof whose ridge runs along it and ends in a tall
-gable at the west end; the cross range has hipped roofs, and its two ends and the two steps show as four hips on the
-aerial view. Between the castle's west wall and the end of the Manica Lunga lies the open atrium, closed on the north
-and west by the brick arcades of Juvarra's unbuilt hall. The Manica Lunga is a long narrow wing under a pitched roof,
-with a lower part along its south side (a green roof terrace on the aerial view) and a taller block at its east end.
+between the two on the north and south. One cornice runs round it all. The main roof has its ridge along the block: it
+ends in a hip towards Turin, between the hipped roofs of the two end pavilions, and at the west end it is cut off by
+the bare wall. There the first 12 m of the north side stand higher, the roof climbing over a glazed gap to a point at
+the north-west corner as high as the ridge. Between the castle's west wall and the end of the Manica Lunga lies the open
+atrium, closed on the north and west by the brick arcades of Juvarra's unbuilt hall. The Manica Lunga is one long narrow
+wing under one straight pitched roof, with a garden terrace along its south side and glazed stairs on its north side.
 
-Sources: OpenStreetMap ways 59175305 (Castello di Rivoli, wikidata Q19844), 59175313 (tagged Museo d'arte
-contemporanea: the Manica Lunga), 240813320 and 240813319 (the arcades); Esri World Imagery and Bing aerial tiles at
-zoom 19; photographs on Wikimedia Commons (Castellorivoli1.jpg, the west wall from the atrium; Castellorivoli2.jpg and
-Castellorivoli5.jpg, the arcades; "Rivoli - castello di Rivoli - 2026-09-28 12-05-15 001.JPG" to "005", the north
-side and west gable with the viewpoint and the atrium; "Piazzale Mafalda di Savoia @ Castello di Rivoli ..." and
-"Rivoli - castello di Rivoli - 2026-09-28 12-09-52 001", the south front and the Manica Lunga from the square; the
-"Glass viewpoint @ Castello di Rivoli ..." set). The footprints follow OpenStreetMap, which agrees with the Esri
-view; the Bing view shows the roofs some 10 to 15 m east-north-east of it, leaning as an oblique view does, and was
-used only for the shape of the roofs.
+Plan: OpenStreetMap ways 59175305 (Castello di Rivoli, wikidata Q19844), 59175313 (tagged Museo d'arte contemporanea:
+the Manica Lunga), 240813320 and 240813319 (the arcades). They sit on the walls in the aerial photographs of the
+Regione Piemonte (2010) and AGEA (2018, opengis.csi.it), once the lean of the roofs is allowed for; the lines of the
+roofs are taken from the same two views.
+Photographs (Wikimedia Commons): "Castello di Rivoli Museo d'Arte Contemporanea @ Rivoli - 49281404037.jpg",
+Castellorivoli5.jpg and CastelloRivoli.JPG (north side, west gable, arcades and viewpoint), Castellorivoli1.jpg (the
+west wall), "Rivoli - castello di Rivoli - 2026-09-28 12-05-15 001.JPG" (the end and the south side of the Manica
+Lunga), "Castelo di rivali 45.JPG" (its north side with the stair), "Piazzale Mafalda di Savoia @ Castello di Rivoli
+Museo d'Arte Contemporanea @ Rivoli.jpg" (the south front).
 
-Published: the Manica Lunga, 147 m long and 6 m wide (the gallery, castellodirivoli.org); OpenStreetMap maps the
-building as 139 m by 18 m and that is kept. Measured from the outlines: the castle 66 m by 62 m, the main block 30 m
-wide, the cross range 16 m deep. Estimated from the photographs (storeys, people, the gable against the cornice):
-the castle's eaves at 23 m above the square, the main ridge 32 m, the cross range's hips 28.5 m; the viewpoint box
-2.5 m wide standing 4 m out from the west wall at 24.5 to 27.5 m; the arcades 13 m; the Manica Lunga's eaves 13 m and
-ridge 16.5 m, its east block 20 m, its south part 6 m. The ground is taken as level.
+Heights: none is published. They were worked out from the first three photographs together, the camera of each placed
+by the plan, and are good to about 1.5 m, above the ground at the arcades: the castle's cornice 27.7 m, ridge and
+north-west point 34 m, the viewpoint 23.5 to 26.5 m, the arcades 7.8 m with a taller piece of 10.5 m against the castle,
+the Manica Lunga's eaves 19.6 m and ridge 22.3 m. Published: the Manica Lunga's gallery, 147 m long and 6 m wide
+(castellodirivoli.org); OpenStreetMap maps the wing as 139 m long and that is kept.
+Estimated: the pavilions' ridges at 31 m, from the slope of the main roof; the strip between the pavilions on the east
+front, lower than the roof on the aerial views, at 24 m; the garden terrace at 6 m; the two western stairs, seen only
+from the air, as high as the eastern one. The ground is taken as level. The long low buildings south of the terrace
+are left out.
 
 `along` runs east-north-east (bearing 54.6) from the north-west corner of the castle's west wall to the east front;
 `out` runs south-south-east, across the castle, from its north side (0) to its south side (30). The Manica Lunga has
@@ -40,29 +44,35 @@ def draw(h):
     s = h.site(54.6, 45.0696521, 7.5099512)
     part = h.part
     p = []
-    # The main block, its gable to the west; its ridge runs on into the cross range.
-    p.append(part(s.box(0, 58, 0, 30), 0, 32.0, 9.0, 'gabled'))
-    # The cross range on the east front, hipped at both ends.
-    p.append(part(s.box(49.8, 66, -15.2, 46.6), 0, 28.5, 5.5, 'hipped'))
-    # The steps between the two on the north and the south.
-    p.append(part(s.box(42.7, 49.8, -7.5, 0), 0, 27.0, 4.0, 'hipped'))
-    p.append(part(s.box(43.3, 50.5, 30, 37.8), 0, 27.0, 4.0, 'hipped'))
-    # Bruno's viewpoint: a glass box standing out from the top of the west wall, south of the middle.
-    p.append(part(s.box(-4, 0, 19, 21.5), 24.5, 27.5))
-    # Juvarra's arcades round the atrium: the north range, from the castle's north side west, and the west range
-    # down to the end of the Manica Lunga.
-    p.append(part(s.box(-31, 18.8, -16, -14), 0, 13.0))
-    p.append(part(s.box(-15.3, -13.3, -14, 10), 0, 13.0))
+    # The main block: a gable at the bare west wall, a hip towards Turin.
+    p.append(part(s.box(0, 48, 0, 30), 0, 34.0, 6.3, 'gabled'))
+    p.append(part(s.box(33, 63, 0, 30), 0, 34.0, 6.3, 'hipped'))
+    # The west end of its north side: the roof falls eastwards from the corner to the cornice.
+    corner = part(s.ring([(0, 0), (12, 0), (0, 15)]), 0, 34.0, 6.3, 'skillion')
+    corner[5] = 54.6
+    p.append(corner)
+    # The two pavilions of the east front and the lower strip between them.
+    p.append(part(s.box(49.8, 66, -15.2, 2.8), 0, 31.0, 3.3, 'hipped'))
+    p.append(part(s.box(49.8, 66, 28.6, 46.6), 0, 31.0, 3.3, 'hipped'))
+    p.append(part(s.box(63, 66, 2.8, 28.6), 0, 24.0))
+    # The steps between the block and the pavilions on the north and the south.
+    p.append(part(s.box(42.7, 49.8, -7.5, 0), 0, 29.2, 1.5, 'hipped'))
+    p.append(part(s.box(43.3, 50.5, 30, 37.8), 0, 29.2, 1.5, 'hipped'))
+    # Bruno's viewpoint: a glass box standing out from the west wall, near its north corner.
+    p.append(part(s.box(-3.5, 0, 2.5, 5.5), 23.5, 26.5))
+    # Juvarra's arcades round the atrium: the north range, highest against the castle and lowest at its west end, and
+    # the west range down to the end of the Manica Lunga.
+    p.append(part(s.box(0, 18.8, -16, -14), 0, 10.5))
+    p.append(part(s.box(-19, 0, -16, -14), 0, 7.8))
+    p.append(part(s.box(-31, -19, -16, -14), 0, 5.5))
+    p.append(part(s.box(-15.3, -13.3, -14, 10), 0, 7.8))
 
-    # The Manica Lunga.
+    # The Manica Lunga: the long gallery range, the garden terrace along its south side, the stairs on its north side.
     m = h.site(71.2, 45.0694929, 7.5098561)
-    # The long gallery range along its north side.
-    p.append(part(m.box(-139.1, -12, 0, 9.5), 0, 16.5, 3.5, 'gabled'))
-    # The lower part along its south side, with its roof terrace.
-    p.append(part(m.box(-139.1, -12, 9.5, 18.4), 0, 6.0))
-    # The taller block at its east end, facing the atrium, and the low part beside it.
-    p.append(part(m.box(-12, 0, 0, 10), 0, 20.0, 3.0, 'gabled'))
-    p.append(part(m.box(-12, 1.2, 10, 18.4), 0, 6.0))
+    p.append(part(m.box(-139.1, 0, 0, 9.5), 0, 22.3, 2.7, 'gabled'))
+    p.append(part(m.box(-139.1, 1.2, 9.5, 18.4), 0, 6.0))
+    for a in (-12.5, -63, -107.5):
+        p.append(part(m.box(a - 4.5, a + 4.5, -3.5, 0), 0, 20.5))
 
     castle = [[7.510355, 45.0700228], [7.5105234, 45.0701071], [7.5109785, 45.0696538], [7.5108182, 45.0695735],
               [7.5107534, 45.0696381], [7.510679, 45.0696008], [7.510622, 45.0696577], [7.5102247, 45.0694587],

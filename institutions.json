@@ -86238,10 +86238,10 @@
       },
       "address": {
         "urls": [
-          "https://www.openstreetmap.org/way/325825515"
+          "https://noma.org/visit/"
         ],
-        "basis": "OpenStreetMap, pin object: New Orleans Museum of Art",
-        "retrieved": "2026-11-04"
+        "basis": "the museum's visit page",
+        "retrieved": "2026-12-25"
       },
       "year_founded": {
         "urls": [
@@ -86251,7 +86251,7 @@
         "retrieved": "2026-11-20"
       }
     },
-    "address": "1 Collins Diboll Circle, New Orleans, LA 70019, USA",
+    "address": "1 Collins Diboll Circle, New Orleans, LA 70124, USA",
     "year_founded": 1911
   },
   {
@@ -133012,8 +133012,8 @@
       "https://projects.propublica.org/nonprofits/organizations/341148828",
       "https://www.mocacleveland.org/sponsors"
     ],
-    "lat": 41.508,
-    "lon": -81.605,
+    "lat": 41.50894,
+    "lon": -81.60475,
     "country": "USA",
     "city": "Cleveland",
     "id": "moca-cleveland-cleveland",
@@ -133236,6 +133236,23 @@
           "retrieved_on": "2026-11-13"
         }
       ]
+    },
+    "address": "11400 Euclid Avenue, Cleveland, OH 44106, USA",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/way/190818686"
+        ],
+        "basis": "OpenStreetMap: the middle of the building's outline",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.mocacleveland.org/visit"
+        ],
+        "basis": "the museum's visit page",
+        "retrieved": "2026-12-25"
+      }
     }
   },
   {
@@ -141747,15 +141764,16 @@
       "https://lenta.ru/news/2023/11/17/sotrud/amp/",
       "https://www.clearygottlieb.com/news-and-insights/publication-listing/uk-russian-sanctions-expanded-following-g7-summit",
       "https://rusmuseum.ru/sponsors/",
-      "https://theartnewspaper.com/2023/08/15/st-petersburg-show-honouring-timur-novikov-finally-openswith-censorship"
+      "https://theartnewspaper.com/2023/08/15/st-petersburg-show-honouring-timur-novikov-finally-openswith-censorship",
+      "https://www.nn.media/news/727/"
     ],
     "lat": 59.938592,
     "lon": 30.332221,
     "country": "Russia",
     "city": "St Petersburg",
-    "website": "https://www.nn.media/news/727/",
+    "website": "https://en.rusmuseum.ru/",
     "id": "state-russian-museum-st-petersburg",
-    "visit_url": "https://www.nn.media/news/727/",
+    "visit_url": "https://en.rusmuseum.ru/",
     "why_flagged": "Vladimir Gusev (director since 1988) became president in Feb 2023. Deputy Culture Minister Alla Manilova became director on 25 Apr 2023. 3.61m visits in 2024.",
     "field_sources": {
       "coordinates": {
@@ -141779,6 +141797,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "address": {
+        "urls": [
+          "https://en.rusmuseum.ru/"
+        ],
+        "basis": "the museum's own website, entry for the Mikhailovsky Palace",
+        "retrieved": "2026-12-25"
       }
     },
     "tier_note": "No source outside the museum is recorded.",
@@ -141937,7 +141962,8 @@
       "retrieved": "2026-10-24"
     },
     "funding": "Run by the Russian state. VTB Bank, general partner since 2024, is the general sponsor.",
-    "year_founded": 1895
+    "year_founded": 1895,
+    "address": "Inzhenernaya ulitsa 4, St Petersburg, Russia"
   },
   {
     "name": "Vyksa Festival (Art-Ovrag)",
@@ -191059,8 +191085,8 @@
       "https://www.palazzostrozzi.org/en/partner-palazzo-strozzi/",
       "https://www.enegan.it"
     ],
-    "lat": 43.771,
-    "lon": 11.252,
+    "lat": 43.771275,
+    "lon": 11.251764,
     "id": "fondazione-palazzo-strozzi",
     "funding": "2025 income EUR 11.7M. Fondazione CR Firenze gave 1.1M, the Partners Committee 928k, the Recordati foundation 600k, Intesa Sanpaolo 464k. City, Region and Metropolitan City gave 500k each.",
     "flags": [
@@ -191231,6 +191257,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/relation/2951949"
+        ],
+        "basis": "OpenStreetMap: the middle of the palace's outline",
+        "retrieved": "2026-12-25"
+      }
     }
   },
   {
