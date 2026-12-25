@@ -38923,7 +38923,7 @@
       "de appel amsterdam",
       "curatorial programme de appel"
     ],
-    "address": "Schipluidenlaan 12, 1062 HE Amsterdam, Netherlands",
+    "address": "Tolstraat 160, 1074 VM Amsterdam, Netherlands",
     "visit_url": "https://www.deappel.nl/en/visit",
     "audit_dossier_url": "https://openkvk.nl/zoeken?q=De%20Appel",
     "statutory_filings_url": "https://openkvk.nl/zoeken?q=De%20Appel",
@@ -39104,6 +39104,13 @@
         ],
         "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
         "retrieved": "2026-12-24"
+      },
+      "address": {
+        "urls": [
+          "https://www.deappel.nl/en/"
+        ],
+        "basis": "the art centre's own website",
+        "retrieved": "2026-12-25"
       }
     }
   },
@@ -167103,10 +167110,10 @@
       },
       "address": {
         "urls": [
-          "https://www.openstreetmap.org/node/11389386379"
+          "https://tisch.nyu.edu/"
         ],
-        "basis": "OpenStreetMap, pin object: NYU Tisch School of the Arts",
-        "retrieved": "2026-11-04"
+        "basis": "the school's own website",
+        "retrieved": "2026-12-25"
       },
       "funding": {
         "urls": [
@@ -167123,7 +167130,7 @@
         "retrieved": "2026-11-20"
       }
     },
-    "address": "113 2nd Avenue, New York, NY 10003, USA",
+    "address": "721 Broadway, New York, NY 10003, USA",
     "funding": "NYU, its parent, runs the school. Tisch family, donors of a 1982 gift, paid for the purchase and renovation of 721 Broadway.",
     "year_founded": 1965
   },
