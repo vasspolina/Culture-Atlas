@@ -1059,13 +1059,16 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 #gmFeed .ts .ts-share:not(#sh-x):is(:hover,:focus-visible){border-color:var(--sh-outline)!important;outline:1px solid var(--sh-outline)!important;outline-offset:0!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important;text-decoration:none!important}
 
 #gmFeed .ts .ts-name:not(#sh-x){display:block!important;margin:var(--sh-l-lh) 0 0!important;padding:calc(4px * var(--sh-k)) calc(8px * var(--sh-k))!important;
-  background:var(--sh-stone)!important;color:var(--sh-ink)!important;border:0!important;text-indent:0!important}
+  background:var(--sh-stone)!important;color:var(--sh-ink)!important;border:0!important;text-indent:0!important;text-align:center!important}
+/* A paragraph break after the italic headline (user, 25 Dec 2026). */
+#gmFeed .ts .ts-headline+.ts-prose:not(#sh-x){margin-top:var(--sh-s-lh)!important}
 #gmFeed .ts > .ts-story:first-of-type .ts-name:not(#sh-x){margin-top:var(--sh-s-lh)!important}
 #gmFeed .ts .ts-name .ts-space:not(#sh-x){display:inline!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
-  border:0!important;background:transparent!important;color:var(--sh-ink)!important;font:inherit!important;font-style:normal!important;text-align:left!important;text-decoration:none!important}
+  border:0!important;background:transparent!important;color:var(--sh-ink)!important;font:inherit!important;font-style:normal!important;text-align:center!important;text-decoration:none!important}
 #gmFeed .ts .ts-name .ts-space:not(#sh-x):hover{color:var(--sh-hover)!important}
 
-:root{--sh-mark:#0038ff}
+/* A bright light blue (user, 25 Dec 2026: the deep blue was "too dark on dark, not enough contrast" beside the black glyph). */
+:root{--sh-mark:#5cc8ff}
 :root[data-theme="dark"]{--sh-mark:#39ff5a}
 
 .gm-alert-mark:not(#sh-x):not(#sh-y){display:flex!important;align-items:center!important;justify-content:center!important;left:-12px!important;top:-12px!important;
