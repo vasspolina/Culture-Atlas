@@ -2425,8 +2425,11 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   @media (min-width:768px){#hqPanel#hqPanel.is-details .hq-head:not(#sh-x):not(#sh-y)>div:first-child{padding-right:60px!important}}
   #hqPanel#hqPanel.is-details .hq-close:not(#sh-x):not(#sh-y):not(#sh-z){position:absolute!important;top:0!important;right:0!important;box-sizing:border-box!important;
     width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
-    border:1px solid var(--sh-ink)!important;border-radius:0!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important}
-  #hqPanel#hqPanel.is-details .hq-close:not(#sh-x):not(#sh-y):not(#sh-z) svg{display:block!important;width:40px!important;height:40px!important;margin:0!important;stroke-width:1.2!important}
+    border:1px solid var(--sh-top)!important;border-radius:0!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important}
+  /* The cross is a 1px line whatever size the drawing is scaled to, and the square's edge is the top bar's colour (user,
+     25 Dec 2026: "make cross thin 1px line and outline can be same color as top bar"). */
+  #hqPanel#hqPanel.is-details .hq-close:not(#sh-x):not(#sh-y):not(#sh-z) svg{display:block!important;width:40px!important;height:40px!important;margin:0!important;stroke-width:1px!important}
+  #hqPanel#hqPanel.is-details .hq-close:not(#sh-x):not(#sh-y):not(#sh-z) svg path{vector-effect:non-scaling-stroke!important;stroke-width:1px!important}
   #hqPanel#hqPanel.is-details .hq-close:hover:not(#sh-x):not(#sh-y):not(#sh-z){background:var(--sh-violet)!important;border-color:var(--sh-violet)!important;color:var(--sh-paper)!important}
   #hqPanel#hqPanel.is-details .hq-close:focus-visible:not(#sh-x):not(#sh-y):not(#sh-z){outline:2px solid var(--sh-hover,var(--sh-ink))!important;outline-offset:2px!important}
   /* INFLUENCE MAP: THE KINDS are filter buttons (assets/influence-mode.js, measureButtons and setKind), each filled with
