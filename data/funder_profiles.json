@@ -928,6 +928,22 @@
   ],
   "batch": "fp48"
  },
+ "airtelmalawi": {
+  "name": "Airtel Malawi Plc",
+  "short": "Airtel Malawi",
+  "kind": "corp",
+  "what": "A telecommunications company re-registered as Airtel Malawi Plc on 18 November 2019 and listed in Malawi on 24 February 2020, owned through Bharti Airtel Malawi Holdings BV.",
+  "money": "Telecommunication services, with revenue of K270.97 billion in 2024.",
+  "site": "https://www.airtel.mw",
+  "city": "Lilongwe",
+  "country": "Malawi",
+  "address": "Airtel Complex, City Centre, Off Convention Drive, P.O. Box 57, Lilongwe",
+  "status": "done",
+  "sources": [
+   "https://assets.airtel.in/static-assets/cms/investor/docs/annual_results_2024_25/Airtel_Malawi_PLC.pdf"
+  ],
+  "batch": "fp49"
+ },
  "ajuntamentdebarcelona": {
   "name": "Ajuntament de Barcelona",
   "short": "Barcelona City Council",
@@ -2657,6 +2673,20 @@
   ],
   "batch": "fp3"
  },
+ "arubangovernment|Aruba": {
+  "name": "Government of Aruba",
+  "kind": "gov",
+  "what": "The government of Aruba, a constituent country of the Kingdom of the Netherlands with a constitution enacted in 1986, whose Cabinet exercises executive power on behalf of the governor.",
+  "site": "https://www.gobierno.aw",
+  "city": "Oranjestad",
+  "country": "Aruba",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Politics_of_Aruba",
+   "https://www.gobierno.aw/en"
+  ],
+  "batch": "fp49"
+ },
  "arup": {
   "name": "Arup Group Limited",
   "short": "Arup",
@@ -3990,6 +4020,23 @@
   ],
   "batch": "fp5"
  },
+ "bermuda": {
+  "name": "Bermuda Foundation",
+  "kind": "found",
+  "what": "Bermuda's community foundation, founded in 2013 and launched in January 2014, a registered charity (no. 948) with offices in Hamilton.",
+  "money": "Gifts from donors and fundholders and an endowment, with assets of $41.56 million in its 2026 year-end results.",
+  "arts": "It names the arts among the nonprofit fields its grants support.",
+  "site": "https://www.bermudafoundation.org",
+  "city": "Hamilton",
+  "country": "Bermuda",
+  "address": "Sterling House, 3rd Floor West, 16 Wesley Street, Hamilton HM 11",
+  "status": "done",
+  "sources": [
+   "https://www.bermudafoundation.org/",
+   "https://bermudacommunityfoundation.org/about/our-story/"
+  ],
+  "batch": "fp49"
+ },
  "bernardosher": {
   "name": "The Bernard Osher Foundation",
   "short": "Osher Foundation",
@@ -4909,6 +4956,23 @@
   ],
   "batch": "fp3"
  },
+ "butterfield": {
+  "name": "The Bank of N.T. Butterfield & Son Limited",
+  "short": "Butterfield",
+  "kind": "corp",
+  "what": "A bank and trust company established in 1858, listed in New York and Bermuda, with its registered office on Front Street in Hamilton, Bermuda.",
+  "money": "Bank and trust services, with net income of US$232 million in 2025.",
+  "site": "https://www.butterfieldgroup.com",
+  "city": "Hamilton",
+  "country": "Bermuda",
+  "address": "65 Front Street, Hamilton HM 12",
+  "status": "done",
+  "sources": [
+   "https://www.butterfieldgroup.com/",
+   "https://en.wikipedia.org/wiki/Butterfield_Bank"
+  ],
+  "batch": "fp49"
+ },
  "cabildodetenerife": {
   "name": "Cabildo Insular de Tenerife",
   "short": "Cabildo de Tenerife",
@@ -5463,6 +5527,21 @@
    "https://jdirving.com/en/our-business-division/agriculture/cavendish"
   ],
   "batch": "fp8"
+ },
+ "caymanislandsgovernment|Cayman Islands": {
+  "name": "Cayman Islands Government",
+  "kind": "gov",
+  "what": "The government of the Cayman Islands, a British Overseas Territory largely self-governed since a 2009 constitution, with a Premier as head of government and a Governor for the Crown.",
+  "site": "https://www.gov.ky",
+  "city": "George Town",
+  "country": "Cayman Islands",
+  "address": "Government Administration Building, 133 Elgin Avenue, George Town, Grand Cayman KY1-9000",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Government_of_the_Cayman_Islands",
+   "https://caymanprepared.ky/web/cabinetoffice/contact-us1"
+  ],
+  "batch": "fp49"
  },
  "cbkrotterdam": {
   "name": "Stichting Centrum Beeldende Kunst",
@@ -7047,6 +7126,19 @@
   ],
   "batch": "fp42"
  },
+ "cityofpointenoire|Republic of the Congo": {
+  "name": "Ville de Pointe-Noire",
+  "short": "City of Pointe-Noire",
+  "kind": "gov",
+  "what": "The municipality of Pointe-Noire in the Republic of the Congo, a full commune under a law of 18 November 1955, with Évelyne Tchitchelle as mayor since September 2022.",
+  "city": "Pointe-Noire",
+  "country": "Republic of the Congo",
+  "status": "done",
+  "sources": [
+   "https://fr.wikipedia.org/wiki/Pointe-Noire_(République_du_Congo)"
+  ],
+  "batch": "fp49"
+ },
  "cityofpoitiers|France": {
   "name": "Ville de Poitiers",
   "short": "City of Poitiers",
@@ -7491,6 +7583,23 @@
   ],
   "batch": "fp29"
  },
+ "cocacola": {
+  "name": "The Coca-Cola Company",
+  "short": "Coca-Cola",
+  "kind": "corp",
+  "what": "A public company listed in New York, incorporated in Atlanta in 1892 by Asa Griggs Candler.",
+  "money": "Sales of soft drinks and of concentrate to bottlers, with revenue of US$47.94 billion in 2025.",
+  "site": "https://www.coca-colacompany.com",
+  "city": "Atlanta",
+  "country": "United States",
+  "wrong_match": "The festival's partner page shows the brand's logo only and names no company that pays.",
+  "status": "thin",
+  "sources": [
+   "https://en.wikipedia.org/wiki/The_Coca-Cola_Company",
+   "https://www.bush-fire.com/partners/"
+  ],
+  "batch": "fp49"
+ },
  "cocof": {
   "name": "Commission communautaire française",
   "short": "COCOF",
@@ -7526,6 +7635,19 @@
    "https://www.elpais.com.co/informacion-comercial/colegio-aleman-de-cali-90-anos-de-influencia-en-el-sistema-educativo-0321.html"
   ],
   "batch": "fp26"
+ },
+ "collectifdesantiquairesdesaintgermaindesprs": {
+  "name": "Collectif des Antiquaires de Saint-Germain-des-Prés",
+  "kind": "priv",
+  "what": "A group of Paris antique dealers from Saint-Germain-des-Prés, with the dealer Robert Vallois as its lead figure.",
+  "arts": "It gave the works shown in the Petit Musée de la Récade in Benin.",
+  "city": "Paris",
+  "country": "France",
+  "status": "done",
+  "sources": [
+   "https://www.artribune.com/?p=789562"
+  ],
+  "batch": "fp49"
  },
  "collectiviteuropennedalsace": {
   "name": "Collectivité européenne d'Alsace",
@@ -8670,6 +8792,41 @@
    "https://en.wikipedia.org/wiki/DARPA"
   ],
   "batch": "fp34"
+ },
+ "dartenterprises": {
+  "name": "Dart Enterprises Ltd.",
+  "short": "Dart",
+  "kind": "corp",
+  "what": "A family office owned by Kenneth Dart, begun with one office in 1993 and headquartered at Camana Bay in the Cayman Islands.",
+  "money": "Investments in real estate, hospitality, finance and entertainment.",
+  "site": "https://www.dart.ky",
+  "city": "Camana Bay",
+  "country": "Cayman Islands",
+  "address": "89 Nexus Way, Camana Bay, Grand Cayman",
+  "status": "done",
+  "sources": [
+   "https://www.dart.ky",
+   "https://caymanfinance.ky/member/dart-family-office/"
+  ],
+  "batch": "fp49"
+ },
+ "davenportsponsorexhibitions": {
+  "name": "Davenport Development Ltd.",
+  "short": "Davenport",
+  "kind": "corp",
+  "what": "A Cayman Islands developer of homes established in 2005, with offices in George Town, Grand Cayman.",
+  "money": "Sales of the homes it develops.",
+  "arts": "It backed the 2023 exhibition 81 Degrees West at the National Gallery of the Cayman Islands.",
+  "site": "https://www.davenport.ky",
+  "city": "George Town",
+  "country": "Cayman Islands",
+  "address": "20 Caymanian Village Plaza, North Sound Way, George Town",
+  "status": "done",
+  "sources": [
+   "https://www.davenport.ky/",
+   "https://www.radiocayman.gov.ky/news/new-national-gallery-exhibition-explores-the-influence-of-maps-in-contemporary-caymanian-art"
+  ],
+  "batch": "fp49"
  },
  "davidgeffen": {
   "name": "David Geffen",
@@ -10630,6 +10787,19 @@
   ],
   "batch": "fp11"
  },
+ "europeandevelopment": {
+  "name": "European Development Fund",
+  "short": "EDF",
+  "kind": "gov",
+  "what": "A European Union fund for development aid to African, Caribbean and Pacific states and to overseas countries and territories, provided for by the 1957 Treaty of Rome.",
+  "money": "Contributions from the EU member states outside the EU general budget, €30.5 billion for the 11th fund of 2014 to 2020.",
+  "site": "https://eur-lex.europa.eu/EN/legal-content/summary/european-development-fund-edf.html",
+  "status": "done",
+  "sources": [
+   "https://eur-lex.europa.eu/EN/legal-content/summary/european-development-fund-edf.html"
+  ],
+  "batch": "fp49"
+ },
  "europeanregionaldevelopment": {
   "name": "European Regional Development Fund",
   "short": "ERDF",
@@ -10793,6 +10963,23 @@
    "https://corporate.exxonmobil.com/locations/qatar"
   ],
   "batch": "fp32"
+ },
+ "eycayman": {
+  "name": "EY Cayman Ltd.",
+  "short": "EY Cayman",
+  "kind": "corp",
+  "what": "The Cayman Islands firm of EY, on the Cayman Islands Monetary Authority list of approved auditors as Ernst & Young Ltd., with its office at Camana Bay.",
+  "money": "Fees for audit work.",
+  "site": "https://www.ey.com/en_ky",
+  "city": "Camana Bay",
+  "country": "Cayman Islands",
+  "address": "62 Forum Lane, Camana Bay, P.O. Box 510, Grand Cayman KY1-1106",
+  "status": "done",
+  "sources": [
+   "https://ey.com/en_ch/locations/cayman-islands",
+   "https://www.cima.ky/approved-auditor"
+  ],
+  "batch": "fp49"
  },
  "fairfieldcountybank|USA": {
   "name": "Fairfield County Bank",
@@ -11030,6 +11217,24 @@
    "https://it.wikipedia.org/wiki/Salvatore_Ferragamo_(azienda)"
   ],
   "batch": "fp20"
+ },
+ "ferring": {
+  "name": "Ferring Pharmaceuticals",
+  "short": "Ferring",
+  "kind": "corp",
+  "what": "A privately owned Swiss biopharmaceutical company, founded in 1950 in Malmö by Frederik Paulsen Sr and Eva Paulsen, with headquarters in Saint-Prex.",
+  "money": "Sales of medicines for reproductive health and gastroenterology, with revenue of over EUR 2.5 billion in 2025.",
+  "site": "https://www.ferring.com",
+  "city": "Saint-Prex",
+  "country": "Switzerland",
+  "address": "Chemin de la Vergognausaz 50, 1162 Saint-Prex",
+  "status": "done",
+  "sources": [
+   "https://www.ferring.com/for-the-first-time-ferring-reports-revenue-of-over-e2-5-billion-in-2025/",
+   "https://www.ferring.com/about-ferring/ferring-group-of-companies/our-history-and-milestones/",
+   "https://en.wikipedia.org/wiki/Ferring_Pharmaceuticals"
+  ],
+  "batch": "fp50"
  },
  "ferroviedellostato": {
   "name": "Ferrovie dello Stato Italiane S.p.A.",
@@ -12603,6 +12808,22 @@
   ],
   "batch": "fp12"
  },
+ "galerievallois": {
+  "name": "Galerie Vallois",
+  "kind": "corp",
+  "what": "A Paris gallery on rue de Seine, where Robert and Cheska Vallois set up an Art Déco gallery in 1971 and Robert Vallois added a contemporary one in 1983.",
+  "money": "Sales of Art Déco and contemporary art.",
+  "site": "https://galerierobertvallois.fr",
+  "city": "Paris",
+  "country": "France",
+  "address": "41, rue de Seine, 75006 Paris",
+  "status": "done",
+  "sources": [
+   "https://galerierobertvallois.fr/",
+   "https://www.artribune.com/?p=789562"
+  ],
+  "batch": "fp49"
+ },
  "galleriessuchasgagosian": {
   "name": "Gagosian",
   "kind": "corp",
@@ -13070,6 +13291,23 @@
   ],
   "batch": "fp13"
  },
+ "getty": {
+  "name": "J. Paul Getty Trust",
+  "short": "Getty",
+  "kind": "found",
+  "what": "A trust founded in 1953 by J. Paul Getty, founder of Getty Oil, that runs the Getty Museum, Research Institute, Conservation Institute and Getty Foundation in Los Angeles.",
+  "money": "An endowment of US$9.4 billion (2025) built on Getty's bequest, which included nearly $660 million in Getty Oil stock received in 1982.",
+  "arts": "The Getty Foundation gives grants to museums and cultural institutions worldwide.",
+  "site": "https://www.getty.edu",
+  "city": "Los Angeles",
+  "country": "United States",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/J._Paul_Getty_Trust",
+   "https://www.getty.edu/about/"
+  ],
+  "batch": "fp4"
+ },
  "ghanatourismauthority": {
   "name": "Ghana Tourism Authority",
   "short": "GTA",
@@ -13400,6 +13638,38 @@
   ],
   "batch": "fp44"
  },
+ "governmentofchina|Maldives": {
+  "name": "State Council of the People's Republic of China",
+  "short": "Government of China",
+  "kind": "gov",
+  "what": "The Central People's Government of China, the country's supreme administrative organ, led by the premier, with its seat at Zhongnanhai in Beijing.",
+  "money": "The state budget of China, with government revenue of CNY 33.229 trillion in 2023.",
+  "site": "https://english.www.gov.cn",
+  "city": "Beijing",
+  "country": "China",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/State_Council_of_China",
+   "https://en.wikipedia.org/wiki/Economy_of_China"
+  ],
+  "batch": "fp50"
+ },
+ "governmentofguyana|Guyana": {
+  "name": "Government of Guyana",
+  "kind": "gov",
+  "what": "The national government of Guyana, led by a president who is head of state and head of government, with its parliament in Georgetown.",
+  "money": "The state budget of Guyana, which took in about USD 2.6 billion of oil revenue in 2024.",
+  "site": "https://portal.gov.gy",
+  "city": "Georgetown",
+  "country": "Guyana",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Politics_of_Guyana",
+   "https://en.wikipedia.org/wiki/Economy_of_Guyana",
+   "https://portal.gov.gy/agencies/ministry-of-culture,-youth-&-sport"
+  ],
+  "batch": "fp50"
+ },
  "governmentofindia|India": {
   "name": "Government of India",
   "kind": "gov",
@@ -13462,6 +13732,86 @@
   ],
   "batch": "fp36"
  },
+ "governmentofkosovo|Kosovo": {
+  "name": "Government of the Republic of Kosovo",
+  "short": "Government of Kosovo",
+  "kind": "gov",
+  "what": "The executive authority of the Republic of Kosovo, made up of ministers and led by a prime minister whom the Assembly elects, seated in Pristina.",
+  "money": "The state budget of Kosovo, where taxes made up about 81% of revenue in 2016, with VAT the largest.",
+  "site": "https://kryeministri.rks-gov.net",
+  "city": "Pristina",
+  "country": "Kosovo",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Government_of_Kosovo",
+   "https://en.wikipedia.org/wiki/Economy_of_Kosovo"
+  ],
+  "batch": "fp50"
+ },
+ "governmentofkyrgyzrepublic|Kyrgyzstan": {
+  "name": "Cabinet of Ministers of the Kyrgyz Republic",
+  "short": "Government of the Kyrgyz Republic",
+  "kind": "gov",
+  "what": "The executive body of Kyrgyzstan, led by the Chairman of the Cabinet of Ministers, with its headquarters at the White House in Bishkek.",
+  "money": "The state budget of Kyrgyzstan, with government revenue of USD 2.169 billion in 2017 (estimate).",
+  "site": "https://www.gov.kg",
+  "city": "Bishkek",
+  "country": "Kyrgyzstan",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cabinet_of_Ministers_of_the_Kyrgyz_Republic",
+   "https://en.wikipedia.org/wiki/Economy_of_Kyrgyzstan"
+  ],
+  "batch": "fp50"
+ },
+ "governmentoflaos|Laos": {
+  "name": "Government of the Lao People's Democratic Republic",
+  "short": "Government of Laos",
+  "kind": "gov",
+  "what": "The national government of Laos, a unitary communist state with a prime minister as head of government, in the capital Vientiane.",
+  "money": "The state budget of Laos, with government revenue of USD 2.288 billion in 2022 (estimate).",
+  "city": "Vientiane",
+  "country": "Laos",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Politics_of_Laos",
+   "https://en.wikipedia.org/wiki/Economy_of_Laos",
+   "https://en.wikipedia.org/wiki/Vientiane"
+  ],
+  "batch": "fp50"
+ },
+ "governmentofmonaco|Monaco": {
+  "name": "Government of Monaco",
+  "kind": "gov",
+  "what": "The executive of the Principality of Monaco, a council of six chaired by the Minister of State under the authority of the Prince.",
+  "money": "The state budget of Monaco, with government revenue of EUR 2.19 billion in 2023.",
+  "site": "https://en.gouv.mc",
+  "city": "Monaco",
+  "country": "Monaco",
+  "status": "done",
+  "sources": [
+   "https://web.archive.org/web/20251207061803/https://en.gouv.mc/Government-Institutions/The-Government",
+   "https://en.wikipedia.org/wiki/Council_of_Government_of_Monaco",
+   "https://en.wikipedia.org/wiki/Politics_of_Monaco",
+   "https://en.wikipedia.org/wiki/Economy_of_Monaco"
+  ],
+  "batch": "fp50"
+ },
+ "governmentofmyanmar|Myanmar": {
+  "name": "Union Government of Myanmar",
+  "short": "Government of Myanmar",
+  "kind": "gov",
+  "what": "The national government of Myanmar, seated in Naypyidaw, in place since 2026 under Min Aung Hlaing, who chaired the military council set up after the February 2021 coup.",
+  "money": "The state budget of Myanmar.",
+  "city": "Naypyidaw",
+  "country": "Myanmar",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Politics_of_Myanmar",
+   "https://en.wikipedia.org/wiki/Naypyidaw"
+  ],
+  "batch": "fp50"
+ },
  "governmentofnorthkorea|North Korea": {
   "name": "Government of the Democratic People's Republic of Korea",
   "short": "North Korean government",
@@ -13509,6 +13859,20 @@
    "https://en.wikipedia.org/wiki/Government_of_Punjab,_Pakistan"
   ],
   "batch": "fp44"
+ },
+ "governmentofsamoa|Samoa": {
+  "name": "Government of Samoa",
+  "kind": "gov",
+  "what": "The national government of Samoa, independent since 1 January 1962, in which the Prime Minister and Cabinet lead 15 ministries from the capital Apia.",
+  "site": "https://www.samoagovt.ws",
+  "city": "Apia",
+  "country": "Samoa",
+  "status": "done",
+  "sources": [
+   "https://www.samoagovt.ws/",
+   "https://en.wikipedia.org/wiki/Politics_of_Samoa"
+  ],
+  "batch": "fp49"
  },
  "governmentofsindhownspalace|Pakistan": {
   "name": "Government of Sindh",
@@ -14007,6 +14371,23 @@
   ],
   "batch": "fp25"
  },
+ "hamiltonprincesshotel": {
+  "name": "The Hamilton Princess Hotel & Beach Club",
+  "short": "Hamilton Princess",
+  "kind": "corp",
+  "what": "A hotel in Pembroke Parish beside the City of Hamilton, Bermuda, opened on 1 January 1885 and run as part of the Fairmont chain.",
+  "money": "Hotel trade, owned since 2012 by BERCO, a company of the Bermudian Green family.",
+  "site": "https://www.thehamiltonprincess.com",
+  "city": "Pembroke Parish",
+  "country": "Bermuda",
+  "address": "76 Pitts Bay Road, HM08",
+  "status": "done",
+  "sources": [
+   "https://www.thehamiltonprincess.com/",
+   "https://en.wikipedia.org/wiki/Hamilton_Princess_%26_Beach_Club"
+  ],
+  "batch": "fp49"
+ },
  "hanafinancial": {
   "name": "Hana Financial Group Inc.",
   "short": "Hana Financial",
@@ -14446,6 +14827,25 @@
    "https://en.wikipedia.org/wiki/Hera_(company)"
   ],
   "batch": "fp44"
+ },
+ "heritagemalta": {
+  "name": "Heritage Malta",
+  "kind": "gov",
+  "what": "Malta's national agency for museums and cultural heritage, created by the Cultural Heritage Act of 2002 in place of the Museums Department, with its head office in Kalkara.",
+  "money": "Ticket sales and a government allocation, EUR 6 million and EUR 12 million in 2022.",
+  "arts": "It manages over 90 museums, landmarks, national monuments and underwater sites.",
+  "site": "https://heritagemalta.mt",
+  "city": "Kalkara",
+  "country": "Malta",
+  "address": "35, Dawret Fra Giovanni Bichi, Kalkara KKR 1280",
+  "status": "done",
+  "sources": [
+   "https://heritagemalta.mt/about/",
+   "https://heritagemalta.mt/",
+   "https://en.wikipedia.org/wiki/Heritage_Malta",
+   "https://www.maltatoday.com.mt/news/national/123192/heritage_malta_made_6_million_in_ticket_sales"
+  ],
+  "batch": "fp50"
  },
  "heritavzw": {
   "name": "Herita vzw",
@@ -14988,6 +15388,19 @@
   ],
   "batch": "fp4"
  },
+ "huizhoumunicipalpeoplesgovernmentofguangdong|Samoa": {
+  "name": "Huizhou Municipal People's Government",
+  "kind": "gov",
+  "what": "The government of Huizhou, a prefecture-level city in Guangdong province, China, with its seat in Huicheng District.",
+  "city": "Huizhou",
+  "country": "China",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Huizhou",
+   "https://www.rnz.co.nz/international/pacific-news/357584/building-of-chinese-funded-samoa-arts-centre-underway"
+  ],
+  "batch": "fp49"
+ },
  "humanitarianprojects": {
   "name": "Fond gumanitarnykh proektov",
   "short": "Humanitarian Projects Foundation",
@@ -15146,6 +15559,21 @@
   ],
   "batch": "fp31"
  },
+ "hyundaidepartmentstore|South Korea": {
+  "name": "Hyundai Department Store Co., Ltd.",
+  "short": "Hyundai Department Store",
+  "kind": "corp",
+  "what": "A South Korean department store operator in the Hyundai Department Store Group, which spun off from Hyundai Group in 1999; it began as Keumgang Development Industries in 1971.",
+  "money": "Sales at its department stores, including the Apgujeong flagship in Seoul opened in 1985, and at the group's duty-free shops.",
+  "site": "https://www.ehyundai.com",
+  "city": "Seoul",
+  "country": "South Korea",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hyundai_Department_Store_Group"
+  ],
+  "batch": "fp14"
+ },
  "hyundaimotor": {
   "name": "Hyundai Motor Company",
   "short": "Hyundai Motor",
@@ -15163,21 +15591,6 @@
    "https://en.wikipedia.org/wiki/Hyundai_Motor_Company"
   ],
   "batch": "fp2"
- },
- "hyundaidepartmentstore|South Korea": {
-  "name": "Hyundai Department Store Co., Ltd.",
-  "short": "Hyundai Department Store",
-  "kind": "corp",
-  "what": "A South Korean department store operator in the Hyundai Department Store Group, which spun off from Hyundai Group in 1999; it began as Keumgang Development Industries in 1971.",
-  "money": "Sales at its department stores, including the Apgujeong flagship in Seoul opened in 1985, and at the group's duty-free shops.",
-  "site": "https://www.ehyundai.com",
-  "city": "Seoul",
-  "country": "South Korea",
-  "status": "done",
-  "sources": [
-   "https://en.wikipedia.org/wiki/Hyundai_Department_Store_Group"
-  ],
-  "batch": "fp14"
  },
  "hyundaipresentedfirstshow": {
   "name": "Hyundai Motor Company",
@@ -15814,6 +16227,24 @@
   ],
   "batch": "fp44"
  },
+ "ita": {
+  "name": "Banco Itaú Unibanco S.A.",
+  "short": "Itaú Unibanco",
+  "kind": "corp",
+  "what": "Brazil's largest bank, formed in 2008 by the merger of Banco Itaú and Unibanco, headquartered in São Paulo and controlled by the Itaúsa conglomerate.",
+  "money": "Banking and financial services across Latin America, Europe and Asia: revenue of US$33.2 billion and net income of US$8.8 billion in 2025.",
+  "arts": "It owns Itaú Cultural, a cultural institute on Avenida Paulista in São Paulo founded in 1987, which has run the Rumos grant programme since 1997.",
+  "site": "https://www.itau.com.br",
+  "city": "São Paulo",
+  "country": "Brazil",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ita%C3%BA_Unibanco",
+   "https://en.wikipedia.org/wiki/Ita%C3%BA_Cultural",
+   "https://www.itaucultural.org.br/"
+  ],
+  "batch": "fp14"
+ },
  "italianministryofculture|Italy": {
   "name": "Ministero della Cultura",
   "short": "Italian Ministry of Culture",
@@ -15848,24 +16279,6 @@
    "https://en.wikipedia.org/wiki/Mondo_TV"
   ],
   "batch": "fp17"
- },
- "ita": {
-  "name": "Banco Itaú Unibanco S.A.",
-  "short": "Itaú Unibanco",
-  "kind": "corp",
-  "what": "Brazil's largest bank, formed in 2008 by the merger of Banco Itaú and Unibanco, headquartered in São Paulo and controlled by the Itaúsa conglomerate.",
-  "money": "Banking and financial services across Latin America, Europe and Asia: revenue of US$33.2 billion and net income of US$8.8 billion in 2025.",
-  "arts": "It owns Itaú Cultural, a cultural institute on Avenida Paulista in São Paulo founded in 1987, which has run the Rumos grant programme since 1997.",
-  "site": "https://www.itau.com.br",
-  "city": "São Paulo",
-  "country": "Brazil",
-  "status": "done",
-  "sources": [
-   "https://en.wikipedia.org/wiki/Ita%C3%BA_Unibanco",
-   "https://en.wikipedia.org/wiki/Ita%C3%BA_Cultural",
-   "https://www.itaucultural.org.br/"
-  ],
-  "batch": "fp14"
  },
  "jaapharten": {
   "name": "Stichting Jaap Harten Fonds",
@@ -18405,6 +18818,20 @@
   ],
   "batch": "fp45"
  },
+ "luys": {
+  "name": "Luys Foundation",
+  "kind": "found",
+  "what": "A private scholarship foundation in Armenia, founded in 2009 by Serzh Sargsyan and Tigran Sargsyan, then president and prime minister, which let its staff go in May 2018.",
+  "money": "Donations, the largest from Electric Networks of Armenia, which gave AMD 1.3 billion in 2013 and AMD 1.5 billion in 2014.",
+  "country": "Armenia",
+  "status": "done",
+  "sources": [
+   "https://anca.org/armenian-students-may-have-to-reject-offers-to-worlds-top-schools-after-luys-scholarship-program-nixed/",
+   "https://www.hetq.am/en/article/61648",
+   "https://en.wikipedia.org/wiki/Luys_Foundation"
+  ],
+  "batch": "fp50"
+ },
  "macallan": {
   "name": "The Macallan",
   "kind": "corp",
@@ -18640,6 +19067,23 @@
   ],
   "batch": "fp32"
  },
+ "maples": {
+  "name": "Maples Group",
+  "kind": "corp",
+  "what": "A law and financial services firm founded in 1962 as MacDonald and Maples, with headquarters at Ugland House in George Town, Cayman Islands.",
+  "money": "Fees for legal and fund services.",
+  "arts": "The firm says it promotes education, literacy, sports and the arts, and its Maples Foundation in the Cayman Islands funds local projects.",
+  "site": "https://www.maples.com",
+  "city": "George Town",
+  "country": "Cayman Islands",
+  "address": "Ugland House, 121 South Church Street, George Town",
+  "status": "done",
+  "sources": [
+   "https://www.maples.com/en/about-us",
+   "https://en.wikipedia.org/wiki/Maples_Group"
+  ],
+  "batch": "fp49"
+ },
  "mare": {
   "name": "Fundația MARe",
   "short": "MARe Foundation",
@@ -18844,6 +19288,23 @@
    "https://en.wikipedia.org/wiki/MBH_Bank"
   ],
   "batch": "fp16"
+ },
+ "mcbcallsmuseumitsculturalarm": {
+  "name": "MCB Group Limited",
+  "short": "MCB Group",
+  "kind": "corp",
+  "what": "A financial services parent company incorporated on 5 August 2013 and listed in Mauritius, owner of The Mauritius Commercial Bank Ltd, with head office in Port Louis.",
+  "money": "Bank and financial services in Mauritius and abroad, with income of Rs 47.1 billion from operations in its 2026 financial year.",
+  "site": "https://www.mcbgroup.com",
+  "city": "Port Louis",
+  "country": "Mauritius",
+  "address": "9-15 Sir William Newton Street, Port Louis",
+  "status": "done",
+  "sources": [
+   "https://www.mcbgroup.com/about-us",
+   "https://en.wikipedia.org/wiki/MCB_Group"
+  ],
+  "batch": "fp49"
  },
  "mcommemutuelle": {
   "name": "M comme Mutuelle",
@@ -19326,6 +19787,18 @@
   ],
   "batch": "fp39"
  },
+ "ministryofcultureandarts|Republic of the Congo": {
+  "name": "Ministère de la culture, des arts, du patrimoine national et de l'industrie touristique",
+  "short": "Ministry of Culture and Arts",
+  "kind": "gov",
+  "what": "The culture ministry of the Republic of the Congo, which a government decree of 28 April 2026 names with arts, national heritage and the tourist industry in its title.",
+  "country": "Republic of the Congo",
+  "status": "done",
+  "sources": [
+   "https://sgg.cg/JO/2026/congo-jo-2026-27.pdf"
+  ],
+  "batch": "fp49"
+ },
  "ministryofcultureandfinearts|Cambodia": {
   "name": "Ministry of Culture and Fine Arts",
   "short": "MCFA",
@@ -19425,6 +19898,22 @@
   ],
   "batch": "fp27"
  },
+ "ministryofcultureyouthandsport|Guyana": {
+  "name": "Ministry of Culture, Youth & Sport",
+  "short": "MoCYS",
+  "kind": "gov",
+  "what": "A ministry of the Government of Guyana that supports cultural institutions and sport, with its office on Main Street in Georgetown.",
+  "money": "The state budget of Guyana.",
+  "site": "https://portal.gov.gy/agencies/ministry-of-culture,-youth-&-sport",
+  "city": "Georgetown",
+  "country": "Guyana",
+  "address": "71-72 Main Street, Georgetown",
+  "status": "done",
+  "sources": [
+   "https://portal.gov.gy/agencies/ministry-of-culture,-youth-&-sport"
+  ],
+  "batch": "fp50"
+ },
  "ministryofculture|North Macedonia": {
   "name": "Министерство за култура и туризам",
   "short": "Ministry of Culture and Tourism of North Macedonia",
@@ -19507,6 +19996,23 @@
   ],
   "batch": "fp17"
  },
+ "ministryofeducationandculture|Samoa": {
+  "name": "Ministry of Education and Culture",
+  "short": "MEC",
+  "kind": "gov",
+  "what": "A ministry of the Government of Samoa, called the Ministry of Education, Sports and Culture in 2018, with culture among its service areas.",
+  "site": "https://www.mesc.gov.ws",
+  "city": "Apia",
+  "country": "Samoa",
+  "address": "Malifa Headquarters, Apia",
+  "status": "done",
+  "sources": [
+   "https://mesc.gov.ws/about-us",
+   "https://mesc.gov.ws/contact-us",
+   "https://www.rnz.co.nz/international/pacific-news/357584/building-of-chinese-funded-samoa-arts-centre-underway"
+  ],
+  "batch": "fp49"
+ },
  "ministryoffinanceofethiopia|Ethiopia": {
   "name": "Ministry of Finance",
   "kind": "gov",
@@ -19521,6 +20027,19 @@
    "https://web.archive.org/web/20261005101217/https://www.mofed.gov.et/"
   ],
   "batch": "fp45"
+ },
+ "ministryofhydrocarbons|Republic of the Congo": {
+  "name": "Ministère des hydrocarbures",
+  "short": "Ministry of Hydrocarbons",
+  "kind": "gov",
+  "what": "The ministry of the Republic of the Congo that carries out national policy on liquid and gaseous hydrocarbons, led since May 2026 by Stev Simplice Onanga.",
+  "country": "Republic of the Congo",
+  "status": "done",
+  "sources": [
+   "https://www.sgg.cg/ccm/compte-rendu-cm-09-decembre-2026.pdf",
+   "https://fr.allafrica.com/stories/202605060246.html"
+  ],
+  "batch": "fp49"
  },
  "ministryofinterior|Italy": {
   "name": "Ministero dell'Interno",
@@ -19869,6 +20388,25 @@
   ],
   "batch": "fp46"
  },
+ "moribuilding": {
+  "name": "Mori Building Co., Ltd.",
+  "short": "Mori Building",
+  "kind": "corp",
+  "what": "A Tokyo property developer founded on 2 June 1959, grown out of Mori Fudosan, which Taikichiro Mori set up in 1955.",
+  "money": "Developing, leasing and managing offices, homes, shops and hotels; the Mori family owns 95.94%.",
+  "arts": "It opened the Mori Arts Center, with an art museum, on the upper floors of Roppongi Hills Mori Tower in 2003.",
+  "site": "https://www.mori.co.jp/en/",
+  "city": "Tokyo",
+  "country": "Japan",
+  "address": "Roppongi Hills Mori Tower, 6-10-1 Roppongi, Minato-ku, Tokyo 106-6155",
+  "status": "done",
+  "sources": [
+   "https://www.mori.co.jp/en/company/profile/",
+   "https://www.mori.co.jp/en/company/history/",
+   "https://en.wikipedia.org/wiki/Mori_Building_Company"
+  ],
+  "batch": "fp17"
+ },
  "moriprovan": {
   "name": "Mori Provan Foundation",
   "kind": "found",
@@ -20014,6 +20552,21 @@
    "https://www.mpb.com/en-us/content/latest-from-mpb/financial-results-fy25"
   ],
   "batch": "fp39"
+ },
+ "mtneswatini": {
+  "name": "MTN Eswatini",
+  "kind": "corp",
+  "what": "A mobile phone company active since 1998 with headquarters at Ezulwini, owned 41% by SPTC and 30% by MTN Group.",
+  "money": "Voice and data services for over 950,000 subscribers.",
+  "site": "https://www.mtn.co.sz",
+  "city": "Ezulwini",
+  "country": "Eswatini",
+  "address": "Mahlalekhukhwini House, Portion 14 of Farm 50, Cnr MR103 & Nshakabili Road, Ezulwini",
+  "status": "done",
+  "sources": [
+   "https://www.mtn.co.sz/?p=7895"
+  ],
+  "batch": "fp49"
  },
  "mtropoledelyon": {
   "name": "Métropole de Lyon",
@@ -20433,6 +20986,40 @@
   ],
   "batch": "fp18"
  },
+ "nationalbankofmalawimk1million": {
+  "name": "National Bank of Malawi plc",
+  "short": "NBM",
+  "kind": "corp",
+  "what": "A commercial bank established in 1971 by a merger of Barclays Bank DCO and Standard Bank, listed in Malawi since August 2000, with headquarters in Blantyre.",
+  "money": "Bank profits, K197,970 million after tax in 2025, with Press Corporation plc as 51.5% shareholder.",
+  "site": "https://www.natbank.co.mw",
+  "city": "Blantyre",
+  "country": "Malawi",
+  "address": "7 Henderson Street, Blantyre",
+  "status": "done",
+  "sources": [
+   "https://www.natbank.co.mw/about-us",
+   "https://en.wikipedia.org/wiki/National_Bank_of_Malawi"
+  ],
+  "batch": "fp49"
+ },
+ "nationalcentreforculturalheritage": {
+  "name": "National Centre for Cultural Heritage",
+  "kind": "gov",
+  "what": "A public body of the Maldives, formed in September 2019 when the president renamed the Department of Heritage under the Heritage Act, with its office in Malé.",
+  "money": "The state budget of the Maldives.",
+  "site": "https://heritage.gov.mv",
+  "city": "Malé",
+  "country": "Maldives",
+  "address": "2nd Floor, The National Museum, Chaandhanee Magu, Malé 20026",
+  "status": "done",
+  "sources": [
+   "https://presidency.gov.mv/Press/Article/22233",
+   "https://heritage.gov.mv/about",
+   "https://heritage.gov.mv/contact"
+  ],
+  "batch": "fp50"
+ },
  "nationalcultural": {
   "name": "Nemzeti Kulturális Alap",
   "short": "National Cultural Fund of Hungary",
@@ -20501,6 +21088,23 @@
    "https://en.wikipedia.org/wiki/National_Geographic_Society"
   ],
   "batch": "fp18"
+ },
+ "nationalinstituteofcultureandhistory": {
+  "name": "National Institute of Culture and History",
+  "short": "NICH",
+  "kind": "gov",
+  "what": "A statutory board under Belize's Ministry of Education, Culture, Science and Technology, set up by an Act in force from 1 September 2003, with offices in Belmopan and Belize City.",
+  "money": "Sums voted by the National Assembly of Belize, plus fees and sales from its own business, under section 23 of its Act.",
+  "arts": "It administers the Belize Culture Fund, a small-grants programme for cultural heritage and the expressive arts.",
+  "site": "https://nichbelize.org",
+  "country": "Belize",
+  "status": "done",
+  "sources": [
+   "https://ticketing.nichbelize.org/wp-content/uploads/2025/11/Cap-331-National-Institute-of-Culture-and-History-Act_2020.pdf",
+   "https://nichbelize.org",
+   "https://archive.channel5belize.com/archives/14637"
+  ],
+  "batch": "fp50"
  },
  "nationallotterycommunity": {
   "name": "The National Lottery Community Fund",
@@ -22141,6 +22745,21 @@
   ],
   "batch": "fp6"
  },
+ "patanmuseumdevelopmentcommittee": {
+  "name": "Patan Museum Development Committee",
+  "kind": "gov",
+  "what": "The semi-autonomous public board that runs the Patan Museum in Lalitpur, Nepal, set up under a development committee law adapted for a cultural institution.",
+  "money": "Ticket sales to tourists, plus income from a café and a gift shop.",
+  "site": "https://patanmuseum.gov.np",
+  "city": "Lalitpur",
+  "country": "Nepal",
+  "status": "done",
+  "sources": [
+   "https://nepalitimes.com/not-just-a-museum-piece",
+   "https://patanmuseum.gov.np/"
+  ],
+  "batch": "fp50"
+ },
  "patio": {
   "name": "Fondation Simón I. Patiño",
   "short": "Patiño Foundation",
@@ -22219,23 +22838,6 @@
    "https://es.wikipedia.org/wiki/Interceramic"
   ],
   "batch": "fp14"
- },
- "getty": {
-  "name": "J. Paul Getty Trust",
-  "short": "Getty",
-  "kind": "found",
-  "what": "A trust founded in 1953 by J. Paul Getty, founder of Getty Oil, that runs the Getty Museum, Research Institute, Conservation Institute and Getty Foundation in Los Angeles.",
-  "money": "An endowment of US$9.4 billion (2025) built on Getty's bequest, which included nearly $660 million in Getty Oil stock received in 1982.",
-  "arts": "The Getty Foundation gives grants to museums and cultural institutions worldwide.",
-  "site": "https://www.getty.edu",
-  "city": "Los Angeles",
-  "country": "United States",
-  "status": "done",
-  "sources": [
-   "https://en.wikipedia.org/wiki/J._Paul_Getty_Trust",
-   "https://www.getty.edu/about/"
-  ],
-  "batch": "fp4"
  },
  "paulhamlyn": {
   "name": "Paul Hamlyn Foundation",
@@ -23755,6 +24357,23 @@
   ],
   "batch": "fp40"
  },
+ "republicofchina|Belize": {
+  "name": "Government of the Republic of China",
+  "short": "Government of Taiwan",
+  "kind": "gov",
+  "what": "The national government of Taiwan, made up of the presidency and five branches called Yuan, with its seat in Taipei.",
+  "money": "The state budget of Taiwan, with government revenue of TWD 4.18 trillion in 2024.",
+  "site": "https://www.taiwan.gov.tw",
+  "city": "Taipei",
+  "country": "Taiwan",
+  "status": "done",
+  "sources": [
+   "https://www.taiwan.gov.tw/content_4.php",
+   "https://en.wikipedia.org/wiki/Government_of_the_Republic_of_China",
+   "https://en.wikipedia.org/wiki/Economy_of_Taiwan"
+  ],
+  "batch": "fp50"
+ },
  "republicofkosovoministries|Kosovo": {
   "name": "Ministria e Kulturës, Rinisë dhe Sportit",
   "short": "Kosovo Ministry of Culture, Youth and Sport",
@@ -24342,6 +24961,21 @@
    "https://en.wikipedia.org/wiki/Royal_Commission_for_Al-Ula"
   ],
   "batch": "fp46"
+ },
+ "royalgovernmentofbhutanleasesland|Bhutan": {
+  "name": "Royal Government of Bhutan",
+  "kind": "gov",
+  "what": "The government of Bhutan, a constitutional monarchy since 2008, where a council of ministers under the prime minister holds executive power, seated at Tashichho Dzong in Thimphu.",
+  "money": "The state budget of Bhutan, USD 655.3 million of revenue in 2017, with nearly one quarter of expenditure financed by India.",
+  "city": "Thimphu",
+  "country": "Bhutan",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Politics_of_Bhutan",
+   "https://en.wikipedia.org/wiki/Economy_of_Bhutan",
+   "https://en.wikipedia.org/wiki/Thimphu"
+  ],
+  "batch": "fp50"
  },
  "royalinstituteofbritisharchitects": {
   "name": "Royal Institute of British Architects",
@@ -25646,6 +26280,25 @@
   ],
   "batch": "fp40"
  },
+ "socitdesbainsdemer": {
+  "name": "Société des Bains de Mer de Monaco",
+  "short": "SBM",
+  "kind": "corp",
+  "what": "A listed Monaco company founded in 1863 by decree of Prince Charles III, majority owned by the Monegasque State, with its office on Place du Casino.",
+  "money": "Hotels and casinos in Monaco, with revenue of EUR 768 million in the year to 31 March 2025.",
+  "site": "https://www.montecarlosbm-corporate.com",
+  "city": "Monaco",
+  "country": "Monaco",
+  "address": "Place du Casino, 98000 Monaco",
+  "status": "done",
+  "sources": [
+   "https://www.montecarlosbm-corporate.com/the-company/history/",
+   "https://www.montecarlosbm-corporate.com/finance-2/share/",
+   "https://www.montecarlosbm-corporate.com/the-company/overview/",
+   "https://monacolife.net/monte-carlo-sbm-posts-record-breaking-revenue-strong-profits-in-latest-fiscal-report"
+  ],
+  "batch": "fp50"
+ },
  "socitgnrale": {
   "name": "Société Générale S.A.",
   "short": "Société Générale",
@@ -26123,6 +26776,25 @@
   ],
   "batch": "fp47"
  },
+ "stategovernment|pyramid-of-tirana": {
+  "name": "Këshilli i Ministrave",
+  "short": "Government of Albania",
+  "kind": "gov",
+  "what": "The principal executive organ of the Albanian government, led by the prime minister, with headquarters on Dëshmorët e Kombit Boulevard in Tirana.",
+  "money": "The state budget of Albania, with revenue of ALL 754.6 billion (EUR 7.7 billion) in 2025.",
+  "site": "https://www.kryeministria.al",
+  "city": "Tirana",
+  "country": "Albania",
+  "address": "Bulevardi Dëshmorët e Kombit, Tirana",
+  "wrong_match": "The atlas name State government is a fragment of a sentence about the Albanian state.",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Council_of_Ministers_(Albania)",
+   "https://en.wikipedia.org/wiki/Economy_of_Albania",
+   "https://web.archive.org/web/20261224084054/https://kryeministria.al/en/"
+  ],
+  "batch": "fp50"
+ },
  "statelegislature|USA": {
   "name": "New York State Legislature",
   "kind": "gov",
@@ -26225,6 +26897,23 @@
   ],
   "batch": "fp40"
  },
+ "stateofliechtenstein|Liechtenstein": {
+  "name": "Government of the Principality of Liechtenstein",
+  "short": "State of Liechtenstein",
+  "kind": "gov",
+  "what": "The government of the Principality of Liechtenstein, a collegial body of the prime minister and four ministers, proposed by Parliament and appointed by the Prince, seated in Vaduz.",
+  "money": "The state budget of Liechtenstein.",
+  "site": "https://www.regierung.li",
+  "city": "Vaduz",
+  "country": "Liechtenstein",
+  "address": "Regierungsgebäude, Peter-Kaiser-Platz 1, 9490 Vaduz",
+  "status": "done",
+  "sources": [
+   "https://www.regierung.li/en/",
+   "https://www.regierung.li/"
+  ],
+  "batch": "fp50"
+ },
  "stateoflowersaxony|Germany": {
   "name": "Niedersächsisches Ministerium für Wissenschaft und Kultur",
   "short": "Lower Saxony Ministry for Science and Culture",
@@ -26241,6 +26930,22 @@
    "https://www.mwk.niedersachsen.de/impressum/impressum-18442.html"
   ],
   "batch": "fp4"
+ },
+ "stateofqatar|Bosnia and Herzegovina": {
+  "name": "State of Qatar",
+  "kind": "gov",
+  "what": "The government of Qatar, a hereditary monarchy ruled by the House of Thani, where the emir appoints the prime minister and cabinet, in the capital Doha.",
+  "money": "The state budget of Qatar, where oil and gas account for more than 70% of government revenue.",
+  "site": "https://www.gco.gov.qa",
+  "city": "Doha",
+  "country": "Qatar",
+  "status": "done",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Politics_of_Qatar",
+   "https://en.wikipedia.org/wiki/Economy_of_Qatar",
+   "https://en.wikipedia.org/wiki/Doha"
+  ],
+  "batch": "fp50"
  },
  "stateofsopaulo|Brazil": {
   "name": "Governo do Estado de São Paulo",
@@ -26737,6 +27442,23 @@
   ],
   "batch": "fp22"
  },
+ "taiwanicdf": {
+  "name": "International Cooperation and Development Fund",
+  "short": "TaiwanICDF",
+  "kind": "gov",
+  "what": "A foundation affiliated with Taiwan's Ministry of Foreign Affairs, established on 1 July 1996 and headquartered in Taipei.",
+  "money": "Revenue earned on its fund, which it invests and lends.",
+  "site": "https://www.icdf.org.tw",
+  "city": "Taipei",
+  "country": "Taiwan",
+  "address": "12-15F, No. 9, Lane 62, TianMu West Rd., Taipei 111047",
+  "status": "done",
+  "sources": [
+   "https://www.icdf.org.tw/wSite/ct?xItem=4470&ctNode=31511&mp=2",
+   "https://en.wikipedia.org/wiki/TaiwanICDF"
+  ],
+  "batch": "fp49"
+ },
  "takasagothermalengineering": {
   "name": "Takasago Thermal Engineering Co., Ltd.",
   "kind": "corp",
@@ -27188,6 +27910,24 @@
   ],
   "batch": "fp22"
  },
+ "tikaofturkey": {
+  "name": "Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı",
+  "short": "TİKA",
+  "kind": "gov",
+  "what": "Turkey's state development agency, founded in 1992 and attached to the Ministry of Culture and Tourism, with headquarters in Ankara.",
+  "money": "The state budget of Turkey, with an annual budget of TL 2,612,491,000 in 2024.",
+  "arts": "In 2021 it renovated the Duisi Mosque in Georgia.",
+  "site": "https://tika.gov.tr",
+  "city": "Ankara",
+  "country": "Turkey",
+  "address": "GMK Bulvarı No:140, Anadolu Meydanı, Çankaya, Ankara",
+  "status": "done",
+  "sources": [
+   "https://web.archive.org/web/20261113031211/https://tika.gov.tr/en/institutional/about-us/",
+   "https://en.wikipedia.org/wiki/Turkish_Cooperation_and_Coordination_Agency"
+  ],
+  "batch": "fp50"
+ },
  "tischfamily": {
   "name": "Tisch family",
   "kind": "person",
@@ -27236,25 +27976,6 @@
    "https://www.tohogas.co.jp/lang-n/en/corporate/"
   ],
   "batch": "fp22"
- },
- "moribuilding": {
-  "name": "Mori Building Co., Ltd.",
-  "short": "Mori Building",
-  "kind": "corp",
-  "what": "A Tokyo property developer founded on 2 June 1959, grown out of Mori Fudosan, which Taikichiro Mori set up in 1955.",
-  "money": "Developing, leasing and managing offices, homes, shops and hotels; the Mori family owns 95.94%.",
-  "arts": "It opened the Mori Arts Center, with an art museum, on the upper floors of Roppongi Hills Mori Tower in 2003.",
-  "site": "https://www.mori.co.jp/en/",
-  "city": "Tokyo",
-  "country": "Japan",
-  "address": "Roppongi Hills Mori Tower, 6-10-1 Roppongi, Minato-ku, Tokyo 106-6155",
-  "status": "done",
-  "sources": [
-   "https://www.mori.co.jp/en/company/profile/",
-   "https://www.mori.co.jp/en/company/history/",
-   "https://en.wikipedia.org/wiki/Mori_Building_Company"
-  ],
-  "batch": "fp17"
  },
  "tokyu": {
   "name": "Tokyu Corporation",
@@ -28019,6 +28740,23 @@
    "https://en.wikipedia.org/wiki/University_of_the_Witwatersrand"
   ],
   "batch": "fp27"
+ },
+ "unoca": {
+  "name": "Union di Organisacionnan Cultural Arubano",
+  "short": "UNOCA",
+  "kind": "found",
+  "what": "The Union of Aruban Cultural Organizations, the body that manages Aruba's Cultural Fund, which marked its 40th anniversary on 25 June 2026.",
+  "money": "Support from the Aruban government.",
+  "arts": "It gives artists project subsidies and study grants, and in 2008 it acquired the Academy of Fine Arts building.",
+  "site": "https://www.unoca.aw",
+  "country": "Aruba",
+  "status": "done",
+  "sources": [
+   "https://www.gobierno.aw/en/raquel-lampe-appointed-as-new-director-of-unoca-effective-september-1",
+   "https://www.gobierno.aw/en/union-of-aruban-cultural-organizations-unoca-celebrates-its-40th-anniversary",
+   "https://www.boekman.nl/wp-content/uploads/2021/08/BM128_Post.pdf"
+  ],
+  "batch": "fp49"
  },
  "uruguaysministryofeducation|Uruguay": {
   "name": "Ministerio de Educación y Cultura",
@@ -28908,6 +29646,22 @@
   ],
   "batch": "fp40"
  },
+ "walkers": {
+  "name": "Walkers",
+  "kind": "corp",
+  "what": "An international law firm set up in 1964 by Bill Walker as W.S. Walker & Co., with headquarters in George Town, Grand Cayman, and ten offices.",
+  "money": "Fees for legal services to financial institutions and investment fund managers.",
+  "site": "https://www.walkersglobal.com",
+  "city": "George Town",
+  "country": "Cayman Islands",
+  "address": "190 Elgin Avenue, George Town, Grand Cayman",
+  "status": "done",
+  "sources": [
+   "https://www.walkersglobal.com/en/About-Us",
+   "https://en.wikipedia.org/wiki/Walkers_(law_firm)"
+  ],
+  "batch": "fp49"
+ },
  "wallaceholladay": {
   "name": "Wilhelmina and Wallace Holladay",
   "kind": "person",
@@ -29432,6 +30186,23 @@
   ],
   "batch": "fp37"
  },
+ "worldmonuments": {
+  "name": "World Monuments Fund",
+  "short": "WMF",
+  "kind": "found",
+  "what": "A New York public charity for heritage conservation, founded in 1965 by James A. Gray as the International Fund for Monuments and renamed in 1985.",
+  "money": "Tax-deductible contributions and institutional partners, among them Accor and ALIPH.",
+  "arts": "It has worked at more than 700 sites in 114 countries since 1965.",
+  "site": "https://www.wmf.org",
+  "city": "New York",
+  "country": "United States",
+  "address": "600 Fifth Avenue, 25th Floor, New York, NY 10020",
+  "status": "done",
+  "sources": [
+   "https://www.wmf.org/about"
+  ],
+  "batch": "fp50"
+ },
  "wrth": {
   "name": "Würth Group",
   "short": "Würth",
@@ -29547,6 +30318,21 @@
   ],
   "batch": "fp34"
  },
+ "yavarhoussen": {
+  "name": "Fonds Yavarhoussen",
+  "kind": "found",
+  "what": "A fund created in February 2019 by Hasnaine Yavarhoussen, director general of Groupe Filatex, and run from Paris by Emmanuel Bérard.",
+  "money": "Financed directly by Hasnaine Yavarhoussen, whose Filatex group works in renewable energy.",
+  "arts": "It backed the first Malagasy poetry anthology, published by Seghers in February 2025, and funds a yearly study grant with the INHA in Paris.",
+  "city": "Paris",
+  "country": "France",
+  "status": "done",
+  "sources": [
+   "https://forbesafrique.com/?p=36383",
+   "https://www.theartnewspaper.com/2020/02/26/green-energy-company-powers-madagascars-first-contemporary-art-non-profit"
+  ],
+  "batch": "fp49"
+ },
  "yayasanilham": {
   "name": "Yayasan ILHAM",
   "kind": "found",
@@ -29564,6 +30350,21 @@
   ],
   "batch": "fp24",
   "renamed": "This is the gallery's own operating foundation, not an outside donor."
+ },
+ "yemensantiquitiesbodygoam": {
+  "name": "General Organization for Antiquities and Museums",
+  "short": "GOAM",
+  "kind": "gov",
+  "what": "Yemen's official body for antiquities, which the Sana'a Center places in Sana'a, with a former Aden branch that has run as a separate entity since the war.",
+  "arts": "It nominated the Old City of Taiz for the 2018 World Monuments Watch.",
+  "country": "Yemen",
+  "status": "done",
+  "sources": [
+   "https://sanaacenter.org/the-yemen-review/jan-mar-2026/26984",
+   "https://www.theartnewspaper.com/2020/01/02/museum-restoration-offers-rare-glimmer-of-hope-in-war-torn-yemen",
+   "https://www.thenationalnews.com/arts-culture/art/museum-in-yemen-devastated-by-shelling-reopens-after-restoration-1.960935"
+  ],
+  "batch": "fp50"
  },
  "yokohamacitymanagementfee|Japan": {
   "name": "City of Yokohama",
