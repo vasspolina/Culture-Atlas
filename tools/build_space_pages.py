@@ -294,6 +294,16 @@ def main():
         rows.append((x, sl))
         urls.append((f'{SITE}/spaces/{sl}.html', mod))
     (sp / 'index.html').write_text(index_page(rows))
+    # A record folded into another keeps its old address: a page that sends the visitor to the one that stays.
+    for x, sl in rows:
+        for old in map(lambda i: slug({'id': i}), x.get('former_ids') or []):
+            if old in seen:
+                continue
+            seen.add(old)
+            (sp / f'{old}.html').write_text(
+                f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>{escape(x["name"])}</title>\n'
+                f'<meta http-equiv="refresh" content="0; url={sl}.html">\n<link rel="canonical" href="{SITE}/spaces/{sl}.html">\n'
+                f'</head>\n<body><p><a href="{sl}.html">{escape(x["name"])}</a></p></body>\n</html>\n')
 
     base = re.findall(r'<loc>([^<]+)</loc>', BASE_SITEMAP.read_text())
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',

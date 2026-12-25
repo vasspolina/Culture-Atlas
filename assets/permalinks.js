@@ -61,7 +61,8 @@
     applying++;
     const done = () => setTimeout(() => { applying--; later(); }, 0);
     const all = g('ALL_INSTITUTIONS') || [];
-    const inst = space ? all.find(i => i.id === space) : null;
+    // An id a record had before it was folded into another (data/duplicates.json) opens the one that stays.
+    const inst = space ? all.find(i => i.id === space) || all.find(i => (i.former_ids || []).includes(space)) || null : null;
     const select = g('selectInstitution'), deselect = g('deselectInstitution');
     if (inst && typeof select === 'function') { const cur = g('selectedInstitution'); if (!cur || cur.id !== inst.id) select(inst, true); }
     else if (!space && typeof deselect === 'function' && g('selectedInstitution')) deselect();
