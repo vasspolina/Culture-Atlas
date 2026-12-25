@@ -208,7 +208,8 @@ def check_record(rec, fix=False):
         for (holder, key, first), cited in seen.cite:
             text = holder[key] if isinstance(holder, (dict, list)) and (isinstance(holder, list) or key in holder) else None
             body = first.strip()
-            if isinstance(text, str) and text.count(body) == 1:
+            # A first copy already followed by a source keeps it: the pass runs on every build and must not add it again.
+            if isinstance(text, str) and text.count(body) == 1 and not text.split(body)[1].lstrip().startswith('('):
                 holder[key] = text.replace(body, cited)
         # Items emptied by the pass go, last index first so the others keep their place.
         for holder, key in sorted(drop_items, key=lambda x: (id(x[0]), -x[1])):
