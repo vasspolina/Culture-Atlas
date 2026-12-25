@@ -1,4 +1,4 @@
-/* The index column, the chat and the map can each be set wider or narrower by dragging the lines between them (COLUMN below).
+/* The index column, the chat, the map and the reports panel can each be set wider or narrower by dragging the lines between them (COLUMN and REPORTS below).
    The desktop chat and record column can be dragged wider, up to the whole screen (user, 4 Nov 2026).
    A handle on the column's right edge (between the chat and the map; sheet.css, PLACES | CHAT | MAP) sets --gmd-w on the root, which the map pane, the column, the chips and the map
    controls all read (atlas.css, DESKTOP MAPS). Drag it, or focus it and use the arrow keys (Shift for bigger steps), Home
@@ -169,6 +169,58 @@
     colChosen = saved;
     colApply(saved || colDef(), false);
   }
+
+  // ---- REPORTS: the reports panel (#gmFeed) can be dragged too (user, 25 Dec 2026: "I need to be able to adjust and drag any
+  // window"). Where the index column is open the panel fills it, and the column's own handle moves both. Where there is no
+  // column (a window under 1080px, the column closed, or the chat over the map) the panel lies over the chat, and had no
+  // handle: it has one now, on its right edge, setting --sh-feed-w. From 260px to the whole window; arrow keys, Home, End and
+  // double-click as on the others. The width is kept for the next visit.
+  var FEED_KEY = 'atlasReportsWidth', FEED_DEF = 340, feedHandle = null, feedChosen = 0;
+  function feedW() { return Math.round(Math.min(window.innerWidth, Math.max(COL_MIN, feedChosen || FEED_DEF))); }
+  function feedApply() {
+    var w = feedW();
+    root.style.setProperty('--sh-feed-w', w + 'px');
+    feedHandle.setAttribute('aria-valuenow', String(w));
+    feedHandle.setAttribute('aria-valuemax', String(window.innerWidth));
+    feedHandle.setAttribute('aria-valuetext', w >= window.innerWidth ? 'Full screen' : w + ' pixels wide');
+  }
+  function feedSet(w, save) {
+    feedChosen = w; feedChosen = feedW(); feedApply();
+    if (save) { try { localStorage.setItem(FEED_KEY, String(feedChosen)); } catch (e) {} }
+  }
+  function buildFeed() {
+    if (feedHandle) return;
+    feedHandle = document.createElement('div');
+    feedHandle.id = 'shFeedResizeHandle';
+    feedHandle.setAttribute('role', 'separator');
+    feedHandle.setAttribute('aria-orientation', 'vertical');
+    feedHandle.setAttribute('aria-label', 'Reports width: drag, or use the arrow keys; End for full screen');
+    feedHandle.setAttribute('aria-controls', 'gmFeed');
+    feedHandle.setAttribute('aria-valuemin', String(COL_MIN));
+    feedHandle.tabIndex = 0;
+    document.body.appendChild(feedHandle);
+    try { feedChosen = parseFloat(localStorage.getItem(FEED_KEY)) || 0; } catch (e) {}
+    feedApply();
+    var startX = 0, startW = 0, dragging = false;
+    feedHandle.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      dragging = true; startX = e.clientX; startW = feedW();
+      feedHandle.setPointerCapture(e.pointerId); root.classList.add('chat-resizing'); e.preventDefault();
+    });
+    feedHandle.addEventListener('pointermove', function (e) { if (dragging) feedSet(startW + (e.clientX - startX), false); });
+    function end() { if (!dragging) return; dragging = false; root.classList.remove('chat-resizing'); feedSet(feedW(), true); }
+    feedHandle.addEventListener('pointerup', end);
+    feedHandle.addEventListener('pointercancel', end);
+    feedHandle.addEventListener('dblclick', function () { feedSet(FEED_DEF, true); });
+    feedHandle.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 120 : 24, w = feedW();
+      if (e.key === 'ArrowRight') w += step; else if (e.key === 'ArrowLeft') w -= step;
+      else if (e.key === 'Home') w = COL_MIN; else if (e.key === 'End') w = window.innerWidth; else return;
+      e.preventDefault(); feedSet(w, true);
+    });
+    window.addEventListener('resize', feedApply);
+  }
+
   colMq.addEventListener('change', startCol);
   window.addEventListener('resize', function () {
     if (!colMq.matches || !colHandle) return;
@@ -201,6 +253,7 @@
     if (!mq.matches) return;
     startCol();
     build();
+    buildFeed();
     buildBack();
     watchTop();
     var saved = 0;
