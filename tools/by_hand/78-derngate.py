@@ -1,22 +1,23 @@
 """78 Derngate, Northampton: an early 19th-century terraced house remodelled for W. J. Bassett-Lowke by Charles Rennie
-Mackintosh in 1916-19, with a new rear elevation and extension (cement render, two balconies) over the slope down to
-the river meadows. The museum also occupies the next houses east: No. 80 (galleries) and No. 82 (visitor centre,
-opened 2007, with the restaurant). The three are drawn together as one terrace block.
+Mackintosh in 1916-19, with a new rendered rear bay (two balconies) over the garden, one storey below the street. The
+museum also occupies the next houses east: No. 80 (galleries, brick rear rebuilt by John McAslan + Partners) and No. 82
+(white stucco corner house; visitor centre since 2007, glass extension by MWK Architects, 2023).
 
-Sources: OpenStreetMap ways 506664677 (No. 78, Grade II*) and 506664676 (the next building east, Grade II, which holds
-the "78 Derngate / The Dining Room" cafe node, so Nos 80-82); the outlines are taken from them. House numbers rise
-eastward along the street (No. 44 lies about 110 m west). Historic England / British Listed Buildings entries:
-No. 78 three storeys and attic with a basement at the rear, one window range, Welsh slate roof, brick ridge stack,
-flat-roofed two-light dormer, rear extension across most of the width with a glazed verandah over it and a second-floor
-balcony; No. 80 three storeys and attic, slate roof, ridge stack; No. 82 three storeys, stucco front, three windows.
-No photographs could be fetched (Wikimedia Commons refused the requests), so no view was seen.
-Estimated: every height. Rear ground is taken as 0, one storey below the street: eaves 11.5 m, ridge 15 m (a storey
-of about 3 m plus the basement), the Mackintosh rear extension 8.4 m with a flat roof (basement, dining room and the
-verandah over it), the rear wing of No. 82 (OSM's deep projection, visitor centre) 6.5 m. OSM gives No. 78 a frontage
-of 9 m although the listing reads like a single narrow bay; the mapped split is kept.
+Footprint: OpenStreetMap ways 506664677 and 506664676. The first is 9 m wide and, by the photographs, holds two houses,
+Nos 78 and 80, about 4.5 m each; the second is No. 82 with the narrow arched bay beside it.
+Heights: the Environment Agency's 1 m LIDAR composite surface model, above the garden (68.5 m): street 1.9 m; terrace
+eaves 11.1 m and ridge 13.1 m; No. 82 eaves 11.5 m and ridge 12.8 m; its garden terrace 2 m. The survey lies about 3 m
+west of the OpenStreetMap outline; the outline is kept.
+Photographs seen: the garden front from the south-west and the glass extension (e-architect.com, 2023); the rear before
+the extension (geograph 1183641) and in 1916-17 (Twentieth Century Society); the Mackintosh bay straight on (Commons,
+Rear of 78 Derngate); the street fronts of Nos 76-82 (Commons, Northampton 021, 022, 023 and geograph 4126926).
+Measured in the south-west photograph against the surveyed eaves: the balcony levels of the bay (6.9, 9.3 and 9.7 m), the
+glass box (8.9 m high, about 14.5 m from the street front).
+Estimated: how far the garden terrace reaches (17.5 m), the bow on the garden end of No. 82 (its width, and the canopy
+over its balcony), the street bay, the dormer and the chimney stacks (placed from the street photographs).
 
 Frame: h.site(112.6) at the front west corner of No. 78 (52.235584, -0.889999): `along` runs east-south-east down the
-Derngate frontage, `out` runs south-south-west from the street front towards the gardens, in metres.
+Derngate frontage, `out` runs south-south-west from the street front towards the gardens, in metres. 0 is the garden.
 """
 
 LAT, LON = 52.235584, -0.889999
@@ -25,24 +26,37 @@ LAT, LON = 52.235584, -0.889999
 def draw(h):
     s = h.site(112.6, LAT, LON)
     part = h.part
-    no78 = s.ring([(0, 0), (9.0, -0.1), (9.0, 8.8), (5.2, 8.9), (5.3, 9.8), (4.3, 9.9), (4.3, 10.7),
-                   (0.9, 10.7), (0.9, 9.7), (0, 9.6)])
-    no80_82 = s.ring([(9.0, -0.1), (22.4, 0), (22.8, 14.0), (15.9, 14.0), (15.9, 9.0), (9.0, 8.8)])
+    no78_80 = s.ring([(0, 0), (9.0, -0.1), (9.0, 9.9), (4.4, 9.9), (4.4, 10.7), (0.9, 10.7), (0.9, 9.4), (0, 9.4)])
+    no82 = s.ring([(9.0, -0.1), (22.4, 0), (22.8, 14.0), (16.0, 14.0), (16.0, 14.5), (9.0, 14.5)])
     p = [
-        # the terrace range of Nos 78-82, one slate roof with its ridge along the street
-        part(s.box(0, 22.4, 0, 8.8), 0, 15.0, 3.5, 'gabled'),
-        # ridge stacks on the party walls
-        part(s.box(-0.4, 0.4, 3.9, 4.9), 14.0, 16.4),
-        part(s.box(8.6, 9.4, 3.9, 4.9), 14.0, 16.4),
-        part(s.box(15.5, 16.3, 3.9, 4.9), 14.0, 16.4),
-        # No. 78: flat-roofed attic dormer on the front slope
-        part(s.box(3.2, 5.6, 0.6, 2.4), 11.5, 13.9),
-        # No. 78: Mackintosh's rear extension, rendered, verandah on top (now glazed)
-        part(s.box(0.9, 5.3, 8.8, 10.7), 0, 8.4),
-        # its second-floor balcony on the rear wall above
-        part(s.box(1.4, 4.8, 8.8, 9.6), 10.6, 10.9),
-        # No. 82: the deep rear wing (visitor centre)
-        part(s.box(15.9, 22.7, 8.8, 14.0), 0, 6.5),
+        # Nos 78 and 80 under one slate roof, its ridge along the street
+        # (deeper than it is wide, so the ridge is set across the long side)
+        [[s.box(0, 9.0, 0, 9.4)], 0, 13.1, 2.0, 'gabled', None, 1],
+        # No. 80: the brick rear, almost flush with the Mackintosh bay
+        part(s.box(4.4, 9.0, 9.4, 9.9), 0, 11.1),
+        # No. 78, rear: the bay to the sill of the bedroom balcony, the piers either side of the two balconies, the
+        # floor of the upper one and its railing
+        part(s.box(0.9, 4.4, 9.4, 10.7), 0, 6.9),
+        part(s.box(0.9, 1.2, 9.4, 10.7), 6.9, 11.1),
+        part(s.box(4.1, 4.4, 9.4, 10.7), 6.9, 11.1),
+        part(s.box(1.2, 4.1, 9.4, 10.7), 9.3, 9.7),
+        part(s.box(1.2, 4.1, 10.6, 10.7), 9.7, 10.8),
+        # No. 78, street: the bay window and the attic dormer
+        part(s.box(1.9, 4.2, -0.6, 0), 0, 5.3),
+        part(s.box(2.6, 4.2, 1.2, 3.4), 11.2, 12.9),
+        # No. 82: the range along the street and the deep house at the corner
+        part(s.box(9.0, 19.0, 0, 6.9), 0, 12.8, 1.6, 'gabled'),
+        part(s.box(16.0, 22.5, 0, 14.0), 0, 12.8, 1.3, 'hipped'),
+        # the bow on its garden end, and the canopy over the balcony on top of the bow
+        part(s.circle(19.8, 14.0, 1.9), 0, 8.7),
+        part(s.circle(19.8, 14.0, 1.9), 10.4, 10.9),
+        # the glass extension of 2023 on its terrace
+        part(s.box(9.0, 16.0, 6.9, 14.5), 0, 8.9),
+        part(s.box(9.0, 18.0, 14.5, 17.5), 0, 2.0),
+        # ridge stacks
+        part(s.box(6.6, 7.4, 4.2, 5.2), 12.4, 14.7),
+        part(s.box(12.3, 13.3, 3.2, 4.2), 12.0, 14.3),
+        part(s.box(18.8, 19.7, 5.0, 7.0), 12.2, 14.3),
     ]
     g = [
         "...........",
@@ -57,4 +71,4 @@ def draw(h):
         ".#.#.#.#.#.",
         "###########",
     ]
-    return {'o': [no78, no80_82], 'p': p, 'v': 22, 'g': g}
+    return {'o': [no78_80, no82], 'p': p, 'v': 22, 'g': g}

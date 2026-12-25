@@ -1,20 +1,21 @@
 """Bozar, Centre for Fine Arts (Palais des Beaux-Arts), Brussels (Victor Horta, designed 1919 to 1922, built 1922 to 1928).
 
-OpenStreetMap outlines the building well (relation 3299877, "Palais des Beaux-Arts", 126 corners, which matches Horta's
-ground-floor plan of 1928 corner for corner) but gives it no height, so the outline is kept here and the heights are
-added. Sources: Horta's ground-floor and bel-etage plans (Cahiers de Belgique, May 1928, reproduced in the Brussels
-heritage booklet "The Centre for Fine Arts", 2023), an aerial photograph of 1926 (Wikimedia Commons, Bozar1.jpg), the
-rotunda in 1928 (L'Emulation) and today (Commons, BOZAR (DSCF7462).jpg), the restored roof terrace and the roofscape
-after the 2021 fire (booklet; Foamglas reference). Published: the 8,000 m2 plot, the corner rotunda, the low roofs held
-under the view from the Royal Palace, the flat roof terraces along Rue Ravenstein and Rue Baron Horta. Estimated from the
-photographs (scaled by doors and people): the street facades 11 m above Rue Ravenstein, the rotunda 13.5 m, the block
-on Rue Baron Horta below the steps (the booklet's photograph of that facade) 21 m, the skylight roofs of the galleries
-14.5 m, the glazed roof of the sculpture hall 16.5 m, the roof over the concert hall 18.5 m.
-Estimated, with no photograph seen: the Rue Royale block, 17 m, where the ground stands some 7 m higher; the low garden
-court (the Cour des Comptes garden) beside the concert hall on Rue Villa Hermosa, 7 m. Positions of the halls
-come from the 1928 plan, fitted to the outline at four corners (within half a metre).
+Outline: OpenStreetMap relation 3299877 ("Palais des Beaux-Arts", 126 corners, which matches Horta's ground-floor plan
+of 1928, Cahiers de Belgique, May 1928, corner for corner).
+Heights: the laser survey Digitaal Hoogtemodel Vlaanderen II, 1 m surface model (geo.api.vlaanderen.be, DHMVII_DSM_1m,
+flown 2013-15), read on this outline. 0 is the pavement at the rotunda (48.0 m in the survey). It gives every roof
+below: the whole palace lies between 10 and 15 m, under the view from the Royal Palace, except the block of 21 m on Rue
+Baron Horta. Rue Royale runs 10.7 to 11.3 m above the rotunda pavement, so the Rue Royale block (13.5 to 15 m here)
+rises only about 4 m over that street.
+Shapes: the roof plan (ridges, raised strips, light wells, the round hall by Rue Royale) from the same survey and the
+Esri World Imagery vertical aerial. Photographs seen: the rotunda, its pier and stepped parapet from Rue Ravenstein, and
+the Ravenstein front with the pavilion at its south end (dominikgehl.com, brussels-bozar-01 and -07); the Rue Royale
+entrance, one low storey behind a balustrade (Wikimedia Commons, Rue Royale 10 oeg2043-05010 foto3).
+The survey is older than the fire of January 2021; the roofs are drawn as surveyed.
+Estimated: the two piers beside the rotunda, 15.3 m (from the photograph, about a metre above its parapet); the floors of
+the narrow gaps between the roofs, all at 10.5 m; the edges of the light wells, to about a metre.
 `along` runs east (bearing 97) along Rue Baron Horta, from the entrance rotunda toward Rue Royale and the Hotel Errera;
-`out` runs south (bearing 187), from Rue Baron Horta toward Rue Terarken. The rotunda stands at along -2, out -2.
+`out` runs south (bearing 187), from Rue Baron Horta toward Rue Terarken. The rotunda stands at along 0, out -2.
 """
 
 OUTLINE = [
@@ -47,67 +48,89 @@ OUTLINE = [
 ]
 
 
-def clip(poly, win):
-    """The part of a polygon inside a convex window, both as (along, out) lists (Sutherland-Hodgman)."""
-    area = sum(win[i - 1][0] * win[i][1] - win[i][0] * win[i - 1][1] for i in range(len(win)))
-    sign = 1 if area < 0 else -1
-    def inside(p, a, b):
-        return sign * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) <= 0
-    out = list(poly)
-    for i in range(len(win)):
-        a, b = win[i - 1], win[i]
-        src, out = out, []
-        for j in range(len(src)):
-            p, q = src[j - 1], src[j]
-            if inside(q, a, b):
-                if not inside(p, a, b):
-                    out.append(cross(p, q, a, b))
-                out.append(q)
-            elif inside(p, a, b):
-                out.append(cross(p, q, a, b))
-    return out
-
-
-def cross(p, q, a, b):
-    d = (p[0] - q[0]) * (a[1] - b[1]) - (p[1] - q[1]) * (a[0] - b[0])
-    t = ((p[0] - a[0]) * (a[1] - b[1]) - (p[1] - a[1]) * (a[0] - b[0])) / d
-    return (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
+# Light wells open to the ground, as (along, out).
+WELLS = [
+    [(-6.3, 18), (-6.1, 38.7), (-14.3, 38.7), (-14, 45.5), (-19.5, 45.5), (-15, 35), (-10.5, 27)],
+    [(56.3, 7), (61.7, 7.2), (61.5, 22), (58.6, 23.7), (56.3, 23.7)],
+    [(56.5, 35), (61, 36), (61, 50), (56.5, 53.5)],
+    [(53.7, 55), (59.6, 57), (58.3, 90), (55.3, 90)],
+    [(59.5, 107.5), (63.5, 107.5), (62.5, 114), (59, 114)],
+]
+LOW = 10.5    # the lowest roofs, between the ridges
 
 
 def draw(h):
     s = h.site(97)
     part = h.part
-    plan = [s.of(p) for p in OUTLINE[:-1]]
     p = []
-    # The whole block to the floor of the bel-etage: what stands under the garden court on Rue Villa Hermosa.
-    p.append([[OUTLINE], 0, 7.0, 0, '', None, 0])
-    # The main body to the parapet of the street facades, west of the garden court (out < about 80): the shops and
-    # roof terraces along Rue Ravenstein and Rue Baron Horta, the halls behind them.
-    main = clip(plan, [(-60, -30), (90, -30), (90, 78.9), (-60, 85.5)])
-    p.append(part(s.ring(main), 0, 11.0))
-    # On Rue Baron Horta, below the steps up to Rue Royale, the taller block Horta dressed to match the neoclassical
-    # houses by the park: blue limestone base, two white storeys above.
-    p.append(part(s.ring(clip(plan, [(32, -20), (58, -20), (58, 4), (32, 4)])), 0, 21.0))
-    # The block on Rue Royale (choir foyer, offices, the Rue Royale entrance), on ground some 7 m higher.
-    royale = clip(plan, [(31.9, 81.5), (90, 78.9), (90, 130), (34, 130)])
-    p.append(part(s.ring(royale), 0, 17.0))
-    # Skylight roofs of the exhibition galleries: the decorative arts hall along the Errera wall and the two
-    # galleries either side of the sculpture hall.
-    p.append(part(s.box(41.5, 57.5, 3.5, 50.5), 11.0, 14.5, 3.5, 'gabled'))
-    p.append(part(s.box(6.5, 41.5, 4.0, 15.0), 11.0, 14.5, 3.5, 'gabled'))
-    p.append(part(s.box(6.5, 41.5, 38.5, 49.5), 11.0, 14.5, 3.5, 'gabled'))
-    # The glazed roof over the sculpture hall (Victor Horta hall), raised on its clerestory.
-    p.append(part(s.box(8.0, 40.5, 15.0, 38.5), 11.0, 16.5, 4.0, 'hipped'))
-    # The vestibule of honour between the rotunda and the halls, under a low skylight.
-    p.append(part(s.box(-5.5, 6.5, 7.0, 48.0), 11.0, 13.0, 2.0, 'gabled'))
-    # The concert hall (Henry Le Boeuf hall), stage to the east, under the tallest roof.
-    p.append(part(s.box(-1.0, 42.0, 50.0, 82.0), 11.0, 18.5, 5.0, 'hipped'))
-    # The entrance rotunda at the corner of Rue Ravenstein and Rue Baron Horta, its stepped attic, and the low glass
-    # pyramid over it on the roof terrace; the two stepped piers that flank it.
-    p.append(part(s.circle(-1.7, -2.2, 6.8), 0, 13.5))
-    p.append(part(s.box(-3.7, 0.3, -4.2, -0.2), 13.5, 15.0, 1.5, 'pyramidal'))
-    p.append(part(s.box(5.0, 9.0, -7.5, -3.5), 0, 12.8))
-    p.append(part(s.box(-12.5, -8.5, 2.5, 6.5), 0, 12.8))
+
+    def flat(pts, top, base=LOW):
+        p.append(part(s.ring(pts), base, top))
+
+    def slab(a0, a1, o0, o1, top):
+        p.append(part(s.box(a0, a1, o0, o1), LOW, top))
+
+    def gable(a0, a1, o0, o1, top, roof):
+        p.append(part(s.box(a0, a1, o0, o1), LOW, top, roof, 'gabled'))
+
+    # The whole block to its lowest roofs, open at the light wells.
+    p.append([[OUTLINE] + [s.ring(w) for w in WELLS], 0, LOW, 0, '', None, 0])
+    # Rue Ravenstein: the long front with its roof terrace, and the pavilion at its south end.
+    flat([(-5.5, -5.4), (-8.9, 2), (-7.8, 2.5), (-14.2, 14.5), (-30.4, 41.5), (-29.2, 48.3), (-20.1, 54.5), (-19.5, 46),
+          (-15, 35), (-10.5, 27), (-6.3, 18), (-5.5, 9)], 13.3)
+    flat([(-31.3, 40.9), (-33.9, 45.2), (-29.4, 48.5), (-27, 44)], 14.6)
+    # Rue Baron Horta: the terrace, the roof house on it, and the tall block below the steps to Rue Royale.
+    flat([(4, -7.8), (8.4, -7), (42.3, 0), (42.3, 6), (22, 6), (22, 9.5), (4, 9.5)], 13.3)
+    slab(11.5, 21.5, 1.5, 9.5, 15.1)
+    flat([(42.3, -0.2), (59.4, 3), (59.2, 6), (42.3, 5.5)], 21.0)
+    # The entrance rotunda, the glass pyramid on it, and the two piers beside it.
+    p.append(part(s.circle(0, -1.9, 6.7), 0, 14.2))
+    p.append(part(s.box(-1.8, 1.8, -3.7, -0.1), 14.2, 15.2, 1.0, 'pyramidal'))
+    p.append(part(s.box(5.2, 8.4, -6.9, -3.5), 0, 15.3))
+    p.append(part(s.box(-8.6, -5.4, -0.6, 2.4), 0, 15.3))
+    # The ring of exhibition galleries: north, west, east (in two lengths), south; the raised strips across them.
+    gable(-5.5, 45, 9.7, 19.3, 13.9, 1.3)
+    gable(-5.5, 6, 19.3, 39.5, 13.8, 2.0)
+    gable(45, 56.3, 6.5, 24, 14.0, 1.4)
+    gable(45, 56.3, 34.5, 54.3, 14.0, 1.4)
+    gable(-6.5, 45, 39.5, 49, 13.5, 1.1)
+    for o0, o1 in ((9.6, 19.2), (39.6, 49)):
+        slab(7, 11, o0, o1, 15.0)
+        slab(40.5, 44.7, o0, o1, 14.9)
+    slab(-12.5, -6.5, 39.2, 49.2, 15.0)
+    # The sculpture hall (Horta hall) under its glass roof between two aisles, and the hall east of it.
+    slab(6, 45, 19.3, 22.8, 12.1)
+    slab(11, 45, 36, 39.5, 12.0)
+    gable(6.5, 36.5, 25.2, 33.2, 13.3, 2.3)
+    gable(36.5, 58.5, 24, 34.5, 14.2, 1.6)
+    # The passage between the galleries and the concert hall.
+    gable(-19, 45, 49, 54.5, 13.9, 1.0)
+    # The foyers west of the concert hall.
+    gable(-4.5, 6, 54.5, 70, 14.0, 1.7)
+    gable(-10.2, -4.5, 56, 70, 14.0, 1.0)
+    gable(-10.2, 6, 70, 76, 13.9, 0.8)
+    slab(-10.2, -5, 77, 86, 15.0)
+    # The concert hall (Henry Le Boeuf hall): a low roof between two raised strips, and the ranges round it.
+    slab(7, 11, 54.5, 80, 15.0)
+    slab(40.5, 44.7, 54.5, 79.5, 15.1)
+    gable(11, 33, 59, 74.5, 13.8, 2.8)
+    slab(33, 40.5, 62, 71.5, 11.8)
+    gable(-5, 45, 79.8, 85.9, 13.6, 1.5)
+    gable(45, 53.5, 55, 77, 12.1, 1.6)
+    gable(45.5, 55, 77, 97, 13.7, 1.5)
+    # The strip along the Hotel Errera and its garden.
+    flat([(61.9, 20), (65.5, 20), (63.9, 28), (65, 36.4), (69.6, 39.6), (61.2, 39.6)], 14.7)
+    flat([(61.2, 39.6), (69.6, 39.6), (67.7, 49.5), (61, 49.5)], 16.1)
+    flat([(61, 49.5), (67.7, 49.5), (66.8, 52.4), (64.9, 63.9), (74, 65.4), (77.5, 64.6), (76.6, 69), (59.4, 69), (60, 57)],
+         14.4)
+    # The Rue Royale block: the long flat roof, the round hall with the wing that leads to it, the entrance.
+    flat([(59.4, 69), (76.6, 69), (76, 72), (73.3, 73.1), (69.8, 92), (58.3, 90)], 15.0)
+    p.append(part(s.ring([(39, 85.5), (46, 92.5), (40.5, 98.5), (33, 91)]), LOW, 13.7, 1.5, 'gabled'))
+    p.append(part(s.circle(50, 101.5, 10), LOW, 12.7))
+    p.append(part(s.circle(50, 101.5, 4.5), 12.7, 13.4))
+    gable(55.5, 69, 92, 99.5, 14.0, 0.9)
+    flat([(60, 99.5), (71.1, 99.5), (67.5, 119.3), (58.7, 118.6), (58.5, 120.2), (51.9, 119.7), (52, 116.8), (50, 113),
+          (58, 108), (59, 114), (62.5, 114), (63.5, 107.5), (59.5, 107.5)], 13.5)
     # Its mark: the rotunda with its stepped attic between the two piers, the long facades either side.
     mark = ['...#.#.#...',
             '..#######..',

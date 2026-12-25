@@ -12,20 +12,24 @@ curve is as high as the building, so each became twice as high. The vault ends a
 
 Sources: OpenStreetMap ways 398099173 and 398099172 (outlines; north shed 86.7 m by 18.8 m, south shed 81.0 m by
 18.8 m); chinati.org, "Donald Judd: Artillery Sheds" and the collection page (the conversion, the vault doubling the
-height); Rice University news, 2026 (built 1939; restoration planned for about two years, not yet begun, repair and
-new glazing, no change of form). No measured photograph was available here (Wikimedia's API refused the requests), so
-the heights rest on the published ratio. Published: the conversion, the vault as high as the walls. Estimated: the
-brick walls 4.8 m, the vault rise 4.8 m (ridge 9.6 m).
+height); Rice University news, 2026 (built 1939; restoration planned for about two years, repair and new glazing, no
+change of form). Checked against chinati.org photographs: the finished end wall seen square on ("Artilleryshedext1"),
+a long side (Florian Holzherr), the south shed under construction in 1983 from two sides, and the Esri aerial.
+They show brick end walls under a concrete beam, no projecting eave, and a vault that springs just inside the walls,
+a flat arc rather than a half circle, closed at the ends with corrugated iron.
+
+Published: the conversion, the vault as high as the walls. Measured from the square-on end photograph against the
+mapped width of 18.8 m: walls 5.5 m, vault rise 5.8 m (ridge 11.3 m), vault span 17.7 m; good to about 0.3 m.
+Estimated: the vault stops 0.5 m short of each end wall. The page's barrel roof is a half ellipse, up to 0.7 m fuller at
+the shoulders than the real arc. The window bays are not drawn.
 
 Frames: each shed has its own h.site at its south-west corner, with `along` running north-east down the shed's
 length (bearing 42.5 for the north shed, 36 for the south shed) and `out` running south-east across it, 0..18.8 m.
 """
 
-import math
-
 NORTH = (30.2988596, -104.026611)    # west corner of way 398099173
 SOUTH = (30.2978935, -104.0274449)   # west corner of way 398099172
-WALL, VAULT = 4.8, 4.8
+WALL, VAULT = 5.5, 5.8
 
 
 def draw(h):
@@ -36,18 +40,8 @@ def draw(h):
         W = 18.8
         outline.append(site.box(0, length, 0, W))
         parts += [
-            h.part(site.box(0, length, 0, W), 0, WALL),                               # brick walls, glazed long sides
-        ]
-        # Judd's barrel vault, a segment of a circle (rise 4.8 m over the 18.8 m span), as slabs the full length
-        c = W / 2
-        R = (c * c + VAULT * VAULT) / (2 * VAULT)
-        k = 8
-        for i in range(k):
-            z0 = VAULT * i / k
-            half = math.sqrt(R * R - (R - VAULT + z0 + VAULT / k / 2) ** 2) if i else c
-            parts.append(h.part(site.box(0, length, c - half, c + half), WALL + z0, WALL + z0 + VAULT / k))
-        parts += [
-            h.part(site.box(-0.3, length + 0.3, -0.3, W + 0.3), WALL - 0.3, WALL),    # eave line of the old flat roof
+            h.part(site.box(0, length, 0, W), 0, WALL),                                          # brick and concrete walls
+            h.part(site.box(0.5, length - 0.5, 0.55, W - 0.55), WALL, WALL + VAULT, VAULT, 'round'),   # Judd's vault
         ]
     return {
         'o': outline,
