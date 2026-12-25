@@ -36,6 +36,9 @@
     // English variants
     centre: 'center', theatre: 'theater', jewish: 'jewish', hebrew: 'hebrew'
   };
+  // The English stems themselves. A place can share one (San Germán, Puerto Rico, and "german"), and then the word stays a word.
+  var WORD = {};
+  Object.keys(STEM).forEach(function (k) { STEM[k].split(' ').forEach(function (p) { WORD[p] = 1; }); });
   var STOP = { the: 1, of: 1, and: 1, in: 1, at: 1, a: 1, an: 1, for: 1, to: 1, on: 1 };
 
   function fold(s) {
@@ -67,7 +70,7 @@
     if (qs.length < 2) return null;
     // At least one word must be the space's own: not a kind of space, not a city or country on the map.
     var places = {};
-    institutions.forEach(function (i) { if (i) stems([i.city, i.country].filter(Boolean).join(' ')).forEach(function (w) { places[w] = 1; }); });
+    institutions.forEach(function (i) { if (i) stems([i.city, i.country].filter(Boolean).join(' ')).forEach(function (w) { if (!WORD[w]) places[w] = 1; }); });
     if (!qs.some(function (w) { return !GENERIC[w] && !places[w]; })) return null;
     var hits = [], exact = [];
     for (var k = 0; k < institutions.length; k++) {

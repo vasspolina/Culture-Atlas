@@ -72,7 +72,9 @@ def drop_assertions(text):
 
 def reg(host):
     parts = (host or '').lower().removeprefix('www.').split('.')
-    if len(parts) > 2 and parts[-2] in ('co', 'com', 'org', 'ac', 'gov'):
+    # Under a country code these second labels are shared by many bodies: mext.go.jp and jst.go.jp are two organisations.
+    if len(parts) > 2 and (parts[-2] in ('co', 'com', 'org', 'ac', 'gov') or len(parts[-1]) == 2
+                           and parts[-2] in ('go', 'or', 'ne', 'gob', 'gouv', 'gub', 'govt', 'edu', 'net', 'mil', 'nic')):
         return '.'.join(parts[-3:])
     return '.'.join(parts[-2:])
 
@@ -310,6 +312,9 @@ def clean(records, report=None):
                     del r[f]
                 bump('damaged_amount_removed')
         r['sources'] = [u for u in r.get('sources') or [] if re.match(r'https?://', u)]
+        if (r.get('tier_note') or '').startswith('No source outside') and independent_sources(r):
+            del r['tier_note']                 # outside sources were added later, so the reason no longer holds
+            bump('stale_tier_note')
         if r['tier'] == 'A' and not independent_sources(r):
             r['tier'] = 'U'
             r['tier_note'] = 'No source outside the museum is recorded.'

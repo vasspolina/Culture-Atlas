@@ -29,4 +29,8 @@ test('a name typed as spelled still resolves', () => {
   assert.equal(findNamedSpace('Deutsches Historisches Museum', ALL), byName('Deutsches Historisches Museum'));
   assert.equal(findNamedSpace('german history museum', ALL), byName('Deutsches Historisches Museum'));
   assert.equal(findNamedSpace('neue nationalgalerie berlin', ALL), byName('Neue Nationalgalerie'));
+  // A city that shares a translated word (San Germán, Puerto Rico) does not turn "german" into a place.
+  const more = [...ALL, { name: 'Museo Porta Coeli', city: 'San Germán', country: 'Puerto Rico' }];
+  assert.equal(findNamedSpace('german history museum', more), byName('Deutsches Historisches Museum'));
+  assert.equal(findNamedSpace('museum in san german', more), null);
 });
