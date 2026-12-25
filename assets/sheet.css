@@ -2454,6 +2454,12 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
   /* Pressed and focused, the ink focus ring takes the place of the pressed ring, so a line inside the chip says it is on. */
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure])[aria-pressed="true"]:focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){box-shadow:inset 0 0 0 2px var(--ik-type)!important}
+  /* The four kinds are outlines (user, 25 Dec 2026: "make bottom one just color outlines with black text"): a paper chip
+     with a ring of its colour and ink type. Hovered or pressed it fills with that colour; pressed, it also keeps the
+     ring set off from it, above. The measures in the rows over them stay filled. */
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik)!important;color:var(--sh-ink)!important}
+  @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}}
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}
   /* Clear all, first in the row (it was the Culture filter): faint while nothing is on. */
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear.ik-idle:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
   :is(#gmdChips,#gmChips)>.ik-break{flex-basis:100%;height:0;margin:0;padding:0}
