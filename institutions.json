@@ -261751,7 +261751,10 @@
     "sources": [
       "https://www.telegraph.co.uk/news/worldnews/europe/russia/12162705/Patriarch-Kirill-meets-penguins-in-Antarctica.html",
       "https://www.gov.uk/government/news/uk-sanctions-russian-linked-to-forced-transfers-and-adoptions",
-      "https://en.wikipedia.org/wiki/Trinity_Church_(Antarctica)"
+      "https://en.wikipedia.org/wiki/Trinity_Church_(Antarctica)",
+      "https://www.pravmir.ru/v-antarktide-otkryilsya-virtualnyiy-filial-russkogo-muzeya/",
+      "https://virtualrm.spb.ru/ru/virtual/antarktida_b",
+      "https://virtualrm.spb.ru/ru/about"
     ],
     "lat": -62.19639,
     "lon": -58.959806,
@@ -261794,7 +261797,9 @@
         "overall": "",
         "items": []
       },
-      "wider_context": [],
+      "wider_context": [
+        "Bellingshausen station also holds a virtual branch of the State Russian Museum in St Petersburg, opened on 15 December 2014 with about 300 donated multimedia programmes and films, through the museum's work with the Arctic and Antarctic Research Institute (Pravmir, relaying Interfax). The museum's archived project page, dated 2008 to 2015, names AFK Sistema as the project's partner under a ten-year agreement signed on 20 June 2013, and MTS as general sponsor (Russian Museum)."
+      ],
       "bottom_line": "The building money is private but thinly documented. The red flag is leadership, not money: the church answers to a sanctioned head. To watch: further visits by the church's leadership.",
       "sources": [
         {
@@ -261816,6 +261821,15 @@
         {
           "url": "https://data.aari.ru/publicat/rpr/sources/15/RPI-15-2014-01-56-56.pdf",
           "note": "journal of the Arctic and Antarctic Research Institute; note by V.V. Lukin"
+        },
+        {
+          "url": "https://www.pravmir.ru/v-antarktide-otkryilsya-virtualnyiy-filial-russkogo-muzeya/"
+        },
+        {
+          "url": "https://virtualrm.spb.ru/ru/virtual/antarktida_b"
+        },
+        {
+          "url": "https://virtualrm.spb.ru/ru/about"
         }
       ],
       "retrieved": "2026-11-20"
@@ -312527,5 +312541,90 @@
     "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
     "operator": "Argentine Navy (Comando Naval Ant\u00e1rtico)",
     "claim": "Argentine Antarctic Territory (Argentina); also claimed by the UK as British Antarctic Territory"
+  },
+  {
+    "name": "Museo Ant\u00e1rtico Comodoro Federico Guesalaga Toro",
+    "location": "Greenwich Island, Antarctica",
+    "tier": "A",
+    "size": "S",
+    "funding": "Chilean Navy runs it inside its Arturo Prat base, paid for by the Chilean state. Museo Mar\u00edtimo Nacional and Corporaci\u00f3n de Patrimonio Mar\u00edtimo de Chile helped make its history panel.",
+    "watch": "Reopened on 28 February 2025; the base dates from 6 February 1947.",
+    "sources": [
+      "https://infogate.cl/2025/02/antartica-chilena-en-base-antartica-prat-se-reabrio-museo-mas-austral-del-mundo/",
+      "https://elmagallanico.com/2025/03/01/reabren-el-museo-antartico-comodoro-federico-guesalaga-en-la-base-naval-capitan-arturo-prat/",
+      "https://www.inach.cl/declaran-a-base-prat-como-monumento-historico-nacional/",
+      "https://es.wikipedia.org/wiki/Base_naval_Capit%C3%A1n_Arturo_Prat"
+    ],
+    "lat": -62.478717,
+    "lon": -59.663603,
+    "country": "Antarctica",
+    "city": "Base Naval Capit\u00e1n Arturo Prat, Greenwich Island",
+    "id": "museo-antartico-comodoro-federico-guesalaga-toro",
+    "aliases": [
+      "Museo Ant\u00e1rtico Guesalaga",
+      "Base Prat museum"
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.wikidata.org/wiki/Special:EntityData/Q715071.json"
+        ],
+        "basis": "Wikidata P625 for Captain Arturo Prat Base (Q715071), the base the museum is in",
+        "retrieved": "2026-12-25"
+      },
+      "claim": {
+        "urls": [
+          "https://es.wikipedia.org/wiki/Base_naval_Capit%C3%A1n_Arturo_Prat"
+        ],
+        "basis": "the base lies in the Chilean Antarctic Territory, a claim that partly overlaps those of Argentina and the United Kingdom (Wikipedia)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25",
+    "details": {
+      "overview": [
+        "Small museum inside the Chilean Navy's Base Naval Ant\u00e1rtica Capit\u00e1n Arturo Prat on Greenwich Island, in the South Shetland Islands.",
+        "The base opened on 6 February 1947 during the First Chilean Antarctic Expedition, which Captain Federico Guesalaga Toro led (Wikipedia).",
+        "The Navy reopened the museum in a ceremony on 28 February 2025, attended by the commander of the icebreaker Almirante Viel, Captain Juan Pablo Enr\u00edquez, and the base's crew (Infogate for the date; El Magall\u00e1nico for those present).",
+        "It shows a portrait of Commodore Guesalaga, a model of the frigate Iquique, equipment from the first Chilean Antarctic expeditions and a panel on the base's history (Infogate).",
+        "The base commander, Lieutenant Commander Alfredo Carrasco, said at the ceremony that the museum would keep the base's memory \"as it did almost three decades ago\" (El Magall\u00e1nico; translated from Spanish)."
+      ],
+      "funding_verdict": "Museo Ant\u00e1rtico Comodoro Federico Guesalaga Toro: public: the Chilean Navy, paid for by the Chilean state",
+      "funding": [
+        "The Chilean Navy administers the base (Wikipedia).",
+        "The history panel was made with the Museo Mar\u00edtimo Nacional and the Corporaci\u00f3n de Patrimonio Mar\u00edtimo de Chile (El Magall\u00e1nico).",
+        "In 2010 the Instituto Ant\u00e1rtico Chileno said the base's original remains would go to a historical museum developed by the institute, the Magallanes regional government and the Navy (INACH)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [
+        "The base lies in the territory Chile claims, a claim that partly overlaps those of Argentina and the United Kingdom (Wikipedia)."
+      ],
+      "bottom_line": "The money is the Chilean state's, through the Navy. The atlas rests that on who runs the museum, not on a published budget, which is the weak point.",
+      "sources": [
+        {
+          "url": "https://infogate.cl/2025/02/antartica-chilena-en-base-antartica-prat-se-reabrio-museo-mas-austral-del-mundo/"
+        },
+        {
+          "url": "https://elmagallanico.com/2025/03/01/reabren-el-museo-antartico-comodoro-federico-guesalaga-en-la-base-naval-capitan-arturo-prat/"
+        },
+        {
+          "url": "https://www.inach.cl/declaran-a-base-prat-como-monumento-historico-nacional/"
+        },
+        {
+          "url": "https://es.wikipedia.org/wiki/Base_naval_Capit%C3%A1n_Arturo_Prat"
+        }
+      ],
+      "retrieved": "2026-12-25b"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "operator": "Chilean Navy (Armada de Chile)",
+    "claim": "Chilean Antarctic Territory (Chile); also claimed by Argentina and the UK"
   }
 ]
