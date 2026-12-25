@@ -12035,6 +12035,15 @@
       "level": 3,
       "level_basis": ""
     },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/kiasma-museum-of-contemporary-art.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    },
     "gossip_data": {
       "gossip": [
         {
@@ -12056,15 +12065,6 @@
           "retrieved_on": "2026-11-02"
         }
       ]
-    },
-    "field_sources": {
-      "coordinates": {
-        "urls": [
-          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/kiasma-museum-of-contemporary-art.py"
-        ],
-        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
-        "retrieved": "2026-12-24"
-      }
     }
   },
   {
@@ -56399,6 +56399,15 @@
     "why_flagged": "At the end of April 2022 deputy culture minister Jaros\u0142aw Sellin dismissed director Jaros\u0142aw Suchan without explanation.",
     "grade": 3,
     "grade_basis": "The record holds state censorship.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/muzeum-sztuki-lodz.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    },
     "gossip_data": {
       "gossip": [
         {
@@ -56418,15 +56427,6 @@
           "retrieved_on": "2026-11-14"
         }
       ]
-    },
-    "field_sources": {
-      "coordinates": {
-        "urls": [
-          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/muzeum-sztuki-lodz.py"
-        ],
-        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
-        "retrieved": "2026-12-24"
-      }
     }
   },
   {
@@ -109865,6 +109865,15 @@
         "https://www.rpbw.com/project/ges-2"
       ]
     },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/ges-2-house-of-culture-moscow.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    },
     "gossip_data": {
       "gossip": [
         {
@@ -109899,15 +109908,6 @@
           "retrieved_on": "2026-11-14"
         }
       ]
-    },
-    "field_sources": {
-      "coordinates": {
-        "urls": [
-          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/ges-2-house-of-culture-moscow.py"
-        ],
-        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
-        "retrieved": "2026-12-24"
-      }
     }
   },
   {
@@ -126217,6 +126217,15 @@
       "level": 5,
       "level_basis": ""
     },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/ujazdowski-castle-cca-warsaw.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    },
     "gossip_data": {
       "gossip": [
         {
@@ -126238,15 +126247,6 @@
           "retrieved_on": "2026-11-02"
         }
       ]
-    },
-    "field_sources": {
-      "coordinates": {
-        "urls": [
-          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/ujazdowski-castle-cca-warsaw.py"
-        ],
-        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
-        "retrieved": "2026-12-24"
-      }
     }
   },
   {
@@ -182417,6 +182417,15 @@
       "level": 2,
       "level_basis": ""
     },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/anadolu-kultur-depo-and-diyarbak-r-arts-center.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    },
     "gossip_data": {
       "gossip": [
         {
@@ -182437,15 +182446,6 @@
           "retrieved_on": "2026-11-13"
         }
       ]
-    },
-    "field_sources": {
-      "coordinates": {
-        "urls": [
-          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/anadolu-kultur-depo-and-diyarbak-r-arts-center.py"
-        ],
-        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
-        "retrieved": "2026-12-24"
-      }
     }
   },
   {
@@ -312633,5 +312633,3334 @@
     "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
     "operator": "Chilean Navy (Armada de Chile)",
     "claim": "Chilean Antarctic Territory (Chile); also claimed by Argentina and the UK"
+  },
+  {
+    "name": "Mus\u00e9e du Cercle Africain",
+    "location": "Pointe-Noire, Republic of the Congo",
+    "tier": "B",
+    "size": "S",
+    "funding": "Eni Congo renovated the museum and formed the foundation that manages it with the Ministry of Hydrocarbons, the Ministry of Culture and Arts and the City of Pointe-Noire (Eni, 2018).",
+    "watch": "One room shows photographs of the oil sector's development in Congo. UNESCO gave the museum its patronage.",
+    "flags": [
+      "Fossil fuels"
+    ],
+    "why_flagged": "Eni works in exploration and production in Congo, where it began LNG production in February 2024, and holds the lead management role in the museum's foundation (Eni).",
+    "sources": [
+      "https://www.eni.com/en-IT/media/news/2018/12/eni-congo-opens-musee-du-cercle-africain---the-first-museum-in-pointe-noire.html",
+      "https://www.eni.com/en-IT/actions/global-activities/republic-congo/cultural-support.html",
+      "https://www.africanews.com/2019/01/21/opening-of-the-african-circle-museum-in-pointe-noire-congo-this-is-culture/",
+      "https://fr.allafrica.com/stories/202512260086.html"
+    ],
+    "lat": -4.7872859,
+    "lon": 11.8639913,
+    "country": "Republic of the Congo",
+    "city": "Pointe-Noire",
+    "id": "musee-du-cercle-africain-pointe-noire",
+    "aliases": [
+      "Mus\u00e9e Cercle Africain",
+      "African Circle Museum"
+    ],
+    "address": "Lumumba roundabout, Pointe-Noire, Republic of the Congo",
+    "year_founded": 2018,
+    "admission_fee": "500 FCFA; under 14 free (Africanews, 2019)",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Mus\u00e9e+Cercle+Africain"
+        ],
+        "basis": "OpenStreetMap, name lookup (Cercle Africain, Avenue Raymond Paillet, Lumumba)",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.eni.com/en-IT/media/news/2018/12/eni-congo-opens-musee-du-cercle-africain---the-first-museum-in-pointe-noire.html"
+        ],
+        "basis": "inaugurated 3 December 2018 (Eni press release)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Museum at the Lumumba roundabout in Pointe-Noire, the first museum in the city (Eni).",
+        "Inaugurated on 3 December 2018 and opened to the public the next day; it counted more than 600 visitors by 31 December (Eni, Africanews).",
+        "The name recalls the colonial \"Cercle civil\" in the city centre, which barred Congolese people; the roundabout marked that boundary (Africanews).",
+        "The building first served as a cultural place for Congolese people, then as a court of justice, then stood disused until its conversion in 2017 (Africanews).",
+        "On show: masks, statues and ritual objects from the Luca Cosentino collection, a photography room on the history of Pointe-Noire, the Congo-Ocean railway and the oil sector, and a portico with contemporary Congolese paintings (Eni).",
+        "Admission was 500 FCFA in 2019, free for children under 14 (Africanews)."
+      ],
+      "funding_verdict": "Mus\u00e9e du Cercle Africain: corporate-sponsored: Eni Congo, with the Congolese state as partner",
+      "funding": [
+        "Eni Congo \"completely renovated\" the building and set up the galleries (stated by Eni, 2018).",
+        "A foundation manages the museum. Eni Congo formed it with the Ministry of Hydrocarbons, the Ministry of Culture and Arts and the City of Pointe-Noire (stated by Eni, 2018).",
+        "Eni says it \"plays a leading managerial role\" in the Mus\u00e9e Cercle Africain Foundation (Eni, Congo culture page).",
+        "Africanews credits the museum to cooperation between the Congolese state and Eni Congo, under UNESCO patronage (2019).",
+        "Les D\u00e9p\u00eaches de Brazzaville names Eni Congo, the foundation and UNESCO as partners of the 7th Salon de peinture du Congo, which opened at the museum on 22 December 2025."
+      ],
+      "red_flags": [
+        {
+          "heading": "Fossil fuels, an oil company founded the museum and leads its foundation",
+          "points": [
+            "Eni works in exploration and production in Congo and began LNG production there in February 2024 (Eni, Congo culture page).",
+            "Eni Congo is the sponsor and the lead manager; the Minister of Hydrocarbons, Jean-Marc Thystere-Tchicaya, attended the 2018 inauguration with Eni Congo's managing director Marco Rotondi (Eni).",
+            "A permanent room presents the development of Congo's oil sector (Eni).",
+            "Eni's chief executive Claudio Descalzi visited on the day of the inauguration (Eni, Congo culture page).",
+            "Les D\u00e9p\u00eaches de Brazzaville dates the inauguration to 3 December 2019; Eni's release of 6 December 2018 fixes it in 2018."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The money is Eni's and the governance is shared between the company and two ministries, so the museum is a corporate project with state backing. Worth a watch: how the oil room presents the industry, and whether the foundation publishes accounts.",
+      "sources": [
+        {
+          "url": "https://www.eni.com/en-IT/media/news/2018/12/eni-congo-opens-musee-du-cercle-africain---the-first-museum-in-pointe-noire.html",
+          "note": "the funder's own release"
+        },
+        {
+          "url": "https://www.eni.com/en-IT/actions/global-activities/republic-congo/cultural-support.html",
+          "note": "the funder's own page"
+        },
+        {
+          "url": "https://www.africanews.com/2019/01/21/opening-of-the-african-circle-museum-in-pointe-noire-congo-this-is-culture/"
+        },
+        {
+          "url": "https://fr.allafrica.com/stories/202512260086.html"
+        }
+      ],
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 4,
+    "grade_basis": "A funder tied to fossil fuels."
+  },
+  {
+    "name": "Blue Penny Museum",
+    "location": "Port Louis, Mauritius",
+    "tier": "B",
+    "size": "S",
+    "funding": "MCB Group calls the museum its cultural arm (MCB, 2025), lists it among its investments and hired the three young professionals who run it (MCB Group, 2026); visitors pay admission.",
+    "watch": "About five percent of the collection is on display; the rest sits in the archives (MCB Group, 2026).",
+    "why_flagged": "The Supreme Court upheld MCB Ltd's 2017 conviction for inadequate internal controls under the 2002 financial intelligence act and cut the fine to MUR 1.2 million (Financial Crimes Commission, August 2025).",
+    "sources": [
+      "https://mcbgroup.com/think/article/the-generation-reshaping-the-blue-penny-museum",
+      "https://mcb.mu/private-wealth/news/artizan-lamer--dive-into-our-maritime-heritage",
+      "https://www.bluepenny.museum/",
+      "https://fcc.mu/?p=17470",
+      "https://www.mcbgroup.com/about-us"
+    ],
+    "lat": -20.1609058,
+    "lon": 57.4975013,
+    "country": "Mauritius",
+    "city": "Port Louis",
+    "website": "https://www.bluepenny.museum/",
+    "id": "blue-penny-museum-port-louis",
+    "visit_url": "https://www.bluepenny.museum/",
+    "address": "Blue Penny Museum, Le Caudan Waterfront, Port Louis, Mauritius",
+    "opening_hours": "Mon to Sat 9:30 to 16:00; closed Sun and public holidays",
+    "admission_fee": "Non-residents: adult Rs 325, child or student Rs 200, family Rs 820; resident adult Rs 50",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Blue+Penny+Museum,+Port+Louis"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.bluepenny.museum/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.bluepenny.museum/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Museum at Le Caudan Waterfront in Port Louis (museum website).",
+        "The collection holds historic works, rare marine charts and the Blue Pence and Red Penny stamps (MCB Group, 2026).",
+        "From 28 November 2025 to 2 March 2026 the museum showed \"Artizan Lamer\" (Artisans of the Sea), an exhibition on the island's relation to the ocean (MCB Group; MCB, 2025).",
+        "The museum works with the Ministry of Education on learning paths for schools (MCB Group).",
+        "Open Monday to Saturday, 9.30 a.m. to 4 p.m.; closed on Sundays and public holidays. Non-resident adults pay Rs 325, children and students Rs 200, a family of four Rs 820; resident adults pay Rs 50 (museum website)."
+      ],
+      "funding_verdict": "Blue Penny Museum: corporate-owned: MCB Group, plus ticket sales",
+      "funding": [
+        "MCB calls the museum \"the cultural arm of the MCB Group\" (MCB news page, 2 December 2025).",
+        "MCB Group lists the Blue Penny Museum on its website under \"Other investments\" (MCB Group, 2026).",
+        "An MCB Group article of 30 July 2026 presents three young professionals \"recently brought on board by MCB Group\" to run the museum, as part of the group's \"ongoing dedication to local heritage\".",
+        "The same article says the museum's vision \"is closely aligned with MCB Group's philosophy 'Success Beyond Numbers'\".",
+        "The museum's own site links to MCB Group's whistleblower page.",
+        "Visitors pay admission at the rates above.",
+        "A name to know: MCB Ltd",
+        "The Intermediate Court convicted MCB Ltd in 2017 under section 3(2) of the Financial Intelligence and Anti-Money Laundering Act 2002, for inadequate internal controls, and fined it MUR 1.8 million. The Supreme Court dismissed the appeal and reduced the fine to MUR 1.2 million (Financial Crimes Commission, 26 August 2025)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "MCB Group counts the museum among its investments and staffs it. Worth a watch: the new team's plan to rotate the collection, of which about five percent is on display.",
+      "sources": [
+        {
+          "url": "https://mcbgroup.com/think/article/the-generation-reshaping-the-blue-penny-museum",
+          "note": "the owner's own page"
+        },
+        {
+          "url": "https://mcb.mu/private-wealth/news/artizan-lamer--dive-into-our-maritime-heritage",
+          "note": "the owner's own page"
+        },
+        {
+          "url": "https://www.bluepenny.museum/"
+        },
+        {
+          "url": "https://fcc.mu/?p=17470"
+        }
+      ],
+      "website": "https://www.bluepenny.museum/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 3,
+    "grade_basis": "A funder worth knowing about, outside the flagged categories."
+  },
+  {
+    "name": "Cultural and Museum Centre Karonga",
+    "location": "Karonga, Malawi",
+    "tier": "A",
+    "size": "S",
+    "funding": "European Union paid \u00a3300,000 for construction and by April 2018 agreed to fund the roof renovation; Airtel Malawi gave MK2.5 million and National Bank of Malawi MK1 million in 2014.",
+    "watch": "The 2014 board chair also chaired Uraha Foundation Malawi. In 2018 the manager denied reports that MK5.2 million raised for the roof was stolen.",
+    "sources": [
+      "https://www.nyasatimes.com/?p=143551",
+      "https://www.nyasatimes.com/?p=77530",
+      "https://projectmal.com/?p=5618"
+    ],
+    "lat": -9.9418177,
+    "lon": 33.9225634,
+    "country": "Malawi",
+    "city": "Karonga",
+    "id": "cultural-and-museum-centre-karonga",
+    "aliases": [
+      "Karonga Museum",
+      "CMCK"
+    ],
+    "year_founded": 2004,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Cultural+and+Museum+Centre+Karonga"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.nyasatimes.com/?p=143551"
+        ],
+        "basis": "opened in 2004 by President Bingu wa Mutharika (Nyasa Times, 2018)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Museum in Karonga, northern Malawi, known as the Karonga Museum.",
+        "President Bingu wa Mutharika opened it in 2004 (Nyasa Times).",
+        "It shows fossils, artefacts and exhibits on Karonga's history and culture and houses the Malawisaurus dinosaur (ProjectM, Nyasa Times).",
+        "Archibald Mwakasungula chaired both the museum board and Uraha Foundation Malawi in 2014 (Nyasa Times); in 2024 Alfred Mwenifumbo chaired Uraha Foundation Malawi, and Professor Friedemann Schrenk sat on the board of Uraha Foundation Germany (ProjectM).",
+        "The museum marked 20 years in December 2024 with dances, exhibitions and speeches (ProjectM)."
+      ],
+      "funding_verdict": "Cultural and Museum Centre Karonga: donor-built: European Union money, then small corporate gifts",
+      "funding": [
+        "The European Union funded the construction at \u00a3300,000 (Nyasa Times, 2018).",
+        "In late 2014 the museum raised MK5.2 million for roof repairs: Airtel Malawi gave MK2.5 million and National Bank of Malawi gave MK1 million (Nyasa Times, 2014 and 2018).",
+        "The board chair said in 2014 that Airtel was \"the only corporate player that has come to our rescue in this massive manner\" (Nyasa Times).",
+        "A contractor's quotation put the roof at about MK18 million, more than the sum raised; by 2018 the European Union had agreed to fund the roof (Nyasa Times, 2018).",
+        "At the 20th anniversary the chair of Uraha Foundation Malawi thanked the European Union, the German Government and other partners (ProjectM, 2024)."
+      ],
+      "red_flags": [
+        {
+          "heading": "A 2018 theft rumour over the roof fund, denied",
+          "points": [
+            "Nyasa Times reported on 1 April 2018 on speculation that museum officials siphoned over MK5.2 million raised for the roof; the report named no accuser.",
+            "Manager Winston Mwagomba replied that the money sat in a fixed deposit account at FDH Bank, with MK5.7 million due on 23 May 2018.",
+            "At the 2024 anniversary Senior Chief Kalonga, for Paramount Chief Kyungu, called for transparency and accountability in the museum's management (ProjectM)."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The named funders are public donors and two Malawian companies, none of them objected to. The weak point is upkeep: the museum waited years for a roof and faced a theft rumour that its manager answered with bank details. Worth a watch: whether the European Union roof grant was paid and what it covered.",
+      "sources": [
+        {
+          "url": "https://www.nyasatimes.com/?p=143551"
+        },
+        {
+          "url": "https://www.nyasatimes.com/?p=77530"
+        },
+        {
+          "url": "https://projectmal.com/?p=5618"
+        }
+      ],
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "gossip_data": {
+      "gossip": [
+        {
+          "id": "G1800",
+          "headline": "Museum manager denies that officials took the 2014 roof fund",
+          "said": "Nyasa Times reported on 1 April 2018 that the lack of roof work since a 2014 fundraiser had led to speculation that museum management squandered the money, over MK5.2 million. The report named no one who made the claim. The sum included MK2.5 million from Airtel Malawi and MK1 million from National Bank of Malawi.",
+          "who_says": "press",
+          "where": "Nyasa Times",
+          "when": "2018-04-01",
+          "urls": [
+            "https://www.nyasatimes.com/?p=143551",
+            "https://www.nyasatimes.com/?p=77530"
+          ],
+          "kind": "allegation",
+          "status": "denied",
+          "response": "Manager Winston Mwagomba told the media the claims were \"unfortunate\": the money sat in a fixed deposit account at FDH Bank, with MK5.7 million due on 23 May 2018, and a roof quotation of about 18 million exceeded the sum raised (Nyasa Times, 1 April 2018).",
+          "retrieved_on": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Hakanto Contemporary",
+    "location": "Antananarivo, Madagascar",
+    "tier": "B",
+    "size": "S",
+    "funding": "Fonds Yavarhoussen supports it (e-flux, 2024); The Art Newspaper in 2020 named the sponsor as Filatex group, through its endowment fund.",
+    "watch": "The Art Newspaper called Filatex eco-friendly in 2020. In July 2026 its Toamasina plant took delivery of a 6 MW heavy fuel oil engine.",
+    "why_flagged": "Co-founder Hasnaine Yavarhoussen is chief executive of Filatex (The Art Newspaper, 2020), whose energy arm has 24 MW of heavy fuel oil capacity at Toamasina (L'Express de Madagascar, 2026).",
+    "sources": [
+      "https://www.theartnewspaper.com/2020/02/26/green-energy-company-powers-madagascars-first-contemporary-art-non-profit",
+      "https://www.e-flux.com/announcements/615719/opening-and-inaugural-season-family-stories",
+      "https://studiojoelandrianomearisoa.com/hakanto/",
+      "https://www.theartnewspaper.com/2024/06/18/madagascars-nascent-art-scene-gets-boost-from-businesses",
+      "https://hakantocontemporary.org/acces-et-horaires/",
+      "https://www.lexpress.mg/2026/07/energie-la-production-electrique.html"
+    ],
+    "lat": -18.9430303,
+    "lon": 47.5234133,
+    "country": "Madagascar",
+    "city": "Antananarivo",
+    "website": "https://hakantocontemporary.org/",
+    "id": "hakanto-contemporary-antananarivo",
+    "aliases": [
+      "Hakanto"
+    ],
+    "visit_url": "https://hakantocontemporary.org/acces-et-horaires/",
+    "address": "ZFI . Ankadimbahoaka, Antananarivo, Madagascar",
+    "year_founded": 2020,
+    "opening_hours": "Tue to Sat 10:00 to 18:00; Sun 11:00 to 16:00",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Ankadimbahoaka,+Antananarivo"
+        ],
+        "basis": "OpenStreetMap, district lookup (Ankadimbahoaka); the venue itself is not mapped",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://hakantocontemporary.org/acces-et-horaires/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://studiojoelandrianomearisoa.com/hakanto/"
+        ],
+        "basis": "launched in February 2020 (co-founder's studio page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.e-flux.com/announcements/615719/opening-and-inaugural-season-family-stories"
+        ],
+        "basis": "hours as the September 2024 announcement gives them",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Independent, non-profit artist space in the Ankadimbahoaka district, south of central Antananarivo (co-founder's studio page).",
+        "Artist Jo\u00ebl Andrianomearisoa and entrepreneur Hasnaine Yavarhoussen founded it; it launched in February 2020 (studio page, e-flux).",
+        "Andrianomearisoa is artistic director; he represented Madagascar at the 2019 Venice Biennale (The Art Newspaper).",
+        "The first space measured 300 sq. m; a 2,000 sq. m venue, designed by Andrianomearisoa, opened with the season \"Family Stories\", which ran from 14 September 2024 (The Art Newspaper, e-flux).",
+        "The site also lists Hakanto House, Hakanto Edition, Hakanto Shop and a Hakanto Friends membership.",
+        "Open Tuesday to Saturday, 10am to 6pm, and Sunday, 11am to 4pm (e-flux, 2024)."
+      ],
+      "funding_verdict": "Hakanto Contemporary: privately funded: the Fonds Yavarhoussen, tied to the Filatex group",
+      "funding": [
+        "The Fonds Yavarhoussen supports the space (e-flux, 2024; co-founder's studio page).",
+        "The Art Newspaper wrote in February 2020 that the Filatex group sponsors Hakanto through its endowment fund, and that Yavarhoussen is Filatex's chief executive.",
+        "The Art Newspaper in June 2024 called Yavarhoussen an heir to Filatex, whose fortune comes from energy, real estate, communications and other industries.",
+        "The 2020 article describes Filatex as \"focused on renewable energy and sustainable development\".",
+        "A name to know: Filatex",
+        "Filatex Energy has 24 MW of heavy fuel oil (HFO) capacity at Toamasina for the utility Jirama, and its plant there took delivery of a 6 MW W\u00e4rtsil\u00e4 HFO engine (L'Express de Madagascar, July 2026).",
+        "The company is also studying a second phase of its solar programme (L'Express de Madagascar)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "Coverage is favourable. The 2024 piece says art \"may not seem a priority\" in a country this poor and makes no charge against Hakanto.",
+        "items": [
+          {
+            "outlet": "The Art Newspaper",
+            "title": "Georgina Adam, \"Madagascar's nascent art scene gets boost from businesses\" (2024)",
+            "url": "https://www.theartnewspaper.com/2024/06/18/madagascars-nascent-art-scene-gets-boost-from-businesses",
+            "points": [
+              "Two business heirs fund the country's art spaces: Yavarhoussen of Filatex at Hakanto and Hiridjee of Axian at Fondation H.",
+              "About 20 million of Madagascar's 29 million people lack electricity, and three-quarters live in poverty, the World Bank says.",
+              "Quotes artist Richianny Ratovo: \"Ninety percent of the artists in Madagascar are self-taught, and many don't have representation.\""
+            ]
+          },
+          {
+            "outlet": "The Art Newspaper",
+            "title": "Gareth Harris, \"Green energy company powers Madagascar's first contemporary art non-profit\" (2020)",
+            "url": "https://www.theartnewspaper.com/2020/02/26/green-energy-company-powers-madagascars-first-contemporary-art-non-profit",
+            "points": [
+              "Not criticism: reports the launch and names the sponsor."
+            ]
+          }
+        ]
+      },
+      "wider_context": [],
+      "bottom_line": "One family's fund pays for the space and the family's company is an energy and property group that The Art Newspaper called eco-friendly in 2020 and that also burns heavy fuel oil for power. Worth a watch: the mix of Filatex's energy business, since the patron's money comes from it.",
+      "sources": [
+        {
+          "url": "https://www.theartnewspaper.com/2020/02/26/green-energy-company-powers-madagascars-first-contemporary-art-non-profit"
+        },
+        {
+          "url": "https://www.theartnewspaper.com/2024/06/18/madagascars-nascent-art-scene-gets-boost-from-businesses"
+        },
+        {
+          "url": "https://www.e-flux.com/announcements/615719/opening-and-inaugural-season-family-stories"
+        },
+        {
+          "url": "https://studiojoelandrianomearisoa.com/hakanto/"
+        },
+        {
+          "url": "https://hakantocontemporary.org/"
+        },
+        {
+          "url": "https://hakantocontemporary.org/acces-et-horaires/"
+        },
+        {
+          "url": "https://www.lexpress.mg/2026/07/energie-la-production-electrique.html"
+        }
+      ],
+      "website": "https://hakantocontemporary.org/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 3,
+    "grade_basis": "A funder worth knowing about, outside the flagged categories."
+  },
+  {
+    "name": "MTN Bushfire",
+    "location": "Malkerns, Eswatini",
+    "tier": "B",
+    "size": "S",
+    "funding": "MTN Eswatini has been title sponsor since 2012; the festival's partner page also shows FNB, Coca-Cola, the European Union and Taiwan ICDF.",
+    "watch": "North-West University put the 2025 edition's effect on Eswatini's economy at E121.2 million. The host venue House on Fire dates from 2000.",
+    "flags": [
+      "Fossil fuels"
+    ],
+    "why_flagged": "Galp, an oil company with service stations in Eswatini, has its logo on the festival's partner page (2026).",
+    "sources": [
+      "https://www.bush-fire.com/about/",
+      "https://www.bush-fire.com/partners-n-sponsors/",
+      "https://www.bush-fire.com/?p=11483",
+      "https://eswatini.un.org/en/295914-more-entertainment-bringing-fire-sdgs-through-dialogue-art-and-action",
+      "https://www.musicinafrica.net/magazine/mtn-bushfire-festival-returns-eswatini-diverse-global-line",
+      "https://www.galp.com/corp/en/about-us/what-we-do/commercial",
+      "https://africaoutlookmag.com/company-profiles/984-galp-kingdom-of-eswatini"
+    ],
+    "lat": -26.4980758,
+    "lon": 31.2181342,
+    "country": "Eswatini",
+    "city": "Malkerns",
+    "website": "https://www.bush-fire.com/",
+    "id": "mtn-bushfire-malkerns",
+    "aliases": [
+      "MTN Bushfire Festival",
+      "Bushfire",
+      "House on Fire"
+    ],
+    "visit_url": "https://www.bush-fire.com/tickets/",
+    "address": "House On Fire, Malkerns Valley, Eswatini",
+    "year_founded": 2007,
+    "opening_hours": "Annual festival; next edition 28 to 30 May 2027",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=House+on+Fire,+Malkerns"
+        ],
+        "basis": "OpenStreetMap, name lookup (House on Fire, MR27, Malkerns)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.bush-fire.com/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.bush-fire.com/about/"
+        ],
+        "basis": "first festival held in 2007 (festival about page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.bush-fire.com/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Annual three-day arts and music festival at House On Fire, a venue in the Malkerns Valley (festival website).",
+        "The first festival took place in 2007; the venue House On Fire dates from 2000. The festival names Jiggs and Sholto Thorne as founders (festival website).",
+        "The 19th edition ran from 29 to 31 May 2026 (Music In Africa); the 20th is set for 28 to 30 May 2027 (festival website).",
+        "The festival reports over 23,000 attendees a year from more than 55 countries.",
+        "A share of every ticket goes to the charities Young Heroes and Gone Rural boMake (UN Eswatini, 2025)."
+      ],
+      "funding_verdict": "MTN Bushfire: corporate-sponsored: MTN Eswatini as title sponsor, with ticket sales and a long partner list",
+      "funding": [
+        "MTN Eswatini became title sponsor in 2012 (festival about page).",
+        "The partners page shows 69 named logos without tiers. They include FNB, Coca-Cola, Corona, KFC, Isuzu, Galp, the European Union, Taiwan ICDF, Pro Helvetia, the Kingdom of Eswatini and the Eswatini National Trust Commission.",
+        "The United Nations in Eswatini has partnered on the \"Bring Your Fire Zone\" for three years to 2025, with eight UN agencies present (UN Eswatini).",
+        "A North-West University study found that the 2025 edition generated E121.2 million for Eswatini's economy and that over 70% of the festival budget went to local suppliers (festival website)."
+      ],
+      "red_flags": [
+        {
+          "heading": "Fossil fuels, an oil company among the partners",
+          "points": [
+            "Galp's logo is on the partners page (opened 25 December 2026).",
+            "Galp ended 2025 with 200 service stations across Angola, Cape Verde, Eswatini and Mozambique (Galp).",
+            "Africa Outlook wrote in 2018 that Galp entered Eswatini in 2008 with Shell's local business and led the fuel market with about 40 percent."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "MTN Eswatini's name and money sit on the festival, beside drinks brands, a bank, an oil company and public bodies from Europe and Taiwan. The partners page gives the logos without tiers or amounts.",
+      "sources": [
+        {
+          "url": "https://www.bush-fire.com/about/"
+        },
+        {
+          "url": "https://www.bush-fire.com/partners-n-sponsors/"
+        },
+        {
+          "url": "https://www.bush-fire.com/?p=11483"
+        },
+        {
+          "url": "https://www.bush-fire.com/"
+        },
+        {
+          "url": "https://eswatini.un.org/en/295914-more-entertainment-bringing-fire-sdgs-through-dialogue-art-and-action"
+        },
+        {
+          "url": "https://www.musicinafrica.net/magazine/mtn-bushfire-festival-returns-eswatini-diverse-global-line"
+        },
+        {
+          "url": "https://www.mtn.co.sz/?p=2023",
+          "note": "the sponsor's own page"
+        },
+        {
+          "url": "https://www.galp.com/corp/en/about-us/what-we-do/commercial",
+          "note": "the partner's own page"
+        },
+        {
+          "url": "https://africaoutlookmag.com/company-profiles/984-galp-kingdom-of-eswatini"
+        }
+      ],
+      "website": "https://www.bush-fire.com/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 4,
+    "grade_basis": "A funder tied to fossil fuels."
+  },
+  {
+    "name": "National Theatre of Somalia",
+    "location": "Mogadishu, Somalia",
+    "tier": "A",
+    "size": "S",
+    "funding": "China built it in 1967 as a gift, Somali businesses and the chamber of commerce paid for the 2020 refurbishment, Chinese Government grant of 2021 covered light and sound systems.",
+    "watch": "A suicide bomb destroyed it in 2012, 15 days after it had reopened. UNESCO supports its rehabilitation (UN Somalia, 2020).",
+    "sources": [
+      "https://somalia.un.org/en/node/88366",
+      "https://china.aiddata.org/projects/103473",
+      "http://www.africanews.com/2020/06/27/somalia-national-theater-mogadishu-reopens-refurbishment/",
+      "https://china.aiddata.org/projects/31069",
+      "https://www.mfa.gov.cn/eng/xw/zwbd/202507/t20250718_11672879.html",
+      "https://www.voanews.com/amp/somalia-national-theater-reopens-for-screening-after-three-decades-/6243177.html"
+    ],
+    "lat": 2.0374313,
+    "lon": 45.3374894,
+    "country": "Somalia",
+    "city": "Mogadishu",
+    "id": "national-theatre-of-somalia-mogadishu",
+    "aliases": [
+      "Somali National Theatre",
+      "National Theater of Somalia"
+    ],
+    "year_founded": 1967,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=National+Theatre,+Mogadishu"
+        ],
+        "basis": "OpenStreetMap, name lookup (The National Theatre, Via Afar Erdoud)",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://somalia.un.org/en/node/88366"
+        ],
+        "basis": "built and opened in 1967 (UN Somalia, 2020)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "State theatre in central Mogadishu; the main hall seats 1,270 people (UN Somalia).",
+        "Chinese engineers built it in 1967 as a gift from Mao Zedong, and it opened the same year (UN Somalia).",
+        "It closed in 1991 at the start of the civil war, and warlords used it as a base (UN Somalia).",
+        "It reopened in 2012; 15 days later an Al-Shabaab suicide bomb destroyed it (UN Somalia).",
+        "It reopened on 1 July 2020; Abdulqadir Abdi Shube was director that year (UN Somalia).",
+        "On 22 September 2021 it held its first film screenings in three decades, with more than 1,500 people present (VOA)."
+      ],
+      "funding_verdict": "National Theatre of Somalia: mixed: a Chinese gift, Somali business and public money, then a Chinese grant",
+      "funding": [
+        "China paid for the original building in 1967 (UN Somalia; China's foreign ministry).",
+        "In September 2013 China signed a grant agreement to rebuild the theatre. AidData records it as a pledge with no sign that work began.",
+        "The 2020 refurbishment used funds from businesses, the chamber of commerce and civilian government workers (Africanews, which cites journalist Harun Maruf). UN Somalia adds that \"many Somalis contributed financially\" and names China among the partners.",
+        "UNESCO's Director-General signed a cultural heritage agreement in Mogadishu in February 2020; UN Somalia reports the agency's support for the rehabilitation of the theatre, the National Museum and the National Library.",
+        "On 6 December 2021 China and Somalia signed a memorandum on the renovation of the theatre, Radio Mogadishu and the news agency SONNA; for the theatre it covered light and sound systems. A ceremony on 13 July 2022 marked the completed upgrades. AidData lists the flow as a grant.",
+        "Chinese ambassador Wang Yu visited on 14 July 2025 with Information Minister Daud Aweis Jama (China's foreign ministry)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [
+        "AidData files the 2021 grant under the modernisation of Somalia's state-owned media facilities, with the Ministry of Information as the Somali signatory.",
+        "The theatre is one of three sites in that Chinese media package."
+      ],
+      "bottom_line": "The funders are a foreign government, the Somali state and local donors, and none carries a flag under the atlas rules. Worth a watch: how far the theatre's programme depends on Chinese grants that arrive through the information ministry.",
+      "sources": [
+        {
+          "url": "https://somalia.un.org/en/node/88366"
+        },
+        {
+          "url": "https://china.aiddata.org/projects/103473"
+        },
+        {
+          "url": "https://china.aiddata.org/projects/31069"
+        },
+        {
+          "url": "http://www.africanews.com/2020/06/27/somalia-national-theater-mogadishu-reopens-refurbishment/"
+        },
+        {
+          "url": "https://www.mfa.gov.cn/eng/xw/zwbd/202507/t20250718_11672879.html",
+          "note": "the funder's own page"
+        },
+        {
+          "url": "https://www.voanews.com/amp/somalia-national-theater-reopens-for-screening-after-three-decades-/6243177.html"
+        }
+      ],
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+  },
+  {
+    "name": "Le Centre (Lobozounkpa)",
+    "location": "Abomey-Calavi, Benin",
+    "tier": "A",
+    "size": "S",
+    "funding": "Galerie Vallois and the Collectif des Antiquaires de Saint-Germain-des-Pr\u00e9s backed its creation (Le Centre); the collective paid for construction and pays to run the centre (Artribune, 2022).",
+    "watch": "RFI reported in January 2020 that the collective bought Dahomey royal sceptres due for auction in Nantes in 2019 and gave them to the museum.",
+    "sources": [
+      "https://www.lecentre-benin.com/",
+      "https://www.artribune.com/?p=789562",
+      "https://seneweb.com/fr/news/10/des-sceptres-royaux-du-dahomey-de-retour-au-benin_n_306608.html",
+      "https://lanouvelletribune.info/2020/01/retour-hier-de-28-pieces-royales-au-benin-lappel-du-mecene-au-peuple-beninois/"
+    ],
+    "lat": 6.3835303,
+    "lon": 2.3088215,
+    "country": "Benin",
+    "city": "Abomey-Calavi",
+    "website": "https://www.lecentre-benin.com/",
+    "id": "le-centre-lobozounkpa",
+    "aliases": [
+      "Le Centre",
+      "Espace Culturel Le Centre",
+      "Petit Mus\u00e9e de la R\u00e9cade",
+      "Le Mus\u00e9e de la R\u00e9cade"
+    ],
+    "visit_url": "https://www.lecentre-benin.com/infos-pratiques",
+    "address": "Rue du coll\u00e8ge La Pl\u00e9nitude, Quartier Lobozounkpa, Route de Ouidah, Abomey-Calavi, Benin",
+    "year_founded": 2015,
+    "opening_hours": "Tue to Sat 9:30 to 19:00; Sun and public holidays 13:00 to 19:00",
+    "admission_fee": "Museum entry free, with a guided tour",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Lobozounkpa"
+        ],
+        "basis": "OpenStreetMap, neighbourhood lookup (Lobozounkpa, Godomey); the centre itself is not mapped",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.artribune.com/?p=789562"
+        ],
+        "basis": "started in 2015 (Artribune); the museum opened in 2015 (RFI)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Arts centre in the Lobozounkpa quarter of Abomey-Calavi, about 10 km from Cotonou; the address is Rue du coll\u00e8ge \"La Pl\u00e9nitude\", Route de Ouidah (Le Centre, RFI).",
+        "A Beninese association of the same name runs it as a non-profit; it opened on 6 February 2015 (Le Centre).",
+        "Open Tuesday to Saturday, 9.30 a.m. to 7 p.m., and on Sundays and public holidays, 1 p.m. to 7 p.m.; entry to the museum is free, with a guided tour (Le Centre).",
+        "It started in 2015 with private French capital, from the ties between Beninese artist Dominique Zinkp\u00e8 and Paris gallerist Robert Vallois (Artribune).",
+        "Zinkp\u00e8 is honorary president; Marion Hamard was director in 2022 (La Nouvelle Tribune, Artribune).",
+        "On site: the Petit Mus\u00e9e de la R\u00e9cade, a sculpture park, exhibition rooms and artist residencies (Artribune).",
+        "The museum opened in 2015 with 37 royal sceptres (r\u00e9cades) of the Fon kingdom (RFI).",
+        "Youth programmes: a weekly book exchange, Saturday play sessions and a hip-hop workshop (Artribune)."
+      ],
+      "funding_verdict": "Le Centre (Lobozounkpa): privately funded: a group of Paris antique dealers",
+      "funding": [
+        "The centre says it was \"cr\u00e9\u00e9 gr\u00e2ce au soutien de la Galerie Vallois et du Collectif des Antiquaires de Saint-Germain-des-Pr\u00e9s\" (Le Centre).",
+        "The Collectif des Antiquaires de Saint-Germain-des-Pr\u00e9s funds the centre: it gave the works for the Petit Mus\u00e9e and paid for the construction and the operation of the site (Artribune, 2022).",
+        "Robert Vallois of Galerie Vallois brought the collective together (RFI, 2020).",
+        "RFI reports that the collective bought 27 r\u00e9cades that were due for auction in Nantes in 2019 and gave them to the museum, and that Galerie Vallois bought a 28th. La Nouvelle Tribune counts the 28 pieces handed over on 17 January 2020 as 18 r\u00e9cades, 8 swords and 2 Fon cult objects.",
+        "French colonial administrators collected the pieces on the expedition against Dahomey in the late 19th century (RFI, La Nouvelle Tribune)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [
+        "Valentine Plisnier of Galerie Vallois told RFI: \"Ce ne sont pas des objets pill\u00e9s.\" She said the gallery holds the pedigree for most pieces it acquires.",
+        "RFI described the return as a private initiative, far from the disputes over restitution of African artworks; the dealers who bought the pieces are the funders of the centre."
+      ],
+      "bottom_line": "Art dealers pay for the centre and stock its museum with objects they bought on the market. Worth a watch: dealers who trade in African art fund a museum of Dahomey royal objects that French colonial administrators collected, and say the pieces were not looted.",
+      "sources": [
+        {
+          "url": "https://www.lecentre-benin.com/",
+          "note": "the centre's own site"
+        },
+        {
+          "url": "https://www.artribune.com/?p=789562"
+        },
+        {
+          "url": "https://seneweb.com/fr/news/10/des-sceptres-royaux-du-dahomey-de-retour-au-benin_n_306608.html",
+          "note": "RFI report, republished"
+        },
+        {
+          "url": "https://lanouvelletribune.info/2020/01/retour-hier-de-28-pieces-royales-au-benin-lappel-du-mecene-au-peuple-beninois/"
+        }
+      ],
+      "website": "https://www.lecentre-benin.com/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+  },
+  {
+    "name": "Samoa Arts and Culture Centre",
+    "location": "Apia, Samoa",
+    "tier": "A",
+    "size": "S",
+    "funding": "Huizhou Municipal People's Government of Guangdong, China, paid for construction as grant aid, Government of Samoa runs it through the Ministry of Education and Culture.",
+    "watch": "Shanghai Construction Group built it.",
+    "sources": [
+      "https://china.aiddata.org/projects/65359",
+      "https://www.rnz.co.nz/international/pacific-news/357584/building-of-chinese-funded-samoa-arts-centre-underway",
+      "https://www.samoaobserver.ws/category/samoa/8039",
+      "https://www.samoaobserver.ws/category/samoa/68082",
+      "https://www.samoaobserver.ws/category/samoa/99565",
+      "https://www.mesc.gov.ws/samoa-culture-and-arts-centre/"
+    ],
+    "lat": -13.8405446,
+    "lon": -171.7627358,
+    "country": "Samoa",
+    "city": "Apia",
+    "website": "https://www.mesc.gov.ws/samoa-culture-and-arts-centre/",
+    "id": "samoa-arts-and-culture-centre-apia",
+    "aliases": [
+      "Samoa Culture and Arts Centre",
+      "Samoa Cultural Centre",
+      "China Aid Arts and Culture Centre"
+    ],
+    "visit_url": "https://www.mesc.gov.ws/samoa-culture-and-arts-centre/",
+    "address": "Malifa, Apia",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Samoa%20Culture%20and%20Arts%20Centre"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://china.aiddata.org/projects/65359"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Government arts centre at Malifa in Apia, next to the Ministry of Education and Culture.",
+        "The idea dates to 1980, and Chinese interest in a grant for it came in 2015 (RNZ).",
+        "Samoa's prime minister and the mayor of Huizhou, a city in Guangdong Province, signed a friendship memorandum on 10 November 2015; framework agreements followed on 20 July 2018 (AidData, Samoa Observer).",
+        "Ground was broken on 11 May 2018, Shanghai Construction Group built it.",
+        "The site covers 9,224 square metres with 4,375 square metres of floor: a 500-seat theatre, a recording and audio-visual studio, three conference rooms, artists' workshops, four training rooms, a library, and exhibition and performance space (AidData).",
+        "The ministry's page describes galleries on weaving, carving and tattooing, and calls the centre a venue for cultural performances and workshops."
+      ],
+      "funding_verdict": "Samoa Arts and Culture Centre: foreign grant aid for the construction, the Samoan state for the rest",
+      "funding": [
+        "Huizhou Municipal People's Government paid for construction as grant aid. RNZ wrote in May 2018 that the cost \"has not been disclosed\", and AidData records no amount.",
+        "The same Huizhou grant paid for the China-Samoa Friendship Park on the Apia waterfront, which opened as Matagialalua Friendship Park on 26 August 2022. At that ceremony Prime Minister Fiame Naomi Mata'afa called the centre recently completed and said she looked forward to \"its opening in due course\" (Samoa Observer).",
+        "The Ministry of Education, Sports and Culture led the project for Samoa. The plan in 2018 was for the centre to house the National Orchestra, the Samoa Language Commission, the National Archives and Records and the ministry's culture division (RNZ).",
+        "Since 2016 Huizhou has also donated teaching platforms and computer rooms to Samoan colleges and medical equipment to hospitals (Samoa Observer, 2018).",
+        "On 24 November 2025 performers from Huizhou and from Samoa gave a gala at the centre for 50 years of China-Samoa diplomatic relations, before close to 300 people (Talamua)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "A Chinese city government gave the centre and the Samoan state runs it. Both facts are on the public record; the price is not.",
+      "sources": [
+        {
+          "url": "https://china.aiddata.org/projects/65359"
+        },
+        {
+          "url": "https://www.rnz.co.nz/international/pacific-news/357584/building-of-chinese-funded-samoa-arts-centre-underway"
+        },
+        {
+          "url": "https://www.samoaobserver.ws/category/samoa/8039"
+        },
+        {
+          "url": "https://www.samoaobserver.ws/category/samoa/68082"
+        },
+        {
+          "url": "https://www.samoaobserver.ws/category/samoa/99565"
+        },
+        {
+          "url": "https://www.mesc.gov.ws/samoa-culture-and-arts-centre/"
+        },
+        {
+          "url": "https://talamua.com/?p=54638"
+        }
+      ],
+      "website": "https://www.mesc.gov.ws/samoa-culture-and-arts-centre/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+  },
+  {
+    "name": "National Archaeological Museum Aruba",
+    "location": "Oranjestad, Aruba",
+    "tier": "A",
+    "size": "S",
+    "funding": "European Development Fund gave 4.3 million dollars for the museum's home in the Ecury complex, Aruban Government and UNOCA paid the rest; Mondriaan Fonds and UNOCA co-finance its digitisation.",
+    "watch": "The government bought the complex from the Ecury family. The fund pledged the money in 1993; a hard-hat ceremony followed in 2006.",
+    "sources": [
+      "https://archive.org/download/ANA-DIG-THENEWSARUBA-D0041-01-20060328-DOC/ANA-DIG-THENEWSARUBA-D0041-01-20060328-DOC_djvu.txt",
+      "https://www.manaruba.org",
+      "https://www.aruba.com/us/explore/archaeological-museum",
+      "https://dutchculture.nl/location/national-archaeological-museum-aruba"
+    ],
+    "lat": 12.5210963,
+    "lon": -70.038165,
+    "country": "Aruba",
+    "city": "Oranjestad",
+    "website": "https://www.manaruba.org",
+    "id": "national-archaeological-museum-aruba-oranjestad",
+    "aliases": [
+      "Museo Arqueologico Nacional Aruba",
+      "MANA",
+      "NAMA"
+    ],
+    "visit_url": "https://www.manaruba.org/visit",
+    "address": "Schelpstraat 42, Oranjestad",
+    "year_founded": 1981,
+    "opening_hours": "Mon to Fri 9:30 to 16:30",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Museo%20Arqueologico%20Nacional%20Aruba"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://dutchculture.nl/location/national-archaeological-museum-aruba",
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Museo%20Arqueologico%20Nacional%20Aruba"
+        ],
+        "basis": "Schelpstraat 42 on DutchCulture and OpenStreetMap; aruba.com gives 36-38",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://archive.org/download/ANA-DIG-THENEWSARUBA-D0041-01-20060328-DOC/ANA-DIG-THENEWSARUBA-D0041-01-20060328-DOC_djvu.txt"
+        ],
+        "basis": "the Archaeological Museum was founded in 1981 (The News, Aruba, 2006)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.aruba.com/us/explore/archaeological-museum"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Archaeology museum in the Ecury complex on Schelpstraat in Oranjestad; DutchCulture and OpenStreetMap give the address as Schelpstraat 42, the island's tourism site as Schelpstraat 36-38.",
+        "The Archaeological Museum was founded in 1981 under Minister Nel Oduber and worked from temporary quarters at the Instituto di Cultura before the move (The News, 2006).",
+        "The complex is the former home of the Ecury family: its oldest part is a cunucu house of 1870 and its newest a mansion of 1929. Boy Ecury, a member of the Dutch resistance who was executed at 22, lived there from 1922 to 1937 (aruba.com, The News).",
+        "Evelino Fingal drafted the first proposal to acquire the complex in 1989, and the government bought it from the Ecury family four years after the 1993 pledge described below (The News).",
+        "On show: Amerindian finds from the Pre-Ceramic period of about 2500 BC onward, a film on Amerindian life from the Field Museum in Chicago, and work by island artists (aruba.com).",
+        "Open Monday to Friday, 9:30 AM to 4:30 PM (aruba.com)."
+      ],
+      "funding_verdict": "National Archaeological Museum Aruba: public: European Union development money for the home, with the Aruban government and a culture fund",
+      "funding": [
+        "The European Development Fund gave 4.3 million dollars to the project, planned as four restored Ecury buildings and three new structures. The fund first pledged to pay most of the cost of a home for the museum in 1993 (The News, 2006).",
+        "The Aruban Government and UNOCA, a foundation that finances cultural projects, provided the rest of the money (The News).",
+        "A hard-hat ceremony in 2006 took the place of a ground-breaking, attended by Per Eklund, the EU ambassador and the fund's authorising officer, Culture Minister Ramon Lee and Maria Dijkhof-Pita of UNOCA. The plan then was to open in 2008.",
+        "The museum's website names Mondriaan Fonds and UNOCA as \"the largest co-financing partners of the digitization of our museum\"."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The money behind the museum's home is public and documented: a European Union development grant, the island government and a culture fund. The grade rests on the capital funders.",
+      "sources": [
+        {
+          "url": "https://archive.org/download/ANA-DIG-THENEWSARUBA-D0041-01-20060328-DOC/ANA-DIG-THENEWSARUBA-D0041-01-20060328-DOC_djvu.txt"
+        },
+        {
+          "url": "https://www.manaruba.org"
+        },
+        {
+          "url": "https://www.aruba.com/us/explore/archaeological-museum"
+        },
+        {
+          "url": "https://dutchculture.nl/location/national-archaeological-museum-aruba"
+        }
+      ],
+      "website": "https://www.manaruba.org",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "National Gallery of the Cayman Islands",
+    "location": "George Town, Cayman Islands",
+    "tier": "U",
+    "size": "S",
+    "funding": "Cayman Islands Government granted CI$782,000 of CI$1,591,266 revenue in 2025, Butterfield, Dart Enterprises, Walkers, Maples Group, EY Cayman and Davenport sponsor exhibitions and programmes.",
+    "watch": "Butterfield, sponsor of the 4th Cayman Islands Biennial, agreed to pay US$5.6 million under a 2021 US non-prosecution agreement over undeclared accounts of American clients.",
+    "sources": [
+      "https://parliament.ky/wp-content/uploads/2026/06/NGCI-Annual-Report-and-Accounts-December-2025.pdf",
+      "https://nationalgallery.org.ky/Board",
+      "https://www.nationalgallery.org.ky/about/",
+      "https://www.nationalgallery.org.ky/about/corporate-members/",
+      "https://caymannewsservice.com/2021/08/bank-pays-5-6m-in-us-non-prosecution-deal",
+      "https://irs.gov/compliance/criminal-investigation/manhattan-us-attorney-announces-agreement-with-bermudian-bank-to-resolve-criminal-tax-investigation"
+    ],
+    "lat": 19.3159391,
+    "lon": -81.3787815,
+    "country": "Cayman Islands",
+    "city": "George Town",
+    "website": "https://www.nationalgallery.org.ky",
+    "id": "national-gallery-of-the-cayman-islands-george-town",
+    "aliases": [
+      "NGCI"
+    ],
+    "visit_url": "https://www.nationalgallery.org.ky/about/",
+    "address": "Esterley Tibbetts Highway, Grand Cayman",
+    "year_founded": 1996,
+    "opening_hours": "Mon to Sat 10:00 to 17:00; closed Sun and public holidays",
+    "admission_fee": "Free",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=National%20Gallery%2C%20George%20Town%2C%20Cayman%20Islands"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.nationalgallery.org.ky/about/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.nationalgallery.org.ky/about/"
+        ],
+        "basis": "established in 1996 (gallery's about page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.nationalgallery.org.ky/about/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Public art museum on the Esterley Tibbetts Highway, Grand Cayman, home of the National Art Collection.",
+        "Established in 1996; it is a statutory authority under the National Gallery of the Cayman Islands Law (1999), which \"carries out functions on behalf of the Government, but is administered independently\" (gallery website).",
+        "It worked from temporary sites until it moved into its permanent home in early 2012.",
+        "The Management Board selects the director and the Governor appoints her; Susan A. Olde chairs the board and Natalie Urquhart is director (gallery website).",
+        "On site: exhibition galleries, the Dart Auditorium, the Maples Art Library, a sculpture garden and a shop (annual report 2025).",
+        "Open Monday to Saturday, 10:00 am to 5:00 pm, closed on Sundays and public holidays; admission is free.",
+        "About 22,879 people visited in 2025 (annual report)."
+      ],
+      "funding_verdict": "National Gallery of the Cayman Islands: mixed: a government grant for under half, private sponsors and events for the rest",
+      "funding": [
+        "The Cayman Islands Government granted CI$782,000 in 2025 (CI$774,000 in 2024). Total revenue was CI$1,591,266 and total expenses CI$1,726,882 (annual report 2025).",
+        "The report states that the gallery must raise 55% of its yearly budget itself and that the 2024/2025 grant \"was rolled forward without adjustments for inflation\".",
+        "Other 2025 income: events and exhibitions CI$303,352, donations CI$236,738, facility rental CI$108,760, donor-restricted interest CI$121,170.",
+        "Programme sponsors named for 2025: Lori Monk and Kevin Butler, Maples Group, EY Cayman, Rawlinson & Hunter, Kirk Freeport, Dart Enterprises Ltd, Walkers Cayman, the Caffarelli family, R & H Trust Co. Ltd. and a private foundation.",
+        "Exhibition sponsors named for 2025: Davenport, The Pearinder Foundation, Susan A. Olde, the Kenneth B. Dart Foundation, Compass Media, Butterfield, the Cayman Islands Legacy Fund and Cayman Airways.",
+        "The board chair, Susan A. Olde, underwrote the 2025 Afternoon Tea Party and supported the Community Campaign."
+      ],
+      "red_flags": [
+        {
+          "heading": "A sponsor bank's 2021 agreement with US prosecutors",
+          "points": [
+            "Butterfield sponsored the 4th Cayman Islands Biennial and is a corporate member of the gallery.",
+            "In August 2021 Butterfield agreed to pay US$5.6 million under a non-prosecution agreement with the US Attorney's Office for the Southern District of New York. The bank admitted it knew or should have known that US clients used accounts to evade tax between 2001 and 2013, with money moved between US and Cayman accounts (Cayman News Service; US Attorney's press release of 3 August 2021, on irs.gov)."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The accounts are published and the state grant is a line in them. The weak point is that sponsors, donors and events must cover more than half the budget each year, and the board chair is among the donors. The name to know is Butterfield.",
+      "sources": [
+        {
+          "url": "https://parliament.ky/wp-content/uploads/2026/06/NGCI-Annual-Report-and-Accounts-December-2025.pdf"
+        },
+        {
+          "url": "https://nationalgallery.org.ky/Board"
+        },
+        {
+          "url": "https://www.nationalgallery.org.ky/about/"
+        },
+        {
+          "url": "https://www.nationalgallery.org.ky/about/corporate-members/"
+        },
+        {
+          "url": "https://caymannewsservice.com/2021/08/bank-pays-5-6m-in-us-non-prosecution-deal"
+        },
+        {
+          "url": "https://irs.gov/compliance/criminal-investigation/manhattan-us-attorney-announces-agreement-with-bermudian-bank-to-resolve-criminal-tax-investigation"
+        }
+      ],
+      "website": "https://www.nationalgallery.org.ky",
+      "retrieved": "2026-12-25c"
+    },
+    "tier_note": "No reason for the flag is recorded."
+  },
+  {
+    "name": "Bermuda National Gallery",
+    "location": "Hamilton, Bermuda",
+    "tier": "U",
+    "size": "S",
+    "funding": "Christian Humann Foundation pays for free admission, Bermuda Foundation gave operational money in 2025, Butterfield sponsored a 2024 exhibition, Hamilton Princess Hotel & Beach Club pays for school transport.",
+    "watch": "Individuals and family foundations gave 57% of 2015 revenue, the Bermuda Government $100,000. Butterfield agreed to pay US$5.6 million under a 2021 US non-prosecution agreement.",
+    "sources": [
+      "https://www.royalgazette.com/?p=510368",
+      "https://www.royalgazette.com/?p=513189",
+      "https://www.royalgazette.com/?p=122788",
+      "https://bng.bm/corporate-membership/",
+      "https://bng.bm/about/",
+      "https://caymannewsservice.com/2021/08/bank-pays-5-6m-in-us-non-prosecution-deal",
+      "https://bng.bm/support/",
+      "https://irs.gov/compliance/criminal-investigation/manhattan-us-attorney-announces-agreement-with-bermudian-bank-to-resolve-criminal-tax-investigation"
+    ],
+    "lat": 32.2946231,
+    "lon": -64.7851676,
+    "country": "Bermuda",
+    "city": "Hamilton",
+    "website": "https://bng.bm",
+    "id": "bermuda-national-gallery-hamilton",
+    "aliases": [
+      "BNG"
+    ],
+    "visit_url": "https://bng.bm/about/",
+    "address": "2nd Floor, City Hall & Arts Centre, 17 Church Street, Hamilton, HM 11",
+    "opening_hours": "Tue to Fri 10:00 to 16:00; Sat 10:00 to 14:00; closed Sun and Mon",
+    "admission_fee": "Free",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Bermuda%20National%20Gallery%2C%20Church%20Street%2C%20Hamilton%2C%20Bermuda"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://bng.bm/about/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://bng.bm/about/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Art museum in the City Hall & Arts Centre, 17 Church Street, Hamilton; it is registered charity #288.",
+        "The gallery states that it \"began thanks to the generosity of Hereward T. Watlington\", who left his art collection to the nation.",
+        "It closed its second site, BNG East in St George's, in 2014 (The Royal Gazette).",
+        "Programme: four exhibitions a year, the Bermuda Biennial and a Junior Bermuda Biennial for artists aged 5 to 17 (Bermuda Broadcasting).",
+        "Open Tuesday to Friday, 10am to 4pm, and Saturday, 10am to 2pm; admission is free.",
+        "Attendance was 5,600 in 2022, 10,000 in 2023 and close to 15,000 in 2025 (The Royal Gazette)."
+      ],
+      "funding_verdict": "Bermuda National Gallery: private: foundations, individual donors and corporate sponsors, with a small government grant on record",
+      "funding": [
+        "The Christian Humann Foundation has paid for free admission since 2022 and does so for 2026.",
+        "The Bermuda Foundation lists the gallery among its 2025 grantees \"for operational funding and the Frith exhibit\" (The Royal Gazette, March 2026).",
+        "Butterfield sponsored the exhibition Meditations on Form: Jewellery by Melanie Eddy, with support from the Bermuda Foundation (gallery website).",
+        "Gary L. Phillips sponsored the 2024 Junior Bermuda Biennial, with support from Skyport, One Communications and the Hamilton Princess Hotel & Beach Club, which also pays for school transport to the gallery from January to April.",
+        "Corporate membership costs $10,000 for a Premier Partner and $5,000 for a Corporate Partner.",
+        "The last full accounts reported in the press are for 2015: revenue of $772,288, of which individuals and family foundations gave $440,204 (57%); the Bermuda Government gave $100,000, more than double its 2014 grant; corporate support stood $300,000 below its 2008 level (The Royal Gazette, 2016).",
+        "A $5 admission fee ran from early 2015 until free entry came back in 2022."
+      ],
+      "red_flags": [
+        {
+          "heading": "A sponsor bank's 2021 agreement with US prosecutors",
+          "points": [
+            "In August 2021 Butterfield, a bank with headquarters in Bermuda, agreed to pay US$5.6 million under a non-prosecution agreement with the US Attorney's Office for the Southern District of New York. The bank admitted it knew or should have known that US clients used accounts to evade tax between 2001 and 2013 (Cayman News Service; US Attorney's press release of 3 August 2021, on irs.gov)."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "Named foundations and donors carry the gallery, and the state's share was about an eighth of revenue in the last year on record. The split rests on the 2015 accounts as The Royal Gazette reported them; the name to know is Butterfield.",
+      "sources": [
+        {
+          "url": "https://bng.bm/about/"
+        },
+        {
+          "url": "https://bng.bm/support/"
+        },
+        {
+          "url": "https://bng.bm/corporate-membership/"
+        },
+        {
+          "url": "https://www.royalgazette.com/?p=510368"
+        },
+        {
+          "url": "https://www.royalgazette.com/?p=513189"
+        },
+        {
+          "url": "https://www.royalgazette.com/?p=122788"
+        },
+        {
+          "url": "https://bbc.bm/?p=34407"
+        },
+        {
+          "url": "https://caymannewsservice.com/2021/08/bank-pays-5-6m-in-us-non-prosecution-deal"
+        },
+        {
+          "url": "https://irs.gov/compliance/criminal-investigation/manhattan-us-attorney-announces-agreement-with-bermudian-bank-to-resolve-criminal-tax-investigation"
+        }
+      ],
+      "website": "https://bng.bm",
+      "retrieved": "2026-12-25c"
+    },
+    "tier_note": "No reason for the flag is recorded."
+  },
+  {
+    "name": "National Gallery of Art, Castellani House",
+    "location": "Georgetown, Guyana",
+    "tier": "B",
+    "size": "S",
+    "funding": "Government of Guyana runs it through the Ministry of Culture, Youth and Sport, whose minister approves each request to use the gallery. Taxpayer dollars and donations built the National Collection.",
+    "watch": "ExxonMobil Guyana and the University of Guyana presented the student show Echoes of Resilience here in August 2024. A 2023 column described works without labels.",
+    "flags": [
+      "Protest or boycott"
+    ],
+    "why_flagged": "In October 2024 the artist Stanley Greaves cancelled his 90th birthday exhibition at the gallery in a signed letter to Stabroek News and called for the culture minister's resignation over control of the gallery.",
+    "sources": [
+      "https://demerarawaves.com/2024/10/06/national-art-gallerys-use-centralised-in-culture-minister-after-non-appointment-of-management-committee/",
+      "https://stabroeknews.com/2023/09/03/sunday/eye-on-art/oil-money-art-and-culture",
+      "https://stabroeknews.com/2024/10/06/opinion/letters/i-will-not-have-a-90th-birthday-exhibition-as-i-will-not-endorse-ramsons-dictatorial-behaviour",
+      "https://ncnguyana.com/2023/university-of-guyana-and-exxonmobil-collaborate-on-echoes-of-resilience-art-exhibition/",
+      "https://ntg.gov.gy/?p=1773",
+      "https://villagevoicenews.com/2024/10/08/stanley-greaves-cancels-art-exhibition-in-protest/",
+      "https://kaieteurnewsonline.com/2012/10/03/space-a-crucial-need-at-the-national-art-gallery"
+    ],
+    "lat": 6.8059422,
+    "lon": -58.1495914,
+    "country": "Guyana",
+    "city": "Georgetown",
+    "id": "castellani-house-georgetown",
+    "aliases": [
+      "Castellani House"
+    ],
+    "address": "Vlissengen Road and Homestretch Avenue, Georgetown",
+    "year_founded": 1993,
+    "field_sources": {
+      "address": {
+        "urls": [
+          "https://ntg.gov.gy/?p=1773",
+          "https://kaieteurnewsonline.com/2012/10/03/space-a-crucial-need-at-the-national-art-gallery"
+        ],
+        "basis": "Vlissengen Road (National Trust); junction with Homestretch Avenue (Kaieteur News, 2012)",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://ntg.gov.gy/?p=1773"
+        ],
+        "basis": "became the permanent home of the National Art Collection on 24 May 1993 (National Trust of Guyana)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://ncnguyana.com/2023/university-of-guyana-and-exxonmobil-collaborate-on-echoes-of-resilience-art-exhibition/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/way/405708710",
+          "https://nominatim.openstreetmap.org/reverse?format=json&lat=6.80593&lon=-58.14960&zoom=18"
+        ],
+        "basis": "OpenStreetMap way 405708710 (named 'Castalaney House', tagged wikipedia en:Castellani House, Guyana)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Guyana's national art gallery, in a timber house on Vlissengen Road, Georgetown, just east of Bourda, at the junction with Homestretch Avenue (Kaieteur News, 2012).",
+        "On 24 May 1993 the house became \"the permanent home of the National Art Collection\" and took the name Castellani House (National Trust of Guyana).",
+        "Named for its architect, Cesar Castellani.",
+        "Built between 1878 and 1882 as the residence of the Government Botanist; a third floor was added in 1942; Prime Minister Forbes Burnham lived there from 1965 until his death in 1985, when it was called \"The Residence\".",
+        "The National Trust lists it as a monument: three storeys, rotary louvred windows and a tower.",
+        "The August 2024 show Echoes of Resilience was open Monday to Friday, 10 AM to 5 PM, and Saturday, 2 PM to 6 PM (NCN Guyana)."
+      ],
+      "funding_verdict": "National Gallery of Art, Castellani House: public: the Government of Guyana, through the culture ministry",
+      "funding": [
+        "The Ministry of Culture, Youth and Sport controls the gallery, and staff wait on it for supplies (Stabroek News, 2023). Since the management committee lapsed, the minister approves each request to use it, together with the curator (Demerara Waves, October 2024).",
+        "The National Collection was \"paid for with taxpayer dollars, and donated to by artists and private individuals\" (Stabroek News, 2023).",
+        "ExxonMobil Guyana and the University of Guyana presented Echoes of Resilience, a show of final-year student work, at the gallery from 8 to 19 August 2024 (NCN Guyana).",
+        "Budget 2026 sets aside $1.3 billion for a new National Museum and Art Gallery together with the Palmyra Cultural Market (Department of Public Information, January 2026)."
+      ],
+      "red_flags": [
+        {
+          "heading": "An artist's public boycott over ministerial control",
+          "points": [
+            "On 6 October 2024 the artist Stanley Greaves wrote in a signed letter to Stabroek News that he would hold no 90th birthday exhibition at Castellani House. He wrote that the curator, Ohene Koama, sent him to Minister Charles Ramson, and that no catalogue would be printed.",
+            "Greaves called for the minister's resignation, for Koama's reinstatement and for the Castellani House Committee to be revived.",
+            "The Director of Culture, Tamika Boatswain, replied that no artist had been turned away, that Koama \"remains the Curator\" and that \"the law does not provide for a management committee\" (Demerara Waves, 6 October 2024).",
+            "Opposition leader Aubrey Norton backed Greaves (Village Voice News)."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "Two signed pieces in Stabroek News, by an art historian and by an artist, criticise the ministry's care and control of the gallery, not the art.",
+        "items": [
+          {
+            "outlet": "Stabroek News",
+            "title": "Akima McPherson, \"Oil money, art, and culture\" (2023)",
+            "url": "https://stabroeknews.com/2023/09/03/sunday/eye-on-art/oil-money-art-and-culture",
+            "points": [
+              "Exhibitions went without catalogues and some works without labels, because staff had no tape to mount them and had spent \"thousands\" of their own money without refund.",
+              "The gallery had one curator in an acting post and fewer support staff, and the National Collection was not fully catalogued.",
+              "She sets this against the country's oil revenue: \"Billions. And no mounting tape\"."
+            ]
+          },
+          {
+            "outlet": "Stabroek News",
+            "title": "Stanley Greaves, \"I will not have a 90th birthday exhibition as I will not endorse Ramson's dictatorial behaviour\" (2024)",
+            "url": "https://stabroeknews.com/2024/10/06/opinion/letters/i-will-not-have-a-90th-birthday-exhibition-as-i-will-not-endorse-ramsons-dictatorial-behaviour",
+            "points": [
+              "Curators, not ministers, should decide on exhibitions.",
+              "The wooden house is a fire risk for the collection; he asks for a fireproof home for it."
+            ]
+          }
+        ]
+      },
+      "wider_context": [],
+      "bottom_line": "The money is the state's own. The weak point is control: one minister decides who shows in the national gallery, and Stanley Greaves refused to show there over it in 2024. Next on the record: the new gallery in the 2026 budget, and whether a committee returns.",
+      "sources": [
+        {
+          "url": "https://demerarawaves.com/2024/10/06/national-art-gallerys-use-centralised-in-culture-minister-after-non-appointment-of-management-committee/"
+        },
+        {
+          "url": "https://stabroeknews.com/2023/09/03/sunday/eye-on-art/oil-money-art-and-culture"
+        },
+        {
+          "url": "https://stabroeknews.com/2024/10/06/opinion/letters/i-will-not-have-a-90th-birthday-exhibition-as-i-will-not-endorse-ramsons-dictatorial-behaviour"
+        },
+        {
+          "url": "https://villagevoicenews.com/2024/10/08/stanley-greaves-cancels-art-exhibition-in-protest/"
+        },
+        {
+          "url": "https://ncnguyana.com/2023/university-of-guyana-and-exxonmobil-collaborate-on-echoes-of-resilience-art-exhibition/"
+        },
+        {
+          "url": "https://ntg.gov.gy/?p=1773"
+        },
+        {
+          "url": "https://kaieteurnewsonline.com/2012/10/03/space-a-crucial-need-at-the-national-art-gallery"
+        },
+        {
+          "url": "https://dpi.gov.gy/palmyra-cultural-market-national-gallery-museum-to-anchor-3-7b-orange-economy-push-in-2026"
+        }
+      ],
+      "website": "https://ntg.gov.gy/?p=1773",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 3,
+    "grade_basis": "The record holds a public protest.",
+    "gossip_data": {
+      "gossip": [
+        {
+          "id": "G1801",
+          "headline": "Stanley Greaves says he will hold no 90th birthday show under the minister's control",
+          "said": "He wrote that the curator, Ohene Koama, told him to approach Culture Minister Charles Ramson, and that no catalogue would be printed and no refreshments served. He called for the minister's resignation and for the Castellani House Committee to be revived. Demerara Waves reported the same day that the gallery had had no management committee for more than two years and that the minister approved requests to use it.",
+          "who_says": "open_letter",
+          "where": "Stabroek News",
+          "when": "2024-10-06",
+          "urls": [
+            "https://stabroeknews.com/2024/10/06/opinion/letters/i-will-not-have-a-90th-birthday-exhibition-as-i-will-not-endorse-ramsons-dictatorial-behaviour",
+            "https://demerarawaves.com/2024/10/06/national-art-gallerys-use-centralised-in-culture-minister-after-non-appointment-of-management-committee/",
+            "https://villagevoicenews.com/2024/10/08/stanley-greaves-cancels-art-exhibition-in-protest/"
+          ],
+          "kind": "dispute",
+          "status": "denied",
+          "response": "Director of Culture Tamika Boatswain told Demerara Waves on 6 October 2024 that no artist had been turned away, that Ohene Koama \"remains the Curator\" and that \"the law does not provide for a management committee\". Minister Charles Ramson did not answer the outlet's calls and messages. https://demerarawaves.com/2024/10/06/national-art-gallerys-use-centralised-in-culture-minister-after-non-appointment-of-management-committee/",
+          "retrieved_on": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Museum of Belize",
+    "location": "Belize City, Belize",
+    "tier": "A",
+    "size": "S",
+    "funding": "National Institute of Culture and History runs it under its own Act, Republic of China (Taiwan) gave the Government of Belize close to 700,000 dollars for it in 2002.",
+    "watch": "It occupies the former main prison, restored under architect Julius Espat.",
+    "sources": [
+      "https://archive.channel5belize.com/?p=17852",
+      "https://nichbelize.org/museum-of-belize-houses-of-culture/",
+      "https://ticketing.nichbelize.org/?p=16804",
+      "https://www.travelbelize.org/?p=6012"
+    ],
+    "lat": 17.4981288,
+    "lon": -88.1834796,
+    "country": "Belize",
+    "city": "Belize City",
+    "website": "https://nichbelize.org/museum-of-belize-houses-of-culture/",
+    "id": "museum-of-belize-belize-city",
+    "aliases": [
+      "MOB"
+    ],
+    "visit_url": "https://ticketing.nichbelize.org/?p=16804",
+    "address": "#8 Gabourel Lane, Central Bank of Belize Compound, Belize City",
+    "year_founded": 2002,
+    "admission_fee": "$7.00 to $14.00 (resident, non-resident, student and minor tickets)",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Museum%20of%20Belize%2C%20Gabourel%20Lane%2C%20Belize%20City"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://nichbelize.org/museum-of-belize-houses-of-culture/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://ticketing.nichbelize.org/?p=16804"
+        ],
+        "basis": "founded on 5 February 2002 (NICH museum page)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "National history museum at 8 Gabourel Lane, in the Central Bank of Belize compound, Belize City.",
+        "Founded on 5 February 2002; the opening was timed for a meeting of CARICOM heads of government in the first week of February (NICH, Channel 5).",
+        "It occupies the restored former main prison of the country; one prison cell is kept as an exhibit.",
+        "Julius Espat was architect and supervisor of the restoration, and Gilvano Swasey curated the first exhibits (Channel 5, 2002).",
+        "Two floors of exhibitions: \"MAYA: Creating Civilization\", \"Birds of Belize\", the Craig Family Collection, the art of Pen Cayetano and the enSLAVEd exhibit on slavery (NICH).",
+        "NICH sells tickets from $7.00 to $14.00, in four classes: resident, non-resident, student and minor."
+      ],
+      "funding_verdict": "Museum of Belize: public: a state culture institute runs it, and Taiwan gave money for its creation",
+      "funding": [
+        "The museum is a division of the National Institute of Culture and History (NICH), which works under the National Institute of Culture and History Act, Chapter 331 of the Laws of Belize.",
+        "On 16 January 2002 Channel 5 reported that the Republic of China (Taiwan), through Ambassador Charles Tsai, gave the Government of Belize a cheque of close to seven hundred thousand dollars for the museum, weeks before it opened.",
+        "Prime Minister Said Musa received the gift and described the plan: a permanent Maya exhibition upstairs, with the main store kept in Belmopan."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The museum is a state body with a foreign founding gift, and both are documented. The grade rests on the operator and the 2002 gift.",
+      "sources": [
+        {
+          "url": "https://archive.channel5belize.com/?p=17852"
+        },
+        {
+          "url": "https://nichbelize.org/museum-of-belize-houses-of-culture/"
+        },
+        {
+          "url": "https://ticketing.nichbelize.org/?p=16804"
+        },
+        {
+          "url": "https://www.travelbelize.org/?p=6012"
+        }
+      ],
+      "website": "https://nichbelize.org/museum-of-belize-houses-of-culture/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+  },
+  {
+    "name": "National Museum (Maldives)",
+    "location": "Mal\u00e9, Maldives",
+    "tier": "A",
+    "size": "S",
+    "funding": "Government of China paid for the 2010 museum complex with a MVR 61.6 million grant, the National Centre for Cultural Heritage publishes its hours and ticket prices.",
+    "watch": "AidData records a project cost of USD 7.8 million and cannot tell whether the grant covered all of it.",
+    "sources": [
+      "https://china.aiddata.org/projects/34999",
+      "https://heritage.gov.mv/museums/1",
+      "https://www.plus.mv/?p=163777"
+    ],
+    "lat": 4.1772816,
+    "lon": 73.5101435,
+    "country": "Maldives",
+    "city": "Mal\u00e9",
+    "website": "https://heritage.gov.mv/museums/1",
+    "id": "national-museum-male",
+    "aliases": [
+      "\u07a4\u07a6\u0787\u07aa\u0789\u07a9 \u078b\u07a7\u0783\u07aa\u078d\u07b0\u0787\u07a7\u0790\u07a7\u0783\u07aa",
+      "Maldives National Museum"
+    ],
+    "visit_url": "https://heritage.gov.mv/museums/1",
+    "address": "Chandhanee Magu, Mal\u00e9, Maldives",
+    "year_founded": 1952,
+    "opening_hours": "Sun to Thu 10:15 to 16:00, ticket counter closes 15:30; Sat 10:00 to 16:00 from 18 May 2026",
+    "admission_fee": "Foreign adults MVR 155, children MVR 78, students MVR 30; Maldivian adults MVR 25, children MVR 20, students MVR 15; under 5 free",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=National%20Museum%2C%20Male%2C%20Maldives"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://heritage.gov.mv/museums/1"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://heritage.gov.mv/museums/1"
+        ],
+        "basis": "first museum opened 19 November 1952 (museum page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://heritage.gov.mv/museums/1",
+          "https://www.plus.mv/?p=163777"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "National museum of the Maldives on Chandhanee Magu in Mal\u00e9, in Sultan Park on the old palace grounds.",
+        "Prime Minister Mohamed Amin opened the first museum on 19 November 1952, in a palace that Sultan Muhammad Imaaduddeen VI built.",
+        "President Mohamed Nasheed opened the present museum on 26 July 2010, Independence Day.",
+        "The 2010 complex has two large buildings; China handed it over on 10 July 2010 (AidData).",
+        "Open Sunday to Thursday 10:15 to 16:00, ticket counter closes 15:30, and on Saturdays 10:00 to 16:00 from 18 May 2026 (MV+); foreign adults pay MVR 155, Maldivian adults MVR 25, children under 5 enter free."
+      ],
+      "funding_verdict": "National Museum: state museum in a complex that a Chinese government grant paid for",
+      "funding": [
+        "The Government of China gave a grant of MVR 61.6 million for the construction: MVR 21.3 million in 2008 and MVR 40.3 million in 2009, figures AidData takes from Maldives government budget reports.",
+        "AidData gives a project cost of USD 7.8 million and states that it is unclear whether the grant covered the whole of it.",
+        "Ground was broken on 12 November 2007. The Maldives National Centre for Linguistic and Historical Research was the local agency. The contractor was a Shandong construction group whose name AidData gives in two forms.",
+        "The museum's own page states that the new complex went up under a Chinese grant.",
+        "The National Centre for Cultural Heritage publishes the hours and ticket prices at heritage.gov.mv. The Minister of Arts, Culture and Heritage, Heena Waleed, announced the Saturday hours in May 2026 (MV+)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "A Chinese state grant paid for the complex, and the culture ministry of the Maldives announces its days of entry. The weak point is the paper trail, because the one database that tracks the grant cannot match it to the full project cost.",
+      "sources": [
+        {
+          "url": "https://china.aiddata.org/projects/34999"
+        },
+        {
+          "url": "https://heritage.gov.mv/museums/1"
+        },
+        {
+          "url": "https://www.plus.mv/?p=163777"
+        }
+      ],
+      "website": "https://heritage.gov.mv/museums/1",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Lao National Cultural Hall",
+    "location": "Vientiane, Laos",
+    "tier": "A",
+    "size": "S",
+    "funding": "Government of China paid for the hall with a late 1990s grant and for the 2014 renovation with RMB 42.3 million, Government of Laos received it.",
+    "watch": "The hall has no resident artists and earns its keep from guest performances, sponsored acts and government conferences, the Saint Petersburg Music House profile states.",
+    "sources": [
+      "https://china.aiddata.org/projects/85264",
+      "https://china.aiddata.org/projects/64374",
+      "https://china.aiddata.org/projects/64631",
+      "https://eng.spdm.ru/node/1170"
+    ],
+    "lat": 17.9661553,
+    "lon": 102.6066477,
+    "country": "Laos",
+    "city": "Vientiane",
+    "id": "lao-national-cultural-hall-vientiane",
+    "aliases": [
+      "\u0eab\u0ecd\u0ea7\u0eb1\u0e94\u0e97\u0eb0\u0e99\u0eb0\u0e97\u0eb3\u0ec1\u0eab\u0ec8\u0e87\u0e8a\u0eb2\u0e94",
+      "National Culture Center of Laos",
+      "National Palace of Culture"
+    ],
+    "address": "Rue Nokeokoummane, Vientiane",
+    "year_founded": 2000,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Lao%20National%20Cultural%20Hall%2C%20Vientiane"
+        ],
+        "basis": "OpenStreetMap, name lookup; matches the AidData position 17\u00b057'57\"N 102\u00b036'23\"E",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://eng.spdm.ru/node/1170"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://china.aiddata.org/projects/85264"
+        ],
+        "basis": "built June 1998 to 21 December 1999, put into use 17 March 2000 (AidData)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "State performance and conference hall on Rue Nokeokoummane in central Vientiane.",
+        "Built from June 1998 to 21 December 1999 and put into use on 17 March 2000 (AidData).",
+        "Also named the National Culture Center of Laos and the National Palace of Culture in Chinese aid records.",
+        "It holds a 1,500-seat auditorium, two conference rooms and a lobby that doubles as an art gallery.",
+        "The hall has no resident artists; guest artists' performances, sponsored acts and government conferences fill it (Saint Petersburg Music House venue profile)."
+      ],
+      "funding_verdict": "Lao National Cultural Hall: built and twice renovated with Chinese government grants",
+      "funding": [
+        "A Chinese government grant of the late 1990s paid for the construction (AidData).",
+        "China and Laos signed letters of exchange for a first renovation on 20 August 2008. Jiangsu Jiangdu Construction Group signed the contract with the National Cultural Center of the Lao Ministry of Culture on 8 April 2010 and handed the work over on 28 September 2010.",
+        "In 2013 China's Ministry of Commerce gave a grant of RMB 42.3 million for a second renovation. The 23rd Metallurgical Construction Group, a Chinese state-owned company, started on 14 March 2014, finished in February 2015 and handed over on 28 May 2015.",
+        "That renovation covered water supply, air conditioners, fire alarms, stage sound, stage lights, stage machinery and roof repairs.",
+        "AidData names the Government of Laos on the Lao side in all three records."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "Chinese state grants paid for the hall and for both overhauls, and Chinese contractors did the work each time. The records give one amount out of three, so the full sum China has put into the hall is not on the public record.",
+      "sources": [
+        {
+          "url": "https://china.aiddata.org/projects/85264"
+        },
+        {
+          "url": "https://china.aiddata.org/projects/64374"
+        },
+        {
+          "url": "https://china.aiddata.org/projects/64631"
+        },
+        {
+          "url": "https://eng.spdm.ru/node/1170"
+        }
+      ],
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "National Historical Museum of the Kyrgyz Republic",
+    "location": "Bishkek, Kyrgyzstan",
+    "tier": "U",
+    "size": "S",
+    "funding": "Government of the Kyrgyz Republic pays from the state budget, TIKA of Turkey gave a grant for the 2016 reconstruction, put at about $15 million in 2017.",
+    "watch": "A Bishkek court found ex-premier Sapar Isakov guilty of corruption over the repair in June 2020; the Supreme Court overturned the verdict that December.",
+    "sources": [
+      "https://24.kg/english/59342_Turkey_and_Kyrgyzstan_fail_to_agree_on_terms_of_Historical_Museum_repair/",
+      "https://occrp.org/en/feature/forsaken-heritage-how-mismanagement-and-secrecy-led-to-the-destruction-of-kyrgyz-historical-treasures",
+      "https://24.kg/english/155420_Trial_of_History_Museum_case_Sapar_Isakov_sentenced_to_18_years_in_prison/",
+      "https://24.kg/english/214167_History_Museum_opened_in_Bishkek_after_long_reconstruction",
+      "https://24.kg/english/212439_History_Museum_reconstruction_Culture_Ministry_pays_off_debt_to_German_company",
+      "https://occrp.org/en/feature/kyrgyzstan-confidential-documents-show-authorities-covered-up-destruction-of-hundreds-of-historical-artifacts-in-bishkek-museum-fire"
+    ],
+    "lat": 42.8777229,
+    "lon": 74.6038282,
+    "country": "Kyrgyzstan",
+    "city": "Bishkek",
+    "website": "https://historymuseum.kg/",
+    "id": "national-historical-museum-of-the-kyrgyz-republic-bishkek",
+    "aliases": [
+      "\u041a\u044b\u0440\u0433\u044b\u0437 \u0420\u0435\u0441\u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0441\u044b\u043d\u044b\u043d \u0423\u043b\u0443\u0442\u0442\u0443\u043a \u0442\u0430\u0440\u044b\u0445 \u043c\u0443\u0437\u0435\u0439\u0438",
+      "Kyrgyz State Historical Museum",
+      "State History Museum"
+    ],
+    "visit_url": "https://historymuseum.kg/?p=4075",
+    "address": "Chui Avenue 112, Ala-Too Square, Bishkek",
+    "opening_hours": "Tue to Sun 09:00 to 18:00, ticket office closes 17:30; closed Mon",
+    "admission_fee": "150 soms; schoolchildren 100 soms; children under 7 free (tickets page). The museum's home page lists adults 200 soms, students and pensioners 190, schoolchildren 110",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%2C%20%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://historymuseum.kg/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://historymuseum.kg/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "State history museum at Chui Avenue 112 on Ala-Too Square in central Bishkek, in a Soviet modernist block (OCCRP).",
+        "It closed on 25 March 2016 for a reconstruction planned at 18 months.",
+        "It reopened with a ceremony on 19 November 2021 and let visitors in from 20 November (24.kg).",
+        "Open Tuesday to Sunday 09:00 to 18:00, ticket office closes 17:30, closed Monday; the museum's tickets page gives admission as 150 soms, 100 soms for schoolchildren, free for children under 7, and its home page lists adults at 200 soms."
+      ],
+      "funding_verdict": "National Historical Museum: mainly public: the Kyrgyz state budget, with a Turkish grant for the reconstruction",
+      "funding": [
+        "24.kg reported on 4 August 2017 that the reconstruction cost about $15 million and was a 100% Turkish grant. TIKA's office in Kyrgyzstan said its first stage covered the exterior: granite slabs, fountains and the grounds. Kyrgyzstan handled the interior repair and design.",
+        "OCCRP and Kloop put the project at US$21.5 million in May 2021 and wrote that prosecutors counted at least $1.2 million in losses to the state budget.",
+        "In November 2021 the Ministry of Culture paid EUR 225,000 from the republican budget to a German company that had supplied equipment and software and held the software keys until payment (24.kg)."
+      ],
+      "red_flags": [
+        {
+          "heading": "Corruption case over the reconstruction money",
+          "points": [
+            "In July 2018 the Prosecutor General's Office opened a criminal case over the use of budget funds allocated for the reconstruction and for equipment (24.kg).",
+            "On 9 June 2020 the Pervomaisky District Court of Bishkek found former prime minister Sapar Isakov guilty of corruption in the museum repair and in the rebuild of a hippodrome in Cholpon-Ata. With an earlier sentence his term came to 18 years, and the court ordered him to pay 247,650,281 soms. 24.kg gave the damage to the state as 307,650,000 soms.",
+            "The same court fined Mira Karybaeva, a former department head in the presidential administration, 260,000 soms for abuse of office.",
+            "In December 2020 the Supreme Court overturned the verdicts (24.kg). OCCRP wrote in May 2021 that a retrial was due and that Isakov called the case \"politically motivated\"."
+          ]
+        },
+        {
+          "heading": "Fire damage and a burial the Ministry of Culture ordered",
+          "points": [
+            "A fire broke out in the museum on 22 July 2016. Officials said at first that only an old yurt had burned (OCCRP, 2021).",
+            "OCCRP and Kloop reported on 16 May 2022 that two letters from the museum to the Ministry of Culture describe hundreds of burned objects that staff found in the basement in July 2021. A commission counted nearly 900 burned items, about 350 of them with catalogue numbers.",
+            "The ministry had said earlier that the damaged items were decrepit and that some had been set for disposal since the 1990s. It did not answer OCCRP in 2022.",
+            "In October 2017 the ministry ordered a mummy dated to the 1st to 5th centuries A.D. taken from the collection and buried. Scientists called the burial an \"act of vandalism\" in a letter to the president and the prime minister (OCCRP, 2021).",
+            "A 2013 inventory found more than 500 items gone from the collection (OCCRP, 2021)."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The state pays for the museum, and the state's own use of that money ended in court: a former prime minister was convicted over the repair and the verdict was then overturned. The fire file and the retrial are the two points to watch.",
+      "sources": [
+        {
+          "url": "https://24.kg/english/59342_Turkey_and_Kyrgyzstan_fail_to_agree_on_terms_of_Historical_Museum_repair/"
+        },
+        {
+          "url": "https://occrp.org/en/feature/forsaken-heritage-how-mismanagement-and-secrecy-led-to-the-destruction-of-kyrgyz-historical-treasures"
+        },
+        {
+          "url": "https://occrp.org/en/feature/kyrgyzstan-confidential-documents-show-authorities-covered-up-destruction-of-hundreds-of-historical-artifacts-in-bishkek-museum-fire"
+        },
+        {
+          "url": "https://24.kg/english/155420_Trial_of_History_Museum_case_Sapar_Isakov_sentenced_to_18_years_in_prison/"
+        },
+        {
+          "url": "https://24.kg/english/214167_History_Museum_opened_in_Bishkek_after_long_reconstruction"
+        },
+        {
+          "url": "https://24.kg/english/212439_History_Museum_reconstruction_Culture_Ministry_pays_off_debt_to_German_company"
+        },
+        {
+          "url": "https://historymuseum.kg/"
+        },
+        {
+          "url": "https://historymuseum.kg/?p=4075"
+        }
+      ],
+      "website": "https://historymuseum.kg/",
+      "retrieved": "2026-12-25c"
+    },
+    "tier_note": "No reason for the flag is recorded.",
+    "gossip_data": {
+      "gossip": [
+        {
+          "id": "G1805",
+          "headline": "Ministry pays a German contractor EUR 225,000 to release the museum's software",
+          "said": "24.kg reported on 2 November 2021 that the Ministry of Culture paid EUR 225,000 from the republican budget to a German company that had fitted the museum with equipment and written its software. The report says the company held the keys to the software until the debt was paid. Azamat Zhamankulov, the head of the ministry, said the company's people would come to Kyrgyzstan at the end of November to start the software.",
+          "who_says": "press",
+          "where": "24.kg",
+          "when": "2021-11-02",
+          "urls": [
+            "https://24.kg/english/212439_History_Museum_reconstruction_Culture_Ministry_pays_off_debt_to_German_company",
+            "https://24.kg/english/214167_History_Museum_opened_in_Bishkek_after_long_reconstruction"
+          ],
+          "kind": "money",
+          "status": "resolved",
+          "response": "The Ministry of Culture confirmed the payment to 24.kg.",
+          "outcome": "The museum opened to visitors on 20 November 2021 (24.kg).",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "id": "G1802",
+          "headline": "Court finds a former prime minister guilty of corruption in the museum repair",
+          "said": "24.kg reported that the Pervomaisky District Court of Bishkek found former prime minister Sapar Isakov guilty of corruption on 9 June 2020 in the repair of the museum and the rebuild of a hippodrome in Cholpon-Ata. The court set his total term at 18 years with an earlier sentence and ordered him to pay 247,650,281 soms.",
+          "who_says": "press",
+          "where": "24.kg",
+          "when": "2020-06-09",
+          "urls": [
+            "https://24.kg/english/155420_Trial_of_History_Museum_case_Sapar_Isakov_sentenced_to_18_years_in_prison/",
+            "https://24.kg/english/214167_History_Museum_opened_in_Bishkek_after_long_reconstruction",
+            "https://occrp.org/en/feature/forsaken-heritage-how-mismanagement-and-secrecy-led-to-the-destruction-of-kyrgyz-historical-treasures"
+          ],
+          "kind": "money",
+          "status": "resolved",
+          "response": "Isakov called the case \"politically motivated\" (OCCRP, 19 May 2021).",
+          "outcome": "In December 2020 the Supreme Court of Kyrgyzstan overturned the verdicts (24.kg, 19 November 2021).",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "id": "G1803",
+          "headline": "Museum letters say hundreds of objects burned in the 2016 fire, not 24",
+          "said": "They wrote that staff found nearly 900 burned items, about 350 of them with catalogue numbers, where earlier documents pointed to 24 dilapidated items. A source close to the museum told them the ministry knew of the damage and had not made it public.",
+          "who_says": "press",
+          "where": "OCCRP and Kloop",
+          "when": "2022-05-16",
+          "urls": [
+            "https://occrp.org/en/feature/kyrgyzstan-confidential-documents-show-authorities-covered-up-destruction-of-hundreds-of-historical-artifacts-in-bishkek-museum-fire",
+            "https://occrp.org/en/feature/forsaken-heritage-how-mismanagement-and-secrecy-led-to-the-destruction-of-kyrgyz-historical-treasures"
+          ],
+          "kind": "leak",
+          "status": "stale",
+          "response": "The Ministry of Culture did not answer OCCRP for the 2022 story. Former director Anarkul Isiralieva did not answer in 2022; in 2021 she denied that exhibits were mishandled.",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "id": "G1804",
+          "headline": "Scientists call the ministry's burial of a museum mummy an act of vandalism",
+          "said": "OCCRP and Kloop reported on 19 May 2021 that the Ministry of Culture ordered a mummy dated to the 1st to 5th centuries A.D. taken from the museum's collection and buried in October 2017. Reporters wrote that they found no trace of the internal commission that the disposal rules require.",
+          "who_says": "press",
+          "where": "OCCRP and Kloop",
+          "when": "2021-05-19",
+          "urls": [
+            "https://occrp.org/en/feature/forsaken-heritage-how-mismanagement-and-secrecy-led-to-the-destruction-of-kyrgyz-historical-treasures",
+            "https://occrp.org/en/feature/kyrgyzstan-confidential-documents-show-authorities-covered-up-destruction-of-hundreds-of-historical-artifacts-in-bishkek-museum-fire"
+          ],
+          "kind": "dispute",
+          "status": "stale",
+          "response": "The ministry said the mummy's condition had worsened and the museum lacked the equipment to preserve it. Former director Anarkul Isiralieva said the government ordered the burial.",
+          "retrieved_on": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Patan Museum",
+    "location": "Lalitpur, Nepal",
+    "tier": "A",
+    "size": "S",
+    "funding": "Government of Austria paid for the 1982 to 1997 restoration through its Institute of International Cooperation, Patan Museum Development Committee runs it on ticket income, Rs 9.5 million in 2014/15.",
+    "watch": "Nepal adapted its Development Committee Act for the museum, so the board sets prices and keeps revenue that state museums pass to the central budget.",
+    "sources": [
+      "https://asianart.com/patan-museum/report/page1.html",
+      "https://nepalitimes.com/not-just-a-museum-piece",
+      "https://thehimalayantimes.com/ampArticle/116636",
+      "https://patanmuseum.gov.np/",
+      "https://kathmandupost.com/art-entertainment/2017/11/26/two-architects-a-palace-and-a-museum"
+    ],
+    "lat": 27.6734438,
+    "lon": 85.3253354,
+    "country": "Nepal",
+    "city": "Lalitpur",
+    "website": "https://patanmuseum.gov.np/",
+    "id": "patan-museum-lalitpur",
+    "aliases": [
+      "Patan Museum Development Committee"
+    ],
+    "address": "Patan, Lalitpur, Nepal",
+    "year_founded": 1997,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Patan%20Museum%2C%20Lalitpur%2C%20Nepal"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://patanmuseum.gov.np/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://asianart.com/patan-museum/report/page1.html"
+        ],
+        "basis": "inaugurated 28 October 1997 by King Birendra (project report)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Museum in a courtyard of the northernmost palace block of Patan Durbar Square, Lalitpur.",
+        "King Birendra inaugurated it on 28 October 1997, with Austria's Minister of State for Foreign Affairs Benita Ferrero-Waldner present.",
+        "The project began in 1982 with repairs to Keshav Narayan Chowk.",
+        "G\u00f6tz Hagm\u00fcller coordinated the project for 15 years; Thomas Schrom managed the site (project report).",
+        "On site: galleries, a cafe in the palace garden, a gift shop and a guest studio for scholars (Nepali Times, 2000)."
+      ],
+      "funding_verdict": "Patan Museum: built with Austrian aid, run on its own ticket income under a Nepali government committee",
+      "funding": [
+        "Austria accepted the aid proposal in 1982. Nepal's Department of Archaeology and Austria's Institute of International Cooperation (IIZ) ran the project jointly until 1997.",
+        "For the last seven years Austria supplied \"the entire budget and technical assistance\" on a turn-key basis (project report).",
+        "The museum is a public corporation under a semi-autonomous board, now the Patan Museum Development Committee. Nepal adapted its Development Committee Act for a cultural institution for the first time, so the board sets prices, manages the budget and hires its own staff (Nepali Times, 2000).",
+        "Ticket sales are the mainstay. Entrance fees brought Rs 9.1 million in fiscal year 2013/14 and Rs 9.5 million in 2014/15, from 63,682 and 62,664 visitors (The Himalayan Times, 2015).",
+        "The Department of Archaeology kept its legal authority over conservation throughout the project (project report)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "Austrian state aid built the museum and its own tickets keep it open, with the Nepali government as owner. The published income figures stop in 2015, so the present balance between ticket money and state money is the open question.",
+      "sources": [
+        {
+          "url": "https://asianart.com/patan-museum/report/page1.html"
+        },
+        {
+          "url": "https://nepalitimes.com/not-just-a-museum-piece"
+        },
+        {
+          "url": "https://thehimalayantimes.com/ampArticle/116636"
+        },
+        {
+          "url": "https://patanmuseum.gov.np/"
+        },
+        {
+          "url": "https://kathmandupost.com/art-entertainment/2017/11/26/two-architects-a-palace-and-a-museum"
+        }
+      ],
+      "website": "https://patanmuseum.gov.np/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Royal Textile Academy of Bhutan",
+    "location": "Thimphu, Bhutan",
+    "tier": "U",
+    "size": "S",
+    "funding": "Ferring Group gave USD 3 million in 2009 and pledged the same in 2013, Government of India paid for the conservation centre, Royal Government of Bhutan leases the land.",
+    "watch": "Vaud's prosecutor examined trips to Russia that State Councillor Pascal Broulis made alongside Frederik Paulsen in 2018 and found no offence that October.",
+    "sources": [
+      "https://thebhutanese.bt/?p=7309",
+      "https://rtabhutan.org/donors",
+      "https://rtabhutan.org/",
+      "https://www.vd.ch/actualites/actualite/news/11027i-communique-du-ministere-public-central-voyages-delus-vaudois-en-russie",
+      "https://www.vd.ch/actualites/actualite/news/11151i-voyages-delus-vaudois-en-russie-les-investigations-nont-revele-aucune-infraction-penale"
+    ],
+    "lat": 27.4790485,
+    "lon": 89.6358018,
+    "country": "Bhutan",
+    "city": "Thimphu",
+    "website": "https://rtabhutan.org/",
+    "id": "royal-textile-academy-of-bhutan-thimphu",
+    "aliases": [
+      "RTA",
+      "\u0f62\u0f92\u0fb1\u0f63\u0f0b\u0f60\u0f5b\u0f72\u0f53\u0f0b\u0f50\u0f42\u0f0b\u0f62\u0f72\u0f42\u0f0b\u0f66\u0fb3\u0f7c\u0f56\u0f0b\u0f66\u0fa1\u0f7a\u0f0d"
+    ],
+    "address": "P.O. Box 1551, Chubachu, Thimphu-11001, Bhutan",
+    "year_founded": 2005,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Royal%20Textile%20Academy%2C%20Thimphu"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://rtabhutan.org/donors"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://rtabhutan.org/"
+        ],
+        "basis": "instituted in May 2005 (academy home page)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Textile museum, \"Weaving School\" and conservation centre on 4.75 acres at Chubachu, Thimphu.",
+        "Instituted in May 2005 as a non-government, non-profit organisation; registered as a civil society organisation on 13 June 2011 (registration no. CSOA/PBO-12).",
+        "The patron is Her Majesty the Queen Mother Sangay Choden Wangchuck.",
+        "The museum and the conservation centre were inaugurated on 5 June 2013 (The Bhutanese).",
+        "The museum holds royal collections, among them the Raven Crown."
+      ],
+      "funding_verdict": "Royal Textile Academy of Bhutan: donor-funded: a Swiss pharmaceutical group and its owner's foundations first, with the governments of India and Bhutan",
+      "funding": [
+        "Ferring Group, a biopharmaceutical group with headquarters in Switzerland, gave USD 3 million in 2009 for a new cultural centre in Thimphu and announced a second USD 3 million in June 2013 (The Bhutanese).",
+        "Dr Frederik Paulsen of Ferring Group fully funded the museum. The second grant went to phase 3, an administrative block with 32,000 sq ft of office space to rent.",
+        "The Government of India paid for the \"weaving and conservation centre\" through Bhutan's Gross National Happiness Commission.",
+        "The site is government land on lease.",
+        "The academy's donors page lists 67 names with no amounts. The first five are the Royal Government of Bhutan, Dr. Frederik Paulsen, the Ferring Foundation, the Dr. Frederik Paulsen Foundation and the Government of India. Como Foundation and Intelsat Corporation appear further down.",
+        "Bhutan's first textile museum opened in Thimphu in 2001 with support from the Royal Government and DANIDA, the Queen Mother said in 2013.",
+        "Name to know: Frederik Paulsen and the Vaud inquiry of 2018",
+        "On 12 September 2018 three Lausanne city councillors wrote to the Prosecutor General of the Canton of Vaud about trips to Russia that State Councillor Pascal Broulis made alongside Frederik Paulsen, and asked whether Paulsen paid for them (Canton of Vaud, 13 September 2018).",
+        "The Prosecutor General had the police look into the trips. On 26 October 2018 he stated that the trips were private, that Broulis and G\u00e9raldine Savary paid their own costs and that no offence was found. He opened no case and saw no ground to examine the tax position of Paulsen or Ferring.",
+        "The same notice states that Paulsen or Ferring sponsored two official delegation trips, and that those who took part \"\u00e9chappent \u00e0 tout reproche\"."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "One foreign donor family paid for most of what stands on the site, on state land and under royal patronage. The academy publishes its donors by name and no accounts, so the share each one carries today is not on record.",
+      "sources": [
+        {
+          "url": "https://thebhutanese.bt/?p=7309"
+        },
+        {
+          "url": "https://rtabhutan.org/donors"
+        },
+        {
+          "url": "https://rtabhutan.org/"
+        },
+        {
+          "url": "https://www.rtabhutan.org/programs/"
+        },
+        {
+          "url": "https://www.vd.ch/actualites/actualite/news/11027i-communique-du-ministere-public-central-voyages-delus-vaudois-en-russie"
+        },
+        {
+          "url": "https://www.vd.ch/actualites/actualite/news/11151i-voyages-delus-vaudois-en-russie-les-investigations-nont-revele-aucune-infraction-penale"
+        }
+      ],
+      "website": "https://rtabhutan.org/",
+      "retrieved": "2026-12-25c"
+    },
+    "tier_note": "No reason for the flag is recorded."
+  },
+  {
+    "name": "National Theatre of Yangon",
+    "location": "Yangon, Myanmar",
+    "tier": "A",
+    "size": "S",
+    "funding": "Government of China paid for the theatre in the 1980s and for renovations with grants of RMB 12.4 million (2004) and RMB 153 million (2016), Government of Myanmar received it.",
+    "watch": "Beijing Construction Engineering Group did the 2019 to 2022 works; China handed the theatre to the Myanmar government on 27 December 2022.",
+    "sources": [
+      "https://china.aiddata.org/projects/64498",
+      "https://china.aiddata.org/projects/49941",
+      "https://en.people.cn/n3/2022/1228/c90000-10189204.html"
+    ],
+    "lat": 16.7837825,
+    "lon": 96.1493481,
+    "country": "Myanmar",
+    "city": "Yangon",
+    "id": "national-theatre-of-yangon",
+    "aliases": [
+      "\u1021\u1019\u103b\u102d\u102f\u1038\u101e\u102c\u1038\u1007\u102c\u1010\u103a\u101b\u102f\u1036",
+      "Yangon National Theatre"
+    ],
+    "year_founded": 1990,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=National%20Theatre%2C%20Yangon"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://en.people.cn/n3/2022/1228/c90000-10189204.html"
+        ],
+        "basis": "completed in 1990 with help from the Chinese government (Xinhua)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "State theatre in Yangon, which Xinhua calls the largest of its kind in Myanmar.",
+        "Completed in 1990 with help from the Chinese government (Xinhua).",
+        "It has hosted performances, conferences and exhibitions, Union Minister U Ko Ko said at the 2022 handover.",
+        "The 2019 to 2022 works renewed the auditorium and stage and added an LED screen, a 4K film projector, air conditioners and fire alarms (AidData)."
+      ],
+      "funding_verdict": "National Theatre of Yangon: built and twice renovated with Chinese government grants, owned by the Myanmar state",
+      "funding": [
+        "China financed the original construction in the 1980s (AidData).",
+        "On 24 March 2004 China and Myanmar signed a cooperation agreement for RMB 50 million in grants; RMB 12.4 million of it went to a renovation of the theatre. The funder was China's Ministry of Commerce.",
+        "In 2016 the Ministry of Commerce committed a grant of RMB 153 million for a second renovation and gave the contract to Beijing Construction Engineering Group. AidData values the commitment at US$25,113,426 in 2023 dollars.",
+        "Ground was broken on 21 May 2019. COVID-19 limits slowed the works, which stood at 52% in January 2021 and ended on 1 November 2022.",
+        "On 27 December 2022 Chinese Ambassador Chen Hai handed the theatre to the Myanmar government; U Ko Ko, Union Minister for Religious Affairs and Culture, spoke at the ceremony (Xinhua)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "Every large sum on record for this theatre is a Chinese state grant, and a Chinese state contractor did the last works. The Chinese ambassador called the theatre a symbol of friendship between China and Myanmar, and the December 2022 handover went to the Myanmar government with a Union Minister at the ceremony.",
+      "sources": [
+        {
+          "url": "https://china.aiddata.org/projects/64498"
+        },
+        {
+          "url": "https://china.aiddata.org/projects/49941"
+        },
+        {
+          "url": "https://en.people.cn/n3/2022/1228/c90000-10189204.html"
+        }
+      ],
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Taiz National Museum",
+    "location": "Taiz, Yemen",
+    "tier": "A",
+    "size": "S",
+    "funding": "British Council Cultural Protection Fund gave GBP 100,000 for 2019 repairs, ALIPH Foundation granted $557,838 for the palace rebuild, World Monuments Fund runs the works with Yemen's antiquities body GOAM.",
+    "watch": "Rain brought down the restored entrance hall in September 2020 (AFP); The Art Newspaper reported on 31 March 2021 that interior repairs ended that February.",
+    "sources": [
+      "https://aliph-foundation.org/en/projects/reconstruction-of-the-al-badr-palace-and-revitalization-of-the-taizz-national-museum-complex",
+      "https://www.theartnewspaper.com/2020/01/02/museum-restoration-offers-rare-glimmer-of-hope-in-war-torn-yemen",
+      "https://arabnews.com/node/1741756/middle-east",
+      "https://www.theartnewspaper.com/2021/03/31/solace-through-conservation-world-monuments-fund-makes-strides-in-restoring-war-damaged-sites-in-yemeni-city",
+      "https://www.thenationalnews.com/arts-culture/art/museum-in-yemen-devastated-by-shelling-reopens-after-restoration-1.960935"
+    ],
+    "lat": 13.5737249,
+    "lon": 44.0239808,
+    "country": "Yemen",
+    "city": "Taiz",
+    "id": "taiz-national-museum",
+    "aliases": [
+      "\u0645\u062a\u062d\u0641 \u062a\u0639\u0632 \u0627\u0644\u0648\u0637\u0646\u064a",
+      "National Museum, Taiz"
+    ],
+    "year_founded": 1967,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=National%20Museum%2C%20Taiz%2C%20Yemen"
+        ],
+        "basis": "OpenStreetMap, name lookup",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.theartnewspaper.com/2020/01/02/museum-restoration-offers-rare-glimmer-of-hope-in-war-torn-yemen",
+          "https://arabnews.com/node/1741756/middle-east"
+        ],
+        "basis": "the palace became a museum in 1967 (The Art Newspaper, AFP)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "State museum complex in Taiz, Yemen's third-largest city, made of the Imam Palace and the Al-Badr Palace, both of the Ottoman era.",
+        "The Imam Palace was the residence of Imam Ahmad Hamid al-Din and became a museum in 1967.",
+        "Houthi rebels shelled the museum in February 2016, and fire destroyed its rare manuscripts (The Art Newspaper).",
+        "The museum held 45,000 artefacts; 15,000 survived under the rubble and much of the rest was looted (ALIPH).",
+        "The museum closed in 2016 and reopened in January 2020 after the exterior and roof repairs (Arab News, The National).",
+        "AFP reported in September 2020 that heavy rain had brought down the entrance hall and that the museum planned to reopen in 2023.",
+        "The Art Newspaper reported on 31 March 2021 that restorers finished the interior of the Imam Palace that February."
+      ],
+      "funding_verdict": "Taiz National Museum: foreign heritage grants for the repair, with Yemen's state antiquities body on site",
+      "funding": [
+        "The British Council's Cultural Protection Fund gave GBP 100,000, and a private donor added money, for World Monuments Fund Britain's part of the first phase (The Art Newspaper, 2020).",
+        "Yemen's General Organisation of Antiquities and Museums (GOAM) carried out the exterior and roof repairs from April to November 2019.",
+        "ALIPH, a foundation in Geneva, lists a grant of $557,838 from its 2019 call for projects for the rebuild of the Al-Badr Palace, the recovery of buried objects, new displays and staff courses. World Monuments Fund is the operator, with GOAM. The Art Newspaper gave the grant as $589,000 in January 2020.",
+        "World Monuments Fund supplied a camera, a computer, solar panels and a generator to the Taiz team, and works on the displays with the Mus\u00e9e des Beaux-Arts in Lyon.",
+        "ALIPH gives the project's status as \"Ongoing\"."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "The Art Newspaper covered the repair twice as news.",
+        "items": [
+          {
+            "outlet": "The Art Newspaper",
+            "title": "Hannah McGivern, \"Museum restoration offers rare glimmer of hope in war-torn Yemen\" (2020)",
+            "url": "https://www.theartnewspaper.com/2020/01/02/museum-restoration-offers-rare-glimmer-of-hope-in-war-torn-yemen",
+            "points": [
+              "Reports the first phase of repairs and who paid for it.",
+              "Quotes Alessandra Peruzzetto of World Monuments Fund; GOAM staff drove to Kuwait for two weeks of courses because air travel was close to impossible."
+            ]
+          },
+          {
+            "outlet": "The Art Newspaper",
+            "title": "Nancy Kenney, on World Monuments Fund's work in Taiz (2021)",
+            "url": "https://www.theartnewspaper.com/2021/03/31/solace-through-conservation-world-monuments-fund-makes-strides-in-restoring-war-damaged-sites-in-yemeni-city",
+            "points": [
+              "Reports that the Al-Badr Palace took a direct hit and partly collapsed, and that World Monuments Fund prepared its rebuild with ALIPH."
+            ]
+          }
+        ]
+      },
+      "wider_context": [],
+      "bottom_line": "The repair money is foreign and documented grant by grant: the British Council's fund, ALIPH and World Monuments Fund. The museum itself belongs to a state at war, and the newest report opened, from March 2021, gives the interior repairs as finished and the Al-Badr rebuild as still ahead, so the date it lets visitors back in is the point to watch.",
+      "sources": [
+        {
+          "url": "https://aliph-foundation.org/en/projects/reconstruction-of-the-al-badr-palace-and-revitalization-of-the-taizz-national-museum-complex"
+        },
+        {
+          "url": "https://www.theartnewspaper.com/2020/01/02/museum-restoration-offers-rare-glimmer-of-hope-in-war-torn-yemen"
+        },
+        {
+          "url": "https://www.theartnewspaper.com/2021/03/31/solace-through-conservation-world-monuments-fund-makes-strides-in-restoring-war-damaged-sites-in-yemeni-city"
+        },
+        {
+          "url": "https://arabnews.com/node/1741756/middle-east"
+        },
+        {
+          "url": "https://www.arabnews.com/node/1609521/middle-east"
+        },
+        {
+          "url": "https://www.thenationalnews.com/arts-culture/art/museum-in-yemen-devastated-by-shelling-reopens-after-restoration-1.960935"
+        }
+      ],
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Nouveau Mus\u00e9e National de Monaco",
+    "location": "Monaco, Monaco",
+    "tier": "A",
+    "size": "S",
+    "funding": "Government of Monaco paid a subsidy of EUR 3,961,061 in 2021, 97% of income. SOGEDA gave EUR 23,631 toward exhibitions that year. The state replaced the sponsor UBS in 2019.",
+    "watch": "Monaco's audit commission reported 31,083 visitors in 2016 and 13,986 in 2021. The Princess of Hanover chairs the board.",
+    "sources": [
+      "https://journaldemonaco.gouv.mc/content/download/192567/4489206/file/ANNEXE_RAPPORT%20PUBLIC%20ANNUEL%202022.pdf",
+      "https://www.nmnm.mc/en/the-museum/history/",
+      "https://www.nmnm.mc/en/the-museum/patrons/major-patrons/",
+      "https://www.nmnm.mc/en/visit/hours-and-admissions/",
+      "https://www.nmnm.mc/en/visit/",
+      "https://news.mc/?p=49773"
+    ],
+    "lat": 43.7327923,
+    "lon": 7.413788,
+    "country": "Monaco",
+    "city": "Monaco",
+    "website": "https://www.nmnm.mc",
+    "id": "nouveau-musee-national-de-monaco",
+    "aliases": [
+      "NMNM",
+      "Villa Paloma",
+      "Villa Sauber",
+      "New National Museum of Monaco"
+    ],
+    "visit_url": "https://www.nmnm.mc/en/visit/hours-and-admissions/",
+    "address": "Villa Paloma, 56, boulevard du Jardin Exotique, 98000 Monaco",
+    "year_founded": 1972,
+    "opening_hours": "Every day when exhibitions are on, 10:00 to 18:00; 11:00 to 19:00 in July and August; closed 1 January, 1 May, the four days of the Grand Prix, 19 November and 25 December",
+    "admission_fee": "EUR 6; free every Sunday and for under 26s",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Villa%20Paloma%2C%20Monaco"
+        ],
+        "basis": "OpenStreetMap, name lookup (Villa Paloma, 56 Boulevard du Jardin Exotique)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.nmnm.mc/en/visit/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.nmnm.mc/en/the-museum/history/"
+        ],
+        "basis": "Mus\u00e9e National de Monaco created in 1972 with Villa Sauber; Villa Paloma added in 2010 (museum history page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.nmnm.mc/en/visit/hours-and-admissions/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Monaco's public museum of visual art, shown in two villas: Villa Paloma beside the Jardin Exotique and Villa Sauber on avenue Princesse Grace.",
+        "The Mus\u00e9e National de Monaco was created in 1972 at Villa Sauber; the state reactivated it as a public institution in 2006 and Villa Paloma opened as its second space in 2010.",
+        "A board chaired by the Princess of Hanover runs it, with a scientific council (Commission Sup\u00e9rieure des Comptes).",
+        "The two villas are too small for a permanent display, so the collection appears in temporary exhibitions (Commission Sup\u00e9rieure des Comptes).",
+        "Villa Sauber is closed for restoration and an extension by Renzo Piano Building Workshop, from about 600 square metres to more than 4,000, with works set for September 2026 to September 2029 (news.mc).",
+        "Villa Paloma opens every day while exhibitions run, 10:00 to 18:00; entry costs EUR 6 and is free on Sundays and for under 26s."
+      ],
+      "funding_verdict": "Nouveau Mus\u00e9e National de Monaco: almost wholly public: a yearly subsidy from the Government of Monaco",
+      "funding": [
+        "The state subsidy covers the museum's deficit each year: EUR 2,985,821 in 2016, EUR 3,607,870 in 2019 and EUR 3,961,061 in 2021, when it made up 97% of income (Commission Sup\u00e9rieure des Comptes, report for 2016 to 2021).",
+        "Costs stood at EUR 4,085,462 in 2021, of which staff cost EUR 1,554,635.",
+        "Entry fees and shop sales brought EUR 63,755 in 2021, under 2% of income, after the museum widened free entry from 2011.",
+        "An acquisition fund outside the budget received EUR 300,000 a year from the government (EUR 400,000 in 2020), EUR 100,000 a year from private sponsors from 2016 to 2019, and a bequest of EUR 1,500,000 in 2018.",
+        "A patronage account set up in 2008 pays for catalogues and artists' rights. It received EUR 100,000 from \"M\u00e9c\u00e9nat Moretti\" and EUR 15,000 from UBS in 2019, and sums from SOGEDA of EUR 20,000 in 2017, EUR 40,000 in 2019 and EUR 23,631 in 2021.",
+        "When the agreement with UBS ended, the state took the sponsor's place and raised the subsidy by 11.2% in 2019.",
+        "The museum's site lists major patrons by year. The 2026 list names nine people, among them Patrice Pastor and Monika Bacardi (stated by the space)."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [
+        "Monaco's audit body, the Commission Sup\u00e9rieure des Comptes, reviewed the museum in 2022. It counted 31,083 visitors in 2016 and 13,986 in 2021, most of them on free tickets, and called the revenue \"d\u00e9cevant\".",
+        "The commission asked the museum to settle who owns works bought with gifts and bequests, the state or the museum, and to bring the inventory up to date.",
+        "It reported that storage was full across four sites in France and Monaco.",
+        "The government replied that Villa Sauber's drop in 2019 came from a single exhibition that year ahead of the planned closure, and that the health crisis cut visits in 2020 and 2021."
+      ],
+      "bottom_line": "The money is public and documented line by line by the state's own auditors. The weak points the auditors name are a shrunken audience and a museum that earns almost none of its own income. The Villa Sauber extension is the test of both.",
+      "sources": [
+        {
+          "url": "https://journaldemonaco.gouv.mc/content/download/192567/4489206/file/ANNEXE_RAPPORT%20PUBLIC%20ANNUEL%202022.pdf"
+        },
+        {
+          "url": "https://www.nmnm.mc/en/the-museum/history/"
+        },
+        {
+          "url": "https://www.nmnm.mc/en/the-museum/patrons/major-patrons/"
+        },
+        {
+          "url": "https://www.nmnm.mc/en/visit/hours-and-admissions/"
+        },
+        {
+          "url": "https://www.nmnm.mc/en/visit/"
+        },
+        {
+          "url": "https://news.mc/?p=49773"
+        }
+      ],
+      "website": "https://www.nmnm.mc",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "gossip_data": {
+      "gossip": [
+        {
+          "id": "G1806",
+          "headline": "Monaco's auditors say the museum's audience halved and the state pays nearly all of it",
+          "said": "Monaco's Commission Sup\u00e9rieure des Comptes says in its report on the museum for 2016 to 2021 that visitors fell from 31,083 in 2016 to 13,986 in 2021 and that the revenue is \"d\u00e9cevant\". It says the state subsidy rose to EUR 3,961,061 in 2021, 97% of the museum's income, and that the state took the place of the sponsor UBS in 2019. The commission asks the museum to settle whether the state or the museum owns works bought with gifts and bequests.",
+          "who_says": "court_or_regulator",
+          "where": "Commission Sup\u00e9rieure des Comptes, Rapport public annuel 2022 (Journal de Monaco)",
+          "when": "2023-03-24",
+          "urls": [
+            "https://journaldemonaco.gouv.mc/content/download/192567/4489206/file/ANNEXE_RAPPORT%20PUBLIC%20ANNUEL%202022.pdf"
+          ],
+          "kind": "money",
+          "status": "confirmed",
+          "response": "In the same report the Gouvernement Princier replies that Villa Sauber's fall in 2019 came from a single exhibition that year ahead of its planned closure, and that the health crisis cut visits in 2020 and 2021.",
+          "retrieved_on": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Op\u00e9ra de Monte-Carlo",
+    "location": "Monaco, Monaco",
+    "tier": "B",
+    "size": "M",
+    "funding": "Government of Monaco, Soci\u00e9t\u00e9 des Bains de Mer and Rolex back the season. The casino company gave EUR 9.867 million to opera, ballet and Printemps des Arts in 2025/26.",
+    "watch": "The Monaco State owns 64.21% of Soci\u00e9t\u00e9 des Bains de Mer, which holds the casino monopoly until 31 March 2027.",
+    "flags": [
+      "Gambling"
+    ],
+    "why_flagged": "Soci\u00e9t\u00e9 des Bains de Mer runs the Casino de Monte-Carlo, with EUR 259.6 million of casino revenue in 2025/26, and is a named institutional partner for 2026/27.",
+    "sources": [
+      "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf",
+      "https://www.opera.mc/en/partners",
+      "https://opera.mc/en/history-of-the-opera",
+      "https://opera.mc/en/tickets",
+      "https://opera.mc/en/informations-pratiques",
+      "https://journaldemonaco.gouv.mc/content/download/192567/4489206/file/ANNEXE_RAPPORT%20PUBLIC%20ANNUEL%202022.pdf"
+    ],
+    "lat": 43.7389585,
+    "lon": 7.4283708,
+    "country": "Monaco",
+    "city": "Monaco",
+    "website": "https://www.opera.mc",
+    "id": "opera-de-monte-carlo",
+    "aliases": [
+      "Salle Garnier",
+      "Monte-Carlo Opera"
+    ],
+    "visit_url": "https://opera.mc/en/tickets",
+    "address": "Atrium of the Casino de Monte-Carlo, place du Casino, Monaco",
+    "year_founded": 1879,
+    "opening_hours": "Box office Tue to Sat 10:00 to 17:30",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Op%C3%A9ra%20de%20Monte-Carlo%2C%20Monaco"
+        ],
+        "basis": "OpenStreetMap, name lookup (theatre in Monte-Carlo beside the casino)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://opera.mc/en/tickets"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://opera.mc/en/history-of-the-opera"
+        ],
+        "basis": "Salle Garnier opened as a concert hall on 25 January 1879 (opera history page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://opera.mc/en/tickets"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Monaco's opera company, at home in the Salle Garnier inside the Casino de Monte-Carlo on the place du Casino, a 10-minute walk from the Monte-Carlo railway station.",
+        "Marie Blanc, widow of the casino's founder Fran\u00e7ois Blanc, commissioned Charles Garnier in 1878 to enlarge the casino and add a concert hall, which opened on 25 January 1879.",
+        "A 1972 agreement between the Monegasque government and Soci\u00e9t\u00e9 des Bains de Mer created the association that now stages the performances (stated by the space).",
+        "The hall reopened on 19 November 2005 after a restoration led by Alain-Charles Perrot; since 2000 the company has had a second stage at the Grimaldi Forum.",
+        "Cecilia Bartoli has directed the opera since 1 January 2023, after Jean-Louis Grinda (2007 to 2022).",
+        "The box office in the casino atrium opens Tuesday to Saturday, 10:00 to 17:30."
+      ],
+      "funding_verdict": "Op\u00e9ra de Monte-Carlo: public and casino money: the Government of Monaco and Soci\u00e9t\u00e9 des Bains de Mer, with Rolex as principal sponsor",
+      "funding": [
+        "The opera names three institutional partners for the 2026/27 season: the Gouvernement Princier, Soci\u00e9t\u00e9 des Bains de Mer and the Amis de l'Op\u00e9ra de Monte-Carlo. Rolex is the principal sponsor; Jutheau Husson, Hauser & Wirth, Cecilia Bartoli and Laidlaw Opera appear as corporate donors.",
+        "Soci\u00e9t\u00e9 des Bains de Mer holds the exclusive right to run casino games in Monaco until 31 March 2027. Its concession terms oblige it to contribute to the principality's cultural life, and it paid EUR 9,867,000 in 2025/26 toward the opera and ballet season and the Printemps des Arts (company registration document).",
+        "The company lists the Salle Garnier among its sites. The 2005 restoration cost EUR 26,126,000, of which the Gouvernement Princier paid EUR 17,535,000 as an investment grant.",
+        "The state held its subsidy to the opera in 2021 at the 2020 level (Commission Sup\u00e9rieure des Comptes)."
+      ],
+      "red_flags": [
+        {
+          "heading": "Casino money",
+          "points": [
+            "Soci\u00e9t\u00e9 des Bains de Mer runs the Casino de Monte-Carlo. Its casino division had revenue of EUR 259.6 million in 2025/26, up from EUR 215.5 million a year earlier.",
+            "The company pays a yearly fee to the state of 17% of gross casino receipts in 2025/26.",
+            "The Monaco State owned 64.21% of the company on 31 March 2026 and names directors to its board, so the casino money and the state subsidy come from connected hands."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The opera lives on two sources that are in practice one: the Monaco State and the casino company the state controls. The casino's share is a contractual duty under the monopoly, which runs out on 31 March 2027. The company and the state held talks on its renewal in 2025/26.",
+      "sources": [
+        {
+          "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf"
+        },
+        {
+          "url": "https://www.opera.mc/en/partners"
+        },
+        {
+          "url": "https://opera.mc/en/history-of-the-opera"
+        },
+        {
+          "url": "https://opera.mc/en/tickets"
+        },
+        {
+          "url": "https://opera.mc/en/informations-pratiques"
+        },
+        {
+          "url": "https://journaldemonaco.gouv.mc/content/download/192567/4489206/file/ANNEXE_RAPPORT%20PUBLIC%20ANNUEL%202022.pdf"
+        }
+      ],
+      "website": "https://www.opera.mc",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 4,
+    "grade_basis": "A funder tied to gambling."
+  },
+  {
+    "name": "Liechtenstein National Museum",
+    "location": "Vaduz, Liechtenstein",
+    "tier": "U",
+    "size": "M",
+    "funding": "State of Liechtenstein paid CHF 3,300,022 of the CHF 4,525,562 income in 2025.",
+    "watch": "A government decision caps reserves at CHF 250,000, so the 2025 state grant was cut by CHF 176,977.84. Visitors reached 155,088.",
+    "sources": [
+      "https://www.landesmuseum.li/documents/LLM-JB-2025-26-03-31.pdf",
+      "https://www.landesmuseum.li/de/ueber-uns/geschichte",
+      "https://www.landesmuseum.li/de/besuch"
+    ],
+    "lat": 47.1381834,
+    "lon": 9.5227379,
+    "country": "Liechtenstein",
+    "city": "Vaduz",
+    "website": "https://www.landesmuseum.li",
+    "id": "liechtensteinisches-landesmuseum-vaduz",
+    "aliases": [
+      "Liechtensteinisches LandesMuseum",
+      "LandesMuseum",
+      "LLM"
+    ],
+    "visit_url": "https://www.landesmuseum.li/de/besuch",
+    "address": "St\u00e4dtle 43, 9490 Vaduz",
+    "year_founded": 1954,
+    "opening_hours": "Tue to Sun 10:00 to 17:00; Wed 10:00 to 20:00; closed Mon",
+    "admission_fee": "CHF 10; reduced CHF 7; under 16 free",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Liechtensteinisches%20Landesmuseum%2C%20Vaduz"
+        ],
+        "basis": "OpenStreetMap, name lookup (43 St\u00e4dtle, Vaduz)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.landesmuseum.li/de/besuch"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.landesmuseum.li/de/ueber-uns/geschichte"
+        ],
+        "basis": "first exhibition under the name Landesmuseum opened in 1954; the foundation was set up by law of 9 May 1972 (museum history page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.landesmuseum.li/de/besuch"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "The national museum of history, culture and nature at St\u00e4dtle 43 in the centre of Vaduz.",
+        "The idea dates from the late 19th century, when the head of government Friedrich Stellwag von Carion wanted to stop the sale of the country's cultural property abroad; Prince Johann II gave rooms in Vaduz Castle to show the collection.",
+        "The first exhibition under the name Landesmuseum opened in 1954 in the Landesbank building, and a law of 9 May 1972 set up the foundation that runs the museum today.",
+        "The state bought the former tavern \"zum Adler\" in 1967; the museum opened there on 15 April 1972, closed in 1992 after damage from works next door and reopened enlarged on 28 November 2003.",
+        "The foundation runs four houses: the LandesMuseum, the SchatzKammer (treasure chamber, with objects from the Princely Collections and a Faberg\u00e9 egg), the PostMuseum and a farmhouse museum in Schellenberg.",
+        "Open Tuesday to Sunday 10:00 to 17:00 and Wednesday until 20:00; entry costs CHF 10, CHF 7 reduced, free under 16; the main house is barrier-free."
+      ],
+      "funding_verdict": "Liechtensteinisches LandesMuseum: mainly public: the State of Liechtenstein",
+      "funding": [
+        "The state grant was CHF 3,300,022 of CHF 4,525,562 income in 2025, about 73% (annual report 2025).",
+        "Salaries and social contributions took CHF 2,769,363 and special exhibitions CHF 592,023.",
+        "A government decision of 2010 caps the foundation's reserves at CHF 250,000. For that reason the budgeted grant for 2025 was cut by CHF 176,977.84.",
+        "The director thanks the Ministry of Foreign Affairs, Environment and Culture, the friends' association and the foundations that paid toward exhibitions. The report's list of thanks names the Stiftung F\u00fcrstlicher Kommerzienrat Guido Feger, whose collection of Marian art the museum showed in 2025.",
+        "Visitors across the four houses numbered 155,088 in 2025, about 17% more than in 2024."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "The money is public and the accounts are printed to the franc. Donors exist but the report gives one total for them and no names against amounts, which is the only gap in an otherwise open record.",
+      "sources": [
+        {
+          "url": "https://www.landesmuseum.li/documents/LLM-JB-2025-26-03-31.pdf"
+        },
+        {
+          "url": "https://www.landesmuseum.li/de/ueber-uns/geschichte"
+        },
+        {
+          "url": "https://www.landesmuseum.li/de/besuch"
+        }
+      ],
+      "website": "https://www.landesmuseum.li",
+      "retrieved": "2026-12-25c"
+    },
+    "tier_note": "No source outside the museum is recorded."
+  },
+  {
+    "name": "MU\u017bA",
+    "location": "Valletta, Malta",
+    "tier": "A",
+    "size": "S",
+    "funding": "European Regional Development Fund paid EUR 7,318,298 of the EUR 9,147,872 conversion of the Auberge d'Italie (2016 to 2018). Heritage Malta runs the museum.",
+    "watch": "In August 2019 the museum took more than 60 artworks off its walls after mould spread in the galleries, Lovin Malta reported.",
+    "sources": [
+      "https://ec.europa.eu/regional_policy/projects/projects-database/muza-a-zero-net-energy-design-for-malta-s-national-art-museum_en",
+      "https://heritagemalta.mt/explore/muza/",
+      "https://lovinmalta.com/lifestyle/art/mould-of-the-art-maltas-newest-museum-forced-to-move-collection-and-slash-prices-after-infestation",
+      "https://heritagemalta.mt/opening-hours/"
+    ],
+    "lat": 35.8962931,
+    "lon": 14.5112616,
+    "country": "Malta",
+    "city": "Valletta",
+    "website": "https://heritagemalta.mt/explore/muza/",
+    "id": "muza-valletta",
+    "aliases": [
+      "Mu\u017cew Nazzjonali tal-Arti",
+      "National Community Art Museum"
+    ],
+    "visit_url": "https://heritagemalta.mt/explore/muza/",
+    "address": "Auberge D'Italie, Merchants Street, Valletta, Malta",
+    "year_founded": 2018,
+    "admission_fee": "EUR 10; seniors, youths and students EUR 7.50; children 6 to 11 EUR 5.50",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=MU%C5%BBA%2C%20Valletta"
+        ],
+        "basis": "OpenStreetMap, name lookup (Triq il-Merkanti, Valletta)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://heritagemalta.mt/explore/muza/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://heritagemalta.mt/explore/muza/"
+        ],
+        "basis": "opened to the public in late 2018 as successor to the National Museum of Fine Arts (Heritage Malta page)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "Malta's national art museum, in the Auberge d'Italie on Merchants Street in Valletta.",
+        "It opened to the public in late 2018 as the successor to the National Museum of Fine Arts at Admiralty House.",
+        "The Auberge d'Italie is a late 16th-century house built for the Italian knights of the Order of St John.",
+        "The conversion relies on the original thick limestone walls and the central courtyard and added a second glazed layer to the windows, roof insulation, rainwater collection and photovoltaic panels (European Commission).",
+        "The collection holds paintings, sculpture, silverware, ceramics, works on paper and video art.",
+        "Entry costs EUR 10 for adults, EUR 7.50 for seniors, youths and students and EUR 5.50 for children aged 6 to 11; Heritage Malta sites close on 1 January, Good Friday and 24, 25 and 31 December."
+      ],
+      "funding_verdict": "MU\u017bA: EU-built and state-run: the European Regional Development Fund paid for most of the conversion and Heritage Malta runs the museum",
+      "funding": [
+        "The conversion cost EUR 9,147,872, of which the European Regional Development Fund paid EUR 7,318,298, about 80%, under Malta's 2014 to 2020 programme (European Commission project record).",
+        "The project ran from November 2016 to November 2018, and the museum opened in December 2018.",
+        "The record counts over 5,000 visitors in the first year after the opening.",
+        "Heritage Malta runs the museum and sells its tickets; members and Heritage Malta passport holders enter free."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "One press report of a conservation failure in the first year.",
+        "items": [
+          {
+            "outlet": "Lovin Malta",
+            "title": "Johnathan Cilia, \"Mould Of The Art? Malta's Newest Museum Forced To Move Collection And Slash Prices After Infestation\" (2019)",
+            "url": "https://lovinmalta.com/lifestyle/art/mould-of-the-art-maltas-newest-museum-forced-to-move-collection-and-slash-prices-after-infestation",
+            "points": [
+              "The museum took more than 60 artworks out of the galleries as a preventive step after a fungus spread in parts of the house, and cut its ticket prices.",
+              "An unnamed Maltese art expert called the mould \"evidence of carelessness\".",
+              "The piece puts the museum's cost at EUR 10 million and says it opened right at the end of the Valletta 2018 year and is not yet fully completed.",
+              "The museum apologised and promised updates."
+            ]
+          }
+        ]
+      },
+      "wider_context": [],
+      "bottom_line": "The money behind the house is EU cohesion money with a public record. The weak point on record is the mould of 2019, eight months after the opening.",
+      "sources": [
+        {
+          "url": "https://ec.europa.eu/regional_policy/projects/projects-database/muza-a-zero-net-energy-design-for-malta-s-national-art-museum_en"
+        },
+        {
+          "url": "https://heritagemalta.mt/explore/muza/"
+        },
+        {
+          "url": "https://heritagemalta.mt/opening-hours/"
+        },
+        {
+          "url": "https://lovinmalta.com/lifestyle/art/mould-of-the-art-maltas-newest-museum-forced-to-move-collection-and-slash-prices-after-infestation"
+        }
+      ],
+      "website": "https://heritagemalta.mt/explore/muza/",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "gossip_data": {
+      "gossip": [
+        {
+          "id": "G1808",
+          "headline": "Mould forces Malta's new art museum to take more than 60 works off its walls",
+          "said": "Lovin Malta reported on 20 August 2019 that MU\u017bA, opened in December 2018, removed more than 60 artworks from its galleries as a preventive step after a fungus spread in parts of the house, and cut its ticket prices. An unnamed Maltese art expert told the outlet the mould was \"evidence of carelessness\". The outlet put the museum's cost at EUR 10 million and said it was still not fully completed.",
+          "who_says": "press",
+          "where": "Lovin Malta",
+          "when": "2019-08-20",
+          "urls": [
+            "https://lovinmalta.com/lifestyle/art/mould-of-the-art-maltas-newest-museum-forced-to-move-collection-and-slash-prices-after-infestation"
+          ],
+          "kind": "report",
+          "status": "confirmed",
+          "response": "The museum called the fungus \"very serious\", apologised for the inconvenience and promised updates (quoted by Lovin Malta, 20 August 2019).",
+          "retrieved_on": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "name": "A. G. Leventis Gallery",
+    "location": "Nicosia, Cyprus",
+    "tier": "A",
+    "size": "S",
+    "funding": "A. G. Leventis Foundation opened the gallery in 2014 for its collections. Its money comes from the trade company Leventis formed in 1936, which grew in Ghana and Nigeria.",
+    "watch": "Anastasios G. Leventis provided for the foundation before his death in 1978. By then his company ranked among Nigeria's largest enterprises.",
+    "sources": [
+      "https://leventisgallery.org/the-gallery/about-the-aglg/",
+      "https://leventisfoundation.org/our-founder",
+      "https://leventisgallery.org/visit/plan-your-visit/",
+      "https://www.leventisgallery.org/"
+    ],
+    "lat": 35.1692662,
+    "lon": 33.3584402,
+    "country": "Cyprus",
+    "city": "Nicosia",
+    "website": "https://www.leventisgallery.org",
+    "id": "a-g-leventis-gallery-nicosia",
+    "aliases": [
+      "Leventis Gallery",
+      "\u039b\u03b5\u03b2\u03ad\u03bd\u03c4\u03b5\u03b9\u03bf\u03c2 \u03a0\u03b9\u03bd\u03b1\u03ba\u03bf\u03b8\u03ae\u03ba\u03b7",
+      "AGLG"
+    ],
+    "visit_url": "https://leventisgallery.org/visit/plan-your-visit/",
+    "address": "5 Anastasios G. Leventis Street, 1095 Nicosia, Cyprus",
+    "year_founded": 2014,
+    "opening_hours": "Wed to Sun 10:00 to 17:00; Wed until 20:00; closed Mon and Tue",
+    "admission_fee": "EUR 5; reduced EUR 3; under 18 free",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=A.%20G.%20Leventis%20Gallery%2C%20Nicosia"
+        ],
+        "basis": "OpenStreetMap, name lookup (5 Anastasiou G. Leventi, Nicosia)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://leventisgallery.org/visit/plan-your-visit/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://leventisgallery.org/the-gallery/about-the-aglg/"
+        ],
+        "basis": "opened in 2014; construction began in 2011 (gallery about page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://leventisgallery.org/visit/plan-your-visit/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "A private art museum at 5 Anastasios G. Leventis Street in the historic centre of Nicosia.",
+        "The A. G. Leventis Foundation opened it in 2014 to house the foundation's art collections; construction began in 2011 after an international architectural competition.",
+        "It carries the name of Anastasios G. Leventis, born in Lemythou, Cyprus, in December 1902, who died in October 1978.",
+        "The purpose-built complex has exhibition galleries, education rooms and an auditorium.",
+        "Four collections: the Paris Collection, the Greek Collection, the Cyprus Collection and a Gold Collection of 605 gold coins and commemorative medals.",
+        "Open Wednesday to Sunday 10:00 to 17:00 and until 20:00 on Wednesdays; entry costs EUR 5, EUR 3 reduced, free under 18; step-free entrance and lifts to all floors."
+      ],
+      "funding_verdict": "A. G. Leventis Gallery: privately funded: the A. G. Leventis Foundation",
+      "funding": [
+        "The gallery says it was established \"through the vision and generosity of the A. G. Leventis Foundation\".",
+        "Leventis provided for the foundation before his death (stated by the foundation); it was set up in May 1979 to support educational, cultural, artistic and philanthropic causes in Cyprus, Greece and elsewhere.",
+        "The money comes from A. G. Leventis & Company Limited, a trade company he formed in 1936. It grew in the Gold Coast, now Ghana, and after 1942 in Nigeria, and moved into manufacture; by 1978 it was one of Nigeria's largest enterprises and one of its two largest employers (stated by the foundation).",
+        "Katerina Stephanides directs the gallery."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "One private foundation stands behind the house, and its fortune comes from a trade and manufacture group built in Ghana and Nigeria.",
+      "sources": [
+        {
+          "url": "https://leventisgallery.org/the-gallery/about-the-aglg/"
+        },
+        {
+          "url": "https://leventisfoundation.org/our-founder"
+        },
+        {
+          "url": "https://leventisgallery.org/visit/plan-your-visit/"
+        },
+        {
+          "url": "https://www.leventisgallery.org/"
+        }
+      ],
+      "website": "https://www.leventisgallery.org",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+  },
+  {
+    "name": "Gazi Husrev-beg Library",
+    "location": "Sarajevo, Bosnia and Herzegovina",
+    "tier": "B",
+    "size": "S",
+    "funding": "State of Qatar gave about USD 8.8 million (EUR 6.5 million) toward the building opened in 2014. The library sits within the endowment Gazi Husrev-beg set up in 1537.",
+    "watch": "During the 1992 to 1995 war residents hid the manuscripts in eight places. The oldest dates from 1106.",
+    "flags": [
+      "Gulf state body"
+    ],
+    "why_flagged": "The donor is a Gulf government. Qatar's minister for religion and Islamic affairs, Ghaith bin Mubarak Al-Kuwari, attended the opening on 15 January 2014.",
+    "sources": [
+      "https://www.rferl.org/a/sarajevo_library/25231868.html",
+      "https://english.islamskazajednica.ba/news/279-bosnia-opens-library-housing-ancient-islamic-manuscripts",
+      "https://ghb.ba/en/historijat/",
+      "https://ghb.ba/en/"
+    ],
+    "lat": 43.8596971,
+    "lon": 18.4283896,
+    "country": "Bosnia and Herzegovina",
+    "city": "Sarajevo",
+    "website": "https://ghb.ba",
+    "id": "gazi-husrev-beg-library-sarajevo",
+    "aliases": [
+      "Gazi Husrev-begova biblioteka",
+      "Gazi Husrev Bey's Library",
+      "GHB Library"
+    ],
+    "visit_url": "https://ghb.ba/en/",
+    "address": "46 Gazi Husrev-bey Street, Sarajevo",
+    "year_founded": 1537,
+    "opening_hours": "Museum Mon to Fri 09:00 to 18:00, Sat 09:00 to 16:00; library Mon to Fri 08:00 to 16:00",
+    "admission_fee": "Museum 5 KM; discount for pupils and students",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Gazi%20Husrev-begova%20biblioteka%2C%20Sarajevo"
+        ],
+        "basis": "OpenStreetMap, name lookup (Gazi Husrev-begova, Ba\u0161\u010dar\u0161ija)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://ghb.ba/en/historijat/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://ghb.ba/en/historijat/"
+        ],
+        "basis": "the library dates from the madrasah's endowment charter of 1537 (library history page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://ghb.ba/en/"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "A manuscript library with a museum at 46 Gazi Husrev-bey Street in Ba\u0161\u010dar\u0161ija, Sarajevo's old town, beside the west wall of the Kur\u0161umli madrasah.",
+        "It dates from 1537, when the Ottoman governor Gazi Husrev-beg wrote a library into the endowment charter of his madrasah.",
+        "The holdings pass 100,000 items, about 60% in Arabic and 30% in Turkish; the oldest is an Arabic manuscript of 1106 (Islamic Community in Bosnia and Herzegovina).",
+        "During the 1992 to 1995 war residents hid the manuscripts in eight places, and the 500 most valuable went into a bank vault.",
+        "The present house opened on 15 January 2014.",
+        "The museum opens Monday to Friday 09:00 to 18:00 and Saturday 09:00 to 16:00; a ticket costs 5 KM, with a discount for pupils and students."
+      ],
+      "funding_verdict": "Gazi Husrev-beg Library: the house is a gift of the State of Qatar",
+      "funding": [
+        "Qatar gave about USD 8.8 million (EUR 6.5 million) toward construction (AFP, 15 January 2014, on the Islamic Community's site). RFE/RL gives the same dollar sum and writes of \"Qatari donors\". The library's own history page credits \"the financial support by the state of Qatar\".",
+        "Ahmed Aliba\u0161i\u0107 chaired the library's management board in January 2014.",
+        "All manuscripts are digitised, with copies kept in three places in the world (Aliba\u0161i\u0107, 2014)."
+      ],
+      "red_flags": [
+        {
+          "heading": "A Gulf state paid for the building",
+          "points": [
+            "Qatar's minister for religious and Islamic affairs, Ghaith bin Mubarak Al-Kuwari, attended the opening with the Grand Mufti of Bosnia, Husein Kavazovi\u0107.",
+            "An RFE/RL photograph shows Bakir Izetbegovi\u0107, the Bosniak member of the state presidency, with a Qatari official at the ceremony."
+          ]
+        }
+      ],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "A Gulf government paid toward the house, and the library says so on its own history page.",
+      "sources": [
+        {
+          "url": "https://www.rferl.org/a/sarajevo_library/25231868.html"
+        },
+        {
+          "url": "https://english.islamskazajednica.ba/news/279-bosnia-opens-library-housing-ancient-islamic-manuscripts"
+        },
+        {
+          "url": "https://ghb.ba/en/historijat/"
+        },
+        {
+          "url": "https://ghb.ba/en/"
+        }
+      ],
+      "website": "https://ghb.ba",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 3,
+    "grade_basis": "The record holds money from a Gulf state body."
+  },
+  {
+    "name": "Pyramid of Tirana",
+    "location": "Tirana, Albania",
+    "tier": "A",
+    "size": "M",
+    "funding": "Albanian-American Development Foundation lists USD 8 million committed. Archinect reported a USD 22 million cost, financed by the state and local government with the foundation's help.",
+    "watch": "Built in 1988 as a museum to Enver Hoxha. Critic Skender Luarasi called the MVRDV conversion an erasure in Architectural Record in 2024.",
+    "sources": [
+      "https://www.aadf.org/project/tumo-tirana-and-the-pyramid-of-tirana/",
+      "https://archinect.com/news/article/150386766/mvrdv-completes-transformation-of-communist-era-tirana-pyramid-monument-in-albania",
+      "https://www.aadf.org/a-transformative-vision-for-the-pyramid-of-tirana-aadf-signs-memorandum-of-understanding-with-its-long-time-partner-the-municipality-of-tirana/",
+      "https://piramida.edu.al/",
+      "https://www.architecturalrecord.com/articles/16749-the-destructive-rebirth-of-the-pyramid-of-tirana",
+      "https://www.tiranatimes.com/?p=112819"
+    ],
+    "lat": 41.323019,
+    "lon": 19.8215893,
+    "country": "Albania",
+    "city": "Tirana",
+    "website": "https://piramida.edu.al",
+    "id": "pyramid-of-tirana",
+    "aliases": [
+      "Piramida e Tiran\u00ebs",
+      "Piramida",
+      "Pyramid Center",
+      "TUMO Tirana"
+    ],
+    "address": "Bulevardi Bajram Curri 5, 1001 Tirana, Albania",
+    "year_founded": 1988,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Piramida%2C%20Tirana"
+        ],
+        "basis": "OpenStreetMap, name lookup (Piramida e Tiran\u00ebs, Bulevardi Bajram Curri)",
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.aadf.org/project/tumo-tirana-and-the-pyramid-of-tirana/"
+        ],
+        "basis": "completed in 1988 as a museum for Enver Hoxha; conversion completed in 2023 (AADF project page)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&q=Piramida%2C%20Tirana"
+        ],
+        "basis": "OpenStreetMap address fields (house number 5, Bulevardi Bajram Curri, postcode 1001); the Piramida site prints no address",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "A former museum to the dictator Enver Hoxha in central Tirana, reopened as a centre for technology, education and culture.",
+        "Completed in 1988; the designers were Klement Kolaneci, Pranvera Hoxha, Pirro Vaso and Vladimir Bregu (Architectural Record).",
+        "It was by turns a nightclub, a conference centre, a broadcast hub and, in the 1999 Kosovo War, a NATO command post (Archinect).",
+        "The Dutch office MVRDV opened up the interior, stacked coloured boxes in and around the concrete shell and laid public steps on the sloped beams; the work was inaugurated on 16 October 2023.",
+        "Inside about 11,800 square metres: the TUMO Tirana technology school for teenagers, a business area, and an art and culture area with the Gallery of Contemporary Art Tirana (GOCAT)."
+      ],
+      "funding_verdict": "Pyramid of Tirana: a US-founded Albanian foundation with state and city money",
+      "funding": [
+        "The Albanian-American Development Foundation (AADF) lists a committed budget of USD 8 million for \"TUMO and the Pyramid of Tirana\" and runs TUMO Tirana (stated by the foundation).",
+        "Archinect reported a cost of USD 22 million, financed by the state and local government with help from AADF (17 October 2023).",
+        "AADF and the Municipality of Tirana signed a memorandum in March 2018 under which the foundation paid for the architectural project and a business plan.",
+        "The Albanian American Enterprise Fund created AADF in 2009 \"with the support and encouragement of USAID and the United States Government\" (Tirana Times, 2011).",
+        "The Piramida site names three partners: AADF, Bashkia Tiran\u00eb and TUMO."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "One long critique of the architecture was read. It attacks the design, not the funders.",
+        "items": [
+          {
+            "outlet": "Architectural Record",
+            "title": "Skender Luarasi, \"The Destructive Rebirth of the Pyramid of Tirana\" (2024)",
+            "url": "https://www.architecturalrecord.com/articles/16749-the-destructive-rebirth-of-the-pyramid-of-tirana",
+            "points": [
+              "The conversion keeps the structure and erases its form: the boxes and added stairs overwhelm the empty central void.",
+              "The new stairs copy the old piers so closely that they risk \"artistic and historical forgery\".",
+              "Demolition with no replacement would have been \"a violent but more honest choice\"; Luarasi prefers a preservation that shows the old form.",
+              "The inauguration fell on 16 October, Enver Hoxha's birthday, and was timed to the Western Balkan Summit.",
+              "Names MVRDV and Winy Maas."
+            ]
+          }
+        ]
+      },
+      "wider_context": [],
+      "bottom_line": "The money is a mix of a foundation born from US aid and Albanian public funds, and the two published figures (USD 8 million and USD 22 million) do not add up to a full account of who paid what. In 2024 Skender Luarasi wrote in Architectural Record that the conversion erased the monument's form.",
+      "sources": [
+        {
+          "url": "https://www.aadf.org/project/tumo-tirana-and-the-pyramid-of-tirana/"
+        },
+        {
+          "url": "https://www.aadf.org/a-transformative-vision-for-the-pyramid-of-tirana-aadf-signs-memorandum-of-understanding-with-its-long-time-partner-the-municipality-of-tirana/"
+        },
+        {
+          "url": "https://archinect.com/news/article/150386766/mvrdv-completes-transformation-of-communist-era-tirana-pyramid-monument-in-albania"
+        },
+        {
+          "url": "https://piramida.edu.al/"
+        },
+        {
+          "url": "https://www.architecturalrecord.com/articles/16749-the-destructive-rebirth-of-the-pyramid-of-tirana"
+        },
+        {
+          "url": "https://www.tiranatimes.com/?p=112819"
+        }
+      ],
+      "website": "https://piramida.edu.al",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Kino Lumbardhi",
+    "location": "Prizren, Kosovo",
+    "tier": "A",
+    "size": "S",
+    "funding": "Government of Kosovo pays for the restoration, EUR 1 million announced in 2025. European Union pledged EUR 1.5 million in 2018, then cancelled the project in October 2024.",
+    "watch": "Closed on 31 May 2025 for restoration. Citizens stopped a demolition in 2007 and a privatisation in 2014.",
+    "sources": [
+      "https://kryeministri.rks-gov.net/en/?p=168948",
+      "https://archive.kosovotwopointzero.com/en/suspended-funds-suspended-progress/",
+      "https://webalkans.eu/en/saving-lumbardhi-cinema/",
+      "https://europeanheritageawards.eu/winners/lumbardhi-public-again-project",
+      "https://www.arabnews.pk/node/2627499",
+      "https://lumbardhi.org/about/lumbardhi-cinema/"
+    ],
+    "lat": 42.2098879,
+    "lon": 20.7399595,
+    "country": "Kosovo",
+    "city": "Prizren",
+    "website": "https://lumbardhi.org",
+    "id": "kino-lumbardhi-prizren",
+    "aliases": [
+      "Lumbardhi Cinema",
+      "Kino Lumbardhi",
+      "Fondacioni Lumbardhi",
+      "Lumbardhi Foundation"
+    ],
+    "visit_url": "https://lumbardhi.org/about/lumbardhi-cinema/",
+    "address": "Rruga Remzi Ademaj, 4, 20000 Prizren, Kosovo",
+    "year_founded": 1952,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Kino%20Lumbardhi%2C%20Prizren"
+        ],
+        "basis": "OpenStreetMap, name lookup (cinema on Remzi Ademaj, Prizren)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://lumbardhi.org/"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://lumbardhi.org/about/lumbardhi-cinema/"
+        ],
+        "basis": "established in 1952; the outdoor cinema opened in 1959 (cinema page)",
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "A public cinema and cultural centre at Rruga Remzi Ademaj 4 in the historic centre of Prizren.",
+        "Established in 1952 in socialist Yugoslavia as an indoor cinema; the open-air cinema opened in 1959.",
+        "It was a self-managed public institution until 1999, then sat on the privatisation agency's list of assets to liquidate.",
+        "Citizens stopped a demolition in 2007 with 8,000 signatures and a privatisation in 2014, when 57 organisations joined the protest (Office of the Prime Minister of Kosovo); the cinema then became a protected heritage site.",
+        "DokuFest, EC Ma Ndryshe and the Network of Cultural Organizations in Prizren set up the Lumbardhi Foundation in April 2015 to run it.",
+        "The hall closed on 31 May 2025 for restoration; the foundation keeps a programme of films, music and research."
+      ],
+      "funding_verdict": "Kino Lumbardhi: public and donor money: the Government of Kosovo for the restoration, after the European Union withdrew",
+      "funding": [
+        "The European Union pledged EUR 1.5 million in 2018 for the restoration and paid, through UNDP, for the open-air cinema's revival in 2019 and 2020 (WeBalkans).",
+        "The EU approved the restoration project in 2020 and the tender closed in 2022; it failed in autumn 2023, and in October 2024 the foundation received notice of the final cancellation. At least EUR 800,000 in grants was lost (Kosovo 2.0, July 2025).",
+        "The Ministry of Culture, Youth and Sports then took the project on. On 31 May 2025 the acting prime minister, Albin Kurti, announced an investment of EUR 1 million.",
+        "The European Heritage Awards page of 2022 lists the foundation's other supporters: the Ministry of Culture, the Municipality of Prizren, the Foundation for Arts Initiatives, Swiss Development Cooperation, Goethe International Relief, the Heinrich B\u00f6ll Foundation, Raiffeisen Bank and the Prince Claus Fund."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [
+        "The EU imposed measures on Kosovo on 26 June 2023 after the government rejected its requests (Kosovo 2.0). The GAP Institute counts about EUR 613 million suspended or paused, of which about EUR 15 million in culture (AFP, December 2025).",
+        "The foundation's director Ares Shporta told Kosovo 2.0: \"They have wasted our time, and we have lost trust in the EU.\" He told AFP the cinema was \"collateral damage\".",
+        "AFP reported on 26 December 2025 that the hall still waited for repairs under a leaky roof, with the national government deadlocked since the February elections.",
+        "The cinema won a European Heritage Award in 2022 for citizens' engagement."
+      ],
+      "bottom_line": "The funders are public bodies and named foundations with no objection on record. The weak point is dependence on money decided far from Prizren: the EU grant fell to a dispute about northern Kosovo, and the state's EUR 1 million rests on a government in deadlock.",
+      "sources": [
+        {
+          "url": "https://kryeministri.rks-gov.net/en/?p=168948"
+        },
+        {
+          "url": "https://archive.kosovotwopointzero.com/en/suspended-funds-suspended-progress/"
+        },
+        {
+          "url": "https://www.arabnews.pk/node/2627499"
+        },
+        {
+          "url": "https://webalkans.eu/en/saving-lumbardhi-cinema/"
+        },
+        {
+          "url": "https://europeanheritageawards.eu/winners/lumbardhi-public-again-project"
+        },
+        {
+          "url": "https://lumbardhi.org/about/lumbardhi-cinema/"
+        },
+        {
+          "url": "https://lumbardhi.org/about/lumbardhi-foundation/"
+        },
+        {
+          "url": "https://lumbardhi.org/"
+        }
+      ],
+      "website": "https://lumbardhi.org",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "gossip_data": {
+      "gossip": [
+        {
+          "id": "G1807",
+          "headline": "The cinema's director says the EU cancelled its restoration grant over a Kosovo dispute",
+          "said": "Kosovo 2.0 reported on 9 July 2025 that the Lumbardhi Foundation received notice in October 2024 of the final cancellation of its EU restoration project, a result of the measures the EU imposed on Kosovo on 26 June 2023, and that at least EUR 800,000 in grants was lost. The director Ares Shporta told the outlet: \"They have wasted our time, and we have lost trust in the EU.\" AFP reported on 26 December 2025 that the hall still waited for repairs promised by a national government in deadlock, and quoted Shporta that the cinema was \"collateral damage\".",
+          "who_says": "press",
+          "where": "Kosovo 2.0",
+          "when": "2025-07-09",
+          "urls": [
+            "https://archive.kosovotwopointzero.com/en/suspended-funds-suspended-progress/",
+            "https://www.arabnews.pk/node/2627499",
+            "https://kryeministri.rks-gov.net/en/?p=168948"
+          ],
+          "kind": "money",
+          "status": "talk",
+          "response": "No reply found.",
+          "outcome": "Albin Kurti, Kosovo's acting prime minister, announced EUR 1 million of government money for the restoration at the ceremony that closed the cinema on 31 May 2025.",
+          "retrieved_on": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Komitas Museum-Institute",
+    "location": "Yerevan, Armenia",
+    "tier": "B",
+    "size": "S",
+    "funding": "Pyunik Pan-Armenian Foundation for Human Resources Development and Luys Foundation gave the financial support for the museum, opened on 29 January 2015.",
+    "watch": "Hetq reported in July 2015 that Luys's largest benefactor was Electric Networks of Armenia, a utility in debt, with 1.5 billion AMD in 2014.",
+    "why_flagged": "Funder to note: Luys Foundation, created in 2008 by a decree of the then prime minister Tigran Sargsyan.",
+    "sources": [
+      "https://komitasmuseum.am/en/museum-institute/about",
+      "https://www.pan.am/en/181033",
+      "https://www.hetq.am/en/article/55793",
+      "https://www.construction.am/news/598-museum-institute-after-komitas-opened-in-yerevan/",
+      "https://komitasmuseum.am/en/museum-institute/visit",
+      "https://www.hetq.am/en/article/61648"
+    ],
+    "lat": 40.1624131,
+    "lon": 44.5024457,
+    "country": "Armenia",
+    "city": "Yerevan",
+    "website": "https://komitasmuseum.am",
+    "id": "komitas-museum-institute-yerevan",
+    "aliases": [
+      "\u053f\u0578\u0574\u056b\u057f\u0561\u057d\u056b \u0569\u0561\u0576\u0563\u0561\u0580\u0561\u0576-\u056b\u0576\u057d\u057f\u056b\u057f\u0578\u0582\u057f",
+      "Komitas Museum"
+    ],
+    "visit_url": "https://komitasmuseum.am/en/museum-institute/visit",
+    "address": "28 Arshakunyats Ave. Yerevan 0023 Republic of Armenia",
+    "year_founded": 2015,
+    "opening_hours": "Daily 10:00 to 16:30; closed Wed",
+    "admission_fee": "1,500 AMD; schoolchildren over 12, students and pensioners 750 AMD; under 12 free",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Komitas%20Museum%2C%20Yerevan"
+        ],
+        "basis": "OpenStreetMap, name lookup (28 Arshakunyats Avenue)",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://komitasmuseum.am/en/museum-institute/visit"
+        ],
+        "retrieved": "2026-12-25"
+      },
+      "year_founded": {
+        "urls": [
+          "https://komitasmuseum.am/en/museum-institute/about"
+        ],
+        "basis": "inaugurated on January 29, 2015 (museum about page)",
+        "retrieved": "2026-12-25"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://komitasmuseum.am/en/museum-institute/visit"
+        ],
+        "retrieved": "2026-12-25"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2026-12-25c",
+    "details": {
+      "overview": [
+        "A museum and research centre for the composer Komitas at 28 Arshakunyats Avenue, in Komitas Park, Yerevan.",
+        "The government approved it in July 2014 and it was inaugurated on 29 January 2015.",
+        "The architect Artur Meschian built it on the foundations of the former Palace of Culture, designed in 1949 by Koryun Hakobyan.",
+        "On site: a permanent exhibition, rooms for temporary shows, a concert hall, a research centre, a publisher and, since 2017, the Music Library.",
+        "The Charents Museum of Literature and Art, the National Gallery of Armenia and the National Library of Armenia handed over objects for the display.",
+        "Open daily 10:00 to 16:30 except Wednesdays; a ticket costs 1,500 AMD, 750 AMD for schoolchildren over 12, students and pensioners, free under 12."
+      ],
+      "funding_verdict": "Komitas Museum-Institute: built with private foundation money on a state site",
+      "funding": [
+        "\"Financial support was provided by the 'Pyunik' Pan-Armenian Foundation for Human Resources Development and the 'Luys' Foundation\" (stated by the space).",
+        "The Syrian Armenian benefactor Gabriel Jemberjian founded Pyunik, which sponsored the construction (PanARMENIAN.Net, 24 July 2014; Hetq spells the name Kapriel Jamparjian).",
+        "The Hayastan All-Armenian Fund handed the former Palace of Culture in the park to the government for the project (construction.am); Hetq reported that the government gave the fund the land at no cost.",
+        "The first proposal dates from 30 May 2013 and construction began on 19 September 2013 (construction.am).",
+        "The Armenian National Committee of ICOM carried out the museum project.",
+        "Name to know: Luys Foundation",
+        "Luys was created in 2008 by a decree of the then prime minister Tigran Sargsyan (Hetq, 22 July 2015).",
+        "Hetq reported that its largest benefactor was Electric Networks of Armenia, a subsidiary of Russia's INTER RAO UES and a utility in debt, which gave 1.3 billion AMD in 2013 and 1.5 billion AMD (USD 3.1 million) in 2014.",
+        "Hetq wrote to Luys for the sums of 2011 and 2012 and received none."
+      ],
+      "red_flags": [],
+      "not_related": [],
+      "press": {
+        "overall": "",
+        "items": []
+      },
+      "wider_context": [],
+      "bottom_line": "Two private foundations paid for the house and the museum says so. One of them, Luys, took its largest gifts from a power utility in debt, as Hetq reported in 2015.",
+      "sources": [
+        {
+          "url": "https://komitasmuseum.am/en/museum-institute/about"
+        },
+        {
+          "url": "https://komitasmuseum.am/en/museum-institute/visit"
+        },
+        {
+          "url": "https://www.pan.am/en/181033"
+        },
+        {
+          "url": "https://www.hetq.am/en/article/55793"
+        },
+        {
+          "url": "https://www.construction.am/news/598-museum-institute-after-komitas-opened-in-yerevan/"
+        },
+        {
+          "url": "https://www.hetq.am/en/article/61648"
+        }
+      ],
+      "website": "https://komitasmuseum.am",
+      "retrieved": "2026-12-25c"
+    },
+    "grade": 3,
+    "grade_basis": "A funder worth knowing about, outside the flagged categories."
   }
 ]
