@@ -25,7 +25,7 @@ is along -8 to 18.7, out 9 to 36, and the Lange Nieuwstraat is just west of alon
 
 
 def draw(h):
-    s = h.site(64)
+    s = h.site(64, 52.0874931, 5.123977)     # the former pin, so the drawing stays put when the pin moves
     part = h.part
     convent = [(-7.8, 9.2), (18.7, 9.0), (23.5, 8.9), (23.5, 3.0), (34.9, 2.9), (35.0, 4.5), (32.2, 4.5),
                (31.4, 50.7), (11.3, 51.0), (11.3, 42.5), (-15.2, 42.9), (-14.5, 24.4), (-17.8, 24.3), (-17.4, 15.2),

@@ -308677,8 +308677,8 @@
       "https://www.prakkendoliveira.nl/en/news/2026/appeal-hearing-in-case-against-melchemie-et-al-regarding-mustard-gas-attacks-in-iraq",
       "https://www.moregorssel.nl/en/plan-your-visit/tickets-and-prices"
     ],
-    "lat": 52.1979043,
-    "lon": 6.199827,
+    "lat": 52.19965,
+    "lon": 6.2009,
     "country": "Netherlands",
     "city": "Gorssel",
     "website": "https://www.museummore.nl",
@@ -308696,10 +308696,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&q=Museum%20MORE%2C%20Gorssel"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-more-gorssel.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-24"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-25"
       },
       "address": {
         "urls": [
@@ -309699,8 +309699,8 @@
       "https://catharijneconvent.nl/visitor-information/",
       "https://restitutiecommissie.nl/en/?p=2805"
     ],
-    "lat": 52.0874931,
-    "lon": 5.123977,
+    "lat": 52.08729,
+    "lon": 5.1243,
     "country": "Netherlands",
     "city": "Utrecht",
     "website": "https://www.catharijneconvent.nl",
@@ -309716,10 +309716,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Museum+Catharijneconvent+Utrecht"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-catharijneconvent-utrecht.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-24"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-25"
       },
       "address": {
         "urls": [
@@ -311884,8 +311884,8 @@
       "https://kvmgm.ktb.gov.tr/Eklenti/131132,15temmuzdemokrasimuzesicumhurbaskanligiengpdf.pdf",
       "https://open.metu.edu.tr/bitstream/handle/11511/103130/10542856.pdf"
     ],
-    "lat": 39.928939,
-    "lon": 32.8038182,
+    "lat": 39.92969,
+    "lon": 32.8034,
     "id": "15-july-democracy-museum",
     "funding": "A museum of the General Directorate for Cultural Assets and Museums of Turkey's Ministry of Culture and Tourism, which publishes its visitor guide and lists a ministry contact address.",
     "watch": "Built underground beside the Presidential Complex in Be\u015ftepe, with eight themed halls and a path to the 15 July Martyrs' Memorial.",
@@ -311903,7 +311903,16 @@
       }
     ],
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/15-july-democracy-museum.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-25"
+      }
+    }
   },
   {
     "name": "Memory July 15 Museum",
