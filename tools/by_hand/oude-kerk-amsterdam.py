@@ -1,17 +1,30 @@
 """Oude Kerk, Oudekerksplein 23, Amsterdam: the city's oldest building, begun around 1300 as a small church of
-St Nicholas and grown by 1555 into a hall church with a raised nave and choir, aisles, a ring of side chapels, a
+St Nicholas and grown by 1571 into a basilica with a raised nave and choir, aisles, a ring of side chapels, a
 five-sided ambulatory round the choir and the Lady Chapel (Mariakapel, 1550-55) north-east of it. The west tower has
-a stone base; its open timber spire of 1563-65 is ascribed to Joost Bilhamer. The transepts were never raised.
+a brick body; its open timber spire of 1563-65 is ascribed to Joost Bilhamer. The transepts were never raised.
 
-Sources: the footprint is the church as OpenStreetMap maps it (way 57857592, from the Dutch building register, BAG pand
-0363100012178469); the positions of the tower, nave, aisles, chapels, apse and ambulatory follow the building:part ways
-mapped inside it (whose heights, a flat 23 m everywhere, are not used). Every height except the spire is read from the
-3D BAG model of the same building (LOD 2.2, from the AHN aerial laser survey; ground at 1.1 m NAP): nave ridge about
-26.5 m over eaves about 15 m; aisle ridges 22 to 22.5 m; the chapels along both sides under rows of transverse gables
-to 20 to 22 m; the ambulatory at about 14 m; the tower's square body to about 33 m. The tower's total height is
-published (Dutch Wikipedia: 70 m; 67 m in other sources; 67 m is used); the two octagonal stages of the spire and
-where they change are estimated, since the laser survey catches only part of the open spire. No photograph was
-downloaded (Wikimedia refused requests at the time); the massing rests on the mapped plan and the laser survey.
+Plan: the footprint and every part's place are the church as OpenStreetMap maps it (way 57857592 and the building:part
+ways inside it), whose flat heights are not used.
+
+Heights: read from the Dutch aerial laser survey itself (AHN surface model, 0.5 m grid, PDOK; ground at 1.1 m NAP),
+shifted 1.2 m west and 0.9 m south to lie on the mapped plan. Nave ridge 26 m over eaves at 19 m, cross gables to 26.5 m;
+aisle ridges 22 m; chapels and transepts 22 to 22.5 m over eaves at 13 to 14 m; ambulatory gables about 17 m; baptistery
+16.5 m; low chapels, portals and sacristy 7 to 11 m; tower gallery 35 m, upper gallery about 44 m, crown about 65 m;
+ridge turret's crown 34.5 m. (The 3D BAG model of the same survey smooths over the nave's cross roofs and spire.)
+
+Roofs: the roof plan of 1565, which is the present one, among H. Janse's drawings of the roofs' growth (RCE 20370854,
+with a scale), and photographs: from the air (RCE 20370855), from the tower along the roofs (Commons, "Blick vom Turm
+aufs Dach 4", 2017), from the south (RCE 20318913), south-east (20319415), north (20012176), north-east (20011928), west
+(20011922) and south-west (20012180). The nave carries six narrow cross roofs, the crossing one wide one and the choir two;
+three chapels a side and the transepts run their roofs through to the aisle ridges.
+
+Tower: its stages are taken from the measured elevation and section by W. Springer and A. Decker (RCE 20012138), scaled
+so that its two galleries meet the laser survey. That puts the ball at about 68 m; published totals are 67 m and 70 m
+(Dutch Wikipedia). The cross and weathercock above the ball are left out.
+
+Estimated: the widths of the thinner stages of spire and turret, the eaves of the low chapels, the buttresses' height
+(13 m). Simplified: the open arcades and bulging roofs of the spire are plain octagons, and the small end hips of
+the Lady Chapel's roofs are gables. The houses built against the church are separate buildings and are left out.
 
 Coordinates: s runs along the church axis from the nave's west end eastwards (bearing 86), n square to it, positive
 to the south. The nave is 11.8 m wide (n -5.9 to 5.9) and 59.6 m long; the tower stands west of it, s -9.9 to 0.
@@ -46,36 +59,72 @@ def draw(h):
     def add(r, base, top, roof=0, shape='', across=0):
         p.append([[r], base, top, roof, shape, None, across])
 
-    # Nave and choir under one roof, and the polygonal apse that ends it.
-    add(box(0, 59.6, -5.9, 5.9), 0, 26.5, 11.5, 'gabled')
-    add(ring([(59.6, -5.9), (63.3, -5.0), (65.2, -2.0), (65.2, 2.0), (63.1, 4.9), (59.6, 5.9)]), 0, 25.5, 10.5, 'pyramidal')
-    # Aisles, each under its own roof.
-    add(box(0, 59.5, -17.7, -5.9), 0, 22, 8, 'gabled')
-    add(box(0, 59.6, 5.9, 17.7), 0, 22.5, 8.5, 'gabled')
-    # Ambulatory round the choir.
-    add(ring([(59.6, -12.5), (67.4, -10.5), (72.0, -3.4), (71.9, 3.8), (67.5, 10.2), (59.6, 12.5), (65.2, 2.0), (65.2, -2.0)]), 0, 14.5, 4.5, 'hipped')
-    # North chapels: transverse gables over the western bays, then the Lady Chapel block and the chapels east of it.
-    for i, top in enumerate((20.5, 20.5, 21, 23)):
-        add(box(7.675 * i, 7.675 * (i + 1), -24.2, -17.7), 0, top, top - 13, 'gabled', 1)
-    add(box(30.7, 41.8, -29.7, -17.7), 0, 22, 9, 'gabled')
-    add(box(41.8, 50.6, -24.9, -17.7), 0, 20, 7, 'gabled', 1)
-    add(box(50.6, 59.5, -24.9, -17.7), 0, 21, 8, 'gabled', 1)
-    add(ring([(59.5, -24.9), (62.1, -25.7), (67.2, -21.6), (66.0, -15.0), (59.5, -17.7)]), 0, 18, 5, 'pyramidal')
-    add(box(18, 29, -30.5, -24.2), 0, 7, 3, 'hipped')                  # low chapels against the north side
-    # South chapels: three transverse gables, then the tall chapel by the choir.
-    for i in range(3):
-        add(box(10.23 * i, 10.23 * (i + 1), 17.7, 24.3), 0, 21.5, 8.5, 'gabled', 1)
-    add(box(30.7, 42.2, 17.7, 31.5), 0, 22, 9, 'gabled')
-    add(box(15.9, 30.7, 24.4, 31.2), 0, 9, 3.5, 'hipped')              # low south annexes
-    # Low pieces in the corners beside the tower, and the stair turret at the south-west.
-    add(ring([(-9.8, -6.0), (0, -6.0), (0, -18.9)]), 0, 11)
-    add(ring([(-9.9, 3.8), (0, 4.2), (0, 13.0), (-2.6, 13.1)]), 0, 11)
-    add(octagon(-3.3, 15.4, 2.0), 0, 27, 5, 'pyramidal')
-    # West tower: square body, two open octagonal stages and the spire (67 m).
-    add(box(-9.9, 0, -6.0, 4.0), 0, 33)
-    add(octagon(-4.95, -1.0, 4.3), 33, 45)
-    add(octagon(-4.95, -1.0, 3.2), 45, 54)
-    add(octagon(-4.95, -1.0, 2.4), 54, 67, 13, 'pyramidal')
+    # Nave and choir under one roof, crossed by six narrow roofs, the crossing's wide one and the choir's two.
+    add(box(0, 59.6, -5.9, 5.9), 0, 26, 7, 'gabled')
+    for s0, s1, top in ((0.7, 5.8, 26.5), (5.8, 10.9, 26.5), (10.9, 16.0, 26.5), (16.0, 21.1, 26.5), (21.1, 26.2, 26.5),
+                        (26.2, 31.3, 26.5), (31.3, 41.5, 26), (41.5, 50.6, 26), (50.6, 59.6, 26)):
+        add(box(s0, s1, -5.9, 5.9), 0, top, top - 19, 'gabled')
+    # The apse: half a tent whose point is the end of the ridge (the other half lies inside the choir).
+    add(ring([(59.6, -5.9), (63.2, -5.0), (65.2, -2.0), (65.2, 2.0), (63.2, 5.0), (59.6, 5.9), (56.0, 5.0), (54.0, 2.0), (54.0, -2.0), (56.0, -5.0)]),
+        0, 26, 7, 'pyramidal')
+    # Aisles, each under its own roof, and the low flat roofs that join the transepts to the raised crossing.
+    add(box(0, 59.6, -17.7, -5.9), 0, 22, 8, 'gabled')
+    add(box(0, 59.6, 5.9, 17.7), 0, 22, 8, 'gabled')
+    add(box(33.0, 39.0, -8.6, -5.9), 14, 18)
+    add(box(33.0, 39.0, 5.9, 8.6), 14, 18)
+    # Ambulatory: five bays, each with a gable facing outwards.
+    out = [(59.6, -12.6), (67.4, -10.5), (71.9, -3.5), (71.9, 3.8), (67.5, 10.2), (59.7, 12.6)]
+    inn = [(59.6, -5.9), (63.2, -5.0), (65.2, -2.0), (65.2, 2.0), (63.1, 4.9), (59.6, 5.9)]
+    for i in range(5):
+        a, b = out[i], out[i + 1]
+        fall = (86 + math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))) % 360   # the slopes fall along the outer wall
+        add(ring([a, b, inn[i + 1], inn[i]]), 0, 17, 4.5, 'gabled')
+        p[-1][5] = round(fall)
+    # North side: three chapels, the transept, and the Lady Chapel's two roofs with the flat one between them.
+    for s in (0, 10.23, 20.47):
+        add(box(s, s + 10.23, -24.2, -11.8), 0, 22, 9, 'gabled')
+    add(box(30.7, 41.8, -29.7, -11.8), 0, 22, 9, 'gabled')
+    add(box(41.9, 51.0, -24.8, -11.8), 0, 22, 9, 'gabled')
+    add(box(51.0, 59.5, -24.8, -11.8), 0, 22, 8, 'gabled')
+    add(box(48.6, 53.6, -24.8, -11.8), 13, 19)
+    # Low against the north side: stair turret, porch and Holy Sepulchre chapel; the sacristy at the north-east.
+    add(octagon(20.9, -25.7, 1.6), 0, 7, 1.5, 'dome')
+    add(ring([(21.5, -29.4), (24.2, -31.0), (26.9, -29.4), (26.9, -24.2), (21.5, -24.2)]), 0, 9, 3.5, 'pyramidal')
+    add(box(26.9, 30.7, -29.3, -24.2), 0, 9, 2.5, 'gabled')
+    add(ring([(67.3, -21.6), (64.7, -16.7), (59.6, -18.4), (59.6, -24.0), (62.1, -25.6)]), 0, 9.5, 5, 'pyramidal')
+    # South side: three chapels and the transept, with the churchwardens' room and the south porch against them.
+    for s in (0, 10.23, 20.47):
+        add(box(s, s + 10.23, 11.8, 24.4), 0, 22.5, 8.5, 'gabled')
+    add(box(30.7, 42.2, 11.8, 31.4), 0, 22, 8, 'gabled')
+    add(box(15.9, 21.5, 24.4, 31.3), 0, 11, 5, 'pyramidal')
+    add(ring([(21.6, 29.6), (23.9, 30.5), (26.4, 29.8), (26.4, 24.4), (21.5, 24.4)]), 0, 9, 3, 'pyramidal')
+    add(box(26.4, 30.7, 24.4, 30.7), 0, 9, 2, 'pyramidal')
+    # The transepts' corner buttresses.
+    for b in ((30.6, 31.6, -31.1, -29.7), (40.9, 41.8, -31.2, -29.7), (30.7, 31.4, 31.4, 32.7), (41.5, 42.2, 31.4, 32.7), (42.2, 43.6, 30.2, 31.2)):
+        add(box(*b), 0, 13)
+    # Baptistery at the south-west corner: a small polygon under a pointed roof.
+    add(octagon(-3.3, 15.35, 1.95), 0, 16.5, 4, 'pyramidal')
+    add(box(-3.3, 0, 13.1, 17.6), 0, 16, 3.5, 'gabled', 1)
+    # Ridge turret on the crossing: two open stages, the crown, the ball.
+    add(octagon(36.4, 0, 1.5), 24, 29.3)
+    add(octagon(36.4, 0, 1.0), 29.3, 33)
+    add(octagon(36.4, 0, 0.9), 33, 35.3, 2.3, 'dome')
+    add(octagon(36.4, 0, 0.35), 35, 36.8, 1.8, 'pyramidal')
+    # West tower: brick body and gallery; then octagons: the clock stage, a gallery, the bell arcade under its cornice, the
+    # bulging roof, a gallery, the upper arcade and its roof, the open crown and the needle.
+    add(box(-9.9, 0, -6.0, 4.0), 0, 33.5)
+    add(box(-10.2, 0.3, -6.3, 4.3), 33.5, 35.3)
+    c = (-5.0, -1.1)
+    add(octagon(*c, 4.3), 35.3, 43.4)
+    add(octagon(*c, 4.6), 43.4, 44.2)
+    add(octagon(*c, 3.1), 44.2, 50.1)
+    add(octagon(*c, 3.4), 50.1, 51)
+    add(octagon(*c, 2.6), 51, 55.5)
+    add(octagon(*c, 2.2), 55.5, 56.9)
+    add(octagon(*c, 1.5), 56.9, 60)
+    add(octagon(*c, 1.2), 60, 62.4)
+    add(octagon(*c, 1.45), 62.4, 65.4, 3, 'dome')
+    add(octagon(*c, 0.5), 65, 68, 3, 'pyramidal')
 
     return {
         'o': [OUTLINE],
