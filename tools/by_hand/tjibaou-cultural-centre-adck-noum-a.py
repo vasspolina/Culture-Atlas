@@ -1,15 +1,25 @@
 """Tjibaou Cultural Centre (ADCK), Tina peninsula, Nouméa (Renzo Piano Building Workshop, 1991-1998).
 
-Ten "cases", curved shells of vertical iroko ribs, stand in a row along the south-east side of a low spine of galleries
-and offices, their tall backs to the trade wind off the sea. Published (Fondazione Renzo Piano): four small cases 8 m
-across and 20 m high (one RPF sheet says 18 m), three medium 11 m across and 22 m high, three large 13.5 m across and
-28 m high. Where each case stands, and the spine and the square hall north-west of it, are OpenStreetMap's mapping
-(ways 62112116, 62111927 and the ten case circles, read in December 2026); the three large circles are the ones mapped
-wider (Case 2, the Mwa Vee library, Case 9). Which of the other seven are medium is estimated, as are the spine at 5 m,
-the hall at 9 m, and the split of each case into an enclosed drum and open ribs above it. Points are metres east and
-north of the pin. In the frame, `along` runs down the spine from north-east (Case 1) to south-west (Case 10); `out`
-runs north-west, away from the sea, so the open ribs face out < 0.
+Ten "cases", horseshoes of tall curved iroko ribs, stand in a row along the south-east side of a low spine of galleries
+and offices, their backs to the trade wind off the sea. Checked in December 2026 against photographs from the sea, the
+lagoon side, the north and the air (Fondazione Renzo Piano's project file, ArchDaily) and Esri World Imagery, and
+against the architect's own drawings in that file: the permit drawings of 1996 (sections through cases 4 and 6, the
+long elevation), the floor plan and the sheet "Geometry roof cases".
+
+From the drawings: which case is small (1, 7, 8, 10), medium (3, 4, 5) or large (2, 6, 9); their heights, 20, 22 and
+28 m above their own floor (Fondazione; the sections give 22.0 and 28.0); the inner ring of posts, 4.34, 5.62 and
+6.88 m in radius; the ribs' curve, about 2.6 m outside that ring a third of the way up and back over it at the tip;
+the ribs growing shorter from the back round to the front, to a little under half; the room inside, whose flat roof
+falls at one slope from the back to the spine; and the roof of the spine and of the square hall, one level roof 3.15 m
+above the cases' floor. Where each case stands, and the outlines of the spine and the hall, are OpenStreetMap's (ways
+62112116, 62111927 and the ten case circles), and agree with the aerial view. OpenStreetMap's points are metres east
+and north of the pin.
+
+Simplified: every part stands on one level. In truth the floor of cases 1 and 2 is nearly 4 m lower than that of cases
+3 to 7, and the ground drops on the lagoon side, where the spine and hall show up to 3 m more wall. Estimated: how far
+the slats climb below the free ends of the ribs, and only every second rib's free end is drawn.
 """
+import math
 
 # The spine and the hall, as OpenStreetMap outlines them (metres east, north of the pin).
 SPINE = [(-97.5, -87.2), (-94.7, -92.9), (-102.0, -99.5), (-100.8, -102.5), (-104.8, -106.1), (-102.3, -110.0),
@@ -23,10 +33,22 @@ SPINE = [(-97.5, -87.2), (-94.7, -92.9), (-102.0, -99.5), (-100.8, -102.5), (-10
          (-67.5, -62.8), (-70.1, -60.2), (-74.0, -63.2), (-76.2, -60.2), (-83.3, -66.0), (-81.0, -68.6), (-96.1, -81.3),
          (-94.6, -83.9)]
 HALL = [(-6.3, 44.5), (-31.9, 18.5), (-7.4, -7.5), (18.2, 18.4), (10.1, 26.3)]
-# The cases from north-east to south-west: middle (east, north) and size, S small, M medium, L large.
-CASES = [(65.3, 40.0, 'S'), (54.9, 23.5, 'L'), (35.7, 6.1, 'M'), (20.3, -10.1, 'S'), (-5.0, -34.4, 'M'),
-         (-18.0, -49.8, 'L'), (-33.7, -60.9, 'S'), (-55.4, -79.9, 'S'), (-68.8, -93.6, 'L'), (-85.3, -103.8, 'M')]
-SIZE = {'S': (8.0, 20.0), 'M': (11.0, 22.0), 'L': (13.5, 28.0)}
+# The cases from north-east (1) to south-west (10): middle (east, north) and size, S small, M medium, L large.
+CASES = [(65.3, 40.0, 'S'), (54.9, 23.5, 'L'), (35.7, 6.1, 'M'), (20.3, -10.1, 'M'), (-5.0, -34.4, 'M'),
+         (-18.0, -49.8, 'L'), (-33.7, -60.9, 'S'), (-55.4, -79.9, 'S'), (-68.8, -93.6, 'L'), (-85.3, -103.8, 'S')]
+# Radius of the inner posts, height, number of ribs, angle between ribs, the end ribs' height as a share of the tallest,
+# the top of the room's roof at the back.
+SIZE = {'S': (4.34, 20.0, 19, 12.8, 0.48, 9.9), 'M': (5.62, 22.0, 25, 10.0, 0.46, 11.4), 'L': (6.88, 28.0, 31, 8.2, 0.44, 12.6)}
+ROOF = 3.15
+# The ribs' line in section: height as a share of the tallest rib, metres outside the inner posts.
+CURVE = [(0, 0.7), (0.12, 1.9), (0.32, 2.6), (0.55, 2.2), (0.78, 1.2), (1, 0)]
+
+
+def bulge(f):
+    for (f0, b0), (f1, b1) in zip(CURVE, CURVE[1:]):
+        if f <= f1:
+            return b0 + (b1 - b0) * (f - f0) / (f1 - f0)
+    return 0.0
 
 
 def draw(h):
@@ -37,25 +59,49 @@ def draw(h):
         r = [[round(s.lon + e / s.k, 6), round(s.lat + n / 111320, 6)] for e, n in pts]
         return r + [r[0]]
 
-    p = [part(ring(SPINE), 0, 5.0), part(ring(HALL), 0, 9.0)]
+    p = [part(ring(SPINE), 0, ROOF), part(ring(HALL), 0, ROOF)]
     o = [ring(SPINE), ring(HALL)]
-    for e, n, size in CASES:
-        a, o_ = s.of([s.lon + e / s.k, s.lat + n / 111320])
-        d, top = SIZE[size]
-        r = d / 2 + 0.8                      # to the outer face of the ribs
-        drum = round(top * 0.5, 1)
-        # The enclosed lower part: a drum of slatted walls under its own roof.
-        o.append(s.circle(a, o_, r, 24))
-        p.append(part(s.circle(a, o_, r, 24), 0, drum))
-        # The ribs above it: a horseshoe open to the spine, narrowing and curling in towards the top.
-        z, bands = drum, 4
-        for i in range(bands):
-            f = i / bands
-            ro = r * (1 - 0.35 * f)
-            span = 230 - 90 * f
-            z1 = round(drum + (top - drum) * (i + 1) / bands, 1)
-            p.append(part(s.arc(a, o_, ro - 1.0, ro, 270 - span / 2, 270 + span / 2, 16), z, z1))
-            z = z1
+    for i, (e, n, size) in enumerate(CASES):
+        r, top, ribs, step, end, room = SIZE[size]
+        back = 130 + 10 * i / 9          # the bearing a case turns its back to: the spine curves by about 10 degrees
+
+        def at(deg, rad):
+            """A point `rad` from the middle, `deg` round from the back."""
+            b = math.radians(back + deg)
+            return (e + rad * math.sin(b), n + rad * math.cos(b))
+
+        def shell(half, r0, r1):
+            k = max(4, round(half / 7))
+            t = [half * (2 * j / k - 1) for j in range(k + 1)]
+            return ring([at(d, r1) for d in t] + [at(d, r0) for d in reversed(t)])
+
+        last = (ribs - 1) / 2
+
+        def height(j):                     # of rib j, counted from the back
+            return top * (1 - (1 - end) * abs(j) / last)
+
+        # The room: a round wall, cut straight where it opens to the spine, under a roof that falls to the spine.
+        q = part(ring([at(d, r) for d in range(-139, 140, 278 // 20)] + [at(139, r)]), 0, room, room - ROOF, 'skillion')
+        q[5] = round(back + 180) % 360
+        p.append(q)
+        # The slatted skin on the ribs, in bands that reach less far round as they rise.
+        free = 0.1 * top                   # the ribs' bare ends
+        low = height(last) - free
+        cuts = [0, low / 2, low] + [low + (top - free - low) * j / 4 for j in range(1, 5)]
+        for j, (z0, z1) in enumerate(zip(cuts, cuts[1:])):
+            half = last * step if j < 2 else last * step * (top - free - (z0 + z1) / 2) / (top - free - low)
+            mid = r + bulge((z0 + z1) / 2 / top)
+            p.append(part(shell(half, mid - 0.35, mid + 0.35), round(z0, 1), round(z1, 1)))
+            if j == 1:
+                o.append(ring([at(d, mid + 0.35) for d in range(0, 360, 15)]))
+        # The bare ends of the ribs above it.
+        for j in range(-int(last // 2 * 2), int(last) + 1, 2):
+            z1 = height(j)
+            z0 = max(low, z1 - 1.8 * free)
+            mid, d = r + bulge((z0 + z1) / 2 / top), j * step
+            w = math.degrees(0.15 / mid)
+            p.append(part(ring([at(d - w, mid - 0.3), at(d - w, mid + 0.3), at(d + w, mid + 0.3), at(d + w, mid - 0.3)]),
+                          round(z0, 1), round(z1, 1)))
     # Its mark: the row of shells seen from the sea, large and small, over the spine.
     mark = ['....#......',
             '...##...#..',

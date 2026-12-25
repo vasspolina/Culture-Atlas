@@ -1,21 +1,69 @@
 """Zentrum Paul Klee, Monument im Fruchtland 3, Bern (Renzo Piano Building Workshop with arb Architekten; 2002-2005).
 
-Three steel-ribbed hills in a row along the A6 motorway, joined by a low glazed street along their west side. The
-roof of each hill is an arch across the row, a wave that runs down to the ground between the hills, and it falls
-eastwards from the glazed main facade until it meets the raised ground of the field.
+Three steel-ribbed hills in a row along the A6 motorway, joined by a low glazed street along their west side. The roof of
+each hill is an arch across the row, tallest over the glazed west front, and it runs down eastwards into the rising field.
+At the west front the ribs stand free of the roof cladding and swing down to the ground, so that the three arches read as
+one wave.
 
-Sources: the Fondazione Renzo Piano project sheet (height 16.32 m; north hill five floors, middle and south two;
-main facade elevation 4.70.30; cross-sections of the north and middle hills; roof plan 5.04.02), SWISSIMAGE aerial
-tiles from swisstopo, and OpenStreetMap way 248205594 (named Zentrum Paul Klee), whose outline follows the clad
-roofs in the aerial and is kept here as it is. Published: the north hill's 16.32 m. Estimated from the facade
-elevation, scaled by the rib spans measured on the aerial (about 70, 50 and 42 m): the middle hill 14.5 m, the south
-hill 12.3 m, the glazed street 4.7 m. Estimated from the cross-sections: the roof falls to about 0.55 of its height
-at the clad roof's east edge. The open ribs beyond the cladding are left out.
+Sources, all measured: the outline is OpenStreetMap way 248205594 (named Zentrum Paul Klee), which follows the clad roofs
+in swisstopo's SWISSIMAGE aerial to about a metre and is kept. The roof heights are swisstopo's laser surface model
+swissSURFACE3D (2023, 0.5 m), read every 6 m along and 6 to 12 m out. The laser puts the three crests 16.8, 14.3 and 12.1 m
+over the ground at the west front, rib tops included; the Fondazione Renzo Piano publishes 16.32 m for the north hill,
+which is used here. The street's roof is 4.6 m. The free ribs' places are read from the aerial. Commons photographs
+confirm the shape: from the north-west ("Paul-klee-zentrum-ansicht-totale", "Zentrum Paul Klee Gesamtansicht Bern"), from
+the motorway side ("Bern Zentrum Paul Klee DSC06135") and from the field to the east ("Paul Klee Zentrum 2018-08-11",
+where only the low backs of the hills show over the crop).
+
+The site is not level: the field behind stands about 5 m higher than the ground at the west front. The map's ground is
+flat, so each height here is over a plane that rises evenly from 575.3 m at out = -30 to 580.3 m at out = 30, which is
+the ground between the hills to within about 2 m. Estimated: the curve of the free ribs between the roof edge and their
+feet (the laser catches them only in places). Left out: the free ribs along the sides and the east end, and the sunken
+yard in front of the north hill.
 
 `along` runs up the row from the south hill to the north (bearing 352); `out` runs east, away from the motorway and
 the main facade (at out = -36 to -41) into the field.
 """
 import math
+
+# The roofs' height over the ground, in metres: a row for each `out` in OUT, a column every 6 m along from the first.
+OUT = [-35, -23, -11, 1, 13, 25, 31]
+NORTH = (28, [[4.8, 10.1, 13.8, 15.6, 15.8, 14.2, 11.0, 7.2, 3.9, 0.6],
+              [4.0, 8.2, 11.3, 13.0, 13.4, 12.4, 10.3, 7.1, 4.1, 1.1],
+              [2.6, 5.9, 8.5, 10.1, 10.6, 10.1, 8.6, 6.2, 3.7, 1.1],
+              [1.1, 4.0, 6.1, 7.5, 8.1, 7.9, 6.8, 5.1, 3.3, 1.5],
+              [0.4, 2.3, 4.1, 5.1, 5.6, 5.6, 5.0, 3.9, 2.5, 1.2],
+              [0.0, 0.9, 2.1, 3.1, 3.4, 3.4, 3.1, 2.5, 1.6, 0.7],
+              [0.0, 0.5, 1.5, 2.0, 2.7, 2.8, 2.6, 1.7, 1.1, 0.6]])
+MIDDLE = (-30, [[3.7, 7.8, 11.9, 13.8, 13.4, 10.8, 6.9, 2.5],
+                [3.5, 7.0, 10.3, 11.7, 11.3, 9.1, 5.5, 1.7],
+                [3.4, 6.0, 8.4, 9.5, 9.1, 7.3, 4.1, 0.9],
+                [2.9, 4.8, 6.6, 7.3, 7.0, 5.6, 3.1, 0.7],
+                [1.8, 3.4, 4.8, 5.4, 5.1, 4.0, 2.2, 0.4],
+                [1.3, 2.3, 3.2, 3.6, 3.4, 2.4, 1.0, 0.0],
+                [1.0, 1.8, 2.6, 2.9, 2.6, 1.9, 0.4, 0.0]])
+SOUTH = (-75, [[0.8, 5.7, 9.9, 11.1, 9.5, 5.6],
+               [2.8, 6.1, 8.8, 9.2, 7.3, 3.6],
+               [3.4, 5.5, 7.1, 7.0, 5.1, 1.9],
+               [3.2, 4.5, 5.5, 5.0, 3.2, 0.8],
+               [2.9, 3.4, 3.8, 3.3, 1.6, 0.1],
+               [2.1, 2.4, 2.5, 2.0, 1.0, 0.3],
+               [1.0, 1.5, 1.7, 1.3, 0.6, 0.0]])
+# The four free ribs at each foot of each arch, the front one first: (along, out) at the roof's edge and at the ground, and
+# the height at the roof's edge.
+RIBS = [
+    [((67.5, -39.5), (83.5, -42.2), 9.4), ((69.6, -37.7), (84.6, -39.8), 8.4),
+     ((72.1, -36.2), (84.7, -37.4), 6.7), ((75.3, -33.9), (84.7, -34.8), 5.1)],
+    [((34.1, -37.3), (18.1, -38.2), 11.4), ((33.5, -35.6), (17.1, -36.1), 11.0),
+     ((32.5, -33.0), (20.0, -33.0), 9.6), ((30.5, -30.7), (20.7, -30.5), 8.0)],
+    [((3.1, -35.0), (14.2, -38.0), 9.3), ((4.9, -32.9), (13.7, -35.7), 7.9),
+     ((6.2, -31.6), (13.5, -33.3), 6.6), ((7.5, -29.9), (13.2, -31.4), 5.2)],
+    [((-21.4, -37.0), (-36.2, -39.5), 11.0), ((-22.2, -34.7), (-36.5, -36.9), 10.2),
+     ((-23.5, -32.5), (-37.0, -33.9), 9.1), ((-25.9, -30.0), (-37.4, -30.9), 7.3)],
+    [((-48.9, -38.8), (-36.2, -39.5), 9.4), ((-47.9, -36.7), (-36.5, -36.9), 8.9),
+     ((-46.5, -34.7), (-37.0, -33.9), 7.1), ((-45.2, -32.6), (-37.4, -30.9), 5.8)],
+    [((-65.3, -41.2), (-73.8, -44.0), 9.5), ((-66.5, -39.3), (-74.3, -41.7), 8.8),
+     ((-68.1, -37.0), (-74.8, -39.2), 7.5), ((-69.4, -34.7), (-75.2, -36.7), 6.4)],
+]
 
 
 def draw(h):
@@ -45,7 +93,7 @@ def draw(h):
     south = cut((-45.3, -25.4), (-56.2, -40.0)) + cut((-47.9, -39.2), (-44.9, -30.4))
     p = []
     # The glazed street along the west side, where it runs between the hills.
-    street = 4.7
+    street = 4.6
     p.append(part(s.ring([(7.6, -26.9), (18.5, -27.6), (28.6, -28.3), (29.1, -21.6), (7.7, -20.4)]), 0, street))
     p.append(part(s.ring([(-44.9, -30.4), (-27.7, -28.8), (-27.9, -24.0), (-45.3, -25.4)]), 0, street))
 
@@ -57,39 +105,50 @@ def draw(h):
                 xs.append(a1 + (a2 - a1) * (o - o1) / (o2 - o1))
         return (min(xs), max(xs)) if len(xs) >= 2 else None
 
-    def hill(poly, c, w, top, levels, ow):
-        """One hill: the clad outline up to the street's height, then slices of the wave above it; ow: the main facade."""
-        p.append(part(s.ring(poly), 0, levels[0]))
-        oe = max(q[1] for q in poly)
-        def height(o):       # the crown, falling eastwards to 0.55 of itself
-            return top * (1 - 0.45 * (o - ow) / (oe - ow))
-        for z0, z1 in zip(levels, levels[1:]):
-            zm = (z0 + z1) / 2
+    def hill(poly, table, top):
+        """One hill: level slices of the measured roof, each cut to the clad outline."""
+        first, rows = table
+
+        def height(a, o):
+            j = max(0, min(len(OUT) - 2, sum(o >= x for x in OUT) - 1))
+            i = max(0, min(len(rows[0]) - 2, int((a - first) // 6)))
+            f, g = max(0, min(1, (o - OUT[j]) / (OUT[j + 1] - OUT[j]))), max(0, min(1, (a - first) / 6 - i))
+            return ((rows[j][i] * (1 - g) + rows[j][i + 1] * g) * (1 - f)
+                    + (rows[j + 1][i] * (1 - g) + rows[j + 1][i + 1] * g) * f)
+        west, east = min(q[1] for q in poly), max(q[1] for q in poly)
+        n = round(top / 1.2)
+        for k in range(n):
+            z0, z1 = top * k / n, top * (k + 1) / n
             left, right = [], []
-            n = 40
-            for k in range(n + 1):
-                o = ow + 0.3 + (oe - ow - 0.6) * k / n
-                hgt = height(o)
-                if hgt <= zm:
-                    break
-                hw = w / 2 * math.acos(2 * zm / hgt - 1) / math.pi
+            for m in range(37):
+                o = west + 0.2 + (east - west - 0.4) * m / 36
                 sp = span(poly, o)
                 if not sp:
                     continue
-                a0, a1 = max(c - hw, sp[0]), min(c + hw, sp[1])
-                if a1 - a0 < 1.0:
-                    continue
-                left.append((a0, o))
-                right.append((a1, o))
+                inside = [a for a in (sp[0] + (sp[1] - sp[0]) * t / 60 for t in range(61))
+                          if height(a, o) >= min(z0 + 0.6, top - 0.8)]
+                if inside and inside[-1] - inside[0] >= 1:
+                    left.append((inside[0], o))
+                    right.append((inside[-1], o))
             if len(left) >= 2:
-                p.append(part(s.ring(left + right[::-1]), z0, z1))
+                p.append(part(s.ring(left + right[::-1]), round(z0, 2), round(z1, 2)))
 
-    # The north hill: auditorium, Creaviva and conference rooms, the tallest at 16.32 m.
-    hill(north, 53.0, 70.0, 16.32, [4.0, 6.5, 9.0, 11.0, 12.8, 14.3, 15.5, 16.32], -37.4)
-    # The middle hill: the collection's galleries.
-    hill(middle, -9.0, 50.0, 14.5, [4.0, 6.5, 8.8, 10.8, 12.4, 13.6, 14.5], -35.4)
-    # The south hill: research and offices.
-    hill(south, -57.0, 42.0, 12.3, [4.0, 6.2, 8.2, 9.9, 11.2, 12.3], -40.1)
+    hill(north, NORTH, 16.32)       # auditorium, Creaviva, conference rooms
+    hill(middle, MIDDLE, 14.3)      # the collection's galleries
+    hill(south, SOUTH, 12.1)        # research and offices
+
+    # The free ribs: thin sloping pieces, the front rib in four, those behind it in two.
+    for foot in RIBS:
+        for n, ((a0, o0), (a1, o1), top) in enumerate(foot):
+            length = math.hypot(a1 - a0, o1 - o0)
+            ua, uo = (a1 - a0) / length, (o1 - o0) / length
+            falls = (352 + math.degrees(math.atan2(uo, ua))) % 360
+            cuts = [(0, 1), (0.25, 0.72), (0.5, 0.42), (0.75, 0.16), (1, 0)] if n == 0 else [(0, 1), (0.5, 0.42), (1, 0)]
+            for (t0, h0), (t1, h1) in zip(cuts, cuts[1:]):
+                b, t = max(0, top * h1 - 0.8), top * h0
+                e = [(a0 + ua * length * x - uo * w, o0 + uo * length * x + ua * w)
+                     for x, w in ((t0, -0.25), (t1, -0.25), (t1, 0.25), (t0, 0.25))]
+                p.append([[s.ring(e)], round(b, 2), round(t, 2), round(top * (h0 - h1), 2), 'skillion', round(falls, 1), 0])
 
     o = s.ring(ring)
     # Its mark: the three waves seen from the motorway, falling from north to south.

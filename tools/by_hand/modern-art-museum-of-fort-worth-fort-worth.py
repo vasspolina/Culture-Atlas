@@ -1,76 +1,85 @@
 """Modern Art Museum of Fort Worth, 3200 Darnell Street, Fort Worth (Tadao Ando, opened 14 December 2002).
 
-Five long flat-roofed pavilions, each a concrete box inside a glass skin under a thin concrete roof slab, laid side by
-side in an L: the three northern ones, about 63 m long, run east into a reflecting pond, their roofs reaching out over
-the water on Y-shaped columns; the two southern ones run about 124 m to the east, past a half-round pavilion and two
-white tent canopies on the pond's south shore. The entrance is on the south, from the car park.
+Five long flat-roofed pavilions side by side in an L, each a concrete box inside a glass or metal-panelled skin under a
+concrete roof slab that reaches well out past it. The three northern ones, about 63 m long, run east into a reflecting
+pond; the two southern ones run about 124 m. At the east end of each roof stands a Y-shaped concrete column. Lower links
+close the gaps between them, and an oval cafe stands in the pond against the long pavilions. West of the three
+short pavilions is a raised lawn behind concrete walls. The entrance is on the south, a recess in the glass under the main
+roof with two square columns.
 
-Sources: the Wikipedia article (Ando; opened 2002; 53,000 sq ft of galleries; pavilions set in a reflecting pond),
-Domus 2003 and the museum's pages (five Y-shaped columns 40 ft / 12 m high carry the roof slabs; 40 ft glass walls),
-OpenStreetMap way 141506526 (named, but a rough nine-corner block: not used for the outline), and Esri aerial imagery
-at 0.25 m, from which every plan position is taken: the five roof slabs (17.5 to 18.1 m wide, 1.9 m light slots
-between), the half-round pavilion, the canopies and the entrance canopy.
+Sources: the USGS laser survey of 2018 (TX_Pecos_Dallas_B3_2018), which gives the heights and plan positions below; Esri
+aerial imagery; photographs of the pond ends, the entrance, the east end and the west lawn (ArchDaily, and Mary Ann
+Sullivan's set at Bluffton University); and the museum's own page (five Y-shaped columns, forty feet).
 
-Published: the 12 m (40 ft) columns and glass walls. Estimated: the roof slab 0.8 m thick on top of them (top 13.0 m);
-the glass skin set 1 m in from the slab edges along the sides and 6 m back from the pond ends, where the Y columns
-stand; the half-round pavilion 6 m, the tents 4.5 m, the entrance canopy 4.5 m. The low walled lawn and plant yard
-west of the pavilions are left out.
+Measured, above the ground at the south front: roofs 12.6 m, 17.6 m wide with 1.8 m between; links 10.9 m; cafe roof 4.6 m;
+raised lawn 5.8 m, its walls 7 to 8 m; the walls at the east end 5.4 m; the cafe terrace wall 3.3 m. From the
+photographs, scaled by the spacing of the pavilions: the glass 12.2 m wide, so 2.7 m in from the slab's edges; the Y
+columns fork at 5.6 m and spread 7 m at the roof. Estimated: the slab's thickness (0.5 m), the glass 6 m back from the
+east ends and 3 m from the west ones, the depth of the entrance recess, and the cafe's hidden south edge. Left out: the
+white sunshades on the cafe terrace, which are moved about, the hedge on the raised lawn, and the service yard's sheds.
 
-`along` runs north, `out` runs east, both metres from the record's pin, which stands on the second pavilion from the
-north.
+`along` runs north, turned 0.85 degrees east as the roofs are, `out` runs east, both in metres from the record's pin,
+which stands on the second pavilion from the north.
 """
-
-PX = 0.2511                 # metres per aerial pixel
-PIN = (619.16, 596.28)      # the pin in aerial pixels
+import math
 
 
 def draw(h):
-    s = h.site(0)
+    s = h.site(0.85)
     part = h.part
     p = []
-
-    def m(x, y):
-        """Aerial pixel to (along = north, out = east) in metres."""
-        return (-(y - PIN[1]) * PX, (x - PIN[0]) * PX)
-
-    def box(x0, x1, y0, y1):
-        a0, o0 = m(x0, y1)
-        a1, o1 = m(x1, y0)
-        return s.box(a0, a1, o0, o1), (a0, a1, o0, o1)
-
-    # The five roof slabs, north to south, in aerial pixels (west, east, north, south).
-    slabs = [(476.5, 729.0, 488.5, 558.5), (476.0, 728.0, 566.0, 636.5), (475.0, 727.0, 645.0, 715.0),
-             (473.5, 966.0, 723.0, 795.0), (472.0, 966.0, 801.0, 872.5)]
-    glass, top = 12.2, 13.0
+    link, glass, top = 10.9, 12.1, 12.6
+    west, short, long_ = -35.4, 28.0, 88.4
+    # The five roof slabs, north to south: (south edge, north edge, east end).
+    slabs = [(8.4, 26.0, short), (-11.2, 6.6, short), (-30.8, -13.0, short), (-50.4, -32.6, long_), (-70.0, -52.4, long_)]
     bodies = []
-    for i, (x0, x1, y0, y1) in enumerate(slabs):
-        ring, (a0, a1, o0, o1) = box(x0, x1, y0, y1)
-        p.append(part(ring, glass, top))                                   # the roof slab
-        # The glass skin with its concrete box, in from the slab's edges; the pond ends stand back under the slab.
-        b = (a0 + 1.0, a1 - 1.0, o0 + 1.0, o1 - 6.0)
-        p.append(part(s.box(*b), 0, glass))
-        bodies.append(b)
-        # The Y column under the overhang at the east end: a stem and two arms opening to the slab.
-        am, oc = (a0 + a1) / 2, o1 - 2.5
-        p.append(part(s.box(am - 0.6, am + 0.6, oc - 0.6, oc + 0.6), 0, 6.5))
-        p.append(part(s.box(am - 2.4, am - 0.4, oc - 0.5, oc + 0.5), 6.5, glass))
-        p.append(part(s.box(am + 0.4, am + 2.4, oc - 0.5, oc + 0.5), 6.5, glass))
-        p.append(part(s.box(am - 1.0, am + 1.0, oc - 0.6, oc + 0.6), 6.5, 8.5))
+    for i, (a0, a1, east) in enumerate(slabs):
+        p.append(part(s.box(a0, a1, west, east), glass, top))
+        b0, b1, w, e = a0 + 2.7, a1 - 2.7, west + 3.0, east - 6.0
+        if i == 4:      # the entrance recess in the south front, with its two columns
+            body = s.ring([(b0, w), (b1, w), (b1, e), (b0, e), (b0, 33.0), (b0 + 6, 33.0), (b0 + 6, 18.5), (b0, 18.5)])
+            for o in (23.0, 28.5):
+                p.append(part(s.box(b0 + 0.6, b0 + 1.4, o - 0.4, o + 0.4), 0, glass))
+        else:
+            body = s.box(b0, b1, w, e)
+        p.append(part(body, 0, glass))
+        bodies.append(body)
+        # The Y column in front of the glass at the east end: a stem, and two arms that open to the slab.
+        am, oc = (a0 + a1) / 2, east - 4.0
+        p.append(part(s.box(am - 0.45, am + 0.45, oc - 0.45, oc + 0.45), 0, 5.6))
+        n = 5
+        for j in range(n):
+            z0, z1 = 5.6 + (glass - 5.6) * j / n, 5.6 + (glass - 5.6) * (j + 1) / n
+            c0, c1 = 3.1 * j / n, 3.1 * (j + 1) / n
+            for g in (-1, 1):
+                x = sorted((am + g * c0, am + g * (c1 + 0.45)))
+                p.append(part(s.box(x[0], x[1], oc - 0.4, oc + 0.4), z0, z1))
+    # The links in the gaps between the pavilions.
+    for i, e in enumerate((8.7, 8.7, 8.7, 71.7)):
+        p.append(part(s.box(slabs[i + 1][1] - 2.7, slabs[i][0] + 2.7, -22.6, e), 0, link))
+    # The oval cafe, in the pond against the fourth pavilion's glass; its long axis runs to the south-east.
+    clip = slabs[3][1] - 2.7
+    oval = []
+    for k in range(40):
+        t = 2 * math.pi * k / 40
+        x, y = 7.0 * math.cos(t), 10.6 * math.sin(t)
+        oval.append((max(clip, -27.9 - 0.922 * x + 0.387 * y), 54.4 - 0.387 * x - 0.922 * y))
+    cafe = s.ring(oval)
+    p.append(part(cafe, 0, 4.6))
+    # The cafe terrace's walls.
+    p.append(part(s.box(-16.1, -15.7, 53.6, 73.3), 0, 3.3))
+    p.append(part(s.box(-32.0, -16.1, 72.9, 73.3), 0, 3.3))
+    # The raised lawn on the west, its walls, and the plant yard north of it.
+    lawn = s.box(-24.9, 21.6, -53.6, west + 3.0)
+    p.append(part(lawn, 0, 5.8))
+    p.append(part(s.box(-25.3, 37.5, -54.0, -53.6), 0, 8.0))
+    p.append(part(s.box(-25.3, -24.9, -53.6, west), 0, 6.9))
+    p.append(part(s.box(21.6, 22.0, -53.6, west), 0, 7.0))
+    p.append(part(s.box(22.0, 36.0, -42.4, -42.0), 0, 7.3))
+    # The concrete walls round the east end.
+    p.append(part(s.box(-71.1, -70.6, 62.0, 100.5), 0, 5.4))
+    p.append(part(s.box(-33.4, -32.9, 75.5, 91.5), 0, 5.4))
 
-    # The half-round pavilion on the pond's south shore, its curve to the northwest, flat side east.
-    ca, co = m(874.0, 700.0)
-    half = s.arc(ca, co, 0.01, 10.5, 180, 360, 18)
-    p.append(part(half, 0, 6.0))
-    # The two white tent canopies beside it.
-    for x0 in (850.0, 878.0):
-        ring, _ = box(x0, x0 + 24.0, 664.0, 690.0)
-        p.append(part(ring, 0, 4.5, 1.5, 'pyramidal'))
-    # The entrance canopy on the south front.
-    ring, _ = box(692.0, 751.0, 872.5, 915.0)
-    p.append(part(ring, 3.8, 4.5))
-
-    # The ground covered: the five glass bodies and the half-round pavilion.
-    o = [s.box(*b) for b in bodies] + [half]
     # Its mark: a pavilion end over the pond, the roof slab on a Y column.
     mark = ['###########',
             '.##.....##.',
@@ -81,5 +90,5 @@ def draw(h):
             '.....#.....',
             '.....#.....',
             '#.#.#.#.#.#']
-    # Seen from across the pond to the northeast, as in the photographs: the three pavilion ends over the water.
-    return {'o': o, 'p': p, 'v': 235, 'g': mark}
+    # Seen from across the pond to the north-east, as in the photographs: the three pavilion ends over the water.
+    return {'o': bodies + [cafe, lawn], 'p': p, 'v': 235, 'g': mark}
