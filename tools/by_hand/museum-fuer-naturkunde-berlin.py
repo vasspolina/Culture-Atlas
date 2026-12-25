@@ -1,33 +1,39 @@
 """Museum fuer Naturkunde, Invalidenstrasse 43, Berlin (August Tiede, built 1875-80 and opened 2 December 1889; the
-zoological range along the north wings 1914-17; the east part of the front block, wrecked on 3 February 1945, rebuilt by
-Diener & Diener, 2006-10).
+zoological range along the north wings 1914-17; the east wing, the easternmost of the four that run north, wrecked on
+3 February 1945, rebuilt by Diener & Diener, 2006-10).
 
 The museum stands back from Invalidenstrasse between two buildings of the same campaign (the former Geological Survey
 and Mining Academy to the west, now a federal ministry, and the Agricultural College to the east), which are left out.
 Its sandstone front faces south-south-east: a three-storey range under a heavy cornice, with a three-bay central
 projection of paired Corinthian columns carried up into an attic with a balustrade. Behind the front range, the nearly
-square main block holds the covered Lichthof (the dinosaur hall) under a hipped glass roof, between two side wings.
-Behind it runs the plain brick cross range, about 140 m long, with a glass pyramid where each side wing meets it; four
-wings run north from the cross range around three courts, and the 1914-17 range joins the three eastern wings at
-their north ends.
+square main block holds the covered Lichthof (the dinosaur hall) under a hipped glass roof, which lies lower than the
+two side wings beside it. Behind it runs the plain brick cross range, about 140 m long, with a glass pyramid set
+cornerwise where each side wing meets it; four wings run north from the cross range around three courts, and the
+1914-17 range joins the three eastern wings at their north ends.
 
-OpenStreetMap maps the whole complex as one outline (multipolygon 3290885: architect, 1889, three storeys, height
-26.54 m), which matches the aerial view to within a metre or two; it is kept as the outline here, simplified to 0.6 m.
-The court between the two middle wings is a hole in that outline and holds a low separate building (way 316657106).
-The parts are laid out in metres on the outline, checked against Esri World Imagery (December 2026), where the glass
-roof of the Lichthof, the two glass pyramids on the cross range and the hipped cap of the central projection show.
+The outline is OpenStreetMap's (multipolygon 3290885), simplified to 0.6 m; Berlin's LoD2 ground plan and its true
+orthophotos of 2022 and 2024 agree with it to within a metre. The court between the two middle wings is a hole in it
+and holds a low separate building (way 316657106).
 
-Sources: Wikipedia (de), "Museum fuer Naturkunde (Berlin)", for the dates and the published plan figures: a cross
-range of about 140 m (here 141 m on the mapped outline), north wings of about 37 m (here 36 m) and courts 23 m wide
-(here 19 to 21 m); it gives the front as 85 m, but the mapped outline and the aerial both give 65 m, which is used.
-Photographs on Wikimedia Commons: "Berlin, Mitte, Invalidenstrasse 43, Museum fuer Naturkunde" (the front from the
-south-west) and "Naturkundemuseum Berlin, 27.3.23 ama fec (18)" (the central projection). The only published height is
-OpenStreetMap's 26.54 m, taken here as the top of the central projection; the rest are estimated from the front
-photograph (three tall storeys of about 7 m over a plinth): the front range 23 m, the central projection 24.5 m to its
-attic cornice and 26.5 m to the top of its low hipped cap, the side wings 22 m, the Lichthof 21 m to the eaves of its
-glass roof and 25 m to the ridge; the cross range 20 m with its glass pyramids to 24 m, the north wings 18 m, the
-1914-17 range 19 m, the low building in the middle court 5 m. The back parts are the roughest figures: no photograph
-of them was seen, only the aerial view.
+Heights are measured on Berlin's laser surface model (DOM1, 2025, gdi.berlin.de), above a ground of 35.3 m above sea
+level (the forecourt lies 0.3 m higher, the back courts 0.4 m lower): the front range 23.3 m at the eaves and 24.3 m at
+the ridge, the attic 28.7 m, the side wings 23.5 and 24.8 m, the Lichthof's glass roof 18.3 to 21.8 m, the cross range
+22.0 and 24.2 m, its pyramids 28.0 m, the two eastern north wings 21.7 and 24.1 m, the 1914-17 range 21.7 and 22.8 m
+with its heads and the plant on its roof, the low building in the court 3.2 m with a glass pyramid to 7.8 m.
+The west wing is being renovated (the museum's own building page: until the end of 2026), and the 2025 survey and the
+2026 orthophoto show temporary roofs, wider and 3 to 5 m higher than the building, over the west end of the cross range,
+the westernmost north wing and the one next to it. They are not drawn. The cross range's own roof beside the west end
+shows in Berlin's image-based surface model (bDOM), at the same height as the east half.
+Estimated: the west end of the cross range and those two north wings, given the heights of their eastern counterparts;
+the two-storey north end of the westernmost wing, 15.5 m (its temporary cover is at 16.5 to 18.5 m).
+OpenStreetMap's height for the whole, 26.54 m, matches no one part and is not used.
+
+Other sources: Wikipedia (de), "Museum fuer Naturkunde (Berlin)", for the dates and the published plan figures: a cross
+range of about 140 m (here 141 m), north wings of about 37 m (here 36 m); it gives the front as 85 m, but the outline
+and the orthophoto both give 65 m, which is used. Photographs on Wikimedia Commons: "Berlin, Mitte, Invalidenstrasse
+43, Museum fuer Naturkunde" (the front from the south-west), "Berlin, Naturkundemuseum (Aussenansicht)" and
+"Naturkundemuseum Berlin, 27.3.23 ama fec (18)" (the central projection), "Ostfluegel Museum fuer Naturkunde Berlin
+Photo copyright Christian Richters" (the rebuilt east wing between the cross range and the 1914-17 range).
 
 `along` runs east-north-east, with the front (bearing 64.4 degrees); `out` runs south-south-east, towards
 Invalidenstrasse, from the pin, which sits on the cross range just behind the Lichthof. The front face stands at
@@ -78,32 +84,41 @@ def draw(h):
     part = h.part
     box = s.box
     p = []
-    # The front range on Invalidenstrasse: three tall storeys under the cornice, flat behind its parapet.
-    p.append(part(box(-36.0, 29.6, 38.0, 57.0), 0, 23.0))
-    # The central projection with its paired columns, carried up into an attic; a low hipped cap behind the balustrade.
-    p.append(part(box(-12.0, 5.4, 38.0, 59.0), 0, 26.5, 2.0, 'hipped'))
+    # The front range on Invalidenstrasse: three tall storeys under the cornice, a low roof behind.
+    p.append(part(box(-36.0, 29.4, 38.0, 57.0), 0, 24.3, 1.0, 'gabled'))
+    # Its short returns at the back corners.
+    p.append(part(box(-35.7, -32.0, 34.0, 38.0), 0, 24.3))
+    p.append(part(box(25.8, 29.0, 33.7, 38.0), 0, 24.3))
+    # The central projection: paired columns under the entablature, and the attic above and behind it.
+    p.append(part(box(-12.0, 5.4, 38.0, 59.0), 0, 23.3))
+    p.append(part(box(-11.6, 5.0, 45.5, 58.0), 23.3, 28.7, 1.2, 'hipped'))
     # The side wings of the main block, either side of the Lichthof.
-    p.append(part(box(-32.0, -13.0, 6.5, 38.0), 0, 22.0))
-    p.append(part(box(8.0, 26.0, 6.5, 38.0), 0, 22.0))
-    # The Lichthof, the dinosaur hall, under its hipped glass roof.
-    p.append(part(box(-13.0, 8.0, 6.5, 38.0), 0, 25.0, 4.0, 'hipped'))
+    p.append(part(box(-32.4, -13.3, 6.5, 38.0), 0, 24.8, 1.3, 'gabled'))
+    p.append(part(box(7.3, 26.0, 6.5, 38.0), 0, 24.8, 1.3, 'gabled'))
+    # The Lichthof, the dinosaur hall: its hipped glass roof, lower than the wings.
+    p.append(part(box(-13.3, 7.3, 6.5, 38.0), 0, 21.8, 3.5, 'hipped'))
     # The brick cross range behind the main block, 141 m long.
-    p.append(part(box(-73.0, 67.4, -11.6, 6.6), 0, 20.0))
-    # The two glass pyramids where the side wings meet the cross range.
-    p.append(part(box(-31.0, -15.0, -10.0, 6.0), 20.0, 24.0, 4.0, 'pyramidal'))
-    p.append(part(box(9.0, 25.5, -10.0, 6.0), 20.0, 24.0, 4.0, 'pyramidal'))
-    # The four wings that run north from the cross range around three courts.
-    p.append(part(box(-72.6, -54.4, -48.0, -11.6), 0, 18.0))
-    p.append(part(box(-33.0, -15.0, -68.0, -11.6), 0, 18.0))
-    p.append(part(box(8.0, 27.0, -68.0, -11.6), 0, 18.0))
-    p.append(part(box(48.4, 67.4, -68.0, -11.6), 0, 18.0))
-    # The 1914-17 range across the north ends of the three eastern wings, with its three short heads.
-    p.append(part(box(-15.0, 48.4, -68.0, -56.0), 0, 19.0))
-    p.append(part(box(-33.0, -13.0, -79.4, -68.0), 0, 19.0))
-    p.append(part(box(8.0, 27.0, -84.0, -68.0), 0, 19.0))
-    p.append(part(box(48.4, 67.4, -78.0, -68.0), 0, 19.0))
-    # The low building in the court between the two middle wings.
-    p.append(part(box(-14.7, 8.0, -36.5, -11.6), 0, 5.0))
+    p.append(part(box(-73.0, 67.4, -11.6, 7.0), 0, 24.2, 2.2, 'gabled'))
+    # The two glass pyramids where the side wings meet it, set cornerwise, each on a square block.
+    for a, o in ((-23.2, -2.6), (16.7, -2.6)):
+        p.append(part(box(a - 9.3, a + 9.3, -11.6, 7.0), 0, 23.8))
+        p.append(part(s.ring([(a - 8.4, o), (a, o - 8.4), (a + 8.4, o), (a, o + 8.4)]), 23.8, 28.0, 4.2, 'pyramidal'))
+    # The four wings that run north from the cross range around three courts; the westernmost ends in a lower part.
+    p.append(part(box(-72.6, -54.4, -36.0, -11.6), 0, 24.1, 2.4, 'gabled'))
+    p.append(part(box(-72.6, -54.4, -48.0, -36.0), 0, 15.5))
+    p.append(part(box(-33.0, -14.0, -79.4, -11.6), 0, 24.1, 2.2, 'gabled'))
+    p.append(part(box(7.6, 26.8, -84.0, -11.6), 0, 24.1, 2.4, 'gabled'))
+    p.append(part(box(48.2, 67.4, -78.0, -11.6), 0, 24.1, 2.0, 'gabled'))
+    # The 1914-17 range between the north ends of the three eastern wings.
+    p.append(part(box(-14.0, 7.6, -68.0, -56.0), 0, 22.8, 1.1, 'gabled'))
+    p.append(part(box(26.8, 48.2, -68.0, -56.0), 0, 22.8, 1.1, 'gabled'))
+    # The plant on its roof, and the lift head at the north-east corner.
+    p.append(part(box(14.0, 20.5, -68.0, -61.5), 22.0, 25.8))
+    p.append(part(box(54.0, 61.5, -70.0, -62.0), 22.0, 25.8))
+    p.append(part(box(57.5, 64.0, -78.0, -74.0), 22.0, 28.0))
+    # The low building in the court between the two middle wings, with its small glass pyramid.
+    p.append(part(s.ring([(-14.0, -11.6), (-14.0, -22.7), (-9.4, -22.7), (-9.4, -36.5), (7.4, -36.5), (7.6, -11.6)]), 0, 3.2))
+    p.append(part(box(-6.5, -1.0, -17.5, -12.0), 3.2, 7.8, 3.0, 'pyramidal'))
     # Its mark: the front, the columned central projection rising into its attic, the arched windows, the portal.
     mark = ['...#####...',
             '..#######..',

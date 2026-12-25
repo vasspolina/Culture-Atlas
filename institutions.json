@@ -149999,10 +149999,19 @@
         ],
         "basis": "OpenStreetMap, name-short lookup: Centre Culturel Tjibaou, Rue des Accords de Matignon, Green Valley, A\u00e9rodrome, Secteur Est, Noum\u00e9a, Province Sud, Nouvelle-Cal\u00e9donie, 98800, France",
         "retrieved": "2026-11-03"
+      },
+      "address": {
+        "urls": [
+          "https://www.centretjibaou.nc/contact"
+        ],
+        "basis": "the centre's contact page",
+        "retrieved": "2026-12-25"
       }
     },
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Rue des Accords de Matignon, 98845 Noum\u00e9a, New Caledonia",
+    "website": "https://www.centretjibaou.nc/"
   },
   {
     "id": "mus-e-de-tahiti-et-des-les-te-fare-iamanaha-punaauia",
@@ -205890,8 +205899,8 @@
       "https://www.fundos.es/la-fundacion/transparencia/",
       "https://www.iconichouses.org/houses/casa-botines"
     ],
-    "lat": 42.598,
-    "lon": -5.571,
+    "lat": 42.5984,
+    "lon": -5.5707,
     "id": "museo-casa-botines-gaudi",
     "funding": "FUNDOS, formed in 2015 from savings bank Caja Espa\u00f1a-Duero, runs the museum and lists the building as its asset. It spent EUR 1.16M on museum and collections in 2024.",
     "watch": "Gaud\u00ed's 1891 building in Le\u00f3n, run as a museum by FUNDOS since 2017. Over 150,000 visitors are projected for 2026.",
@@ -205979,6 +205988,24 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "address": "Plaza de San Marcelo 5, 24002 Le\u00f3n, Spain",
+    "website": "https://www.casabotines.es/",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/way/45522253"
+        ],
+        "basis": "OpenStreetMap outline of Casa Botines, checked against the PNOA aerial photograph",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.casabotines.es/contacto/"
+        ],
+        "basis": "the museum's contact page",
+        "retrieved": "2026-12-25"
+      }
     }
   },
   {
@@ -208245,8 +208272,8 @@
       "https://en.wikipedia.org/wiki/Farnsworth_House",
       "https://projects.propublica.org/nonprofits/organizations/530210807"
     ],
-    "lat": 41.635,
-    "lon": -88.536,
+    "lat": 41.63502,
+    "lon": -88.53572,
     "id": "edith-farnsworth-house",
     "funding": "The National Trust for Historic Preservation owns and runs it. Contributions were $69.3M of its $104.9M revenue in fiscal 2025. Benjamin Moore supports its stewardship.",
     "watch": "Mies van der Rohe's 1951 house. Bought at auction in 2003 for $7.5M with Landmarks Illinois, which holds the easement. About 10,000 visitors in 2024.",
@@ -208339,6 +208366,23 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "address": "14520 River Road, Plano, IL 60545, USA",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/way/184780920"
+        ],
+        "basis": "OpenStreetMap outline of the house, checked against the USGS laser survey",
+        "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://savingplaces.org/places/farnsworth-house"
+        ],
+        "basis": "the National Trust for Historic Preservation, which owns the house",
+        "retrieved": "2026-12-25"
+      }
     }
   },
   {
