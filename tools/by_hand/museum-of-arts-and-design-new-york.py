@@ -1,24 +1,45 @@
-"""Museum of Arts and Design, 2 Columbus Circle, New York: Edward Durell Stone's marble-clad gallery building
-(1959-1964, nine storeys over a columned loggia), re-clad and reworked by Brad Cloepfil of Allied Works (2005-2008):
-terracotta panels cut by glazed slots, glass top floors, the ground loggia closed behind a glass wall.
+"""Museum of Arts and Design, 2 Columbus Circle, New York: Edward Durell Stone's gallery building (1959-1964) as
+rebuilt by Brad Cloepfil of Allied Works (2005-2008): a plain block of terracotta over a ground floor of glass, with a
+metal screen round the plant on the roof.
 
-From the Wikipedia article "2 Columbus Circle" (lot frontages: Columbus Circle 74 ft on the north, Broadway 76 ft on the
-east, 58th Street 97 ft on the south, Eighth Avenue 41 ft on the west; the concave curve on the circle kept; the
-original loggia of concrete columns kept and enclosed behind a glass wall; ten storeys above ground today), Docomomo US
-(nine storeys plus mechanical penthouse, 158 ft = 48.2 m), and OpenStreetMap, whose outline (the whole block, a curved
-north side and a short west side) matches those frontages to within a metre and is kept as it is, together with its
-two heights (45 m to the main roof, a slightly smaller top to 49 m). Published: the lot, the storeys, the 48.2 m
-overall. Estimated: the main roof at 45 m (OpenStreetMap), the penthouse inset 2 m, the loggia storey 4.5 m high with
-the glass 1.5 m behind the column line, the columns 0.9 m square about 4 m apart, the glazed top floor 3.5 m. No
-photograph could be fetched in this session (Wikimedia's search was down); the massing is the plain slab the sources
-describe, curved toward the circle.
-`along` runs east (bearing 95) along the curved front on Columbus Circle; `out` runs south, toward 58th Street.
+Measured: OpenStreetMap's outline of the block (its frontages match the published 74, 76, 97 and 41 ft to within a
+metre) and the city's building footprints (BIN 1024910: roof 157.07 ft = 47.9 m above the ground; Docomomo US gives
+158 ft). The 47.9 m is taken as the top of the roof screen.
+From photographs (Wikimedia Commons: from the north-west, 2ColumbusCircle.JPG and Museum of Arts and Design crop.jpg;
+from the north-east, Museum of Arts and Design (MAD) - NYC (51395616531).jpg) and Esri's straight-down aerial:
+- the front on the circle is one smooth concave curve between sharp corners; Stone's rounded corners are gone;
+- the ground-floor glass is flush with the terracotta above it, so his columns stand inside and are not drawn;
+- the terracotta rises unbroken to one parapet. The glass of the upper floors (an H on the front, upright strips on the
+  other sides, the restaurant's band across the H) is flush with it, so it makes no volume and is only in the mark;
+- the screen follows all four sides about 1.9 m in from the edge, and is open to the sky, with plant standing inside.
+The heights between ground and top were worked out by fitting the camera of those three photographs to the outline:
+the terracotta starts at 4.3 m and ends at 44.2 m, each to about a metre.
+Not drawn: the slots cut across the terracotta. They are deep, but only about 0.3 to 0.6 m high (published: 2 ft).
+Estimated: the curve's depth (1.2 m, from the outline's points), the screen's thickness, and the height of the two
+blocks inside it: their plan is from the aerial, but no photograph shows them from the side, only that they stay
+below the screen. The south side was seen only from above.
+`along` runs east (bearing 95) along the front on Columbus Circle; `out` runs south, toward 58th Street.
 """
 import math
 
-# OpenStreetMap's outline of the block, [lon, lat], counter-clockwise from the north-west corner on the circle.
-RING = [[-73.982106, 40.767502], [-73.982019, 40.767484], [-73.981888, 40.767477], [-73.981829, 40.767479],
-        [-73.981861, 40.767263], [-73.982181, 40.767401]]
+# OpenStreetMap's four corners of the block, [lon, lat]: north-west and north-east on the circle, south-east, south-west.
+NW, NE = [-73.982106, 40.767502], [-73.981829, 40.767479]
+SE, SW = [-73.981861, 40.767263], [-73.982181, 40.767401]
+CURVE = 1.2                                             # how far the front bows in, metres
+GLASS, PARAPET, SCREEN = 4.3, 44.2, 47.9                # top of the ground-floor glass, the terracotta, the roof screen
+
+
+def front(a, b, depth, n=8):
+    """The concave front from a to b (along, out): a circle's arc, bowed in (toward `out`) by depth in the middle."""
+    L = math.hypot(b[0] - a[0], b[1] - a[1])
+    ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    r = (L * L / 4 + depth * depth) / (2 * depth)
+    pts = []
+    for i in range(n + 1):
+        t = L * i / n
+        d = math.sqrt(r * r - (t - L / 2) ** 2) - (r - depth)
+        pts.append((a[0] + ux * t - uy * d, a[1] + uy * t + ux * d))
+    return pts
 
 
 def inset(pts, d):
@@ -45,47 +66,30 @@ def inset(pts, d):
 
 def draw(h):
     s = h.site(95)
-    part = h.part
-    m = [s.of(c) for c in RING]
-    full = s.ring(m)
-    p = []
-    # The loggia storey: the glass wall behind the column line, and the columns round the block.
-    p.append(part(s.ring(inset(m, 1.5)), 0, 4.5))
-    n = len(m)
-    for i in range(n):
-        (a0, o0), (a1, o1) = m[i], m[(i + 1) % n]
-        L = math.hypot(a1 - a0, o1 - o0)
-        k = max(1, round(L / 4.0))
-        ua, uo = (a1 - a0) / L, (o1 - o0) / L
-        for j in range(k if L > 6 else 0):
-            c = (j + 0.5) / k * L
-            ca, co = a0 + ua * c, o0 + uo * c
-            # 0.9 m square, set 0.45 m inside the edge
-            ia, io = -uo, ua
-            mid = (sum(x for x, _ in m) / n, sum(y for _, y in m) / n)
-            if (mid[0] - ca) * ia + (mid[1] - co) * io < 0:
-                ia, io = -ia, -io
-            ca, co = ca + ia * 0.45, co + io * 0.45
-            p.append(part(s.ring([(ca + ua * 0.45 + ia * 0.45, co + uo * 0.45 + io * 0.45),
-                                  (ca - ua * 0.45 + ia * 0.45, co - uo * 0.45 + io * 0.45),
-                                  (ca - ua * 0.45 - ia * 0.45, co - uo * 0.45 - io * 0.45),
-                                  (ca + ua * 0.45 - ia * 0.45, co + uo * 0.45 - io * 0.45)]), 0, 4.5))
-    # The terracotta slab over the loggia, the full block, and the glazed top floor on it.
-    p.append(part(full, 4.5, 41.5))
-    p.append(part(full, 41.5, 45.0))
-    # The mechanical penthouse, set in from the walls.
-    p.append(part(s.ring(inset(m, 2.0)), 45.0, 48.2))
-    # Its mark: the slab curved toward the circle, the glass top band, the slots, the columned loggia.
-    mark = ['...#####...',
+    nw, ne, se, sw = (s.of(c) for c in (NW, NE, SE, SW))
+    block = front(nw, ne, CURVE) + [se, sw]
+    full = s.ring(block)
+    p = [h.part(full, 0, GLASS),                        # the ground floor, glass
+         h.part(full, GLASS, PARAPET)]                  # the terracotta block
+    # The metal screen round the plant: a wall open to the sky.
+    screen = h.part(s.ring(inset(block, 1.9)), PARAPET, SCREEN)
+    screen[0].append(s.ring(inset(block, 2.3)))
+    p.append(screen)
+    # The two larger blocks inside it: the bulkhead over the core, and the long unit by the Broadway side.
+    for plan in ([(5.2, 9.4), (15.2, 9.4), (15.4, 18.7), (7.3, 15.3), (5.2, 14.1)],
+                 [(17.1, 9.2), (19.8, 9.2), (19.8, 19.1), (16.9, 19.1)]):       # metres from the north-west corner
+        p.append(h.part(s.ring([(nw[0] + a, nw[1] + o) for a, o in plan]), PARAPET, 46.7))
+    # Its mark: the front from the circle, with the glass H and the slots below it.
+    mark = ['.#########.',
             '###########',
-            '#.........#',
+            '#..###..###',
+            '#.......###',
+            '#..###..###',
+            '#..###..###',
+            '######..###',
+            '##......###',
             '###########',
-            '#.#######.#',
-            '#.#######.#',
-            '#....#....#',
-            '#.#######.#',
-            '#.#######.#',
-            '###########',
+            '##......###',
             '#.#.#.#.#.#']
     # Seen from Columbus Circle: the camera looks south at the curved front.
     return {'o': [full], 'p': p, 'v': 180, 'g': mark}
