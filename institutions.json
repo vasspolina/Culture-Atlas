@@ -543,10 +543,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/80185986"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fondation-vincent-van-gogh-arles.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Rue du Docteur Fanton, Le M\u00e9jan, Arles, Bouches-du-Rh\u00f4ne, Provence-Alpes-C\u00f4te d'Azur, France m\u00e9tropolitaine, 13200, France",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "grade": 1,
@@ -771,6 +771,13 @@
         ],
         "basis": "Wikidata, street address (P6375); the record's own text gives the same street and number",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/luma-arles.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "flags": [
@@ -1356,10 +1363,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/91649818"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/the-bowes-museum.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Newgate, Barnard Castle, County Durham, North East, England, DL12 8NW, United Kingdom",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "grade": 1,
@@ -4120,10 +4127,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/6469244765"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/cranbrook-art-museum.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Altar of Atonement, 39221, Woodward Avenue, Bloomfield Hills, Oakland County, Michigan, 48304, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "address": "39221 Woodward Avenue, Bloomfield Hills, MI 48303",
@@ -5882,6 +5889,13 @@
         ],
         "basis": "address",
         "retrieved": "2026-10-14"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/kettle-s-yard.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "grade": 1,
@@ -9554,10 +9568,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/22745656"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/towner-eastbourne.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Devonshire Park, College Road, Little Chelsea, Meads, Eastbourne, East Sussex, England, BN21 4JB, United Kingdom",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "year_founded": 1923,
@@ -12042,6 +12056,15 @@
           "retrieved_on": "2026-11-02"
         }
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/kiasma-museum-of-contemporary-art.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -14133,6 +14156,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/camden-art-centre.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "grade": 3,
@@ -18846,10 +18876,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/24985082"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museo-jumex.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Boulevard Miguel de Cervantes Saavedra, Granada, Nuevo Polanco, Ciudad de M\u00e9xico, Miguel Hidalgo, Ciudad de M\u00e9xico, 11520, M\u00e9xico",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "year_founded": {
         "urls": [
@@ -20217,6 +20247,13 @@
           "https://musees.qc.ca/en/museums/guide/fondation-phi-pour-l-art-contemporain.html"
         ],
         "retrieved": "2026-10-13"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/phi-foundation.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "address": "451 & 465, Saint-Jean Street, Montreal (Quebec) H2Y 2R5",
@@ -20585,6 +20622,15 @@
       ],
       "website": "https://benesse-artsite.jp",
       "retrieved": "2026-10-24"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/benesse-art-site-naoshima.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -20990,10 +21036,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/5041583835"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/storm-king-art-center.py"
         ],
-        "basis": "OpenStreetMap, address lookup: 1, Museum Road, Orrs Mill, Town of New Windsor, Orange County, New York, 12553, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "year_founded": {
         "urls": [
@@ -22162,6 +22208,13 @@
           "https://thekitchen.org/visit/"
         ],
         "retrieved": "2026-10-13"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/the-kitchen.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "year_founded": 1971,
@@ -23874,6 +23927,13 @@
         ],
         "basis": "the foundation's practical information page; it opened there on 25 October 2025",
         "retrieved": "2026-12-24"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fondation-cartier.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "flags": [
@@ -25047,10 +25107,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1197372017"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/glenstone.py"
         ],
-        "basis": "OpenStreetMap, address lookup: 12100, Glen Mill Road, Hollinridge, Potomac, Montgomery County, Maryland, 20854, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "year_founded": 2006,
@@ -27770,6 +27830,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/bundanon.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -28125,6 +28194,15 @@
       ],
       "website": "https://www.magasin3.com",
       "retrieved": "2026-10-25"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/magasin-iii.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -29942,10 +30020,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/10561952509"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/venice-biennale.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Home Venice Apartments - Biennale, 1044, Calle de le Ancore, Castello, Venezia-Murano-Burano, Lido, Venezia, Veneto, 30122, Italia",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -31102,10 +31180,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/20411606"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mumok.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Leopold Museum, 1, Museumsplatz, Sankt Ulrich, Spittelberg, Katastralgemeinde Neubau, Neubau, Wien, 1070, \u00d6sterreich",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "opening_hours": {
         "urls": [
@@ -31575,10 +31653,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/176700554"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/yorkshire-sculpture-park.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Yorkshire Sculpture Park, Jebb Lane, West Bretton, Wakefield, South Yorkshire, England, WF4 4LG, United Kingdom",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "year_founded": {
         "urls": [
@@ -37320,10 +37398,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/229348193"
+          "https://www.openstreetmap.org/?mlat=-20.12402&mlon=-44.21847#map=18/-20.12402/-44.21847"
         ],
-        "basis": "OpenStreetMap, address lookup: Rua B, Soares, Brumadinho, Minas Gerais, Regi\u00e3o Sudeste, 35460-000, Brasil",
-        "retrieved": "2026-11-03"
+        "basis": "the park reception and entrance, read from OpenStreetMap and aerial views; the earlier address lookup point was in Brumadinho town, about 5 km off",
+        "retrieved": "2026-12-24"
       }
     },
     "grade": 4,
@@ -39022,10 +39100,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/5207328913"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/de-appel.py"
         ],
-        "basis": "OpenStreetMap, address lookup: STEIM, 12, Schipluidenlaan, Overtoomse Veld, Nieuw-West, Amsterdam, Noord-Holland, Nederland, 1062 MZ, Nederland",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -40898,10 +40976,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/109149538"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/badischer-kunstverein-karlsruhe.py"
         ],
-        "basis": "OpenStreetMap, address lookup: 63, Waldstra\u00dfe, Innenstadt-West \u00d6stlicher Teil, Innenstadt-West, Karlsruhe, Baden-W\u00fcrttemberg, 76133, Deutschland",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -42657,6 +42735,15 @@
       ],
       "website": "https://www.lugaradudas.org",
       "retrieved": "2026-10-25"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/lugar-a-dudas-cali.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -43425,6 +43512,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/a4-arts-foundation-cape-town.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -44059,6 +44155,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/pivo-sao-paulo.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "grade": 2,
@@ -44322,6 +44425,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/bag-factory-johannesburg.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -45297,10 +45409,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1118760208"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/moderna-galerija-ljubljana.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Cankarjeva cesta, Vrta\u010da, Grajski gri\u010d, \u010cetrtna skupnost Center, Ljubljana, Upravna Enota Ljubljana, 1000, Slovenija",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "scale": {
@@ -46858,9 +46970,9 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/ui/search.html?q=Reinickendorfer+Stra%C3%9Fe+17%2C+Berlin"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/savvy-contemporary-berlin.py"
         ],
-        "basis": "OpenStreetMap, address lookup: 17, Reinickendorfer Stra\u00dfe, Gesundbrunnen, Berlin, 13347",
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
         "retrieved": "2026-12-24"
       },
       "address": {
@@ -48016,10 +48128,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/495903002"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/la-friche-la-belle-de-mai.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Studio, 41, Rue Jobin, La Belle de Mai, Marseille 3e Arrondissement, Marseille, Bouches-du-Rh\u00f4ne, Provence-Alpes-C\u00f4te d'Azur, France m\u00e9tropolitaine, 13003, France",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -49343,10 +49455,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/11052683705"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/kim-contemporary-art-centre-riga.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Liel\u0101 z\u0101le, 2, Sporta iela, Centrs, Skanste, Centra apkaime, R\u012bga, LV-1013, Latvija",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -50115,6 +50227,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/depo-istanbul.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "grade": 2,
@@ -55332,10 +55451,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/377642056"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fondazione-antonio-ratti-como.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Via per Cernobbio, Bignanico, Vico, Tavernola, Como, Lombardia, 22100, Italia",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -55433,10 +55552,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/427524182"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/centrale-fies-dro.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Centrale Fies, SS45bis, Lago, Dro, Comunit\u00e0 Alto Garda e Ledro, Provincia di Trento, Trentino-Alto Adige/S\u00fcdtirol, 38074, Italia",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -56292,6 +56411,15 @@
           "retrieved_on": "2026-11-14"
         }
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/muzeum-sztuki-lodz.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -57980,6 +58108,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/teoretica-san-jose.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -58513,6 +58650,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/1-shanthiroad-bengaluru.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -59444,10 +59590,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1137577719"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/nafasi-art-space-dar-es-salaam.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Nafasi Art Space, Eyasi Street, Police Quarters, Mikocheni, Kinondoni Municipal, Dar es Salaam, Coastal Zone, 14112, Tanzania",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -59518,6 +59664,15 @@
       ],
       "website": "https://le18marrakech.com",
       "retrieved": "2026-10-25"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/le-18-marrakech.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -59614,7 +59769,16 @@
         "https://www.fondation-h.com/en/about"
       ]
     },
-    "watch": "In July 2026 it confirmed it would close its Paris space in the Marais that September and concentrate on its Antananarivo headquarters."
+    "watch": "In July 2026 it confirmed it would close its Paris space in the Marais that September and concentrate on its Antananarivo headquarters.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fondation-h-antananarivo.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "id": "uks-unge-kunstneres-samfund-oslo",
@@ -60393,10 +60557,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q356308"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/nylo-living-art-museum-reykjavik.py"
         ],
-        "basis": "Wikidata Q356308 coordinate location (P625): The Living Art Museum",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -60945,6 +61109,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/la-station-nice.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -62287,6 +62458,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/pastificio-cerere-rome.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -63257,6 +63435,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/khalil-sakakini-cultural-center-ramallah.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -63462,10 +63647,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/26703184"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/32-east-ugandan-arts-trust-kampala.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Ggaba Road, Ggaba, Makindye, Kampala Capital City, Kampala, Central Region, Uganda",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -64994,6 +65179,15 @@
       "sources": [
         "https://martadero.org/quienes-somos/"
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/proyecto-martadero-cochabamba.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -66985,6 +67179,15 @@
       ],
       "level": 3,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/potter-museum-of-art-melbourne.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -69527,6 +69730,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/winnipeg-art-gallery-qaumajuq-winnipeg.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -69751,10 +69963,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/7123888385"
+          "https://www.openstreetmap.org/?mlat=31.21431&mlon=121.62205#map=18/31.21431/121.62205"
         ],
-        "basis": "OpenStreetMap, name lookup: How Art Museum, \u5f20\u4e1c\u8def, \u5510\u9547, \u6d66\u4e1c\u65b0\u533a, \u4e0a\u6d77\u5e02, 201210, \u4e2d\u56fd",
-        "retrieved": "2026-11-03"
+        "basis": "the hotel building whose first three floors the museum holds, read from OpenStreetMap and aerial views; the earlier name lookup point was about 600 m off",
+        "retrieved": "2026-12-24"
       }
     },
     "year_founded": 2017,
@@ -71441,10 +71653,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/97229402"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-of-modern-egyptian-art-cairo.py"
         ],
-        "basis": "OpenStreetMap, name lookup: \u0645\u062a\u062d\u0641 \u0627\u0644\u0641\u0646 \u0627\u0644\u062d\u062f\u064a\u062b, \u0634\u0627\u0631\u0639 \u0645\u062d\u0645\u0648\u062f \u0645\u062e\u062a\u0627\u0631, \u0627\u0644\u062c\u0632\u064a\u0631\u0647, \u0627\u0644\u0642\u0627\u0647\u0631\u0629, 11111, \u0645\u0635\u0631",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -74481,10 +74693,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/216060703"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/yokohama-museum-of-art-yokohama.py"
         ],
-        "basis": "OpenStreetMap, address lookup: \u307f\u306a\u3068\u307f\u3089\u3044\u6b69\u9053\u6a4b, Minato Mirai, \u9ad8\u5cf6, \u897f\u533a, \u6a2a\u6d5c\u5e02, \u795e\u5948\u5ddd\u770c, 231-0017, \u65e5\u672c",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "records_note": "The museum posts reports and settled accounts for FY2020 to FY2024 and names corporate supporters, undated; its operator posts a dated board list.",
@@ -74950,6 +75162,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museo-universitario-del-chopo-mexico-city.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "watch": "Sol Henaro has directed it since 2024. Its Juan Gabriel show, postponed on 28 May 2026, opened hours later; Henaro cited an administrative matter.",
@@ -75170,6 +75389,13 @@
         ],
         "basis": "address",
         "retrieved": "2026-10-14"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fundaci\u00f3n-casa-wabi-puerto-escondido.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "records_note": "Casa Wabi thanks its sponsors with an undated page of logos and lists staff directors.",
@@ -75433,6 +75659,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fondation-ifitry-essaouira.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -77218,6 +77453,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mac-lima-lima.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -77982,6 +78224,15 @@
       ],
       "website": "https://www.stpi.com.sg",
       "retrieved": "2026-10-25"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/stpi-creative-workshop-gallery-singapore.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -78920,6 +79171,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/whanki-museum-seoul.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "year_founded": 1992
@@ -82857,8 +83115,8 @@
       "https://campleline.org.uk/support-us/",
       "https://campleline.org.uk/"
     ],
-    "lat": 55.222,
-    "lon": -3.745,
+    "lat": 55.22952,
+    "lon": -3.73355,
     "country": "UK",
     "city": "Thornhill",
     "website": "https://campleline.org.uk/",
@@ -82941,6 +83199,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/cample-line-thornhill.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -88650,8 +88917,8 @@
       "https://moca-tucson.org/support/",
       "https://projects.propublica.org/nonprofits/organizations/860850880"
     ],
-    "lat": 32.22,
-    "lon": -110.972,
+    "lat": 32.21801,
+    "lon": -110.97187,
     "country": "USA",
     "city": "Tucson",
     "website": "https://moca-tucson.org/about/",
@@ -88796,6 +89063,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/moca-tucson-tucson.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -95349,10 +95623,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/3199495140"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/imma-dublin.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Royal Hospital, Military Road, Kilmainham, Ushers A ED, Dublin, County Dublin, Leinster, D08 A9DT, \u00c9ire / Ireland",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -98724,10 +98998,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/322813004"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/qatar-museums-doha.py"
         ],
-        "basis": "OpenStreetMap, name lookup: \u0627\u0644\u0645\u062a\u062d\u0641 \u0627\u0644\u0648\u0637\u0646\u064a \u0641\u064a \u0642\u0637\u0631, \u0634\u0627\u0631\u0639 \u0627\u0644\u0643\u0648\u0631\u0646\u064a\u0634, \u0627\u0644\u0634\u0631\u0642 - \u0627\u0644\u0633\u0644\u0637\u0629, \u0627\u0644\u062f\u0648\u062d\u0629, \u0642\u0637\u0631",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -100535,7 +100809,16 @@
       "retrieved": "2026-11-20"
     },
     "highlight": "A contemporary art and cultural foundation in Sharjah, founded in 2009, which has managed the Sharjah Biennial since its creation.",
-    "funding": "A public body set up by Emiri Decree in 2009, paid for by the Sharjah government, nonprofit grants, corporate sponsors and patrons."
+    "funding": "A public body set up by Emiri Decree in 2009, paid for by the Sharjah government, nonprofit grants, corporate sponsors and patrons.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/sharjah-art-foundation-sharjah.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Collective",
@@ -105033,8 +105316,8 @@
       "https://mkgallery.org/support/",
       "https://www.museumsassociation.org/museums-journal/reviews/2019/06/01062019-mk-gallery/"
     ],
-    "lat": 52.044199,
-    "lon": -0.75134,
+    "lat": 52.0447,
+    "lon": -0.74848,
     "country": "UK",
     "city": "Milton Keynes",
     "website": "https://mkgallery.org/",
@@ -105057,10 +105340,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/120290904"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mk-gallery-milton-keynes.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Midsummer Boulevard, Central Milton Keynes, Milton Keynes, City of Milton Keynes, England, MK9 3QA, United Kingdom",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -109609,6 +109892,15 @@
           "retrieved_on": "2026-11-14"
         }
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/ges-2-house-of-culture-moscow.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -110565,7 +110857,16 @@
           "https://koryogroup.com/blog/north-korea-guide-mansudae-art-studio"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mansudae-art-studio-pyongyang.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "id": "korean-art-gallery-pyongyang",
@@ -111966,8 +112267,8 @@
     "city": "Denver",
     "country": "USA",
     "location": "Denver, USA",
-    "lat": 39.753,
-    "lon": -104.999,
+    "lat": 39.75226,
+    "lon": -105.0043,
     "tier": "U",
     "size": "S",
     "funding": "Expenses $79.7M (FY2025, incl. capital); SCFD sales tax, City of Denver, Anschutz and Hamilton gifts.",
@@ -112119,6 +112420,15 @@
       "net_assets": 18917555,
       "source_kind": "Form 990",
       "url": "https://projects.propublica.org/nonprofits/organizations/841366092"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mca-denver-denver.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -113170,6 +113480,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/dia-art-foundation-beacon.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "lobbying": {
@@ -113624,10 +113941,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1023086014"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/4a-centre-for-contemporary-asian-art-sydney.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Hay Street, Chinatown, Haymarket, Sydney, New South Wales, 2000, Australia",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -115865,7 +116182,16 @@
       "retrieved": "2026-10-25"
     },
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-of-contemporary-art-yinchuan-yinchuan.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Fragmentos, Espacio de Arte y Memoria",
@@ -116017,6 +116343,15 @@
       ],
       "level": 5,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fragmentos-espacio-de-arte-y-memoria-bogot\u00e1.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -116456,6 +116791,15 @@
       ],
       "level": 1,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/dox-centre-for-contemporary-art-prague.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -119760,6 +120104,13 @@
         ],
         "basis": "address",
         "retrieved": "2026-10-14"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/emst-national-museum-of-contemporary-art-athens.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "visual_critiques": [
@@ -120099,7 +120450,16 @@
       "website": "https://www.momus.gr",
       "retrieved": "2026-10-25"
     },
-    "watch": "Runs the Hamza Bey Mosque in Thessaloniki as an arts centre since October 2026. The European Recovery Fund supported the 2024 to 2026 restoration phase."
+    "watch": "Runs the Hamza Bey Mosque in Thessaloniki as an arts centre since October 2026. The European Recovery Fund supported the 2024 to 2026 restoration phase.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/momus-thessaloniki.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Bienal de Arte Paiz",
@@ -122911,6 +123271,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mo-museum-vilnius.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -123545,6 +123912,15 @@
       ],
       "level": 5,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/zanabazar-museum-of-fine-art-ulaanbaatar.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -124706,10 +125082,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/2785461586"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/am-qattan-foundation-ramallah.py"
         ],
-        "basis": "OpenStreetMap, name-short lookup: A.M. Qattan Foundation, \u0634\u0627\u0631\u0639 \u0627\u0644\u062c\u0647\u0627\u062f, \u0631\u0627\u0645 \u0627\u0644\u0644\u0647 \u0627\u0644\u062a\u062d\u062a\u0629, \u0645\u062c\u0644\u0633 \u0645\u0627\u062a\u064a \u0628\u0646\u064a\u0627\u0645\u064a\u0646 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a, \u0645\u0646\u0637\u0642\u0629 \u0623, \u0627\u0644\u0636\u0641\u0629 \u0627\u0644\u063a\u0631\u0628\u064a\u0629, 603, \u0627\u0644\u0623\u0631\u0627\u0636\u064a \u0627\u0644\u0641\u0644\u0633\u0637\u064a\u0646\u064a\u0629",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -125041,6 +125417,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museo-de-arte-contempor\u00e1neo-de-panam\u00e1-panama-city.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -125848,6 +126231,15 @@
           "retrieved_on": "2026-11-02"
         }
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/ujazdowski-castle-cca-warsaw.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -126206,7 +126598,16 @@
     ],
     "why_flagged": "Before its Museum Night on 1 November 2025 the portrait of the convicted artist Vasily Slonov was taken off its board of honour.",
     "grade": 3,
-    "grade_basis": "The record holds state censorship."
+    "grade_basis": "The record holds state censorship.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/ploshchad-mira-museum-centre-krasnoyarsk.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Arsenal, Volga-Vyatka branch of the Pushkin Museum",
@@ -126670,10 +127071,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/45897469"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/perm-state-art-gallery-perm.py"
         ],
-        "basis": "OpenStreetMap, name lookup: \u041f\u0435\u0440\u043c\u0441\u043a\u0430\u044f \u0413\u043e\u0441\u0443\u0434\u0430\u0440\u0441\u0442\u0432\u0435\u043d\u043d\u0430\u044f \u0425\u0443\u0434\u043e\u0436\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u0430\u044f \u0413\u0430\u043b\u0435\u0440\u0435\u044f, 4, \u041a\u043e\u043c\u0441\u043e\u043c\u043e\u043b\u044c\u0441\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442, \u041b\u0435\u043d\u0438\u043d\u0441\u043a\u0438\u0439 \u0440\u0430\u0439\u043e\u043d, \u041f\u0435\u0440\u043c\u044c, \u041f\u0435\u0440\u043c\u0441\u043a\u0438\u0439 \u0433\u043e\u0440\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u043a\u0440\u0443\u0433, \u041f\u0435\u0440\u043c\u0441\u043a\u0438\u0439 \u043a\u0440\u0430\u0439, \u041f\u0440\u0438\u0432\u043e\u043b\u0436\u0441\u043a\u0438\u0439 \u0444\u0435\u0434\u0435\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u043e\u043a\u0440\u0443\u0433, 614600, \u0420\u043e\u0441\u0441\u0438\u044f",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -126927,6 +127328,15 @@
       "earned": 110605638.76,
       "source_kind": "annual report",
       "url": "https://manege.spb.ru/documents/official/otchet_o_rezultatah_deyatelnosti_uchrezhdeniya.pdf"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/manege-central-exhibition-hall-st-petersburg.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -128064,6 +128474,15 @@
       ],
       "level": 3,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mglc-international-centre-of-graphic-arts-ljubljana.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -130491,10 +130910,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/225807977"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/juming-museum-new-taipei.py"
         ],
-        "basis": "OpenStreetMap, name lookup: \u6731\u9298\u7f8e\u8853\u9928, 2, \u897f\u52e2\u6e56, \u91d1\u5c71\u5340, \u8302\u6797\u6751, \u65b0\u5317\u5e02, 208, \u81fa\u7063",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -131401,7 +131820,16 @@
     ],
     "former_ids": [
       "b7l9-art-centre-kamel-lazaar-foundation-tunis"
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/b7l9-art-centre-tunis.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Pera Museum",
@@ -135880,6 +136308,15 @@
       ],
       "website": "https://acdf.uz/",
       "retrieved": "2026-10-24"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/uzbekistan-art-and-culture-development-foundation-tashkent.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -136750,10 +137187,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo_Biennial_Foundation"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/funda\u00e7\u00e3o-bienal-de-s\u00e3o-paulo-s\u00e3o-paulo.py"
         ],
-        "basis": "Wikipedia gives coordinates of 23\u00b035\u203216\u2033S 46\u00b039\u203221\u2033W.",
-        "retrieved": "2026-10-14"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -140462,10 +140899,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/New_Holland_Island"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/new-holland-island-st-petersburg.py"
         ],
-        "basis": "59\u00b055\u203244\u2033N, 30\u00b017\u203224\u2033E",
-        "retrieved": "2026-10-14"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "funding": {
         "urls": [
@@ -145224,6 +145661,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/centro-de-arte-fundaci-n-ortiz-gurdi-n-le-n.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -145763,6 +146209,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/yarat-contemporary-art-space-baku.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "website": "https://yarat.az",
@@ -145893,6 +146346,13 @@
         ],
         "basis": "Wikidata, street address (P6375); the record's own text gives the same street and number",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/heydar-aliyev-center-baku.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "propaganda": [
@@ -146406,6 +146866,15 @@
       ],
       "website": "https://museum.kr.uz",
       "retrieved": "2026-10-25"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/state-museum-of-arts-of-the-republic-of-karakalpakstan-savitsky-museum-nukus.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -146656,6 +147125,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/gapar-aitiev-kyrgyz-national-museum-of-fine-arts-bishkek.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "website": "https://artmuseum.kg",
@@ -147177,6 +147653,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mus-e-national-du-mali-bamako.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -147859,6 +148342,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mus-e-public-national-d-art-moderne-et-contemporain-mama-algiers.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -148220,8 +148710,8 @@
       "https://www.thenationalnews.com/arts-culture/art/abu-dhabi-s-warehouse421-to-offer-new-open-calls-and-artist-grants-including-one-up-to-dh75-000-1.1223695",
       "https://www.artasiapacific.com/issue/the-gulfs-anti-institution-421-arts-campus/"
     ],
-    "lat": 24.522,
-    "lon": 54.38,
+    "lat": 24.51747,
+    "lon": 54.37047,
     "records_note": "It posts a 2021 to 2022 review and a 2023 study but no accounts; its partners page names sponsors from older projects without a date.",
     "affiliations_note": "Works with NYU Abu Dhabi and Zayed University on education programs and names the Salama bint Hamdan Al Nahyan Foundation on its partners page.",
     "details": {
@@ -148284,6 +148774,15 @@
       ],
       "website": "https://www.421.online",
       "retrieved": "2026-10-25"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/421-arts-campus-formerly-warehouse421-abu-dhabi.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -149130,6 +149629,15 @@
       ],
       "level": 3,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/oceania-centre-for-arts-culture-and-pacific-studies-usp-suva.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -149491,10 +149999,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/48788827"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/buku-larrnggay-mulka-centre-yirrkala.py"
         ],
-        "basis": "OpenStreetMap, address lookup: Tuffin Road, Yirrkala, Northern Territory, 0880, Australia",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "year_founded": 1976,
@@ -151375,6 +151883,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/baku-museum-of-modern-art-baku.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "flags": [
@@ -151960,10 +152475,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/1684101906"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mus-e-national-boubou-hama-niamey.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Mus\u00e9e National Boubou Hama, Impasse, Maourey, Niamey Bas, Arrondissement Communal Niamey 2, Niamey, Kollo, 8001, Niger",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "year_founded": {
         "urls": [
@@ -152120,6 +152635,13 @@
         ],
         "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mus-e-national-du-cameroun-yaound.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -152641,6 +153163,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/montresso-art-foundation-jardin-rouge-marrakech.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -153348,6 +153877,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museo-nacional-de-arte-moderno-carlos-m-rida-munam-guatemala-city.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -153457,7 +153993,16 @@
       "retrieved": "2026-11-20"
     },
     "year_closed": 2024,
-    "closed_note": "Closed by the Nicaraguan state in August 2024."
+    "closed_note": "Closed by the Nicaraguan state in August 2024.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fundaci-n-casa-de-los-tres-mundos-granada.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "id": "museo-popol-vuh-guatemala-city",
@@ -153892,6 +154437,15 @@
       "sources": [
         "https://rdm.no/wp-content/uploads/2026/04/Arsregnskap-og-styrets-beretning-2025-2.pdf"
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/riddoduottarmuseat-karasjok.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -157250,6 +157804,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/russian-pavilion-at-the-venice-biennale-venice.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "gossip_data": {
@@ -157848,6 +158409,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mansudae-overseas-project-group-of-companies-mansudae-overseas-projects-pyongyang.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -159204,6 +159772,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/winzavod-centre-for-contemporary-art-moscow.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -159405,6 +159980,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/zotov-centre-for-constructivism-moscow.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -164200,10 +164782,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/relation/13066326"
+          "https://www.openstreetmap.org/?mlat=44.63103&mlon=-85.7687#map=18/44.63103/-85.7687"
         ],
-        "basis": "OpenStreetMap, name lookup: Interlochen Center for the Arts, 4000, J Maddy Parkway, Interlochen, Green Lake Township, Grand Traverse County, Michigan, 49643, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the centre of the campus, read from OpenStreetMap and aerial views; the earlier point was in woods about 1.3 km off",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -164474,8 +165056,8 @@
       "https://www.highereddive.com/news/bard-college-president-retire-probe-ties-epstein/819259/",
       "https://www.wamc.org/news/2026-07-02/leon-botstein-steps-down-as-president-of-bard-college-but-what-does-that-actually-mean"
     ],
-    "lat": 42.022548,
-    "lon": -73.910724,
+    "lat": 42.02025,
+    "lon": -73.91411,
     "epstein_records": [
       {
         "person": "Leon Black",
@@ -164660,10 +165242,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/316442756"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/bard-college-annandale-on-hudson.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Bard College, 30, Campus Road, Annandale-on-Hudson, Town of Red Hook, Dutchess County, New York, 12504, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -164850,6 +165432,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/djerassi-resident-artists-program-woodside.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -166507,10 +167096,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/11389386379"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/nyu-tisch-school-of-the-arts-new-york.py"
         ],
-        "basis": "OpenStreetMap, name lookup: NYU Tisch School of the Arts, 113, 2nd Avenue, East Village, Manhattan Community Board 3, Manhattan, New York County, New York, 10003, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -167380,7 +167969,16 @@
     "flags": [
       "Protest or boycott"
     ],
-    "why_flagged": "Prospect members struck over pay in February 2026."
+    "why_flagged": "Prospect members struck over pay in February 2026.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/london-museum.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "American Folk Art Museum",
@@ -174338,10 +174936,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6023573"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/eskenazi-museum-of-art.py"
         ],
-        "basis": "Wikidata Q6023573 coordinate location (P625): Eskenazi Museum of Art",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -175096,7 +175694,16 @@
           "https://www.themoscowtimes.com/2025/12/29/mariupol-theater-destroyed-in-russian-siege-reopens-after-reconstruction-a91568"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mariupol-drama-theatre.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "PinchukArtCentre",
@@ -181823,6 +182430,15 @@
           "retrieved_on": "2026-11-13"
         }
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/anadolu-kultur-depo-and-diyarbak-r-arts-center.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -182843,10 +183459,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/44307909"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/israel-museum.py"
         ],
-        "basis": "OpenStreetMap, name lookup: \u05de\u05d5\u05d6\u05d9\u05d0\u05d5\u05df \u05d9\u05e9\u05e8\u05d0\u05dc, 11, \u05d0\u05d1\u05e8\u05d4\u05dd \u05d2\u05e8\u05e0\u05d5\u05ea, \u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd, \u05e0\u05d9\u05d5\u05ea, \u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd | \u0627\u0644\u0642\u062f\u0633, \u05e0\u05e4\u05ea \u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd, \u05de\u05d7\u05d5\u05d6 \u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd, 9218812, \u05d9\u05e9\u05e8\u05d0\u05dc",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -183591,7 +184207,16 @@
         "funder": "Open Society Foundations",
         "institutions": 12
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/dar-jacir-for-art-and-research.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Diriyah Biennale Foundation",
@@ -183726,6 +184351,15 @@
       ],
       "website": "https://biennale.org.sa/en",
       "retrieved": "2026-10-20"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/diriyah-biennale-foundation.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -184021,10 +184655,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q117774816"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/misk-art-institute.py"
         ],
-        "basis": "Wikidata Q117774816 coordinate location (P625): Misk Art Institute",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "year_founded": {
         "urls": [
@@ -187631,6 +188265,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/national-museum-of-tajikistan.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -190880,10 +191521,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/4512720078"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/triennale-milano.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Triennale, Viale Moli\u00e8re, Parco Sempione, Municipio 1, Milano, Rodano, Milano, Lombardia, 20145, Italia",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "propaganda": [
@@ -193638,6 +194279,15 @@
         }
       ],
       "retrieved": "2026-10-25"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/nhaka-gallery-formerly-gallery-delta.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -193857,6 +194507,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/associacao-nucleo-de-arte.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -194838,6 +195497,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/javett-art-centre-at-the-university-of-pretoria-javett-up.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -195088,6 +195756,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/g-a-s-foundation-guest-artists-space.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -195974,7 +196651,16 @@
           "https://paperpaper.io/zapovednik-pravilnoj-istorii-kak/"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/russia-my-history-vdnkh.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Military Trophy Park",
@@ -196389,6 +197075,13 @@
         ],
         "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/nanjing-massacre-memorial-hall.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -201934,10 +202627,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1491805264"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/skulpturenpark-waldfrieden.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Skulpturenpark Waldfrieden, 12, Hirschstra\u00dfe, Unterbarmen, Gemarkung Barmen, Barmen, Wuppertal, Nordrhein-Westfalen, 42285, Deutschland",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -206902,6 +207595,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/marcel-breuer-house-at-pocantico.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -207169,10 +207871,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/relation/19672042"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/vizcaya-museum-and-gardens.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Vizcaya Museum and Gardens, Brickell Hammock, Miami, Miami-Dade County, Florida, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -207402,10 +208104,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1366360913"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/sunnylands.py"
         ],
-        "basis": "OpenStreetMap, name lookup: Sunnylands, Rancho Mirage, Riverside County, California, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -208137,6 +208839,15 @@
       "net_assets": 42585998,
       "source_kind": "Form 990-PF",
       "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11B.zip"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/frelinghuysen-morris-house-studio.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -212192,8 +212903,8 @@
       "https://www.dw.com/en/a-rare-glimpse-into-north-korea/a-16977796",
       "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm"
     ],
-    "lat": 41.789,
-    "lon": 129.794,
+    "lat": 41.78929,
+    "lon": 129.79676,
     "id": "north-hamgyong-province-e-library",
     "funding": "Provincial library opened in 2012 and run by the North Korean state.",
     "flags": [
@@ -212271,7 +212982,16 @@
     },
     "affiliations_note": "Provincial library of North Hamgyong Province, linked by the national intranet to other study houses and libraries, Koryo Tours says.",
     "grade": 4,
-    "grade_basis": "A funder tied to a sanctioned person or company."
+    "grade_basis": "A funder tied to a sanctioned person or company.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/north-hamgyong-province-e-library.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "South Hamgyong Sci-Tech Library",
@@ -213456,10 +214176,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/391766783"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/national-heroes-acre-harare.py"
         ],
-        "basis": "OpenStreetMap, name lookup: National Heroes Acre, Westlea, Harare, Harare Province, Zimbabwe",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "propaganda": [
@@ -214686,10 +215406,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q28225533"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museo-nacional-de-historia-natural-de-cuba.py"
         ],
-        "basis": "Wikidata Q28225533 coordinate location (P625): Museo Nacional de Historia Natural de Cuba",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -215333,6 +216053,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/oficina-del-historiador-de-la-ciudad-de-la-habana.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     }
   },
@@ -216289,6 +217016,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/universidad-de-las-artes-de-cuba-isa.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "gossip_data": {
@@ -217156,10 +217890,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/329913656"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/escuela-internacional-de-cine-y-television-eictv.py"
         ],
-        "basis": "OpenStreetMap, name-short lookup: Escuela Internacional de Cine y Televisi\u00f3n, Acceso a Escuela de Cine, San Tranquilino, San Antonio de los Ba\u00f1os, Artemisa, 32500, Cuba",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -218929,7 +219663,16 @@
           "https://www.themoscowtimes.com/2023/08/20/russia-showcases-new-weaponry-captured-western-arms-at-flagship-military-forum-a82189"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/patriot-park.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "House of Terror (Terror H\u00e1za)",
@@ -220680,7 +221423,16 @@
           "https://fessl.ru/docs-downloads/2024/07_24/GMSI.pdf"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-of-contemporary-history-of-russia.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Joseph Stalin Museum",
@@ -220707,6 +221459,13 @@
         ],
         "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/joseph-stalin-museum.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -221253,7 +222012,16 @@
           "https://dark-tourism.com/index.php/1018-pancasila-sakti"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-of-pki-treachery.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Win-Win Memorial",
@@ -221492,10 +222260,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/97788544"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/hong-kong-museum-of-the-war-of-resistance-and-coastal-defence.py"
         ],
-        "basis": "OpenStreetMap, name lookup: \u9999\u6e2f\u6297\u6230\u53ca\u6d77\u9632\u535a\u7269\u9928 Hong Kong Museum of the War of Resistance and Coastal Defence, 175, \u6771\u5340\u8d70\u5eca Island Eastern Corridor, \u7b72\u7b95\u7063 Shau Kei Wan, \u6771\u5340 Eastern District, \u9999\u6e2f\u5cf6 Hong Kong Island, \u9999\u6e2f Hong Kong, \u4e2d\u56fd",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -222587,6 +223355,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museo-de-la-revolucion-democratica-y-cultural.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -222998,10 +223773,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1148571536"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/vietnam-military-history-museum.py"
         ],
-        "basis": "OpenStreetMap, name lookup: B\u1ea3o t\u00e0ng L\u1ecbch s\u1eed Qu\u00e2n s\u1ef1 Vi\u1ec7t Nam, Km 6+500, \u0110\u1ea1i l\u1ed9 Th\u0103ng Long (L\u00e1ng - Ho\u00e0 L\u1ea1c), Ph\u01b0\u1eddng Xu\u00e2n Ph\u01b0\u01a1ng, Th\u00e0nh ph\u1ed1 H\u00e0 N\u1ed9i, 12008, Vi\u1ec7t Nam",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -224849,10 +225624,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/relation/15087280"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/an-tkabir-ataturk-mausoleum-and-museum.py"
         ],
-        "basis": "OpenStreetMap, name-short lookup: An\u0131tkabir, 31, Akdeniz Caddesi, Y\u00fccetepe Mahallesi, Ankara, \u00c7ankaya, Ankara, \u0130\u00e7 Anadolu B\u00f6lgesi, 06570, T\u00fcrkiye",
-        "retrieved": "2026-11-03"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -225675,7 +226450,16 @@
           "https://www.pressreader.com/canada/toronto-star/20181201/282746292833203"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/defence-services-museum.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
+    }
   },
   {
     "name": "Drug Elimination Museum",
@@ -242927,10 +243711,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Clark+Art+Institute,+Williamstown&format=json"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/clark-art-institute.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-14"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -247395,10 +248179,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Yad+Vashem,+Jerusalem (node 1803042858)"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/yad-vashem.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-15"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -247532,10 +248316,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=National+Museum+of+Beirut (node 2108786500)"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/national-museum-of-beirut.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-15"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "website": {
         "urls": [
@@ -252643,10 +253427,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Fondazione+Giorgio+Cini%2C+Venezia"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/fondazione-giorgio-cini.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-15"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -257568,10 +258352,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Imperial%20War%20Museum%2C%20Lambeth%20Road%2C%20London"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/imperial-war-museum.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-15"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "year_founded": {
         "urls": [
@@ -260342,8 +261126,8 @@
       "https://opencharities.uk/ew/1160847/files/2025-04-30-accounts.md",
       "https://ukaht.org/places/wordie-house/"
     ],
-    "lat": -65.25,
-    "lon": -64.2667,
+    "lat": -65.25112,
+    "lon": -64.25435,
     "website": "https://ukaht.org/places/wordie-house/",
     "year_founded": 1947,
     "funding": "Managed since 2014 by the UK Antarctic Heritage Trust, a charity paid for mainly by its shop sales, donations, membership and grants; staff of Ukraine's Vernadsky station help keep the hut.",
@@ -260398,6 +261182,15 @@
       ],
       "website": "https://ukaht.org/places/wordie-house/",
       "retrieved": "2026-11-20"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/wordie-house-winter-island.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -260672,8 +261465,8 @@
       "https://nzaht.org/conserve/explorer-bases/hillarys-hut-scott-base/",
       "https://www.odata.charities.govt.nz/AnnualReturn?$filter=OrganisationId%20eq%2041088&$format=json&$orderby=YearEnded%20desc&$top=3"
     ],
-    "lat": -77.849132,
-    "lon": 166.768196,
+    "lat": -77.84995,
+    "lon": 166.76451,
     "website": "https://nzaht.org/conserve/explorer-bases/hillarys-hut-scott-base/",
     "year_founded": 1957,
     "funding": "Restored in 2016-17 by the Antarctic Heritage Trust, which raised NZ$784,000 and received a NZ$180,000 government grant in November 2016 to finish the work.",
@@ -260744,6 +261537,15 @@
       ],
       "website": "https://nzaht.org/conserve/explorer-bases/hillarys-hut-scott-base/",
       "retrieved": "2026-11-20"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/hillarys-tae-igy-hut-scott-base.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -260856,8 +261658,8 @@
       "https://cancilleria.gob.ar/es/iniciativas/dna/antartida-argentina/bases/esperanza",
       "https://www.argentina.gob.ar/ejercito/antartida/base-esperanza"
     ],
-    "lat": -63.3983333,
-    "lon": -56.9961111,
+    "lat": -63.39745,
+    "lon": -56.99757,
     "website": "https://www.argentina.gob.ar/ejercito/antartida/base-esperanza",
     "funding": "A small museum inside an Argentine Army base, paid for by the Argentine state; residents show cruise visitors around it.",
     "watch": "The Army says the base exists to strengthen Argentina's sovereignty in its claimed territory; over a thousand tourists visit a year.",
@@ -260927,6 +261729,15 @@
       ],
       "website": "https://www.argentina.gob.ar/ejercito/antartida/base-esperanza",
       "retrieved": "2026-11-20"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/esperanza-base-museum.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -263138,6 +263949,15 @@
       ],
       "website": "https://www.kitikmeotheritage.ca",
       "retrieved": "2026-11-20"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/kitikmeot-heritage-society-cambridge-bay.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
+      }
     }
   },
   {
@@ -265293,10 +266113,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=\uc804\uc7c1\uae30\ub150\uad00+\uc6a9\uc0b0"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/the-war-memorial-of-korea.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -265619,10 +266439,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Nanjing+Museum+Zhongshan+East+Road"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/nanjing-museum.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -278041,8 +278861,8 @@
       "https://www.afd.fr/en/press-releases/afd-forges-strategic-alliance-between-paris-musees-and-south-africas-robben-island",
       "https://www.timeslive.co.za/news/2026-02-18-robben-island-secures-r83m-french-boost-to-preserve-liberation-history/"
     ],
-    "lat": -33.8053,
-    "lon": 18.36888,
+    "lat": -33.80041,
+    "lon": 18.37172,
     "country": "South Africa",
     "city": "Cape Town",
     "website": "https://www.robben-island.org.za",
@@ -278059,10 +278879,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Robben+Island+Cape+Town"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/robben-island-museum.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -278248,10 +279068,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Market+Theatre+Johannesburg"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/market-theatre.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -283102,10 +283922,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Lehmbruck+Museum+Duisburg"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/lehmbruck-museum.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -283581,10 +284401,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Museum+Morsbroich+Leverkusen"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-morsbroich.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -284904,10 +285724,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Johannisplatz+Leipzig&format=json (street, not the building)"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/grassi-museum-fur-volkerkunde-zu-leipzig.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -285798,10 +286618,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=West+Kowloon+Cultural+District+Hong+Kong"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/west-kowloon-cultural-district-authority.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -287149,10 +287969,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Weihai+Road+48+Shanghai (street-level result; the building itself was not found)"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/minsheng-art-museum.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -288723,8 +289543,8 @@
       "https://www.thenationalnews.com/world/doha-slavery-museum-confronts-past-to-help-qataris-shape-future-1.193152",
       "https://msheirebmuseums.com/?p=16"
     ],
-    "lat": 25.28282,
-    "lon": 51.52558,
+    "lat": 25.28712,
+    "lon": 51.52866,
     "country": "Qatar",
     "city": "Doha",
     "website": "https://msheirebmuseums.com",
@@ -288743,10 +289563,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Msheireb+Doha&format=json"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/msheireb-museums.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -291012,10 +291832,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Mehrangarh&format=json&limit=1"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mehrangarh-museum-trust.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -292762,10 +293582,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Locarno+Film+Festival"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/locarno-film-festival.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -297408,10 +298228,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=380+South+Lamar+Street+Jackson+Mississippi"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/mississippi-museum-of-art.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -298896,10 +299716,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Frederik+Meijer+Gardens+Grand+Rapids"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/frederik-meijer-gardens-sculpture-park.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       }
     },
     "details": {
@@ -304740,10 +305560,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=King+Abdullah+Petroleum+Studies+and+Research+Center,+Riyadh"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/black-gold-museum-riyadh.py"
         ],
-        "basis": "OpenStreetMap, name lookup of the KAPSARC building that houses the museum",
-        "retrieved": "2026-12-17"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-24"
       },
       "address": {
         "urls": [
@@ -307857,8 +308677,8 @@
       "https://www.prakkendoliveira.nl/en/news/2026/appeal-hearing-in-case-against-melchemie-et-al-regarding-mustard-gas-attacks-in-iraq",
       "https://www.moregorssel.nl/en/plan-your-visit/tickets-and-prices"
     ],
-    "lat": 52.1979043,
-    "lon": 6.199827,
+    "lat": 52.19965,
+    "lon": 6.2009,
     "country": "Netherlands",
     "city": "Gorssel",
     "website": "https://www.museummore.nl",
@@ -307876,10 +308696,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&q=Museum%20MORE%2C%20Gorssel"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-more-gorssel.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-24"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-25"
       },
       "address": {
         "urls": [
@@ -308879,8 +309699,8 @@
       "https://catharijneconvent.nl/visitor-information/",
       "https://restitutiecommissie.nl/en/?p=2805"
     ],
-    "lat": 52.0874931,
-    "lon": 5.123977,
+    "lat": 52.08729,
+    "lon": 5.1243,
     "country": "Netherlands",
     "city": "Utrecht",
     "website": "https://www.catharijneconvent.nl",
@@ -308896,10 +309716,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Museum+Catharijneconvent+Utrecht"
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/museum-catharijneconvent-utrecht.py"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-24"
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-25"
       },
       "address": {
         "urls": [
@@ -311064,8 +311884,8 @@
       "https://kvmgm.ktb.gov.tr/Eklenti/131132,15temmuzdemokrasimuzesicumhurbaskanligiengpdf.pdf",
       "https://open.metu.edu.tr/bitstream/handle/11511/103130/10542856.pdf"
     ],
-    "lat": 39.928939,
-    "lon": 32.8038182,
+    "lat": 39.92969,
+    "lon": 32.8034,
     "id": "15-july-democracy-museum",
     "funding": "A museum of the General Directorate for Cultural Assets and Museums of Turkey's Ministry of Culture and Tourism, which publishes its visitor guide and lists a ministry contact address.",
     "watch": "Built underground beside the Presidential Complex in Be\u015ftepe, with eight themed halls and a path to the 15 July Martyrs' Memorial.",
@@ -311083,7 +311903,16 @@
       }
     ],
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://github.com/vasspolina/Culture-Atlas/blob/main/tools/by_hand/15-july-democracy-museum.py"
+        ],
+        "basis": "the building as drawn by hand from OpenStreetMap and aerial views; the pin sits on it",
+        "retrieved": "2026-12-25"
+      }
+    }
   },
   {
     "name": "Memory July 15 Museum",
