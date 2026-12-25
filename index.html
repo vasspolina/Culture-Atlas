@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1262"></script>
+  <script src="assets/load-image-data.js?v=1263"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1262">
-  <link rel="stylesheet" href="assets/sheet.css?v=1262">
-  <script src="assets/config.js?v=1262"></script>
-  <script src="assets/analytics.js?v=1262"></script>
-  <script src="assets/subtopic.js?v=1262"></script>
-  <script src="assets/record-questions.js?v=1262"></script>
-  <script src="assets/landing.js?v=1262"></script>
-  <script src="assets/names.js?v=1262"></script>
-  <script src="assets/grounding.js?v=1262"></script>
-  <script src="assets/repeats.js?v=1262"></script>
-  <script src="assets/plain-words.js?v=1262"></script>
-  <script src="assets/critic-answer.js?v=1262"></script>
-  <script src="assets/intro-narration.js?v=1262"></script>
-  <script src="assets/first-search.js?v=1262"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1263">
+  <link rel="stylesheet" href="assets/sheet.css?v=1263">
+  <script src="assets/config.js?v=1263"></script>
+  <script src="assets/analytics.js?v=1263"></script>
+  <script src="assets/subtopic.js?v=1263"></script>
+  <script src="assets/record-questions.js?v=1263"></script>
+  <script src="assets/landing.js?v=1263"></script>
+  <script src="assets/names.js?v=1263"></script>
+  <script src="assets/grounding.js?v=1263"></script>
+  <script src="assets/repeats.js?v=1263"></script>
+  <script src="assets/plain-words.js?v=1263"></script>
+  <script src="assets/critic-answer.js?v=1263"></script>
+  <script src="assets/intro-narration.js?v=1263"></script>
+  <script src="assets/first-search.js?v=1263"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1262"></script>
+  <script src="assets/load-image.js?v=1263"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1221,8 +1221,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1262"></script>
-  <script src="assets/money-ids.js?v=1262"></script>
+  <script src="assets/institutions.js?v=1263"></script>
+  <script src="assets/money-ids.js?v=1263"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7641,6 +7641,7 @@ return maplibregl$1;
         }
       };
       cityVectorMap.on('zoom', leaveIfZoomedOut);
+      cityVectorMap.on('zoom', () => syncZoomEnds());
       cityVectorMap.on('zoomend', leaveIfZoomedOut);
     }
 
@@ -9518,7 +9519,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
 
     function openCityStreetView(cityName, targetLat, targetLon) {
       if (!cityName || cityName === 'all') return;
+      const entering = !isCityStreetViewActive;
       isCityStreetViewActive = true;
+      // The Influence map hides the museums on the globe but not on the streets (atlasModeKeep), so they are let back in here.
+      if (entering && document.body.classList.contains('influence-mode-active')) applyFilters();
       cityStreetViewCity = cityName;
       const mapEl = document.getElementById('cityMapContainer');
       if (mapEl) {
@@ -11575,14 +11579,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1262';
+    const ATLAS_RELEASE = 'culture-atlas-v1263';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1262').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1263').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12398,6 +12402,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     function render(ts) {
       if (atlasPaintHeld) return;
       if (typeof syncGlobeControls === 'function') syncGlobeControls();
+      if (typeof syncZoomEnds === 'function') syncZoomEnds();
       const now = (typeof ts === 'number') ? ts : performance.now();
       // The globe follows the theme: white ground and dark hairlines in light mode, black ground and light hairlines in dark.
       const GLOBE_LIGHT = document.documentElement.getAttribute('data-theme') !== 'dark'; // gossip mode follows the theme: yellow on the dark ground, ink on the light one
@@ -23660,43 +23665,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) {
         return;
       }
+      // Cmd or Ctrl with + and - is the browser's own page zoom: the map took it, so a reader could not make the text larger.
+      // A key the street map or a control has already answered (defaultPrevented) is not answered twice.
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
       if (e.key === '+' || e.key === '=') {
         e.preventDefault();
-        if (isCityStreetViewActive && cityVectorMap) {
-          cityVectorMap.zoomIn({}, { originalEvent: e });
-        } else if (!stepPastGlobe()) {
-          isAutoSpinning = false;
-          zoomAnchor = stepAnchor();
-          targetRadius = Math.min(getMaxRadius(), targetRadius * 1.35);
-        }
+        zoomStep(1, e);
       } else if (e.key === '-' || e.key === '_') {
         e.preventDefault();
-        if (isCityStreetViewActive && cityVectorMap) {
-          cityVectorMap.zoomOut({}, { originalEvent: e });
-        } else {
-          zoomAnchor = stepAnchor();
-          targetRadius = Math.max(getMinRadius(), targetRadius * 0.74);
-          if (targetRadius < baseRadius * 1.3 && selectedCountryFilter !== 'all') {
-            selectedCountryFilter = 'all';
-            applyFilters();
-          }
-        }
+        zoomStep(-1, e);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        isAutoSpinning = false;
-        dragView(-6, 0);
+        panStep(-1, 0);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        isAutoSpinning = false;
-        dragView(6, 0);
+        panStep(1, 0);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        isAutoSpinning = false;
-        dragView(0, 5);
+        panStep(0, -1);
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        isAutoSpinning = false;
-        dragView(0, -5);
+        panStep(0, 1);
       } else if ((e.key === '[' || e.key === ']') && !isCityStreetViewActive) {
         // The globe has no up: [ and ] turn the picture about its centre.
         e.preventDefault();
@@ -23864,7 +23853,9 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // the place it flew to (to leave room for the record sheet), found nothing and the map was stuck again. Only a view
     // with no city in it at all, open sea, stays on the globe.
     function globeAtMaxZoom() {
-      return !isCityStreetViewActive && targetRadius >= getMaxRadius() * 0.999;
+      // The view has to have arrived: while it was still flying or easing in, the city was picked from pins that were not yet
+      // where they were going, and + on the way to Paris opened Santa Cruz de Tenerife.
+      return !isCityStreetViewActive && !isFlying && targetRadius >= getMaxRadius() * 0.999 && currentRadius >= getMaxRadius() * 0.97;
     }
     // THE LARGER CITY WINS UNDER THE FINGERS. At the closest view a phone still shows Scotland to Nantes, with pins 20 to 50px
     // apart, and two fingers are not that exact: a pinch whose midpoint fell 40px below London opened Southampton, one
@@ -23910,6 +23901,57 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (!d) return null;
       return zoomAnchor && zoomAnchor.key === d.key ? zoomAnchor : { x: d.x, y: d.y, key: d.key };
     }
+    // One step of the + and - buttons and keys, the same everywhere: 1.7, as a double-click. It was 1.35, twelve presses from
+    // the whole globe to the streets; now it is about seven. During a flight the flight goes on to where it was going, at
+    // the new zoom, from where the view is now: changing its target alone made the map jump.
+    const ZOOM_STEP = 1.7;
+    function zoomStep(dir, e) {
+      if (isCityStreetViewActive && cityVectorMap) {
+        cityVectorMap[dir > 0 ? 'zoomIn' : 'zoomOut']({}, { originalEvent: e || {} });
+        return;
+      }
+      if (dir > 0 && stepPastGlobe()) return;
+      isAutoSpinning = false;
+      const to = Math.max(getMinRadius(), Math.min(getMaxRadius(), targetRadius * (dir > 0 ? ZOOM_STEP : 1 / ZOOM_STEP)));
+      if (isFlying) flyTo(targetRotLon, targetRotLat, to);
+      else { zoomAnchor = stepAnchor(); targetRadius = to; }
+      if (dir < 0 && targetRadius < baseRadius * 1.3 && selectedCountryFilter !== 'all') {
+        selectedCountryFilter = 'all';
+        applyFilters();
+      }
+      scheduleRender();
+    }
+    window.atlasZoomStep = zoomStep;
+    // The arrow keys look that way: right shows what is to the east, as on the street map (left and right were the wrong way
+    // round). A press moves the view the same distance on screen at every zoom; it was six degrees, more than a whole
+    // screen at the closest view.
+    function panStep(x, y) {
+      if (isCityStreetViewActive && cityVectorMap) { cityVectorMap.panBy([x * 100, y * 100], { duration: 200 }); return; }
+      isAutoSpinning = false;
+      stopFlight();
+      const deg = 10 * Math.min(1, baseRadius / currentRadius);
+      dragView(-x * deg, -y * deg);
+      scheduleRender();
+    }
+    // A hand on the map ends a flight where it is, zoom included.
+    function stopFlight() {
+      if (!isFlying) return;
+      isFlying = false;
+      targetRadius = currentRadius;
+    }
+    // A zoom button with nowhere left to go says so. On the globe + always goes on, into the street map.
+    var lastZoomEnds = '';   // var: a frame can be drawn before this line has run
+    function syncZoomEnds() {
+      const street = isCityStreetViewActive && cityVectorMap;
+      const inEnd = !!street && cityVectorMap.getZoom() >= cityVectorMap.getMaxZoom() - 0.01;
+      const outEnd = !street && targetRadius <= getMinRadius() * 1.001;
+      const btns = document.querySelectorAll('[data-map-zoom]');
+      const key = `${btns.length}${inEnd}${outEnd}`;
+      if (key === lastZoomEnds) return;
+      lastZoomEnds = key;
+      btns.forEach(b => b.setAttribute('aria-disabled', String(b.dataset.mapZoom === 'in' ? inEnd : outEnd)));
+    }
+    window.atlasSyncZoomEnds = syncZoomEnds;
     // At the closest view a step in goes on into the street map, of the city by the held dot when there is one.
     function stepPastGlobe() {
       if (!globeAtMaxZoom()) return false;
@@ -23927,6 +23969,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
       isAutoSpinning = false;
+      stopFlight();
 
       const delta = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 260 : 1);
       // One mouse notch (deltaY 100) zooms by 1.3, a trackpad's small deltas by a percent or two each, so a trackpad stays
@@ -24002,27 +24045,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       syncGlobeControls();
     });
 
-    document.getElementById('zoomInBtn')?.addEventListener('click', (e) => {
-      if (isCityStreetViewActive && cityVectorMap) {
-        cityVectorMap.zoomIn({}, { originalEvent: e });
-      } else if (!stepPastGlobe()) {
-        isAutoSpinning = false;
-        zoomAnchor = stepAnchor();
-        targetRadius = Math.min(getMaxRadius(), targetRadius * 1.35);
-      }
-    });
-    document.getElementById('zoomOutBtn')?.addEventListener('click', (e) => {
-      if (isCityStreetViewActive && cityVectorMap) {
-        cityVectorMap.zoomOut({}, { originalEvent: e });
-      } else {
-        zoomAnchor = stepAnchor();
-        targetRadius = Math.max(getMinRadius(), targetRadius * 0.74);
-        if (targetRadius < baseRadius * 1.3 && selectedCountryFilter !== 'all') {
-          selectedCountryFilter = 'all';
-          applyFilters();
-        }
-      }
-    });
+    document.getElementById('zoomInBtn')?.addEventListener('click', (e) => zoomStep(1, e));
+    document.getElementById('zoomOutBtn')?.addEventListener('click', (e) => zoomStep(-1, e));
     document.getElementById('exitStreetViewBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
       exitCityStreetView();
@@ -24064,8 +24088,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       document.getElementById('momaAuditModal')?.classList.add('hidden');
 
       // 4. Smoothly reset camera zoom and orientation to global planetary overview
-      targetRadius = baseRadius;
-      currentRadius = baseRadius;
+      // The view draws back from where it is; it used to jump to the whole globe first.
+      currentRadius = Math.min(currentRadius, getMaxRadius());
       rollTarget = 23.4;   // back to the opening tilt, not to north-up: the globe has no up
       if (typeof flyTo === 'function') {
         flyTo(0, 20, baseRadius);
@@ -24203,7 +24227,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       pointerStartX = e.clientX;
       pointerStartY = e.clientY;
       pointerDownTime = Date.now();
-      isFlying = false;
+      stopFlight();
       isAutoSpinning = false;
       velLon = 0;
       velLat = 0;
@@ -24315,27 +24339,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1262"></script>
-<script src="assets/note-aids.js?v=1262" defer></script>
-<script src="assets/place-list.js?v=1262" defer></script>
-<script src="assets/chat-share.js?v=1262" defer></script>
-<script src="assets/note-files.js?v=1262" defer></script>
-<script src="assets/funding-views.js?v=1262"></script>
-<script src="assets/years.js?v=1262"></script>
-<script src="assets/layers.js?v=1262"></script>
-<script src="assets/critique-gallery-data.js?v=1262"></script>
-<script src="assets/critique-captions.js?v=1262"></script>
-<script src="assets/critique-gallery.js?v=1262"></script>
-<script src="assets/hq-detail.js?v=1262"></script>
-<script src="assets/influence-lenses.js?v=1262"></script>
-<script src="assets/influence-mode.js?v=1262"></script>
-<script src="assets/bubbles.js?v=1262" defer></script>
-<script src="assets/phone-maps.js?v=1262"></script>
-<script src="assets/desktop-maps.js?v=1262"></script>
-<script src="assets/chat-resize.js?v=1262"></script>
-<script src="assets/frame-refusers.js?v=1262"></script>
-<script src="assets/link-pane.js?v=1262"></script>
-<script src="assets/tab-suggest.js?v=1262"></script>
-<script src="assets/permalinks.js?v=1262"></script>
+<script src="assets/typeset.js?v=1263"></script>
+<script src="assets/note-aids.js?v=1263" defer></script>
+<script src="assets/place-list.js?v=1263" defer></script>
+<script src="assets/chat-share.js?v=1263" defer></script>
+<script src="assets/note-files.js?v=1263" defer></script>
+<script src="assets/funding-views.js?v=1263"></script>
+<script src="assets/years.js?v=1263"></script>
+<script src="assets/layers.js?v=1263"></script>
+<script src="assets/critique-gallery-data.js?v=1263"></script>
+<script src="assets/critique-captions.js?v=1263"></script>
+<script src="assets/critique-gallery.js?v=1263"></script>
+<script src="assets/hq-detail.js?v=1263"></script>
+<script src="assets/influence-lenses.js?v=1263"></script>
+<script src="assets/influence-mode.js?v=1263"></script>
+<script src="assets/bubbles.js?v=1263" defer></script>
+<script src="assets/phone-maps.js?v=1263"></script>
+<script src="assets/desktop-maps.js?v=1263"></script>
+<script src="assets/chat-resize.js?v=1263"></script>
+<script src="assets/frame-refusers.js?v=1263"></script>
+<script src="assets/link-pane.js?v=1263"></script>
+<script src="assets/tab-suggest.js?v=1263"></script>
+<script src="assets/permalinks.js?v=1263"></script>
 </body>
 </html>

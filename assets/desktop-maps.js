@@ -249,10 +249,10 @@
     }
 
     // ---- Map buttons at the bottom right: your location, zoom in, zoom out, the world ------------------------------
-    // Zoom uses the page's own + and - keys, so the globe and the street map each zoom their own way.
+    // On a phone only the zoom pair shows, beside the location button: a pinch needs two fingers, and not everyone has them free.
     const ctl = document.createElement('div');
     ctl.id = 'gmdMapCtl';
-    const zoomKey = (key) => window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    const step = (dir) => (e) => { if (typeof window.atlasZoomStep === 'function') window.atlasZoomStep(dir, e); };
     const mk = (id, label, icon, fn) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -265,8 +265,10 @@
     };
     const zoom = document.createElement('div');
     zoom.className = 'gmd-zoom';
-    zoom.appendChild(mk('gmdZoomIn', 'Zoom in', ICON.plus, () => zoomKey('+')));
-    zoom.appendChild(mk('gmdZoomOut', 'Zoom out', ICON.minus, () => zoomKey('-')));
+    zoom.appendChild(mk('gmdZoomIn', 'Zoom in', ICON.plus, step(1)));
+    zoom.appendChild(mk('gmdZoomOut', 'Zoom out', ICON.minus, step(-1)));
+    zoom.firstChild.dataset.mapZoom = 'in';
+    zoom.lastChild.dataset.mapZoom = 'out';
     // World view resets the globe itself: the header's name now opens the front page (intro.html).
     ctl.appendChild(mk('gmdWorld', 'World view', ICON.globe, () => { if (typeof window.resetGlobeView === 'function') window.resetGlobeView(); }));
     ctl.appendChild(zoom);
