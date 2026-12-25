@@ -1,0 +1,317 @@
+[
+ {
+  "id": "simon-bolivar-cultural-centre-kingston",
+  "name": "Simón Bolívar Cultural Centre",
+  "location": "Kingston, Jamaica",
+  "city": "Kingston",
+  "country": "Jamaica",
+  "tier": "B",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Government of Jamaica budgeted $155.4 million and a loan from Venezuela's development bank BANDES $138.8 million for 2011/12, JIS reported. Institute of Jamaica runs it.",
+  "watch": "The Institute of Jamaica calls the centre a donation from Venezuela. The US Treasury put BANDES on its sanctions list in March 2019.",
+  "sources": [
+   "https://jis.gov.jm/funds-allocated-to-complete-simon-bolivar-cultural-centre/",
+   "https://jis.gov.jm/simon-bolivar-cultural-centre-open-week/",
+   "https://jis.gov.jm/?p=188778",
+   "https://instituteofjamaica.org.jm/plan-your-visit/",
+   "https://radiojamaicanewsonline.com/local/simon-bolivar-cultural-centre-officially-opened",
+   "https://home.treasury.gov/news/press-releases/sm636"
+  ],
+  "lat": 17.9723461,
+  "lon": -76.7917776,
+  "website": "https://instituteofjamaica.org.jm/",
+  "visit_url": "https://instituteofjamaica.org.jm/plan-your-visit/",
+  "address": "10-12 North Parade, Kingston",
+  "year_founded": 2015,
+  "opening_hours": "Mon to Thu 9:00 to 17:00; Fri 9:00 to 16:00",
+  "admission_fee": "",
+  "aliases": [
+   "Simon Bolivar Cultural Centre",
+   "SBCC"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Simon+Bolivar+Cultural+Centre+Kingston+Jamaica"
+    ],
+    "basis": "OpenStreetMap, name lookup: Simon Bolivar Cultural Centre, Church Street, Kingston (way 505779288)",
+    "retrieved": "2026-12-25"
+   },
+   "address": {
+    "urls": [
+     "https://jis.gov.jm/simon-bolivar-cultural-centre-open-week/",
+     "https://jis.gov.jm/?p=188778"
+    ],
+    "retrieved": "2026-12-25"
+   },
+   "year_founded": {
+    "urls": [
+     "https://jis.gov.jm/simon-bolivar-cultural-centre-open-week/",
+     "https://radiojamaicanewsonline.com/local/simon-bolivar-cultural-centre-officially-opened"
+    ],
+    "basis": "keys handed to the Institute of Jamaica on 2 April 2015 (JIS); opened by Portia Simpson Miller and Nicolás Maduro on 6 September 2015 (Radio Jamaica News)",
+    "retrieved": "2026-12-25"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://instituteofjamaica.org.jm/plan-your-visit/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "Government of Jamaica",
+   "Banco de Desarrollo Económico y Social de Venezuela (BANDES)",
+   "PetroCaribe Development Fund"
+  ],
+  "verification": "Opened JIS of 23 April 2011 (budget split, BANDES loan), JIS of 3 April 2015 (handover, $4.13 million, funders), JIS of 9 September 2018, the Institute of Jamaica visit page, Radio Jamaica News of 6 September 2015 and the US Treasury release of 22 March 2019. Second-checked 25 Dec 2026 under CHECKER.md and SLOP.md: Every fact opened: JIS of 23 April 2011 gives $155.4 million of government money and a BANDES loan of $138.8 million with no currency; the Institute of Jamaica page says the Venezuelan government donated the centre and gives the hours; the US Treasury release of 22 March 2019 lists BANDES. Tier B stands, and Nominatim returns the same point on Church Street.",
+  "changed": true
+ },
+ {
+  "id": "childrens-museum-of-southwest-louisiana-lake-charles",
+  "name": "Children's Museum of Southwest Louisiana",
+  "location": "Lake Charles, USA",
+  "city": "Lake Charles",
+  "country": "USA",
+  "tier": "B",
+  "flags": [
+   "Fossil fuels"
+  ],
+  "why_flagged": "CITGO marked a $1 million commitment in August 2022 and Phillips 66 gave $500,000 in July 2022 for the museum's home, Port Wonder. Both run oil refineries at Lake Charles.",
+  "size": "S",
+  "funding": "City of Lake Charles, Louisiana Department of Wildlife and Fisheries and its foundation are partners in the $20 million Port Wonder, a Deepwater Horizon restoration project.",
+  "watch": "OFAC names CITGO's parent CITGO Holding as owned or controlled by Venezuela's government. Amber Energy's purchase awaited a Treasury licence in September 2026.",
+  "sources": [
+   "https://www.prnewswire.com/news-releases/city-of-lake-charles-and-citgo-celebrate-1-million-donation-to-port-wonder-with-port-wonder-site-and-parking-garage-rehab-preview-301612031.html",
+   "https://americanpress.com/?p=250444",
+   "https://americanpress.com/?p=300813",
+   "https://gulfspillrestoration.noaa.gov/2025/04/lake-charles-home-nature-center-and-children-s-science-museum-completed",
+   "https://ofac.treasury.gov/faqs/topic/1581",
+   "https://www.ogj.com/general-interest/government/news/55405154/us-freezes-citgo-board-to-protect-pending-59-billion-acquisition"
+  ],
+  "lat": 30.2364316,
+  "lon": -93.2272287,
+  "website": "",
+  "visit_url": "",
+  "address": "1011 North Lakeshore Drive, Lake Charles, LA 70601",
+  "year_founded": null,
+  "opening_hours": "Mon to Sat 9:30 to 16:30 (American Press, April 2025)",
+  "admission_fee": "USD 16 for adults and children older than 23 months; senior citizens USD 14 (American Press, April 2025)",
+  "aliases": [
+   "Children's Museum of Lake Charles",
+   "Port Wonder"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Port+Wonder+Lake+Charles"
+    ],
+    "basis": "OpenStreetMap, name lookup: Port Wonder, 1011 North Lakeshore Drive, Lake Charles (way 1253740007)",
+    "retrieved": "2026-12-25"
+   },
+   "address": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Port+Wonder+Lake+Charles"
+    ],
+    "retrieved": "2026-12-25"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://americanpress.com/?p=302055"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "CITGO Petroleum Corporation",
+   "Phillips 66",
+   "City of Lake Charles",
+   "Louisiana Department of Wildlife and Fisheries",
+   "Louisiana Wildlife and Fisheries Foundation",
+   "Louisiana Trustee Implementation Group"
+  ],
+  "verification": "Opened the CITGO release of 24 August 2022, American Press of 27 July 2022, 20 March 2025 and 18 April 2025, the NOAA Gulf Spill Restoration notice of 24 April 2025, OFAC's Venezuela sanctions FAQ page (CITGO Holding as an entity owned or controlled by the Government of Venezuela) and Oil & Gas Journal of 15 September 2026. Second-checked 25 Dec 2026 under CHECKER.md and SLOP.md: Gifts, dates, hours, admission, partners and coordinates are confirmed, and Fossil fuels stands (two refiners, 2022). No opened page says in plain words that PDVSA owns CITGO (OFAC action and FAQ pages, Treasury release sm594, Oil & Gas Journal; citgo.com and two court sites did not open), so the PDVSA sentence is cut; the watch now carries OFAC's own FAQ wording on CITGO Holding and the Government of Venezuela, and funding no longer repeats the two gifts given in why_flagged.",
+  "changed": true
+ },
+ {
+  "id": "imperial-calcasieu-museum-lake-charles",
+  "name": "Imperial Calcasieu Museum",
+  "location": "Lake Charles, USA",
+  "city": "Lake Charles",
+  "country": "USA",
+  "tier": "B",
+  "flags": [
+   "Fossil fuels",
+   "Gambling"
+  ],
+  "why_flagged": "CITGO, an oil refiner, and L'Auberge Casino Resort are sponsors at the $1,000 level of the museum's 2026 gala, the Lighting of the Oak.",
+  "size": "S",
+  "funding": "Stine, Empire of the Seed and Karam Tree Service sponsored its 2026 gala at $2,500. Visit Lake Charles gave a grant for the gala.",
+  "watch": "OFAC names CITGO's parent CITGO Holding as owned or controlled by Venezuela's government. Amber Energy's purchase awaited a Treasury licence in September 2026.",
+  "sources": [
+   "https://imperialcalcasieumuseum.org/workshop/the-lighting-of-the-oak-2026/",
+   "https://imperialcalcasieumuseum.org/about/",
+   "https://www.prnewswire.com/news-releases/city-of-lake-charles-and-citgo-celebrate-1-million-donation-to-port-wonder-with-port-wonder-site-and-parking-garage-rehab-preview-301612031.html",
+   "https://ofac.treasury.gov/faqs/topic/1581",
+   "https://www.ogj.com/general-interest/government/news/55405154/us-freezes-citgo-board-to-protect-pending-59-billion-acquisition"
+  ],
+  "lat": 30.2133801,
+  "lon": -93.2221646,
+  "website": "https://imperialcalcasieumuseum.org/",
+  "visit_url": "https://imperialcalcasieumuseum.org/",
+  "address": "204 W. Sallier St., Lake Charles, LA 70601",
+  "year_founded": 1963,
+  "opening_hours": "Tue 10:00 to 14:00; Wed to Fri 10:00 to 15:00; Sat 10:00 to 14:00",
+  "admission_fee": "",
+  "aliases": [
+   "ICM"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Imperial+Calcasieu+Museum+Lake+Charles"
+    ],
+    "basis": "OpenStreetMap, name lookup: Imperial Calcasieu Museum, 204 West Sallier Street, Lake Charles (way 909141997)",
+    "retrieved": "2026-12-25"
+   },
+   "address": {
+    "urls": [
+     "https://imperialcalcasieumuseum.org/workshop/the-lighting-of-the-oak-2026/"
+    ],
+    "retrieved": "2026-12-25"
+   },
+   "year_founded": {
+    "urls": [
+     "https://imperialcalcasieumuseum.org/about/"
+    ],
+    "basis": "founded in 1963 (museum's About Us page)",
+    "retrieved": "2026-12-25"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://imperialcalcasieumuseum.org/workshop/the-lighting-of-the-oak-2026/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "CITGO Petroleum Corporation",
+   "L'Auberge Casino Resort",
+   "Stine",
+   "Empire of the Seed",
+   "Karam Tree Service",
+   "CHRISTUS Ochsner",
+   "Port of Lake Charles",
+   "Visit Lake Charles",
+   "Redwater Revenue",
+   "Fuerst, Carrier & Ogden",
+   "Louisiana Endowment for the Humanities"
+  ],
+  "verification": "Opened the museum's Lighting of the Oak 2026 page (sponsor levels, prices, grants, hours, address) and its About Us page (founded 1963), the CITGO release of 24 August 2022 (CITGO Lake Charles Refinery), OFAC's Venezuela sanctions FAQ page and Oil & Gas Journal of 15 September 2026. Second-checked 25 Dec 2026 under CHECKER.md and SLOP.md: The museum's own pages confirm the sponsors by price level, the Visit Lake Charles grant, the hours, the address and 1963, so it stands as an ordinary pin; Fossil fuels holds for a current refiner sponsor and Gambling holds because CHECKER.md counts casino resorts. The watch called CITGO a Venezuelan state asset, which no opened page says in those words: it is replaced by OFAC's FAQ wording, and funding no longer repeats the two sponsors named in why_flagged.",
+  "changed": true
+ },
+ {
+  "id": "bolivar-hall-london",
+  "name": "Bolívar Hall",
+  "location": "London, UK",
+  "city": "London",
+  "country": "UK",
+  "tier": "U",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Government of Venezuela bought Miranda House and three adjacent houses in 1978 and opened the hall in 1986, the venue's own description says.",
+  "watch": "The venue's text calls it a diplomatic institution. Embassy text posted in 2011 puts the Cultural Section two houses away in Miranda House.",
+  "sources": [
+   "https://www.skiddle.com/venues/2788/",
+   "https://www.waymarking.com/waymarks/wmDA4H_Venezuelan_Embassy_Grafton_Way_London_UK"
+  ],
+  "lat": 51.5235778,
+  "lon": -0.1378605,
+  "website": "",
+  "visit_url": "",
+  "address": "54 Grafton Way, London W1T 5DL",
+  "year_founded": 1986,
+  "opening_hours": "",
+  "admission_fee": "",
+  "aliases": [
+   "Bolivar Hall",
+   "Sala Bolívar"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Bolivar+Hall+London"
+    ],
+    "basis": "OpenStreetMap, name lookup: Bolivar Hall, 54 Grafton Way, Fitzrovia, London W1T 5DL (way 294886280)",
+    "retrieved": "2026-12-25"
+   },
+   "address": {
+    "urls": [
+     "https://www.skiddle.com/venues/2788/",
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Bolivar+Hall+London"
+    ],
+    "retrieved": "2026-12-25"
+   },
+   "year_founded": {
+    "urls": [
+     "https://www.skiddle.com/venues/2788/",
+     "https://www.waymarking.com/waymarks/wmDA4H_Venezuelan_Embassy_Grafton_Way_London_UK"
+    ],
+    "basis": "first opened its doors to the public in 1986 (venue description on Skiddle and Waymarking)",
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "Government of Venezuela"
+  ],
+  "verification": "Opened the venue description carried on Skiddle and the embassy text reproduced on Waymarking (posted 12 December 2011). Neither embassy site opened, so the owner's own page was not read and the row stays U. Second-checked 25 Dec 2026 under CHECKER.md and SLOP.md: Skiddle and Waymarking both carry the 1978 purchase and the 1986 opening, and Waymarking credits its text to the embassy's old site. No owner's page opened (the gob.ve embassy site returned 503, embavenez-uk.org now serves an unrelated site, Historic England returned 403), so the row stays U; the watch now dates the Cultural Section sentence to the 2011 post.",
+  "changed": true
+ },
+ {
+  "id": "arawak-house-of-culture-roseau",
+  "name": "Arawak House of Culture",
+  "location": "Roseau, Dominica",
+  "city": "Roseau",
+  "country": "Dominica",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "S",
+  "funding": "Government of Dominica spent EC$736,000 on repairs after Hurricane Maria of 2017. People's Republic of China paid for the EC$113,000 roof contract of January 2025.",
+  "watch": "A government notice of 14 May 2012 lists its upgrade among projects ALBA Cultural approved. The Sun found it silent in March 2024.",
+  "sources": [
+   "https://pressroomopm.gov.dm/government-signs-contract-for-arawak-house-of-culture-roof-renovation/",
+   "https://news.gov.dm/news/news-items/communities-and-schools-benefit-from-alba-cultural-training-program",
+   "https://sundominica.com/articles/whats-happening-with-the-arawak-house-of-culture-7246"
+  ],
+  "lat": 15.3008835,
+  "lon": -61.3863272,
+  "website": "",
+  "visit_url": "",
+  "address": "",
+  "year_founded": null,
+  "opening_hours": "",
+  "admission_fee": "",
+  "aliases": [
+   "Arawak"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Arawak+House+of+Culture+Roseau"
+    ],
+    "basis": "OpenStreetMap, name lookup: Arawak House of Culture, Kennedy Avenue, Potters Ville, Roseau (way 396804248)",
+    "retrieved": "2026-12-25"
+   }
+  },
+  "funders": [
+   "Government of Dominica",
+   "People's Republic of China"
+  ],
+  "verification": "Opened the Prime Minister's press office notice of 8 January 2025 (EC$736,000, EC$113,000, Chinese funds), the Government Information Service notice of 14 May 2012 (ALBA Cultural projects, Cuban trainer) and The Sun of 31 March 2024. Second-checked 25 Dec 2026 under CHECKER.md and SLOP.md: The Prime Minister's press office of 8 January 2025 confirms EC$736,000 of government money and Chinese funds for the EC$113,000 roof contract, so tier A stands. The notice of 14 May 2012 lists the upgrade among projects ALBA Cultural approved and records no payment, so ALBA Cultural leaves the funders list; 'It shut in 2017' is on no page, and no opened page ties ALBA Cultural to Venezuela.",
+  "changed": true
+ }
+]
