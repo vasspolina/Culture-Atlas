@@ -30,7 +30,7 @@ FOUND=re.compile(r"\b(foundations?|funds?|fonds|fondation|fondazione|stiftung|fu
 GENERIC=set(x.lower() for x in """Admissions Admission Tickets Ticket Donations Donation Memberships Membership Sponsorship Sponsors Sponsor Visitors Earned income Individual donors Grants Grant Revenue Public funding Private donors Private funding Corporate sponsors Retail Shop Events Rentals Fundraising Income Budget Operating budget Endowment Mostly Mainly Plus Also Other Others Various Several Some Many Free Funding Support Supported Founded""".split('\n')[0].split())
 GENERIC|={'admissions','tickets','donations','memberships','sponsors','visitors','earned income','individual donors','private donors','public funding','ticket sales','retail','shop','events','income','budget','endowment','revenue','grants'}
 PREFIX=re.compile(r"^(?:paid for by|paid by|funded (?:mainly |mostly |largely |directly |primarily |partly |chiefly |principally |wholly |entirely |jointly |largely |in part )?by|financed (?:mainly |mostly |largely |directly |primarily |partly )?by|supported (?:mainly |mostly |largely |directly |primarily |partly |principally )?by|funding (?:comes )?from|mainly|mostly|largely|plus|also|and|with|including|sponsors include|sponsors:|sponsored by|backed by|run by|owned by|operated by|founder|donors? include)\s+",re.I)
-MONEY=re.compile(r"(?:US\$|[$£€¥]|CHF|JPY|RON|DKK|SEK|NOK|AUD|CAD|NZD|BRL|MXN|INR|CNY|RMB|KRW|PLN|CZK|HUF|ZAR|TRY|RUB)\s?\d[\d.,]*\s?(?:[MmBbKk]\b|million|billion|bn|m\b)?",re.I)
+MONEY=re.compile(r"(?:US\$|\bA\$|[$£€¥]|CHF|JPY|RON|DKK|SEK|NOK|AUD|CAD|NZD|BRL|MXN|INR|CNY|RMB|KRW|PLN|CZK|HUF|ZAR|TRY|RUB|UAH)\s?\d[\d.,]*\s?(?:[MmBbKk]\b|million|billion|bn|m\b)?",re.I)
 SPLIT=re.compile(r",|;|\band\b|\bplus\b|\bwith\b|\bvia\b|\bthrough\b|\bfrom\b| & |\bplus\b|:")
 def norm(s):
     s=s.lower(); s=re.sub(r"\b(the|foundations?|funds?|fonds|stiftung|fondation|inc|ltd|llc|plc|co|corp|corporation|group|philanthropies)\b"," ",s); return re.sub(r"[^a-z0-9]","",s)
@@ -271,6 +271,8 @@ def protect_names(text):
     out.append(text[pos:]);text=''.join(out)
     text=re.sub(r"\bRepublic and Canton of\b","Republic \u0002 Canton of",text)
     text=re.sub(r"\bCHARLES & KEITH\b","CHARLES \u0003 KEITH",text)
+    text=re.sub(r"\bJen-Hsun & Lori Huang\b","Jen-Hsun \u0003 Lori Huang",text)
+    text=re.sub(r"\bPatriots and Veterans Affairs\b","Patriots \u0002 Veterans Affairs",text)
     return text
 def unprotect(s): return s.replace('\u0001',',').replace('\u0002','and').replace('\u0003','&')
 # A list heading ("Partners:", "Named supporters:", "Main sponsors:", "Gold sponsors include") is not a funder; only the
