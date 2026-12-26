@@ -15639,8 +15639,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // already says is not said again from the archive (sayAlreadyInDetails). No pills, no source chips: a source is a link in the
     // text or a name in brackets, and archive items say once that they are reported, not verified.
     // A "Unverified:" label before a claim is deleted wherever record text is set (user, 3 Nov 2026): the words that follow
-    // it are kept, opening with a capital where the label opened a sentence.
-    const proseUnlabel = (t) => String(t || '').replace(/(^|[.!?…]["”’')\]]?\s+)Unverified:\s*(\S)/g, (m, pre, c) => pre + c.toUpperCase());
+    // it are kept, opening with a capital where the label opened a sentence. A label that follows another ("Loans: Unverified:
+    // journalist ...", one funding point, found by tests/record-rules.test.mjs, 26 Dec 2026) goes the same way.
+    const proseUnlabel = (t) => String(t || '').replace(/(^|[.!?…:]["”’')\]]?\s+)Unverified:\s*(\S)/g, (m, pre, c) => pre + c.toUpperCase());
     const proseEnd = (t) => { t = proseUnlabel(String(t || '')).replace(/\s+/g, ' ').trim(); return !t ? '' : /[.!?…]["”’')\]]?$/.test(t) ? t : t + '.'; };
     const proseCap = (t) => String(t || '').replace(/^\s*(\S)/, (m, c) => c.toUpperCase());
     const proseSay = (items) => (items || []).map(proseEnd).filter(Boolean).join(' ');
