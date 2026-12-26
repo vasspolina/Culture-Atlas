@@ -7,8 +7,8 @@ Takes a JSON file holding a list of items written as notes/gossip-criteria.md §
      already the address of an item on the same space (the same story twice);
   2. numbers them (`id` may be left out or set to "NEW") and appends them to data/gossip_items.json;
   3. runs the records pipeline: attach_gossip, clean_data, embed_data, check_repetition, build_live_feed;
-  4. moves the release on by one (CACHE_NAME in sw.js, ATLAS_RELEASE and the sw.js registration in index.html, and the
-     `?v=` on assets/institutions.js), so open pages and the service worker take the new records;
+  4. moves the release on by one (CACHE_NAME in sw.js, ATLAS_RELEASE and the sw.js registration in index.html), so open
+     pages reload; embed_data has already put the new records' hash in their address;
   5. adds a line to the log at the foot of notes/daily-reports.md.
 
 Nothing is written unless every item passes: a refused item stops the run and data/gossip_items.json is left as it was.
@@ -60,9 +60,6 @@ def bump_release():
         if page.count(a) != 1:
             sys.exit('index.html: expected one %r, found %d; release not moved' % (a, page.count(a)))
         page = page.replace(a, b)
-    page, n = re.subn(r'(assets/institutions\.js\?v=)\d+', r'\g<1>' + new, page)
-    if n != 1:
-        sys.exit('index.html: expected one assets/institutions.js tag, found %d' % n)
     (ROOT / 'index.html').write_text(page, encoding='utf-8')
     return new
 

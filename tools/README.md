@@ -87,7 +87,7 @@ Each description below is the script's own docstring; read the script for detail
 | `unlabel_repeats.py` | No label that its own line says again: the label check for the text of institutions.json. |
 | `clean_data.py` | Rules that decide what the page is allowed to show from institutions.json. |
 | `editor.py` | The data editor: |
-| `embed_data.py` | Rewrite assets/institutions.js, the institution data the page loads, from institutions.json (after tools/clean_data.py). |
+| `embed_data.py` | Rewrite assets/institutions.js, the institution data the page loads, from institutions.json (after tools/clean_data.py), and put the hash of what it wrote in the file's address. |
 | `geocode_pins.py` | Look up every record's building on OpenStreetMap (Nominatim) and write what it finds to a review file. |
 | `grade_bureaucracy.py` | The bureaucracy level (1 to 5) of a record, worked out from the facts in its `bureaucracy` block. |
 | `grade_funding.py` | Funding transparency rating: |
