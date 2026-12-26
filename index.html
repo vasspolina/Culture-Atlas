@@ -14805,15 +14805,33 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       </div>`;
     }
 
-    // What employees report on review sites: a summary of the 84 Glassdoor and Kununu reviews the records carry (51 spaces), written
-    // 26 December 2026. The Reddit posts on the records are news threads, not staff accounts, so they are left out.
-    const EMPLOYEE_REPORT = [
-      '84 staff reviews of 51 museums and arts venues, 71 from Glassdoor and 13 from Kununu. They are anonymous and have not been checked.',
-      'Colleagues get the most praise, and many reviewers like being around the art. Some mention flexible hours or getting into shows. Three, at MoMA and the Hayward Gallery, credit the union.',
-      'Pay is the most common complaint. Reviewers at Tate Modern, the Barbican and Cooper Hewitt say it is too low to live on. Many people see little chance of promotion. Others describe slow management, short staffing, casual contracts with unreliable hours, and unpaid internships.',
-      'A few make more serious allegations: bullying, racism, favouritism, payments that came months late, and a restructuring aimed at outspoken staff.',
-      'Staff at the Met voted to join a union, UAW Local 2110, in January 2026.',
+    // What employees report: one review each from named museums, not a summary of all of them (user, 26 Dec 2026: "this is not a
+    // concrete example/case about museum"). Each case is [space, id of the account on its record, what it says]; the date and the
+    // link come from the record, and a case whose account leaves the record is not shown.
+    const EMPLOYEE_CASES = [
+      ['The Metropolitan Museum of Art (The Met)', 'R52', 'A security officer praises the health insurance but alleges racism, poor treatment of security staff and unequal pay rises.'],
+      ['Solomon R. Guggenheim Museum', 'R08', 'A visitor experience assistant alleges that there are too few staff since the layoffs and that schedules come at the last minute.'],
+      ['Hayward Gallery (Southbank Centre)', 'R79', 'An employee of the Southbank Centre alleges that a restructuring targets outspoken staff and replaces experienced workers with junior hires.'],
+      ['Barbican Centre', 'R43', 'A ticket sales advisor likes the colleagues and the flexible hours but says the pay is too low for London.'],
+      ['Royal Academy of Arts', 'R47', 'A content editor calls the staff talented but alleges wage suppression, redundancies and financial mismanagement.'],
+      ['Design Museum', 'R82', 'An assistant curatorial researcher reports an unpaid internship and expenses that were not fully paid back.'],
+      ['Humboldt Forum', 'R34', 'A freelancer alleges that payments came months late.'],
+      ['Berlinische Galerie', 'R66', 'A production freelancer feels trusted but reports fifteen years without a permanent post.'],
+      ['National Portrait Gallery', 'R136', 'A visitor experience assistant praises the duty managers and the chance to develop talks.'],
     ];
+    function employeeCasesHtml() {
+      const rows = EMPLOYEE_CASES.map(([name, id, text]) => {
+        const inst = ALL_INSTITUTIONS.find(i => i.name === name);
+        const a = inst && ((inst.gossip_data || {}).accounts || []).find(x => x.id === id);
+        if (!a) return '';
+        const v = accountView(a, inst);
+        const url = ((a.sources || [])[0] || {}).url || '';
+        const label = escapeHtml([v.where.replace(/ review$/, '').replace(/^kununu/, 'Kununu'), v.date].filter(Boolean).join(', ').replace(/ /g, '\u00a0'));
+        const src = /^https:\/\//.test(url) ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+        return `<p><a href="#" class="inst-link" data-name="${escapeHtml(name)}">${escapeHtml(name)}</a>: ${escapeHtml(text)} (${src})</p>`;
+      }).join('');
+      return `<p>One anonymous staff review from each of these museums. The reviews have not been checked.</p>${rows}`;
+    }
     // Funding transparency rating, stored as 1 (highest disclosure) to 5 by tools/grade_funding.py from what each record proves, and named
     // by letter on the page: A, B, C, D, F (no E, as in school marks).
     // A record without an independently sourced funder roster has no grade. The colour is the block the grade takes on the map and the record.
@@ -19751,7 +19769,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         answer(`<p>${top.length} ${byCity ? 'cities' : 'countries'}, with the most museums in ${top.slice(0, 8).map(([k, c]) => `${escapeHtml(k)} (${c})`).join(', ')}.</p>`);
         return;
       }
-      // What employees report: the summary of the accounts on the records, and the count on the space in view.
+      // What employees report: the accounts of the space in view, or else one case each from named museums.
       if (target && asks(/\b(what (do )?(employees|staff|workers) (say|report|think)|employee (reviews?|accounts?)|staff (reviews?|accounts?)|glassdoor|kununu|working conditions|work(ing)? (there|here|at))\b/) && await askModel()) return;
       if (asks(/\b(what (do )?(employees|staff|workers) (say|report|think)|employee (reviews?|accounts?)|staff (reviews?|accounts?)|glassdoor|kununu|working conditions|work(ing)? (there|here|at))\b/)) {
         // A place with no space named: its spaces that have accounts.
@@ -19759,7 +19777,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           const here = ALL_INSTITUTIONS.filter(i => inScope(i, place) && ((i.gossip_data || {}).accounts || []).length).sort((a, b) => a.name.localeCompare(b.name));
           if (here.length) { listOf(here, `${plural(here.length, 'museum', 'museums')} in ${escapeHtml(place)} with posts by staff (shown in Gossip mode)${here.length > 12 ? '. The first 12' : ''}:`, true); return; }
         }
-        // The space in view leads, with what its own accounts say; the summary of all of them follows. A space with no account gets the summary alone.
+        // The space in view leads, with what its own accounts say. A space with no account gets the cases from named museums.
         const mine = target ? ((target.gossip_data || {}).accounts || []) : [];
         const own = mine.map(a => {
           const v = accountView(a, target);
@@ -19777,8 +19795,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
             // The space whose accounts were just given: what else its own record answers, never the employee question again.
             ? chipsAbout(target, 3, [/\b(employees|staff|workers)\b/i])
             : ['What do critics say?', 'How are museums graded?', ...freshChips(1, ['What do critics say?', 'How are museums graded?'])];
-        // A space with its own accounts is answered by them alone; the summary of all spaces is for a question that names none, or a space with none.
-        answer(lead + (mine.length ? '' : EMPLOYEE_REPORT.map(t => `<p>${escapeHtml(t)}</p>`).join('')) + note, staffChips, true);
+        // A space with its own accounts is answered by them alone; the cases from named museums are for a question that names none, or a space with none.
+        answer(lead + (mine.length ? '' : employeeCasesHtml()) + note, staffChips, true);
         return;
       }
       // The critical frames (data/research_attach/institutional_critiques.json): quotations with author, title, publication and date, one frame per museum type.
