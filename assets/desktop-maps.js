@@ -23,6 +23,9 @@
     plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>',
+    turnL: '<path d="M5 12a7.5 7.5 0 1 0 2.6-5.7"/><path d="M7.9 2.4v4.2h4.2"/>',
+    turnR: '<path d="M19 12a7.5 7.5 0 1 1-2.6-5.7"/><path d="M16.1 2.4v4.2h-4.2"/>',
+    tilt: '<path d="M7 7h10l4 10H3z"/><path d="M5.2 12h13.6M12 7v10"/>',
     layers: '<path d="M12 3 2.5 8.5 12 14l9.5-5.5z"/><path d="m4.6 12.3-2.1 1.2L12 19l9.5-5.5-2.1-1.2"/>',
   };
 
@@ -271,6 +274,17 @@
     zoom.lastChild.dataset.mapZoom = 'out';
     // World view resets the globe itself: the header's name now opens the front page (intro.html).
     ctl.appendChild(mk('gmdWorld', 'World view', ICON.globe, () => { if (typeof window.resetGlobeView === 'function') window.resetGlobeView(); }));
+    // Turn and tilt (user, 26 Dec 2026: "make sure I can rotate the map somehow, like Google Maps"). The buttons' tips also
+    // name the drag that does it. Tilt is the street map's alone: the world map is flat.
+    const DRAG_TIP = ', or drag with the right button or Shift';
+    [['gmdTurnLeft', 'Turn the map left', ICON.turnL, 1], ['gmdTurnRight', 'Turn the map right', ICON.turnR, -1]].forEach(([id, label, icon, dir]) => {
+      const b = mk(id, label, icon, () => window.atlasTurnMap && window.atlasTurnMap(dir));
+      b.title = label + DRAG_TIP;
+      ctl.appendChild(b);
+    });
+    const tilt = mk('gmdTilt', 'Tilt the map or lay it flat', ICON.tilt, () => window.atlasTiltMap && window.atlasTiltMap());
+    tilt.title = 'Tilt the map or lay it flat' + DRAG_TIP;
+    ctl.appendChild(tilt);
     ctl.appendChild(zoom);
     app.appendChild(ctl);
     // The location button is the phone's (assets/phone-maps.js); here it joins the stack, over the zoom.

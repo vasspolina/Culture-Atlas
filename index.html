@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1289"></script>
+  <script src="assets/load-image-data.js?v=1290"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1289">
-  <link rel="stylesheet" href="assets/sheet.css?v=1289">
-  <script src="assets/config.js?v=1289"></script>
-  <script src="assets/analytics.js?v=1289"></script>
-  <script src="assets/subtopic.js?v=1289"></script>
-  <script src="assets/record-questions.js?v=1289"></script>
-  <script src="assets/landing.js?v=1289"></script>
-  <script src="assets/names.js?v=1289"></script>
-  <script src="assets/grounding.js?v=1289"></script>
-  <script src="assets/repeats.js?v=1289"></script>
-  <script src="assets/plain-words.js?v=1289"></script>
-  <script src="assets/critic-answer.js?v=1289"></script>
-  <script src="assets/intro-narration.js?v=1289"></script>
-  <script src="assets/first-search.js?v=1289"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1290">
+  <link rel="stylesheet" href="assets/sheet.css?v=1290">
+  <script src="assets/config.js?v=1290"></script>
+  <script src="assets/analytics.js?v=1290"></script>
+  <script src="assets/subtopic.js?v=1290"></script>
+  <script src="assets/record-questions.js?v=1290"></script>
+  <script src="assets/landing.js?v=1290"></script>
+  <script src="assets/names.js?v=1290"></script>
+  <script src="assets/grounding.js?v=1290"></script>
+  <script src="assets/repeats.js?v=1290"></script>
+  <script src="assets/plain-words.js?v=1290"></script>
+  <script src="assets/critic-answer.js?v=1290"></script>
+  <script src="assets/intro-narration.js?v=1290"></script>
+  <script src="assets/first-search.js?v=1290"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1289"></script>
+  <script src="assets/load-image.js?v=1290"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1221,8 +1221,8 @@ return maplibregl$1;
   <!-- ========================================================= -->
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
-  <script src="assets/institutions.js?v=1289"></script>
-  <script src="assets/money-ids.js?v=1289"></script>
+  <script src="assets/institutions.js?v=1290"></script>
+  <script src="assets/money-ids.js?v=1290"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7224,6 +7224,7 @@ return maplibregl$1;
           pitch: 35,
           bearing: 0,
           antialias: true,
+          boxZoom: false,   // Shift with a drag turns the map (turnsMap)
           // Glyph ranges the label font does not have are fetched from OpenFreeMap's Noto Sans. Without this, a tile with one
           // label outside assets/glyphs (Arabic in Baghdad, from zoom 14 in) hit a 404, MapLibre dropped the whole tile, and the
           // street map went blank as soon as it was zoomed in.
@@ -7237,6 +7238,9 @@ return maplibregl$1;
           // (ODbL) still asks for a visible credit somewhere a reader can find it; the source keeps its attribution string for that.
           attributionControl: false
         });
+
+        // A wheel notch goes as far here as on the globe (1.3 times); MapLibre's own rate is a good deal slower.
+        if (cityVectorMap.scrollZoom && cityVectorMap.scrollZoom.setWheelZoomRate) cityVectorMap.scrollZoom.setWheelZoomRate(1 / 300);
 
         // The compass turns with the bearing and nothing else. With visualizePitch on, MapLibre also tilts the arrow (rotateX) and
         // scales it by 1 + pitch/90 (1.13 at the 38 degrees the street map opens at, 1.32 at the 55 a record flies to), so the
@@ -7276,12 +7280,18 @@ return maplibregl$1;
         const streetTopSync = () => {
           const host = mapEl.parentElement;
           if (!streetBanner || !host) return;
+          // Setting the padding ends a camera move: while the map closes in from the globe it waits (streetEnterHeld).
+          const wait = streetEntryUntil - performance.now();
+          if (wait > 0) { setTimeout(streetTopSync, wait + 30); return; }
+          // The same for a flight to a city or a building: set under way, the padding stopped it where it was.
+          if (typeof cityVectorMap.isMoving === 'function' && cityVectorMap.isMoving()) { cityVectorMap.once('moveend', () => setTimeout(streetTopSync, 0)); return; }
           const b = streetBanner.getBoundingClientRect(), h = host.getBoundingClientRect();
           if (!b.height) return;   // the line is hidden: keep the last measure
           const top = Math.max(0, Math.round(b.bottom - h.top));
           const pad = window.matchMedia('(min-width: 768px)').matches ? top : 0;
           if (pad !== streetPadTop && typeof cityVectorMap.setPadding === 'function') { streetPadTop = pad; cityVectorMap.setPadding({ top: pad, bottom: 0, left: 0, right: 0 }); }
         };
+        streetPadSync = streetTopSync;
         if (streetBanner && typeof ResizeObserver === 'function') new ResizeObserver(streetTopSync).observe(streetBanner, { box: 'border-box' });
         window.addEventListener('resize', streetTopSync);
         cityVectorMap.on('load', streetTopSync);
@@ -7420,6 +7430,7 @@ return maplibregl$1;
         const had = tagOffsetCache.get(lbl);
         if (had && had.key === key) return had.offs;
         const was = TAG_SIDES.find(c => lbl.classList.contains(c));
+        lbl.style.translate = ''; lbl.dataset.lift = '';
         const offs = {};
         for (const side of TAG_SIDES) {
           lbl.classList.remove(...TAG_SIDES);
@@ -7432,6 +7443,24 @@ return maplibregl$1;
         tagOffsetCache.set(lbl, { key, offs });
         return offs;
       }
+      // THE NAME STANDS OVER THE BUILDING (user, 26 Dec 2026: "i cant see I can't see the building behind this pin with the
+      // text. Please put pin above the museum so you can see the building, how it's drawn"). A name's tail pointed at the
+      // space's place on the ground, and under the tilted camera the building stands up into the picture from there, behind the
+      // name. Where the space's building is drawn, the name is raised to the top of it on the screen and centred over it.
+      const labelLiftOf = (inst, pr, edge) => {
+        const pts = inst && typeof xrayTopOf === 'function' ? xrayTopOf(inst) : null, tr = cityVectorMap && cityVectorMap.transform;
+        if (!pts || !tr || !tr.pixelMatrix) return null;
+        const m = tr.pixelMatrix, W = tr.worldSize;
+        let l = Infinity, rr = -Infinity, t = Infinity, b = -Infinity;
+        for (const p of pts) {
+          const x = p[0] * W, y = p[1] * W, z = p[2], w = m[3] * x + m[7] * y + m[11] * z + m[15];
+          if (!(w > 0)) return null;
+          const sx = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, sy = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w;
+          if (sx < l) l = sx; if (sx > rr) rr = sx; if (sy < t) t = sy; if (sy > b) b = sy;
+        }
+        return { x: edge.left + (l + rr) / 2 - (pr.left + pr.right) / 2, y: edge.top + t - pr.top, top: edge.top + t, bottom: edge.top + b, left: edge.left + l, right: edge.left + rr };
+      };
+      let liftById = null;
       function resolveCityMarkerCollisions() {
         if (typeof document === 'undefined') return;
         const labels = Array.from(document.querySelectorAll('.custom-inst-pin .inst-pin-label'));
@@ -7449,7 +7478,9 @@ return maplibregl$1;
         // buttons, pills and title lie over the top, and the record card or the question box over the foot. A name there is
         // cut or sits under them. The band is measured, not guessed: the pills wrap to one, two or three rows.
         const band = typeof window.atlasPhoneMapBand === 'function' ? window.atlasPhoneMapBand() : null;
-        const view = band || edge;
+        // On a desktop the map's name and the city's line lie over its top; the camera's padding is their depth (streetTopSync).
+        const padTop = edge && cityVectorMap && typeof cityVectorMap.getPadding === 'function' ? cityVectorMap.getPadding().top || 0 : 0;
+        const view = band || (edge && padTop ? { left: edge.left, right: edge.right, top: edge.top + padTop, bottom: edge.bottom } : edge);
         const offMap = r => !!view && view.right - view.left > 0 && (r.left + BUFFER < view.left || r.right - BUFFER > view.right || r.top + BUFFER < view.top || r.bottom - BUFFER > view.bottom);
 
         // Read everything first: the marks, every shown pin's box and its tag's four positions.
@@ -7466,7 +7497,19 @@ return maplibregl$1;
           const was = TAG_SIDES.find(c => lbl.classList.contains(c)) || null;
           items.push({ lbl, pin, pr, was, placed: !!was && !lbl.classList.contains('collision-occluded'), active: !!currentActiveId && idOf(lbl) === currentActiveId });
         });
-        items.forEach(it => { if (!it.hidden) it.offs = tagOffsets(it.lbl, it.pin, it.pr, poster); });
+        if (!liftById) { liftById = new Map(); ALL_INSTITUTIONS.forEach(i => liftById.set(String(i.id || i.name), i)); }
+        items.forEach(it => {
+          if (it.hidden) return;
+          it.offs = tagOffsets(it.lbl, it.pin, it.pr, poster);
+          const up = edge ? labelLiftOf(liftById.get(String(idOf(it.lbl))), it.pr, edge) : null, o = it.offs['label-pos-top'];
+          if (!up || !o) return;
+          // The name's foot, with its tail, ends at the building's top; it is never lower than it stood before.
+          let dy = Math.min(0, up.y - 11 - (o.t + o.h));
+          // Closer in than the building fits, the name of the open space stays on the map, at its top edge.
+          if (it.active && view && up.bottom > view.top && up.top < view.bottom) dy = Math.max(dy, Math.min(0, view.top + 8 - (it.pr.top + o.t)));
+          it.lift = { x: Math.round(up.x), y: Math.round(dy) };
+          it.offs = Object.assign({}, it.offs, { 'label-pos-top': { l: o.l + it.lift.x, t: o.t + it.lift.y, w: o.w, h: o.h } });
+        });
 
         // A mark that lands on another mark is drawn small on a phone (assets/atlas.css), so a cluster reads as a cluster.
         if (window.innerWidth < 768) {
@@ -7512,6 +7555,8 @@ return maplibregl$1;
           const lbl = it.lbl;
           TAG_SIDES.forEach(c => { if (c !== it.side && lbl.classList.contains(c)) lbl.classList.remove(c); });
           if (it.side && !lbl.classList.contains(it.side)) lbl.classList.add(it.side);
+          const at = it.lift && (it.side === 'label-pos-top' || it.active) ? it.lift.x + 'px ' + it.lift.y + 'px' : '';
+          if (lbl.dataset.lift !== at) { lbl.dataset.lift = at; lbl.style.translate = at; }
           if (lbl.classList.contains('collision-occluded') !== it.occluded) lbl.classList.toggle('collision-occluded', it.occluded);
         });
       }
@@ -7602,6 +7647,7 @@ return maplibregl$1;
       // Once more where the camera comes to rest, so the tags are placed from where the pins finally are.
       cityVectorMap.on('moveend', () => {
         if (tagFrame) { cancelAnimationFrame(tagFrame); tagFrame = 0; }
+        if (streetPinsMore) streetPinsMore();
         resolveCityMarkerCollisions();
         if (typeof xrayTownSync === 'function') xrayTownSync();
       });
@@ -7633,10 +7679,11 @@ return maplibregl$1;
       // wheel, pinch or button counts as theirs too; a flyTo between cities, with no input from the reader, still does not.
       let lastMapInput = 0;
       const mapBoxEl = document.getElementById('cityMapContainer');
-      if (mapBoxEl) ['wheel', 'touchmove', 'pointerdown'].forEach(t => mapBoxEl.addEventListener(t, () => { lastMapInput = performance.now(); }, { passive: true, capture: true }));
+      if (mapBoxEl) ['wheel', 'touchmove', 'pointerdown'].forEach(t => mapBoxEl.addEventListener(t, (e) => { lastMapInput = performance.now(); if (t === 'wheel') lastPointer = { x: e.clientX, y: e.clientY }; else lastPointer = null; }, { passive: true, capture: true }));
+      if (mapBoxEl) mapBoxEl.addEventListener('wheel', (e) => { if (performance.now() < streetEntryUntil) { e.preventDefault(); e.stopPropagation(); } }, { passive: false, capture: true });
       const leaveIfZoomedOut = (e) => {
         const byReader = (e && e.originalEvent) || performance.now() - lastMapInput < 600;
-        if (byReader && cityVectorMap.getZoom() <= 8 && isCityStreetViewActive) {
+        if (byReader && performance.now() > streetEntryUntil && cityVectorMap.getZoom() <= 8 && isCityStreetViewActive) {
           exitCityStreetView({ keepView: true });
         }
       };
@@ -9087,9 +9134,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (!(e > w) || !(no > so)) return;
       const lat = (so + no) / 2, k = Math.cos(lat * Math.PI / 180);
       const reach = Math.hypot((e - w) * 111320 * k, (no - so) * 111320) + top * 0.4, size = xrayMapSize();
-      const zoom = Math.max(15.4, Math.min(18.6, Math.log2(78271.5 * k * 0.9 * Math.min(size.w, size.h) / Math.max(reach, 10))));
+      // The name stands over the building, so the building is set a little under the middle of the map in sight: on a phone
+      // that is the band between the title and the card.
+      const band = typeof window.atlasPhoneMapBand === 'function' ? window.atlasPhoneMapBand(true) : null;
+      const seen = band && !band.full ? band.bottom - band.top - 60 : size.h;
+      const offset = band && !band.full ? [0, Math.round((band.top + band.bottom) / 2 - (band.map.top + band.map.bottom) / 2) + 34] : [xrayFlyOffset()[0], xrayFlyOffset()[1] + 30];
+      const zoom = Math.max(15.4, Math.min(18.6, Math.log2(78271.5 * k * 0.9 * Math.min(size.w, Math.max(160, seen)) / Math.max(reach, 10))));
       const cam = XRAY_CAMERAS[XRAY.mode] || XRAY_CAMERAS.xray;
-      cityVectorMap.easeTo({ center: [(w + e) / 2, lat], zoom, pitch: cam.pitch, bearing: b.view != null ? b.view : cam.bearing, duration: 700, essential: true, offset: xrayFlyOffset() });
+      cityVectorMap.easeTo({ center: [(w + e) / 2, lat], zoom, pitch: cam.pitch, bearing: b.view != null ? b.view : cam.bearing, duration: 700, essential: true, offset });
     }
     // A wall's lines: its foot, its top, and a standing edge where the wall turns a corner. A curved wall is mapped as many
     // short straight runs, and an edge at each of them made a fence of it (the Louvre); a turn under 20 degrees gets none.
@@ -9116,6 +9168,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const all = volumes.concat(xrayTown.volumes);
       src.setData({ type: 'FeatureCollection', features: all.map(w => ({ type: 'Feature', properties: { b: w.b, h: w.h }, geometry: { type: 'Polygon', coordinates: w.rings ? w.rings.map(shut) : [shut(w.ring)] } })) });
       shell.setSegments(xrayTown.segs.length ? segs.concat(xrayTown.segs) : segs);
+      if (typeof window.resolveCityMarkerCollisions === 'function') window.resolveCityMarkerCollisions();
       return true;
     }
     // A building's shell, part by part, each at its own heights, so wings and towers keep theirs: the walls to the eave as a
@@ -9148,14 +9201,29 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // only when the set of buildings changed.
     const XRAY_TOWN_ZOOM = 15.2, XRAY_TOWN_MAX = 80;
     const xrayOwn = { segs: [], volumes: [] };
-    const xrayTown = { segs: [], volumes: [], kept: new Map(), key: '', byId: null };
+    const xrayTown = { segs: [], volumes: [], kept: new Map(), key: '', byId: null, drawn: new Map() };
+    // The corners of a drawn building, foot and roof, as map points with a height in metres; null where none is drawn. Kept
+    // by the list of lines it was read from, since the names ask on every frame of a move.
+    const xrayTopKept = new WeakMap();
+    function xrayTopOf(inst) {
+      const segs = XRAY.inst === inst ? xrayOwn.segs : xrayTown.drawn.get(String(inst.id || inst.name));
+      if (!segs || !segs.length) return null;
+      let pts = xrayTopKept.get(segs);
+      if (!pts) {
+        const seen = new Map();
+        segs.forEach(sg => sg.forEach(p => seen.set(p[0] + ',' + p[1] + ',' + (p[2] || 0), p)));
+        pts = Array.from(seen.values()).map(p => { const c = maplibregl.MercatorCoordinate.fromLngLat([p[0], p[1]]); return [c.x, c.y, p[2] || 0]; });
+        xrayTopKept.set(segs, pts);
+      }
+      return pts;
+    }
     function xrayTownSet(segs, volumes, key) {
       if (key === xrayTown.key) return;
       xrayTown.segs = segs; xrayTown.volumes = volumes; xrayTown.key = key;
       xrayShellSet(xrayOwn.segs, xrayOwn.volumes);
     }
     function xrayTownSync() {
-      if (!cityVectorMap || !isCityStreetViewActive || typeof cityVectorMap.getZoom !== 'function' || cityVectorMap.getZoom() < XRAY_TOWN_ZOOM) { xrayTownSet([], [], ''); return; }
+      if (!cityVectorMap || !isCityStreetViewActive || typeof cityVectorMap.getZoom !== 'function' || cityVectorMap.getZoom() < XRAY_TOWN_ZOOM) { xrayTown.drawn = new Map(); xrayTownSet([], [], ''); return; }
       if (!xrayLayersReady() || !cityScreenLayer('xray-shell')) return;
       if (!xrayTown.byId) { xrayTown.byId = new Map(); ALL_INSTITUTIONS.forEach(i => xrayTown.byId.set(String(i.id || i.name), i)); }
       const size = xrayMapSize(), near = [];
@@ -9169,7 +9237,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         near.push({ inst, d: Math.hypot(pt.x - size.w / 2, pt.y - size.h / 2) });
       });
       near.sort((a, b) => a.d - b.d);
-      const segs = [], volumes = [], key = [], seen = new Set();
+      const segs = [], volumes = [], key = [], seen = new Set(), drawn = new Map();
       near.slice(0, XRAY_TOWN_MAX).forEach(({ inst }) => {
         const id = String(inst.id || inst.name);
         let had = xrayTown.kept.get(id);
@@ -9184,6 +9252,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           if (mapped !== undefined) xrayTown.kept.set(id, had);
         }
         xrayFacadeMark(inst, had.mark);
+        drawn.set(id, had.segs);
         // Two spaces in one building: the building is drawn once.
         if (seen.has(had.at)) return;
         seen.add(had.at);
@@ -9191,6 +9260,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         had.segs.forEach(sg => segs.push(sg));
         had.volumes.forEach(v => volumes.push(v));
       });
+      xrayTown.drawn = drawn;
       xrayTownSet(segs, volumes, key.join('|'));
     }
     window.xrayTownSync = xrayTownSync;
@@ -9517,6 +9587,25 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasCityPlace = (name, place) => cityPlaceFor(name, place || null);
     window.atlasCityInsts = (name, place) => cityInstsNear(name, place || cityPlaceFor(name, null));
 
+    // Set by zoomPastGlobe while it opens the street map: the place held, where it stands, and the globe's scale there.
+    const STREET_PINS_MAX = 400, streetPinned = new Set();
+    let streetPinsMore = null, streetPadSync = null;
+    let streetEntry = null;
+    let streetEntryUntil = 0;   // the closing-in is under way: a wheel still turning neither stops it nor counts as zooming out
+    function streetEnterHeld(h) {
+      const map = cityVectorMap, cr = canvas.getBoundingClientRect(), mr = map.getContainer().getBoundingClientRect();
+      const x = h.x + cr.left - mr.left, y = h.y + cr.top - mr.top, at = [h.lon, h.lat];
+      // Far enough out that a few pixels' miss keeps the place in view; every space in view gets its pin (streetPinsMore).
+      const zoom = h.city ? 10 : 9.2;
+      if (map.stop) map.stop();
+      if (streetPadSync) streetPadSync();
+      map.jumpTo({ center: at, zoom: h.zoom, pitch: 0, bearing: h.bearing });
+      const c = map.project(map.getCenter());
+      map.jumpTo({ center: map.unproject([2 * c.x - x, 2 * c.y - y]) });
+      streetEntryUntil = performance.now() + 900;
+      map.easeTo({ zoom, bearing: mapTurned ? h.bearing : 0, pitch: 35, around: at, duration: 850, essential: true });
+    }
+
     function openCityStreetView(cityName, targetLat, targetLon) {
       if (!cityName || cityName === 'all') return;
       const entering = !isCityStreetViewActive;
@@ -9555,7 +9644,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // 3 on the way, and a wheel or pinch during the flight then ends a zoom below 8, which reads as "zoomed out of the city"
       // and exits to the world view: zooming in from the globe on Tokyo after New York threw the reader back out. A city more
       // than about 50 km from the last view is jumped to at a city zoom first, so only the short fit over the city animates.
-      if (typeof cityVectorMap.getCenter === 'function' && typeof cityVectorMap.jumpTo === 'function' && isFinite(lat) && isFinite(lon)) {
+      const held = streetEntry && typeof cityVectorMap.unproject === 'function' ? streetEntry : null;
+      if (!held && typeof cityVectorMap.getCenter === 'function' && typeof cityVectorMap.jumpTo === 'function' && isFinite(lat) && isFinite(lon)) {
         const was = cityVectorMap.getCenter();
         if (was && (Math.abs(was.lat - lat) > 0.5 || Math.abs(((was.lng - lon + 540) % 360) - 180) > 0.5)) {
           cityVectorMap.stop && cityVectorMap.stop();
@@ -9563,7 +9653,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         }
       }
 
-      if (cityInsts.length > 1 && !targetLat) {
+      if (held) streetEnterHeld(held);
+      else if (cityInsts.length > 1 && !targetLat) {
         const bounds = new maplibregl.LngLatBounds();
         cityInsts.forEach(i => bounds.extend([i.lon, i.lat]));
         cityVectorMap.fitBounds(bounds, {
@@ -9600,7 +9691,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       cityMarkersLayer.clearLayers();
       const cityPinKeep = typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep() : null;
 
-      cityInsts.forEach(inst => {
+      const addStreetPin = inst => {
+        streetPinned.add(inst);
 
         const pinEl = document.createElement('div');
         pinEl.className = 'custom-inst-pin';
@@ -9728,7 +9820,20 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         }, true);
 
         cityVectorMarkers.push(marker);
-      });
+      };
+      streetPinned.clear();
+      cityInsts.forEach(addStreetPin);
+      // The street map carried the spaces of the city it was opened on and no others, so a pan to the next town showed empty
+      // streets. The spaces that come into view get their pins where the camera rests, up to STREET_PINS_MAX.
+      streetPinsMore = () => {
+        if (!isCityStreetViewActive || !cityVectorMap || typeof cityVectorMap.getBounds !== 'function' || cityVectorMap.getZoom() < 8 || streetPinned.size >= STREET_PINS_MAX) return;
+        const b = cityVectorMap.getBounds(), c = cityVectorMap.getCenter();
+        const near = ALL_INSTITUTIONS.filter(i => !streetPinned.has(i) && Number.isFinite(i.lon) && Number.isFinite(i.lat) && (i.lon || i.lat) && b.contains([i.lon, i.lat]));
+        if (!near.length) return;
+        near.sort((p, q) => Math.hypot(p.lon - c.lng, p.lat - c.lat) - Math.hypot(q.lon - c.lng, q.lat - c.lat));
+        near.slice(0, STREET_PINS_MAX - streetPinned.size).forEach(addStreetPin);
+        streetPinsShow();
+      };
 
       // State Synchronization: Automatically align active entity state and dossier to target city.
       // Runs after the pins are on the map, with the camera held still: entering a city shows the
@@ -9751,7 +9856,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // sight, between the title and chips above and the sheet below. The sheet's height is read from --gm-h, the height it
       // is going to (assets/phone-maps.js), not from its box, which is still sliding up. That height is set by an observer
       // just after the sheet opens, so this waits a turn for it.
-      if (cityInsts.length > 1 && !targetLat && window.innerWidth < 768 && typeof cityVectorMap.fitBounds === 'function') setTimeout(() => {
+      if (!held && cityInsts.length > 1 && !targetLat && window.innerWidth < 768 && typeof cityVectorMap.fitBounds === 'function') setTimeout(() => {
         if (!isCityStreetViewActive || cityStreetViewCity !== cityName || !cityVectorMap) return;
         // The band is the map between the title above and the card (or the question box) below, measured (atlasPhoneMapBand).
         const band = typeof window.atlasPhoneMapBand === 'function' ? window.atlasPhoneMapBand(true) : null;
@@ -9792,8 +9897,15 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // (World, Back, a new country) the view goes back to the whole globe and the record closes, as before.
     function exitCityStreetView(opts) {
       const keepView = !!(opts && opts.keepView);
+      let back = null;   // the ground under the pointer (or the middle of the street map), put back there on the globe
       if (keepView && cityVectorMap && typeof cityVectorMap.getCenter === 'function') {
         const c = cityVectorMap.getCenter();
+        if (typeof cityVectorMap.unproject === 'function') {
+          const mr = cityVectorMap.getContainer().getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+          const p = lastPointer && lastPointer.x > mr.left && lastPointer.x < mr.right && lastPointer.y > mr.top && lastPointer.y < mr.bottom ? lastPointer : { x: mr.left + mr.width / 2, y: mr.top + mr.height / 2 };
+          const g = cityVectorMap.unproject([p.x - mr.left, p.y - mr.top]);
+          back = { lon: g.lng, lat: g.lat, x: p.x - cr.left, y: p.y - cr.top, bearing: cityVectorMap.getBearing() };
+        }
         if (c && isFinite(c.lng) && isFinite(c.lat)) {
           isFlying = false;
           rotLon = targetRotLon = c.lng;
@@ -9815,6 +9927,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         // A little inside the closest zoom, so the next notch out moves the globe at once.
         currentRadius = targetRadius = getMaxRadius() * 0.9;
         zoomAnchor = null;
+        rollTarget = null; northHold = null;
+        if (back) {
+          rotRoll = back.bearing;
+          putGroundAt(back.lon, back.lat, back.x, back.y);
+        }
         isAutoSpinning = false;
       } else {
         targetRadius = baseRadius;
@@ -11579,14 +11696,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1289';
+    const ATLAS_RELEASE = 'culture-atlas-v1290';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1289').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1290').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -11670,6 +11787,13 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // as a trackball would, and nothing pulls it back to north-up. It opens tilted by the Earth's axial tilt;
     // the compass shows where north is and a click on it brings north back to the top.
     let rotRoll = 23.4;
+    // NORTH COMES UP AS THE MAP CLOSES IN (user, 26 Dec 2026: "When I zoom in, I lose the spots, the places I was looking
+    // into"). The free rotation left a country at any angle once zoomed (France stood 48 degrees round), so its shape was not
+    // recognised. Past NORTH_FROM times the whole-map view a zoom in turns the picture about the held place until north is up.
+    // A map the reader has turned by hand (mapTurned) stays as they turned it, until the compass or Reset.
+    const NORTH_FROM = 1.6;
+    let mapTurned = false;
+    let northHold = null;             // { lon, lat }: the place the picture is turning about
     let rollTarget = null;            // set by the compass: the roll eases to it, then is cleared
     let isAutoSpinning = true;
     let isPointerOverGlobe = false;   // a mouse over the globe holds the slow rotation still; it resumes when the cursor leaves
@@ -12093,6 +12217,19 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       return worldToView(Math.cos(phi) * Math.sin(lam), Math.sin(phi), Math.cos(phi) * Math.cos(lam));
     }
     window.atlasTurnGlobe = turnView;
+    // Where north points at a place on the map, in degrees clockwise from straight up.
+    function northOffAt(lon, lat) {
+      const a = project(lon, Math.min(lat, 89), currentRadius, width / 2, globeCY()), b = project(lon, Math.min(lat, 89) + 0.05, currentRadius, width / 2, globeCY());
+      const dx = b.x - a.x, dy = b.y - a.y;
+      return Math.hypot(dx, dy) > 1e-6 ? toDeg(Math.atan2(dx, -dy)) : null;
+    }
+    // Turns the globe so that a place stands at a point of the canvas.
+    function putGroundAt(lon, lat, px, py) {
+      const a = geoToView(lon, lat), b = screenToView(px, py, currentRadius, width / 2, globeCY());
+      if (!b) return;
+      const ax = a[1] * b[2] - a[2] * b[1], ay = a[2] * b[0] - a[0] * b[2], az = a[0] * b[1] - a[1] * b[0];
+      turnView(ax, ay, az, toDeg(Math.atan2(Math.hypot(ax, ay, az), a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+    }
 
 
     function pointInPolygon(px, py, poly) {
@@ -12514,7 +12651,24 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             }
           }
         }
+        if (!mapTurned && !isDragging && targetRadius >= currentRadius && currentRadius > prevR && currentRadius > baseRadius * NORTH_FROM) {
+          const at = zoomAnchor || { x: width / 2 + wtOffsetX, y: globeCY() + wtOffsetY };
+          const g = unproject(at.x, at.y, currentRadius, width / 2, globeCY());
+          if (g) northHold = g;
+        }
         if (currentRadius === targetRadius) zoomAnchor = null;
+      }
+
+      if (northHold) {
+        if (isDragging || isFlying || mapTurned) northHold = null;
+        else {
+          const off = northOffAt(northHold.lon, northHold.lat);
+          if (off === null || Math.abs(off) < 0.1) northHold = null;
+          else {
+            const v = geoToView(northHold.lon, northHold.lat);
+            turnView(v[0], v[1], v[2], off * (1 - Math.exp(-dt * 6)));
+          }
+        }
       }
 
       const cx = width / 2;
@@ -12942,6 +13096,28 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         // marks set beside it and lengthened for the propaganda mark under it, and each alert ring (assets/phone-maps.js, an
         // HTML button over the canvas, 24px). A space's own city keeps its dots: they sit under its name's tail.
         const markObstacles = [];
+        // The marks by 48px cell, and the alert rings on their own: every name used to be tried against every mark on the
+        // map (thousands, once the atlas passed 4,000 spaces), and a frame of a zoom took a fifth of a second. Marks are
+        // added to the cells as they are asked for, so a mark pushed later in the frame is seen too.
+        const markCells = new Map(), alertMarks = [];
+        let marksIndexed = 0, markStamp = 0;
+        const eachMarkIn = (x, y, w, h, fn) => {
+          for (; marksIndexed < markObstacles.length; marksIndexed++) {
+            const m = markObstacles[marksIndexed];
+            m.seen = 0;
+            if (m.alert) alertMarks.push(m);
+            if (m.x > width + 400 || m.y > height + 400 || m.x + m.w < -400 || m.y + m.h < -400) continue;
+            for (let gx = Math.floor(m.x / 48); gx <= Math.floor((m.x + m.w) / 48); gx++) for (let gy = Math.floor(m.y / 48); gy <= Math.floor((m.y + m.h) / 48); gy++) {
+              const k = gx * 10007 + gy, c = markCells.get(k);
+              if (c) c.push(m); else markCells.set(k, [m]);
+            }
+          }
+          const st = ++markStamp;
+          for (let gx = Math.floor(x / 48); gx <= Math.floor((x + w) / 48); gx++) for (let gy = Math.floor(y / 48); gy <= Math.floor((y + h) / 48); gy++) {
+            const c = markCells.get(gx * 10007 + gy);
+            if (c) for (const m of c) if (m.seen !== st) { m.seen = st; if (!(x + w <= m.x || x >= m.x + m.w || y + h <= m.y || y >= m.y + m.h)) fn(m); }
+          }
+        };
         const foldedByCity = new Map();      // a counted city's spaces, folded into its name at the world view
         const unfoldedCities = new Set();    // counted cities that found no clear place for a name: their dots show instead
         const waitingDots = new Set();       // counted cities whose name is waiting to show (NAME_WAIT_MS): their dots show meanwhile, and no name keeps off them
@@ -13039,9 +13215,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           });
         }
         // How many marks a box covers. A city's own dots are left out (its name's tail points at them); its alerts are not.
-        const marksUnder = (x, y, w, h, ownCity, ownName) => markObstacles.reduce((n, m) => n + (
-          (m.alert ? m.name !== ownName : (m.city !== ownCity && m.name !== ownName)) &&
-          !(x + w <= m.x || x >= m.x + m.w || y + h <= m.y || y >= m.y + m.h) ? 1 : 0), 0);
+        const marksUnder = (x, y, w, h, ownCity, ownName) => {
+          let n = 0;
+          eachMarkIn(x, y, w, h, m => { if (m.alert ? m.name !== ownName : (m.city !== ownCity && m.name !== ownName)) n++; });
+          return n;
+        };
+        eachMarkIn(0, 0, 0, 0, () => {});
 
         sortedCities.forEach(city => {
           if (moneyModeOn) return;
@@ -13049,6 +13228,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           const isHovered = hoveredCity && hoveredCity.toLowerCase() === city.name.toLowerCase();
           if (r > baseRadius * 14.0 && !isSelected) return;
           const pt = project(city.lon, city.lat, r, cx, cy);
+          // A city well off the map has no name to place: its name would be cut by the edge.
+          if (pt.x < -300 || pt.x > width + 300 || pt.y < -120 || pt.y > height + 120) { lastCityPt.delete(city.name); return; }
           if (pt.front && pt.depth > 0.08) {
             const isCountryActive = selectedCountryFilter !== 'all';
             const isClustered = isClusterZoom && (city.count >= 2);
@@ -13083,8 +13264,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             // city went unnamed and a neighbour's name was laid over the mark ("Edinburgh" across the V&A's).
             {
               const ck = city.name.toLowerCase().trim();
-              markObstacles.forEach(m => {
-                if (!m.alert || m.city !== ck || Math.abs(m.x + m.w / 2 - pt.x) > 30 || Math.abs(m.y + m.h / 2 - pt.y) > 30) return;
+              alertMarks.forEach(m => {
+                if (m.city !== ck || Math.abs(m.x + m.w / 2 - pt.x) > 30 || Math.abs(m.y + m.h / 2 - pt.y) > 30) return;
                 if (m.y < yAbove + bh + 2) yAbove = m.y - bh - 2;
                 if (m.y + m.h + 2 > yBelow) yBelow = m.y + m.h + 2;
               });
@@ -13105,7 +13286,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             const clippedAt = (x) => x < edgeInset || x + bw > width - edgeInset;
             const ownKey = city.name.toLowerCase().trim();
             const marksAt = (x, y) => marksUnder(x, y, bw, bh, ownKey, null);
-            const alertAt = (x, y) => markObstacles.some(m => m.alert && !(x + bw <= m.x || x >= m.x + m.w || y + bh <= m.y || y >= m.y + m.h));
+            const alertAt = (x, y) => alertMarks.some(m => !(x + bw <= m.x || x >= m.x + m.w || y + bh <= m.y || y >= m.y + m.h));
 
             // Where the name may sit: above its dot, then slid left or right along it (the tail still reaches the dot,
             // so it slides at most half its width less the tail's reach), then the same below the dot. The place it
@@ -13435,7 +13616,21 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         // stays where its space is; close ones overlap until the view is near enough to part them, as on any map, and the city
         // badge already carries the count. A city whose spaces knot together still keeps its label off that knot: the knots are
         // found before the city names are placed (lastCityDisks, above), on this frame's view.
-        const instDotBoxes = visibleDots.map(d => ({ x: d.x - MARK_R, y: d.y - MARK_R, w: 2 * MARK_R, h: 2 * MARK_R, inst: d.inst }));
+        // By 48px cell, as the marks are above, and only those on the map: each name asks for the dots under it.
+        const onCanvas = d => d.x > -60 && d.y > -60 && d.x < width + 60 && d.y < height + 60;
+        const dotCells = new Map();
+        visibleDots.forEach(d => {
+          if (!onCanvas(d)) return;
+          const k = Math.floor(d.x / 48) * 10007 + Math.floor(d.y / 48), c = dotCells.get(k);
+          if (c) c.push(d); else dotCells.set(k, [d]);
+        });
+        const dotUnderBox = (x, y, w, h, own) => {
+          for (let gx = Math.floor((x - MARK_R) / 48); gx <= Math.floor((x + w + MARK_R) / 48); gx++) for (let gy = Math.floor((y - MARK_R) / 48); gy <= Math.floor((y + h + MARK_R) / 48); gy++) {
+            const c = dotCells.get(gx * 10007 + gy);
+            if (c && c.some(d => d.inst !== own && d.x + MARK_R >= x && d.x - MARK_R <= x + w && d.y + MARK_R >= y && d.y - MARK_R <= y + h)) return true;
+          }
+          return false;
+        };
 
         let activeMicroDot = null;
         const drawnInstLabelBoxes = [];
@@ -13461,6 +13656,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           if (isHov || (selectedCountryFilter !== 'all' && isSel)) {
             activeMicroDot = d;
           }
+
+          if (!isSel && !isHov && !onCanvas(d)) return;   // off the map: nothing to draw, and no name to place
 
           const hasVc = d.inst.visual_critiques && d.inst.visual_critiques.length > 0;
 
@@ -13552,7 +13749,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
             if (!isSel && clashes(drawnCityBoxes, by) && !clashes(drawnCityBoxes, yBelow)) by = yBelow;
             // Another space's dot under the label hides it; the label then tries clear above its own dot, then below.
             // Alert rings and the layers' marks beside a dot count too (markObstacles, above the city names).
-            const onDot = (y) => !isSel && (instDotBoxes.some(box => box.inst !== d.inst && !(bx + bw < box.x || bx > box.x + box.w || y + bh < box.y || y > box.y + box.h))
+            const onDot = (y) => !isSel && (dotUnderBox(bx, y, bw, bh, d.inst)
               || marksUnder(bx, y, bw, bh, null, d.inst.name) > 0);
             if (onDot(by)) by = [yAbove, yBelow].find(y => !onDot(y) && !clashes(drawnCityBoxes, y)) ?? by;
             const collidesWithOtherLabel = clashes(drawnInstLabelBoxes, by);
@@ -13873,6 +14070,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (targetZoom) {
         const actualZoom = targetZoom < 30 ? baseRadius * targetZoom : targetZoom;
         targetRadius = Math.max(getMinRadius(), Math.min(getMaxRadius(), actualZoom));
+        if (!mapTurned && targetRadius > baseRadius * NORTH_FROM) rollTarget = 0;
       }
     }
 
@@ -23053,6 +23251,23 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       }
     }
 
+    // The view that takes in a country's largest piece of land (France without Guiana). Null for one across the date line.
+    function countryFit(name) {
+      const poly = COUNTRY_POLYS.find(p => matchC(p.n, name));
+      if (!poly) return null;
+      let best = null;
+      poly.r.forEach(ring => {
+        let w = 180, e = -180, so = 90, no = -90;
+        ring.forEach(p => { w = Math.min(w, p[0]); e = Math.max(e, p[0]); so = Math.min(so, p[1]); no = Math.max(no, p[1]); });
+        const k = Math.cos(toRad((so + no) / 2)), area = (e - w) * k * (no - so);
+        if (!best || area > best.area) best = { w, e, so, no, k, area };
+      });
+      if (!best || best.e - best.w > 120 || !(best.area > 0)) return null;
+      const perR = wtScale(baseRadius) / baseRadius;   // px per radian, per unit of radius
+      const need = 0.72 * Math.min(width / toRad((best.e - best.w) * best.k), height * 0.85 / toRad(best.no - best.so)) / perR;
+      return { lon: (best.w + best.e) / 2, lat: (best.so + best.no) / 2, radius: Math.max(baseRadius * 1.3, Math.min(baseRadius * 16, need)) };
+    }
+
     function filterByCountry(countryName, zoom = true) {
       if (isCityStreetViewActive) {
         exitCityStreetView();
@@ -23065,9 +23280,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
 
       const c = ALL_COUNTRIES_REGISTRY.find(c => matchC(c.name, countryName));
       if (c && zoom) {
-        const countryZoom = baseRadius * (c.zoom || 3.2);
+        // The whole country, as large as the map takes it: a fixed zoom ran Chile off the map and left Belgium a speck.
+        const fit = countryFit(countryName);
+        const countryZoom = fit ? fit.radius : baseRadius * (c.zoom || 3.2);
         targetRadius = countryZoom;
-        flyTo(c.lon, c.lat, countryZoom);
+        if (fit) flyTo(fit.lon, fit.lat, countryZoom); else flyTo(c.lon, c.lat, countryZoom);
         isAutoSpinning = false;
       } else if (c) {
         flyTo(c.lon, c.lat);
@@ -23183,6 +23400,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     window.getVisibleDots = () => visibleDots;
     window.getSelectedCountryFilter = () => selectedCountryFilter;
 
+    function onGlobeCompass(mx, my) { return currentRadius > baseRadius * 1.3 && Math.hypot(mx - (width - 38), my - 38) < 22; }
+
     function handleGlobeClick(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       const mx = clientX - rect.left;
@@ -23205,6 +23424,10 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           return;
         }
       }
+
+      // The compass, before what is under it (over land a click on it went to the country): north comes back to the top
+      // about the middle of the map, with nothing moved from there.
+      if (!isCityStreetViewActive && onGlobeCompass(mx, my)) { northUp(); return; }
 
       // 0.2 Check hovered micro card web button
       if (hoveredMicroCardHitbox && hoveredMicroCardHitbox.webUrl) {
@@ -23285,18 +23508,12 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           const country = COUNTRY_POLYS[i];
           for (let j = 0; j < country.r.length; j++) {
             if (pointInPolygon(geo.lon, geo.lat, country.r[j])) {
-              filterByCountry(country.n, true);
+              clearTimeout(countryClickTimer);
+              countryClickTimer = setTimeout(() => { if (!isCityStreetViewActive) filterByCountry(country.n, true); }, 260);
               return;
             }
           }
         }
-      }
-
-      // Check Compass Rose click to re-orient North: the roll eases back to north-up, and the centre to 35°N.
-      if (Math.hypot(mx - (width - 38), my - 38) < 22) {
-        rollTarget = 0;
-        flyTo(rotLon, 35);
-        return;
       }
 
       // A tap on empty sea closes whatever sheet is open, a space's record or a city's place sheet, as in a maps app.
@@ -23628,19 +23845,28 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     })();
 
     // Reliable click detector for canvas
+    // A click on a country's land waits a quarter of a second for a second click: the first used to fly off to the whole
+    // country, and the double-click then zoomed wherever that flight had got to.
+    let lastDblAt = -1e4;
+    var countryClickTimer = 0;
     canvas.addEventListener('click', e => {
       const dist = Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY);
       // 6px for a mouse, 10px for a finger (Android's touch slop is 8dp, iOS about 10pt): a press that moved further has turned
       // the globe, and a drag is not also a click on whatever ended up under it. It was 22px for both.
       const tol = (window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen') ? 10 : 6;
-      if (dist < tol) {
+      // The second click of a double-click is part of the zoom, not a second click on whatever is there by then.
+      if (dist < tol && !(e.detail > 1) && performance.now() - lastDblAt > 400) {
         handleGlobeClick(e.clientX, e.clientY);
       }
     });
 
     // Double-click to zoom in centered on target point
+    // The place under the pointer stays under it, as in any maps app; it used to fly to the middle.
     canvas.addEventListener('dblclick', e => {
       e.preventDefault();
+      lastDblAt = performance.now();
+      clearTimeout(countryClickTimer);
+      stopFlight();
       const rect = canvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
@@ -23653,11 +23879,12 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         isAutoSpinning = false; isFlying = false;
         zoomAnchor = onDot;
         targetRadius = Math.min(getMaxRadius(), currentRadius * 1.7);
-      } else if (geo && isFinite(geo.lon) && isFinite(geo.lat)) {
-        flyTo(geo.lon, geo.lat, currentRadius * 1.7);
       } else {
-        targetRadius = Math.min(getMaxRadius(), targetRadius * 1.5);
+        isAutoSpinning = false;
+        zoomAnchor = geo ? { x: mx, y: my } : null;
+        targetRadius = Math.min(getMaxRadius(), currentRadius * 2);
       }
+      scheduleRender();
     });
 
     // Keyboard navigation for map power users
@@ -23686,12 +23913,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         panStep(0, 1);
-      } else if ((e.key === '[' || e.key === ']') && !isCityStreetViewActive) {
+      } else if ((e.key === '[' || e.key === ']')) {
         // The globe has no up: [ and ] turn the picture about its centre.
         e.preventDefault();
         isAutoSpinning = false;
-        rollTarget = null;
-        turnView(0, 0, 1, e.key === '[' ? 10 : -10);
+        turnMap(e.key === '[' ? 1 : -1);
       } else if (e.key === 'Escape') {
         const drawer = document.getElementById('detailDrawer');
         const auditModal = document.getElementById('momaAuditModal');
@@ -23861,7 +24087,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     // apart, and two fingers are not that exact: a pinch whose midpoint fell 40px below London opened Southampton, one
     // space, in place of London's 54. With a reach (the pinch, and the buttons, which aim at the view's centre), the city
     // with the most spaces within that many px of the point is the one that opens; with none that close it is the nearest,
-    // as before. A mouse points exactly, so the wheel and the double-click pass no reach and keep the nearest.
+    // as before. The wheel and the double-click pass no reach and take 16px: at this scale Poissy is 5px from Paris.
     const HANDOVER_REACH = 48;
     function zoomPastGlobe(px, py, reach) {
       if (isCityStreetViewActive) return false;
@@ -23873,14 +24099,24 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         if (!pt || pt.front === false || pt.x < 0 || pt.y < 0 || pt.x > width || pt.y > height) continue;
         const d = Math.hypot(pt.x - ax, pt.y - ay);
         if (d < bestD) { bestD = d; best = c; }
-        if (reach && d <= reach && (!big || c.count > big.count || (c.count === big.count && d < bigD))) { big = c; bigD = d; }
+        if (d <= (reach || 16) && (!big || c.count > big.count || (c.count === big.count && d < bigD))) { big = c; bigD = d; }
       }
-      if (big) best = big;
+      if (big) { best = big; bestD = bigD; }
       if (!best) return false;
+      // The street map opens on the place the reader is pointing at, at the globe's own scale, and closes in about it (user,
+      // 26 Dec 2026: "When I zoom in, I lose the spots"). It used to fly to the middle of the city it had picked. With the
+      // city within 12px, or with no pointer (the + button), it is the city that is held, where it stands on the screen.
+      const cPt = project(best.lon, best.lat, currentRadius, width / 2, globeCY());
+      const onCity = bestD <= 12 || (reach && px == null && bestD <= reach);
+      const held = onCity ? { lon: best.lon, lat: best.lat, x: cPt.x, y: cPt.y } : Object.assign({ x: ax, y: ay }, unproject(ax, ay, currentRadius, width / 2, globeCY()) || { lon: best.lon, lat: best.lat, x: cPt.x, y: cPt.y });
+      held.city = onCity;
+      held.zoom = Math.log2(wtScale(currentRadius) * WT_CENTRE_SCALE * 2 * Math.PI * Math.cos(toRad(held.lat)) / 512);
+      held.bearing = -(northOffAt(held.lon, held.lat) || 0);
+      streetEntry = held;
       isAutoSpinning = false;
       zoomAnchor = null;
       openCityQuietly = true;
-      try { filterByCity(best.name, true, false, best); } finally { openCityQuietly = false; }
+      try { filterByCity(best.name, true, false, best); } finally { openCityQuietly = false; streetEntry = null; }
       return true;
     }
     window.zoomPastGlobe = zoomPastGlobe;
@@ -23922,6 +24158,51 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       scheduleRender();
     }
     window.atlasZoomStep = zoomStep;
+    // TURNING THE MAP (user, 26 Dec 2026: "make sure I can rotate the map somehow, like Google Maps maybe, by dragging"). A
+    // right-button drag, or a drag with Shift or Ctrl held, turns the map; on the street map up and down also tilt it. The
+    // turn buttons and the [ and ] keys go an eighth of a turn. Two fingers turn it on a touch screen, as before.
+    function turnMap(dir) {
+      if (isCityStreetViewActive && cityVectorMap) { cityVectorMap.easeTo({ bearing: Math.round((cityVectorMap.getBearing() + dir * 45) / 45) * 45, duration: 350, essential: true }); return; }
+      isAutoSpinning = false;
+      stopFlight();
+      mapTurned = true; northHold = null;
+      rollTarget = (rollTarget === null ? rotRoll : rollTarget) + dir * 45;
+      scheduleRender();
+    }
+    function northUp() {
+      mapTurned = false;
+      isAutoSpinning = false;
+      stopFlight();
+      rollTarget = 0;
+      scheduleRender();
+    }
+    function tiltMap() {
+      if (!isCityStreetViewActive || !cityVectorMap) return;
+      cityVectorMap.easeTo({ pitch: cityVectorMap.getPitch() > 5 ? 0 : 55, duration: 450, essential: true });
+    }
+    window.atlasTurnMap = turnMap;
+    window.atlasTiltMap = tiltMap;
+    const turnsMap = (e) => e.button === 2 || (e.button === 0 && (e.shiftKey || e.ctrlKey));
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    // Shift with a drag drew a zoom box on the street map; it turns the map there too, as Ctrl and the right button already did.
+    (function () {
+      const el = document.getElementById('cityMapContainer');
+      if (!el) return;
+      let at = null;
+      el.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || !e.shiftKey || !cityVectorMap || e.target.closest('.maplibregl-ctrl')) return;
+        e.preventDefault(); e.stopPropagation();
+        if (cityVectorMap.stop) cityVectorMap.stop();
+        at = { x: e.clientX, y: e.clientY };
+      }, true);
+      window.addEventListener('mousemove', (e) => {
+        if (!at) return;
+        if (!(e.buttons & 1)) { at = null; return; }
+        cityVectorMap.jumpTo({ bearing: cityVectorMap.getBearing() + (e.clientX - at.x) * 0.8, pitch: Math.max(0, Math.min(cityVectorMap.getMaxPitch(), cityVectorMap.getPitch() - (e.clientY - at.y) * 0.5)) });
+        at = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('mouseup', () => { at = null; });
+    })();
     // The arrow keys look that way: right shows what is to the east, as on the street map (left and right were the wrong way
     // round). A press moves the view the same distance on screen at every zoom; it was six degrees, more than a whole
     // screen at the closest view.
@@ -24090,6 +24371,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       // 4. Smoothly reset camera zoom and orientation to global planetary overview
       // The view draws back from where it is; it used to jump to the whole globe first.
       currentRadius = Math.min(currentRadius, getMaxRadius());
+      mapTurned = false; northHold = null;
       rollTarget = 23.4;   // back to the opening tilt, not to north-up: the globe has no up
       if (typeof flyTo === 'function') {
         flyTo(0, 20, baseRadius);
@@ -24163,6 +24445,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     });
 
     // Touch & Pointer Drag for Globe
+    let dragTurns = false;            // this drag turns the picture; it does not move it
     let touchDistance = 0;
     let initialZoomRadius = 0;
     let touchAngle = 0;               // two fingers twisting turn the globe about the screen's centre
@@ -24206,7 +24489,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         if (dA > Math.PI) dA -= 2 * Math.PI;
         if (dA < -Math.PI) dA += 2 * Math.PI;
         touchAngle = ang;
-        if (Math.abs(dA) > 0.002) { isAutoSpinning = false; turnView(0, 0, 1, -toDeg(dA)); }
+        if (Math.abs(dA) > 0.002) { isAutoSpinning = false; mapTurned = true; northHold = null; turnView(0, 0, 1, -toDeg(dA)); }
       }
     }, { passive: true });
 
@@ -24222,6 +24505,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       // with a little wobble in it does not nudge the globe under the thing being clicked.
       isDragging = true;
       dragArmed = false;
+      const pr = canvas.getBoundingClientRect();
+      dragTurns = turnsMap(e) || onGlobeCompass(e.clientX - pr.left, e.clientY - pr.top);
       lastX = e.clientX;
       lastY = e.clientY;
       pointerStartX = e.clientX;
@@ -24249,6 +24534,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const dy = e.clientY - lastY;
         lastX = e.clientX;
         lastY = e.clientY;
+        if (dragTurns) {
+          mapTurned = true; rollTarget = null; northHold = null;
+          turnView(0, 0, 1, dx * 0.8);
+          return;
+        }
         // On the flat map a pixel at the centre is 1 / (scale x 0.905) radians: the land under the pointer follows it.
         const dragSens = WINKEL ? toDeg(1 / (wtScale(currentRadius) * WT_CENTRE_SCALE)) : (baseRadius / Math.max(baseRadius, currentRadius)) * 0.18;
         // A trackball: the globe turns the way the pointer goes, in any direction and over the poles,
@@ -24339,27 +24629,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1289"></script>
-<script src="assets/note-aids.js?v=1289" defer></script>
-<script src="assets/place-list.js?v=1289" defer></script>
-<script src="assets/chat-share.js?v=1289" defer></script>
-<script src="assets/note-files.js?v=1289" defer></script>
-<script src="assets/funding-views.js?v=1289"></script>
-<script src="assets/years.js?v=1289"></script>
-<script src="assets/layers.js?v=1289"></script>
-<script src="assets/critique-gallery-data.js?v=1289"></script>
-<script src="assets/critique-captions.js?v=1289"></script>
-<script src="assets/critique-gallery.js?v=1289"></script>
-<script src="assets/hq-detail.js?v=1289"></script>
-<script src="assets/influence-lenses.js?v=1289"></script>
-<script src="assets/influence-mode.js?v=1289"></script>
-<script src="assets/bubbles.js?v=1289" defer></script>
-<script src="assets/phone-maps.js?v=1289"></script>
-<script src="assets/desktop-maps.js?v=1289"></script>
-<script src="assets/chat-resize.js?v=1289"></script>
-<script src="assets/frame-refusers.js?v=1289"></script>
-<script src="assets/link-pane.js?v=1289"></script>
-<script src="assets/tab-suggest.js?v=1289"></script>
-<script src="assets/permalinks.js?v=1289"></script>
+<script src="assets/typeset.js?v=1290"></script>
+<script src="assets/note-aids.js?v=1290" defer></script>
+<script src="assets/place-list.js?v=1290" defer></script>
+<script src="assets/chat-share.js?v=1290" defer></script>
+<script src="assets/note-files.js?v=1290" defer></script>
+<script src="assets/funding-views.js?v=1290"></script>
+<script src="assets/years.js?v=1290"></script>
+<script src="assets/layers.js?v=1290"></script>
+<script src="assets/critique-gallery-data.js?v=1290"></script>
+<script src="assets/critique-captions.js?v=1290"></script>
+<script src="assets/critique-gallery.js?v=1290"></script>
+<script src="assets/hq-detail.js?v=1290"></script>
+<script src="assets/influence-lenses.js?v=1290"></script>
+<script src="assets/influence-mode.js?v=1290"></script>
+<script src="assets/bubbles.js?v=1290" defer></script>
+<script src="assets/phone-maps.js?v=1290"></script>
+<script src="assets/desktop-maps.js?v=1290"></script>
+<script src="assets/chat-resize.js?v=1290"></script>
+<script src="assets/frame-refusers.js?v=1290"></script>
+<script src="assets/link-pane.js?v=1290"></script>
+<script src="assets/tab-suggest.js?v=1290"></script>
+<script src="assets/permalinks.js?v=1290"></script>
 </body>
 </html>
