@@ -4,7 +4,7 @@ const CACHE_NAME = 'culture-atlas-v1298';
 // contents and is written by tools/embed_data.py, so a stored copy is right for as long as the address is asked for, and
 // a release that leaves the records alone downloads none of them again.
 const RECORDS_CACHE = 'culture-atlas-records';
-const RECORDS_URL = './assets/institutions.js?h=e08e4c4a4381fe9b';
+const RECORDS_URL = './assets/institutions.js?h=58a19f62452f75e5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
