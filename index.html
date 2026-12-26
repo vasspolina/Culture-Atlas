@@ -19259,8 +19259,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const isGossipChip = (q) => /\b(gossip|reported|report|employees|staff|workers|accounts|protests?|boycotts?|scandals?|rumou?rs?|unions?)\b/i.test(q);
         const keep = followUps.filter(isGossipChip);
         const want = Math.min(3, Math.max(2, followUps.length));
-        const fill = keep.length < want && typeof freshChips === 'function' ? freshChips(want - keep.length, keep) : [];
-        followUps = [...keep, ...fill].slice(0, want);
+        // Topped up from the museums the answer and its own follow-ups name; from the pool only when neither names one.
+        const named = [...new Set([...museumsIn(htmlContent), ...followUps.map(f => findMentionedInst(f)).filter(Boolean)])];
+        const fill = keep.length >= want ? [] : named.length ? chipsAmong(named, want - keep.length, keep, true) : freshChips(want - keep.length, keep);
+        const next = [...keep, ...fill].slice(0, want);
+        if (next.length) followUps = next;
       }
 
       let followUpHtml = '';
@@ -19462,7 +19465,10 @@ FORMATTING & DOSSIER PRESENTATION RULES:
 
       // Offline answers use only the records on this page: what is recorded, where it comes from, and nothing more.
       // Follow-up chips only offer what the space in view has on record: funding, a flag, opening hours.
-      const followFor = (listReply) => {
+      const followFor = (listReply, html) => {
+        // An answer that names museums is followed by questions about those museums.
+        const among = listReply || !(typeof target !== 'undefined' && target) ? chipsAmong(museumsIn(html), 3, [], isGossipModeActive) : [];
+        if (among.length) return among;
         // A list reply is about no one space, so a pin still selected on the map must not decide its chips.
         const t = listReply ? null : ((typeof target !== 'undefined' && target) || (typeof selectedInstitution !== 'undefined' && selectedInstitution) || null);
         // Gossip mode asks about what is reported; each is a question the offline answers answer.
@@ -19482,7 +19488,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         return [...own.slice(0, 2), ...out, ...own.slice(2)].filter((q, i, a) => a.indexOf(q) === i).slice(0, 4);
       };
       // gossip: the whole reply is reported, unverified items (a list of flagged spaces); a plain record, a city list or a status line is not.
-      const answer = (html, follow, gossip) => appendCuratorMessage(`<div class="space-y-3"${gossip ? ' data-gossip="list"' : ''}>${absentNote}${html}</div>`, follow || followFor());
+      const answer = (html, follow, gossip) => appendCuratorMessage(`<div class="space-y-3"${gossip ? ' data-gossip="list"' : ''}>${absentNote}${html}</div>`, follow || followFor(false, html));
       const asks = (re) => re.test(q);
       // A yes to the Gossip-mode closing question (GOSSIP_HOOKS): the next story, one at a time.
       if (isGossipModeActive && /^\s*(yes|yeah|yep|yes please|sure|ok(ay)?|more|go on|tell me (another|more)|another( one)?|next( one)?)[\s.!?]*$/i.test(query)) {
@@ -19544,7 +19550,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const listOf = (items, title, gossip) => {
         if (!items.length) { answer('<p>No museum on the atlas matches.</p>', undefined, false); return; }
         const st = { items, gossip: !!gossip, offset: 0, title };
-        answer(`<p>${title}</p>${renderListPage(st)}`, window.atlasListMore ? ['Show more', ...followFor(true)].slice(0, 3) : followFor(true), !!gossip);
+        const page = renderListPage(st);
+        answer(`<p>${title}</p>${page}`, window.atlasListMore ? ['Show more', ...followFor(true, page)].slice(0, 3) : followFor(true, page), !!gossip);
       };
       const funderAsked = await funderAskedIn(query);
       if (funderAsked) {
@@ -19790,12 +19797,23 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const lead = mine.length ? `<p>${formatInstLink(target)} has ${mine.length === 1 ? 'one account' : mine.length + '\u00a0accounts'}:</p>${own}` : '';
         const note = '';
         // The summary names spaces and reports conduct from review platforms, so it is gossip and gets the balloon.
-        const staffChips = isGossipModeActive
-          ? [...(target && hasGossip(target) ? [`What is the gossip about ${target.name}?`] : []), ...freshChips(2)].slice(0, 3)
-          : target
-            // The space whose accounts were just given: what else its own record answers, never the employee question again.
-            ? chipsAbout(target, 3, [/\b(employees|staff|workers)\b/i])
-            : ['What do critics say?', 'How are museums graded?', ...freshChips(1, ['What do critics say?', 'How are museums graded?'])];
+        // The follow-ups stay with the place picked (user, 26 Dec 2026: "the prompt suggestions are not related to the place picked"):
+        // the space asked about, the one open on the map, or the first museum of the last answer that named any. With none of these
+        // they ask about museums in the answer itself. Never a museum drawn at random.
+        const lastNamed = () => {
+          const msgs = curatorMessages ? [...curatorMessages.children].reverse() : [];
+          const link = msgs.map(m => m.querySelector('.inst-link[data-name]')).find(Boolean);
+          return link ? ALL_INSTITUTIONS.find(x => x.name === link.dataset.name) : null;
+        };
+        const picked = target || selectedInstitution || lastNamed();
+        const staffAsk = /\b(employees|staff|workers)\b/i;
+        const aboutPicked = !picked ? [] : [
+          ...(isGossipModeActive && hasGossip(picked) ? [`What is the gossip about ${picked.name}?`] : []),
+          ...(!mine.length && ((picked.gossip_data || {}).accounts || []).length ? [`What do employees report at ${picked.name}?`] : []),
+          ...chipsAbout(picked, 4, [staffAsk]).filter(c => c.includes(picked.name) || (picked.city && c.includes(picked.city)) || findMentionedInst(c) === picked),
+        ];
+        const aboutCases = () => { const some = shuffledList(museumsIn(employeeCasesHtml())); return [...some.slice(0, 2).map(x => `What do employees report at ${x.name}?`), ...chipsAmong(some.slice(2), 1, [], isGossipModeActive)]; };
+        const staffChips = (aboutPicked.length ? aboutPicked : aboutCases()).filter((c, k, all) => all.indexOf(c) === k).slice(0, 3);
         // A space with its own accounts is answered by them alone; the cases from named museums are for a question that names none, or a space with none.
         answer(lead + (mine.length ? '' : employeeCasesHtml()) + note, staffChips, true);
         return;
@@ -19984,7 +20002,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           const st = { items, gossip: true, offset: 0, line: gossipItemLine };
           const title = `${plural(items.length, kindQ.one, kindQ.many)} people are talking about${pl ? ' in ' + escapeHtml(pl) : ''}, newest first${items.length > 12 ? '. The first 12' : ''}:`;
           const lines = renderListPage(st);
-          answer(`<p>${title}</p>${lines}`, window.atlasListMore ? ['Show more', ...followFor(true)].slice(0, 3) : followFor(true), true);
+          answer(`<p>${title}</p>${lines}`, window.atlasListMore ? ['Show more', ...followFor(true, lines)].slice(0, 3) : followFor(true, lines), true);
           return;
         }
       }
@@ -22769,6 +22787,34 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       }
       if (out.length < n) out.push(...freshChips(n - out.length, [...out, ...avoid.filter(a => typeof a === 'string')]));
       return out.slice(0, n);
+    }
+    // The museums an answer links, in the order it names them, and follow-ups about them: one question per museum, then a second round
+    // (user, 26 Dec 2026: "the prompt suggestions are not related to the place picked"). In Gossip mode only what is reported there.
+    function museumsIn(html) {
+      const box = document.createElement('template');
+      box.innerHTML = String(html || '');
+      const names = [...box.content.querySelectorAll('.inst-link[data-name]')].map(a => a.dataset.name);
+      return [...new Set(names)].map(n => ALL_INSTITUTIONS.find(i => i.name === n)).filter(Boolean);
+    }
+    function chipsAmong(insts, n = 3, avoid = [], gossipOnly = false) {
+      const norm = (x) => String(x).toLowerCase().replace(/[?\s]+$/, '').trim();
+      const asked = new Set(((typeof curatorContext !== 'undefined' && curatorContext.history) || []).filter(m => m.role === 'user').map(m => norm(m.content)));
+      const own = insts.slice(0, 12).map(i => {
+        const said = [
+          ...(hasGossip(i) ? [`What is the gossip about ${i.name}?`] : []),
+          ...(((i.gossip_data || {}).accounts || []).length ? [`What do employees report at ${i.name}?`] : []),
+        ];
+        if (gossipOnly) return said;
+        return chipsAbout(i, 3).filter(c => findMentionedInst(c) === i || (i.city && c.includes(i.city)));
+      });
+      const out = [];
+      for (let k = 0; k < 3 && out.length < n; k++) {
+        for (const qs of own) {
+          const c = qs[k];
+          if (c && out.length < n && !out.includes(c) && !asked.has(norm(c)) && !avoid.some(a => norm(a) === norm(c))) out.push(c);
+        }
+      }
+      return out;
     }
     // Suggestions while the visitor looks around (user, 9 Nov 2026: "Add suggestions to chat when someone is going around checking
     // info with chat assistant"). Once a conversation is under way, opening a space's record from the map or the globe leaves a
