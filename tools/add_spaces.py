@@ -38,7 +38,7 @@ KEEP = ('name', 'location', 'tier', 'size', 'funding', 'watch', 'flags', 'why_fl
 STOP = {'the', 'of', 'and', 'for', 'de', 'del', 'della', 'di', 'du', 'des', 'la', 'le', 'el', 'museum', 'museo',
         'musee', 'museu', 'art', 'arts', 'gallery', 'galerie', 'centre', 'center', 'contemporary', 'modern',
         'foundation', 'national', 'institute', 'house', 'state', 'fine', 'city', 'in', 'at', 'macao', 'macau', 'arte', 'artes', 'fundacion',
-        'fondation', 'fondazione', 'banco', 'republica', 'museet', 'muzeum', 'muzej', 'wien', 'palazzo'}
+        'fondation', 'fondazione', 'banco', 'republica', 'museet', 'muzeum', 'muzej', 'wien', 'palazzo', 'casa', 'galerija', 'galeria', 'galleria'}
 
 
 def fold(s):
