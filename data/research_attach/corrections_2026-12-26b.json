@@ -1,0 +1,337 @@
+[
+ {
+  "id": "statens-museum-for-kunst-smk",
+  "field": "tier",
+  "old": "A",
+  "new": "B"
+ },
+ {
+  "id": "statens-museum-for-kunst-smk",
+  "field": "flags",
+  "old": null,
+  "new": [
+   "Tobacco"
+  ]
+ },
+ {
+  "id": "statens-museum-for-kunst-smk",
+  "field": "why_flagged",
+  "old": null,
+  "new": "Augustinus Fonden gave DKK 15 million in 2025 and the Obel Family Foundation DKK 10 million in 2026, both for new displays of the collection. Their companies hold over 25% and over 10% of Scandinavian Tobacco Group."
+ },
+ {
+  "id": "statens-museum-for-kunst-smk",
+  "field": "sources",
+  "old": [
+   "https://www.smk.dk/wp-content/uploads/2022/05/Rammeaftale-for-Statens-Museum-for-Kunst-2022-2025.pdf",
+   "https://lex.dk/Statens_Museum_for_Kunst",
+   "https://www.smk.dk/en/",
+   "https://www.smk.dk/article/samlingen/",
+   "https://www.smk.dk/article/studiesalen/",
+   "https://www.smk.dk/article/om-sponsorater/",
+   "https://www.smk.dk/article/om-partnerskaber/",
+   "https://www.smk.dk/article/aarsrapporter-og-regnskaber/",
+   "https://www.smk.dk/wp-content/uploads/2018/06/Statens-Museum-for-Kunsts-aarsrapport-2025.pdf",
+   "https://www.smk.dk/article/a-p-moeller-fonden-donerer-375-millioner-kroner-til-smk-i-thy/",
+   "https://www.smk.dk/article/milliondonation-skal-styrke-smks-samling-og-dansk-samtidskunst/",
+   "https://www.smk.dk/article/nyt-partnerskab-giver-ni-aar-mere-med-smks-populaere-kunstbegivenhed-smk-fridays/",
+   "https://www.smk.dk/article/den-kongelige-afstoebningssamling-i-vestindisk-pakhus/",
+   "https://www.meer.com/en/28269-what-lies-unspoken"
+  ],
+  "new": [
+   "https://www.smk.dk/wp-content/uploads/2022/05/Rammeaftale-for-Statens-Museum-for-Kunst-2022-2025.pdf",
+   "https://lex.dk/Statens_Museum_for_Kunst",
+   "https://www.smk.dk/en/",
+   "https://www.smk.dk/article/samlingen/",
+   "https://www.smk.dk/article/studiesalen/",
+   "https://www.smk.dk/article/om-sponsorater/",
+   "https://www.smk.dk/article/om-partnerskaber/",
+   "https://www.smk.dk/article/aarsrapporter-og-regnskaber/",
+   "https://www.smk.dk/wp-content/uploads/2018/06/Statens-Museum-for-Kunsts-aarsrapport-2025.pdf",
+   "https://www.smk.dk/article/a-p-moeller-fonden-donerer-375-millioner-kroner-til-smk-i-thy/",
+   "https://www.smk.dk/article/milliondonation-skal-styrke-smks-samling-og-dansk-samtidskunst/",
+   "https://www.smk.dk/article/nyt-partnerskab-giver-ni-aar-mere-med-smks-populaere-kunstbegivenhed-smk-fridays/",
+   "https://www.smk.dk/article/den-kongelige-afstoebningssamling-i-vestindisk-pakhus/",
+   "https://www.meer.com/en/28269-what-lies-unspoken",
+   "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf",
+   "https://obel.com/bevillingsoversigt/",
+   "https://www.st-group.com/investors/shareholder-information/"
+  ]
+ },
+ {
+  "id": "statens-museum-for-kunst-smk",
+  "field": "field_sources",
+  "old": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Statens+Museum+for+Kunst,+København"
+    ],
+    "basis": "OpenStreetMap, name lookup",
+    "retrieved": "2026-11-14"
+   }
+  },
+  "new": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Statens+Museum+for+Kunst,+København"
+    ],
+    "basis": "OpenStreetMap, name lookup",
+    "retrieved": "2026-11-14"
+   },
+   "why_flagged": {
+    "urls": [
+     "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf",
+     "https://obel.com/bevillingsoversigt/",
+     "https://www.st-group.com/investors/shareholder-information/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  }
+ },
+ {
+  "id": "national-museum-of-denmark",
+  "field": "tier",
+  "old": "A",
+  "new": "B"
+ },
+ {
+  "id": "national-museum-of-denmark",
+  "field": "flags",
+  "old": null,
+  "new": [
+   "Tobacco"
+  ]
+ },
+ {
+  "id": "national-museum-of-denmark",
+  "field": "why_flagged",
+  "old": null,
+  "new": "Augustinus Fonden gave DKK 10 million in 2023 for a show on Danish expeditions and DKK 4.7 million in 2025 for research on whaling. Its company holds over 25% of Scandinavian Tobacco Group."
+ },
+ {
+  "id": "national-museum-of-denmark",
+  "field": "sources",
+  "old": [
+   "https://natmus.dk/fileadmin/user_upload/Editor/NM_aarsrapport_2025.pdf",
+   "https://via.ritzau.dk/pressemeddelelse/15266426/nationalmuseet-justerer-forventningerne-til-antallet-af-besogende?publisherId=13560498",
+   "https://nationalmuseet.dk/en/page/about-us",
+   "https://nationalmuseet.dk/en/page/opening-hours",
+   "https://nationalmuseet.dk/en/tickets/admission-ticket",
+   "https://en.wikipedia.org/wiki/National_Museum_of_Denmark",
+   "https://kum.dk/ministeriet/organisation-og-institutioner/statsinstitutioner",
+   "https://natmus.dk/historisk-viden/temaer/nationalmuseets-historie/oldsagskommissionen/"
+  ],
+  "new": [
+   "https://natmus.dk/fileadmin/user_upload/Editor/NM_aarsrapport_2025.pdf",
+   "https://via.ritzau.dk/pressemeddelelse/15266426/nationalmuseet-justerer-forventningerne-til-antallet-af-besogende?publisherId=13560498",
+   "https://nationalmuseet.dk/en/page/about-us",
+   "https://nationalmuseet.dk/en/page/opening-hours",
+   "https://nationalmuseet.dk/en/tickets/admission-ticket",
+   "https://en.wikipedia.org/wiki/National_Museum_of_Denmark",
+   "https://kum.dk/ministeriet/organisation-og-institutioner/statsinstitutioner",
+   "https://natmus.dk/historisk-viden/temaer/nationalmuseets-historie/oldsagskommissionen/",
+   "https://cdn.sanity.io/files/2zozkngb/production/6abed98550b303c1b706745fb94b9a7414be1865.pdf",
+   "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf",
+   "https://www.st-group.com/investors/shareholder-information/"
+  ]
+ },
+ {
+  "id": "national-museum-of-denmark",
+  "field": "field_sources",
+  "old": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Nationalmuseet%2C%20K%C3%B8benhavn"
+    ],
+    "basis": "OpenStreetMap, name lookup",
+    "retrieved": "2026-11-20"
+   },
+   "address": {
+    "urls": [
+     "https://nationalmuseet.dk/en/page/opening-hours"
+    ],
+    "retrieved": "2026-11-20"
+   },
+   "year_founded": {
+    "urls": [
+     "https://natmus.dk/historisk-viden/temaer/nationalmuseets-historie/oldsagskommissionen/",
+     "https://en.wikipedia.org/wiki/National_Museum_of_Denmark"
+    ],
+    "basis": "22 May 1807, when the royal antiquities commission was set up, is counted as the museum's birthday (museum history page); Wikipedia agrees",
+    "retrieved": "2026-11-20"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://nationalmuseet.dk/en/page/opening-hours"
+    ],
+    "retrieved": "2026-11-20"
+   }
+  },
+  "new": {
+   "coordinates": {
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Nationalmuseet%2C%20K%C3%B8benhavn"
+    ],
+    "basis": "OpenStreetMap, name lookup",
+    "retrieved": "2026-11-20"
+   },
+   "address": {
+    "urls": [
+     "https://nationalmuseet.dk/en/page/opening-hours"
+    ],
+    "retrieved": "2026-11-20"
+   },
+   "year_founded": {
+    "urls": [
+     "https://natmus.dk/historisk-viden/temaer/nationalmuseets-historie/oldsagskommissionen/",
+     "https://en.wikipedia.org/wiki/National_Museum_of_Denmark"
+    ],
+    "basis": "22 May 1807, when the royal antiquities commission was set up, is counted as the museum's birthday (museum history page); Wikipedia agrees",
+    "retrieved": "2026-11-20"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://nationalmuseet.dk/en/page/opening-hours"
+    ],
+    "retrieved": "2026-11-20"
+   },
+   "why_flagged": {
+    "urls": [
+     "https://cdn.sanity.io/files/2zozkngb/production/6abed98550b303c1b706745fb94b9a7414be1865.pdf",
+     "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf",
+     "https://www.st-group.com/investors/shareholder-information/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  }
+ },
+ {
+  "id": "den-frie-centre-copenhagen",
+  "field": "tier",
+  "old": "A",
+  "new": "B"
+ },
+ {
+  "id": "den-frie-centre-copenhagen",
+  "field": "flags",
+  "old": null,
+  "new": [
+   "Tobacco"
+  ]
+ },
+ {
+  "id": "den-frie-centre-copenhagen",
+  "field": "why_flagged",
+  "old": null,
+  "new": "The Obel Family Foundation gave DKK 2.9 million in 2024 and Augustinus Fonden DKK 700,000 in 2025 for its programme. Their companies hold over 10% and over 25% of Scandinavian Tobacco Group."
+ },
+ {
+  "id": "den-frie-centre-copenhagen",
+  "field": "sources",
+  "old": [
+   "https://denfrie.dk/en/about",
+   "https://villumfonden.dk/en/projekt/additional-support-foyer-and-forecourt-den-frie-udstillingsbygning",
+   "https://denfrie.dk",
+   "https://kum.dk/fileadmin/_kum/1_Nyheder_og_presse/2025/Kulturelle_aktstykke_2025._Samlet_fordeling_af_midler.pdf",
+   "https://www.kk.dk/sites/default/files/agenda/4a154442-30ce-453e-b65b-9840522100d5/69ad9c9a-9bdb-4f64-bd5e-1a1d8a7fc65f-bilag-9.pdf"
+  ],
+  "new": [
+   "https://denfrie.dk/en/about",
+   "https://villumfonden.dk/en/projekt/additional-support-foyer-and-forecourt-den-frie-udstillingsbygning",
+   "https://denfrie.dk",
+   "https://kum.dk/fileadmin/_kum/1_Nyheder_og_presse/2025/Kulturelle_aktstykke_2025._Samlet_fordeling_af_midler.pdf",
+   "https://www.kk.dk/sites/default/files/agenda/4a154442-30ce-453e-b65b-9840522100d5/69ad9c9a-9bdb-4f64-bd5e-1a1d8a7fc65f-bilag-9.pdf",
+   "https://obel.com/bevillingsoversigt/",
+   "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf",
+   "https://www.st-group.com/investors/shareholder-information/"
+  ]
+ },
+ {
+  "id": "den-frie-centre-copenhagen",
+  "field": "field_sources",
+  "old": {
+   "coordinates": {
+    "urls": [
+     "https://www.openstreetmap.org/node/739193508"
+    ],
+    "basis": "OpenStreetMap, address lookup: 1, Oslo Plads, Nyboder, Indre By, København, Københavns Kommune, Region Hovedstaden, 2100, Danmark",
+    "retrieved": "2026-11-03"
+   }
+  },
+  "new": {
+   "coordinates": {
+    "urls": [
+     "https://www.openstreetmap.org/node/739193508"
+    ],
+    "basis": "OpenStreetMap, address lookup: 1, Oslo Plads, Nyboder, Indre By, København, Københavns Kommune, Region Hovedstaden, 2100, Danmark",
+    "retrieved": "2026-11-03"
+   },
+   "why_flagged": {
+    "urls": [
+     "https://obel.com/bevillingsoversigt/",
+     "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf",
+     "https://www.st-group.com/investors/shareholder-information/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  }
+ },
+ {
+  "id": "musee-en-plein-air-du-sart-tilman-liege",
+  "field": "lat",
+  "old": 50.6408,
+  "new": 50.5848356
+ },
+ {
+  "id": "musee-en-plein-air-du-sart-tilman-liege",
+  "field": "lon",
+  "old": 5.57472,
+  "new": 5.5695345
+ },
+ {
+  "id": "musee-en-plein-air-du-sart-tilman-liege",
+  "field": "field_sources",
+  "old": {
+   "coordinates": {
+    "urls": [
+     "https://www.wikidata.org/wiki/Q3330553"
+    ],
+    "basis": "Wikidata",
+    "retrieved": "2026-12-25"
+   },
+   "address": {
+    "urls": [
+     "https://www.museepla.uliege.be/"
+    ],
+    "retrieved": "2026-12-25"
+   },
+   "watch": {
+    "urls": [
+     "https://www.parismatch.be/lifestyle/tendances-et-loisirs/2025/10/30/situe-a-une-heure-de-bruxelles-ce-musee-gratuit-a-ciel-ouvert-constitue-une-formidable-balade-a-parcourir-en-automne-JGTIBEA2V5CEVPEWQHGVV366KY/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  },
+  "new": {
+   "coordinates": {
+    "urls": [
+     "https://www.openstreetmap.org/node/3419323824"
+    ],
+    "basis": "OpenStreetMap, Quartier Agora on the Sart-Tilman campus, the museum's own address",
+    "retrieved": "2026-12-25"
+   },
+   "address": {
+    "urls": [
+     "https://www.museepla.uliege.be/"
+    ],
+    "retrieved": "2026-12-25"
+   },
+   "watch": {
+    "urls": [
+     "https://www.parismatch.be/lifestyle/tendances-et-loisirs/2025/10/30/situe-a-une-heure-de-bruxelles-ce-musee-gratuit-a-ciel-ouvert-constitue-une-formidable-balade-a-parcourir-en-automne-JGTIBEA2V5CEVPEWQHGVV366KY/"
+    ],
+    "retrieved": "2026-12-25"
+   }
+  }
+ }
+]
