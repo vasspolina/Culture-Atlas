@@ -36,6 +36,11 @@ jobs:
           python3 tools/check_repetition.py --max 0
           node --test tests/repeats.test.mjs
 
+      # The record rules (tests/record-rules.test.mjs): no "Unverified:" label, no empty row, Bureaucracy only where an issue
+      # is reported, a title alone in the left column. A record or a renderer that breaks one stops the deploy.
+      - name: Check the records against the record rules
+        run: node --test tests/record-rules.test.mjs
+
       - name: Rebuild the latest-reports feed from the records
         run: python3 tools/build_live_feed.py
 

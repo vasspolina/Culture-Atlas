@@ -89,6 +89,17 @@ def link(u, text=None):
     return f'<a href="{escape(u)}" rel="nofollow noopener">{escape(text or u)}</a>'
 
 
+# A "Unverified:" label before a claim is not shown (user, 3 Nov 2026): the words after it stay, opening with a capital.
+# The same rule as proseUnlabel in index.html, so a space's static page and its record on the globe read alike;
+# tests/record-rules.test.mjs holds both to it.
+UNVERIFIED = re.compile(r'(^|[.!?…:]["”’\')\]]?\s+)Unverified:\s*(\S)')
+
+
+def shown(s):
+    """Record text as the page shows it: escaped, without the "Unverified:" label."""
+    return escape(UNVERIFIED.sub(lambda m: m.group(1) + m.group(2).upper(), s or ''))
+
+
 def strings(v):
     return [s for s in (v or []) if isinstance(s, str) and s.strip()]
 
@@ -136,7 +147,8 @@ def space_page(x, sl):
     verdict = d.get('funding_verdict') or ''
     bottom = d.get('bottom_line') or ''
     title = f'Who funds {name}? Funding and sources – {NAME}'
-    desc = clip(bottom or verdict or x.get('funding') or f'Who funds {name}, {where}, with the sources.')
+    desc = clip(UNVERIFIED.sub(lambda m: m.group(1) + m.group(2).upper(), bottom or verdict or x.get('funding') or '')
+                or f'Who funds {name}, {where}, with the sources.')
     flags = []
     for f in x.get('flags') or []:
         f = FLAG_SAME.get(f, f)
@@ -180,45 +192,44 @@ def space_page(x, sl):
         if al:
             o.append(f'    <p class="meta">Also known as {escape(", ".join(al[:6]))}</p>\n')
     if verdict:
-        o.append(f'    <p class="lead">{escape(verdict)}</p>\n')
+        o.append(f'    <p class="lead">{shown(verdict)}</p>\n')
     if flags:
         o.append('    <ul class="flags" aria-label="Flags">' + ''.join(f'<li>{escape(f)}</li>' for f in flags) + '</ul>\n')
     o.append(f'    <a class="open" href="../?space={quote(x["id"])}">Open {escape(name)} on the globe</a>\n')
 
     if bottom:
         o.append('    <h2>In short</h2>\n')
-        o.append(f'    <p>{escape(bottom)}</p>\n')
+        o.append(f'    <p>{shown(bottom)}</p>\n')
 
     fund = strings(d.get('funding'))
     if fund or x.get('funding'):
         o.append('    <h2>Funding</h2>\n')
         if fund:
-            o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in fund) + '</ul>\n')
+            o.append('    <ul class="plain">' + ''.join(f'<li>{shown(s)}</li>' for s in fund) + '</ul>\n')
         else:
-            o.append(f'    <p>{escape(x["funding"])}</p>\n')
+            o.append(f'    <p>{shown(x["funding"])}</p>\n')
     if x.get('finances_note'):
-        o.append(f'    <p>{escape(x["finances_note"])}</p>\n')
+        o.append(f'    <p>{shown(x["finances_note"])}</p>\n')
 
-    rfs = [r for r in d.get('red_flags') or [] if isinstance(r, dict) and r.get('heading')]
+    # A heading with no point under it is a row that says nothing, and is left out with the rest of the empty rows.
+    rfs = [r for r in d.get('red_flags') or [] if isinstance(r, dict) and r.get('heading') and strings(r.get('points'))]
     if rfs:
         o.append('    <h2>Concerns</h2>\n')
         for r in rfs:
-            o.append(f'    <h3>{escape(r["heading"])}</h3>\n')
-            pts = strings(r.get('points'))
-            if pts:
-                o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in pts) + '</ul>\n')
+            o.append(f'    <h3>{shown(r["heading"])}</h3>\n')
+            o.append('    <ul class="plain">' + ''.join(f'<li>{shown(s)}</li>' for s in strings(r.get('points'))) + '</ul>\n')
 
     wc = strings(d.get('wider_context'))
     if wc:
         o.append('    <h2>Wider context</h2>\n')
-        o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in wc) + '</ul>\n')
+        o.append('    <ul class="plain">' + ''.join(f'<li>{shown(s)}</li>' for s in wc) + '</ul>\n')
 
     press = d.get('press') if isinstance(d.get('press'), dict) else {}
     items = [i for i in press.get('items') or [] if isinstance(i, dict) and i.get('title')]
     if items or press.get('overall'):
         o.append('    <h2>Press</h2>\n')
         if press.get('overall'):
-            o.append(f'    <p>{escape(press["overall"])}</p>\n')
+            o.append(f'    <p>{shown(press["overall"])}</p>\n')
         if items:
             li = []
             for i in items:
@@ -233,7 +244,7 @@ def space_page(x, sl):
         o.append('    <h2>Records and affiliations</h2>\n')
         for k in ('records_note', 'affiliations_note'):
             if x.get(k):
-                o.append(f'    <p>{escape(x[k])}</p>\n')
+                o.append(f'    <p>{shown(x[k])}</p>\n')
 
     srcs = []
     for s in (d.get('sources') or []) + (x.get('sources') or []):
