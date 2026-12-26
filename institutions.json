@@ -333088,11 +333088,19 @@
         ],
         "retrieved": "2026-12-25",
         "basis": "tenth anniversary in May 2025"
+      },
+      "address": {
+        "urls": [
+          "https://www.argentina.gob.ar/derechoshumanos/museo-sitio-de-memoria-esma"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25h",
     "grade": 3,
-    "grade_basis": "The record holds state censorship and a public protest."
+    "grade_basis": "The record holds state censorship and a public protest.",
+    "address": "Av. del Libertador 8151, Buenos Aires"
   },
   {
     "name": "Parque de la Memoria",
@@ -333105,8 +333113,8 @@
       "https://parquedelamemoria.org.ar",
       "https://www.comisionporlamemoria.org/sitiosdememoria/ficha/parque-de-la-memoria-monumento-a-las-victimas-del-terrorismo-de-estado/"
     ],
-    "lat": -34.5394105,
-    "lon": -58.4422364,
+    "lat": -34.5408,
+    "lon": -58.4368,
     "country": "Argentina",
     "city": "Buenos Aires",
     "website": "https://parquedelamemoria.org.ar",
@@ -333120,10 +333128,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Parque%20de%20la%20Memoria%2C%20Buenos%20Aires"
+          "https://www.openstreetmap.org/#map=19/-34.5408/-58.4368"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -333855,8 +333863,8 @@
       "https://www.theartnewspaper.com/2021/08/31/putting-uruguay-on-the-art-map-sculptor-pablo-atchugarry-is-building-a-world-class-museum-in-his-home-country",
       "https://www.gub.uy/ministerio-turismo/comunicacion/noticias/inauguracion-del-maca-busca-posicionar-uruguay-mundo-del-arte"
     ],
-    "lat": -34.8655288,
-    "lon": -54.8210874,
+    "lat": -34.86636,
+    "lon": -54.82186,
     "country": "Uruguay",
     "city": "Manantiales",
     "id": "museo-de-arte-contemporaneo-atchugarry-maca",
@@ -333865,10 +333873,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Fundaci%C3%B3n%20Pablo%20Atchugarry%2C%20Maldonado%2C%20Uruguay"
+          "https://www.openstreetmap.org/#map=19/-34.86636/-54.82186"
         ],
-        "basis": "OpenStreetMap, lookup of the foundation grounds the museum stands on",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -342155,8 +342163,8 @@
     "sources": [
       "https://www.lanacion.com.ar/cultura/vuelve-a-brillar-la-biblioteca-del-exquisito-coleccionista-matias-errazuriz-ortuzar-nid19042025/"
     ],
-    "lat": -34.582,
-    "lon": -58.4015,
+    "lat": -34.58266,
+    "lon": -58.40105,
     "country": "Argentina",
     "city": "Buenos Aires",
     "website": "https://museoartedecorativo.cultura.gob.ar/",
@@ -342171,10 +342179,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1136338"
+          "https://www.openstreetmap.org/#map=19/-34.58266/-58.40105"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -342338,12 +342346,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mhn.museus.gov.br/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Pra\u00e7a Marechal \u00c2ncora s/n, Centro, Rio de Janeiro"
   },
   {
     "name": "Academia de San Carlos",
@@ -342663,8 +342679,8 @@
       "https://ingenium.ca/wp-content/uploads/2024/12/ingenium-corporate-plan-summary-2024-2025-to-2028-2029.pdf",
       "https://www.cbc.ca/news/canada/ottawa/museum-assistance-program-25-7-million-to-help-during-pandemic-1.5624155"
     ],
-    "lat": 45.4577,
-    "lon": -75.6429,
+    "lat": 45.45907,
+    "lon": -75.64372,
     "country": "Canada",
     "city": "Ottawa",
     "website": "https://ingenium.ca/aviation/en/",
@@ -342676,10 +342692,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1031932"
+          "https://www.openstreetmap.org/#map=19/45.45907/-75.64372"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -343733,12 +343749,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://museuartesacra.org.br"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Avenida Tiradentes 676, S\u00e3o Paulo"
   },
   {
     "name": "MORA Museum of International Art",
@@ -345272,12 +345296,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.escherinhetpaleis.nl/contact"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Lange Voorhout 74, The Hague"
   },
   {
     "name": "National Rail Museum",
@@ -354247,8 +354279,8 @@
       "https://tripbytrip.org/2025/12/24/museums-of-the-city-of-antwerp-look-ahead-to-2026",
       "https://tripbytrip.org/2025/11/12/antwerp-middelheim-museum-concludes-anniversary-year-and-thanks-visitors"
     ],
-    "lat": 51.181389,
-    "lon": 4.413468,
+    "lat": 51.18103,
+    "lon": 4.41274,
     "country": "Belgium",
     "city": "Antwerp",
     "website": "http://www.middelheimmuseum.be",
@@ -354262,10 +354294,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2098074"
+          "https://www.openstreetmap.org/#map=19/51.18103/4.41274"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -354582,11 +354614,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.artandhistory.museum/en/visit"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 3,
-    "grade_basis": "The record holds a public protest."
+    "grade_basis": "The record holds a public protest.",
+    "address": "Cinquantenaire Park 10, 1000 Brussels"
   },
   {
     "name": "Grand Curtius",
@@ -354616,12 +354656,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.grandcurtius.be/en"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "F\u00e9ronstr\u00e9e 136, 4000 Li\u00e8ge"
   },
   {
     "name": "Sara Hild\u00e9n Art Museum",
@@ -355217,8 +355265,8 @@
       "https://chesterbeatty.ie/assets/uploads/2026/12/260923-CB-Annual-Report-2025-English.pdf",
       "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-02-18/writtens/mul@/main.xml"
     ],
-    "lat": 53.342,
-    "lon": -6.267,
+    "lat": 53.34217,
+    "lon": -6.26739,
     "country": "Ireland",
     "city": "Dublin",
     "website": "https://chesterbeatty.ie",
@@ -355231,10 +355279,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q391976"
+          "https://www.openstreetmap.org/#map=19/53.34217/-6.26739"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -355242,12 +355290,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://chesterbeatty.ie/visit/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Dublin Castle, Dublin 2, D02 AD92"
   },
   {
     "name": "Apsley House",
@@ -355618,8 +355674,8 @@
       "https://www.theartnewspaper.com/2024/05/28/uks-imperial-war-museum-plans-to-break-with-two-unions",
       "https://www.leisureopportunities.co.uk/news/Duxford-Air-Space-gets-green-light/832"
     ],
-    "lat": 52.093055555,
-    "lon": 0.129444444,
+    "lat": 52.0925,
+    "lon": 0.1258,
     "country": "UK",
     "city": "Duxford",
     "website": "https://www.iwm.org.uk/visits/iwm-duxford",
@@ -355633,10 +355689,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1758240"
+          "https://www.openstreetmap.org/#map=19/52.0925/0.1258"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -356053,8 +356109,8 @@
     "sources": [
       "https://opencharities.uk/ni/103729/files/2025-03-31-accounts.md"
     ],
-    "lat": 54.582,
-    "lon": -5.935,
+    "lat": 54.58231,
+    "lon": -5.93534,
     "country": "UK",
     "city": "Belfast",
     "website": "https://www.nationalmuseumsni.org/",
@@ -356068,10 +356124,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3547979"
+          "https://www.openstreetmap.org/#map=19/54.58231/-5.93534"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
