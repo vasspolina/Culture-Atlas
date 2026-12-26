@@ -248,12 +248,22 @@ def clean(records, report=None):
     # Cited values are left out of the count too, so they cannot push an uncited one over the line.
     def cited(r, f):
         return bool(((r.get('field_sources') or {}).get(f) or {}).get('urls'))
+    # "No funder was found." is what the research found, and it can be true of any number of places.
+    looked = lambda v: bool(re.fullmatch(r'No (?:current )?funder was found\.', v.strip())) if isinstance(v, str) else False
     for f in TEXT:
         counts = collections.Counter(norm(r[f], r) for r in records if r.get(f) and not cited(r, f))
         for r in records:
-            if r.get(f) and not cited(r, f) and counts[norm(r[f], r)] >= 5:
+            if r.get(f) and not cited(r, f) and not looked(r[f]) and counts[norm(r[f], r)] >= 5:
                 del r[f]
                 bump(f)
+    # a search page is not a source. This runs before the grades are read, so a grade never rests on a link that is about to
+    # go. Only a path or query part that is exactly "search" counts: /database/search-by-country is a page of its own.
+    for r in records:
+        if r.get('sources'):
+            kept = [u for u in r['sources'] if not re.search(r'(^|//)(www\.)?(search\.brave\.com|duckduckgo\.com|bing\.com/search|google\.[a-z.]+/search)|(?:[?&]|(?<!/)/)search(?![\w-])', u)]
+            if len(kept) != len(r['sources']):
+                bump('search_page_sources', len(r['sources']) - len(kept))
+                r['sources'] = kept
     for r in records:
         for k in DROP:
             if k in r:
@@ -324,13 +334,6 @@ def clean(records, report=None):
             r['tier_note'] = 'No reason for the flag is recorded.'
             bump('tier_B_to_unverified')
     corrections = json.load(open(CORRECTIONS, encoding='utf-8')) if CORRECTIONS.exists() else {}
-    # a search page is not a source
-    for r in records:
-        if r.get('sources'):
-            kept = [u for u in r['sources'] if not re.search(r'(^|//)(www\.)?(search\.brave\.com|duckduckgo\.com|bing\.com/search|google\.[a-z.]+/search)|[?&/]search\b', u)]
-            if len(kept) != len(r['sources']):
-                bump('search_page_sources', len(r['sources']) - len(kept))
-                r['sources'] = kept
     # a founding year shared by dozens of unrelated museums is a default, not a fact. The limit grows with the map (2 in
     # 100 records, never under 25), and a year that cites its own source is neither counted nor removed.
     unsourced = [r for r in records if r.get('year_founded') and not (r.get('field_sources') or {}).get('year_founded')]
