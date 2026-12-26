@@ -14825,10 +14825,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         const a = inst && ((inst.gossip_data || {}).accounts || []).find(x => x.id === id);
         if (!a) return '';
         const v = accountView(a, inst);
+        const where = inst.location || '';
         const url = ((a.sources || [])[0] || {}).url || '';
         const label = escapeHtml([v.where.replace(/ review$/, '').replace(/^kununu/, 'Kununu'), v.date].filter(Boolean).join(', ').replace(/ /g, '\u00a0'));
         const src = /^https:\/\//.test(url) ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
-        return `<p><a href="#" class="inst-link" data-name="${escapeHtml(name)}">${escapeHtml(name)}</a>: ${escapeHtml(text)} (${src})</p>`;
+        return `<p><a href="#" class="inst-link" data-name="${escapeHtml(name)}">${escapeHtml(name)}</a>${where ? ` in ${escapeHtml(where)}` : ''}. ${escapeHtml(text)} Source: ${src}.</p>`;
       }).join('');
       return `<p>One anonymous staff review from each of these museums. The reviews have not been checked.</p>${rows}`;
     }
