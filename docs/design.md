@@ -61,7 +61,7 @@ and re-running it replaces them:
 
 Three critical frames on cultural institutions sit beside the artists' critiques on the records they speak to: the museum as archive turned stage, philanthropy as the gift that follows the taking, and art the powerful should fear. They paraphrase published theory. By the editor's decision the page names no author and shows no citation; the works each frame rests on are listed under `rests_on` in `data/research_attach/institutional_critiques.json`. `tools/attach_critiques.py` writes them (as `visual_critiques` entries of kind `theory`) by the rules in that file: by name or focus and size, by funding transparency rating, or by host city. Re-running it replaces them. The chat answers "What do critics say?" and "What critics say about this space?".
 
-The chat also answers "What do employees report?" with a summary of the 127 paraphrased accounts the records carry from Glassdoor, Kununu and Reddit (57 institutions, six countries): what staff praise, what they report against, what a few allege, and how to read the accounts. The summary is the constant `EMPLOYEE_REPORT` in `index.html`, dated 17 October 2026; rewrite it when the accounts change.
+The chat also answers "What do employees report?" with a summary of the 84 staff reviews the records carry from Glassdoor and Kununu (51 spaces): what staff like, what they complain about, what a few allege. The Reddit posts on the records are news threads, so the summary leaves them out. It is the constant `EMPLOYEE_REPORT` in `index.html`, dated 26 December 2026; rewrite it, counts included, when the accounts change.
 
 Notes saved in this browser are read back inside the chat ("Notes saved in this
 browser" in the chat reply opens nothing).
