@@ -18,7 +18,7 @@ retelling against the item it retells and refuses one that adds a figure, a quot
   python3 tools/tell_gossip.py --count            how many items are retold
 
 --merge writes the retellings into data/gossip_items.json and onto the same items in institutions.json, and nothing else, so
-the diff holds only them. Then run tools/embed_data.py and bump the ?v= on assets/institutions.js in index.html.
+the diff holds only them. Then run tools/embed_data.py and bump the release.
 """
 import json
 import sys
@@ -83,7 +83,7 @@ def merge(path):
                 on_records += 1
     with open(RECORDS, 'w', encoding='utf-8') as f:
         f.write(json.dumps(recs, ensure_ascii=True, indent=2))
-    print(f'wrote {len(new)} retellings ({on_records} on the records). Now: python3 tools/embed_data.py, and bump ?v= on assets/institutions.js')
+    print(f'wrote {len(new)} retellings ({on_records} on the records). Now: python3 tools/embed_data.py, and bump the release')
 
 
 def count():

@@ -20,11 +20,14 @@ The Details panel is the full record; desktop has no separate record page. Share
 
 `index.html` is edited directly. No script regenerates it. The records are not
 in it: they live in `assets/institutions.js`, which `tools/clean_data.py` and
-then `tools/embed_data.py` rewrite from `institutions.json` (bump the `?v=` on its
-script tag in `index.html` after a rewrite). Because the records have their own
-file, a new release of the page does not make every phone download the 10 MB of
-records again, and the service worker caches them separately. Everything else is
-changed in the file itself.
+then `tools/embed_data.py` rewrite from `institutions.json`.
+`embed_data.py` also writes the hash of the file into its address
+(`assets/institutions.js?h=…`, in `index.html` and `sw.js`). Do not edit that hash
+by hand or replace it with a release number. The service worker keeps the records
+in a cache of their own until the hash changes, so a release that leaves them
+alone does not download them again. If a merge conflicts on the hash, take either
+side and run `python3 tools/embed_data.py`. Everything else is changed in the
+file itself.
 
 A release is three numbers kept equal: `CACHE_NAME` in `sw.js`, `ATLAS_RELEASE`
 in `index.html` and the `?v=` on the `sw.js` registration. If they drift apart,

@@ -42,6 +42,11 @@ jobs:
       - name: Rebuild the front page's data from the records
         run: python3 tools/build_intro_page.py
 
+      # The service worker keeps the records for as long as their address stays the same, so an address left behind by a
+      # merge would hide new records from returning readers. It is written again here from the file being published.
+      - name: Put the records' hash in their address
+        run: python3 tools/embed_data.py --stamp
+
       - name: Assemble the files the site loads at runtime
         run: |
           mkdir _site

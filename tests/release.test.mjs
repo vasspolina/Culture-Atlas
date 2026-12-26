@@ -2,6 +2,7 @@
 // (CACHE_NAME in sw.js). If the two drift apart, every new tab loads, paints, and loads again, so they must match.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -19,4 +20,14 @@ test('the service worker is registered under the same release', () => {
   const registered = /register\('sw\.js\?v=(\d+)'\)/.exec(read('index.html'));
   assert.ok(page && registered, 'both numbers are found');
   assert.equal(registered[1], page[1]);
+});
+
+// The service worker keeps the records until their address changes (tools/embed_data.py writes it). An address that does not
+// match the file would leave returning readers on old records.
+test('the records are addressed by the hash of their contents', () => {
+  const hash = createHash('sha256').update(readFileSync(new URL('../assets/institutions.js', import.meta.url))).digest('hex').slice(0, 16);
+  for (const file of ['index.html', 'sw.js']) {
+    const found = [...read(file).matchAll(/assets\/institutions\.js\?h=([0-9a-f]+)/g)].map((m) => m[1]);
+    assert.deepEqual(found, [hash], `${file}: run python3 tools/embed_data.py`);
+  }
 });
