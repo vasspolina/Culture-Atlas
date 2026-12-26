@@ -30,7 +30,8 @@ FOUND=re.compile(r"\b(foundations?|funds?|fonds|fondation|fondazione|stiftung|fu
 GENERIC=set(x.lower() for x in """Admissions Admission Tickets Ticket Donations Donation Memberships Membership Sponsorship Sponsors Sponsor Visitors Earned income Individual donors Grants Grant Revenue Public funding Private donors Private funding Corporate sponsors Retail Shop Events Rentals Fundraising Income Budget Operating budget Endowment Mostly Mainly Plus Also Other Others Various Several Some Many Free Funding Support Supported Founded""".split('\n')[0].split())
 GENERIC|={'admissions','tickets','donations','memberships','sponsors','visitors','earned income','individual donors','private donors','public funding','ticket sales','retail','shop','events','income','budget','endowment','revenue','grants'}
 PREFIX=re.compile(r"^(?:paid for by|paid by|funded (?:mainly |mostly |largely |directly |primarily |partly |chiefly |principally |wholly |entirely |jointly |largely |in part )?by|financed (?:mainly |mostly |largely |directly |primarily |partly )?by|supported (?:mainly |mostly |largely |directly |primarily |partly |principally )?by|funding (?:comes )?from|mainly|mostly|largely|plus|also|and|with|including|sponsors include|sponsors:|sponsored by|backed by|run by|owned by|operated by|founder|donors? include)\s+",re.I)
-MONEY=re.compile(r"(?:US\$|\bA\$|[$£€¥]|CHF|JPY|RON|DKK|SEK|NOK|AUD|CAD|NZD|BRL|MXN|INR|CNY|RMB|KRW|PLN|CZK|HUF|ZAR|TRY|RUB|UAH)\s?\d[\d.,]*\s?(?:[MmBbKk]\b|million|billion|bn|m\b)?",re.I)
+# The letters before a dollar sign are part of the sum: 'C$99,000' had left 'BC Arts Council C' and 'DBS S' as funders (26 Dec 2026).
+MONEY=re.compile(r"(?:\b(?:US|A|C|CA|AU|NZ|S|NT|HK|CI|EC|Bds|R|J|TT|BZ|FJ)\$|\bB/\.|\bRs\.?|\bMK|[$£€¥₩₹₺₽₪]|CHF|JPY|RON|DKK|SEK|NOK|AUD|CAD|NZD|BRL|MXN|INR|CNY|RMB|KRW|PLN|CZK|HUF|ZAR|TRY|RUB|UAH)\s?\d[\d.,]*\s?(?:[MmBbKk]\b|million|billion|bn|m\b)?",re.I)
 SPLIT=re.compile(r",|;|\band\b|\bplus\b|\bwith\b|\bvia\b|\bthrough\b|\bfrom\b| & |\bplus\b|:")
 def norm(s):
     s=s.lower(); s=re.sub(r"\b(the|foundations?|funds?|fonds|stiftung|fondation|inc|ltd|llc|plc|co|corp|corporation|group|philanthropies)\b"," ",s); return re.sub(r"[^a-z0-9]","",s)
@@ -61,8 +62,67 @@ GENERIC_GOV={'city government','state government','regional government','governm
 # help", beside the ledger's (8 Dec 2026).
 VERB_TAIL_RE=re.compile(r"\s+(?:also\s+|each\s+|both\s+)?(?:gives?|support(?:s)?(?=\s+(?:it|its|the|in)\b)|fund(?:s)?\s+it|leads?\s+support|takes?\s+gifts?|helps?(?=\s+(?:fund|it|pay)\b|\s*$))\b.*$",re.I)
 VERB_LEAD_RE=re.compile(r"^(?:logos|(?:prize |corporate |main |other )?partners|sponsors|funders|supporters)\s+include\s+(?:the\s+)?",re.I)
+# The rebuild for the 2,083 spaces of 25 Dec 2026 read their lines the same way and named 'Statens Kunstfond pay for it', 'Zinnia
+# Foundation set it up' and 'City of Vienna core funding' as funders. In a name every word that begins with a small letter is a
+# particle, a family or a kind of body ('de', 'family', 'municipality'); a small-letter verb, or a word for the money itself, ends it.
+TAIL_WORDS="""pay pays paying paid give gives gave giving fund funds funded back backs backed share shares shared sponsor sponsors sponsored support
+supports supported help helps helped raise raises raised own owns owned hold holds held set sets put puts lead leads led lend lends lent let lets launched
+launch started start began begins created creates made makes joined joins carry carries carried covers covered cover covering cut cuts lists listed list come comes
+came brought bring brings went goes go took take takes keep keeps kept left leave became become commissioned contributes contribute contributed co-finance
+co-finances co-financed co-funds co-sponsored co-sponsor co-produces co-presents co-owns co-chairs allotted allocated assigned awarded awards agreed announced advised
+authorised approved added asks aside assisted bought borrowed budgeted budgets built builds calls called chairs chaired claimed committed completed
+completes counts counted declined decided designated developed donated drew earned earns ended ends endowed equipped finances fits follow
+follows furnished gets greets guaranteed heads helped-to hired honoured houses hosts host implemented increased inherited initiated initiates inspected invests invested
+instituted joins jointly keeps leases looks look maintains maintain made match matches must named names nearly obtained offered offers opened organise organised
+organises own overseen owns solicited secured froze directs controls control buys stopped handed deposited part-funds part-finance partnered passed passes plans planned presented presents presenting produced promotes proposed provides
+provided publishes ran run runs rebuilt redesigned refused remains renovated rents rent rescued restore restored restores restoring reached sat serves settled
+shows show showed shown sit sits sought speaks spends spend spent staffs staged stood subsidise subsidises subsidised subsidize subsidizes supervises supervised
+supplies supplied supervise takes told transferred transfers trains treats undertakes won works worked wrote is are was were has have had does did can could may
+will would which who whose that where when until while if but not so each alone together about almost nearly too also still later earlier mostly wholly mainly
+below above cited money subsidy subsidies subvention subventions donations gifts grant grants grant-in-aid funding appropriation appropriations allocation subsidise deal sponsorship recurrent
+unrestricted statutory a year-round as at after before since during by within under over against inside into out up its it their his her our your this these those some
+part-owns lets promised pledged approves administers administer accepts appoint appoints authorised redirects replaced returned signed sold sells moved opens""".split()
+# ... unless the word belongs to the name in another language ('Bibliothèque a ...'), or the name goes on with a capital after 'by'
+# or 'at' ('Kampala by Night'): those few stay whole.
+KEEP_WHOLE=re.compile(r"\b(?:President at|Comhairle nan|Vilanova i la|Institut français$|Friends of|Not-for-profit|United States Agency|Made in|Women at|Institute at|Foundation at|School at|College at|Center at|Centre at|University at|Fund at|Trust at)\b")
+TAIL_RE=re.compile(r"\s+(?!fund$|fund for\b|grants? agency\b)(?:"+"|".join(sorted({re.escape(w) for w in TAIL_WORDS},key=len,reverse=True))+r")(?=\s|$|[.,;'\u2019]).*$")
+EU_RE=re.compile(r"^(?:EU|European Union|European)(?:\s+(?:public|recovery|regional|project|programmes?|structural|shared|cohesion|social|development|repairs|delegation))*$")
+# 'Donations', 'Ticket sales', 'One of Spain's national museums', 'Corporate museum of ...': money of the space's own, or the space itself.
+NOT_FUNDER=re.compile(r"^(?:(?:average |annual |online |public |private |named |major |main |largest |principal |other |undated |project |start-up |second-phase |very |free |foreign |thai |guest |resident |member )*"
+  r"(?:admissions?|donations?|gifts?|grants?|tickets?|ticket sales|contributions?|revenues?|rents?|members?(?:'|\u2019)?|memberships?|artists?(?:'|\u2019)?|artist dues|endowments?|events?|legacies|investments?|repairs?|volunteers?|trading|earned revenues|takings|turnover|"
+  r"visitors?|adults|patrons?|donors?|sponsors?|sponsor (?:companies|page)|companies|partners?|supporters|funders?|friends(?:'|\u2019)? (?:fees|scheme)|benefactors|appeals|purchases|restoration|foundations?|money|investment|backers|classes|structural|spending|sales|appropriations|auditors|councillors|founders|galleries|owners?|proceeds|loans|rentals|"
+  r"space rentals|room hire|venue hire|studio rents|student fees|shop|book fair|art sales|art purchases|city (?:bonds|purchases|support|transfers|arts|money)|state (?:money|operating|contributions|transfers|core|puts|subsidies|lends|funding)|government (?:operating|subsidies)|federal (?:base|appropriations)|"
+  r"culture (?:unit|public)|earthquake repairs|flood repairs|fire insurance|open-house tickets|paid services|net assets|yearly costs|form 990|costs?|core contributors|what|which|that|among|both|all|everyone|he|she|they|used|under|by law|in|for|at|on|of|from|entry|exhibition credits|general tickets|tours?|two (?:projects|owners|heirs)|(?:two|three|four|five|six|eleven|sixteen|twenty-four)(?: (?-i:[a-z][\w-]*))*)\b(?!-)"
+  r"(?!\s+(?:(?-i:[A-Z])|of the (?-i:[A-Z])|for (?:the )?(?-i:[A-Z])))"
+  r"|(?:one|part|branch|property|volunteers?|sales|members?) of\b|(?:the )?(?:(?:state|national|private|public|civic|corporate|municipal|university|provincial|city|government|regional|self-managed|free)\s+)+(?:\w+\s+)?(?-i:museums?|gallery|theatre|opera|library|studio|festival|art (?:centre|collection)|collection|centre|admission|street|firm|institution|facility|property|art gallery|exhibition|film body|bodies)\b"
+  r"|(?:commissioned|conserved|staged|run|runs|chaired|endowed|kept|managed|produced|organised|named|publishes|set up|made possible|carried|houses|fitted|belongs|rebuilt|undated|joint venture|(?:set|principal|main|studio|core|innovation|figures|per|court|declared|original|average|almost|first|paid|based|access|energy|start-up|sons|collection|parliamentary|patronage|wikipedia|kcna|protesters|japanese title|museum of art|museum|more than of government|creative|each|artistic|north koreans?|kim jong un|spokesperson|reports?|mostly|statutory|structural|private|corporate|charity|ivanov|korean|governments|parliament)$|exhibition house|art centre|association of artists|artist-(?:run|initiated)|non-?profit|not-for-profit|in the|in debt|if)\b)",re.I)
+# The payer named after such an opening is kept: 'Foundations such as Crespo Foundation', 'Donors to the building include the Ampersand Foundation'.
+SUCH_RE=re.compile(r"^.*?\b(?:such as|belongs to|credits name|page shows|private (?:museum|foundation|firm|centre) of(?: the)?(?: (?-i:[a-z][\w-]*))*|(?:museums?|museum group|institution|gallery|theatre|library|property|house) (?:of|in|within|under|subordinate to)(?= (?:the )?(?:Comune|City|Ministry|Ministerio|State of|Free State|\w+['\u2019]s Ministry))|among them|includ(?:e|es|ing)|(?:set up|made possible|endowed|managed|produced|commissioned|chaired|carried|held|run|kept|governed|presented|staged|organised|owned|conserved|fitted out|paid mainly) by)\s+(?:the\s+)?(?=(?-i:[A-Z]))",re.I)
+def cut_tail(nm):
+    nm=LEAD_RE.sub('',SUCH_RE.sub('',nm))
+    nm=re.sub(r"^(?:First|Principal|Main|General|Title|Property)?\s*(?:sponsor|partner|patron|developer|Sponsor|Property developer)\s+(?=[A-Z])","",nm)
+    # "Turkey's aid agency TIKA", "Quebec's arts council CALQ", "Germany's KfW": the body's own name is what stands last.
+    m=re.match(r"^(?:[A-Z][\w.-]+(?: [A-Z][\w.-]+)*['\u2019]s?|State|French|Dutch|Italian|Spanish|UK|German|Swedish|Paper|Property|Fuel distributor|Power)\s+(?:[a-z][\w-]*\s+)*(?:agency|agencies|institute|fund|council|company|bank|body|directorate|department|railway|group|developer|distributor|utilities)\s+((?!Culture\b|Arts\b)[A-Z].*)$",nm) or re.match(r"^[A-Z]\w+['\u2019]s\s+([A-Z][A-Za-z]*[A-Z][A-Za-z]*|Sida|Fondart)$",nm)
+    if m: nm=m.group(1)
+    if not KEEP_WHOLE.search(nm):
+        # From the second word on, so a name is never cut to nothing.
+        m=re.match(r"^\S+",nm)
+        if m: nm=nm[:m.end()]+TAIL_RE.sub('',nm[m.end():])
+    nm=re.sub(r"\s+(?:core|public|annual|operating|project|regular|municipal|culture public|official|main|cultural|in|of|for|to|on|and|the|a|an|from|with)$","",nm.strip(' .,;-'))
+    if EU_RE.match(nm): nm='European Union'
+    nm=re.sub(r"['\u2019]s$","",nm); nm=re.sub(r"^Non-profit\s+(?=[A-Z])","",nm)
+    nm={'State':'State government','City':'City government','Federal':'Federal government','County':'County government'}.get(nm,nm)
+    return '' if NOT_FUNDER.match(nm) or not re.match(r"[^a-zà-ÿ]",nm) else nm
+# One word left over from a list or a couple's first name; none of them names a body.
+LONE_LABEL=set("""activities agglomeration aisha alan alice allan allies alumni ann anne anton aquarium archivist banks before ben bookstore bought
+british canton chinese christine city-run colin communication company conference craft cultural david department design development dick donald dutch
+education evelyn exhibitions fans federation fees finnish first flemish folklore friends funding gallery gastronomy governor heritage historical history
+humanities index insurance jan jane jenny jonathan josef julia karen land leisure liz lizzie lodging major marc maurice mayor mediterranean ministry
+monuments nation nicholas operations peter prince prints privately rat recreation rectorate resident restaurant russian science scientific shops shows
+soldiers state-funded swedish swiss tea thomas trust trustees who william wissam zoos kyle giorgio advertising parking merchandise""".split())
+NOT_A_FUNDER={w.lower() for w in """Aboriginal art|Adolf Heinrich Schletter's of|Affiliate of the Museum of Modern Art|Albania’s culture|Alfa-Bank the strategic|Amir's patronage|Andrzej Wajda’s Kyoto Prize|Annual December festival|Annual Exhibition|Asbestos removal|Attached to the Louvre|Australia's governments|Aviva's title|BMW Welt page|Barbara Hepworth's St Ives studio|Basic Talks series|Berat’s ethnographic museum|Berliner Zeitung|Beside the Central Zoo|Blast repairs|Bon Pastor Neighbourhood Plan|Brand licence|Bridport Prize writing competition|Building companies working on the estate|Bundestag resolution|CEO of the flavour|CFAO's art award winners|Cambodians enter free|Campus Fund supporters in the top Leader tier|Candiani refurbishment|Casa de las Américas Prize|Cerveteri museums|Chile's culture minis|Club der|Costas|Council R166|Craft Strategy|Cuban state property|Cultural Donations Law|Cyrus|DC sites|Dagmar|Dallas committees|Dalí exhibition|De Nittis's widow|De Standaard|Defense Minister|Denys|Diego Rivera loans|Dorit|E.P.E. The roof|EGP 1|EGP 30 for Egyptian adults|Edith Ruß's|Eduardo Chillida estate in|Egypt's foreign|El Mercurio de Valparaíso|Eli|Emily Folger's|Emma Frye's|Empire of the Seed|Empress Farah Pahlavi's cultural|Etruscan pots|Expo park|Eyal|Finance ministers|Finestre sull'Arte|Finger Lakes|First Horizon Foundation name spaces|First Sight members|First donor|Flanders the rest|Flemish heritage decree|For Zètema's service|Form 990 for Springfield Museums Corporation|Founders Can|French archaeological mission|Fringe tickets|Funding found|Funds tied|General Assembly|Getty Foundation planning|Gifted Art|Glass-House Trust he|Goethe-Institut's relief|Govern balear part-funded|Government-funded museum established|Group units|Harrach family picture|Havana film festival|Havreholm Castle|Head of Dagestan|Herberstein family's castle for more than 700 years|Heritage Decree|Hic Terminus Haeret|Hindustan Times|Hires|Home of the Toronto International Film Festival|Housed in the Palace of the Captains General|Human rights groups|Hungarian border|Hwasong-20 ICBM|IFR-EXPO|Il Post|Indian Fair|Individual Leadership Circle|Indonesians Rp|Inquintanelli Yoset|Iran's Supreme Leader|Iraq's tourism|Israel's Nature|Klara|Korea Today for foreign readers|LA Art Book Fair fees|La Tercera|Lafayette Square|Latvian state to renew the building's utilities|Leipziger Kunstverein of|Lerato Bereng included|Lives on competitive|Logo strip|Lota's other heritage sites|MOMAT Passport|MUST's turnover|Malmö venue|Mausoleum of Kim Il Sung|Migishi Kotaro museum next door|Ministry investment|Ministry of Culture sheet|Monuments of Zimbabwe|Muestra Joven|Museum in the Panmunjom building|Myrtle Katzen's|NRW's heritage|Nadia|Namibia's education|Nature + Love capital|Nearly 1|Nearly EUR|Museum of the Workers' Party's foundation on Haebang Hill|North Korean builders|One voyage|PAC Seleções programme for design work|PAOCC scheme|Paateri site|Palazzo dei Priori|Paris townhouse|Party assemblies|Piero|Pays d'art et d'histoire service|Perfil|Poland’s Minister of Agriculture|Polish art|President Prabowo|Private non-profit begun|ProPublica|Provincial permission|Purchases|R1.85 million|RM9.2 million|Rabat villas|Roman museums|Room 34|Rotterdam museums|Russia's Accounts Chamber found|SEMPRE ALWAYS campaign|SIAF2027|Sackler Courtyard|Sackler Gallery|Sackler Room|Sala delle Asse restoration costs|San José Accord|Saxon science|Scottish Charity Register|Sculpture Garden|Sculpture in Kumasi|Second site of Malba|Second-phase building work|Self-financed non-profit fabbriceria for Siena Cathedral|Self-managed artists' commune|Sibylla|Siege of Leningrad|Signe|Simona|Sindh High Court in the 1990s|Sindh's review petition|South Africa's sport|South Sandwich Islands|Stuttgarter Zeitung|Sultan's patronage|Tate St Ives|Taxpayer dollars|Techint Organization they belong|Techint's oil|Teesside University unit|Thessaloniki museum body|Tokyo shrine|Ton|Tunga catalogue raisonné|Turkey's culture|Turkish state property|Turner to Burne-Jones|Twelfth National Development Plan|UCLA operational|UGX|UK sanction|UNESCO logos|UNESCO's Tbilisi World Book Capital|Uruguayan law|Very small First Nations artist-run space|Volotea's 50|Walter Annenberg's|Wildlife Photographer of the Year|Women's Gallery Arts|Zimmerman House|Dividends on Samsung Life|Friends of MON Association rents spaces for private events|Ministry of Culture's consent|Moscow city museum|Polish Ministry of Culture honorary award|Kazan Cathedral to Pochtamtskaya Street|Rodin's moulds|Marsilio Arte in Palazzo della Ragione|Stratégie Patrimoine|Tacos Güero|Quality of Life|Traditional Heritage|Sustainable Development|Regione Siciliana's contemporary art museum|Musée Maillol in Paris|Jeu de Paume in Paris|Visual Arts|Arts Decree|Radio 13c|Neue Pinakothek|Polar STEAM""".split("|")}  # phrases, prizes, places and laws the splitter leaves (read by hand, 26 Dec 2026)
 def clean_label(nm):
-    nm=VERB_LEAD_RE.sub('',VERB_TAIL_RE.sub('',nm)).strip(' .,;-')
+    nm=cut_tail(VERB_LEAD_RE.sub('',VERB_TAIL_RE.sub('',nm)).strip(' .,;-')).strip(' .,;-')
     nm=TRAIL_SUM_RE.sub('',LEAD_RE.sub('',ROLE_RE.sub('',SUFFIX_RE.sub('',nm)))).strip(' .,;-')
     # A bare figure after a name of two words or more is an amount from a table ('Fondazione CRT 670', 'Regione Toscana 2');
     # after one word it is part of the name ('Fonds 21', 'WDR 3').
@@ -72,6 +132,8 @@ def clean_label(nm):
         # ... and the currency before the sum goes with it ('Egyptian Ministry of Finance of EGP 110').
         nm=re.sub(r"\s+(?:of\s+)?(?:EUR|USD|GBP|CHF|NOK|SEK|DKK|ISK|JPY|CAD|AUD|NZD|BRL|RUB|CNY|RMB|INR|EGP|ZAR|MXN|PLN|CZK|HUF|TRY|KRW|ILS|NIS|CLP|COP|ARS|PEN|UAH|KZT|AED|SAR|QAR)$","",nm)
     # An official name that holds a list (protect_names) may run past 60 letters: "State of Baden-Württemberg Ministry of Science, Research and the Arts".
+    nm={'State':'State government','City':'City government','Government':'Government'}.get(nm,nm)
+    if nm.lower() in LONE_LABEL or nm.lower() in NOT_A_FUNDER: return None
     if len(nm)<3 or len(nm)>(90 if re.search(r"\b(?:of|for)\b.*\band\b",nm) else 60) or JUNK_RE.search(nm) or norm(nm) in JUNK: return None
     return nm
 def merge_key(label,cat,country,rid):
@@ -89,6 +151,20 @@ def merge_key(label,cat,country,rid):
 # A value of None drops the name from that record: it is not a funder there ('La Nación' at the Teatro Colón is the newspaper
 # its figures come from).
 RECORD_KEY={
+ # Read on the 26 Dec 2026 rebuild: same word, another body.
+ ('esbjerg-kunstmuseum','koch'):None,                                  # the artist Eva Koch, whose show the fund paid for
+ ('gerhard-marcks-haus-bremen','waldemarkoch'):'waldemarkochstiftung',
+ ('national-museum-of-qatar','hyundai'):None,                          # won the building contract; paid nothing
+ ('museum-of-art-photography-map','art'):None,                         # cut from the museum's own Art & Photography Foundation
+ ('museum-kuppersmuhle-fur-moderne-kunst-mkm','nationalbank'):'nationalbankessen',  # NATIONAL-BANK in Essen, not Canada's
+ ('godown-arts-centre-nairobi','mastercard'):'mastercardfoundation',   # an independent foundation, not the card company
+ ('museum-fluxus-plus-potsdam','allianz'):'allianzfoundation',         # likewise
+ ('biblioteca-museu-victor-balaguer','ipac'):'ipacvilanova',           # the town's heritage institute, not Bahia's
+ ('slemani-museum-sulaymaniyah','japan'):'governmentofjapan|Japan',    # the state, not the Japan Foundation
+ ('the-courtauld-gallery','rothschild'):'rothschildfoundationuk',      # Waddesdon's Rothschild Foundation, not Hanadiv Europe
+ ('natural-history-museum-at-tring','rothschild'):'rothschildfoundationuk',
+ ('casino-luxembourg','ministredelaculture|Luxembourg'):'luxembourgministryofculture|Luxembourg',   # Luxembourg's, not France's
+ ('riwaq-biennale-ramallah','kfw'):'germanykfw',                       # the development bank, not the KfW Stiftung
  ('cheongju-craft-biennale-cheongju','genesis'):'genesismotor',          # Hyundai's Genesis car brand, not the UK Genesis Foundation
  ('sak-p-sabanc-museum','ikea'):'ikearetail',                           # the IKEA shop in Istanbul, not IKEA Stiftung
  ('kunstsammlung-nordrhein-westfalen','linklaters'):'linklatersllp',    # the law firm, not Fondation Linklaters
@@ -114,7 +190,7 @@ def record_key(rid,k): return RECORD_KEY.get((rid,k),k)
 # curated list: only funders that appear in the records AND have a published source for their partisan giving.
 # Ronald Lauder is left off (user, 17 Nov 2026: "remove Ronald Lauder from the money maps list too").
 RIGHT=[  # (id, label, regex on a sponsor name, regex on record text, basis, sources)
- ('koch','Koch',re.compile(r"\bkoch\b",re.I),re.compile(r"(?<!Robert )(?<!Robert-)\b(David |Charles )?Koch\b(?! Institut)"),
+ ('koch','Koch',re.compile(r"(?<!Waldemar )(?<!Nikolaus )\bkoch\b",re.I),re.compile(r"(?<!Robert )(?<!Robert-)\b(David |Charles )?Koch\b(?! Institut)"),
   "The Koch family funds a conservative and libertarian political network, including Americans for Prosperity.",
   ["https://www.cnbc.com/2018/05/23/koch-network-targets-republicans-democrats-for-spending-bill-support.html","https://www.factcheck.org/2018/10/americans-for-prosperity-4"]),
  ('griffin','Ken Griffin / Citadel',re.compile(r"\b(ken griffin|citadel)\b",re.I),re.compile(r"\bKen Griffin\b"),
@@ -175,7 +251,11 @@ def cat_of(tok):
 def clean(tok):
     tok=tok.strip(" .\t\n'\"()[]")
     tok=PREFIX.sub('',tok).strip(" .")
-    m=re.match(r"^.*\b(?:members|include|includes|including|sponsors|donors|partners|supporters)\s+(?=[A-Z])",tok)
+    # "of which Arts Council England gave ...", "as do the National Endowment for the Arts", "In the year to March 2025 Leeds City
+    # Council gave ...", "Each year the Hauts-de-France region": the payer is what follows.
+    tok=re.sub(r"^(?:of which|among (?:them|others)|such as|as (?:do|does|did)|so do|while|where|when|each year|every year|that year|then|later|today|in (?:the year to|fiscal|early|late|mid)?\s*(?:[A-Z][a-z]+ )?(?:19|20)\d\d(?:[-/]\d\d)?|of (?:its|it))\s*,?\s+(?:the\s+)?(?=[A-Z])","",tok,flags=0)
+    tok=re.sub(r"^(?:In|Each|Every|That|Since|By|Until)\s+(?:the year to\s+|year\s+)?(?:[A-Z][a-z]+\s+)?(?:(?:19|20)\d\d(?:[-/]\d\d)?\s+)?(?:the\s+)?(?=[A-Z])","",tok) if re.match(r"^(?:In|Each|Every|That|Since|By|Until)\s+(?:the year to|year\b|[A-Z][a-z]+ (?:19|20)\d\d|(?:19|20)\d\d)",tok) else tok
+    m=re.match(r"^.*\b(?:members|include|includes|including|sponsors|donors|partners|supporters|(?:such as|among them)(?:\s+the)?)\s+(?=[A-Z])",tok)
     if m and len(tok)>m.end(): tok=tok[m.end():]
     tok=re.sub(r"\s*\(.*?\)\s*"," ",tok).strip(" .")
     # "62% government", "City 51%", "about 85% public": the share is dropped and the body kept.
@@ -247,6 +327,7 @@ University|Training|Skills|Visual Arts|Performing Arts|Fine Arts|Crafts|Fisherie
 Palaces|Handicrafts|Letters|Humanities|History|Industry|Industries|Regions|Jobs|Civil Service|Public Credit|National Development|Science and Arts|Collections""".replace('\n','').split('|')}
 ITEM=re.compile(r"(?:the\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)")
 SEP=re.compile(r"(,\s+|\s+and\s+|\s+&\s+)")
+WHOLE=re.compile(r"\b(?:Dumfries and Galloway|Perth and Kinross|Westmorland and Furness|Brighton and Hove|Brighton & Hove|Armagh City, Banbridge and Craigavon|Barking and Dagenham|Bath and North East Somerset|Bath & North East Somerset|Cheshire West and Chester|Redcar and Cleveland|Argyll and Bute|Fermanagh and Omagh|Derry City and Strabane|King's Lynn and West Norfolk|Hammersmith and Fulham|Kensington and Chelsea|Windsor and Maidenhead|Limerick City and County|Waterford City and County|Newark and Sherwood|Telford and Wrekin|Antrim and Newtownabbey|Mid and East Antrim|Ards and North Down|Lisburn and Castlereagh|Newry, Mourne and Down|Causeway Coast and Glens|Basingstoke and Deane|Leisure and Cultural Services Department|National Development and Reform Commission|Arts and Humanities Research Council|Education and Training Board|State Foundation on Culture and the Arts|Monuments and Relics Commission|Propaganda and Agitation Department|Khadi and Village Industries Commission|Museums and Monuments Board|Economic and Social Research Council|Van Cleef & Arpels|Van Cleef and Arpels|Dolce & Gabbana|Dolce and Gabbana|Newfoundland and Labrador|South Georgia and the South Sandwich Islands|V&A|New Brunswick|Water and Fire|Ruth and Leonard Perfido|Philippine Amusement and Gaming Corporation|Recovery and Resilience Facility|Recovery and Resilience Plan|Science and Technology Agency|Art & Photography Foundation|Jordan Tourism|Health and Social Care|Antiquities and Heritage|Culture and Tourism Bureau|City of San Antonio Arts and Culture|Central Bank of Trinidad and Tobago|Trinidad and Tobago|Bosnia and Herzegovina|Antigua and Barbuda|São Tomé and Príncipe)\b")
 def protect_names(text):
     """Mark the commas and "and"s inside official names so the splitter keeps each name whole (see BODY_HEAD); also
     "Republic and Canton of Geneva" and the "CHARLES & KEITH Foundation"."""
@@ -272,6 +353,9 @@ def protect_names(text):
     text=re.sub(r"\bRepublic and Canton of\b","Republic \u0002 Canton of",text)
     text=re.sub(r"\bCHARLES & KEITH\b","CHARLES \u0003 KEITH",text)
     text=re.sub(r"\bJen-Hsun & Lori Huang\b","Jen-Hsun \u0003 Lori Huang",text)
+    text=re.sub(r"\bSteel & Tube\b","Steel \u0003 Tube",text)
+    # Joint councils and other bodies whose own name holds an "and" (read from the records, 26 Dec 2026).
+    text=WHOLE.sub(lambda m:m.group(0).replace(',','\u0001').replace(' and ',' \u0002 ').replace(' & ',' \u0003 '),text)
     text=re.sub(r"\bPatriots and Veterans Affairs\b","Patriots \u0002 Veterans Affairs",text)
     return text
 def unprotect(s): return s.replace('\u0001',',').replace('\u0002','and').replace('\u0003','&')
@@ -293,7 +377,7 @@ def parse_funding(text):
     text=protect_names(text)
     # A sentence ends at a full stop, but not after an initial ("Andrew W. Mellon", "Arthur M. Sackler", "J. Paul Getty") or a
     # title: 'Andrew W' and 'Arthur M' were funders of their own until 20 Nov 2026.
-    for sent in re.split(r"(?<=[A-Za-z0-9\)])(?<!\b[A-Z])(?<!\bDr)(?<!\bSt)(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bJr)\.\s+(?=[A-Z$£€0-9])",text):
+    for sent in re.split(r"(?<=[A-Za-z0-9\)])(?<!\b[A-Z])(?<!\b15)(?<!\bDr)(?<!\bSt)(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bJr)\.\s+(?=[A-Z$£€0-9])",text):
         s0=PREFIX.sub('',sent.strip())
         # "Partners: LMD, Suez Canal Bank": what comes before a colon is a heading when it reads as one.
         hm=re.match(r"^([^:]{1,48}):\s+",s0)
@@ -306,6 +390,8 @@ def parse_funding(text):
             # since the same sentence often names the funder too ("admission is free thanks to Walmart").
             if VISITOR_RE.search(raw) and not PAYER_RE.search(raw): continue
             m=MONEY.search(raw); tok=clean(raw)
+            # "Arts Council England supplies about a third of its income": the verb goes before the test for words like "income".
+            if re.search(r"\s(?:supplies|supplied|makes|made|gives|gave|pays|paid|meets|met|covers|contributes|contributed|brings|provides)\s",tok): tok=cut_tail(tok)
             if tok.lower() in GOVGEN: tok=GOVGEN[tok.lower()]
             # An official name kept whole (protect_names) may run longer: "Senate Department for Culture and Community of the State of Berlin".
             if not tok or len(tok)<3 or len(tok.split())>(12 if re.search(r"\b(?:of|for)\b.*\band\b",tok) else 9): continue
@@ -317,7 +403,7 @@ def parse_funding(text):
             nm=MONEY.sub('',tok).strip(" .,;-–—")
             nm=re.sub(r"\s{2,}"," ",nm)
             if len(nm)<3 or nm.lower() in GENERIC: continue
-            nm=clean_label(nm)
+            nm=clean_label(re.sub(r" for (?:one|two|three|four|five|six|ten) years$","",nm))
             if not nm: continue
             k=norm(nm)
             if not k or k in seen: continue
@@ -333,6 +419,7 @@ for x in d:
         k=finance_key(fl['funder']) or norm(fl['funder'])
         if k in keys:
             for n in ns:
+                if n['key']==k and len(fl['funder'])>len(n['label']): n['label']=fl['funder']  # 'Paul Hamlyn' reads as the Paul Hamlyn Foundation
                 if n['key']==k: n['tier']=3; n['note']=(n['note']+'; ' if n['note'] else '')+f"Also named on {fl['institutions']} atlas records"
             continue
         fc=cat_of(fl['funder'])
@@ -409,6 +496,30 @@ if os.path.exists(IPATH):
             if not rec or not t.get('kinds') or any(len(n)>5 and n[5]==f['key'] for n in rec['nodes']): continue
             rb=next(({'id':rid,'b':basis,'u':urls} for rid,lab,rx,tx,basis,urls in RIGHT if 'right:'+rid==f['key']),None)
             rec['nodes'].append([f['name'],'priv',3,'Named in the record: '+t['summary'],0,f['key']]+([rb] if rb else [])); rec['edges'].append([0,len(rec['nodes']),'named in record'])
+# A funder the record names only in its longer funding notes, read by hand (26 Dec 2026): data/funder_links_by_hand.json holds
+# {space: {funder key: the words of the record that name it}}. The words must still be in the record, so a link goes when the
+# record stops saying it; those are printed below and need a new reading.
+def record_strings(v):
+    if isinstance(v,str): yield v
+    elif isinstance(v,list):
+        for y in v: yield from record_strings(y)
+    elif isinstance(v,dict):
+        for k,y in v.items():
+            if k not in ('sources','source','url','id','src'): yield from record_strings(y)
+HAND=json.load(open(os.path.join(ROOT,'data','funder_links_by_hand.json'),encoding='utf-8'))
+by_id={r['id']:r for r in out}; unread=[]
+for sid,links in HAND['links'].items():
+    rec=by_id.get(sid); texts=list(record_strings(src_by_id[sid])) if rec else []
+    for key,words in links.items():
+        if not any(words in t for t in texts): unread.append(sid+': '+key); continue
+        if any(len(n)>5 and n[5]==key for n in rec['nodes']): continue
+        # 'same': the funding line already gave this funder a node under a short name ('Vale'); that node takes the key.
+        twin=next((n for n in rec['nodes'] if n[1]!='link' and n[0]==HAND['same'].get(sid,{}).get(key)),None)
+        if twin: twin[0]=HAND['labels'][key]; twin[5]=key; continue
+        said=words if len(words)<=200 else words[:200].rsplit(' ',1)[0]+'\u2026'
+        rec['nodes'].append([HAND['labels'][key],HAND['kinds'][key] if HAND['kinds'][key] in ('gov','corp','found','priv') else 'found',3,'Named in the record: \u201c'+said+'\u201d',0,key])
+        rec['edges'].append([0,len(rec['nodes']),'named in record'])
+if unread: print('links by hand whose words the record no longer holds:',*unread,sep='\n  ')
 with open(OUT,'w',encoding='utf-8') as fh:
     json.dump(out,fh,ensure_ascii=False,separators=(',',':'))
 print(len(out),'records written to',os.path.relpath(OUT,ROOT),str(os.path.getsize(OUT)//1024)+' KB')

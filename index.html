@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1294"></script>
+  <script src="assets/load-image-data.js?v=1296"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1294">
-  <link rel="stylesheet" href="assets/sheet.css?v=1294">
-  <script src="assets/config.js?v=1294"></script>
-  <script src="assets/analytics.js?v=1294"></script>
-  <script src="assets/subtopic.js?v=1294"></script>
-  <script src="assets/record-questions.js?v=1294"></script>
-  <script src="assets/landing.js?v=1294"></script>
-  <script src="assets/names.js?v=1294"></script>
-  <script src="assets/grounding.js?v=1294"></script>
-  <script src="assets/repeats.js?v=1294"></script>
-  <script src="assets/plain-words.js?v=1294"></script>
-  <script src="assets/critic-answer.js?v=1294"></script>
-  <script src="assets/intro-narration.js?v=1294"></script>
-  <script src="assets/first-search.js?v=1294"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1296">
+  <link rel="stylesheet" href="assets/sheet.css?v=1296">
+  <script src="assets/config.js?v=1296"></script>
+  <script src="assets/analytics.js?v=1296"></script>
+  <script src="assets/subtopic.js?v=1296"></script>
+  <script src="assets/record-questions.js?v=1296"></script>
+  <script src="assets/landing.js?v=1296"></script>
+  <script src="assets/names.js?v=1296"></script>
+  <script src="assets/grounding.js?v=1296"></script>
+  <script src="assets/repeats.js?v=1296"></script>
+  <script src="assets/plain-words.js?v=1296"></script>
+  <script src="assets/critic-answer.js?v=1296"></script>
+  <script src="assets/intro-narration.js?v=1296"></script>
+  <script src="assets/first-search.js?v=1296"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1294"></script>
+  <script src="assets/load-image.js?v=1296"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1222,7 +1222,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=ef84e062777958fe"></script>
-  <script src="assets/money-ids.js?v=1294"></script>
+  <script src="assets/money-ids.js?v=1296"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -11696,14 +11696,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1294';
+    const ATLAS_RELEASE = 'culture-atlas-v1296';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1294').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1296').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -14805,15 +14805,34 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       </div>`;
     }
 
-    // What employees report on review sites and Reddit: a summary of the 127 paraphrased accounts the records carry
-    // (Glassdoor, Kununu, Reddit; 58 institutions in eight countries), written 17 October 2026. Individual accounts, not findings.
-    const EMPLOYEE_REPORT = [
-      '127 paraphrased posts about working at 57 museums in Germany, the UK, France, the US, Spain and the Netherlands: 75 Glassdoor reviews, 15 on Kununu and 37 on Reddit. Each is one anonymous person\'s account.',
-      'Praised: colleagues, the collection, free entry and talks, flexible hours, and union protection and benefits where there is a union. Health cover at the large New York museums comes up more than once.',
-      'Reported against: pay below the cost of living in London, New York, Paris and Madrid; slow decisions and hierarchy, mostly at French and German public institutions; little chance of promotion and high turnover; casual or zero-hours front-of-house contracts; unpaid or barely paid internships; understaffing after layoffs.',
-      'A few posts go further: favouritism, bullying, HR that took no action, payments months late, restructuring that removed outspoken staff, and unequal treatment of security staff at one museum.',
-      'Staff at the Met, the Whitney, the Guggenheim and MoMA PS1 have unionised in the last five years, citing pay, benefits and precarity.',
+    // What employees report: one review each from named museums, not a summary of all of them (user, 26 Dec 2026: "this is not a
+    // concrete example/case about museum"). Each case is [space, id of the account on its record, what it says]; the date and the
+    // link come from the record, and a case whose account leaves the record is not shown.
+    const EMPLOYEE_CASES = [
+      ['The Metropolitan Museum of Art (The Met)', 'R52', 'A security officer praises the health insurance but alleges racism, poor treatment of security staff and unequal pay rises.'],
+      ['Solomon R. Guggenheim Museum', 'R08', 'A visitor experience assistant alleges that there are too few staff since the layoffs and that schedules come at the last minute.'],
+      ['Hayward Gallery (Southbank Centre)', 'R79', 'An employee of the Southbank Centre alleges that a restructuring targets outspoken staff and replaces experienced workers with junior hires.'],
+      ['Barbican Centre', 'R43', 'A ticket sales advisor likes the colleagues and the flexible hours but says the pay is too low for London.'],
+      ['Royal Academy of Arts', 'R47', 'A content editor calls the staff talented but alleges wage suppression, redundancies and financial mismanagement.'],
+      ['Design Museum', 'R82', 'An assistant curatorial researcher reports an unpaid internship and expenses that were not fully paid back.'],
+      ['Humboldt Forum', 'R34', 'A freelancer alleges that payments came months late.'],
+      ['Berlinische Galerie', 'R66', 'A production freelancer feels trusted but reports fifteen years without a permanent post.'],
+      ['National Portrait Gallery', 'R136', 'A visitor experience assistant praises the duty managers and the chance to develop talks.'],
     ];
+    function employeeCasesHtml() {
+      const rows = EMPLOYEE_CASES.map(([name, id, text]) => {
+        const inst = ALL_INSTITUTIONS.find(i => i.name === name);
+        const a = inst && ((inst.gossip_data || {}).accounts || []).find(x => x.id === id);
+        if (!a) return '';
+        const v = accountView(a, inst);
+        const where = inst.location || '';
+        const url = ((a.sources || [])[0] || {}).url || '';
+        const label = escapeHtml([v.where.replace(/ review$/, '').replace(/^kununu/, 'Kununu'), v.date].filter(Boolean).join(', ').replace(/ /g, '\u00a0'));
+        const src = /^https:\/\//.test(url) ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+        return `<p><a href="#" class="inst-link" data-name="${escapeHtml(name)}">${escapeHtml(name)}</a>${where ? ` in ${escapeHtml(where)}` : ''}. ${escapeHtml(text)} Source: ${src}.</p>`;
+      }).join('');
+      return `<p>One anonymous staff review from each of these museums. The reviews have not been checked.</p>${rows}`;
+    }
     // Funding transparency rating, stored as 1 (highest disclosure) to 5 by tools/grade_funding.py from what each record proves, and named
     // by letter on the page: A, B, C, D, F (no E, as in school marks).
     // A record without an independently sourced funder roster has no grade. The colour is the block the grade takes on the map and the record.
@@ -19241,8 +19260,11 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const isGossipChip = (q) => /\b(gossip|reported|report|employees|staff|workers|accounts|protests?|boycotts?|scandals?|rumou?rs?|unions?)\b/i.test(q);
         const keep = followUps.filter(isGossipChip);
         const want = Math.min(3, Math.max(2, followUps.length));
-        const fill = keep.length < want && typeof freshChips === 'function' ? freshChips(want - keep.length, keep) : [];
-        followUps = [...keep, ...fill].slice(0, want);
+        // Topped up from the museums the answer and its own follow-ups name; from the pool only when neither names one.
+        const named = [...new Set([...museumsIn(htmlContent), ...followUps.map(f => findMentionedInst(f)).filter(Boolean)])];
+        const fill = keep.length >= want ? [] : named.length ? chipsAmong(named, want - keep.length, keep, true) : freshChips(want - keep.length, keep);
+        const next = [...keep, ...fill].slice(0, want);
+        if (next.length) followUps = next;
       }
 
       let followUpHtml = '';
@@ -19444,7 +19466,10 @@ FORMATTING & DOSSIER PRESENTATION RULES:
 
       // Offline answers use only the records on this page: what is recorded, where it comes from, and nothing more.
       // Follow-up chips only offer what the space in view has on record: funding, a flag, opening hours.
-      const followFor = (listReply) => {
+      const followFor = (listReply, html) => {
+        // An answer that names museums is followed by questions about those museums.
+        const among = listReply || !(typeof target !== 'undefined' && target) ? chipsAmong(museumsIn(html), 3, [], isGossipModeActive) : [];
+        if (among.length) return among;
         // A list reply is about no one space, so a pin still selected on the map must not decide its chips.
         const t = listReply ? null : ((typeof target !== 'undefined' && target) || (typeof selectedInstitution !== 'undefined' && selectedInstitution) || null);
         // Gossip mode asks about what is reported; each is a question the offline answers answer.
@@ -19464,7 +19489,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         return [...own.slice(0, 2), ...out, ...own.slice(2)].filter((q, i, a) => a.indexOf(q) === i).slice(0, 4);
       };
       // gossip: the whole reply is reported, unverified items (a list of flagged spaces); a plain record, a city list or a status line is not.
-      const answer = (html, follow, gossip) => appendCuratorMessage(`<div class="space-y-3"${gossip ? ' data-gossip="list"' : ''}>${absentNote}${html}</div>`, follow || followFor());
+      const answer = (html, follow, gossip) => appendCuratorMessage(`<div class="space-y-3"${gossip ? ' data-gossip="list"' : ''}>${absentNote}${html}</div>`, follow || followFor(false, html));
       const asks = (re) => re.test(q);
       // A yes to the Gossip-mode closing question (GOSSIP_HOOKS): the next story, one at a time.
       if (isGossipModeActive && /^\s*(yes|yeah|yep|yes please|sure|ok(ay)?|more|go on|tell me (another|more)|another( one)?|next( one)?)[\s.!?]*$/i.test(query)) {
@@ -19526,7 +19551,8 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const listOf = (items, title, gossip) => {
         if (!items.length) { answer('<p>No museum on the atlas matches.</p>', undefined, false); return; }
         const st = { items, gossip: !!gossip, offset: 0, title };
-        answer(`<p>${title}</p>${renderListPage(st)}`, window.atlasListMore ? ['Show more', ...followFor(true)].slice(0, 3) : followFor(true), !!gossip);
+        const page = renderListPage(st);
+        answer(`<p>${title}</p>${page}`, window.atlasListMore ? ['Show more', ...followFor(true, page)].slice(0, 3) : followFor(true, page), !!gossip);
       };
       const funderAsked = await funderAskedIn(query);
       if (funderAsked) {
@@ -19752,7 +19778,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         answer(`<p>${top.length} ${byCity ? 'cities' : 'countries'}, with the most museums in ${top.slice(0, 8).map(([k, c]) => `${escapeHtml(k)} (${c})`).join(', ')}.</p>`);
         return;
       }
-      // What employees report: the summary of the accounts on the records, and the count on the space in view.
+      // What employees report: the accounts of the space in view, or else one case each from named museums.
       if (target && asks(/\b(what (do )?(employees|staff|workers) (say|report|think)|employee (reviews?|accounts?)|staff (reviews?|accounts?)|glassdoor|kununu|working conditions|work(ing)? (there|here|at))\b/) && await askModel()) return;
       if (asks(/\b(what (do )?(employees|staff|workers) (say|report|think)|employee (reviews?|accounts?)|staff (reviews?|accounts?)|glassdoor|kununu|working conditions|work(ing)? (there|here|at))\b/)) {
         // A place with no space named: its spaces that have accounts.
@@ -19760,7 +19786,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           const here = ALL_INSTITUTIONS.filter(i => inScope(i, place) && ((i.gossip_data || {}).accounts || []).length).sort((a, b) => a.name.localeCompare(b.name));
           if (here.length) { listOf(here, `${plural(here.length, 'museum', 'museums')} in ${escapeHtml(place)} with posts by staff (shown in Gossip mode)${here.length > 12 ? '. The first 12' : ''}:`, true); return; }
         }
-        // The space in view leads, with what its own accounts say; the summary of all of them follows. A space with no account gets the summary alone.
+        // The space in view leads, with what its own accounts say. A space with no account gets the cases from named museums.
         const mine = target ? ((target.gossip_data || {}).accounts || []) : [];
         const own = mine.map(a => {
           const v = accountView(a, target);
@@ -19772,14 +19798,25 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const lead = mine.length ? `<p>${formatInstLink(target)} has ${mine.length === 1 ? 'one account' : mine.length + '\u00a0accounts'}:</p>${own}` : '';
         const note = '';
         // The summary names spaces and reports conduct from review platforms, so it is gossip and gets the balloon.
-        const staffChips = isGossipModeActive
-          ? [...(target && hasGossip(target) ? [`What is the gossip about ${target.name}?`] : []), ...freshChips(2)].slice(0, 3)
-          : target
-            // The space whose accounts were just given: what else its own record answers, never the employee question again.
-            ? chipsAbout(target, 3, [/\b(employees|staff|workers)\b/i])
-            : ['What do critics say?', 'How are museums graded?', ...freshChips(1, ['What do critics say?', 'How are museums graded?'])];
-        // A space with its own accounts is answered by them alone; the summary of all spaces is for a question that names none, or a space with none.
-        answer(lead + (mine.length ? '' : EMPLOYEE_REPORT.map(t => `<p>${escapeHtml(t)}</p>`).join('')) + note, staffChips, true);
+        // The follow-ups stay with the place picked (user, 26 Dec 2026: "the prompt suggestions are not related to the place picked"):
+        // the space asked about, the one open on the map, or the first museum of the last answer that named any. With none of these
+        // they ask about museums in the answer itself. Never a museum drawn at random.
+        const lastNamed = () => {
+          const msgs = curatorMessages ? [...curatorMessages.children].reverse() : [];
+          const link = msgs.map(m => m.querySelector('.inst-link[data-name]')).find(Boolean);
+          return link ? ALL_INSTITUTIONS.find(x => x.name === link.dataset.name) : null;
+        };
+        const picked = target || selectedInstitution || lastNamed();
+        const staffAsk = /\b(employees|staff|workers)\b/i;
+        const aboutPicked = !picked ? [] : [
+          ...(isGossipModeActive && hasGossip(picked) ? [`What is the gossip about ${picked.name}?`] : []),
+          ...(!mine.length && ((picked.gossip_data || {}).accounts || []).length ? [`What do employees report at ${picked.name}?`] : []),
+          ...chipsAbout(picked, 4, [staffAsk]).filter(c => c.includes(picked.name) || (picked.city && c.includes(picked.city)) || findMentionedInst(c) === picked),
+        ];
+        const aboutCases = () => { const some = shuffledList(museumsIn(employeeCasesHtml())); return [...some.slice(0, 2).map(x => `What do employees report at ${x.name}?`), ...chipsAmong(some.slice(2), 1, [], isGossipModeActive)]; };
+        const staffChips = (aboutPicked.length ? aboutPicked : aboutCases()).filter((c, k, all) => all.indexOf(c) === k).slice(0, 3);
+        // A space with its own accounts is answered by them alone; the cases from named museums are for a question that names none, or a space with none.
+        answer(lead + (mine.length ? '' : employeeCasesHtml()) + note, staffChips, true);
         return;
       }
       // The critical frames (data/research_attach/institutional_critiques.json): quotations with author, title, publication and date, one frame per museum type.
@@ -19966,7 +20003,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           const st = { items, gossip: true, offset: 0, line: gossipItemLine };
           const title = `${plural(items.length, kindQ.one, kindQ.many)} people are talking about${pl ? ' in ' + escapeHtml(pl) : ''}, newest first${items.length > 12 ? '. The first 12' : ''}:`;
           const lines = renderListPage(st);
-          answer(`<p>${title}</p>${lines}`, window.atlasListMore ? ['Show more', ...followFor(true)].slice(0, 3) : followFor(true), true);
+          answer(`<p>${title}</p>${lines}`, window.atlasListMore ? ['Show more', ...followFor(true, lines)].slice(0, 3) : followFor(true, lines), true);
           return;
         }
       }
@@ -22752,6 +22789,34 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       if (out.length < n) out.push(...freshChips(n - out.length, [...out, ...avoid.filter(a => typeof a === 'string')]));
       return out.slice(0, n);
     }
+    // The museums an answer links, in the order it names them, and follow-ups about them: one question per museum, then a second round
+    // (user, 26 Dec 2026: "the prompt suggestions are not related to the place picked"). In Gossip mode only what is reported there.
+    function museumsIn(html) {
+      const box = document.createElement('template');
+      box.innerHTML = String(html || '');
+      const names = [...box.content.querySelectorAll('.inst-link[data-name]')].map(a => a.dataset.name);
+      return [...new Set(names)].map(n => ALL_INSTITUTIONS.find(i => i.name === n)).filter(Boolean);
+    }
+    function chipsAmong(insts, n = 3, avoid = [], gossipOnly = false) {
+      const norm = (x) => String(x).toLowerCase().replace(/[?\s]+$/, '').trim();
+      const asked = new Set(((typeof curatorContext !== 'undefined' && curatorContext.history) || []).filter(m => m.role === 'user').map(m => norm(m.content)));
+      const own = insts.slice(0, 12).map(i => {
+        const said = [
+          ...(hasGossip(i) ? [`What is the gossip about ${i.name}?`] : []),
+          ...(((i.gossip_data || {}).accounts || []).length ? [`What do employees report at ${i.name}?`] : []),
+        ];
+        if (gossipOnly) return said;
+        return chipsAbout(i, 3).filter(c => findMentionedInst(c) === i || (i.city && c.includes(i.city)));
+      });
+      const out = [];
+      for (let k = 0; k < 3 && out.length < n; k++) {
+        for (const qs of own) {
+          const c = qs[k];
+          if (c && out.length < n && !out.includes(c) && !asked.has(norm(c)) && !avoid.some(a => norm(a) === norm(c))) out.push(c);
+        }
+      }
+      return out;
+    }
     // Suggestions while the visitor looks around (user, 9 Nov 2026: "Add suggestions to chat when someone is going around checking
     // info with chat assistant"). Once a conversation is under way, opening a space's record from the map or the globe leaves a
     // short "Looking at" row at the foot of the chat: the record's own questions (chipsAbout) and, when another space was opened
@@ -24630,27 +24695,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1294"></script>
-<script src="assets/note-aids.js?v=1294" defer></script>
-<script src="assets/place-list.js?v=1294" defer></script>
-<script src="assets/chat-share.js?v=1294" defer></script>
-<script src="assets/note-files.js?v=1294" defer></script>
-<script src="assets/funding-views.js?v=1294"></script>
-<script src="assets/years.js?v=1294"></script>
-<script src="assets/layers.js?v=1294"></script>
-<script src="assets/critique-gallery-data.js?v=1294"></script>
-<script src="assets/critique-captions.js?v=1294"></script>
-<script src="assets/critique-gallery.js?v=1294"></script>
-<script src="assets/hq-detail.js?v=1294"></script>
-<script src="assets/influence-lenses.js?v=1294"></script>
-<script src="assets/influence-mode.js?v=1294"></script>
-<script src="assets/bubbles.js?v=1294" defer></script>
-<script src="assets/phone-maps.js?v=1294"></script>
-<script src="assets/desktop-maps.js?v=1294"></script>
-<script src="assets/chat-resize.js?v=1294"></script>
-<script src="assets/frame-refusers.js?v=1294"></script>
-<script src="assets/link-pane.js?v=1294"></script>
-<script src="assets/tab-suggest.js?v=1294"></script>
-<script src="assets/permalinks.js?v=1294"></script>
+<script src="assets/typeset.js?v=1296"></script>
+<script src="assets/note-aids.js?v=1296" defer></script>
+<script src="assets/place-list.js?v=1296" defer></script>
+<script src="assets/chat-share.js?v=1296" defer></script>
+<script src="assets/note-files.js?v=1296" defer></script>
+<script src="assets/funding-views.js?v=1296"></script>
+<script src="assets/years.js?v=1296"></script>
+<script src="assets/layers.js?v=1296"></script>
+<script src="assets/critique-gallery-data.js?v=1296"></script>
+<script src="assets/critique-captions.js?v=1296"></script>
+<script src="assets/critique-gallery.js?v=1296"></script>
+<script src="assets/hq-detail.js?v=1296"></script>
+<script src="assets/influence-lenses.js?v=1296"></script>
+<script src="assets/influence-mode.js?v=1296"></script>
+<script src="assets/bubbles.js?v=1296" defer></script>
+<script src="assets/phone-maps.js?v=1296"></script>
+<script src="assets/desktop-maps.js?v=1296"></script>
+<script src="assets/chat-resize.js?v=1296"></script>
+<script src="assets/frame-refusers.js?v=1296"></script>
+<script src="assets/link-pane.js?v=1296"></script>
+<script src="assets/tab-suggest.js?v=1296"></script>
+<script src="assets/permalinks.js?v=1296"></script>
 </body>
 </html>
