@@ -182,7 +182,19 @@ aliases = json.load(open(os.path.join(here, 'hq_aliases.json')))
 for k in aliases.pop('drop', []): out.pop(k, None)
 for k, ks in aliases.items():
     if k in out and ks: out[k]['also'] = ks
-lines = [n for r in json.load(open(os.path.join(here, '..', 'assets', 'money-maps.json'))) for n in r['nodes'] if len(n) > 5 and n[5]]
+maps = json.load(open(os.path.join(here, '..', 'assets', 'money-maps.json')))
+lines = [n for r in maps for n in r['nodes'] if len(n) > 5 and n[5]]
+# The records name one body in several ways ('City of Marseille' for the Ville de Marseille, "Italy's culture ministry" for the
+# Ministero della Cultura). tools/funder_same_body.json lists those wordings by country ('*' for any): {office: {country: [wording]}}.
+# A plain 'Ministry of Culture' is listed only where one national ministry carries the name. Checked by hand, 26 Dec 2026.
+same = json.load(open(os.path.join(here, 'funder_same_body.json')))
+worded = {(c, w.lower()): k for k, d in same.items() for c, ws in d.items() for w in ws}
+taken = {x for k, o in out.items() for x in (k, *o.get('also', []))}
+for r in maps:
+    for n in r['nodes']:
+        if len(n) < 6 or not n[5] or n[1] == 'link' or n[5] in taken: continue
+        k = worded.get((r['co'], n[0].lower())) or worded.get(('*', n[0].lower()))
+        if k in out: out[k].setdefault('also', []).append(n[5]); taken.add(n[5])
 used = {n[5] for n in lines}
 # An office whose keys no line uses also takes the keys of the lines that spell its name ('LINZ AG' and 'Linz AG').
 by_name = {}
