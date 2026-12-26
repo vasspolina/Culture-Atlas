@@ -38,7 +38,13 @@ KEEP = ('name', 'location', 'tier', 'size', 'funding', 'watch', 'flags', 'why_fl
 STOP = {'the', 'of', 'and', 'for', 'de', 'del', 'della', 'di', 'du', 'des', 'la', 'le', 'el', 'museum', 'museo',
         'musee', 'museu', 'art', 'arts', 'gallery', 'galerie', 'centre', 'center', 'contemporary', 'modern',
         'foundation', 'national', 'institute', 'house', 'state', 'fine', 'city', 'in', 'at', 'macao', 'macau', 'arte', 'artes', 'fundacion',
-        'fondation', 'fondazione', 'banco', 'republica', 'museet', 'muzeum', 'muzej', 'wien', 'palazzo', 'casa', 'galerija', 'galeria', 'galleria'}
+        'fondation', 'fondazione', 'banco', 'republica', 'museet', 'muzeum', 'muzej', 'wien', 'palazzo', 'casa', 'galerija', 'galeria', 'galleria',
+        # connecting words, without their accents
+        'fur', 'und', 'der', 'die', 'das', 'den', 'dem', 'von', 'vom', 'zum', 'zur', 'les', 'aux', 'sur', 'une', 'dei', 'delle', 'degli', 'dell',
+        'per', 'los', 'las', 'por', 'para', 'dos', 'het', 'van', 'voor', 'och', 'til', 'with', 'from',
+        # a city's name in its own language, where the record gives the English one
+        'milano', 'roma', 'firenze', 'venezia', 'napoli', 'torino', 'genova', 'lisboa', 'sevilla', 'munchen', 'koln', 'praha', 'warszawa',
+        'bruxelles', 'brussel', 'antwerpen', 'gent', 'kobenhavn', 'goteborg', 'geneve', 'beograd', 'bucuresti', 'moskva'}
 
 
 def fold(s):
