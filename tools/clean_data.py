@@ -140,6 +140,7 @@ FLAG_NAMES = {'fossil fuels': 'Fossil fuels', 'tobacco': 'Tobacco', 'gambling': 
               'state censorship or punishment': 'State censorship or punishment',
               'campaigned name': 'Campaigned name', 'epstein-linked': 'Epstein-linked', 'gulf state body': 'Gulf state body',
               'sponsor dropped under pressure': 'Sponsor dropped under pressure',
+              'sponsor dropped': 'Sponsor dropped under pressure', 'forced labour': 'Forced or exploited labour',
               'forced or exploited labour': 'Forced or exploited labour', 'mining disaster': 'Mining disaster',
               'prison or detention': 'Prison or detention'}
 
