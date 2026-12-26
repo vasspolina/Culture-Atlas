@@ -143,6 +143,7 @@ svg{stroke-width:1.2px!important}
   :root.gmd #gmdMapCtl .gmd-zoom{background:transparent!important;border:0!important}
   :root.gmd #gmdMapCtl .gmd-zoom button+button{border:0!important}
   :root.gmd #gmdMapCtl svg{width:20px!important;height:20px!important}
+  :root.gmd:root:root:root:root:root:root:root:root:root:has(#cityMapContainer.hidden) #gmdMapCtl #gmdTilt{display:none!important}
 }
 @media (min-width:1080px){
   :root.gmd #layersControl{position:fixed!important;left:var(--sh-pad)!important;right:auto!important;bottom:auto!important;width:calc(var(--sh-col) - 2 * var(--sh-pad))!important;z-index:45!important}
