@@ -324445,8 +324445,8 @@
     "sources": [
       "https://www.president.am/en/press-release/item/2011/09/20/news-1787/"
     ],
-    "lat": 40.1924614,
-    "lon": 44.5222091,
+    "lat": 40.1919,
+    "lon": 44.5209,
     "country": "Armenia",
     "city": "Yerevan",
     "website": "https://matenadaran.am/en/",
@@ -324460,10 +324460,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Matenadaran%2C%20Yerevan"
+          "https://www.openstreetmap.org/#map=19/40.1919/44.5209"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -326484,8 +326484,8 @@
       "https://www.sikhnet.com/node/32880",
       "https://en.wikipedia.org/wiki/Virasat-e-Khalsa"
     ],
-    "lat": 31.233554,
-    "lon": 76.5072084,
+    "lat": 31.23377,
+    "lon": 76.50739,
     "country": "India",
     "city": "Anandpur Sahib",
     "id": "virasat-e-khalsa-anandpur-sahib",
@@ -326496,10 +326496,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Khalsa%20Heritage%2C%20Anandpur%20Sahib"
+          "https://www.openstreetmap.org/#map=19/31.23377/76.50739"
         ],
-        "basis": "OpenStreetMap, name lookup (mapped as Khalsa Heritage Complex)",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -330816,12 +330816,20 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.erm.ee/en"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Muuseumi tee 2, 60532 Tartu, Estonia"
   },
   {
     "name": "Narva Art Residency",
@@ -331349,12 +331357,20 @@
         ],
         "basis": "opening set for 22 January 2022",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://zenehaza.hu/en/contact"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Olof Palme s\u00e9t\u00e1ny 3-5, 1146 Budapest, Hungary"
   },
   {
     "name": "Museum of Ethnography",
@@ -341989,8 +342005,8 @@
       "https://diariodorio.com/mac-niteroi-recebe-exposicao-indigena-com-35-obras-e-entrada-gratuita/",
       "https://folhadoleste.com.br/mac-niteroi-30-anos-exposicoes/"
     ],
-    "lat": -22.907777777,
-    "lon": -43.126111111,
+    "lat": -22.907934,
+    "lon": -43.125873,
     "country": "Brazil",
     "city": "Niter\u00f3i",
     "website": "http://www.macniteroi.com.br",
@@ -342003,15 +342019,23 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1573239"
+          "https://www.openstreetmap.org/#map=19/-22.907934/-43.125873"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://culturaniteroi.com.br/macniteroi/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to fossil fuels."
+    "grade_basis": "A funder tied to fossil fuels.",
+    "address": "Mirante da Boa Viagem, s/n, Boa Viagem, Niter\u00f3i, Brazil"
   },
   {
     "name": "Museum of Bad Art",
@@ -342504,8 +342528,8 @@
     "sources": [
       "https://www.terraamericanart.org/grants/weisman-art-museum-of-the-university-of-minnesota-3/"
     ],
-    "lat": 44.972777777,
-    "lon": -93.238055555,
+    "lat": 44.973096,
+    "lon": -93.237206,
     "country": "USA",
     "city": "Minneapolis",
     "website": "https://wam.umn.edu/",
@@ -342517,10 +342541,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1431431"
+          "https://www.openstreetmap.org/#map=19/44.973096/-93.237206"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -343553,8 +343577,8 @@
       "https://www.publimetro.com.mx/puebla/2025/12/14/museo-barroco-deja-de-ser-deuda-y-se-convierte-en-universidad-de-las-bellas-artes/",
       "https://www.publimetro.com.mx/puebla/2026/12/07/licitan-primera-etapa-de-unicrea-en-puebla-obra-debera-quedar-lista-en-2027/"
     ],
-    "lat": 19.01931,
-    "lon": -98.24661,
+    "lat": 19.018731,
+    "lon": -98.246437,
     "country": "Mexico",
     "city": "Puebla",
     "id": "museo-internacional-del-barroco",
@@ -343565,10 +343589,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q22981426"
+          "https://www.openstreetmap.org/#map=19/19.018731/-98.246437"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -343883,12 +343907,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.ghibli-museum.jp/en/hours-and-directions/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "1-1-83 Shimorenjaku, Mitaka-shi, Tokyo 181-0013, Japan"
   },
   {
     "name": "Rembrandt House Museum",
@@ -344150,12 +344182,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://intl.dpm.org.cn/detail/304.html"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "4 Jingshan Qianjie, Beijing 100009, China"
   },
   {
     "name": "Dadiani Palaces Museum",
@@ -347403,12 +347443,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://palais-des-papes.com/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Place du Palais des Papes, 84000 Avignon, France"
   },
   {
     "name": "Mus\u00e9um national d'histoire naturelle",
@@ -347529,11 +347577,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.musee-armee.fr/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to arms."
+    "grade_basis": "A funder tied to arms.",
+    "address": "129 rue de Grenelle, 75007 Paris, France"
   },
   {
     "name": "Ch\u00e2teau de Malmaison",
@@ -347719,12 +347775,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.centroniemeyer.es/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Avda del Zinc, s/n, 33490 Avil\u00e9s, Spain"
   },
   {
     "name": "Maison Bonaparte",
@@ -347799,12 +347863,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.musee-toulouse-lautrec.com/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Palais de la Berbie, Place Sainte-C\u00e9cile, 81003 Albi, France"
   },
   {
     "name": "Cit\u00e9 du Train",
@@ -351440,8 +351512,8 @@
       "https://carezzonico.visitmuve.it/en/building-and-history/",
       "https://www.avvenire.it/economia/i-lavoratori-dei-musei-di-venezia-non-vogliono-piu-lavorare-a-natale-cosa-sta-succedendo_117282"
     ],
-    "lat": 45.434086,
-    "lon": 12.324354,
+    "lat": 45.43365,
+    "lon": 12.3266,
     "country": "Italy",
     "city": "Venice",
     "website": "https://carezzonico.visitmuve.it/en/",
@@ -351455,10 +351527,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1052171"
+          "https://www.openstreetmap.org/#map=19/45.43365/12.3266"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
