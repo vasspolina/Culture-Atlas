@@ -96,7 +96,7 @@ for row in rows:
         for r in records:
             if abs(r['lat'] - row['lat']) < 0.01 and metres(r['lat'], r['lon'], row['lat'], row['lon']) < 150:
                 theirs = set().union(*(words(n) for n in [r['name']] + (r.get('aliases') or [])))
-                mine_only = mine - words(row.get('city')) - words(r.get('city'))        # two neighbours may both carry the city's name
+                mine_only = mine - words(row.get('city')) - words(r.get('city')) - words(row.get('country'))        # two neighbours may both carry the city's or the country's name
                 if mine_only & theirs:
                     why = f"within 150 m of {r['id']} and shares {', '.join(sorted(mine_only & theirs)[:3])}"
                     break
