@@ -338919,8 +338919,8 @@
       "https://www.huffingtonpost.kr/article/241733",
       "https://www.insight.co.kr/news/562027"
     ],
-    "lat": 36.783045,
-    "lon": 127.224876,
+    "lat": 36.783528,
+    "lon": 127.223088,
     "country": "South Korea",
     "city": "Cheonan",
     "website": "https://i815.or.kr/",
@@ -338937,10 +338937,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=%EB%8F%85%EB%A6%BD%EA%B8%B0%EB%85%90%EA%B4%80%2C+%EC%B2%9C%EC%95%88"
+          "https://www.openstreetmap.org/#map=19/36.783528/127.223088"
         ],
-        "basis": "OpenStreetMap, name lookup (\ub3c5\ub9bd\uae30\ub150\uad00, Dongnam-gu, Cheonan)",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -343469,8 +343469,8 @@
       "https://www.blogto.com/arts/2023/09/toronto-museum-14-million-transformation/",
       "https://streetsoftoronto.com/toronto-culture/torontos-gardiner-museum-to-reopen-next-week-amidst-multi-million-dollar-facelift/"
     ],
-    "lat": 43.6682,
-    "lon": -79.3932,
+    "lat": 43.66815,
+    "lon": -79.39318,
     "country": "Canada",
     "city": "Toronto",
     "website": "http://www.gardinermuseum.on.ca/",
@@ -343482,10 +343482,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2043270"
+          "https://www.openstreetmap.org/#map=19/43.66815/-79.39318"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -344610,8 +344610,8 @@
     "sources": [
       "https://kbmaeil.com/article/20261019500364"
     ],
-    "lat": 35.82898333,
-    "lon": 129.22836111,
+    "lat": 35.829435,
+    "lon": 129.227896,
     "country": "South Korea",
     "city": "Gyeongju",
     "website": "http://gyeongju.museum.go.kr/",
@@ -344623,16 +344623,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q390124"
+          "https://www.openstreetmap.org/#map=19/35.829435/129.227896"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://gyeongju.museum.go.kr/eng/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "186 Iljeong-ro, Gyeongju-si, Gyeongsangbuk-do 38171"
   },
   {
     "name": "China Art Museum, Shanghai",
@@ -345443,12 +345451,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.nmao.go.jp/en/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "4-2-55 Nakanoshima, Kita-ku, Osaka 530-0005"
   },
   {
     "name": "Srimanta Sankaradeva Kalakshetra",
@@ -347539,11 +347555,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.museeairespace.fr/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to arms."
+    "grade_basis": "A funder tied to arms.",
+    "address": "3, esplanade de l'Air et de l'Espace, 93350 Le Bourget"
   },
   {
     "name": "Mus\u00e9e de l'Arm\u00e9e",
@@ -348376,12 +348400,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://musees-rouen.fr/les-musees/musee-des-beaux-arts-de-rouen/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Esplanade Marcel-Duchamp, 76000 Rouen"
   },
   {
     "name": "Mus\u00e9e des Beaux-Arts de Bordeaux",
@@ -348688,12 +348720,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.musee-lam.fr/en"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "1 all\u00e9e du Mus\u00e9e, 59650 Villeneuve d'Ascq"
   },
   {
     "name": "Mus\u00e9e Bonnat-Helleu",
@@ -351425,8 +351465,8 @@
     "sources": [
       "https://www.artribune.com/professioni-e-professionisti/politica-e-pubblica-amministrazione/2022/12/restauro-museo-romano/"
     ],
-    "lat": 41.903426175,
-    "lon": 12.499017895,
+    "lat": 41.9034,
+    "lon": 12.4981,
     "country": "Italy",
     "city": "Rome",
     "id": "museo-nazionale-romano",
@@ -351440,10 +351480,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1135392"
+          "https://www.openstreetmap.org/#map=19/41.9034/12.4981"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -351468,8 +351508,8 @@
       "https://luce-gas.it/fornitori/metano-nord",
       "https://lacarrara.it/wp-content/uploads/1_FAC_fascicolo-bilancio-31-12-2025.pdf"
     ],
-    "lat": 45.70386,
-    "lon": 9.675609,
+    "lat": 45.70427,
+    "lon": 9.6758,
     "country": "Italy",
     "city": "Bergamo",
     "website": "https://www.lacarrara.it/",
@@ -351483,10 +351523,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q338367"
+          "https://www.openstreetmap.org/#map=19/45.70427/9.6758"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -351867,8 +351907,8 @@
     "sources": [
       "https://forbes.it/2026/02/23/lopera-di-santa-maria-del-fiore-investe-oltre-60-milioni-di-euro-nel-restauro-di-monumenti-e-immobili-nel-cuore-storico-di-firenze"
     ],
-    "lat": 43.7727,
-    "lon": 11.255817,
+    "lat": 43.7733,
+    "lon": 11.258,
     "country": "Italy",
     "city": "Florence",
     "website": "https://duomo.firenze.it/en/discover/opera-duomo-museum",
@@ -351881,10 +351921,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1200696"
+          "https://www.openstreetmap.org/#map=19/43.7733/11.258"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -352709,11 +352749,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://palazzorealegenova.cultura.gov.it/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 3,
-    "grade_basis": "The record holds a public protest."
+    "grade_basis": "The record holds a public protest.",
+    "address": "Via Balbi 10, 16126 Genova"
   },
   {
     "name": "Galleria Spada",
@@ -352865,8 +352913,8 @@
       "https://zero.eu/en/news/i-lavoratori-del-comune-alla-certosa-contro-il-funerale-della-cultura-e-arriva-lo-sciopero/",
       "https://www.ilrestodelcarlino.it/bologna/cronaca/cultura-in-certosa-la-protesta-cf0bf8f1"
     ],
-    "lat": 44.49295,
-    "lon": 11.34357,
+    "lat": 44.4928,
+    "lon": 11.3441,
     "country": "Italy",
     "city": "Bologna",
     "website": "https://www.museibologna.it/archeologico",
@@ -352880,10 +352928,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2358398"
+          "https://www.openstreetmap.org/#map=19/44.4928/11.3441"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -355710,8 +355758,8 @@
       "https://opencouncil.network/councils/bristol/decisions/171239",
       "https://opencouncil.network/councils/bristol/decisions/172599"
     ],
-    "lat": 51.4561,
-    "lon": -2.6053,
+    "lat": 51.45627,
+    "lon": -2.60519,
     "country": "UK",
     "city": "Bristol",
     "website": "https://www.bristolmuseums.org.uk/bristol-museum-and-art-gallery/",
@@ -355725,10 +355773,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4968867"
+          "https://www.openstreetmap.org/#map=19/51.45627/-2.60519"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -357026,7 +357074,7 @@
       "https://opencharities.uk/ew/525774/files/2025-03-31-accounts.md"
     ],
     "lat": 51.7724,
-    "lon": -3.105,
+    "lon": -3.10453,
     "country": "UK",
     "city": "Blaenavon",
     "website": "https://museum.wales/bigpit/",
@@ -357041,10 +357089,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4906133"
+          "https://www.openstreetmap.org/#map=19/51.7724/-3.10453"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
