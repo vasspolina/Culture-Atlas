@@ -1079,14 +1079,14 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 .gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible){background:var(--sh-mark)!important;border-color:#000!important;outline:0!important}
 .gm-alert-mark:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-outline)!important;outline-offset:2px!important}
 
-.gm-alert-mark:not(#sh-x):not(#sh-y):has(.gm-alert-px){left:-14px!important;top:-14px!important;width:28px!important;height:28px!important;min-height:28px!important;
+.gm-alert-mark:not(#sh-x):not(#sh-y):has(.gm-alert-px){left:-20px!important;top:-14.27px!important;width:40px!important;height:28.54px!important;min-height:0!important;
   border:0!important;border-radius:0!important;background:transparent!important}
-.gm-alert-mark .gm-alert-px{display:block;width:28px;height:28px}
-.gm-alert-mark .gm-alert-rim{fill:var(--sh-mark)}
-.gm-alert-mark .gm-alert-ink{fill:#000}
-.gm-alert-mark .gm-alert-sheet{fill:#fff;stroke:#000;stroke-width:1.5;stroke-linejoin:round}
+.gm-alert-mark .gm-alert-px{display:block;width:40px;height:28.54px}
+.gm-alert-mark .gm-alert-rim{fill:var(--sh-mark);stroke:#111;stroke-width:.6;stroke-linejoin:round}
+.gm-alert-mark .gm-alert-line{fill:none;stroke:#111;stroke-width:.6;stroke-linejoin:round}
+.gm-alert-mark .gm-alert-sheet{fill:#fff;stroke:#111;stroke-width:1;stroke-linejoin:round}
 .gm-alert-mark:is(:hover,:focus-visible) .gm-alert-sheet{fill:var(--sh-mark)}
-.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-rim{fill:#000}
+.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-rim{fill:#fff}
 
 /* What lies on the map has the map's ivory behind it, not the page's white (MAP_COLOURS in index.html, 27 Dec 2026). */
 :root:not([data-theme="dark"]) body:not(.gossip-mode-active) :is(#gmdMapCtl,#cityViewControlBanner,.maplibregl-ctrl-group){--sh-paper:#fffff3;--paper:#fffff3}

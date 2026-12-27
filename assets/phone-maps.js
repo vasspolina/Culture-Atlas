@@ -1874,14 +1874,15 @@
       const marks = new Map();
       const viewport = $('globeViewport') || document.body;
       const canvas = $('globeCanvas');
-      // Each alert is a small folded newspaper: a front page with its masthead, a picture in the mark colour and lines of type,
-      // the next page behind it (user, 27 Dec 2026: "change newspaper pins to newspaper icons"; a pixel glyph of its own for
-      // each alert from 1 Dec until then). The same drawing for every alert, so it reads as news and not as a place.
-      const ALERT_ICON = '<svg class="gm-alert-px" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">'
-        + '<path class="gm-alert-sheet" d="M20 9h5v12.5a2.5 2.5 0 0 1-2.5 2.5H20z"/>'
-        + '<path class="gm-alert-sheet" d="M3 4h17v17.5a2.5 2.5 0 0 0 2.5 2.5h-17A2.5 2.5 0 0 1 3 21.5z"/>'
-        + '<path class="gm-alert-ink" d="M6 7h11v3H6zM13 12.5h4v1.5h-4zM13 15.25h4v1.5h-4zM6 19.5h11v1.5H6z"/>'
-        + '<path class="gm-alert-rim" d="M6 12.5h5.500v4.75H6z"/></svg>';
+      // Each alert is a folded newspaper lying on the map, drawn the way the museums are: a parallel projection of the real thing
+      // (a 28 by 34 cm folded tabloid, its thickness drawn up so the fold shows at this size), white faces, near-black hairlines
+      // in two weights, no shading, and one flat colour, on the front page's picture (user, 27 Dec 2026: "draw ... the newspaper
+      // icon the same way as our illustration skill"). The same drawing for every alert, so it reads as news and not as a place.
+      const ALERT_ICON = '<svg class="gm-alert-px" viewBox="0 0 40 28.54" width="40" height="28.54" aria-hidden="true" focusable="false">'
+        + '<path class="gm-alert-sheet" d="M21.84 1L39 10.91L39 15.51L18.16 27.54L1 17.63L1 13.03zM1 13.03L18.16 22.94L39 10.91M18.16 22.94L18.16 27.54"/>'
+        + '<path class="gm-alert-line" d="M1 15.33L18.16 25.24L39 13.21M24.6 12.15L28.58 14.45M21.72 13.81L25.7 16.11M18.77 15.51L22.76 17.81M6.33 12.43L19.2 19.86"/>'
+        + '<path class="gm-alert-line" d="M21.84 3.48L34.71 10.91L31.65 12.68L18.77 5.25z"/>'
+        + '<path class="gm-alert-rim" d="M16.32 6.66L23.37 10.73L16.32 14.8L9.27 10.73z"/></svg>';
       function paintMarks(alerts) {
         const want = new Map();
         alerts.forEach((x) => { const k = x.inst.id || x.inst.name; if (!want.has(k) && typeof x.inst.lat === 'number') want.set(k, x); });
