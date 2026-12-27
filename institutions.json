@@ -321709,8 +321709,8 @@
     "sources": [
       "https://actualite.cd/2024/12/18/centre-culturel-et-artistique-pour-les-pays-de-lafrique-centrale-un-joyau-ne-de-lamitie"
     ],
-    "lat": -4.33607,
-    "lon": 15.302371,
+    "lat": -4.33559,
+    "lon": 15.30428,
     "country": "DR Congo",
     "city": "Kinshasa",
     "id": "centre-culturel-artistique-afrique-centrale-kinshasa",
@@ -321726,10 +321726,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1185154454"
+          "https://www.openstreetmap.org/#map=19/-4.33559/15.30428"
         ],
-        "basis": "OpenStreetMap building of the same name",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -331198,12 +331198,20 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mnart.museum"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Pia\u021ba Unirii nr. 1, 300085 Timi\u0219oara"
   },
   {
     "name": "Funda\u021bia Plan B",
@@ -331277,12 +331285,20 @@
         ],
         "basis": "opened 30 August 2026",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mutra.ro"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Bulevardul Cetatea Fetei, Flore\u0219ti"
   },
   {
     "name": "Hungarian State Opera",
@@ -343990,8 +344006,8 @@
       "https://www.rembrandthuis.nl/wp-content/uploads/2026/06/Stichting-Museum-het-rembrandthuis-Definitieve-jaarrekening-2025.pdf",
       "https://www.codart.nl/feature/museum-affairs/whats-the-impact-of-covid-on-museums-that-depends-on-its-size-and-its-funding/"
     ],
-    "lat": 52.369444,
-    "lon": 4.901389,
+    "lat": 52.36931,
+    "lon": 4.901265,
     "country": "Netherlands",
     "city": "Amsterdam",
     "website": "https://www.rembrandthuis.nl/nl/",
@@ -344003,16 +344019,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q277316"
+          "https://www.openstreetmap.org/#map=19/52.36931/4.901265"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://www.rembrandthuis.nl/en/visit/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Jodenbreestraat 4, Amsterdam"
   },
   {
     "name": "Al Fahidi Fort Museum (Dubai Museum)",
@@ -344598,12 +344622,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.rmo.nl/plan-je-bezoek/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Rapenburg 28, 2311 EW Leiden"
   },
   {
     "name": "Kyushu National Museum",
@@ -346228,8 +346260,8 @@
       "https://www.nhmus.hu/wp-content/uploads/2026/07/Magyar-Termeszettudomanyi-Muzeum-2024.-evi-Orszagos-muzeum-teljesitmenyertekelo-lapja.pdf",
       "https://hvg.hu/itthon/20261222_orszaggyules-hatarozathozatalok-magyar-nemzeti-muzeum-kozgyujtemenyi-kozpont-megszunik"
     ],
-    "lat": 47.48222222,
-    "lon": 19.08555556,
+    "lat": 47.48273,
+    "lon": 19.08558,
     "country": "Hungary",
     "city": "Budapest",
     "website": "http://www.nhmus.hu/en",
@@ -346241,16 +346273,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q778686"
+          "https://www.openstreetmap.org/#map=19/47.48273/19.08558"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://www.nhmus.hu/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Ludovika t\u00e9r 2-6, 1083 Budapest"
   },
   {
     "name": "National Museum in Pozna\u0144",
@@ -346429,8 +346469,8 @@
       "https://www.mavcsoport.hu/sites/default/files/upload/page/tamogatasok_mav_palyamukodtetesi_zrt._2026_i-viiho_kozadatnak_20260729.pdf",
       "https://vasuttortenetipark.hu/"
     ],
-    "lat": 47.541944444,
-    "lon": 19.097777777,
+    "lat": 47.5427,
+    "lon": 19.09911,
     "country": "Hungary",
     "city": "Budapest",
     "website": "https://vasuttortenetipark.hu/",
@@ -346444,10 +346484,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q573257"
+          "https://www.openstreetmap.org/#map=19/47.5427/19.09911"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -347345,8 +347385,8 @@
       "https://qeverisjavendore.gov.al/wp-content/uploads/2026/07/5.3-DraftStrategjia-Kombetare-e-Kultures-2026-2030.docx",
       "https://en.wikipedia.org/wiki/National_Museum_of_Medieval_Art"
     ],
-    "lat": 40.612222222,
-    "lon": 20.786666666,
+    "lat": 40.61235,
+    "lon": 20.78671,
     "country": "Albania",
     "city": "Kor\u00e7\u00eb",
     "website": "https://muzeumesjetar.gov.al/",
@@ -347358,10 +347398,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6974484"
+          "https://www.openstreetmap.org/#map=19/40.61235/20.78671"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -353655,8 +353695,8 @@
     "sources": [
       "https://igf.gouvernement.lu/dam-assets/fr/dossiers/budget-de-l-etat/projet-de-loi/bu-2026-volume-2-pour-web-v1.pdf"
     ],
-    "lat": 49.611944444,
-    "lon": 6.133055555,
+    "lat": 49.61168,
+    "lon": 6.1337,
     "country": "Luxembourg",
     "city": "Luxembourg",
     "website": "https://www.mnaha.lu",
@@ -353669,16 +353709,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2585886"
+          "https://www.openstreetmap.org/#map=19/49.61168/6.1337"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://www.mnaha.lu/en/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "March\u00e9-aux-Poissons, L-2345 Luxembourg"
   },
   {
     "name": "National Museum of Science and Technology",
@@ -354885,12 +354933,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mnhn.public.lu/en/planifiez-votre-visite/horaire-tarifs-acces.html"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "25, rue M\u00fcnster, L-2160 Luxembourg"
   },
   {
     "name": "Danish Railway Museum",
@@ -354925,11 +354981,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.jernbanemuseet.dk/kontakt/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to tobacco."
+    "grade_basis": "A funder tied to tobacco.",
+    "address": "Dannebrogsgade 24, 5000 Odense C"
   },
   {
     "name": "National Museum of Military History, Diekirch",
@@ -355984,8 +356048,8 @@
       "https://www.gla.ac.uk/hunterian/about/news/pressreleasearchive/headline_942999_en.html",
       "https://www.heritagefund.org.uk/projects/unlocking-potential-hunterian-changing-museum"
     ],
-    "lat": 55.871944444,
-    "lon": -4.288611111,
+    "lat": 55.87306,
+    "lon": -4.28927,
     "country": "UK",
     "city": "Glasgow",
     "website": "https://www.gla.ac.uk/hunterian/",
@@ -355994,22 +356058,22 @@
       "Hunterian Museum and Art Gallery"
     ],
     "visit_url": "https://www.gla.ac.uk/hunterian/",
-    "address": "University Avenue, University of Glasgow, Glasgow G12 8QQ",
+    "address": "82 Hillhead Street, Glasgow G12 8QQ",
     "year_founded": 1807,
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1465387"
+          "https://www.openstreetmap.org/#map=19/55.87306/-4.28927"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1465387"
+          "https://www.gla.ac.uk/hunterian/about/news/news-archive/headline_942835_en.html"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
