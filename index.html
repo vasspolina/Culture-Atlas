@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1310"></script>
+  <script src="assets/load-image-data.js?v=1320"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1310">
-  <link rel="stylesheet" href="assets/sheet.css?v=1310">
-  <script src="assets/config.js?v=1310"></script>
-  <script src="assets/analytics.js?v=1310"></script>
-  <script src="assets/subtopic.js?v=1310"></script>
-  <script src="assets/record-questions.js?v=1310"></script>
-  <script src="assets/landing.js?v=1310"></script>
-  <script src="assets/names.js?v=1310"></script>
-  <script src="assets/grounding.js?v=1310"></script>
-  <script src="assets/repeats.js?v=1310"></script>
-  <script src="assets/plain-words.js?v=1310"></script>
-  <script src="assets/critic-answer.js?v=1310"></script>
-  <script src="assets/intro-narration.js?v=1310"></script>
-  <script src="assets/first-search.js?v=1310"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1320">
+  <link rel="stylesheet" href="assets/sheet.css?v=1320">
+  <script src="assets/config.js?v=1320"></script>
+  <script src="assets/analytics.js?v=1320"></script>
+  <script src="assets/subtopic.js?v=1320"></script>
+  <script src="assets/record-questions.js?v=1320"></script>
+  <script src="assets/landing.js?v=1320"></script>
+  <script src="assets/names.js?v=1320"></script>
+  <script src="assets/grounding.js?v=1320"></script>
+  <script src="assets/repeats.js?v=1320"></script>
+  <script src="assets/plain-words.js?v=1320"></script>
+  <script src="assets/critic-answer.js?v=1320"></script>
+  <script src="assets/intro-narration.js?v=1320"></script>
+  <script src="assets/first-search.js?v=1320"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1310"></script>
+  <script src="assets/load-image.js?v=1320"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1222,7 +1222,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=b5a580c7be192afb"></script>
-  <script src="assets/money-ids.js?v=1310"></script>
+  <script src="assets/money-ids.js?v=1320"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7443,25 +7443,42 @@ return maplibregl$1;
         tagOffsetCache.set(lbl, { key, offs });
         return offs;
       }
-      // THE NAME STANDS OVER THE BUILDING (user, 26 Dec 2026: "i cant see I can't see the building behind this pin with the
-      // text. Please put pin above the museum so you can see the building, how it's drawn"). A name's tail pointed at the
-      // space's place on the ground, and under the tilted camera the building stands up into the picture from there, behind the
-      // name. Where the space's building is drawn, the name is raised to the top of it on the screen and centred over it.
-      const labelLiftOf = (inst, pr, edge) => {
+      // THE NAME STANDS CLEAR OF THE BUILDINGS (user, 26 Dec 2026: "i cant see I can't see the building behind this pin with the
+      // text. Please put pin above the museum so you can see the building, how it's drawn", then, 27 Dec 2026: "The museum name
+      // tag is still largely usually covers the building"). A name was raised over its building only when it stood on top; where
+      // the top was taken it went to a side of the space's place on the ground, which is in the middle of the building. Now a
+      // drawn building is an outline on the screen (the hull of its corners): the name's four places are over, under, right and
+      // left of that outline, and a place that touches any drawn building is not free.
+      const buildingShade = (inst, edge) => {
         const pts = inst && typeof xrayTopOf === 'function' ? xrayTopOf(inst) : null, tr = cityVectorMap && cityVectorMap.transform;
         if (!pts || !tr || !tr.pixelMatrix) return null;
-        const m = tr.pixelMatrix, W = tr.worldSize;
-        let l = Infinity, rr = -Infinity, t = Infinity, b = -Infinity;
+        const m = tr.pixelMatrix, W = tr.worldSize, on = [];
+        let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
         for (const p of pts) {
           const x = p[0] * W, y = p[1] * W, z = p[2], w = m[3] * x + m[7] * y + m[11] * z + m[15];
           if (!(w > 0)) return null;
-          const sx = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, sy = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w;
-          if (sx < l) l = sx; if (sx > rr) rr = sx; if (sy < t) t = sy; if (sy > b) b = sy;
+          const sx = edge.left + (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, sy = edge.top + (m[1] * x + m[5] * y + m[9] * z + m[13]) / w;
+          on.push([sx, sy]);
+          if (sx < left) left = sx; if (sx > right) right = sx; if (sy < top) top = sy; if (sy > bottom) bottom = sy;
         }
-        return { x: edge.left + (l + rr) / 2 - (pr.left + pr.right) / 2, y: edge.top + t - pr.top, top: edge.top + t, bottom: edge.top + b, left: edge.left + l, right: edge.left + rr };
+        return { left, right, top, bottom, hull: xrayHull(on) };
+      };
+      // Does a tag's box touch the outline? Two convex shapes are apart when one side of either has the other wholly outside it.
+      const touchesShade = (r, u) => {
+        if (r.right <= u.left || r.left >= u.right || r.bottom <= u.top || r.top >= u.bottom) return false;
+        const h = u.hull, n = h.length;
+        if (n < 3) return true;
+        const cs = [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]];
+        for (let i = 0; i < n; i++) {
+          const a = h[i], b = h[(i + 1) % n];
+          if (cs.every(c => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) <= 0)) return false;
+        }
+        return true;
       };
       let liftById = null;
-      function resolveCityMarkerCollisions() {
+      // moving: the call made on each frame of a camera move. A tag then keeps the side it has; at rest, a tag with a drawn
+      // building goes back over the roof wherever there is room for it there.
+      function resolveCityMarkerCollisions(moving) {
         if (typeof document === 'undefined') return;
         const labels = Array.from(document.querySelectorAll('.custom-inst-pin .inst-pin-label'));
         if (!labels.length) return;
@@ -7484,7 +7501,8 @@ return maplibregl$1;
         const offMap = r => !!view && view.right - view.left > 0 && (r.left + BUFFER < view.left || r.right - BUFFER > view.right || r.top + BUFFER < view.top || r.bottom - BUFFER > view.bottom);
 
         // Read everything first: the marks, every shown pin's box and its tag's four positions.
-        const pinMarks = [];
+        const pinMarks = [], shades = [];
+        if (!liftById) { liftById = new Map(); ALL_INSTITUTIONS.forEach(i => liftById.set(String(i.id || i.name), i)); }
         const items = [];
         labels.forEach(lbl => {
           const pin = lbl.closest('.custom-inst-pin');
@@ -7493,22 +7511,37 @@ return maplibregl$1;
           if (!pr || !pr.width) { items.push({ lbl, hidden: true }); return; }
           // A pin's mark is the middle of its 32px box; the label's own pin is skipped when that label is tried.
           const cx = (pr.left + pr.right) / 2, cy = (pr.top + pr.bottom) / 2, h = 13;
-          pinMarks.push({ pin, left: cx - h, right: cx + h, top: cy - h, bottom: cy + h });
+          // Where its building is drawn large enough to see, the building is the mark: no dot stands on it (assets/atlas.css).
+          const shade = edge ? buildingShade(liftById.get(String(idOf(lbl))), edge) : null;
+          const drawn = !!shade && Math.max(shade.right - shade.left, shade.bottom - shade.top) >= 18;
+          if (shade) shades.push(shade);
+          if (!drawn) pinMarks.push({ pin, left: cx - h, right: cx + h, top: cy - h, bottom: cy + h });
           const was = TAG_SIDES.find(c => lbl.classList.contains(c)) || null;
-          items.push({ lbl, pin, pr, was, placed: !!was && !lbl.classList.contains('collision-occluded'), active: !!currentActiveId && idOf(lbl) === currentActiveId });
+          items.push({ lbl, pin, pr, was, shade, drawn, placed: !!was && !lbl.classList.contains('collision-occluded'), active: !!currentActiveId && idOf(lbl) === currentActiveId });
         });
-        if (!liftById) { liftById = new Map(); ALL_INSTITUTIONS.forEach(i => liftById.set(String(i.id || i.name), i)); }
         items.forEach(it => {
           if (it.hidden) return;
           it.offs = tagOffsets(it.lbl, it.pin, it.pr, poster);
-          const up = edge ? labelLiftOf(liftById.get(String(idOf(it.lbl))), it.pr, edge) : null, o = it.offs['label-pos-top'];
-          if (!up || !o) return;
-          // The name's foot, with its tail, ends at the building's top; it is never lower than it stood before.
-          let dy = Math.min(0, up.y - 11 - (o.t + o.h));
-          // Closer in than the building fits, the name of the open space stays on the map, at its top edge.
-          if (it.active && view && up.bottom > view.top && up.top < view.bottom) dy = Math.max(dy, Math.min(0, view.top + 8 - (it.pr.top + o.t)));
-          it.lift = { x: Math.round(up.x), y: Math.round(dy) };
-          it.offs = Object.assign({}, it.offs, { 'label-pos-top': { l: o.l + it.lift.x, t: o.t + it.lift.y, w: o.w, h: o.h } });
+          const up = it.shade;
+          if (!up) return;
+          // Each place, moved from the space's point to the outline's own edge. TAIL is the room the tag's tail takes.
+          const TAIL = 11, midX = (up.left + up.right) / 2, midY = (up.top + up.bottom) / 2, moved = {};
+          TAG_SIDES.forEach(side => {
+            const o = it.offs[side];
+            if (!o) return;
+            const l = it.pr.left + o.l, t = it.pr.top + o.t;
+            let x = side === 'label-pos-right' ? up.right + TAIL - l : side === 'label-pos-left' ? up.left - TAIL - o.w - l : midX - o.w / 2 - l;
+            const y = side === 'label-pos-top' ? up.top - TAIL - o.h - t : side === 'label-pos-bottom' ? up.bottom + TAIL - t : midY - o.h / 2 - t;
+            // Over or under, a long name near the map's edge slides in from it; its tail stays on the building.
+            let tail = 0;
+            if (view && (side === 'label-pos-top' || side === 'label-pos-bottom')) {
+              const room = Math.max(0, o.w / 2 - 14), by = Math.max(view.left + 2 - (l + x), 0) - Math.max(l + x + o.w - (view.right - 2), 0);
+              tail = -Math.max(-room, Math.min(room, by)); x -= tail;
+            }
+            moved[side] = { x: Math.round(x), y: Math.round(y), tail: Math.round(tail) };
+          });
+          it.lift = moved;
+          it.offs = Object.fromEntries(TAG_SIDES.map(side => { const o = it.offs[side], d = moved[side]; return [side, o && d ? { l: o.l + d.x, t: o.t + d.y, w: o.w, h: o.h } : o]; }));
         });
 
         // A mark that lands on another mark is drawn small on a phone (assets/atlas.css), so a cluster reads as a cluster.
@@ -7526,28 +7559,43 @@ return maplibregl$1;
         const rank = it => it.hidden ? 3 : it.active ? 0 : it.placed ? 1 : 2;
         const order = items.map((it, i) => [rank(it), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 
+        // On a desktop the filter buttons and the map's controls lie over its foot: a name does not go under them.
         const placedRects = [];
+        if (!band) ['#gmdChips .gmd-chip', '#gmdMapCtl'].forEach(sel => document.querySelectorAll(sel).forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.height) placedRects.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }); }));
         const overlaps = (r, m) => !(r.right <= m.left || r.left >= m.right || r.bottom <= m.top || r.top >= m.bottom);
         order.forEach(it => {
           if (it.hidden) { it.side = null; it.occluded = false; return; }
           // The side it had first, then the usual order: top, bottom, right, left.
-          const sides = it.placed ? [it.was].concat(TAG_SIDES.filter(s => s !== it.was)) : TAG_SIDES;
+          const sides = it.placed && (moving === true || !it.shade) ? [it.was].concat(TAG_SIDES.filter(s => s !== it.was)) : TAG_SIDES;
+          const boxAt = (side, pad) => { const o = it.offs[side]; return o ? { left: it.pr.left + o.l - pad, top: it.pr.top + o.t - pad, right: it.pr.left + o.l + o.w + pad, bottom: it.pr.top + o.t + o.h + pad } : null; };
+          const free = r => !offMap(r) && !pinMarks.some(m => m.pin !== it.pin && overlaps(r, m)) && !placedRects.some(m => overlaps(r, m));
+          const clear = r => { const q = { left: r.left + 3, top: r.top + 3, right: r.right - 3, bottom: r.bottom - 3 }; return !shades.some(u => touchesShade(q, u)); };
           let best = null;
           for (const side of sides) {
-            const o = it.offs[side];
-            if (!o) continue;
-            const r = { left: it.pr.left + o.l - BUFFER, top: it.pr.top + o.t - BUFFER, right: it.pr.left + o.l + o.w + BUFFER, bottom: it.pr.top + o.t + o.h + BUFFER };
-            if (offMap(r) || pinMarks.some(m => m.pin !== it.pin && overlaps(r, m)) || placedRects.some(m => overlaps(r, m))) continue;
-            best = { side, r };
-            break;
+            const r = boxAt(side, BUFFER);
+            if (!r) continue;
+            if (free(r) && clear(r)) { best = { side, r }; break; }
+            // Over or under its building a name may also stand to one side of its tail, as far as the tail stays on it.
+            const d = it.lift && it.lift[side], room = d && (side === 'label-pos-top' || side === 'label-pos-bottom') ? Math.floor(it.offs[side].w / 2 - 14) : 0;
+            const slid = room > 0 ? [room, -room, Math.round(room / 2), -Math.round(room / 2)].map(k => k + d.tail).filter(k => Math.abs(d.tail - k) <= room).map(k => ({ k, r: { left: r.left + k, right: r.right + k, top: r.top, bottom: r.bottom } })).find(q => free(q.r) && clear(q.r)) : null;
+            if (slid) { it.lift[side] = { x: d.x + slid.k, y: d.y, tail: d.tail - slid.k }; best = { side, r: slid.r }; break; }
           }
           if (best) { it.side = best.side; it.occluded = false; placedRects.push(best.r); }
           else if (it.active) {
-            // The selected space keeps its name on top, whatever it covers.
-            const o = it.offs['label-pos-top'];
-            it.side = 'label-pos-top'; it.occluded = false;
-            if (o) placedRects.push({ left: it.pr.left + o.l, top: it.pr.top + o.t, right: it.pr.left + o.l + o.w, bottom: it.pr.top + o.t + o.h });
-          } else { it.side = it.was || 'label-pos-top'; it.occluded = true; }   // hidden where it was, so it does not jump when hovered
+            // The selected space keeps its name whatever it covers, but its own building last: the first place on the map that is
+            // clear of that building, and closer in than the building fits, the map's top edge.
+            const own = TAG_SIDES.find(side => { const r = boxAt(side, 0); return r && !offMap(r) && !placedRects.some(m => overlaps(r, m)); });
+            it.side = own || 'label-pos-top'; it.occluded = false;
+            const o = it.offs[it.side], d = it.lift && it.lift[it.side], u = it.shade;
+            if (!own && o && d && view && u && u.bottom > view.top && u.top < view.bottom) {
+              const by = Math.max(0, Math.round(view.top + 8 - (it.pr.top + o.t)));
+              const bx = Math.round(Math.max(0, view.left + 8 - (it.pr.left + o.l)) - Math.max(0, it.pr.left + o.l + o.w - (view.right - 8)));
+              it.lift[it.side] = { x: d.x + bx, y: d.y + by, tail: d.tail };
+              it.offs[it.side] = { l: o.l + bx, t: o.t + by, w: o.w, h: o.h };
+            }
+            const r = boxAt(it.side, 0);
+            if (r) placedRects.push(r);
+          } else { it.side = it.shade ? 'label-pos-top' : it.was || 'label-pos-top'; it.occluded = true; }   // hidden where it was, so it does not jump when hovered
         });
 
         // Then write, and only what changed.
@@ -7555,7 +7603,9 @@ return maplibregl$1;
           const lbl = it.lbl;
           TAG_SIDES.forEach(c => { if (c !== it.side && lbl.classList.contains(c)) lbl.classList.remove(c); });
           if (it.side && !lbl.classList.contains(it.side)) lbl.classList.add(it.side);
-          const at = it.lift && (it.side === 'label-pos-top' || it.active) ? it.lift.x + 'px ' + it.lift.y + 'px' : '';
+          const d = it.lift && it.side ? it.lift[it.side] : null, at = d ? d.x + 'px ' + d.y + 'px' : '', tail = d && d.tail ? d.tail + 'px' : '';
+          if (lbl.style.getPropertyValue('--tail-x') !== tail) lbl.style.setProperty('--tail-x', tail);
+          if (it.pin && it.pin.classList.contains('pin-drawn') !== !!it.drawn) it.pin.classList.toggle('pin-drawn', !!it.drawn);
           if (lbl.dataset.lift !== at) { lbl.dataset.lift = at; lbl.style.translate = at; }
           if (lbl.classList.contains('collision-occluded') !== it.occluded) lbl.classList.toggle('collision-occluded', it.occluded);
         });
@@ -7642,7 +7692,7 @@ return maplibregl$1;
       let tagFrame = 0;
       cityVectorMap.on('move', () => {
         if (tagFrame || typeof requestAnimationFrame !== 'function') return;
-        tagFrame = requestAnimationFrame(() => { tagFrame = 0; resolveCityMarkerCollisions(); });
+        tagFrame = requestAnimationFrame(() => { tagFrame = 0; resolveCityMarkerCollisions(true); });
       });
       // Once more where the camera comes to rest, so the tags are placed from where the pins finally are.
       cityVectorMap.on('moveend', () => {
@@ -7822,9 +7872,10 @@ return maplibregl$1;
           else if (l.type === 'symbol') { map.setPaintProperty(l.id, 'text-halo-color', ground); map.setPaintProperty(l.id, 'text-color', label); }
         } catch (e) { /* a layer this map does not have */ }
       });
-      // The building view is lines in the same colour as the rest of the map's lines.
-      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', ground); } catch (e) { /* not on this map */ }
-      ['xray-wire', 'xray-shell', STREET_LINE_ID].forEach(id => { try { const l = cityScreenLayer(id); if (l) l.setColor(line); } catch (e) { /* that layer is not on the map */ } });
+      // The buildings are drawn in black on white with coloured roofs in light and dark (xrayPaper); in gossip mode they are
+      // lines in the map's own colours.
+      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', xrayPaper(isGossipModeActive ? ground : null)); } catch (e) { /* not on this map */ }
+      ['xray-wire', 'xray-shell', STREET_LINE_ID].forEach(id => { try { const l = cityScreenLayer(id); if (l) l.setColor(id === 'xray-shell' && !isGossipModeActive ? XRAY_INK : line); } catch (e) { /* that layer is not on the map */ } });
       if (typeof streetSiteColours === 'function') streetSiteColours();
       if (typeof streetDropPinPaint === 'function') streetDropPinPaint();
     }
@@ -8702,6 +8753,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         id, type: 'custom', renderingMode: '3d',
         color: [22 / 255, 22 / 255, 22 / 255, 1], data: null, count: 0, origin: null, dirty: false,
         fade: null,   // optional zoom -> 0..1; the street layer fades in with the zoom, the building view does not
+        width: () => XRAY_LINE_WIDTH, // device pixels
         depth: false, // true: the lines are hidden where a building's volume stands in front of them (the street layer)
         onAdd(map, gl) {
           this.map = map;
@@ -8760,7 +8812,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           gl.uniform2f(this.u.res, gl.drawingBufferWidth, gl.drawingBufferHeight);
           // Half the width plus half the feather, in device pixels: the line is XRAY_LINE_WIDTH device pixels wide whatever the screen's
           // density (dpr is not a factor here on purpose; it was, until 9 Nov 2026, and made the line a CSS pixel wide).
-          gl.uniform1f(this.u.halfPx, XRAY_LINE_WIDTH / 2 + XRAY_LINE_FEATHER / 2);
+          gl.uniform1f(this.u.halfPx, this.width() / 2 + XRAY_LINE_FEATHER / 2);
           gl.uniform1f(this.u.feather, XRAY_LINE_FEATHER);
           // The colour is premultiplied (the blend is ONE, ONE_MINUS_SRC_ALPHA), so the fade scales all four channels.
           const k = typeof this.fade === 'function' ? this.fade(map.getZoom()) : 1;
@@ -8930,6 +8982,27 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       });
     }
 
+    // THE DRAWING (user, 27 Dec 2026: "use our illustration skill to redraw all the museums now ... use some color from
+    // display reference, display website"). Every building is an axonometric line drawing as the user's axonometric-drawing
+    // skill has it: white faces, near-black hairlines, no shading, and one flat colour used only as information. The colour is
+    // on the roofs and is the space's funding grade, A to F, in the grade colours that were taken from displaay.net/typefaces
+    // (the dark theme's --g1 to --g5 in assets/sheet.css: aqua, violet, yellow, red, pink). They are the same in light and
+    // dark, since the paper is. A space with no grade stays black and white.
+    const XRAY_INK = '#111111', XRAY_ROOFS = ['#ffffff', '#b8fbff', '#9466ff', '#ffff3c', '#ff3b1f', '#ff5eff'];
+    // plain: one colour for the whole building (gossip mode), or null for the drawing.
+    function xrayPaper(plain) {
+      return plain || ['match', ['get', 'c'], 1, XRAY_ROOFS[1], 2, XRAY_ROOFS[2], 3, XRAY_ROOFS[3], 4, XRAY_ROOFS[4], 5, XRAY_ROOFS[5], XRAY_ROOFS[0]];
+    }
+    // A flat roof is a thin sheet on top of its walls. Steps, plinths, columns and other small tops stay white: colour on
+    // each of them hid the shape of the building.
+    const XRAY_ROOF_SHEET = 0.3, XRAY_ROOF_LOW = 2.5, XRAY_ROOF_SMALL = 15;
+    function xrayRingArea(r) {
+      const k = 111320 * 111320 * Math.cos((r[0] || [0, 0])[1] * Math.PI / 180), x0 = r[0][0], y0 = r[0][1];
+      let a = 0;
+      for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += (p[0] - x0) * (q[1] - y0) - (q[0] - x0) * (p[1] - y0); }
+      return Math.abs(a / 2 * k);
+    }
+
     function xrayLayersReady() {
       if (!cityVectorMap || typeof cityVectorMap.getLayer !== 'function' || typeof cityVectorMap.isStyleLoaded !== 'function' || !cityVectorMap.isStyleLoaded()) return false;
       // The open building's volume, then its edges (tested against the volume, so a wall hides the edges behind it), then the
@@ -8937,12 +9010,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (typeof cityVectorMap.addSource === 'function' && !cityVectorMap.getLayer('xray-volume')) {
         try {
           if (!cityVectorMap.getSource('xray-volume')) cityVectorMap.addSource('xray-volume', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-          cityVectorMap.addLayer({ id: 'xray-volume', type: 'fill-extrusion', source: 'xray-volume', paint: { 'fill-extrusion-color': '#ffffff', 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } });
+          cityVectorMap.addLayer({ id: 'xray-volume', type: 'fill-extrusion', source: 'xray-volume', paint: { 'fill-extrusion-color': xrayPaper(null), 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } });
           // No shading: the building is paper with its edges drawn, like the rest of the sheet. (The roofs are level slices,
           // and under the style's own light every slice's edge showed as a stripe.) This is the only volume the map draws,
           // so the light is its alone.
           if (typeof cityVectorMap.setLight === 'function') cityVectorMap.setLight({ anchor: 'viewport', intensity: 0 });
-          const shell = screenLineLayer('xray-shell'); shell.depth = true;
+          const shell = screenLineLayer('xray-shell'); shell.depth = true; shell.width = () => Math.max(1, 0.75 * (window.devicePixelRatio || 1));
           cityVectorMap.addLayer(shell);
         } catch (e) { /* a map that cannot take them: the building stays lines seen through */ }
       }
@@ -8966,7 +9039,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (el) el.classList.toggle('xray-has-building', !!(XRAY.inst && XRAY.building));
     }
     function xrayClearDrawing() {
-      XRAY.building = null;
+      XRAY.building = null; xrayOwn.at = '';
       xrayMarkSync();
       try { const wire = xrayWire(); if (wire) wire.setSegments([]); } catch (e) { /* style not ready */ }
       xrayShellSet([], []);
@@ -9166,7 +9239,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       xrayOwn.segs = segs; xrayOwn.volumes = volumes;
       const shut = r => (r.length && (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1]) ? r.concat([r[0]]) : r).map(p => [p[0], p[1]]);
       const all = volumes.concat(xrayTown.volumes);
-      src.setData({ type: 'FeatureCollection', features: all.map(w => ({ type: 'Feature', properties: { b: w.b, h: w.h }, geometry: { type: 'Polygon', coordinates: w.rings ? w.rings.map(shut) : [shut(w.ring)] } })) });
+      src.setData({ type: 'FeatureCollection', features: all.map(w => ({ type: 'Feature', properties: { b: w.b, h: w.h, c: w.c || 0 }, geometry: { type: 'Polygon', coordinates: w.rings ? w.rings.map(shut) : [shut(w.ring)] } })) });
       shell.setSegments(xrayTown.segs.length ? segs.concat(xrayTown.segs) : segs);
       if (typeof window.resolveCityMarkerCollisions === 'function') window.resolveCityMarkerCollisions();
       return true;
@@ -9174,7 +9247,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // A building's shell, part by part, each at its own heights, so wings and towers keep theirs: the walls to the eave as a
     // volume with a ring at the foot and the eave and a standing edge at every corner, and the roof over them. A part with a
     // courtyard keeps a flat top: the roof shapes are for a plain outline.
-    function xrayShellOf(b, shell, volumes) {
+    function xrayShellOf(b, shell, volumes, inst) {
+      const colour = gradeKey(inst);
       const parts = b.parts && b.parts.length ? b.parts : null;
       const h = parts ? Math.max(...parts.map(q => q.height)) : Math.max(b.height, b.base + 3);
       (parts || [{ geometry: b.geometry, base: b.base, height: h }]).forEach(q => {
@@ -9182,9 +9256,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         polys.forEach(rings => {
           if (!rings || !rings[0] || rings[0].length < 4) return;
           const plain = rings.length === 1 && q.roof > 0 && q.shape, eave = plain ? Math.max(q.base, q.height - q.roof) : q.height;
+          const from = volumes.length, area = xrayRingArea(rings[0]);
           const roofed = plain && xrayRoof(rings[0], eave, q.height, q, shell, volumes), wall = roofed ? eave : q.height;
+          const c = area >= XRAY_ROOF_SMALL && q.height >= XRAY_ROOF_LOW ? colour : 0;
+          for (let i = from; i < volumes.length; i++) volumes[i].c = c;
           if (wall > q.base) {
-            volumes.push({ rings, b: q.base, h: wall });
+            const sheet = c && !roofed ? Math.min(XRAY_ROOF_SHEET, (wall - q.base) / 2) : 0;
+            volumes.push({ rings, b: q.base, h: wall - sheet });
+            if (sheet) volumes.push({ rings, b: wall - sheet, h: wall, c });
             rings.forEach(r => xrayWallSegments(r, q.base, wall, shell));
           } else rings.forEach(r => xrayRingSegments(r, q.base, shell));
         });
@@ -9200,23 +9279,35 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // xrayDraw and left out here. Runs where the camera comes to rest and when the tiles have come; the layers are set again
     // only when the set of buildings changed.
     const XRAY_TOWN_ZOOM = 15.2, XRAY_TOWN_MAX = 80;
-    const xrayOwn = { segs: [], volumes: [] };
+    const xrayOwn = { segs: [], volumes: [], at: '' };
     const xrayTown = { segs: [], volumes: [], kept: new Map(), key: '', byId: null, drawn: new Map() };
     // The corners of a drawn building, foot and roof, as map points with a height in metres; null where none is drawn. Kept
     // by the list of lines it was read from, since the names ask on every frame of a move.
     const xrayTopKept = new WeakMap();
+    // The convex hull of points in the plane, in order round it (Andrew's monotone chain).
+    function xrayHull(pts) {
+      const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      if (p.length < 3) return p;
+      const turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const run = list => { const h = []; list.forEach(q => { while (h.length > 1 && turn(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); }); h.pop(); return h; };
+      return run(p).concat(run(p.slice().reverse()));
+    }
     function xrayTopOf(inst) {
-      const segs = XRAY.inst === inst ? xrayOwn.segs : xrayTown.drawn.get(String(inst.id || inst.name));
+      const segs = XRAY.inst === inst && XRAY.building && xrayOwn.segs.length ? xrayOwn.segs : xrayTown.drawn.get(String(inst.id || inst.name));
       if (!segs || !segs.length) return null;
       let pts = xrayTopKept.get(segs);
       if (!pts) {
-        const seen = new Map();
-        segs.forEach(sg => sg.forEach(p => seen.set(p[0] + ',' + p[1] + ',' + (p[2] || 0), p)));
-        pts = Array.from(seen.values()).map(p => { const c = maplibregl.MercatorCoordinate.fromLngLat([p[0], p[1]]); return [c.x, c.y, p[2] || 0]; });
+        // Only the outermost corners at each height can be on the outline, from any side: a few dozen in place of thousands.
+        const levels = new Map();
+        segs.forEach(sg => sg.forEach(p => { const z = Math.round((p[2] || 0) * 10) / 10; if (!levels.has(z)) levels.set(z, []); levels.get(z).push([p[0], p[1]]); }));
+        pts = [];
+        levels.forEach((list, z) => xrayHull(list).forEach(p => { const c = maplibregl.MercatorCoordinate.fromLngLat([p[0], p[1]]); pts.push([c.x, c.y, z]); }));
         xrayTopKept.set(segs, pts);
       }
       return pts;
     }
+    // What tells one building from another: the first corner of its outline. Two spaces in one building have the same.
+    function xrayAt(b) { const p = (xrayRings(b.geometry)[0] || [])[0]; return p ? JSON.stringify(p) : ''; }
     function xrayTownSet(segs, volumes, key) {
       if (key === xrayTown.key) return;
       xrayTown.segs = segs; xrayTown.volumes = volumes; xrayTown.key = key;
@@ -9230,38 +9321,47 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       document.querySelectorAll('#cityMapContainer .custom-inst-pin[data-entity-id]').forEach(pin => {
         if (pin.style.display === 'none') return;
         const inst = xrayTown.byId.get(pin.getAttribute('data-entity-id'));
-        if (!inst || inst === XRAY.inst || !Number.isFinite(inst.lon) || !Number.isFinite(inst.lat)) return;
+        if (!inst || (inst === XRAY.inst && XRAY.building) || !Number.isFinite(inst.lon) || !Number.isFinite(inst.lat)) return;
         let pt = null;
         try { pt = cityVectorMap.project([inst.lon, inst.lat]); } catch (e) { pt = null; }
         if (!pt || pt.x < -80 || pt.y < -80 || pt.x > size.w + 80 || pt.y > size.h + 80) return;
         near.push({ inst, d: Math.hypot(pt.x - size.w / 2, pt.y - size.h / 2) });
       });
       near.sort((a, b) => a.d - b.d);
-      const segs = [], volumes = [], key = [], seen = new Set(), drawn = new Map();
+      const segs = [], volumes = [], key = [], seen = new Map(), drawn = new Map();
       near.slice(0, XRAY_TOWN_MAX).forEach(({ inst }) => {
         const id = String(inst.id || inst.name);
         let had = xrayTown.kept.get(id);
         if (!had) {
           const mapped = xrayModelOf(inst);
           if (mapped === undefined) xrayModelLoad(inst).then(m => { if (m) xrayTownSync(); });
+          // Its own drawing is on its way: not the tiles' rough block meanwhile, which has no courtyards and lay over a neighbour's.
+          if (mapped === undefined && xrayModelIds && xrayModelIds.has(inst.id)) return;
           let b = null;
           try { b = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst)); } catch (e) { b = null; }
           if (!b || !b.geometry) return;
-          had = { segs: [], volumes: [], at: JSON.stringify((xrayRings(b.geometry)[0] || [])[0] || id), mark: xrayFacadeGlyph(b) };
-          xrayShellOf(b, had.segs, had.volumes);
+          had = { segs: [], volumes: [], at: xrayAt(b) || id, mark: xrayFacadeGlyph(b) };
+          xrayShellOf(b, had.segs, had.volumes, inst);
           if (mapped !== undefined) xrayTown.kept.set(id, had);
         }
         xrayFacadeMark(inst, had.mark);
         drawn.set(id, had.segs);
-        // Two spaces in one building: the building is drawn once.
-        if (seen.has(had.at)) return;
-        seen.add(had.at);
-        key.push(id + ':' + had.segs.length);
+        // Two spaces in one building: the building is drawn once, and not again over the open one. Where their grades differ
+        // its roof stays white, since either colour would be wrong for the other; the open space gives it its own.
+        if (had.at === xrayOwn.at) return;
+        const twin = seen.get(had.at);
+        const open = isOpenSpace(inst);
+        if (twin && !open) { if (!twin.open && twin.grade !== gradeKey(inst)) twin.mixed = true; return; }
+        seen.set(had.at, { id, had, grade: gradeKey(inst), mixed: false, open });
+      });
+      seen.forEach(({ id, had, mixed }) => {
+        key.push(id + ':' + had.segs.length + (mixed ? 'w' : ''));
         had.segs.forEach(sg => segs.push(sg));
-        had.volumes.forEach(v => volumes.push(v));
+        had.volumes.forEach(v => volumes.push(mixed ? Object.assign({}, v, { c: 0 }) : v));
       });
       xrayTown.drawn = drawn;
       xrayTownSet(segs, volumes, key.join('|'));
+      if (typeof window.resolveCityMarkerCollisions === 'function') window.resolveCityMarkerCollisions();   // the names stand clear of what is drawn now
     }
     window.xrayTownSync = xrayTownSync;
 
@@ -9350,7 +9450,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (!b) { wire.setSegments([]); xrayShellSet([], []); return; }
       const cats = xrayCategories(inst), n = cats.length;
       const segs = [], shell = [], volumes = [];
-      const h = xrayShellOf(b, shell, volumes);
+      const h = xrayShellOf(b, shell, volumes, inst);
+      xrayOwn.at = xrayAt(b);
       // The contents (one slab of lines per kind of material the record holds) were drawn inside a shell seen through. In a
       // building that stands solid they read as more walls, and nothing on the page names them, so they are left out; a map
       // that cannot take the volume draws the shell and the contents as lines, as before.
@@ -11696,14 +11797,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1310';
+    const ATLAS_RELEASE = 'culture-atlas-v1320';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1310').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1320').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -24694,27 +24795,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1310"></script>
-<script src="assets/note-aids.js?v=1310" defer></script>
-<script src="assets/place-list.js?v=1310" defer></script>
-<script src="assets/chat-share.js?v=1310" defer></script>
-<script src="assets/note-files.js?v=1310" defer></script>
-<script src="assets/funding-views.js?v=1310"></script>
-<script src="assets/years.js?v=1310"></script>
-<script src="assets/layers.js?v=1310"></script>
-<script src="assets/critique-gallery-data.js?v=1310"></script>
-<script src="assets/critique-captions.js?v=1310"></script>
-<script src="assets/critique-gallery.js?v=1310"></script>
-<script src="assets/hq-detail.js?v=1310"></script>
-<script src="assets/influence-lenses.js?v=1310"></script>
-<script src="assets/influence-mode.js?v=1310"></script>
-<script src="assets/bubbles.js?v=1310" defer></script>
-<script src="assets/phone-maps.js?v=1310"></script>
-<script src="assets/desktop-maps.js?v=1310"></script>
-<script src="assets/chat-resize.js?v=1310"></script>
-<script src="assets/frame-refusers.js?v=1310"></script>
-<script src="assets/link-pane.js?v=1310"></script>
-<script src="assets/tab-suggest.js?v=1310"></script>
-<script src="assets/permalinks.js?v=1310"></script>
+<script src="assets/typeset.js?v=1320"></script>
+<script src="assets/note-aids.js?v=1320" defer></script>
+<script src="assets/place-list.js?v=1320" defer></script>
+<script src="assets/chat-share.js?v=1320" defer></script>
+<script src="assets/note-files.js?v=1320" defer></script>
+<script src="assets/funding-views.js?v=1320"></script>
+<script src="assets/years.js?v=1320"></script>
+<script src="assets/layers.js?v=1320"></script>
+<script src="assets/critique-gallery-data.js?v=1320"></script>
+<script src="assets/critique-captions.js?v=1320"></script>
+<script src="assets/critique-gallery.js?v=1320"></script>
+<script src="assets/hq-detail.js?v=1320"></script>
+<script src="assets/influence-lenses.js?v=1320"></script>
+<script src="assets/influence-mode.js?v=1320"></script>
+<script src="assets/bubbles.js?v=1320" defer></script>
+<script src="assets/phone-maps.js?v=1320"></script>
+<script src="assets/desktop-maps.js?v=1320"></script>
+<script src="assets/chat-resize.js?v=1320"></script>
+<script src="assets/frame-refusers.js?v=1320"></script>
+<script src="assets/link-pane.js?v=1320"></script>
+<script src="assets/tab-suggest.js?v=1320"></script>
+<script src="assets/permalinks.js?v=1320"></script>
 </body>
 </html>

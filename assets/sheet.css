@@ -1887,6 +1887,8 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label{bottom:calc(100% + 7px)!important}
 
 #cityMapContainer.street-poster .inst-pin-label::after{content:""!important;position:absolute!important;left:50%!important;top:calc(100% - 1px)!important;width:12px!important;height:9px!important;margin-left:-6px!important;background:var(--wc-ink)!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;pointer-events:none!important}
+/* A tag slid in from the map's edge keeps its tail on its building (--tail-x, resolveCityMarkerCollisions). */
+#cityMapContainer.street-poster .inst-pin-label:is(.label-pos-top,.label-pos-bottom)::after{translate:var(--tail-x,0) 0}
 #cityMapContainer.street-poster .inst-pin-label.label-pos-bottom::after{top:auto!important;bottom:100%!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}
 #cityMapContainer.street-poster .inst-pin-label.label-pos-right::after{left:auto!important;right:100%!important;top:50%!important;width:7px!important;height:12px!important;margin:-6px 0 0!important;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
 #cityMapContainer.street-poster .inst-pin-label.label-pos-left::after{left:100%!important;top:50%!important;width:7px!important;height:12px!important;margin:-6px 0 0!important;clip-path:polygon(0 0,100% 50%,0 100%)!important}
