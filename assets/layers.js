@@ -1658,7 +1658,7 @@
     // The names already on the map (the pins' own) and the page's buttons over it keep their place.
     const mr = SV.el.getBoundingClientRect();
     const taken = el => { if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return; const q = el.getBoundingClientRect(); if (q.width) boxes.push({ x: q.left - mr.left - 4, y: q.top - mr.top - 4, w: q.width + 8, h: q.height + 8 }); };
-    SV.el.querySelectorAll('.inst-pin-label').forEach(el => { const k = boxes.length; taken(el); const b = boxes[k]; if (b) ctx.clearRect(b.x + 4, b.y + 4, b.w - 8, b.h - 8); });   // no line runs through a name tag
+    SV.el.querySelectorAll('.inst-pin-label:not(.collision-occluded)').forEach(el => { const k = boxes.length; taken(el); const b = boxes[k]; if (b) ctx.clearRect(b.x + 4, b.y + 4, b.w - 8, b.h - 8); });   // no line runs through a name tag
     document.querySelectorAll('.maplibregl-ctrl-scale, #gmdChips .gmd-chip, #gmdMapCtl, #gmdTitle, #cityViewControlBanner').forEach(taken);
     const put = (t, x, y) => {
       const w = ctx.measureText(t).width; if (w > box.r - box.l) return false;
@@ -1708,6 +1708,7 @@
     } finally { STREET = false; }
   }
   window.atlasStreetLayers = {
+    redraw: () => svSchedule(),
     start(map, el) {
       if (SV.map !== map) {
         if (SV.map && SV.bound) { SV.map.off('render', SV.bound.render); SV.map.off('mousemove', SV.bound.move); SV.map.off('click', SV.bound.click); }

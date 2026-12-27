@@ -7768,6 +7768,7 @@ return maplibregl$1;
           if (lbl.dataset.lift !== at) { lbl.dataset.lift = at; lbl.style.translate = at; }
           if (lbl.classList.contains('collision-occluded') !== it.occluded) lbl.classList.toggle('collision-occluded', it.occluded);
         });
+        if (officeOpen || document.querySelector('.office-pin:hover')) window.atlasStreetLayers?.redraw();   // the lines keep clear of the tags where they now stand
       }
       window.resolveCityMarkerCollisions = resolveCityMarkerCollisions;
 
