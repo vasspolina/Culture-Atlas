@@ -206,7 +206,8 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .head-grid{display:flex!important;flex-direction:column!important;gap:0!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .head-main{order:1!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .head-side{order:2!important}
-:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .institution-summary{padding:0 0 0 var(--sh-indent)!important;margin:0!important;max-width:none!important}
+/* Flush under the title: it is always one paragraph (user, 27 Dec 2026: "do not indent paragraph after title if its only one"). */
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .institution-summary{padding:0!important;margin:0!important;max-width:none!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row{margin:var(--sh-s-lh) 0 0!important;padding:0!important;border:0!important;}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action{margin:0!important;text-align:left!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action::before{display:inline!important;position:static!important;background:none!important;width:auto!important;height:auto!important}

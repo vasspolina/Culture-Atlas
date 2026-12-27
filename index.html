@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1321"></script>
+  <script src="assets/load-image-data.js?v=1322"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1321">
-  <link rel="stylesheet" href="assets/sheet.css?v=1321">
-  <script src="assets/config.js?v=1321"></script>
-  <script src="assets/analytics.js?v=1321"></script>
-  <script src="assets/subtopic.js?v=1321"></script>
-  <script src="assets/record-questions.js?v=1321"></script>
-  <script src="assets/landing.js?v=1321"></script>
-  <script src="assets/names.js?v=1321"></script>
-  <script src="assets/grounding.js?v=1321"></script>
-  <script src="assets/repeats.js?v=1321"></script>
-  <script src="assets/plain-words.js?v=1321"></script>
-  <script src="assets/critic-answer.js?v=1321"></script>
-  <script src="assets/intro-narration.js?v=1321"></script>
-  <script src="assets/first-search.js?v=1321"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1322">
+  <link rel="stylesheet" href="assets/sheet.css?v=1322">
+  <script src="assets/config.js?v=1322"></script>
+  <script src="assets/analytics.js?v=1322"></script>
+  <script src="assets/subtopic.js?v=1322"></script>
+  <script src="assets/record-questions.js?v=1322"></script>
+  <script src="assets/landing.js?v=1322"></script>
+  <script src="assets/names.js?v=1322"></script>
+  <script src="assets/grounding.js?v=1322"></script>
+  <script src="assets/repeats.js?v=1322"></script>
+  <script src="assets/plain-words.js?v=1322"></script>
+  <script src="assets/critic-answer.js?v=1322"></script>
+  <script src="assets/intro-narration.js?v=1322"></script>
+  <script src="assets/first-search.js?v=1322"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1321"></script>
+  <script src="assets/load-image.js?v=1322"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1222,7 +1222,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=f3736a10a43d72bd"></script>
-  <script src="assets/money-ids.js?v=1321"></script>
+  <script src="assets/money-ids.js?v=1322"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -6827,8 +6827,10 @@ return maplibregl$1;
     //   roads: minor (residential)  from 12
     //   boundary (country)          every zoom, dashed
     //   place names                 from 8
-    //   building outlines           from 16 (was 13): the record's own building is drawn by the Building view from 17.2
-    //   landcover (grass, wood, sand) from 16 (was every zoom)
+    //   building plans              from 13, where the tiles begin to hold them (user, 27 Dec 2026: "do same details to each zoom
+    //                               in to map"; 15 for a day, 16 before), and the museums' own drawings from 14 (XRAY_TOWN_ZOOM)
+    //   dots, water weave           every zoom; trees from 10, at one size on the sheet (cityTreesBuild)
+    //   landcover edges (grass, wood, sand) from 16 (was every zoom)
     //   service roads, tracks, paths  from 16 (was 12)
     //   building volumes            from 16, with their outlines: solid, at their mapped heights (building-3d-city-context)
     // Not drawn at all: landuse, aeroway, rail. The invisible building fill and the extrusion below keep their own minzooms (13, 14):
@@ -6860,14 +6862,14 @@ return maplibregl$1;
     })();
     // THE MAP'S COLOURS (user, 27 Dec 2026: "lets redraw map as well in this style and qwality, keep typography as it is now", with
     // a flat-colour site plan and three ink drawings: ivory paper under a survey grid, parks a flat green, woods a dark one,
-    // fields and campuses yellow, sports grounds pink, water grey, and the museums standing in paper with
+    // fields and campuses a pale grey (yellow for a day; user: "make it grey instead of yellow"), sports grounds pink, water grey, and the museums standing in paper with
     // ink edges, a little heavier than the town's (solid black for an hour; user, of Tate Modern: "why is it black");
     // close in, dots on the grass, a weave on the water and trees drawn as crowns in plan). One table for both themes and
     // gossip mode, read by the street map (applyCityMapGossip) and the globe (render). Type is not in it: the names keep
     // their face, sizes and inks. Colour is never the only cue: a museum is known by its mark and name.
     const MAP_COLOURS = {
-      light:       { ground: '#fffff3', kerb: '#9a9a94', grid: '#1f2023', green: '#56b447', wood: '#1d4f24', field: '#f7ec1b', sport: '#ee82b0', water: '#cdcdcd', dot: '#2f7f28', hatch: '#8c8c8c', tree: '#1f2023', treeWood: '#b7ad62', rail: '#1f2023', museum: '#fffff3', museumLine: '#1f2023', sea: '#d6d6d4' },
-      dark:        { ground: '#151412', kerb: '#5f5d57', grid: '#6b6963', green: '#2c6428', wood: '#143619', field: '#83791a', sport: '#83405f', water: '#3a3b3e', dot: '#5d9a52', hatch: '#66676b', tree: '#a9c79f', treeWood: '#7f7a4a', rail: '#b9b4a8', museum: '#151412', museumLine: '#efebdf', sea: '#262629' },
+      light:       { ground: '#fffff3', kerb: '#9a9a94', grid: '#1f2023', green: '#56b447', wood: '#1d4f24', field: '#e4e4df', sport: '#ee82b0', water: '#cdcdcd', dot: '#2f7f28', hatch: '#8c8c8c', tree: '#1f2023', treeWood: '#b7ad62', rail: '#1f2023', museum: '#fffff3', museumLine: '#1f2023', sea: '#d6d6d4' },
+      dark:        { ground: '#151412', kerb: '#5f5d57', grid: '#6b6963', green: '#2c6428', wood: '#143619', field: '#2b2a28', sport: '#83405f', water: '#3a3b3e', dot: '#5d9a52', hatch: '#66676b', tree: '#a9c79f', treeWood: '#7f7a4a', rail: '#b9b4a8', museum: '#151412', museumLine: '#efebdf', sea: '#262629' },
       gossip:      { ground: '#ffeff1', kerb: '#7a5a60', grid: '#000000', green: '#ffb9c6', wood: '#c2476a', field: '#ffd9a8', sport: '#ff8fb8', water: '#dcccd0', dot: '#c2476a', hatch: '#9c868b', tree: '#000000', treeWood: '#ffd5dc', rail: '#000000', museum: '#ffeff1', museumLine: '#000000', sea: '#f3d9dd' },
       gossipDark:  { ground: '#000050', kerb: '#8c8fd0', grid: '#8c8fd0', green: '#23238c', wood: '#0b0b2e', field: '#5a4a8c', sport: '#7a3a8c', water: '#3d3d78', dot: '#8c8fd0', hatch: '#7d7fb8', tree: '#cfcfba', treeWood: '#8c8fd0', rail: '#cfcfba', museum: '#000050', museumLine: '#cfcfba', sea: '#14146e' }
     };
@@ -6962,23 +6964,24 @@ return maplibregl$1;
           minzoom: 0,
           paint: { 'fill-color': MAP_COLOURS.light.sport }
         },
-        // Close in, the ink: dots on the grass and the protected areas, a weave on the water.
+        // The ink: dots on the grass and the protected areas, a weave on the water, at every zoom (user, 27 Dec 2026: "do same details to
+        // each zoom in to map"; from 15 only until then).
         {
           id: 'poster_grass_dots',
           type: 'fill',
           source: 'openmaptiles',
           'source-layer': 'landcover',
           filter: ['match', ['get', 'class'], ['grass', 'wetland'], true, false],
-          minzoom: 14,
-          paint: { 'fill-pattern': 'poster-dots', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15.4, 1] }
+          minzoom: 0,
+          paint: { 'fill-pattern': 'poster-dots' }
         },
         {
           id: 'poster_park_dots',
           type: 'fill',
           source: 'openmaptiles',
           'source-layer': 'park',
-          minzoom: 14,
-          paint: { 'fill-pattern': 'poster-dots', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15.4, 1] }
+          minzoom: 0,
+          paint: { 'fill-pattern': 'poster-dots' }
         },
         {
           id: 'poster_water_fill',
@@ -6988,13 +6991,24 @@ return maplibregl$1;
           minzoom: 0,
           paint: { 'fill-color': MAP_COLOURS.light.water }
         },
+        // Streams, rivers and canals drawn as a line in the tiles: a band of the water's grey, a few metres wide, not a hairline.
+        {
+          id: 'poster_waterway',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'waterway',
+          filter: ['!=', ['get', 'brunnel'], 'tunnel'],
+          minzoom: 0,
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': MAP_COLOURS.light.water, 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 13, 1.2, 15, ['match', ['get', 'class'], ['river', 'canal'], 4, 2], 18, ['match', ['get', 'class'], ['river', 'canal'], 32, 13]] }
+        },
         {
           id: 'poster_water_hatch',
           type: 'fill',
           source: 'openmaptiles',
           'source-layer': 'water',
-          minzoom: 14,
-          paint: { 'fill-pattern': 'poster-hatch', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15.4, 1] }
+          minzoom: 0,
+          paint: { 'fill-pattern': 'poster-hatch' }
         },
         // Footpaths: cut out of the green in paper, as on the plan. On the paper itself they do not show.
         {
@@ -7007,6 +7021,18 @@ return maplibregl$1;
           layout: { 'line-join': 'round', 'line-cap': 'round' },
           paint: { 'line-color': MAP_COLOURS.light.ground, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 0.6, 18, 9] }
         },
+        // On the paper a footpath is a row of dashes (user, 27 Dec 2026: "work on these details", of a map with only its streets).
+        {
+          id: 'poster_path_dash',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'transportation',
+          filter: ['match', ['get', 'class'], ['path', 'track'], true, false],
+          minzoom: 13,
+          paint: { 'line-color': MAP_COLOURS.light.kerb, 'line-dasharray': [4, 3], 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.4, 16, 0.8, 18, 1] }
+        },
+        // The streets are as wide as streets are from zoom 16 in (a residential one about 8 m): the width doubles with each zoom, as
+        // the ground does. They grew more slowly until 27 Dec 2026, so half way in they were twice too wide and ran over the houses.
         // The streets: a casing in the line colour under a paper fill, every class casing first and fill after, so the
         // junctions open into each other as on the print. Paths and tracks are left out: on the print a footpath is not a street.
         {
@@ -7020,9 +7046,12 @@ return maplibregl$1;
           paint: {
             'line-color': '#787878',
             'line-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1],
-            'line-width': ['interpolate', ['exponential', 1.6], ['zoom'],
+            'line-width': ['interpolate', ['exponential', 2], ['zoom'],
               13, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 5.5, ['secondary', 'tertiary'], 4.5, 'service', 2, 3],
-              18, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 58, ['secondary', 'tertiary'], 46, 'service', 16, 32]]
+              15, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 8, ['secondary', 'tertiary'], 6, 'service', 2.4, 4.5],
+              16, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 14.5, ['secondary', 'tertiary'], 11.5, 'service', 4, 8],
+              18, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 58, ['secondary', 'tertiary'], 46, 'service', 16, 32],
+              20, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 232, ['secondary', 'tertiary'], 184, 'service', 64, 128]]
           }
         },
         {
@@ -7036,9 +7065,12 @@ return maplibregl$1;
           paint: {
             'line-color': '#ffffff',
             'line-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1],
-            'line-width': ['interpolate', ['exponential', 1.6], ['zoom'],
+            'line-width': ['interpolate', ['exponential', 2], ['zoom'],
               13, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 3.5, ['secondary', 'tertiary'], 2.5, 'service', 0.5, 1.2],
-              18, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 56, ['secondary', 'tertiary'], 44, 'service', 14, 30]]
+              15, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 6.2, ['secondary', 'tertiary'], 4.2, 'service', 0.8, 2.7],
+              16, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 12.7, ['secondary', 'tertiary'], 9.7, 'service', 2.4, 6.2],
+              18, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 56, ['secondary', 'tertiary'], 44, 'service', 14, 30],
+              20, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 230, ['secondary', 'tertiary'], 182, 'service', 62, 126]]
           }
         },
         // The railway: a black band with paper ties, left out where it runs in a tunnel.
@@ -7057,7 +7089,7 @@ return maplibregl$1;
           source: 'openmaptiles',
           'source-layer': 'transportation',
           filter: ['all', ['==', ['get', 'class'], 'rail'], ['!=', ['get', 'brunnel'], 'tunnel'], ['!', ['has', 'service']]],
-          minzoom: 14,
+          minzoom: 11,
           paint: { 'line-color': MAP_COLOURS.light.ground, 'line-dasharray': [0.35, 0.35], 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 0.5, 18, 9] }
         },
         {
@@ -7095,9 +7127,9 @@ return maplibregl$1;
           source: 'openmaptiles',
           'source-layer': 'building',
           minzoom: 13,
-          // Close in, the town in plan: each footprint paper, with its edge drawn once, by xray-streets. Further out it draws
-          // nothing and is there to be hit (xrayFindBuilding).
-          paint: { 'fill-color': '#ffffff', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.8, 0, 15.4, 1], 'fill-antialias': false }
+          // The town in plan: each footprint paper, with its edge drawn once, by xray-streets, from the zoom the tiles hold
+          // buildings at (13).
+          paint: { 'fill-color': '#ffffff', 'fill-antialias': false }
         },
         {
           id: 'building-3d-city-context',
@@ -7239,7 +7271,8 @@ return maplibregl$1;
           },
           paint: { 'text-color': '#404040', 'text-halo-color': '#ffffff', 'text-halo-width': 3.5, 'text-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1] }
         },
-        // Stations in a paper box with a 1px edge, as EUSTON SQUARE and HOLBORN are on the print.
+        // Stations in capitals on a patch of paper. The patch had a 1px edge until 27 Dec 2026, when the museums' own tags took one:
+        // an edge now means a museum. Further out there are fewer of them, so the museums' names come first.
         {
           id: 'poster_station_label',
           type: 'symbol',
@@ -7257,7 +7290,7 @@ return maplibregl$1;
             'icon-image': 'poster-box',
             'icon-text-fit': 'both',
             'icon-text-fit-padding': [3, 7, 2, 7],
-            'text-padding': 6
+            'text-padding': ['step', ['zoom'], 44, 14.5, 20, 15.5, 6]
           },
           paint: { 'text-color': '#404040', 'text-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1], 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1] }
         }
@@ -7288,8 +7321,7 @@ return maplibregl$1;
         g.stroke();
       });
       put('poster-box', 12, 12, g => {
-        g.fillStyle = ink; g.fillRect(0, 0, 12, 12);
-        g.fillStyle = ground; g.fillRect(1, 1, 10, 10);
+        g.fillStyle = ground; g.fillRect(0, 0, 12, 12);
       }, { stretchX: [[2 * R, 10 * R]], stretchY: [[2 * R, 10 * R]], content: [2 * R, 2 * R, 10 * R, 10 * R] });
     }
 
@@ -7520,7 +7552,7 @@ return maplibregl$1;
         // At full zoom, the building view (zoom 17 and closer), a space is its name tag alone: the mark under the tag is left
         // out (user, 19 Dec 2026: "do not show museum icon at full zoom"). assets/atlas.css hides .inst-pin-dot there.
         mapEl.classList.toggle('map-full-zoom', cityVectorMap.getZoom() >= 17);
-        if (cityVectorMap.getZoom() < 15.2 && typeof hideBuildingXray === 'function') { hideBuildingXray(true); if (typeof xrayTownSync === 'function') xrayTownSync(); }
+        if (cityVectorMap.getZoom() < XRAY_TOWN_ZOOM && typeof hideBuildingXray === 'function') { hideBuildingXray(true); if (typeof xrayTownSync === 'function') xrayTownSync(); }
       }
       // Where each space's name tag goes: above its mark, else below, right or left, else hidden until hovered. Tags may not cover
       // one another or another space's mark.
@@ -7640,7 +7672,7 @@ return maplibregl$1;
           const cx = (pr.left + pr.right) / 2, cy = (pr.top + pr.bottom) / 2, h = 13;
           // Where its building is drawn large enough to see, the building is the mark: no dot stands on it (assets/atlas.css).
           const shade = edge ? buildingShade(liftById.get(String(idOf(lbl))), edge) : null;
-          const drawn = !!shade && Math.max(shade.right - shade.left, shade.bottom - shade.top) >= 18;
+          const drawn = !!shade && Math.max(shade.right - shade.left, shade.bottom - shade.top) >= 24;
           if (shade) shades.push(shade);
           if (!drawn) pinMarks.push({ pin, left: cx - h, right: cx + h, top: cy - h, bottom: cy + h });
           const was = TAG_SIDES.find(c => lbl.classList.contains(c)) || null;
@@ -7978,7 +8010,7 @@ return maplibregl$1;
       const label = isGossipModeActive ? line : (dark ? '#c0c0c0' : '#404040');
       // The printed map close in: dots in the line colour on the ground, streets in the ground between edges in the line colour.
       posterImages(map, ground, line, colours);
-      const inkOf = { poster_field_fill: 'field', poster_campus_fill: 'field', poster_grass_fill: 'green', poster_cemetery_fill: 'green', poster_wood_fill: 'wood', poster_sport_fill: 'sport', poster_water_fill: 'water', poster_rail: 'rail' };
+      const inkOf = { poster_field_fill: 'field', poster_campus_fill: 'field', poster_grass_fill: 'green', poster_cemetery_fill: 'green', poster_wood_fill: 'wood', poster_sport_fill: 'sport', poster_water_fill: 'water', poster_waterway: 'water', poster_path_dash: 'kerb', poster_rail: 'rail' };
       layers.forEach(l => {
         if (l.id && l.id.indexOf('xray') === 0) return; // the building view keeps its own colours
         if (l.id && l.id.indexOf('poster_') === 0) {
@@ -8977,10 +9009,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     const STREET_SOURCE = 'openmaptiles', STREET_LINE_ID = 'xray-streets', STREET_SEGMENT_CAP = 300000;
     // The zooms are the table above CITY_MAP_LINE_STYLE ("WHAT SHOWS AT WHICH ZOOM"): change them there and here together.
     const STREET_FEATURES = [
-      { layer: 'park' }, { layer: 'water' }, { layer: 'waterway' },
+      { layer: 'park' }, { layer: 'water' },
       { layer: 'transportation', classes: ['secondary', 'tertiary', 'primary', 'trunk', 'motorway'] },
       { layer: 'transportation', classes: ['minor'], minzoom: 12 },
-      { layer: 'building', minzoom: 15 },
+      { layer: 'building', minzoom: 13 },
       { layer: 'transportation', classes: ['service', 'track', 'path'], minzoom: 16 }
     ];
     const STREET_NATIVE_LAYERS = ['landcover_grass', 'park', 'water', 'waterway', 'building_line', 'road_minor', 'road_service', 'road_secondary', 'road_primary', 'road_motorway'];
@@ -9027,7 +9059,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const sc = map.style && map.style.sourceCaches && map.style.sourceCaches[STREET_SOURCE];
       if (!sc || typeof sc.getRenderableIds !== 'function') return;
       const view = map.getBounds(), zoom = map.getZoom(), poster = zoom >= POSTER_ZOOM;
-      const padX = (view.getEast() - view.getWest()) * 0.6, padY = (view.getNorth() - view.getSouth()) * 0.6;
+      // Further out the sheet holds a whole town: less is kept ready past its edges, and a house under 10 m, two pixels, is left out.
+      const wide = zoom < 14.5, pad = wide ? 0.2 : 0.6;
+      const padX = (view.getEast() - view.getWest()) * pad, padY = (view.getNorth() - view.getSouth()) * pad;
+      const tiny = ring => { let w = Infinity, e = -Infinity, so = Infinity, no = -Infinity; for (const c of ring) { if (c[0] < w) w = c[0]; if (c[0] > e) e = c[0]; if (c[1] < so) so = c[1]; if (c[1] > no) no = c[1]; } return (no - so) * 111320 < 10 && (e - w) * 111320 * Math.cos(so * Math.PI / 180) < 10; };
       const box = { w: view.getWest() - padX, e: view.getEast() + padX, s: view.getSouth() - padY, n: view.getNorth() + padY };
       const out = []; let n = 0;
       // A segment whose two ends are both beyond the same edge of a box is outside it.
@@ -9065,6 +9100,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           for (const f of feats) {
             const g = f.geometry; if (!g) continue;
             if (def.classes && def.classes.indexOf((f.properties || {}).class) < 0) continue;
+            if (wide && def.layer === 'building' && g.type === 'Polygon' && tiny(g.coordinates[0])) continue;
             const span = def.layer === 'building' && !poster ? cityBuildingSpan(f.properties) : null;
             if (g.type === 'LineString') addRing(g.coordinates, null);
             else if (g.type === 'MultiLineString' || g.type === 'Polygon') g.coordinates.forEach(r => addRing(r, span));
@@ -9094,7 +9130,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // drawing has them. The tiles hold no single trees, so these stand for planting: thick in a wood, scattered on grass, never on
     // a path, a street, water, a pitch or a building. Which ground is which is read off a small picture of it, painted from the
     // tiles. A tree's place and shape come from its own square of the ground, so it is the same tree wherever the map is dragged.
-    const TREE_ZOOM = 15.4, TREE_REACH_M = 700, TREE_CELL_M = 11, TREE_MAX = 1400, TREE_MASK_PX = 1200;
+    // Further out than TREE_ZOOM the crowns, their spacing and the ground they reach double with each zoom, so they keep their size
+    // on the sheet: a tree then stands for a clump (user, 27 Dec 2026: the same details at each zoom).
+    const TREE_ZOOM = 15.4, TREE_MIN_ZOOM = 10, TREE_MAX = 1400, TREE_MASK_PX = 1200;
     function treeRandom(i, j) {
       let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263)) | 0;
       return () => { h = Math.imul(h ^ (h >>> 13), 1274126177) + 1013904223 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -9102,7 +9140,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     function cityTreesBuild() {
       const map = cityVectorMap, park = cityScreenLayer('xray-trees'), wood = cityScreenLayer('xray-trees-wood');
       if (!map || !park || !wood) return;
-      if (map.getZoom() < TREE_ZOOM) { if (park.count) park.setSegments([]); if (wood.count) wood.setSegments([]); return; }
+      if (map.getZoom() < TREE_MIN_ZOOM) { if (park.count) park.setSegments([]); if (wood.count) wood.setSegments([]); return; }
+      const F = Math.pow(2, Math.max(0, Math.ceil(TREE_ZOOM - map.getZoom()))), TREE_REACH_M = 700 * F, TREE_CELL_M = 11 * F;
       const sc = map.style.sourceCaches[STREET_SOURCE], c = map.getCenter();
       const kLat = 111320, kLon = 111320 * Math.max(0.1, Math.cos(Math.round(c.lat) * Math.PI / 180)), S = TREE_MASK_PX, px = S / (2 * TREE_REACH_M);
       const cv = document.createElement('canvas'); cv.width = cv.height = S;
@@ -9141,7 +9180,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const cLon = TREE_CELL_M / kLon, cLat = TREE_CELL_M / kLat, i0 = Math.round(c.lng / cLon), j0 = Math.round(c.lat / cLat), R = Math.floor(TREE_REACH_M / TREE_CELL_M);
       const spots = [];
       for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) {
-        const rnd = treeRandom(i0 + i, j0 + j), keep = rnd(), lon = (i0 + i + rnd() * 0.7) * cLon, lat = (j0 + j + rnd() * 0.7) * cLat, r = 2.6 + rnd() * rnd() * 5;
+        const rnd = treeRandom(i0 + i, j0 + j), keep = rnd(), lon = (i0 + i + rnd() * 0.7) * cLon, lat = (j0 + j + rnd() * 0.7) * cLat, r = (2.6 + rnd() * rnd() * 5) * F;
         const x = (lon - c.lng) * kLon, y = (lat - c.lat) * kLat, kind = at(x, y);
         if (!kind || keep > (kind === 2 ? 0.8 : 0.2)) continue;
         if (![[r, 0], [-r, 0], [0, r], [0, -r]].every(o => at(x + o[0] * 0.8, y + o[1] * 0.8))) continue;
@@ -9150,7 +9189,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       spots.sort((a, b) => a.d - b.d);
       const segs = { 1: [], 2: [] };
       spots.slice(0, TREE_MAX).forEach(({ lon, lat, r, kind, rnd }) => {
-        const out = segs[kind], P = (x, y) => [lon + x / kLon, lat + y / kLat, 0], n = Math.max(7, Math.round(r * 2.2)), knots = [];
+        const out = segs[kind], P = (x, y) => [lon + x / kLon, lat + y / kLat, 0], n = Math.max(7, Math.round(r / F * 2.2)), knots = [];
         for (let q = 0; q < n; q++) { const t = (q + (rnd() - 0.5) * 0.5) / n * Math.PI * 2, k = r * (0.84 + rnd() * 0.26); knots.push([Math.cos(t) * k, Math.sin(t) * k]); }
         knots.forEach((a, q) => {
           if (rnd() < 0.08) return;
@@ -9159,8 +9198,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           let was = a;
           for (let e = 1; e <= 4; e++) { const t = e / 4, u = 1 - t, now = [u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]; out.push([P(was[0], was[1]), P(now[0], now[1])]); was = now; }
         });
-        for (let q = r > 4 ? 3 : 1; q > 0; q--) {
-          const t = rnd() * 6.283, k = rnd() * r * 0.55, x = Math.cos(t) * k, y = Math.sin(t) * k, w = 0.35 + rnd() * 0.3;
+        for (let q = r > 4 * F ? 3 : 1; q > 0; q--) {
+          const t = rnd() * 6.283, k = rnd() * r * 0.55, x = Math.cos(t) * k, y = Math.sin(t) * k, w = (0.35 + rnd() * 0.3) * F;
           out.push([P(x - w, y), P(x, y + w)], [P(x, y + w), P(x + w, y)]);
         }
       });
@@ -9431,7 +9470,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // The camera takes the whole building in. The building view opens at one zoom, which suits a house; a power station or a
     // palace ran off the map at it and a kiosk was a speck. The building's length on the ground, with part of its height
     // (it stands up into the picture under the tilted camera), is given nine tenths of the map's shorter side.
-    // No further out than 15.4: below 15.2 the building view closes (updateCityZoomClasses), so a palace 700 m long runs past
+    // No further out than 15.4: below XRAY_TOWN_ZOOM the building view closes (updateCityZoomClasses), so a palace 700 m long runs past
     // the map's edge and is not closed by its own camera.
     function xrayFit(b) {
       if (!cityVectorMap || typeof cityVectorMap.easeTo !== 'function') return;
@@ -9508,13 +9547,13 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
 
     // EVERY SPACE'S BUILDING, ONCE THE MAP IS CLOSE (user, 17 Dec 2026: "it only shows building when i click on it make all
-    // buildings show on zoom"). From the zoom at which the building view stays open (15.2), each space on the sheet has its
+    // buildings show on zoom"). From the zoom at which the building view stays open (14, 27 Dec 2026; 15.2 until then: further out than 14 a museum is a few pixels, and its mark says more), each space on the sheet has its
     // building standing, drawn the same way as the open one and in the same two layers, so a wall of one hides the edges of
     // another. A building is worked out once and kept: from its file where the atlas holds one (assets/buildings/), from the
     // tiles otherwise, and a file still on its way is drawn from the tiles until it comes. The open building is drawn by
     // xrayDraw and left out here. Runs where the camera comes to rest and when the tiles have come; the layers are set again
     // only when the set of buildings changed.
-    const XRAY_TOWN_ZOOM = 15.2, XRAY_TOWN_MAX = 80;
+    const XRAY_TOWN_ZOOM = 14, XRAY_TOWN_MAX = 80;
     const xrayOwn = { segs: [], volumes: [], at: '' };
     const xrayTown = { segs: [], volumes: [], kept: new Map(), key: '', byId: null, drawn: new Map() };
     // The corners of a drawn building, foot and roof, as map points with a height in metres; null where none is drawn. Kept
@@ -9564,6 +9603,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         near.push({ inst, d: Math.hypot(pt.x - size.w / 2, pt.y - size.h / 2) });
       });
       near.sort((a, b) => a.d - b.d);
+      // Seen from further out a drawing keeps its long lines only: every bar and step of a facade in 30 pixels was a blot of ink.
+      const far = cityVectorMap.getZoom() < 15 ? 12 : 0;
+      const long = had => { if (!far) return had.segs; const at = 'far' + far; return had[at] || (had[at] = had.segs.filter(([a, b]) => Math.hypot((b[0] - a[0]) * 111320 * Math.cos(a[1] * Math.PI / 180), (b[1] - a[1]) * 111320, (b[2] || 0) - (a[2] || 0)) >= far)); };
       const segs = [], volumes = [], key = [], seen = new Map(), drawn = new Map();
       near.slice(0, XRAY_TOWN_MAX).forEach(({ inst }) => {
         const id = String(inst.id || inst.name);
@@ -9591,8 +9633,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         seen.set(had.at, { id, had, grade: gradeKey(inst), mixed: false, open });
       });
       seen.forEach(({ id, had, mixed }) => {
-        key.push(id + ':' + had.segs.length + (mixed ? 'w' : ''));
-        had.segs.forEach(sg => segs.push(sg));
+        key.push(id + ':' + had.segs.length + (mixed ? 'w' : '') + far);
+        long(had).forEach(sg => segs.push(sg));
         had.volumes.forEach(v => volumes.push(mixed ? Object.assign({}, v, { c: 0 }) : v));
       });
       xrayTown.drawn = drawn;
@@ -9991,15 +10033,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       }
 
       if (held) streetEnterHeld(held);
-      else if (cityInsts.length > 1 && !targetLat) {
-        const bounds = new maplibregl.LngLatBounds();
-        cityInsts.forEach(i => bounds.extend([i.lon, i.lat]));
-        cityVectorMap.fitBounds(bounds, {
-          padding: { top: 90, bottom: 90, left: 70, right: 70 },
-          maxZoom: 14.5,
-          duration: 850,
-          essential: true
-        });
+      else if (cityInsts.length && !targetLat) {
+        const kept = typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep() : null, shown = kept ? cityInsts.filter(i => kept(i)) : cityInsts;
+        cityVectorMap.flyTo(Object.assign(cityFrame(shown.length ? shown : cityInsts, mapEl.clientWidth), { pitch: 38, duration: 850, essential: true }));
       } else {
         cityVectorMap.flyTo({
           center: [lon, lat],
@@ -10192,33 +10228,15 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // sight, between the title and chips above and the sheet below. The sheet's height is read from --gm-h, the height it
       // is going to (assets/phone-maps.js), not from its box, which is still sliding up. That height is set by an observer
       // just after the sheet opens, so this waits a turn for it.
-      if (!held && cityInsts.length > 1 && !targetLat && window.innerWidth < 768 && typeof cityVectorMap.fitBounds === 'function') setTimeout(() => {
+      if (!held && cityInsts.length && !targetLat && window.innerWidth < 768 && typeof cityVectorMap.flyTo === 'function') setTimeout(() => {
         if (!isCityStreetViewActive || cityStreetViewCity !== cityName || !cityVectorMap) return;
         // The band is the map between the title above and the card (or the question box) below, measured (atlasPhoneMapBand).
         const band = typeof window.atlasPhoneMapBand === 'function' ? window.atlasPhoneMapBand(true) : null;
         if (band && band.bottom - band.top >= 120) {
           const mapBox = band.map;
-          const phoneBounds = new maplibregl.LngLatBounds();
           const shown = cityPinKeep ? cityInsts.filter(i => cityPinKeep(i)) : cityInsts;
-          // Fit the dense core, not every outlier: one museum 15 km out shrank the downtown cluster to a few dozen pixels
-          // (user, 18 Nov 2026: the phone map overlapped). Marks farther than 1.4 times the median distance from the median
-          // centre stay on the map, off to the side, and can be panned to. It was 2.5 times until 20 Nov 2026 (user: "fix" of
-          // London crowded at the opening zoom): London's 54 spaces spread so evenly that 2.5 times kept 49 of them, a 6.8 km
-          // radius, and the city opened at zoom 9.7 with the centre in a heap. 1.4 times is 3.8 km there, about zone 1 and its
-          // edges; Havana's spaces sit close (90% within 3.3 km), so its fit hardly changes. Floor 0.006 degrees, about 670 m.
-          const pool = shown.length ? shown : cityInsts;
-          const med = a => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
-          const mLat = med(pool.map(i => i.lat)), mLon = med(pool.map(i => i.lon));
-          const dist = i => Math.hypot(i.lat - mLat, (i.lon - mLon) * Math.cos(mLat * Math.PI / 180));
-          const cut = Math.max(med(pool.map(dist)) * 1.4, 0.006);
-          const core = pool.filter(i => dist(i) <= cut);
-          (core.length >= 3 ? core : pool).forEach(i => phoneBounds.extend([i.lon, i.lat]));
-          cityVectorMap.fitBounds(phoneBounds, {
-            padding: { top: Math.round(band.top - mapBox.top) + 46, bottom: Math.round(mapBox.bottom - band.bottom) + 24, left: 36, right: 36 },
-            maxZoom: 16,
-            duration: 850,
-            essential: true
-          });
+          const at = cityFrame(shown.length ? shown : cityInsts, mapBox.width);
+          cityVectorMap.flyTo(Object.assign(at, { offset: [0, Math.round((band.top + band.bottom) / 2 - (mapBox.top + mapBox.bottom) / 2)], duration: 850, essential: true }));
         }
       }, 140);
 
@@ -10226,6 +10244,24 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         setTimeout(resolveCityMarkerCollisions, 60);
         setTimeout(resolveCityMarkerCollisions, 350);
       }
+    }
+
+    // A CITY OPENS ON ABOUT 3 KM ACROSS (user, 27 Dec 2026: "make frame around 3km"), not on every space it has: one museum far out
+    // put the whole city in a corner of a desert. The frame is laid where it holds the most spaces. On a narrow phone it is a little
+    // less than 3 km, so the zoom stays at 13, the furthest out the tiles hold buildings.
+    const CITY_FRAME_M = 3000;
+    function cityFrame(insts, width) {
+      const kLat = 111320, half = CITY_FRAME_M / 2;
+      let best = null;
+      insts.forEach(a => {
+        const kLon = kLat * Math.max(0.1, Math.cos(a.lat * Math.PI / 180));
+        const near = insts.filter(i => Math.abs(i.lat - a.lat) * kLat <= half && Math.abs(i.lon - a.lon) * kLon <= half);
+        if (!best || near.length > best.length) best = near;
+      });
+      const mid = k => { const v = best.map(i => i[k]); return (Math.min(...v) + Math.max(...v)) / 2; };
+      const lat = mid('lat'), lon = mid('lon');
+      const zoom = Math.log2(78271.5 * Math.max(0.1, Math.cos(lat * Math.PI / 180)) * Math.max(200, width) / CITY_FRAME_M);
+      return { center: [lon, lat], zoom: Math.max(13, Math.min(16, zoom)) };
     }
 
     // opts.keepView: the reader zoomed out of the street map. The globe takes over where the street map was, at its closest
@@ -12032,14 +12068,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1321';
+    const ATLAS_RELEASE = 'culture-atlas-v1322';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1321').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1322').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -24993,27 +25029,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1321"></script>
-<script src="assets/note-aids.js?v=1321" defer></script>
-<script src="assets/place-list.js?v=1321" defer></script>
-<script src="assets/chat-share.js?v=1321" defer></script>
-<script src="assets/note-files.js?v=1321" defer></script>
-<script src="assets/funding-views.js?v=1321"></script>
-<script src="assets/years.js?v=1321"></script>
-<script src="assets/layers.js?v=1321"></script>
-<script src="assets/critique-gallery-data.js?v=1321"></script>
-<script src="assets/critique-captions.js?v=1321"></script>
-<script src="assets/critique-gallery.js?v=1321"></script>
-<script src="assets/hq-detail.js?v=1321"></script>
-<script src="assets/influence-lenses.js?v=1321"></script>
-<script src="assets/influence-mode.js?v=1321"></script>
-<script src="assets/bubbles.js?v=1321" defer></script>
-<script src="assets/phone-maps.js?v=1321"></script>
-<script src="assets/desktop-maps.js?v=1321"></script>
-<script src="assets/chat-resize.js?v=1321"></script>
-<script src="assets/frame-refusers.js?v=1321"></script>
-<script src="assets/link-pane.js?v=1321"></script>
-<script src="assets/tab-suggest.js?v=1321"></script>
-<script src="assets/permalinks.js?v=1321"></script>
+<script src="assets/typeset.js?v=1322"></script>
+<script src="assets/note-aids.js?v=1322" defer></script>
+<script src="assets/place-list.js?v=1322" defer></script>
+<script src="assets/chat-share.js?v=1322" defer></script>
+<script src="assets/note-files.js?v=1322" defer></script>
+<script src="assets/funding-views.js?v=1322"></script>
+<script src="assets/years.js?v=1322"></script>
+<script src="assets/layers.js?v=1322"></script>
+<script src="assets/critique-gallery-data.js?v=1322"></script>
+<script src="assets/critique-captions.js?v=1322"></script>
+<script src="assets/critique-gallery.js?v=1322"></script>
+<script src="assets/hq-detail.js?v=1322"></script>
+<script src="assets/influence-lenses.js?v=1322"></script>
+<script src="assets/influence-mode.js?v=1322"></script>
+<script src="assets/bubbles.js?v=1322" defer></script>
+<script src="assets/phone-maps.js?v=1322"></script>
+<script src="assets/desktop-maps.js?v=1322"></script>
+<script src="assets/chat-resize.js?v=1322"></script>
+<script src="assets/frame-refusers.js?v=1322"></script>
+<script src="assets/link-pane.js?v=1322"></script>
+<script src="assets/tab-suggest.js?v=1322"></script>
+<script src="assets/permalinks.js?v=1322"></script>
 </body>
 </html>
