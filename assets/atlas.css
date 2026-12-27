@@ -86,7 +86,8 @@ html.atlas-held::after{content:"Loading the atlas\2026";position:fixed;inset:0;d
 
 html.atlas-held :is(header,#workspaceContextTabBar,#globeSplitter,#workInputCard,#mobileStickyComposer){border-color:transparent!important}
 #globeCanvas.dragging{cursor:grabbing}
-#cityMapContainer{background:var(--paper)}
+#cityMapContainer{background:#fffff3}
+:root[data-theme="dark"] #cityMapContainer{background:#151412}
 #globeSplitter{background:var(--paper);border-left:.8px solid var(--line);width:6px}
 #globeSplitter>div{display:none}
 #globeSplitter{position:relative;cursor:col-resize;touch-action:none}
