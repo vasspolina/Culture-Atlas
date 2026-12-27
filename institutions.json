@@ -327446,8 +327446,8 @@
       "https://vinwonders.com/vi/wonderpedia/news/bao-tang-phu-nu-viet-nam/",
       "https://en.wikipedia.org/wiki/Vietnamese_Women%27s_Museum"
     ],
-    "lat": 21.0233506,
-    "lon": 105.8515958,
+    "lat": 21.02357,
+    "lon": 105.85174,
     "country": "Vietnam",
     "city": "Hanoi",
     "id": "vietnamese-womens-museum",
@@ -327459,10 +327459,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=B%E1%BA%A3o%20t%C3%A0ng%20Ph%E1%BB%A5%20n%E1%BB%AF%20Vi%E1%BB%87t%20Nam"
+          "https://www.openstreetmap.org/#map=19/21.02357/105.85174"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -327767,8 +327767,8 @@
       "https://en.wikipedia.org/wiki/Office_of_Knowledge_Management_and_Development",
       "https://en.wikipedia.org/wiki/Museum_Siam"
     ],
-    "lat": 13.7439935,
-    "lon": 100.4938519,
+    "lat": 13.74413,
+    "lon": 100.49415,
     "country": "Thailand",
     "city": "Bangkok",
     "id": "museum-siam",
@@ -327780,10 +327780,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Museum%20Siam%2C%20Bangkok"
+          "https://www.openstreetmap.org/#map=19/13.74413/100.49415"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -345050,12 +345050,20 @@
         ],
         "basis": "set up 14 April 1981",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.rekihaku.ac.jp/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "117 Jonai-cho, Sakura, Chiba 285-8502"
   },
   {
     "name": "Korea National Maritime Museum",
