@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1323"></script>
+  <script src="assets/load-image-data.js?v=1324"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1323">
-  <link rel="stylesheet" href="assets/sheet.css?v=1323">
-  <script src="assets/config.js?v=1323"></script>
-  <script src="assets/analytics.js?v=1323"></script>
-  <script src="assets/subtopic.js?v=1323"></script>
-  <script src="assets/record-questions.js?v=1323"></script>
-  <script src="assets/landing.js?v=1323"></script>
-  <script src="assets/names.js?v=1323"></script>
-  <script src="assets/grounding.js?v=1323"></script>
-  <script src="assets/repeats.js?v=1323"></script>
-  <script src="assets/plain-words.js?v=1323"></script>
-  <script src="assets/critic-answer.js?v=1323"></script>
-  <script src="assets/intro-narration.js?v=1323"></script>
-  <script src="assets/first-search.js?v=1323"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1324">
+  <link rel="stylesheet" href="assets/sheet.css?v=1324">
+  <script src="assets/config.js?v=1324"></script>
+  <script src="assets/analytics.js?v=1324"></script>
+  <script src="assets/subtopic.js?v=1324"></script>
+  <script src="assets/record-questions.js?v=1324"></script>
+  <script src="assets/landing.js?v=1324"></script>
+  <script src="assets/names.js?v=1324"></script>
+  <script src="assets/grounding.js?v=1324"></script>
+  <script src="assets/repeats.js?v=1324"></script>
+  <script src="assets/plain-words.js?v=1324"></script>
+  <script src="assets/critic-answer.js?v=1324"></script>
+  <script src="assets/intro-narration.js?v=1324"></script>
+  <script src="assets/first-search.js?v=1324"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1323"></script>
+  <script src="assets/load-image.js?v=1324"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1222,7 +1222,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=e87b95ba5ca0993e"></script>
-  <script src="assets/money-ids.js?v=1323"></script>
+  <script src="assets/money-ids.js?v=1324"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -6829,6 +6829,7 @@ return maplibregl$1;
     //   place names                 from 8
     //   building plans              from 13, where the tiles begin to hold them (user, 27 Dec 2026: "do same details to each zoom
     //                               in to map"; 15 for a day, 16 before), and the museums' own drawings from 14 (XRAY_TOWN_ZOOM)
+    //                               Under 14.5 a dense town draws only its larger blocks (STREET_HOUSE_BUDGET); footpath dashes from 14
     //   dots, water weave           every zoom; trees from 10, at one size on the sheet (cityTreesBuild)
     //   landcover edges (grass, wood, sand) from 16 (was every zoom)
     //   service roads, tracks, paths  from 16 (was 12)
@@ -7028,7 +7029,7 @@ return maplibregl$1;
           source: 'openmaptiles',
           'source-layer': 'transportation',
           filter: ['match', ['get', 'class'], ['path', 'track'], true, false],
-          minzoom: 13,
+          minzoom: 14,
           paint: { 'line-color': MAP_COLOURS.light.kerb, 'line-dasharray': [4, 3], 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.4, 16, 0.8, 18, 1] }
         },
         // The streets are as wide as streets are from zoom 16 in (a residential one about 8 m): the width doubles with each zoom, as
@@ -9025,7 +9026,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // straight wall that runs at a slant is a staircase a unit or so high, and the line wobbles along it. A vertex that sits within
     // one grid unit of the line between its neighbours is the grid's doing, not the wall's: it is dropped (Douglas-Peucker, in grid
     // units), and the wall is one straight line again. Corners, which stand many units off, stay.
-    function streetSimplify(ring, z) {
+    function streetSimplify(ring, z, slack = 1) {
       const n = ring.length; if (n < 4) return ring;
       const scale = Math.pow(2, z) * 4096, X = lon => (lon + 180) / 360 * scale;
       const Y = lat => { const s = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * scale; };
@@ -9037,7 +9038,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         while (stack.length) {
           const [i, j] = stack.pop(); if (j <= i + 1) continue;
           const dx = px[j] - px[i], dy = py[j] - py[i], len = Math.hypot(dx, dy);
-          let far = -1, fd = 1;   // one grid unit
+          let far = -1, fd = slack;   // one grid unit, or more from further out
           for (let k = i + 1; k < j; k++) {
             const d = len > 1e-9 ? Math.abs(dy * (px[k] - px[i]) - dx * (py[k] - py[i])) / len : Math.hypot(px[k] - px[i], py[k] - py[i]);
             if (d > fd) { fd = d; far = k; }
@@ -9053,16 +9054,38 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       } else run(0, n - 1);
       return ring.filter((c, k) => keep[k]);
     }
+    const STREET_HOUSE_STEPS = [12, 18, 26, 38, 55, 80], STREET_HOUSE_BUDGET = 24000;   // metres; corners
+    let streetHouseStep = 0, streetBuiltBox = null;
+    // A tile's houses for the wide view: each ring simplified, with its box and size, kept with the tile's own data until that goes,
+    // so a stop after a drag does not decode the town again.
+    const streetHouseCache = new WeakMap();
+    function streetHouses(tile, half, slack) {
+      const own = tile.latestFeatureIndex, had = own && streetHouseCache.get(own);
+      if (had && had.half === half) return had.list;
+      const feats = [], list = [];
+      try { tile.querySourceFeatures(feats, { sourceLayer: 'building' }); } catch (e) { return list; }
+      feats.forEach(({ geometry: g }) => (!g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).forEach(p => p.forEach((ring0, yard) => {
+        let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
+        for (const v of ring0) { if (v[0] < w) w = v[0]; if (v[0] > e) e = v[0]; if (v[1] < s) s = v[1]; if (v[1] > n) n = v[1]; }
+        const size = Math.max((n - s) * 111320, (e - w) * 111320 * Math.cos(s * Math.PI / 180));
+        if (size >= STREET_HOUSE_STEPS[0]) list.push({ ring: streetSimplify(ring0, tile.tileID.canonical.z, slack), w, e, s, n, size, yard: yard > 0 });
+      })));
+      if (own) streetHouseCache.set(own, { half, list });
+      return list;
+    }
     function streetLinesBuild() {
       const map = cityVectorMap, layer = cityScreenLayer(STREET_LINE_ID);
       if (!map || !layer) return;
       const sc = map.style && map.style.sourceCaches && map.style.sourceCaches[STREET_SOURCE];
       if (!sc || typeof sc.getRenderableIds !== 'function') return;
       const view = map.getBounds(), zoom = map.getZoom(), poster = zoom >= POSTER_ZOOM;
-      // Further out the sheet holds a whole town: less is kept ready past its edges, and a house under 10 m, two pixels, is left out.
-      const wide = zoom < 14.5, pad = wide ? 0.2 : 0.6;
+      // THE WIDE VIEW (user, 27 Dec 2026: "make the 3 km view lighter in dense cities"). Further out the sheet holds a whole town.
+      // Less is kept ready past its edges, a corner that stands under a pixel off its wall is dropped, and the houses are
+      // drawn from the largest down: the smallest size drawn is the first of STREET_HOUSE_STEPS that keeps the town within
+      // STREET_HOUSE_BUDGET corners. A small town keeps its houses; London or Tokyo keeps its blocks and large buildings.
+      const wide = zoom < 14.5, pad = wide ? 0.25 : 0.6, houses = [], half = Math.floor(zoom * 2) / 2;
       const padX = (view.getEast() - view.getWest()) * pad, padY = (view.getNorth() - view.getSouth()) * pad;
-      const tiny = ring => { let w = Infinity, e = -Infinity, so = Infinity, no = -Infinity; for (const c of ring) { if (c[0] < w) w = c[0]; if (c[0] > e) e = c[0]; if (c[1] < so) so = c[1]; if (c[1] > no) no = c[1]; } return (no - so) * 111320 < 10 && (e - w) * 111320 * Math.cos(so * Math.PI / 180) < 10; };
+      const slack = z => (wide ? Math.max(1, Math.pow(2, z - half - 0.25) * 8) : 1);   // a tile is 4096 units over 512 pixels
       const box = { w: view.getWest() - padX, e: view.getEast() + padX, s: view.getSouth() - padY, n: view.getNorth() + padY };
       const out = []; let n = 0;
       // A segment whose two ends are both beyond the same edge of a box is outside it.
@@ -9074,8 +9097,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         // span is a building's { base, top } in metres: its ring is then drawn at both heights, with a standing edge at every
         // corner, which are the edges of the volume the style extrudes. A corner outside this tile is the tile's cut through
         // the building or belongs to the next tile, which draws it.
-        const addRing = (ring0, span) => {
-          const ring = streetSimplify(ring0, c.z), lo = span ? span.base : 0;
+        const addRing = (ring0, span, drawn) => {
+          const ring = drawn ? ring0 : streetSimplify(ring0, c.z, slack(c.z)), lo = span ? span.base : 0;
           for (let i = 0; i + 1 < ring.length && n < STREET_SEGMENT_CAP; i++) {
             const a = ring[i], b = ring[i + 1];
             if (outside(a, b, tb) || outside(a, b, box)) continue;
@@ -9095,12 +9118,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           // The streets are paper bands with edges of their own: the hairlines keep the water, the protected areas and the
           // town's buildings, each a footprint in plan (only the museums stand up).
           if (poster && def.layer === 'transportation') continue;
+          if (wide && def.layer === 'building') { streetHouses(tile, half, slack(c.z)).forEach(h => { if (h.e >= box.w && h.w <= box.e && h.n >= box.s && h.s <= box.n) houses.push({ h, add: addRing }); }); continue; }
           const feats = [];
           try { tile.querySourceFeatures(feats, { sourceLayer: def.layer }); } catch (e) { continue; }
           for (const f of feats) {
             const g = f.geometry; if (!g) continue;
             if (def.classes && def.classes.indexOf((f.properties || {}).class) < 0) continue;
-            if (wide && def.layer === 'building' && g.type === 'Polygon' && tiny(g.coordinates[0])) continue;
             const span = def.layer === 'building' && !poster ? cityBuildingSpan(f.properties) : null;
             if (g.type === 'LineString') addRing(g.coordinates, null);
             else if (g.type === 'MultiLineString' || g.type === 'Polygon') g.coordinates.forEach(r => addRing(r, span));
@@ -9108,6 +9131,15 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           }
         }
       }
+      if (houses.length) {
+        const load = STREET_HOUSE_STEPS.map(least => houses.reduce((sum, { h }) => sum + (h.size >= least ? h.ring.length : 0), 0));
+        // The size in use holds while it still fits, near enough, so houses do not come and go as the map is dragged.
+        let k = streetHouseStep;
+        if (load[k] > STREET_HOUSE_BUDGET * 1.2 || (k && load[k - 1] < STREET_HOUSE_BUDGET * 0.8)) { k = load.findIndex(v => v <= STREET_HOUSE_BUDGET); if (k < 0) k = load.length - 1; }
+        streetHouseStep = k;
+        houses.forEach(({ h, add }) => { if (h.size >= STREET_HOUSE_STEPS[k] && !(h.yard && k > 1)) add(h.ring, null, true); });   // a dense town leaves out its courtyards
+      }
+      streetBuiltBox = wide ? box : null;
       layer.setSegmentsFlat(Float64Array.from(out), n);
       if (n) STREET_NATIVE_LAYERS.forEach(l => { try { if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', 'none'); } catch (e) { /* a layer this map does not have */ } });
     }
@@ -9143,7 +9175,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (map.getZoom() < TREE_MIN_ZOOM) { if (park.count) park.setSegments([]); if (wood.count) wood.setSegments([]); return; }
       const F = Math.pow(2, Math.max(0, Math.ceil(TREE_ZOOM - map.getZoom()))), TREE_REACH_M = 700 * F, TREE_CELL_M = 11 * F;
       const sc = map.style.sourceCaches[STREET_SOURCE], c = map.getCenter();
-      const kLat = 111320, kLon = 111320 * Math.max(0.1, Math.cos(Math.round(c.lat) * Math.PI / 180)), S = TREE_MASK_PX, px = S / (2 * TREE_REACH_M);
+      const kLat = 111320, kLon = 111320 * Math.max(0.1, Math.cos(Math.round(c.lat) * Math.PI / 180)), S = F >= 4 ? TREE_MASK_PX / 2 : TREE_MASK_PX, px = S / (2 * TREE_REACH_M);
       const cv = document.createElement('canvas'); cv.width = cv.height = S;
       const g = cv.getContext('2d', { willReadFrequently: true });
       const X = lon => S / 2 + (lon - c.lng) * kLon * px, Y = lat => S / 2 - (lat - c.lat) * kLat * px;
@@ -9168,7 +9200,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       each('landcover', (geo, pr) => { if (pr.class === 'wood') area(geo, WOOD); });
       each('landuse', (geo, pr) => { if (/^(stadium|pitch|playground|track)$/.test(pr.class)) area(geo, NONE, 3); });
       each('water', geo => area(geo, NONE, 3));
-      each('building', geo => area(geo, NONE, 4));
+      if (F < 4) each('building', geo => area(geo, NONE, 4));   // from further out a house is less than a dot of this picture
       const WIDE = { motorway: 26, trunk: 24, primary: 22, secondary: 18, tertiary: 18, minor: 14, service: 9, rail: 9, path: 5, track: 5 };
       each('transportation', (geo, pr) => {
         const w = WIDE[pr.class]; if (!w || pr.brunnel === 'tunnel') return;
@@ -9218,7 +9250,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
     function streetLinesSchedule() {
       if (streetTimer) return;
-      streetTimer = setTimeout(() => { streetTimer = null; if (streetViewSame()) return; [streetLinesBuild, cityGridBuild, cityTreesBuild].forEach(build => { try { build(); } catch (e) { console.warn('Map lines not built:', e); } }); }, 160);
+      streetTimer = setTimeout(() => { streetTimer = null;
+        // In the wide view nothing is rebuilt under a moving hand while the lines still reach the edges: 'moveend' does it after.
+        const b = streetBuiltBox, v = b && cityVectorMap.isMoving() && cityVectorMap.getZoom() < 14.5 ? cityVectorMap.getBounds() : null;
+        if (v && v.getWest() >= b.w && v.getEast() <= b.e && v.getSouth() >= b.s && v.getNorth() <= b.n) return;
+        if (streetViewSame()) return; const go = build => { try { build(); } catch (e) { console.warn('Map lines not built:', e); } };
+        go(streetLinesBuild); go(cityGridBuild); setTimeout(() => go(cityTreesBuild), 30); }, 160);   // the trees after a breath, so a hand that starts to drag is not held up by both
     }
     function cityStreetLinesInit() {
       const map = cityVectorMap;
@@ -12072,14 +12109,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1323';
+    const ATLAS_RELEASE = 'culture-atlas-v1324';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1323').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1324').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -25033,27 +25070,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1323"></script>
-<script src="assets/note-aids.js?v=1323" defer></script>
-<script src="assets/place-list.js?v=1323" defer></script>
-<script src="assets/chat-share.js?v=1323" defer></script>
-<script src="assets/note-files.js?v=1323" defer></script>
-<script src="assets/funding-views.js?v=1323"></script>
-<script src="assets/years.js?v=1323"></script>
-<script src="assets/layers.js?v=1323"></script>
-<script src="assets/critique-gallery-data.js?v=1323"></script>
-<script src="assets/critique-captions.js?v=1323"></script>
-<script src="assets/critique-gallery.js?v=1323"></script>
-<script src="assets/hq-detail.js?v=1323"></script>
-<script src="assets/influence-lenses.js?v=1323"></script>
-<script src="assets/influence-mode.js?v=1323"></script>
-<script src="assets/bubbles.js?v=1323" defer></script>
-<script src="assets/phone-maps.js?v=1323"></script>
-<script src="assets/desktop-maps.js?v=1323"></script>
-<script src="assets/chat-resize.js?v=1323"></script>
-<script src="assets/frame-refusers.js?v=1323"></script>
-<script src="assets/link-pane.js?v=1323"></script>
-<script src="assets/tab-suggest.js?v=1323"></script>
-<script src="assets/permalinks.js?v=1323"></script>
+<script src="assets/typeset.js?v=1324"></script>
+<script src="assets/note-aids.js?v=1324" defer></script>
+<script src="assets/place-list.js?v=1324" defer></script>
+<script src="assets/chat-share.js?v=1324" defer></script>
+<script src="assets/note-files.js?v=1324" defer></script>
+<script src="assets/funding-views.js?v=1324"></script>
+<script src="assets/years.js?v=1324"></script>
+<script src="assets/layers.js?v=1324"></script>
+<script src="assets/critique-gallery-data.js?v=1324"></script>
+<script src="assets/critique-captions.js?v=1324"></script>
+<script src="assets/critique-gallery.js?v=1324"></script>
+<script src="assets/hq-detail.js?v=1324"></script>
+<script src="assets/influence-lenses.js?v=1324"></script>
+<script src="assets/influence-mode.js?v=1324"></script>
+<script src="assets/bubbles.js?v=1324" defer></script>
+<script src="assets/phone-maps.js?v=1324"></script>
+<script src="assets/desktop-maps.js?v=1324"></script>
+<script src="assets/chat-resize.js?v=1324"></script>
+<script src="assets/frame-refusers.js?v=1324"></script>
+<script src="assets/link-pane.js?v=1324"></script>
+<script src="assets/tab-suggest.js?v=1324"></script>
+<script src="assets/permalinks.js?v=1324"></script>
 </body>
 </html>
