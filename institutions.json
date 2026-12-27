@@ -330168,12 +330168,20 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.muzeumaw.sk/clanok/kontakt"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Andyho Warhola 748/36, 068 01 Medzilaborce"
   },
   {
     "name": "Slovak National Museum",
@@ -330209,11 +330217,19 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.snm.sk/navsteva-snm/kontakt"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25h",
     "grade": 3,
-    "grade_basis": "The record holds state censorship."
+    "grade_basis": "The record holds state censorship.",
+    "address": "Vajansk\u00e9ho n\u00e1bre\u017eie 2, 810 06 Bratislava"
   },
   {
     "name": "Slovak National Theatre",
@@ -330248,11 +330264,19 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://snd.sk/en/contacts"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25h",
     "grade": 3,
-    "grade_basis": "The record holds state censorship and a public protest."
+    "grade_basis": "The record holds state censorship and a public protest.",
+    "address": "Pribinova 17, 819 01 Bratislava"
   },
   {
     "name": "Central Slovakia Gallery",
@@ -330325,12 +330349,20 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.lndm.lt/en/ndg/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Konstitucijos pr. 22, LT-08105 Vilnius"
   },
   {
     "name": "Rupert",
@@ -346077,12 +346109,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mnwr.pl/kontakt/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "pl. Powsta\u0144c\u00f3w Warszawy 5, 50-153 Wroc\u0142aw"
   },
   {
     "name": "Tzistarakis Mosque, Museum of Modern Greek Culture",
@@ -346155,12 +346195,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mnwr.pl/en/branches/panorama-of-the-battle-of-raclawice/tickets-detailed-information/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "ul. Purkyniego 11, Wroc\u0142aw"
   },
   {
     "name": "Andrey Sheptytsky National Museum in Lviv",
@@ -346308,8 +346356,8 @@
       "https://mnp.art.pl/wp-content/uploads/2024/08/Raport2023.pdf",
       "https://mnp.art.pl/sponsorzy"
     ],
-    "lat": 52.40865,
-    "lon": 16.928902,
+    "lat": 52.40838,
+    "lon": 16.9299,
     "country": "Poland",
     "city": "Pozna\u0144",
     "website": "http://www.mnp.art.pl",
@@ -346321,15 +346369,23 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q194533"
+          "https://www.openstreetmap.org/#map=19/52.40838/16.9299"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://mnp.art.pl/en/about-us"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to fossil fuels."
+    "grade_basis": "A funder tied to fossil fuels.",
+    "address": "Aleje Marcinkowskiego 9, 61-745 Pozna\u0144"
   },
   {
     "name": "K\u00f3rnik Castle",
@@ -346357,12 +346413,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://platforma.bk.pan.pl/en/pages/kontakt"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "ul. Zamkowa 5, 62-035 K\u00f3rnik"
   },
   {
     "name": "Mimara Museum",
@@ -347224,12 +347288,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.lucerna.cz/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "\u0160t\u011bp\u00e1nsk\u00e1 61, 116 02 Praha 1"
   },
   {
     "name": "Poster Museum at Wilan\u00f3w",
@@ -349757,12 +349829,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://esterhazy.at/burg-forchtenstein"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Melinda Esterhazy-Platz 1, 7212 Forchtenstein"
   },
   {
     "name": "Stift Admont Museum and Library",
