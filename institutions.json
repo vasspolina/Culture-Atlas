@@ -329226,12 +329226,20 @@
         ],
         "basis": "Opened 9 September 1997 (audited accounts)",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://museodelcanal.com/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Plaza Catedral, entre calles 5ta y 6ta, Casco Antiguo, Ciudad de Panam\u00e1"
   },
   {
     "name": "Museo Antropol\u00f3gico Reina Torres de Ara\u00faz",
@@ -329381,12 +329389,20 @@
         ],
         "basis": "Founded 4 May 1887 (Spanish Wikipedia)",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.museocostarica.go.cr/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Avenidas Central y Segunda, contiguo a la Plaza de la Democracia, San Jos\u00e9"
   },
   {
     "name": "Teatro Nacional de Costa Rica",
@@ -329565,12 +329581,12 @@
     "lon": -69.8842013,
     "country": "Dominican Republic",
     "city": "Santo Domingo",
-    "website": "https://ccesd.org/",
+    "website": "https://ccesd.aecid.es/",
     "id": "centro-cultural-de-espana-santo-domingo",
     "aliases": [
       "CCESD"
     ],
-    "visit_url": "https://ccesd.org/",
+    "visit_url": "https://ccesd.aecid.es/",
     "address": "Calle Arzobispo Meri\u00f1o 2, Zona Colonial, Santo Domingo",
     "field_sources": {
       "coordinates": {
@@ -329807,8 +329823,8 @@
       "https://jamaicaobserver.com/2014/06/18/mobay-civic-centre-to-be-rebranded-and-opened-next-month",
       "https://jis.gov.jm/features/exploring-jamaicas-journey-to-freedom-through-the-montego-bay-cultural-centre/"
     ],
-    "lat": 18.4735665,
-    "lon": -77.9235383,
+    "lat": 18.473576,
+    "lon": -77.923254,
     "country": "Jamaica",
     "city": "Montego Bay",
     "id": "montego-bay-cultural-centre",
@@ -329822,10 +329838,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&countrycodes=jm&q=Montego%20Bay%20Civic%20Centre"
+          "https://www.openstreetmap.org/#map=19/18.473576/-77.923254"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -333846,8 +333862,8 @@
     "sources": [
       "https://www.theartnewspaper.com/2026/04/03/violeta-parra-museum-chile-reopens-protest-fire-2020"
     ],
-    "lat": -33.4389826,
-    "lon": -70.6354689,
+    "lat": -33.4389,
+    "lon": -70.63542,
     "country": "Chile",
     "city": "Santiago",
     "website": "https://www.museovioletaparra.cl",
@@ -333858,10 +333874,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Museo%20Violeta%20Parra%2C%20Santiago%2C%20Chile"
+          "https://www.openstreetmap.org/#map=19/-33.4389/-70.63542"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -334197,12 +334213,20 @@
         ],
         "retrieved": "2026-12-25",
         "basis": "founded 27 September 2005"
+      },
+      "address": {
+        "urls": [
+          "https://manzanauno.org.bo"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Calle Independencia y Plaza Manzana Uno, Santa Cruz de la Sierra"
   },
   {
     "name": "Museo Nacional del Per\u00fa (MUNA)",
@@ -342445,8 +342469,8 @@
       "https://www.razon.com.mx/cultura/2025/03/05/por-orden-judicial-suspenden-muestra-de-fabian-chairez-artista-llama-a-protesta/",
       "https://www.razon.com.mx/cultura/2025/02/15/arman-protesta-contra-muestra-de-chairez-en-san-carlos/"
     ],
-    "lat": 19.433086,
-    "lon": -99.128844,
+    "lat": 19.43289,
+    "lon": -99.12849,
     "country": "Mexico",
     "city": "Mexico City",
     "website": "https://academiasancarlos.unam.mx/",
@@ -342459,10 +342483,17 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q337267"
+          "https://www.openstreetmap.org/#map=19/19.43289/-99.12849"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://academiasancarlos.unam.mx/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": [
@@ -342471,7 +342502,8 @@
     "research_retrieved": "2026-12-25i",
     "why_flagged": "In February 2025 religious groups protested outside against a Fabi\u00e1n Ch\u00e1irez exhibition. A federal court suspended the show on 28 February.",
     "grade": 3,
-    "grade_basis": "The record holds a public protest."
+    "grade_basis": "The record holds a public protest.",
+    "address": "Academia 22, Cuauht\u00e9moc, 06060, Ciudad de M\u00e9xico"
   },
   {
     "name": "Norman Rockwell Museum",
@@ -343538,8 +343570,8 @@
     "sources": [
       "https://www.cronista.com/informacion-gral/tras-una-restauracion-de-14-millones-reabrio-el-museo-de-arte-espanol-enrique-larreta/"
     ],
-    "lat": -34.5614,
-    "lon": -58.4556,
+    "lat": -34.56105,
+    "lon": -58.45576,
     "country": "Argentina",
     "city": "Buenos Aires",
     "website": "https://buenosaires.gob.ar/cultura/museos/museolarreta",
@@ -343552,10 +343584,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6940536"
+          "https://www.openstreetmap.org/#map=19/-34.56105/-58.45576"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
