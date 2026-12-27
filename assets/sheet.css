@@ -1084,8 +1084,12 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 .gm-alert-mark .gm-alert-px{display:block;width:28px;height:28px}
 .gm-alert-mark .gm-alert-rim{fill:var(--sh-mark)}
 .gm-alert-mark .gm-alert-ink{fill:#000}
+.gm-alert-mark .gm-alert-sheet{fill:#fff;stroke:#000;stroke-width:1.5;stroke-linejoin:round}
+.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-sheet{fill:var(--sh-mark)}
 .gm-alert-mark:is(:hover,:focus-visible) .gm-alert-rim{fill:#000}
-.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-ink{fill:var(--sh-mark)}
+
+/* What lies on the map has the map's ivory behind it, not the page's white (MAP_COLOURS in index.html, 27 Dec 2026). */
+:root:not([data-theme="dark"]) body:not(.gossip-mode-active) :is(#gmdMapCtl,#cityViewControlBanner,.maplibregl-ctrl-group){--sh-paper:#fffff3;--paper:#fffff3}
 
 @media (max-width:767px){
   #gmChips:not(#sh-x){top:0!important;left:0!important;right:0!important;height:auto!important;min-height:0!important;margin:0!important;
