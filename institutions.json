@@ -329123,8 +329123,8 @@
       "https://www.fondation-clement.org/en/know-us-better",
       "https://www.revueconflits.com/pourquoi-le-rpprac-bloque-t-il-les-centres-commerciaux-de-martinique/"
     ],
-    "lat": 14.6020262,
-    "lon": -60.9076566,
+    "lat": 14.6022,
+    "lon": -60.9069,
     "country": "Martinique",
     "city": "Le Fran\u00e7ois",
     "website": "https://www.fondation-clement.org/",
@@ -329137,10 +329137,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Habitation%20Cl%C3%A9ment%20Martinique"
+          "https://www.openstreetmap.org/#map=19/14.6022/-60.9069"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -329619,8 +329619,8 @@
       "https://elnuevodiario.com.do/museo-memorial-conmemora-15-anos-educando-en-valores-y-memoria/",
       "https://museodelaresistencia.com/en/el-museo"
     ],
-    "lat": 18.4716828,
-    "lon": -69.8879802,
+    "lat": 18.47167,
+    "lon": -69.88812,
     "country": "Dominican Republic",
     "city": "Santo Domingo",
     "website": "https://museodelaresistencia.com/",
@@ -329631,10 +329631,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Museo%20Memorial%20de%20la%20Resistencia%20Dominicana"
+          "https://www.openstreetmap.org/#map=19/18.47167/-69.88812"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -329711,8 +329711,8 @@
     "sources": [
       "https://www.mellon.org/grant-details/university-of-puerto-rico-at-rio-piedras-20451129"
     ],
-    "lat": 18.4043507,
-    "lon": -66.050963,
+    "lat": 18.40416,
+    "lon": -66.05119,
     "country": "Puerto Rico",
     "city": "San Juan",
     "id": "museo-de-historia-antropologia-y-arte-upr-san-juan",
@@ -329723,10 +329723,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&countrycodes=pr,us&q=Museo%20Universidad%20de%20Puerto%20Rico%20R%C3%ADo%20Piedras"
+          "https://www.openstreetmap.org/#map=19/18.40416/-66.05119"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself; OpenStreetMap does not map it",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -329963,8 +329963,8 @@
       "https://catalogus.boekman.nl/pub/P11-0737.pdf",
       "https://visithaiti.com/things-to-do/museum-haitian-national-pantheon/"
     ],
-    "lat": 18.54327,
-    "lon": -72.33722,
+    "lat": 18.542908,
+    "lon": -72.337123,
     "country": "Haiti",
     "city": "Port-au-Prince",
     "id": "mupanah-musee-du-pantheon-national-haitien",
@@ -329986,6 +329986,13 @@
         ],
         "basis": "Inaugurated 14 April 1983 (Museum International)",
         "retrieved": "2026-12-25"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/18.542908/-72.337123"
+        ],
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -339952,8 +339959,8 @@
       "https://www.guardian.co.tt/news/carnival-museum-opens-at-old-penny-bank-in-pos-6.2.1525032.bf28fe6ac9",
       "https://www.ttcarnivalmuseum.com/who-we-are"
     ],
-    "lat": 10.655045,
-    "lon": -61.5081209,
+    "lat": 10.6552,
+    "lon": -61.50797,
     "country": "Trinidad and Tobago",
     "city": "Port of Spain",
     "website": "https://www.ttcarnivalmuseum.com/",
@@ -339971,11 +339978,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=10&polygon_geojson=1&q=Duke%20Street%2C%20Port%20of%20Spain",
-          "https://nominatim.openstreetmap.org/search?format=json&limit=10&polygon_geojson=1&q=Charlotte%20Street%2C%20Port%20of%20Spain"
+          "https://www.openstreetmap.org/#map=19/10.6552/-61.50797"
         ],
-        "basis": "OpenStreetMap, the point where Duke Street and Charlotte Street cross; OpenStreetMap has no entry for the Penny Bank, so the pin marks the corner and not the building",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself; OpenStreetMap does not map it",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -341480,8 +341486,8 @@
       "https://viconsortium.com/news/download-as-pdf/11859",
       "https://www.guidestar.org/profile/66-0529152"
     ],
-    "lat": 17.7125306,
-    "lon": -64.883402,
+    "lat": 17.71272,
+    "lon": -64.88326,
     "country": "US Virgin Islands",
     "city": "Frederiksted, St. Croix",
     "website": "https://www.cmcarts.org/",
@@ -341500,10 +341506,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.cmcarts.org/"
+          "https://www.openstreetmap.org/#map=19/17.71272/-64.88326"
         ],
-        "basis": "Coordinates in the museum's own page data",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -343879,8 +343885,8 @@
       "https://moramuseum.org/about-us",
       "https://www.visithudson.org/things-to-do/artsandculture/museum-of-russian-art/"
     ],
-    "lat": 40.715266,
-    "lon": -74.037002,
+    "lat": 40.71541,
+    "lon": -74.03709,
     "country": "USA",
     "city": "Jersey City",
     "website": "https://www.moramuseum.org/",
@@ -343896,10 +343902,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=80+Grand+Street+Jersey+City+NJ+07302&benchmark=Public_AR_Current&format=json"
+          "https://www.openstreetmap.org/#map=19/40.71541/-74.03709"
         ],
-        "basis": "US Census geocoder, street address",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
