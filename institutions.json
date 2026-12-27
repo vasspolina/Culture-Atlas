@@ -317195,8 +317195,8 @@
       "https://en.wikipedia.org/wiki/South_Orkney_Islands",
       "https://www.gov.uk/world/organisations/british-antarctic-territory"
     ],
-    "lat": -60.7403,
-    "lon": -44.7425,
+    "lat": -60.737732,
+    "lon": -44.737523,
     "country": "Antarctica",
     "city": "Base Orcadas, Laurie Island",
     "website": "https://www.argentina.gob.ar/armada/museo-casa-moneta",
@@ -317209,10 +317209,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Special:EntityData/Q1440159.json"
+          "https://www.openstreetmap.org/#map=19/-60.737732/-44.737523"
         ],
-        "basis": "Wikidata P625 for Orcadas Station (Q1440159), the base the house stands on; Nominatim returned an unrelated hit in Scotland for https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Base+Orcadas",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the house matched to the Argentine Navy's photograph of the museum",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -358573,8 +358573,8 @@
       "https://www.primerahora.com/brandstudio/todos-por-puerto-rico/notas/instituto-de-cultura-restaura-edificaciones-historicas/",
       "https://www.metro.pr/noticias/2025/02/12/grupos-en-defensa-del-patrimonio-cultural-se-oponen-al-proyecto-que-eliminaria-el-icp/"
     ],
-    "lat": 18.084444,
-    "lon": -67.044444,
+    "lat": 18.082,
+    "lon": -67.0409,
     "country": "Puerto Rico",
     "city": "San Germ\u00e1n",
     "id": "museo-porta-coeli-san-german",
@@ -358585,10 +358585,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7231319"
+          "https://www.openstreetmap.org/#map=19/18.082/-67.0409"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -359085,12 +359085,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.m100.cl/contacto/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Avenida Matucana 100, Estaci\u00f3n Central, Santiago"
   },
   {
     "name": "Smart Museum of Art",
@@ -359208,8 +359216,8 @@
     "sources": [
       "https://ground.news/article/they-began-with-the-renovation-and-expansion-of-the-museum-dr-julio-marc-real-economy"
     ],
-    "lat": -32.955888,
-    "lon": -60.659524,
+    "lat": -32.95664,
+    "lon": -60.65991,
     "country": "Argentina",
     "city": "Rosario",
     "website": "https://www.museomarc.gob.ar/",
@@ -359221,16 +359229,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6033415"
+          "https://www.openstreetmap.org/#map=19/-32.95664/-60.65991"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
+      },
+      "address": {
+        "urls": [
+          "https://www.museomarc.gob.ar/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Av. del Museo s/n, Rosario"
   },
   {
     "name": "Museo de Arte Colonial de San Francisco",
@@ -359260,12 +359276,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://museosanfrancisco.com/contacto/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Av. Libertador Bernardo O'Higgins 834, Santiago"
   },
   {
     "name": "Museo Nacional de Arqueolog\u00eda",
@@ -386195,8 +386219,8 @@
       "https://www.notife.com/restauran-el-museo-estevez-de-rosario",
       "https://www.lacapital.com.ar/la-ciudad/la-reapertura-del-museo-estevez-se-pasa-el-martes-30-n10066038.html"
     ],
-    "lat": -32.9467,
-    "lon": -60.6331,
+    "lat": -32.94649,
+    "lon": -60.63297,
     "country": "Argentina",
     "city": "Rosario",
     "website": "http://www.museoestevez.gob.ar/",
@@ -386210,10 +386234,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5452116"
+          "https://www.openstreetmap.org/#map=19/-32.94649/-60.63297"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -386795,8 +386819,8 @@
       "https://www.contextotucuman.com/nota/427725/el-museo-timoteo-navarro-invita-a-descubrir-el-arte-en-familia-.html",
       "https://www.lagaceta.com.ar/nota/1070145/cultura/cinco-anos-sin-publico-como-se-reimagina-futuro-timoteo-navarro.html"
     ],
-    "lat": -26.8315,
-    "lon": -65.2047,
+    "lat": -26.83166,
+    "lon": -65.20477,
     "country": "Argentina",
     "city": "San Miguel de Tucum\u00e1n",
     "id": "museo-timoteo-navarro-tucuman",
@@ -386807,10 +386831,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7807005"
+          "https://www.openstreetmap.org/#map=19/-26.83166/-65.20477"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself; OpenStreetMap does not map its outline",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -386829,8 +386853,8 @@
       "https://emaklabin.org.br/download/relatorio-de-atividades-2025/",
       "https://artsandculture.google.com/story/ema-and-fashion-in-the-20th-century-fundacao-ema-klabin/igVBDQlJ-dPlJg?hl=en"
     ],
-    "lat": -23.57361111,
-    "lon": -46.67555556,
+    "lat": -23.57358,
+    "lon": -46.67575,
     "country": "Brazil",
     "city": "S\u00e3o Paulo",
     "website": "https://www.emaklabin.org.br/",
@@ -386844,10 +386868,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5368756"
+          "https://www.openstreetmap.org/#map=19/-23.57358/-46.67575"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -386867,8 +386891,8 @@
       "https://www.abcdoabc.com.br/exposicao-eterno-egito-chega-a-casa-museu-eva-klabin-com-100-itens-milenares/",
       "https://www.evaklabin.org.br/en/about/who-we-are"
     ],
-    "lat": -22.975510442,
-    "lon": -43.198345977,
+    "lat": -22.97578,
+    "lon": -43.19817,
     "country": "Brazil",
     "city": "Rio de Janeiro",
     "website": "https://www.evaklabin.org.br/",
@@ -386882,10 +386906,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5415088"
+          "https://www.openstreetmap.org/#map=19/-22.97578/-43.19817"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -386956,12 +386980,21 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.ccmq.com.br/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Rua dos Andradas 736, Centro Hist\u00f3rico, Porto Alegre",
+    "website": "https://www.ccmq.com.br/"
   },
   {
     "name": "Parque de las Esculturas Cerro Nutibara",
@@ -387041,8 +387074,8 @@
     "sources": [
       "https://www.dipres.gob.cl/597/articles-430718_doc_pdf.pdf"
     ],
-    "lat": -33.442871111,
-    "lon": -70.611666111,
+    "lat": -33.44232,
+    "lon": -70.61214,
     "country": "Chile",
     "city": "Santiago",
     "website": "http://www.museocarabineros.cl",
@@ -387055,10 +387088,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16609767"
+          "https://www.openstreetmap.org/#map=19/-33.44232/-70.61214"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself, matched to photographs",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -387114,8 +387147,8 @@
       "https://www.concejomdp.gov.ar/sgl/expedientes/proyectos/2026/26E01016/electronico/26E01016_20260108113424.pdf",
       "https://www.lacapitalmdp.com/retrospectiva-del-plastico-eduardo-martin-en-la-reapertura-del-museo-castagnino/"
     ],
-    "lat": -38.010416666,
-    "lon": -57.535694444,
+    "lat": -38.01048,
+    "lon": -57.5356,
     "country": "Argentina",
     "city": "Mar del Plata",
     "id": "museo-castagnino-mar-del-plata",
@@ -387127,10 +387160,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q12060910"
+          "https://www.openstreetmap.org/#map=19/-38.01048/-57.5356"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -387153,13 +387186,13 @@
     "lon": -48.52611111,
     "country": "Brazil",
     "city": "Florian\u00f3polis",
-    "website": "http://www.masc.sc.gov.br",
+    "website": "https://www.cultura.sc.gov.br/espacos/masc",
     "id": "museu-de-arte-de-santa-catarina-florianopolis",
     "aliases": [
       "MASC",
       "Santa Catarina Art Museum"
     ],
-    "visit_url": "http://www.masc.sc.gov.br",
+    "visit_url": "https://www.cultura.sc.gov.br/espacos/masc",
     "address": "Avenida Governador Irineu Bornhausen 5600, Agron\u00f4mica, Florian\u00f3polis",
     "field_sources": {
       "coordinates": {
@@ -387262,8 +387295,8 @@
       "https://www.forbes.com/profile/len-blavatnik/",
       "https://www.archdaily.com/1078836/the-19th-edition-of-the-buenos-aires-international-biennial-of-architecture-opens-at-the-faena-art-center"
     ],
-    "lat": -34.6137,
-    "lon": -58.3616,
+    "lat": -34.61125,
+    "lon": -58.3622,
     "country": "Argentina",
     "city": "Buenos Aires",
     "website": "https://www.faena.com/buenos-aires/things-to-do/faena-art-center",
@@ -387276,10 +387309,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5429316"
+          "https://www.openstreetmap.org/#map=19/-34.61125/-58.3622"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "research_retrieved": "2026-12-25k",
@@ -398015,8 +398048,8 @@
       "https://campinas.com.br/agenda/macunaima-inspira-exposicao-que-marca-a-reabertura-do-museu-de-arte-contemporanea-de-campinas/",
       "https://campinas.com.br/agenda/inscricoes-abertas-para-exposicoes-temporarias-no-macc-temporada-2026-27/"
     ],
-    "lat": -22.901611,
-    "lon": -47.057267,
+    "lat": -22.90097,
+    "lon": -47.05692,
     "country": "Brazil",
     "city": "Campinas",
     "website": "http://www.campinas.sp.gov.br/cultura/museus/macc/",
@@ -398029,10 +398062,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3329579"
+          "https://www.openstreetmap.org/#map=19/-22.90097/-47.05692"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the museum itself, in the municipal library building",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398136,7 +398169,7 @@
     "aliases": [
       "MNBA Neuqu\u00e9n"
     ],
-    "visit_url": "https://www.mnbaneuquen.gov.ar/",
+    "visit_url": "https://www.mnbaneuquen.gob.ar/",
     "year_founded": 2004,
     "field_sources": {
       "coordinates": {
@@ -398495,8 +398528,8 @@
       "https://cordoba.gob.ar/museo-juan-de-tejeda-una-de-las-colecciones-de-arte-religioso-mas-importantes-de-america-del-sur/",
       "https://hoydia.com.ar/cultura/museo-juan-de-tejeda-un-viaje-en-el-tiempo-a-traves-del-arte-religioso/"
     ],
-    "lat": -31.4173,
-    "lon": -64.1849,
+    "lat": -31.41736,
+    "lon": -64.18471,
     "country": "Argentina",
     "city": "C\u00f3rdoba",
     "id": "museo-juan-de-tejeda-cordoba",
@@ -398508,10 +398541,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6033895"
+          "https://www.openstreetmap.org/#map=19/-31.41736/-64.18471"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398773,8 +398806,8 @@
       "https://radio.uchile.cl/2023/01/29/un-atentado-a-la-cultura-nacional-poeta-jaime-quezada-critica-cierre-del-museo-vicente-huidobro/",
       "https://www.cultura.gob.cl/actualidad/subsecretarias-de-las-culturas-y-las-artes-y-del-patrimonio-realizan-visita-tecnica-a-museo-vicente-huidobro-en-cartagena/"
     ],
-    "lat": -33.554083333,
-    "lon": -71.599888888,
+    "lat": -33.554538,
+    "lon": -71.599532,
     "country": "Chile",
     "city": "Cartagena",
     "website": "https://museovicentehuidobro.cl/",
@@ -398788,10 +398821,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q17364230"
+          "https://www.openstreetmap.org/#map=19/-33.554538/-71.599532"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398867,12 +398900,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://centronacionaldearte.cultura.gob.cl/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-26b",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Pedro Aguirre Cerda 6100, Cerrillos, Santiago"
   },
   {
     "name": "Museo Nacional de la Muerte",
@@ -398990,8 +399031,8 @@
       "https://www.registromuseoschile.cl/663/w3-article-62260.html",
       "https://www.museoschile.gob.cl/sites/www.museoschile.gob.cl/files/2026-08/Acta%20Comisio%CC%81n%20Evaluacio%CC%81n%20FMIM%202026%20_0.pdf"
     ],
-    "lat": -33.040293,
-    "lon": -71.628733,
+    "lat": -33.040341,
+    "lon": -71.628881,
     "country": "Chile",
     "city": "Valpara\u00edso",
     "website": "https://www.museobaburizza.cl/",
@@ -399005,10 +399046,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q18416985"
+          "https://www.openstreetmap.org/#map=19/-33.040341/-71.628881"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "The restoration architects' plan, placed between OpenStreetMap and Esri World Imagery",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -415560,8 +415601,8 @@
       "https://www.dipres.gob.cl/597/articles-432783_doc_pdf.pdf",
       "https://www.registromuseoschile.cl/663/w3-article-50623.html"
     ],
-    "lat": -33.510714,
-    "lon": -70.765055,
+    "lat": -33.51057,
+    "lon": -70.76622,
     "country": "Chile",
     "city": "Santiago",
     "website": "http://www.museodelcarmen.cl",
@@ -415572,10 +415613,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.registromuseoschile.cl/663/w3-article-50623.html"
+          "https://www.openstreetmap.org/#map=19/-33.51057/-70.76622"
         ],
-        "basis": "National museum register",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the museum itself, in the Templo Votivo",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416076,8 +416117,8 @@
       "https://www.registromuseoschile.cl/663/w3-article-116302.html",
       "https://www.cultura.gob.cl/actualidad/seremi-de-las-culturas-acerca-nueva-ley-de-artesania-a-cultores-de-ninhue-mediante-charla-informativa/"
     ],
-    "lat": -36.409689,
-    "lon": -72.401444,
+    "lat": -36.40983,
+    "lon": -72.401274,
     "country": "Chile",
     "city": "Ninhue",
     "id": "museo-vivo-artenin-ninhue",
@@ -416087,10 +416128,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.registromuseoschile.cl/663/w3-article-116302.html"
+          "https://www.openstreetmap.org/#map=19/-36.40983/-72.401274"
         ],
-        "basis": "National museum register",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416413,8 +416454,8 @@
     "sources": [
       "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-multiescena-cpm"
     ],
-    "lat": -34.604504,
-    "lon": -58.391683,
+    "lat": -34.604778,
+    "lon": -58.391713,
     "country": "Argentina",
     "city": "Buenos Aires",
     "id": "multiescena-cpm-buenos-aires",
@@ -416427,10 +416468,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/265423315"
+          "https://www.openstreetmap.org/#map=19/-34.604778/-58.391713"
         ],
-        "basis": "OpenStreetMap, checked against the address",
-        "retrieved": "2026-12-25"
+        "basis": "The City of Buenos Aires land register, the theatre's own plot",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416707,8 +416748,8 @@
       "https://hoydia.com.ar/sociedad/por-el-recorte-de-horas-extras-los-museos-nacionales-no-abriran-este-fin-de-semana/",
       "https://www.argentina.gob.ar/node/506802"
     ],
-    "lat": -34.59395,
-    "lon": -58.406263,
+    "lat": -34.593831,
+    "lon": -58.40633,
     "country": "Argentina",
     "city": "Buenos Aires",
     "website": "https://museorojas.cultura.gob.ar/",
@@ -416721,10 +416762,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/1856412658"
+          "https://www.openstreetmap.org/#map=19/-34.593831/-58.40633"
         ],
-        "basis": "OpenStreetMap, checked against the address",
-        "retrieved": "2026-12-25"
+        "basis": "The City of Buenos Aires land register, the museum's own plot",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416894,8 +416935,8 @@
       "https://www.lanacion.com.py/espectaculo/2025/04/06/el-museo-de-arte-sacro-celebra-15-anos-de-historia/",
       "https://www.abc.com.py/edicion-impresa/artes-espectaculos/el-museo-de-arte-sacro-importante-aporte-cultural-203338.html"
     ],
-    "lat": -25.28943,
-    "lon": -57.632956,
+    "lat": -25.28973,
+    "lon": -57.63272,
     "country": "Paraguay",
     "city": "Asunci\u00f3n",
     "id": "museo-de-arte-sacro-asuncion",
@@ -416908,10 +416949,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/622594046"
+          "https://www.openstreetmap.org/#map=19/-25.28973/-57.63272"
         ],
-        "basis": "OpenStreetMap, checked against the address",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
