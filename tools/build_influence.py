@@ -17,6 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # name. Public arts councils are left out on purpose: the question is what private money buys, and a public grant is
 # accountable by other means. key = the funder key of assets/money-maps.json, so the layer can find the funder's record.
 FUNDERS = [
+    ('herzfeldfoundation', 'Herzfeld Foundation', 'family', r'Herzfeld Foundation'),
+    ('redstonefederalcreditunion', 'Redstone Federal Credit Union', 'corp', r'Redstone Federal Credit Union'),
+    ('johnsonjohnson', 'Johnson & Johnson', 'corp', r'Johnson & Johnson'),
     ('bp', 'BP', 'corp', r'\bBP\b|British Petroleum'),
     ('shell', 'Shell', 'corp', r'\bShell\b(?! ?fish)'),
     ('totalenergies', 'TotalEnergies', 'corp', r'TotalEnergies|\bTotal\b(?= (?:SA|S\.A\.|Foundation|Fondation|sponsor|oil|gas))|Fondation Total'),
