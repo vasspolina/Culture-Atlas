@@ -332151,12 +332151,20 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.jerseyheritage.org/visit/places-to-visit/jersey-museum/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "The Weighbridge, St Helier, JE2 3NG"
   },
   {
     "name": "Guernsey Museum & Art Gallery",
@@ -347705,8 +347713,8 @@
       "https://www.maine-et-loire.fr/fileadmin/Departement/Conseil-departemental/grands-projets/Plaquette-montsoreau.pdf",
       "https://www.chateau-montsoreau.com/wordpress/fr/informations-pratiques/"
     ],
-    "lat": 47.215555555,
-    "lon": 0.062222222,
+    "lat": 47.21573,
+    "lon": 0.06238,
     "country": "France",
     "city": "Montsoreau",
     "website": "https://www.chateau-montsoreau.com/wordpress/fr/informations-pratiques/",
@@ -347719,10 +347727,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q36698440"
+          "https://www.openstreetmap.org/#map=19/47.21573/0.06238"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -348022,12 +348030,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://museeduluxembourg.fr/en/museum"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "19 rue de Vaugirard, 75006 Paris"
   },
   {
     "name": "Mus\u00e9e Maillol",
@@ -348303,8 +348319,8 @@
       "https://www.musee-delacroix.fr/en/museum-studio/from-studio-to-museum",
       "https://www.louvre.fr/recherche-et-conservation/musee-national-eugene-delacroix/l-histoire-du-musee-et-de-la-collection"
     ],
-    "lat": 48.8546,
-    "lon": 2.3354,
+    "lat": 48.854767,
+    "lon": 2.335315,
     "country": "France",
     "city": "Paris",
     "website": "https://www.musee-delacroix.fr",
@@ -348317,10 +348333,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1782606"
+          "https://www.openstreetmap.org/#map=19/48.854767/2.335315"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -348328,12 +348344,20 @@
         ],
         "basis": "first opened to the public in 1932",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.musee-delacroix.fr/fr"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "6 rue de Furstemberg, 75006 Paris"
   },
   {
     "name": "Museo de Bellas Artes de Sevilla",
@@ -348382,8 +348406,8 @@
       "https://www.parismusees.paris.fr/sites/default/files/medias/fichiers/2026-10/Rapport%20d%27activit%C3%A9%202025%20-%20Paris%20Mus%C3%A9es%20-%2019102026.pdf",
       "https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/cion-cedu/l17cion-cedu2526041_compte-rendu.pdf"
     ],
-    "lat": 48.858194,
-    "lon": 2.361389,
+    "lat": 48.858085,
+    "lon": 2.361767,
     "country": "France",
     "city": "Paris",
     "website": "http://www.museecognacqjay.paris.fr",
@@ -348394,10 +348418,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1572452"
+          "https://www.openstreetmap.org/#map=19/48.858085/2.361767"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -348474,8 +348498,8 @@
       "https://www.politis.fr/articles/2025/05/carte-blanche-musee-gustave-moreau-ce-que-nous-demandons-nest-pas-une-faveur-cest-une-necessite/",
       "https://cgt-culture.fr/wp-content/uploads/2025/09/Musee-Moreau-ligne-rouge-franchie.pdf"
     ],
-    "lat": 48.878,
-    "lon": 2.33436,
+    "lat": 48.877895,
+    "lon": 2.334527,
     "country": "France",
     "city": "Paris",
     "website": "http://www.musee-moreau.fr",
@@ -348484,10 +348508,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2296362"
+          "https://www.openstreetmap.org/#map=19/48.877895/2.334527"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
@@ -348902,11 +348926,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.musees.strasbourg.eu/musee-des-beaux-arts"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 3,
-    "grade_basis": "The record holds a public protest."
+    "grade_basis": "The record holds a public protest.",
+    "address": "2 place du Ch\u00e2teau, 67000 Strasbourg"
   },
   {
     "name": "Mus\u00e9e de la Vie romantique",
@@ -348919,8 +348951,8 @@
       "https://www.parismusees.paris.fr/sites/default/files/medias/fichiers/2026-10/Rapport%20d%27activit%C3%A9%202025%20-%20Paris%20Mus%C3%A9es%20-%2019102026.pdf",
       "https://www.theartnewspaper.com/2026/02/13/museum-romantic-movement-reopens-paris-valentines-day"
     ],
-    "lat": 48.881119,
-    "lon": 2.33352,
+    "lat": 48.881438,
+    "lon": 2.33357,
     "country": "France",
     "city": "Paris",
     "website": "https://museevieromantique.paris.fr/",
@@ -348934,10 +348966,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2714932"
+          "https://www.openstreetmap.org/#map=19/48.881438/2.33357"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -349078,12 +349110,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mbh.bayonne.fr/visiter/acces-horaires/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "5 rue Jacques-Laffitte, 64100 Bayonne"
   },
   {
     "name": "Mus\u00e9e Ingres Bourdelle",
@@ -349342,8 +349382,8 @@
       "https://www.culture.gouv.fr/fr/nous-connaitre/organisation-du-ministere/etablissements-et-services-deconcentres/services-a-competence-nationale",
       "https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087963/file/PAP2026_BG_Culture_CB.pdf"
     ],
-    "lat": 44.935833333,
-    "lon": 1.013333333,
+    "lat": 44.93627,
+    "lon": 1.0139,
     "country": "France",
     "city": "Les Eyzies",
     "website": "https://musee-prehistoire-eyzies.fr/",
@@ -349356,10 +349396,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2036663"
+          "https://www.openstreetmap.org/#map=19/44.93627/1.0139"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -351546,8 +351586,8 @@
       "https://mkdw.de/en/node/230",
       "https://www.swissinfo.ch/fre/frederik-paulsen-regrette-et-d%c3%a9nonce-le-harc%c3%a8lement-m%c3%a9diatique/44525832"
     ],
-    "lat": 54.7082,
-    "lon": 8.51,
+    "lat": 54.70824,
+    "lon": 8.51027,
     "country": "Germany",
     "city": "Alkersum",
     "website": "https://www.mkdw.de/",
@@ -351558,10 +351598,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q830164"
+          "https://www.openstreetmap.org/#map=19/54.70824/8.51027"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -353895,8 +353935,8 @@
       "https://www.codart.nl/?p=138064",
       "https://www.vrt.be/vrtnws/nl/2026/10/02/erfgoed-cultuur-besparing-subsidies-kritiek/"
     ],
-    "lat": 51.215517,
-    "lon": 4.405316,
+    "lat": 51.215423,
+    "lon": 4.40534,
     "country": "Belgium",
     "city": "Antwerp",
     "website": "https://www.museummayervandenbergh.be",
@@ -353906,10 +353946,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1699233"
+          "https://www.openstreetmap.org/#map=19/51.215423/4.40534"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -354742,12 +354782,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://villavauban.lu/le-musee/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "18 avenue \u00c9mile Reuter, L-2420 Luxembourg"
   },
   {
     "name": "Hill of Witches",
@@ -355258,8 +355306,8 @@
     "sources": [
       "https://download.data.public.lu/resources/association-du-musee-national-dhistoire-militaire-mnhm-convention/20260123-120353/19-mnhm-9-avenant-21012026.pdf"
     ],
-    "lat": 49.871208333,
-    "lon": 6.158905555,
+    "lat": 49.870931,
+    "lon": 6.159658,
     "country": "Luxembourg",
     "city": "Diekirch",
     "website": "http://www.mnhm.lu",
@@ -355271,16 +355319,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q478061"
+          "https://www.openstreetmap.org/#map=19/49.870931/6.159658"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://www.mnhm.net/mnhm/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "10 Bamertal, L-9209 Diekirch"
   },
   {
     "name": "Naval Museum (Marinmuseum)",
