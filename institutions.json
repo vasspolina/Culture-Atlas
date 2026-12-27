@@ -359443,8 +359443,8 @@
       "https://www.elheraldo.hn/honduras/cierra-sus-puertas-la-galeria-nacional-de-arte-GAEH581263",
       "https://www.laprensa.hn/honduras/reabre-la-galeria-de-arte-ODLP332729"
     ],
-    "lat": 14.104138888,
-    "lon": -87.204541666,
+    "lat": 14.10636,
+    "lon": -87.20789,
     "country": "Honduras",
     "city": "Tegucigalpa",
     "id": "galeria-nacional-de-arte-tegucigalpa",
@@ -359454,14 +359454,23 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q17043107"
+          "https://www.openstreetmap.org/#map=19/14.10636/-87.20789"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the post office building, which the gallery's own site gives as its address",
+        "retrieved": "2026-12-27"
+      },
+      "address": {
+        "urls": [
+          "https://galerianacionaldeartehonduras.wordpress.com/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
-    "research_retrieved": "2026-12-25j"
+    "research_retrieved": "2026-12-25j",
+    "address": "Edificio Correo Nacional, Barrio Abajo, Tegucigalpa",
+    "website": "https://galerianacionaldeartehonduras.wordpress.com/"
   },
   {
     "name": "Museo Catedral Vieja",
@@ -386242,12 +386251,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.casdicultura.aw/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Vondellaan 2, Oranjestad"
   },
   {
     "name": "Museo Casa de Yrurtia",
@@ -387170,8 +387187,8 @@
       "https://www.elfinanciero.com.mx/after-office/francisco-toledo-entrega-a-bellas-artes-el-trabajo-de-toda-una-vida/",
       "https://vanguardia.com.mx/show/artes/el-iago-primer-espacio-creado-por-toledo-en-oaxaca-cumple-32-anos-NTVG3561084"
     ],
-    "lat": 17.066563386,
-    "lon": -96.723774592,
+    "lat": 17.066401,
+    "lon": -96.723813,
     "country": "Mexico",
     "city": "Oaxaca",
     "website": "http://institutodeartesgraficasdeoaxaca.blogspot.com",
@@ -387185,10 +387202,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5597133"
+          "https://www.openstreetmap.org/#map=19/17.066401/-96.723813"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -387525,8 +387542,8 @@
       "https://www.cultura.gob.cl/actualidad/pinacoteca-udec-inicia-proyecto-de-restauracion-de-obras-coloniales-financiado-por-el-fondo-mejoramiento-integral-de-museos/",
       "https://www.df.cl/regiones/biobio/agencia-eleva-calificacion-de-credito-de-la-universidad-de-concepcion-y"
     ],
-    "lat": -36.8275,
-    "lon": -73.03888889,
+    "lat": -36.82735,
+    "lon": -73.03933,
     "country": "Chile",
     "city": "Concepci\u00f3n",
     "website": "https://pinacoteca.udec.cl/",
@@ -387540,10 +387557,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5390424"
+          "https://www.openstreetmap.org/#map=19/-36.82735/-73.03933"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -387670,8 +387687,8 @@
       "https://www.elfinanciero.com.mx/bajio/crearan-en-slp-el-museo-leonora-carrington/",
       "https://forbes.com.mx/forbes-life/visita-el-primer-museo-de-leonora-carrington-en-el-mundo/"
     ],
-    "lat": 22.138496,
-    "lon": -100.972866,
+    "lat": 22.13834,
+    "lon": -100.9706,
     "country": "Mexico",
     "city": "San Luis Potos\u00ed",
     "id": "museo-leonora-carrington-san-luis-potosi",
@@ -387683,10 +387700,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q66257728"
+          "https://www.openstreetmap.org/#map=19/22.13834/-100.9706"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -392253,8 +392270,8 @@
       "https://artincontext.org/mcmichael-rebuild-100-million-public-funding-2026/",
       "https://www.nbcnews.com/business/business-news/td-bank-pleads-guilty-money-laundering-case-will-pay-3-billion-penalti-rcna174912"
     ],
-    "lat": 43.8408,
-    "lon": -79.6252,
+    "lat": 43.84303,
+    "lon": -79.61673,
     "country": "Canada",
     "city": "Vaughan",
     "website": "https://mcmichael.com/",
@@ -392268,10 +392285,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3700321"
+          "https://www.openstreetmap.org/#map=19/43.84303/-79.61673"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -393763,8 +393780,8 @@
       "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7812",
       "https://rossmemorialmuseum.ca/"
     ],
-    "lat": 45.076066,
-    "lon": -67.05136,
+    "lat": 45.075923,
+    "lon": -67.051562,
     "country": "Canada",
     "city": "Saint Andrews",
     "website": "https://rossmemorialmuseum.ca/",
@@ -393777,10 +393794,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7344278"
+          "https://www.openstreetmap.org/#map=19/45.075923/-67.051562"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398114,7 +398131,7 @@
     "lon": -68.05373333,
     "country": "Argentina",
     "city": "Neuqu\u00e9n",
-    "website": "https://www.mnbaneuquen.gov.ar/",
+    "website": "https://www.mnbaneuquen.gob.ar/",
     "id": "mnba-neuquen",
     "aliases": [
       "MNBA Neuqu\u00e9n"
@@ -398128,12 +398145,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.mnbaneuquen.gob.ar/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-26b",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Mitre y Santa Cruz, Neuqu\u00e9n"
   },
   {
     "name": "Museo O'Higginiano y de Bellas Artes de Talca",
@@ -398184,8 +398209,8 @@
       "https://www.temuco.cl/museo-nacional-ferroviario-pablo-neruda-inauguro-nueva-exposicion-permanente/",
       "https://www.cultura.gob.cl/actualidad/seremi-de-las-culturas-anuncia-financiamiento-para-5-museos-de-la-araucania-por-116-millones-de-pesos/"
     ],
-    "lat": -38.725714,
-    "lon": -72.570266,
+    "lat": -38.7259,
+    "lon": -72.57097,
     "country": "Chile",
     "city": "Temuco",
     "website": "https://museoferroviariopabloneruda.cl/",
@@ -398197,10 +398222,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6033577"
+          "https://www.openstreetmap.org/#map=19/-38.7259/-72.57097"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398255,8 +398280,8 @@
       "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=1034",
       "https://www.quadratin.com.mx/cultura/rehabilita-secum-recintos-culturales-tras-decadas-sin-mantenimiento/"
     ],
-    "lat": 19.700188708,
-    "lon": -101.179710446,
+    "lat": 19.699916,
+    "lon": -101.179618,
     "country": "Mexico",
     "city": "Morelia",
     "id": "museo-alfredo-zalce-morelia",
@@ -398268,10 +398293,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6033845"
+          "https://www.openstreetmap.org/#map=19/19.699916/-101.179618"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398365,8 +398390,8 @@
       "https://www.0221.com.ar/universidad/la-unlp-restaura-un-museo-la-rioja-y-recupera-patrimonio-clave-del-norte-argentino-n121865",
       "https://unlp.edu.ar/institucional/la-unlp-avanza-en-la-recuperacion-integral-del-museo-samay-huasi-118805/"
     ],
-    "lat": -29.17444444,
-    "lon": -67.47944444,
+    "lat": -29.174217,
+    "lon": -67.479953,
     "country": "Argentina",
     "city": "Chilecito",
     "id": "samay-huasi-chilecito",
@@ -398376,10 +398401,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7408923"
+          "https://www.openstreetmap.org/#map=19/-29.174217/-67.479953"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the house itself, matched to photographs; OpenStreetMap does not map it",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398433,8 +398458,8 @@
       "https://www.patrimoniocultural.gob.cl/noticias/museo-regional-de-la-araucania-cerrara-temporalmente-por-reparaciones-integrales-contar",
       "https://www.cultura.gob.cl/actualidad/la-noche-de-museos-congrego-a-mas-de-3-300-personas-en-el-museo-regional-de-la-araucania/"
     ],
-    "lat": -38.737115,
-    "lon": -72.602917,
+    "lat": -38.7373,
+    "lon": -72.60302,
     "country": "Chile",
     "city": "Temuco",
     "website": "https://www.museoregionalaraucania.gob.cl/",
@@ -398448,10 +398473,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6033723"
+          "https://www.openstreetmap.org/#map=19/-38.7373/-72.60302"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398512,13 +398537,11 @@
     "lon": -73.1686,
     "country": "Chile",
     "city": "Lota",
-    "website": "http://www.lotasorprendente.cl/",
     "id": "parque-isidora-cousino-lota",
     "aliases": [
       "Parque de Lota",
       "Lota Park"
     ],
-    "visit_url": "http://www.lotasorprendente.cl/",
     "field_sources": {
       "coordinates": {
         "urls": [
@@ -398643,24 +398666,22 @@
       "https://www.armada.cl/armada/noticias-navales/casa-cuna-de-prat-reabre-puertas-al-publico-tras-ejecucion-de-ambicioso-proyecto-museologico/2014-02-13/152601.html",
       "https://www.cultura.gob.cl/red-cultura/ministro-cruz-coke-participa-en-la-reapertura-de-la-casa-natal-de-arturo-prat/"
     ],
-    "lat": -36.396364,
-    "lon": -72.4291,
+    "lat": -36.39662,
+    "lon": -72.42918,
     "country": "Chile",
     "city": "Ninhue",
-    "website": "http://museonaval.cl/es/museo-de-ninhue.html",
     "id": "santuario-cuna-de-prat-ninhue",
     "aliases": [
       "Hacienda San Agust\u00edn de Pu\u00f1ual",
       "Casa natal de Arturo Prat"
     ],
-    "visit_url": "http://museonaval.cl/es/museo-de-ninhue.html",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q39081451"
+          "https://www.openstreetmap.org/#map=19/-36.39662/-72.42918"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -398862,8 +398883,8 @@
     "sources": [
       "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=1169"
     ],
-    "lat": 21.88397,
-    "lon": -102.29551,
+    "lat": 21.88383,
+    "lon": -102.29573,
     "country": "Mexico",
     "city": "Aguascalientes",
     "id": "museo-nacional-de-la-muerte-aguascalientes",
@@ -398876,10 +398897,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6033607"
+          "https://www.openstreetmap.org/#map=19/21.88383/-102.29573"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -415653,8 +415674,8 @@
       "https://sic.cultura.gob.mx/ficha.php?table=galeria&table_id=548",
       "https://www.excelsior.com.mx/cultura/exigen-frenar-desalojo-fundacion-cultural-arturo-herrera-cabanas"
     ],
-    "lat": 20.120942,
-    "lon": -98.73183,
+    "lat": 20.12101,
+    "lon": -98.73196,
     "country": "Mexico",
     "city": "Pachuca",
     "id": "cuartel-del-arte-pachuca",
@@ -415663,10 +415684,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=galeria&table_id=548"
+          "https://www.openstreetmap.org/#map=19/20.12101/-98.73196"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416017,8 +416038,8 @@
       "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=468",
       "https://www.tiempo.com.mx/local/cambia-museo-arte-horario-mantenimiento-cierre-tarde-ciudad-juarez-12-agosto-2026/"
     ],
-    "lat": 31.741551,
-    "lon": -106.454542,
+    "lat": 31.74121,
+    "lon": -106.45447,
     "country": "Mexico",
     "city": "Ciudad Ju\u00e1rez",
     "website": "https://museodeartejuarez.inba.gob.mx/",
@@ -416033,10 +416054,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=468"
+          "https://www.openstreetmap.org/#map=19/31.74121/-106.45447"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, its round hall",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416154,8 +416175,8 @@
       "https://sic.cultura.gob.mx/ficha.php?table=galeria&table_id=2124",
       "https://vlex.com.mx/vid/manual-organizacion-instituto-cultural-1098362052"
     ],
-    "lat": 21.881917,
-    "lon": -102.295523,
+    "lat": 21.88184,
+    "lon": -102.29539,
     "country": "Mexico",
     "city": "Aguascalientes",
     "id": "galeria-ex-escuela-de-cristo-aguascalientes",
@@ -416164,10 +416185,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=galeria&table_id=2124"
+          "https://www.openstreetmap.org/#map=19/21.88184/-102.29539"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416219,8 +416240,8 @@
     "sources": [
       "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=1808"
     ],
-    "lat": 21.884489,
-    "lon": -102.285888,
+    "lat": 21.88476,
+    "lon": -102.28574,
     "country": "Mexico",
     "city": "Aguascalientes",
     "website": "https://www.museoescarcega.com/",
@@ -416230,10 +416251,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=1808"
+          "https://www.openstreetmap.org/#map=19/21.88476/-102.28574"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, its rounded corner, matched to photographs; OpenStreetMap does not map it",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416286,8 +416307,8 @@
       "https://juarez.gob.mx/micrositios/cms/img/public/69bc662eeebb2__69bc662eeebb4.pdf",
       "https://sic.cultura.gob.mx/ficha.php?table=galeria&table_id=2119"
     ],
-    "lat": 31.743208,
-    "lon": -106.48617,
+    "lat": 31.74296,
+    "lon": -106.48597,
     "country": "Mexico",
     "city": "Ciudad Ju\u00e1rez",
     "website": "https://ipacult.org/sala-de-arte-german-valdes/",
@@ -416297,10 +416318,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=galeria&table_id=2119"
+          "https://www.openstreetmap.org/#map=19/31.74296/-106.48597"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416357,8 +416378,8 @@
       "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1647",
       "https://www.cronica.com.mx/cultura/2026/08/18/bajo-el-signo-de-saturno-en-el-mahg-fenomeno-cultural-que-cautivo-a-guanajuato/"
     ],
-    "lat": 21.115933,
-    "lon": -101.660606,
+    "lat": 21.116113,
+    "lon": -101.659884,
     "country": "Mexico",
     "city": "Le\u00f3n",
     "id": "forum-cultural-guanajuato-leon",
@@ -416371,10 +416392,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1647"
+          "https://www.openstreetmap.org/#map=19/21.116113/-101.659884"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -416836,8 +416857,8 @@
       "https://museomaritimo.com/en/maritime-museum-of-ushuaia",
       "https://www.meteored.com.ar/noticias/actualidad/museo-mas-austral-del-mundo-turismo.html"
     ],
-    "lat": -54.803367,
-    "lon": -68.296324,
+    "lat": -54.80323,
+    "lon": -68.29708,
     "country": "Argentina",
     "city": "Ushuaia",
     "website": "https://museomaritimo.com/",
@@ -416852,10 +416873,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/49550883"
+          "https://www.openstreetmap.org/#map=19/-54.80323/-68.29708"
         ],
-        "basis": "OpenStreetMap",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
