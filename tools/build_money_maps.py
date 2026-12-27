@@ -244,6 +244,7 @@ def as_finance(n):
     if k: n['cat']='priv'; n['key']=k; n['fin']=True
     return n
 def cat_of(tok):
+    if re.search(r'\bFederal Credit Union\b', tok, re.I): return 'corp'
     if FOUND.search(tok) and not re.search(r"\b(state|city|government|ministry)\b",tok,re.I): return 'found'
     if GOV.search(tok): return 'gov'
     if FOUND.search(tok): return 'found'
