@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1310"></script>
+  <script src="assets/load-image-data.js?v=1311"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1310">
-  <link rel="stylesheet" href="assets/sheet.css?v=1310">
-  <script src="assets/config.js?v=1310"></script>
-  <script src="assets/analytics.js?v=1310"></script>
-  <script src="assets/subtopic.js?v=1310"></script>
-  <script src="assets/record-questions.js?v=1310"></script>
-  <script src="assets/landing.js?v=1310"></script>
-  <script src="assets/names.js?v=1310"></script>
-  <script src="assets/grounding.js?v=1310"></script>
-  <script src="assets/repeats.js?v=1310"></script>
-  <script src="assets/plain-words.js?v=1310"></script>
-  <script src="assets/critic-answer.js?v=1310"></script>
-  <script src="assets/intro-narration.js?v=1310"></script>
-  <script src="assets/first-search.js?v=1310"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1311">
+  <link rel="stylesheet" href="assets/sheet.css?v=1311">
+  <script src="assets/config.js?v=1311"></script>
+  <script src="assets/analytics.js?v=1311"></script>
+  <script src="assets/subtopic.js?v=1311"></script>
+  <script src="assets/record-questions.js?v=1311"></script>
+  <script src="assets/landing.js?v=1311"></script>
+  <script src="assets/names.js?v=1311"></script>
+  <script src="assets/grounding.js?v=1311"></script>
+  <script src="assets/repeats.js?v=1311"></script>
+  <script src="assets/plain-words.js?v=1311"></script>
+  <script src="assets/critic-answer.js?v=1311"></script>
+  <script src="assets/intro-narration.js?v=1311"></script>
+  <script src="assets/first-search.js?v=1311"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1310"></script>
+  <script src="assets/load-image.js?v=1311"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1222,7 +1222,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=b5a580c7be192afb"></script>
-  <script src="assets/money-ids.js?v=1310"></script>
+  <script src="assets/money-ids.js?v=1311"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -6858,6 +6858,20 @@ return maplibregl$1;
       const name = ['downcase', ['coalesce', ['get', 'name_en'], ['get', 'name']]];
       return ['!', ['in', name, ['literal', [...names]]]];
     })();
+    // THE MAP'S COLOURS (user, 27 Dec 2026: "lets redraw map as well in this style and qwality, keep typography as it is now", with
+    // a flat-colour site plan and three ink drawings: ivory paper under a survey grid, parks a flat green, woods a dark one,
+    // fields and campuses yellow, sports grounds pink, water grey, and the museums standing in paper with
+    // ink edges, a little heavier than the town's (solid black for an hour; user, of Tate Modern: "why is it black");
+    // close in, dots on the grass, a weave on the water and trees drawn as crowns in plan). One table for both themes and
+    // gossip mode, read by the street map (applyCityMapGossip) and the globe (render). Type is not in it: the names keep
+    // their face, sizes and inks. Colour is never the only cue: a museum is known by its mark and name.
+    const MAP_COLOURS = {
+      light:       { ground: '#fffff3', kerb: '#9a9a94', grid: '#1f2023', green: '#56b447', wood: '#1d4f24', field: '#f7ec1b', sport: '#ee82b0', water: '#cdcdcd', dot: '#2f7f28', hatch: '#8c8c8c', tree: '#1f2023', treeWood: '#b7ad62', rail: '#1f2023', museum: '#fffff3', museumLine: '#1f2023', sea: '#d6d6d4' },
+      dark:        { ground: '#151412', kerb: '#5f5d57', grid: '#6b6963', green: '#2c6428', wood: '#143619', field: '#83791a', sport: '#83405f', water: '#3a3b3e', dot: '#5d9a52', hatch: '#66676b', tree: '#a9c79f', treeWood: '#7f7a4a', rail: '#b9b4a8', museum: '#151412', museumLine: '#efebdf', sea: '#262629' },
+      gossip:      { ground: '#ffeff1', kerb: '#7a5a60', grid: '#000000', green: '#ffb9c6', wood: '#c2476a', field: '#ffd9a8', sport: '#ff8fb8', water: '#dcccd0', dot: '#c2476a', hatch: '#9c868b', tree: '#000000', treeWood: '#ffd5dc', rail: '#000000', museum: '#ffeff1', museumLine: '#000000', sea: '#f3d9dd' },
+      gossipDark:  { ground: '#000050', kerb: '#8c8fd0', grid: '#8c8fd0', green: '#23238c', wood: '#0b0b2e', field: '#5a4a8c', sport: '#7a3a8c', water: '#3d3d78', dot: '#8c8fd0', hatch: '#7d7fb8', tree: '#cfcfba', treeWood: '#8c8fd0', rail: '#cfcfba', museum: '#000050', museumLine: '#cfcfba', sea: '#14146e' }
+    };
+    const mapColours = (dark, gossip) => MAP_COLOURS[gossip ? (dark ? 'gossipDark' : 'gossip') : dark ? 'dark' : 'light'];
     const CITY_MAP_LINE_STYLE = {
       version: 8,
       name: 'Culture Atlas line drawing',
@@ -6886,36 +6900,85 @@ return maplibregl$1;
         {
           id: 'background',
           type: 'background',
-          paint: { 'background-color': '#ffffff' }
+          paint: { 'background-color': MAP_COLOURS.light.ground }
         },
-        // ---- Close in, the street map is set like a printed gallery map (user, 4 and 18 Nov 2026, after Fraser Muggeridge
-        // studio's Bloomsbury Art Galleries map): the blocks a fine stipple of dots, the streets left as paper between two edges,
-        // the squares and water plain paper, street names in Atlas Serif capitals along the street, stations in a ruled box. Every
-        // poster_ layer fades in between zoom 12.5 and 13.5 (POSTER_ZOOM, 13), so the city view keeps its hairlines and only the
-        // zoomed-in map changes. applyCityMapGossip paints them in the map's ground and line colours (the 50% grey outside gossip
-        // mode, so only the cultural spaces stand in full strength) and posterImages redraws the dots to match.
+        // ---- The street map is a drawn sheet: the ground in flat colour, the streets left as paper between two edges, street
+        // names in Atlas Serif capitals along the street, stations in a ruled box (after Fraser Muggeridge studio's Bloomsbury
+        // map; user, 4 and 18 Nov 2026). The poster_ layers hold at every zoom. applyCityMapGossip paints them for the theme
+        // and gossip mode, and posterImages redraws the dots and the weave to match.
+        // The ground, in flat colour (MAP_COLOURS): each kind one ink, no outlines. The survey grid (xray-grid) is ruled
+        // over all of them, under the railways and the buildings. A protected area (the tiles' park layer) can hold whole towns, so it is dots and never a fill.
         {
-          id: 'poster_ground',
-          type: 'background',
-          minzoom: 0,
-          paint: { 'background-pattern': 'poster-dots', 'background-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1] }
-        },
-        {
-          id: 'poster_park_fill',
+          id: 'poster_field_fill',
           type: 'fill',
           source: 'openmaptiles',
-          'source-layer': 'park',
+          'source-layer': 'landcover',
+          filter: ['match', ['get', 'class'], ['farmland'], true, false],
           minzoom: 0,
-          paint: { 'fill-color': '#ffffff', 'fill-antialias': false, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1] }
+          paint: { 'fill-color': MAP_COLOURS.light.field }
+        },
+        {
+          id: 'poster_campus_fill',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'landuse',
+          filter: ['match', ['get', 'class'], ['school', 'university', 'college', 'kindergarten', 'hospital', 'library'], true, false],
+          minzoom: 0,
+          paint: { 'fill-color': MAP_COLOURS.light.field }
         },
         {
           id: 'poster_grass_fill',
           type: 'fill',
           source: 'openmaptiles',
           'source-layer': 'landcover',
-          filter: ['match', ['get', 'class'], ['grass', 'wood'], true, false],
+          filter: ['match', ['get', 'class'], ['grass', 'wetland'], true, false],
           minzoom: 0,
-          paint: { 'fill-color': '#ffffff', 'fill-antialias': false, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1] }
+          paint: { 'fill-color': MAP_COLOURS.light.green }
+        },
+        {
+          id: 'poster_cemetery_fill',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'landuse',
+          filter: ['match', ['get', 'class'], ['cemetery'], true, false],
+          minzoom: 0,
+          paint: { 'fill-color': MAP_COLOURS.light.green }
+        },
+        {
+          id: 'poster_wood_fill',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'landcover',
+          filter: ['match', ['get', 'class'], ['wood'], true, false],
+          minzoom: 0,
+          paint: { 'fill-color': MAP_COLOURS.light.wood }
+        },
+        {
+          id: 'poster_sport_fill',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'landuse',
+          filter: ['match', ['get', 'class'], ['stadium', 'pitch', 'playground', 'track', 'theme_park', 'zoo'], true, false],
+          minzoom: 0,
+          paint: { 'fill-color': MAP_COLOURS.light.sport }
+        },
+        // Close in, the ink: dots on the grass and the protected areas, a weave on the water.
+        {
+          id: 'poster_grass_dots',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'landcover',
+          filter: ['match', ['get', 'class'], ['grass', 'wetland'], true, false],
+          minzoom: 14,
+          paint: { 'fill-pattern': 'poster-dots', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15.4, 1] }
+        },
+        {
+          id: 'poster_park_dots',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'park',
+          minzoom: 14,
+          paint: { 'fill-pattern': 'poster-dots', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15.4, 1] }
         },
         {
           id: 'poster_water_fill',
@@ -6923,7 +6986,26 @@ return maplibregl$1;
           source: 'openmaptiles',
           'source-layer': 'water',
           minzoom: 0,
-          paint: { 'fill-color': '#ffffff', 'fill-antialias': false, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 24, 1] }
+          paint: { 'fill-color': MAP_COLOURS.light.water }
+        },
+        {
+          id: 'poster_water_hatch',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'water',
+          minzoom: 14,
+          paint: { 'fill-pattern': 'poster-hatch', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15.4, 1] }
+        },
+        // Footpaths: cut out of the green in paper, as on the plan. On the paper itself they do not show.
+        {
+          id: 'poster_path',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'transportation',
+          filter: ['match', ['get', 'class'], ['path', 'track'], true, false],
+          minzoom: 13,
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': MAP_COLOURS.light.ground, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 0.6, 18, 9] }
         },
         // The streets: a casing in the line colour under a paper fill, every class casing first and fill after, so the
         // junctions open into each other as on the print. Paths and tracks are left out: on the print a footpath is not a street.
@@ -6958,6 +7040,25 @@ return maplibregl$1;
               13, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 3.5, ['secondary', 'tertiary'], 2.5, 'service', 0.5, 1.2],
               18, ['match', ['get', 'class'], ['primary', 'trunk', 'motorway'], 56, ['secondary', 'tertiary'], 44, 'service', 14, 30]]
           }
+        },
+        // The railway: a black band with paper ties, left out where it runs in a tunnel.
+        {
+          id: 'poster_rail',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'transportation',
+          filter: ['all', ['==', ['get', 'class'], 'rail'], ['!=', ['get', 'brunnel'], 'tunnel'], ['!', ['has', 'service']]],
+          minzoom: 11,
+          paint: { 'line-color': MAP_COLOURS.light.rail, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 1, 18, 14] }
+        },
+        {
+          id: 'poster_rail_ties',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'transportation',
+          filter: ['all', ['==', ['get', 'class'], 'rail'], ['!=', ['get', 'brunnel'], 'tunnel'], ['!', ['has', 'service']]],
+          minzoom: 14,
+          paint: { 'line-color': MAP_COLOURS.light.ground, 'line-dasharray': [0.35, 0.35], 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 0.5, 18, 9] }
         },
         {
           id: 'landcover_grass',
@@ -6994,8 +7095,9 @@ return maplibregl$1;
           source: 'openmaptiles',
           'source-layer': 'building',
           minzoom: 13,
-          // Hit-testing only: the edge is drawn once, by building_line below, so an outline here would double it.
-          paint: { 'fill-color': '#ffffff', 'fill-opacity': 0, 'fill-outline-color': '#787878', 'fill-antialias': false }
+          // Close in, the town in plan: each footprint paper, with its edge drawn once, by xray-streets. Further out it draws
+          // nothing and is there to be hit (xrayFindBuilding).
+          paint: { 'fill-color': '#ffffff', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.8, 0, 15.4, 1], 'fill-antialias': false }
         },
         {
           id: 'building-3d-city-context',
@@ -7166,9 +7268,8 @@ return maplibregl$1;
     // then). Since 18 Nov 2026 ("make map and museum tags always look like on full zoom") it holds at every zoom: POSTER_ZOOM is 0
     // and the poster_ layers have no minzoom and no fade.
     const POSTER_ZOOM = 0;
-    // The stipple and the station box, drawn in the map's current ground and line colours: 6 CSS pixels a tile, two dots a tile
-    // set on a diagonal, as a halftone is. Redrawn whenever the theme or gossip mode changes the colours.
-    function posterImages(map, ground, ink) {
+    // The dots, the water's weave and the station box, in the map's current colours. Redrawn whenever the theme or gossip mode changes the colours.
+    function posterImages(map, ground, ink, colours) {
       if (!map || typeof map.addImage !== 'function' || typeof document === 'undefined') return;
       const R = 2, put = (id, w, h, draw, opts) => {
         const c = document.createElement('canvas'); c.width = w * R; c.height = h * R;
@@ -7176,9 +7277,15 @@ return maplibregl$1;
         const img = g.getImageData(0, 0, c.width, c.height);
         try { if (map.hasImage(id)) map.removeImage(id); map.addImage(id, img, Object.assign({ pixelRatio: R }, opts || {})); } catch (e) { /* style not ready */ }
       };
-      put('poster-dots', 6, 6, g => {
-        g.fillStyle = ground; g.fillRect(0, 0, 6, 6);
-        g.fillStyle = ink; [[1.5, 1.5], [4.5, 4.5]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 0.6, 0, Math.PI * 2); g.fill(); });
+      // Dots set on a diagonal, wide apart, on nothing: the colour under them shows.
+      put('poster-dots', 12, 12, g => {
+        g.fillStyle = colours.dot; [[3, 3], [9, 9]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 0.65, 0, Math.PI * 2); g.fill(); });
+      });
+      // The water: short strokes laid across each other, as a basket is woven.
+      put('poster-hatch', 12, 12, g => {
+        g.strokeStyle = colours.hatch; g.lineWidth = 0.5; g.beginPath();
+        [1, 3, 5].forEach(o => { g.moveTo(0.5, o); g.lineTo(5.5, o); g.moveTo(6.5, o + 6); g.lineTo(11.5, o + 6); g.moveTo(6 + o, 0.5); g.lineTo(6 + o, 5.5); g.moveTo(o, 6.5); g.lineTo(o, 11.5); });
+        g.stroke();
       });
       put('poster-box', 12, 12, g => {
         g.fillStyle = ink; g.fillRect(0, 0, 12, 12);
@@ -7255,7 +7362,7 @@ return maplibregl$1;
           cityStreetLinesInit();
         });
         // The dots and the box are images, so a style that asks for them before they are added gets them here.
-        cityVectorMap.on('styleimagemissing', e => { if (e.id === 'poster-dots' || e.id === 'poster-box') applyCityMapGossip(); });
+        cityVectorMap.on('styleimagemissing', e => { if (e.id === 'poster-dots' || e.id === 'poster-hatch' || e.id === 'poster-box') applyCityMapGossip(); });
         // The printed look holds only close in: a class on the container lets the pins follow it, and crossing the
         // zoom rebuilds the hairlines, which leave the streets and buildings to the poster layers there.
         let posterWas = null;
@@ -7791,7 +7898,7 @@ return maplibregl$1;
       // THE SHEET: the sheet's paper and its grey rule (#787878), in both themes.
       // Gossip mode's ground is pink #ffeff1 on the light theme and navy #000050 on the dark (user, 18 Nov 2026: "make gossip
       // mode whole background on light this color", "and this for dark mode"; beige #cfcfba and green #1e4d2b until then).
-      const ground = isGossipModeActive ? (dark ? '#000050' : '#ffeff1') : dark ? '#151412' : '#ffffff';
+      const colours = mapColours(dark, isGossipModeActive), ground = colours.ground;
       // Outside gossip mode the lines are 50% grey in both themes (user, 6 Nov 2026: near-black lines made the map busy). They are
       // decoration, not text: the place names keep full ink (`label`), as before.
       const line = isGossipModeActive ? (dark ? '#cfcfba' : '#000000') : '#787878';
@@ -7801,13 +7908,16 @@ return maplibregl$1;
       // the light ground and #c0c0c0 on the dark, where they were 50% grey (#808080) in both; the spaces' names keep full ink.
       const label = isGossipModeActive ? line : (dark ? '#c0c0c0' : '#404040');
       // The printed map close in: dots in the line colour on the ground, streets in the ground between edges in the line colour.
-      posterImages(map, ground, line);
+      posterImages(map, ground, line, colours);
+      const inkOf = { poster_field_fill: 'field', poster_campus_fill: 'field', poster_grass_fill: 'green', poster_cemetery_fill: 'green', poster_wood_fill: 'wood', poster_sport_fill: 'sport', poster_water_fill: 'water', poster_rail: 'rail' };
       layers.forEach(l => {
         if (l.id && l.id.indexOf('xray') === 0) return; // the building view keeps its own colours
         if (l.id && l.id.indexOf('poster_') === 0) {
           try {
-            if (l.id === 'poster_ground') map.setPaintProperty(l.id, 'background-pattern', 'poster-dots');
-            else if (l.id === 'poster_road_casing') map.setPaintProperty(l.id, 'line-color', line);
+            const own = inkOf[l.id];
+            if (own) map.setPaintProperty(l.id, l.type + '-color', colours[own]);
+            else if (l.paint && l.paint['fill-pattern']) return;   // the image itself was redrawn
+            else if (l.id === 'poster_road_casing') map.setPaintProperty(l.id, 'line-color', colours.kerb);
             else if (l.type === 'line') map.setPaintProperty(l.id, 'line-color', ground);
             else if (l.type === 'fill') map.setPaintProperty(l.id, 'fill-color', ground);
             else if (l.type === 'symbol') { map.setPaintProperty(l.id, 'text-color', label); if (l.id !== 'poster_station_label') map.setPaintProperty(l.id, 'text-halo-color', ground); }
@@ -7817,14 +7927,15 @@ return maplibregl$1;
         try {
           if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', ground);
           else if (l.type === 'line') map.setPaintProperty(l.id, 'line-color', line);
-          else if (l.type === 'fill') { map.setPaintProperty(l.id, 'fill-outline-color', line); map.setPaintProperty(l.id, 'fill-color', ground); }
+          else if (l.type === 'fill') { map.setPaintProperty(l.id, 'fill-color', ground); }
           else if (l.type === 'fill-extrusion') map.setPaintProperty(l.id, 'fill-extrusion-color', ground);
           else if (l.type === 'symbol') { map.setPaintProperty(l.id, 'text-halo-color', ground); map.setPaintProperty(l.id, 'text-color', label); }
         } catch (e) { /* a layer this map does not have */ }
       });
-      // The building view is lines in the same colour as the rest of the map's lines.
-      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', ground); } catch (e) { /* not on this map */ }
-      ['xray-wire', 'xray-shell', STREET_LINE_ID].forEach(id => { try { const l = cityScreenLayer(id); if (l) l.setColor(line); } catch (e) { /* that layer is not on the map */ } });
+      // The museums' own buildings stand in the paper's colour with their edges in full ink.
+      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', colours.museum); } catch (e) { /* not on this map */ }
+      [['xray-wire', colours.museumLine], ['xray-shell', colours.museumLine], [STREET_LINE_ID, line], ['xray-grid', colours.grid], ['xray-trees', colours.tree], ['xray-trees-wood', colours.treeWood]]
+        .forEach(([id, hex]) => { try { const l = cityScreenLayer(id); if (l) l.setColor(hex); } catch (e) { /* that layer is not on the map */ } });
       if (typeof streetSiteColours === 'function') streetSiteColours();
       if (typeof streetDropPinPaint === 'function') streetDropPinPaint();
     }
@@ -8760,7 +8871,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           gl.uniform2f(this.u.res, gl.drawingBufferWidth, gl.drawingBufferHeight);
           // Half the width plus half the feather, in device pixels: the line is XRAY_LINE_WIDTH device pixels wide whatever the screen's
           // density (dpr is not a factor here on purpose; it was, until 9 Nov 2026, and made the line a CSS pixel wide).
-          gl.uniform1f(this.u.halfPx, XRAY_LINE_WIDTH / 2 + XRAY_LINE_FEATHER / 2);
+          gl.uniform1f(this.u.halfPx, (this.width || XRAY_LINE_WIDTH) / 2 + XRAY_LINE_FEATHER / 2);
           gl.uniform1f(this.u.feather, XRAY_LINE_FEATHER);
           // The colour is premultiplied (the blend is ONE, ONE_MINUS_SRC_ALPHA), so the fade scales all four channels.
           const k = typeof this.fade === 'function' ? this.fade(map.getZoom()) : 1;
@@ -8798,8 +8909,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       { layer: 'park' }, { layer: 'water' }, { layer: 'waterway' },
       { layer: 'transportation', classes: ['secondary', 'tertiary', 'primary', 'trunk', 'motorway'] },
       { layer: 'transportation', classes: ['minor'], minzoom: 12 },
-      { layer: 'building', minzoom: 16 },
-      { layer: 'landcover', minzoom: 16 },
+      { layer: 'building', minzoom: 15 },
       { layer: 'transportation', classes: ['service', 'track', 'path'], minzoom: 16 }
     ];
     const STREET_NATIVE_LAYERS = ['landcover_grass', 'park', 'water', 'waterway', 'building_line', 'road_minor', 'road_service', 'road_secondary', 'road_primary', 'road_motorway'];
@@ -8876,15 +8986,15 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         };
         for (const def of STREET_FEATURES) {
           if (def.minzoom && zoom < def.minzoom) continue;
-          // Close in the streets are paper bands and the blocks dots: the hairlines keep only the edges of the
-          // squares and the water, drawn as a line.
-          if (poster && (def.layer === 'transportation' || def.layer === 'building')) continue;
+          // The streets are paper bands with edges of their own: the hairlines keep the water, the protected areas and the
+          // town's buildings, each a footprint in plan (only the museums stand up).
+          if (poster && def.layer === 'transportation') continue;
           const feats = [];
           try { tile.querySourceFeatures(feats, { sourceLayer: def.layer }); } catch (e) { continue; }
           for (const f of feats) {
             const g = f.geometry; if (!g) continue;
             if (def.classes && def.classes.indexOf((f.properties || {}).class) < 0) continue;
-            const span = def.layer === 'building' ? cityBuildingSpan(f.properties) : null;
+            const span = def.layer === 'building' && !poster ? cityBuildingSpan(f.properties) : null;
             if (g.type === 'LineString') addRing(g.coordinates, null);
             else if (g.type === 'MultiLineString' || g.type === 'Polygon') g.coordinates.forEach(r => addRing(r, span));
             else if (g.type === 'MultiPolygon') g.coordinates.forEach(p => p.forEach(r => addRing(r, span)));
@@ -8894,9 +9004,111 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       layer.setSegmentsFlat(Float64Array.from(out), n);
       if (n) STREET_NATIVE_LAYERS.forEach(l => { try { if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', 'none'); } catch (e) { /* a layer this map does not have */ } });
     }
+    // THE SURVEY GRID: squares ruled over the ground's colours, a round number of metres across and 110 to 280 CSS pixels wide.
+    // Whole-degree cosine, so the squares hold still as the map is dragged.
+    const GRID_METRES = [25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000];
+    function cityGridBuild() {
+      const map = cityVectorMap, layer = cityScreenLayer('xray-grid');
+      if (!map || !layer) return;
+      const c = map.getCenter(), k = Math.max(0.1, Math.cos(Math.round(c.lat) * Math.PI / 180)), perPx = 78271.5 * k / Math.pow(2, map.getZoom());
+      const m = GRID_METRES.find(g => g / perPx >= 110) || GRID_METRES[GRID_METRES.length - 1];
+      const dLat = m / 111320, dLon = m / (111320 * k), N = 24, i0 = Math.round(c.lng / dLon), j0 = Math.round(c.lat / dLat), segs = [];
+      const lat = j => Math.max(-85, Math.min(85, j * dLat));
+      for (let i = -N; i <= N; i++) segs.push([[(i0 + i) * dLon, lat(j0 - N), 0], [(i0 + i) * dLon, lat(j0 + N), 0]]);
+      for (let j = -N; j <= N; j++) segs.push([[(i0 - N) * dLon, lat(j0 + j), 0], [(i0 + N) * dLon, lat(j0 + j), 0]]);
+      layer.setSegments(segs);
+    }
+
+    // THE TREES, close in: crowns in plan, a ring of small outward arcs with a gap or two and a few leaves inside, as a landscape
+    // drawing has them. The tiles hold no single trees, so these stand for planting: thick in a wood, scattered on grass, never on
+    // a path, a street, water, a pitch or a building. Which ground is which is read off a small picture of it, painted from the
+    // tiles. A tree's place and shape come from its own square of the ground, so it is the same tree wherever the map is dragged.
+    const TREE_ZOOM = 15.4, TREE_REACH_M = 700, TREE_CELL_M = 11, TREE_MAX = 1400, TREE_MASK_PX = 1200;
+    function treeRandom(i, j) {
+      let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263)) | 0;
+      return () => { h = Math.imul(h ^ (h >>> 13), 1274126177) + 1013904223 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    }
+    function cityTreesBuild() {
+      const map = cityVectorMap, park = cityScreenLayer('xray-trees'), wood = cityScreenLayer('xray-trees-wood');
+      if (!map || !park || !wood) return;
+      if (map.getZoom() < TREE_ZOOM) { if (park.count) park.setSegments([]); if (wood.count) wood.setSegments([]); return; }
+      const sc = map.style.sourceCaches[STREET_SOURCE], c = map.getCenter();
+      const kLat = 111320, kLon = 111320 * Math.max(0.1, Math.cos(Math.round(c.lat) * Math.PI / 180)), S = TREE_MASK_PX, px = S / (2 * TREE_REACH_M);
+      const cv = document.createElement('canvas'); cv.width = cv.height = S;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      const X = lon => S / 2 + (lon - c.lng) * kLon * px, Y = lat => S / 2 - (lat - c.lat) * kLat * px;
+      const each = (layer, fn) => {
+        for (const id of sc.getRenderableIds()) {
+          const tile = sc._tiles && sc._tiles[id];
+          if (!tile || tile.state !== 'loaded') continue;
+          const feats = [];
+          try { tile.querySourceFeatures(feats, { sourceLayer: layer }); } catch (e) { continue; }
+          feats.forEach(f => f.geometry && fn(f.geometry, f.properties || {}));
+        }
+      };
+      const trace = lines => { g.beginPath(); lines.forEach(r => r.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))))); };
+      const area = (geo, colour, edge) => (geo.type === 'Polygon' ? [geo.coordinates] : geo.type === 'MultiPolygon' ? geo.coordinates : []).forEach(rings => {
+        trace(rings); g.fillStyle = colour; g.fill('evenodd');
+        if (edge) { g.strokeStyle = colour; g.lineWidth = edge * px; g.stroke(); }
+      });
+      const GRASS = '#00ff00', WOOD = '#ff0000', NONE = '#000000';
+      g.fillStyle = NONE; g.fillRect(0, 0, S, S); g.lineJoin = g.lineCap = 'round';
+      each('landcover', (geo, pr) => { if (pr.class === 'grass') area(geo, GRASS); });
+      each('landuse', (geo, pr) => { if (pr.class === 'cemetery') area(geo, GRASS); });
+      each('landcover', (geo, pr) => { if (pr.class === 'wood') area(geo, WOOD); });
+      each('landuse', (geo, pr) => { if (/^(stadium|pitch|playground|track)$/.test(pr.class)) area(geo, NONE, 3); });
+      each('water', geo => area(geo, NONE, 3));
+      each('building', geo => area(geo, NONE, 4));
+      const WIDE = { motorway: 26, trunk: 24, primary: 22, secondary: 18, tertiary: 18, minor: 14, service: 9, rail: 9, path: 5, track: 5 };
+      each('transportation', (geo, pr) => {
+        const w = WIDE[pr.class]; if (!w || pr.brunnel === 'tunnel') return;
+        trace(geo.type === 'LineString' ? [geo.coordinates] : geo.type === 'MultiLineString' ? geo.coordinates : []);
+        g.strokeStyle = NONE; g.lineWidth = w * px; g.stroke();
+      });
+      const bits = g.getImageData(0, 0, S, S).data;
+      const at = (x, y) => { const u = Math.round(S / 2 + x * px), v = Math.round(S / 2 - y * px); if (u < 0 || v < 0 || u >= S || v >= S) return 0; const o = (v * S + u) * 4; return bits[o] > 128 ? 2 : bits[o + 1] > 128 ? 1 : 0; };
+      const cLon = TREE_CELL_M / kLon, cLat = TREE_CELL_M / kLat, i0 = Math.round(c.lng / cLon), j0 = Math.round(c.lat / cLat), R = Math.floor(TREE_REACH_M / TREE_CELL_M);
+      const spots = [];
+      for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) {
+        const rnd = treeRandom(i0 + i, j0 + j), keep = rnd(), lon = (i0 + i + rnd() * 0.7) * cLon, lat = (j0 + j + rnd() * 0.7) * cLat, r = 2.6 + rnd() * rnd() * 5;
+        const x = (lon - c.lng) * kLon, y = (lat - c.lat) * kLat, kind = at(x, y);
+        if (!kind || keep > (kind === 2 ? 0.8 : 0.2)) continue;
+        if (![[r, 0], [-r, 0], [0, r], [0, -r]].every(o => at(x + o[0] * 0.8, y + o[1] * 0.8))) continue;
+        spots.push({ lon, lat, r, kind, rnd, d: x * x + y * y });
+      }
+      spots.sort((a, b) => a.d - b.d);
+      const segs = { 1: [], 2: [] };
+      spots.slice(0, TREE_MAX).forEach(({ lon, lat, r, kind, rnd }) => {
+        const out = segs[kind], P = (x, y) => [lon + x / kLon, lat + y / kLat, 0], n = Math.max(7, Math.round(r * 2.2)), knots = [];
+        for (let q = 0; q < n; q++) { const t = (q + (rnd() - 0.5) * 0.5) / n * Math.PI * 2, k = r * (0.84 + rnd() * 0.26); knots.push([Math.cos(t) * k, Math.sin(t) * k]); }
+        knots.forEach((a, q) => {
+          if (rnd() < 0.08) return;
+          const b = knots[(q + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, len = Math.hypot(mx, my) || 1, bulge = Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.75;
+          const cx = mx + mx / len * bulge, cy = my + my / len * bulge;
+          let was = a;
+          for (let e = 1; e <= 4; e++) { const t = e / 4, u = 1 - t, now = [u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]; out.push([P(was[0], was[1]), P(now[0], now[1])]); was = now; }
+        });
+        for (let q = r > 4 ? 3 : 1; q > 0; q--) {
+          const t = rnd() * 6.283, k = rnd() * r * 0.55, x = Math.cos(t) * k, y = Math.sin(t) * k, w = 0.35 + rnd() * 0.3;
+          out.push([P(x - w, y), P(x, y + w)], [P(x, y + w), P(x + w, y)]);
+        }
+      });
+      park.setSegments(segs[1]); wood.setSegments(segs[2]);
+    }
+    // Setting lines repaints the map, and a repaint ends in another 'idle': the same view with the same tiles is not built twice.
+    let streetViewKey = '';
+    function streetViewSame() {
+      const map = cityVectorMap, sc = map && map.style && map.style.sourceCaches && map.style.sourceCaches[STREET_SOURCE];
+      if (!sc || typeof sc.getRenderableIds !== 'function') return false;
+      const c = map.getCenter(), key = [c.lng.toFixed(6), c.lat.toFixed(6), map.getZoom().toFixed(3), map.getBearing().toFixed(1), map.getPitch().toFixed(1)]
+        .concat(sc.getRenderableIds().map(id => id + ((sc._tiles[id] || {}).state === 'loaded' ? '+' : '-'))).join(',');
+      if (key === streetViewKey) return true;
+      streetViewKey = key;
+      return false;
+    }
     function streetLinesSchedule() {
       if (streetTimer) return;
-      streetTimer = setTimeout(() => { streetTimer = null; try { streetLinesBuild(); } catch (e) { console.warn('Street lines not built:', e); } }, 160);
+      streetTimer = setTimeout(() => { streetTimer = null; if (streetViewSame()) return; [streetLinesBuild, cityGridBuild, cityTreesBuild].forEach(build => { try { build(); } catch (e) { console.warn('Map lines not built:', e); } }); }, 160);
     }
     function cityStreetLinesInit() {
       const map = cityVectorMap;
@@ -8907,6 +9119,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       streets.fade = cityLineFadeAt;
       streets.depth = true;
       map.addLayer(streets, map.getLayer('place_label') ? 'place_label' : undefined);
+      const grid = screenLineLayer('xray-grid');
+      grid.fade = z => Math.max(0.3, Math.min(1, 1 - (z - 15) * 0.35));   // close in the drawing is the building and its trees
+      map.addLayer(grid, map.getLayer('poster_rail') ? 'poster_rail' : undefined);
+      ['xray-trees', 'xray-trees-wood'].forEach(id => map.addLayer(screenLineLayer(id), map.getLayer('place_label') ? 'place_label' : undefined));
       applyCityMapGossip();
       map.on('moveend', streetLinesSchedule);
       map.on('sourcedata', e => { if (e.sourceId === STREET_SOURCE && e.isSourceLoaded) streetLinesSchedule(); });
@@ -8943,6 +9159,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           // so the light is its alone.
           if (typeof cityVectorMap.setLight === 'function') cityVectorMap.setLight({ anchor: 'viewport', intensity: 0 });
           const shell = screenLineLayer('xray-shell'); shell.depth = true;
+          shell.width = Math.max(1.4, 0.9 * (window.devicePixelRatio || 1));   // device pixels: the museum's edges are the drawing's heaviest line
           cityVectorMap.addLayer(shell);
         } catch (e) { /* a map that cannot take them: the building stays lines seen through */ }
       }
@@ -11696,14 +11913,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1310';
+    const ATLAS_RELEASE = 'culture-atlas-v1311';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1310').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1311').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12385,26 +12602,10 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // ---- THE GLOBE, SET AS THE STREET MAP IS (user, 20 Nov 2026: "restyle the rest of atlas map so it looks closer to
     // zoomed in version", "delete those pins and put dots and triangles instead") ----------------------------------------
     // The street map is the printed gallery map: stippled ground, ink bubbles with a tail, each space a solid mark in its
-    // grade's colour and its tier's shape. The globe now takes the same four things. The land is the same stipple (two
-    // dots to a 6px tile, in the map's line colour on its ground); every city's and space's name is an ink bubble with a
+    // grade's colour and its tier's shape. The globe takes the same things (its land a stipple until 27 Dec 2026, now the
+    // street map's paper in a flat grey sea); every city's and space's name is an ink bubble with a
     // tail to its mark; a space is a solid circle, square or triangle; and there is no dropped pin: the open place is told
     // by its larger bubble and its ringed mark, as close in. The black drop of 17 Nov and the push pin before it are gone.
-    let globeStippleKey = '', globeStipplePat = null;
-    function globeStipple(ground, ink) {
-      const R = Math.max(1, Math.ceil(dpr || 1)), key = ground + ink + R;
-      if (key === globeStippleKey) return globeStipplePat;
-      globeStippleKey = key; globeStipplePat = null;
-      try {
-        const c = document.createElement('canvas'); c.width = c.height = 6 * R;
-        const g = c.getContext('2d'); g.scale(R, R);
-        g.fillStyle = ground; g.fillRect(0, 0, 6, 6);
-        g.fillStyle = ink; [[1.5, 1.5], [4.5, 4.5]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 0.6, 0, Math.PI * 2); g.fill(); });
-        const pat = ctx.createPattern(c, 'repeat');
-        if (pat && pat.setTransform && typeof DOMMatrix === 'function') pat.setTransform(new DOMMatrix().scale(1 / R));
-        globeStipplePat = pat;
-      } catch (e) { /* no pattern: the land keeps its flat colour */ }
-      return globeStipplePat;
-    }
     // A space's mark: 4px of radius with the whole world in view, 5.5 close in. The street map's marks are 9, but a country's
     // spaces stand a few pixels apart on the globe, and at 9 a city's marks ran into one blot.
     const atlasMarkR = (zoom) => Math.max(4, Math.min(5.5, 3.7 + zoom * 0.15));
@@ -12547,9 +12748,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const GOSSIP_DARK = isGossipModeActive && !GLOBE_LIGHT;
       // THE SHEET: white water, grey land #cfcfba, a chosen country and a pressed label in the lime of the bars #e2f86c
       // (user, 11 Nov 2026: "use these colors for atlas instead of beige", swatches lime, white, grey), the sheet's grey rule for every line, black names. The dark sheet is the same stone turned over.
-      const G_GROUND = GLOBE_LIGHT ? (isGossipModeActive ? '#ffeff1' : '#ffffff') : (GOSSIP_DARK ? '#000050' : '#151412'), G_LAND = GLOBE_LIGHT ? '#cfcfba' : (GOSSIP_DARK ? '#14146e' : '#2b2925'), G_LINE = GLOBE_LIGHT ? '#787878' : (GOSSIP_DARK ? '#8c8fd0' : '#787878'), G_HALO = 'rgba(0, 0, 0, 0)', G_TEXT = GLOBE_LIGHT ? '#000000' : '#e6e1d7', G_ACTIVE = GLOBE_LIGHT ? '#e2f86c' : '#6f695d', G_STONE = GLOBE_LIGHT ? '#e2f86c' : '#2b2925', G_QUIET = GLOBE_LIGHT ? '#404040' : '#c0c0c0';
-      // The land: the street map's stipple, in the line colour on the ground (the stone fill stays under the funding views' shades).
-      const G_LAND_FILL = globeStipple(G_GROUND, G_LINE) || G_LAND;
+      const G_MAP = mapColours(!GLOBE_LIGHT, isGossipModeActive), G_GROUND = G_MAP.ground, G_SEA = G_MAP.sea, G_LAND = GLOBE_LIGHT ? '#cfcfba' : (GOSSIP_DARK ? '#14146e' : '#2b2925'), G_LINE = GLOBE_LIGHT ? '#787878' : (GOSSIP_DARK ? '#8c8fd0' : '#787878'), G_HALO = 'rgba(0, 0, 0, 0)', G_TEXT = GLOBE_LIGHT ? '#000000' : '#e6e1d7', G_ACTIVE = GLOBE_LIGHT ? '#e2f86c' : '#6f695d', G_STONE = GLOBE_LIGHT ? '#e2f86c' : '#2b2925', G_QUIET = GLOBE_LIGHT ? '#404040' : '#c0c0c0';
+      // The land is the street map's paper and the sea its flat grey (MAP_COLOURS); the stone fill stays under the funding views' shades.
+      const G_LAND_FILL = G_GROUND;
       const MARK_R = atlasMarkR(currentRadius / baseRadius);
         // Second cue for the tier colour (WCAG 1.4.1): one outline per tier, on the pins and on the blocks.
         const TIER_SHAPE = ATLAS_TIER_SHAPE;   // as the street map's marks: circle clean, square flagged, triangle unverified
@@ -12724,7 +12925,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         // 1. The globe is a black disc with a single hairline limb: lines only, no fills, no shading.
         // On the Winkel tripel map the limb is the map's own outline.
         if (WINKEL) wtOutlinePath(r, cx, cy); else { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); }
-        ctx.fillStyle = G_GROUND;
+        ctx.fillStyle = G_SEA;
         ctx.fill();
         ctx.strokeStyle = G_LINE;
         ctx.lineWidth = 1;
@@ -24694,27 +24895,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1310"></script>
-<script src="assets/note-aids.js?v=1310" defer></script>
-<script src="assets/place-list.js?v=1310" defer></script>
-<script src="assets/chat-share.js?v=1310" defer></script>
-<script src="assets/note-files.js?v=1310" defer></script>
-<script src="assets/funding-views.js?v=1310"></script>
-<script src="assets/years.js?v=1310"></script>
-<script src="assets/layers.js?v=1310"></script>
-<script src="assets/critique-gallery-data.js?v=1310"></script>
-<script src="assets/critique-captions.js?v=1310"></script>
-<script src="assets/critique-gallery.js?v=1310"></script>
-<script src="assets/hq-detail.js?v=1310"></script>
-<script src="assets/influence-lenses.js?v=1310"></script>
-<script src="assets/influence-mode.js?v=1310"></script>
-<script src="assets/bubbles.js?v=1310" defer></script>
-<script src="assets/phone-maps.js?v=1310"></script>
-<script src="assets/desktop-maps.js?v=1310"></script>
-<script src="assets/chat-resize.js?v=1310"></script>
-<script src="assets/frame-refusers.js?v=1310"></script>
-<script src="assets/link-pane.js?v=1310"></script>
-<script src="assets/tab-suggest.js?v=1310"></script>
-<script src="assets/permalinks.js?v=1310"></script>
+<script src="assets/typeset.js?v=1311"></script>
+<script src="assets/note-aids.js?v=1311" defer></script>
+<script src="assets/place-list.js?v=1311" defer></script>
+<script src="assets/chat-share.js?v=1311" defer></script>
+<script src="assets/note-files.js?v=1311" defer></script>
+<script src="assets/funding-views.js?v=1311"></script>
+<script src="assets/years.js?v=1311"></script>
+<script src="assets/layers.js?v=1311"></script>
+<script src="assets/critique-gallery-data.js?v=1311"></script>
+<script src="assets/critique-captions.js?v=1311"></script>
+<script src="assets/critique-gallery.js?v=1311"></script>
+<script src="assets/hq-detail.js?v=1311"></script>
+<script src="assets/influence-lenses.js?v=1311"></script>
+<script src="assets/influence-mode.js?v=1311"></script>
+<script src="assets/bubbles.js?v=1311" defer></script>
+<script src="assets/phone-maps.js?v=1311"></script>
+<script src="assets/desktop-maps.js?v=1311"></script>
+<script src="assets/chat-resize.js?v=1311"></script>
+<script src="assets/frame-refusers.js?v=1311"></script>
+<script src="assets/link-pane.js?v=1311"></script>
+<script src="assets/tab-suggest.js?v=1311"></script>
+<script src="assets/permalinks.js?v=1311"></script>
 </body>
 </html>
