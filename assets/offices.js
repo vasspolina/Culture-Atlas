@@ -47,7 +47,7 @@
   const reach = o => { if (window.atlasHq && window.atlasHq.reachOffice) window.atlasHq.reachOffice(o || held); };
   const hold = o => { if (held === o) return; held = o; reach(null); };
   // An office's pin on the street map: built as a museum's is (index.html, addStreetPin), so its name is placed by the same
-  // rules; its name in its kind's colour, and a small square of it where the building is not drawn.
+  // rules; nothing before its name, and a small square on the place itself where the building is not drawn.
   function pin(o) {
     const el = document.createElement('div'), label = document.createElement('div'), name = document.createElement('span'), dot = document.createElement('div');
     el.className = 'custom-inst-pin office-pin';
