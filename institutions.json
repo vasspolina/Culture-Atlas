@@ -324139,8 +324139,8 @@
     "sources": [
       "https://www.meed.com/amiri-diwan-oversees-eight-major-schemes/"
     ],
-    "lat": 29.3426285,
-    "lon": 48.0402194,
+    "lat": 29.34375,
+    "lon": 48.04117,
     "country": "Kuwait",
     "city": "Kuwait City",
     "id": "sheikh-abdullah-al-salem-cultural-centre-kuwait",
@@ -324151,10 +324151,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Sheikh%20Abdullah%20Al%20Salem%20Cultural%20Centre%2C%20Kuwait"
+          "https://www.openstreetmap.org/#map=19/29.34375/48.04117"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25h",
@@ -326155,12 +326155,20 @@
           "https://indianmusicexperience.org/about-us/"
         ],
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://indianmusicexperience.org/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Brigade Millennium Avenue, JP Nagar 7th Phase, Bengaluru 560078"
   },
   {
     "name": "Jawahar Kala Kendra",
@@ -326650,18 +326658,18 @@
       "https://www.geo.tv/latest/79237-arts-council-gets-rs120mn-to-add-additional-block",
       "https://www.dawn.com/news/1868002"
     ],
-    "lat": 24.8529143,
-    "lon": 67.0211854,
+    "lat": 24.8529,
+    "lon": 67.021,
     "country": "Pakistan",
     "city": "Karachi",
     "id": "arts-council-of-pakistan-karachi",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Arts%20Council%20of%20Pakistan%2C%20Karachi"
+          "https://www.openstreetmap.org/#map=19/24.8529/67.021"
         ],
-        "basis": "OpenStreetMap, name lookup (its Auditorium II)",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -326680,8 +326688,8 @@
       "https://www.techjuice.pk/punjab-budget-2026-27-allocates-rs-2-34-billion-for-information-and-culture-ministry/",
       "https://www.pakistantoday.com.pk/2017/02/02/govt-approves-grant-of-rs-433-m-for-lahore-arts-council"
     ],
-    "lat": 31.5580973,
-    "lon": 74.3294773,
+    "lat": 31.55815,
+    "lon": 74.32893,
     "country": "Pakistan",
     "city": "Lahore",
     "id": "alhamra-arts-council-lahore",
@@ -326692,10 +326700,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Alhamra%20Art%20Centre%2C%20Lahore"
+          "https://www.openstreetmap.org/#map=19/31.55815/74.32893"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -327110,8 +327118,8 @@
       "https://www.chinadaily.com.cn/a/202605/19/WS6a0bcf65a310d6866eb496fd.html",
       "https://en.wikipedia.org/wiki/National_Museum_of_Afghanistan"
     ],
-    "lat": 34.4675623,
-    "lon": 69.1200454,
+    "lat": 34.4671,
+    "lon": 69.12,
     "country": "Afghanistan",
     "city": "Kabul",
     "id": "national-museum-of-afghanistan-kabul",
@@ -327122,10 +327130,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=National%20Museum%20of%20Afghanistan%2C%20Kabul"
+          "https://www.openstreetmap.org/#map=19/34.4671/69.12"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -340789,8 +340797,8 @@
       "https://www.dtnext.in/news/chennai/a-fundraiser-for-heritage",
       "https://en.wikipedia.org/wiki/DakshinaChitra"
     ],
-    "lat": 12.823461,
-    "lon": 80.241811,
+    "lat": 12.82302,
+    "lon": 80.24203,
     "country": "India",
     "city": "Chennai",
     "website": "https://www.dakshinachitra.net/",
@@ -340807,10 +340815,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://wanderlog.com/place/details/24244"
+          "https://www.openstreetmap.org/#map=19/12.82302/80.24203"
         ],
-        "basis": "Google place pin reproduced on the Wanderlog listing, same name and address; Trip.com and Wikidata agree within about 60 m",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -341000,8 +341008,8 @@
       "https://tradebrains.in/cochin-shipyard-revenue-where-does-it-make-most-of-its-money-from-defence-or-commercial-shipbuilding/",
       "https://keralamuseum.org/donate/"
     ],
-    "lat": 10.0379599,
-    "lon": 76.3149949,
+    "lat": 10.038,
+    "lon": 76.31474,
     "country": "India",
     "city": "Kochi",
     "website": "https://keralamuseum.org/",
@@ -341027,10 +341035,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://keralamuseum.org/plan-your-visit/"
+          "https://www.openstreetmap.org/#map=19/10.038/76.31474"
         ],
-        "basis": "Coordinates in the map on the museum's own visit page, and its Google Maps link",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -341222,8 +341230,8 @@
       "https://www.theartnewspaper.com/2017/02/03/bamiyan-cultural-centre-gets-under-way",
       "https://spokesman.com/stories/2023/jun/15/cash-strapped-taliban-selling-tickets-to-ruins-of-"
     ],
-    "lat": 34.8100067,
-    "lon": 67.8212104,
+    "lat": 34.8218,
+    "lon": 67.8251,
     "country": "Afghanistan",
     "city": "Bamiyan",
     "id": "bamiyan-cultural-centre",
@@ -341233,10 +341241,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.archdaily.com/980475/bamyan-cultural-center-m2r-arquitectos"
+          "https://www.openstreetmap.org/#map=19/34.8218/67.8251"
         ],
-        "basis": "Project coordinates on the ArchDaily page",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -344108,8 +344116,8 @@
     "sources": [
       "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/"
     ],
-    "lat": 25.263056,
-    "lon": 55.297222,
+    "lat": 25.26353,
+    "lon": 55.29727,
     "country": "UAE",
     "city": "Dubai",
     "id": "al-fahidi-fort-museum",
@@ -344121,10 +344129,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2125281"
+          "https://www.openstreetmap.org/#map=19/25.26353/55.29727"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -344166,12 +344174,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://museum.gov.lk/v1/contact"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Sir Marcus Fernando Mawatha, Colombo 07"
   },
   {
     "name": "Sa'dabad Palace",
@@ -344184,8 +344200,8 @@
       "https://snn.ir/fa/news/1436781/",
       "https://surfiran.com/mag/top-museums-in-tehran/"
     ],
-    "lat": 35.817222222,
-    "lon": 51.423611111,
+    "lat": 35.81358,
+    "lon": 51.42412,
     "country": "Iran",
     "city": "Tehran",
     "id": "saadabad-palace",
@@ -344196,10 +344212,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1969012"
+          "https://www.openstreetmap.org/#map=19/35.81358/51.42412"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -344413,8 +344429,8 @@
       "https://www.kojaro.com/news/308444-niavaran-palace-garden-reopens/",
       "https://surfiran.com/mag/top-museums-in-tehran/"
     ],
-    "lat": 35.810833333,
-    "lon": 51.471666666,
+    "lat": 35.8118,
+    "lon": 51.4733,
     "country": "Iran",
     "city": "Tehran",
     "website": "http://niavaranmu.ir/",
@@ -344427,10 +344443,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1984633"
+          "https://www.openstreetmap.org/#map=19/35.8118/51.4733"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -345419,8 +345435,8 @@
       "https://shop.museumsofindia.org/node/361",
       "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1817811"
     ],
-    "lat": 28.584833,
-    "lon": 77.181428,
+    "lat": 28.585716,
+    "lon": 77.179749,
     "country": "India",
     "city": "New Delhi",
     "website": "http://www.nrm.indianrailways.gov.in",
@@ -345431,10 +345447,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1138924"
+          "https://www.openstreetmap.org/#map=19/28.585716/77.179749"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -345763,8 +345779,8 @@
       "https://lokvirsa.org.pk/museums/national-heritage-museum/",
       "https://tribune.com.pk/story/2612704/lok-virsa-bill-gets-senate-nod"
     ],
-    "lat": 33.6885594,
-    "lon": 73.0726344,
+    "lat": 33.68892,
+    "lon": 73.07338,
     "country": "Pakistan",
     "city": "Islamabad",
     "website": "https://lokvirsa.org.pk/",
@@ -345777,16 +345793,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Lok+Virsa+Museum+Islamabad&format=json"
+          "https://www.openstreetmap.org/#map=19/33.68892/73.07338"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://lokvirsa.org.pk/contact-us/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Garden Avenue, Shakarparian, Islamabad"
   },
   {
     "name": "Moscow Kremlin Museums (Armoury Chamber)",
