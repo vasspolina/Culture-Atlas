@@ -549,18 +549,19 @@
   // The buttons sit in the map's filter row (#gmdChips on a desktop, #gmChips on a phone) and take its place while the mode is
   // on: the space filters have nothing to filter when the map shows funders. assets/layers.js rebuilds that row, so the
   // buttons are put back whenever they go.
-  const MEASURE_COLOURS = { culture: '#ffb066', lobbying: '#f2d95c',
-    // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 10.5:1 or better.
-    private: '#ffc9a3', public: '#a9d6c9', name: '#e6c3f0', seat: '#b9c8f2', building: '#d9d08a', programme: '#f2b8a8',
-    // Propaganda in a pale form of the Propaganda filter's pink (#ff5fa0, index.html), 6 Dec 2026.
-    propaganda: '#ffb3d1',
-    // Altered or removed in a pale form of its filter's magenta (#f04bff, index.html), 19 Dec 2026: black text on it 13.3:1.
-    changed: '#f7b8ff' };
+  // Since 27 Dec 2026 both tables are inks sampled from the books and posters on Joris Kritis's site, joriskritis.com (user:
+  // "change these colors to colors you can find at joris kritis web"): the bright one fills the button, a deeper one of the
+  // same family is the dots on the map and the pressed button. Black type reads 4.5:1 or better on all of them.
+  const MEASURE_COLOURS = { culture: '#ffb066', lobbying: '#f3dd57',
+    // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 6.7:1 or better.
+    private: '#f9981d', public: '#55b447', name: '#6dcbdc', seat: '#5799d2', building: '#d3c979', programme: '#f8c595',
+    propaganda: '#f67599',
+    changed: '#fe5854' };
   // Under a filter every dot is that filter's own colour (user, 25 Dec 2026: "filters are not properly color coded", of a
   // green Public money over violet dots). The pressed button fills with this same value, so the button is the key to the
-  // map: the hue of its pale fill above at full strength, black text on it and the dot on white both readable (4.5:1, 3:1).
+  // map: a deeper ink of its fill's family, black text on it and the dot on white both readable (4.5:1, 3:1).
   // With no filter on, the dots are coloured by kind, and the four kind buttons are the key.
-  const MEASURE_DOTS = { lobbying: '#b78a00', private: '#e0742a', public: '#2f9c78', name: '#a86fd0', seat: '#5c86ea', building: '#8f8820', programme: '#d06a55', propaganda: '#e85c95', changed: '#d259e0' };
+  const MEASURE_DOTS = { lobbying: '#9a7833', private: '#cd5821', public: '#189743', name: '#018a89', seat: '#488bc9', building: '#767a16', programme: '#b57a56', propaganda: '#e43775', changed: '#e94646' };
   function measureButtons() {
     [['gmdChips', 'gmd-chip'], ['gmChips', 'gm-filter-chip']].forEach(([id, cls]) => {
       const host = document.getElementById(id); if (!host || host.querySelector('[data-influence-measure]')) return;
