@@ -323445,18 +323445,18 @@
       "https://clubofmozambique.com/news/maputo-mafalala-museum-reopens-in-the-new-normal/",
       "https://www.bci.co.mz/wp-content/uploads/2019/04/Comunicado-de-Imprensa_BCI-Museu-Mafalala.pdf"
     ],
-    "lat": -25.9518238,
-    "lon": 32.5717081,
+    "lat": -25.9519,
+    "lon": 32.5717,
     "country": "Mozambique",
     "city": "Maputo",
     "id": "museu-mafalala-maputo",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Museu%20Mafalala%2C%20Maputo"
+          "https://www.openstreetmap.org/#map=19/-25.9519/32.5717"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -330483,12 +330483,21 @@
         ],
         "basis": "first building phase 2011",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://nidacolony.lt"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "E. A. Jonu\u0161o str. 3, Neringa LT-93127",
+    "website": "https://nidacolony.lt"
   },
   {
     "name": "M. K. \u010ciurlionis National Museum of Art",
@@ -331584,13 +331593,13 @@
     "lon": 19.9449034,
     "country": "\u00c5land",
     "city": "Mariehamn",
-    "website": "https://www.konstmuseum.ax",
+    "website": "https://www.museum.ax/",
     "id": "aland-art-museum-mariehamn",
     "aliases": [
       "\u00c5lands konstmuseum",
       "\u00c5land Museum"
     ],
-    "visit_url": "https://www.konstmuseum.ax",
+    "visit_url": "https://www.museum.ax/",
     "address": "Storagatan 1, Mariehamn",
     "year_founded": 1963,
     "field_sources": {
@@ -340617,8 +340626,8 @@
       "https://jcaf.org.za/about-the-foundation/",
       "https://www.inyourpocket.com/johannesburg/joburg-contemporary-art-foundation-jcaf_168109v"
     ],
-    "lat": -26.173637662914,
-    "lon": 28.033139705658,
+    "lat": -26.17432,
+    "lon": 28.033,
     "country": "South Africa",
     "city": "Johannesburg",
     "website": "https://jcaf.org.za/",
@@ -340645,10 +340654,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.inyourpocket.com/southafrica/johannesburg/venues/joburg-contemporary-art-foundation-jcaf"
+          "https://www.openstreetmap.org/#map=19/-26.17432/28.033"
         ],
-        "basis": "In Your Pocket venue coordinates, consistent with the map on the foundation's visit page",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -340669,8 +340678,8 @@
       "https://www.theartnewspaper.com/2019/10/05/i-wanted-to-break-down-white-male-ideas-sexually-explicit-johannesburg-show-is-pulled",
       "https://www.everard-read.co.za/about"
     ],
-    "lat": -26.14342,
-    "lon": 28.03697,
+    "lat": -26.143521,
+    "lon": 28.036229,
     "country": "South Africa",
     "city": "Johannesburg",
     "website": "https://www.everard-read.co.za/",
@@ -340694,10 +340703,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.everard-read.co.za/contact"
+          "https://www.openstreetmap.org/#map=19/-26.143521/28.036229"
         ],
-        "basis": "Coordinates in the map on the gallery's own contact page; OpenStreetMap node/484283751 is about 25 m away",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -346175,8 +346184,8 @@
       "https://www.ukrinform.ua/rubric-tourism/3205649-na-prikarpatti-kapitalno-vidremontuut-muzej-pisanka.html",
       "https://en.wikipedia.org/wiki/Pysanka_Museum"
     ],
-    "lat": 48.528333333,
-    "lon": 25.038888888,
+    "lat": 48.52833,
+    "lon": 25.03907,
     "country": "Ukraine",
     "city": "Kolomyia",
     "website": "http://hutsul.museum/pysanka/",
@@ -346190,10 +346199,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q746631"
+          "https://www.openstreetmap.org/#map=19/48.52833/25.03907"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -352710,12 +352719,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://cultura.gov.it/luogo/musei-civici-di-arte-antica-palazzo-schifanoia"
+        ],
+        "basis": "Italian Ministry of Culture's list of museums",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Via Scandiana 23, 44121 Ferrara"
   },
   {
     "name": "Museo delle Civilt\u00e0",
@@ -352821,8 +352838,8 @@
       "https://www.palladiomuseum.org/attachment/1229",
       "https://www.memofonte.it/files/AMMINISTRAZIONE/DI_2-5-2024-tabella_triennale_2024_2026_signed.pdf"
     ],
-    "lat": 45.54861111,
-    "lon": 11.54555556,
+    "lat": 45.548479,
+    "lon": 11.545488,
     "country": "Italy",
     "city": "Vicenza",
     "website": "https://www.palladiomuseum.org/",
@@ -352837,10 +352854,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q925271"
+          "https://www.openstreetmap.org/#map=19/45.548479/11.545488"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -353055,8 +353072,8 @@
       "https://museobagattivalsecchi.org/en/foundation",
       "https://www.memofonte.it/files/AMMINISTRAZIONE/DI_2-5-2024-tabella_triennale_2024_2026_signed.pdf"
     ],
-    "lat": 45.469632,
-    "lon": 9.195266,
+    "lat": 45.469645,
+    "lon": 9.194782,
     "country": "Italy",
     "city": "Milan",
     "website": "https://museobagattivalsecchi.org/",
@@ -353070,10 +353087,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q838986"
+          "https://www.openstreetmap.org/#map=19/45.469645/9.194782"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -354268,8 +354285,8 @@
       "https://shm.se/wp-content/uploads/2025/12/Ku2025-01236-Regleringsbrev-for-budgetaret-2026-avseende-Statens-historiska-museer.pdf",
       "https://hallwylskamuseet.se/en/about-us"
     ],
-    "lat": 59.33296,
-    "lon": 18.074516,
+    "lat": 59.33313,
+    "lon": 18.07454,
     "country": "Sweden",
     "city": "Stockholm",
     "website": "https://hallwylskamuseet.se/",
@@ -354282,10 +354299,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4346239"
+          "https://www.openstreetmap.org/#map=19/59.33313/18.07454"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -354360,8 +354377,8 @@
       "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf?dl=",
       "https://www.st-group.com/investor/shareholder-information"
     ],
-    "lat": 57.7246,
-    "lon": 10.5973,
+    "lat": 57.72457,
+    "lon": 10.59717,
     "country": "Denmark",
     "city": "Skagen",
     "website": "https://skagensmuseum.dk/",
@@ -354374,15 +354391,23 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3555520"
+          "https://www.openstreetmap.org/#map=19/57.72457/10.59717"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://skagensmuseum.dk/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to tobacco."
+    "grade_basis": "A funder tied to tobacco.",
+    "address": "Br\u00f8ndumsvej 4, 9990 Skagen"
   },
   {
     "name": "Swedish Railway Museum",
@@ -354396,8 +354421,8 @@
       "https://www.jarnvagsmuseet.se/",
       "https://arkiv.regeringen.se/pressmeddelanden/2025/12/nu-bildas-statens-museer-for-maritim--transport--och-forsvarshistoria/"
     ],
-    "lat": 60.6615,
-    "lon": 17.1727,
+    "lat": 60.6617,
+    "lon": 17.17116,
     "country": "Sweden",
     "city": "G\u00e4vle",
     "website": "https://www.jarnvagsmuseet.se/",
@@ -354410,10 +354435,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1787641"
+          "https://www.openstreetmap.org/#map=19/60.6617/17.17116"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -354492,11 +354517,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://bornholms-kunstmuseum.dk/en/visit/visitor-info"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to tobacco."
+    "grade_basis": "A funder tied to tobacco.",
+    "address": "Otto Bruuns Plads 1, 3760 Gudhjem"
   },
   {
     "name": "WAM Museum of Contemporary Art",
@@ -354527,12 +354560,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://wam.fi/en/frontpage/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "It\u00e4inen Rantakatu 38, Turku"
   },
   {
     "name": "Lillehammer Art Museum",
@@ -354635,12 +354676,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://turuntaidemuseo.fi/en/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Aurakatu 26, 20100 Turku"
   },
   {
     "name": "Middelheim Museum",
@@ -355091,12 +355140,20 @@
         ],
         "basis": "opened in 1979",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.sarahildenintaidemuseo.fi/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "S\u00e4rk\u00e4nniemenraitti 5, 33230 Tampere"
   },
   {
     "name": "Fuglsang Art Museum",
@@ -355130,11 +355187,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://fuglsangkunstmuseum.dk/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "research_retrieved": "2026-12-25i",
     "grade": 4,
-    "grade_basis": "A funder tied to tobacco."
+    "grade_basis": "A funder tied to tobacco.",
+    "address": "Nystedvej 71, 4891 Toreby L."
   },
   {
     "name": "Museum Jorn",
@@ -355201,12 +355266,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://avan.fi/en"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "It\u00e4inen Rantakatu 4\u20136, 20700 Turku"
   },
   {
     "name": "R\u00f6hsska Museum",
@@ -355217,8 +355290,8 @@
     "sources": [
       "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/SamrumPortal.nsf/6B52ED964BF45220C1258D5A0041BCF9/$File/8%20Kulturnamndens%20budget%202026.pdf"
     ],
-    "lat": 57.7,
-    "lon": 11.97333333,
+    "lat": 57.69991,
+    "lon": 11.97346,
     "country": "Sweden",
     "city": "Gothenburg",
     "website": "https://rohsska.se/en/",
@@ -355230,16 +355303,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3107443"
+          "https://www.openstreetmap.org/#map=19/57.69991/11.97346"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://rohsska.se/en/visit/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Vasagatan 37-39, 411 37 G\u00f6teborg"
   },
   {
     "name": "National Museum of Natural History, Luxembourg",
