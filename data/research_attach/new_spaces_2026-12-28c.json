@@ -1,0 +1,70 @@
+[
+ {
+  "id": "fotografiska-berlin",
+  "name": "Fotografiska Berlin",
+  "location": "Berlin, Germany",
+  "city": "Berlin",
+  "country": "Germany",
+  "tier": "A",
+  "flags": [],
+  "why_flagged": "",
+  "size": "M",
+  "funding": "Fotografiska Berlin GmbH runs for profit on tickets, a restaurant, bars and a shop. Yoram Roth owns the chain. IFA Berlin and Volkswagen R sponsor its Emerging Berlin programme.",
+  "watch": "It leases the former Kunsthaus Tacheles from Pwr Development, backed by Aermont Capital. Artist melanie bonajo withdrew a show in December 2023.",
+  "sources": [
+   "https://berlin.fotografiska.com/en",
+   "https://berlin.fotografiska.com/en/visit",
+   "https://news.artnet.com/art-world/fotografiska-berlin-2359988",
+   "https://taz.de/Zukunft-des-Berliner-Tacheles/!5956889/",
+   "https://failedarchitecture.com/tacheles-in-ruins/",
+   "https://www.thomas-daily.de/td-morning-news/1364648-berlin-fotomuseum-zieht-auf-5-500-m%C2%B2-ins-tacheles/",
+   "https://www.monopol-magazin.de/melanie-bonajo-zieht-ausstellung-aus-fotografiska-berlin-zurueck",
+   "https://www.ifa-berlin.com/press-releases/ifa-fotografiska-volkswagenr-open-call-05-2026",
+   "https://www.northdata.com/Fotografiska%20Berlin%20GmbH,%20Berlin/Amtsgericht%20Charlottenburg%20(Berlin)%20HRB%20207519%20B"
+  ],
+  "lat": 52.52575,
+  "lon": 13.388833,
+  "website": "https://berlin.fotografiska.com/en",
+  "visit_url": "https://berlin.fotografiska.com/en/visit",
+  "address": "Oranienburger Straße 54, 10117 Berlin",
+  "year_founded": 2023,
+  "opening_hours": "Daily 10:00 to 23:00, last entry 22:00",
+  "admission_fee": "€15; reduced €10",
+  "aliases": [
+   "Fotografiska Museum Berlin",
+   "Fotografiska Tacheles",
+   "Kunsthaus Tacheles"
+  ],
+  "field_sources": {
+   "coordinates": {
+    "urls": [
+     "https://de.wikipedia.org/wiki/Kunsthaus_Tacheles"
+    ],
+    "basis": "German Wikipedia, coordinates of the Kunsthaus Tacheles building",
+    "retrieved": "2026-12-28"
+   },
+   "opening_hours": {
+    "urls": [
+     "https://berlin.fotografiska.com/en/visit"
+    ],
+    "basis": "Museum visit page",
+    "retrieved": "2026-12-28"
+   },
+   "admission_fee": {
+    "urls": [
+     "https://berlin.fotografiska.com/en/visit"
+    ],
+    "basis": "Museum visit page",
+    "retrieved": "2026-12-28"
+   }
+  },
+  "funders": [
+   "Yoram Roth",
+   "IFA Berlin",
+   "Volkswagen R",
+   "WhiteWall"
+  ],
+  "verification": "Read the museum's visit page, the IFA Berlin release of 20 May 2026, the company register entry on North Data, and press from Artnet News, taz, Monopol, Thomas Daily and Failed Architecture. The Berliner Zeitung piece on unpaid fees and the Handelsblatt piece on Aermont are paywalled. No funder from oil, gambling, tobacco or arms was found. The bonajo withdrawal is entered as a red flag in Details, not as a map flag.",
+  "changed": true
+ }
+]
