@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1320"></script>
+  <script src="assets/load-image-data.js?v=1321"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1320">
-  <link rel="stylesheet" href="assets/sheet.css?v=1320">
-  <script src="assets/config.js?v=1320"></script>
-  <script src="assets/analytics.js?v=1320"></script>
-  <script src="assets/subtopic.js?v=1320"></script>
-  <script src="assets/record-questions.js?v=1320"></script>
-  <script src="assets/landing.js?v=1320"></script>
-  <script src="assets/names.js?v=1320"></script>
-  <script src="assets/grounding.js?v=1320"></script>
-  <script src="assets/repeats.js?v=1320"></script>
-  <script src="assets/plain-words.js?v=1320"></script>
-  <script src="assets/critic-answer.js?v=1320"></script>
-  <script src="assets/intro-narration.js?v=1320"></script>
-  <script src="assets/first-search.js?v=1320"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1321">
+  <link rel="stylesheet" href="assets/sheet.css?v=1321">
+  <script src="assets/config.js?v=1321"></script>
+  <script src="assets/analytics.js?v=1321"></script>
+  <script src="assets/subtopic.js?v=1321"></script>
+  <script src="assets/record-questions.js?v=1321"></script>
+  <script src="assets/landing.js?v=1321"></script>
+  <script src="assets/names.js?v=1321"></script>
+  <script src="assets/grounding.js?v=1321"></script>
+  <script src="assets/repeats.js?v=1321"></script>
+  <script src="assets/plain-words.js?v=1321"></script>
+  <script src="assets/critic-answer.js?v=1321"></script>
+  <script src="assets/intro-narration.js?v=1321"></script>
+  <script src="assets/first-search.js?v=1321"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1320"></script>
+  <script src="assets/load-image.js?v=1321"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1222,7 +1222,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=f3736a10a43d72bd"></script>
-  <script src="assets/money-ids.js?v=1320"></script>
+  <script src="assets/money-ids.js?v=1321"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7531,6 +7531,26 @@ return maplibregl$1;
       // Now it runs once a frame, after the markers have moved; a tag's four positions are measured once, as offsets from its pin,
       // and only again when the tag changes size; and a tag that had a place keeps it, on the same side, until something takes it.
       const tagOffsetCache = new WeakMap();
+      // A name of three words or fewer stays on one line; a longer one is set in two even lines, or three when it is very long
+      // (user, 27 Dec 2026). No line ends on a small word such as "of".
+      window.tagLines = (text, name) => {
+        const words = text.split(/\s+/).filter(Boolean);
+        if ((name || text).split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length <= 3 || text.length <= 20) return text;
+        const small = /^(of|the|and|for|in|de|du|des|del|della|di|da|la|le|les|el|y|e|et|der|die|das|und|für|van|von|at|a|an|&|[-–—|\/])$/i;
+        const n = text.length > 56 ? 3 : 2;
+        let best = null;
+        const walk = (from, left, lines) => {
+          if (left === 1) {
+            const all = lines.concat(words.slice(from).join(' '));
+            const cost = Math.max(...all.map(l => l.length)) + all.slice(0, -1).filter(l => small.test(l.split(' ').pop())).length * 6;
+            if (!best || cost < best.cost) best = { cost, all };
+            return;
+          }
+          for (let i = from + 1; i <= words.length - left + 1; i++) walk(i, left - 1, lines.concat(words.slice(from, i).join(' ')));
+        };
+        walk(0, n, []);
+        return best ? best.all.join('\n') : text;
+      };
       const TAG_SIDES = ['label-pos-top', 'label-pos-bottom', 'label-pos-right', 'label-pos-left'];
       function tagOffsets(lbl, pin, pr, poster) {
         const key = lbl.offsetWidth + 'x' + lbl.offsetHeight + (poster ? 'p' : '') + (pin.classList.contains('popup-active') ? 'a' : '');
@@ -7631,15 +7651,15 @@ return maplibregl$1;
           it.offs = tagOffsets(it.lbl, it.pin, it.pr, poster);
           const up = it.shade;
           if (!up) return;
-          // Each place, moved from the space's point to the outline's own edge. TAIL is the room the tag's tail takes.
-          const TAIL = 11, midX = (up.left + up.right) / 2, midY = (up.top + up.bottom) / 2, moved = {};
+          // Each place, moved from the space's point to the outline's own edge. TAIL is the gap between the two.
+          const TAIL = 6, midX = (up.left + up.right) / 2, midY = (up.top + up.bottom) / 2, moved = {};
           TAG_SIDES.forEach(side => {
             const o = it.offs[side];
             if (!o) return;
             const l = it.pr.left + o.l, t = it.pr.top + o.t;
             let x = side === 'label-pos-right' ? up.right + TAIL - l : side === 'label-pos-left' ? up.left - TAIL - o.w - l : midX - o.w / 2 - l;
             const y = side === 'label-pos-top' ? up.top - TAIL - o.h - t : side === 'label-pos-bottom' ? up.bottom + TAIL - t : midY - o.h / 2 - t;
-            // Over or under, a long name near the map's edge slides in from it; its tail stays on the building.
+            // Over or under, a long name near the map's edge slides in from it, still over the building.
             let tail = 0;
             if (view && (side === 'label-pos-top' || side === 'label-pos-bottom')) {
               const room = Math.max(0, o.w / 2 - 14), by = Math.max(view.left + 2 - (l + x), 0) - Math.max(l + x + o.w - (view.right - 2), 0);
@@ -7682,7 +7702,7 @@ return maplibregl$1;
             const r = boxAt(side, BUFFER);
             if (!r) continue;
             if (free(r) && clear(r)) { best = { side, r }; break; }
-            // Over or under its building a name may also stand to one side of its tail, as far as the tail stays on it.
+            // Over or under its building a name may also stand to one side, as far as it still overhangs the building's middle.
             const d = it.lift && it.lift[side], room = d && (side === 'label-pos-top' || side === 'label-pos-bottom') ? Math.floor(it.offs[side].w / 2 - 14) : 0;
             const slid = room > 0 ? [room, -room, Math.round(room / 2), -Math.round(room / 2)].map(k => k + d.tail).filter(k => Math.abs(d.tail - k) <= room).map(k => ({ k, r: { left: r.left + k, right: r.right + k, top: r.top, bottom: r.bottom } })).find(q => free(q.r) && clear(q.r)) : null;
             if (slid) { it.lift[side] = { x: d.x + slid.k, y: d.y, tail: d.tail - slid.k }; best = { side, r: slid.r }; break; }
@@ -7710,8 +7730,7 @@ return maplibregl$1;
           const lbl = it.lbl;
           TAG_SIDES.forEach(c => { if (c !== it.side && lbl.classList.contains(c)) lbl.classList.remove(c); });
           if (it.side && !lbl.classList.contains(it.side)) lbl.classList.add(it.side);
-          const d = it.lift && it.side ? it.lift[it.side] : null, at = d ? d.x + 'px ' + d.y + 'px' : '', tail = d && d.tail ? d.tail + 'px' : '';
-          if (lbl.style.getPropertyValue('--tail-x') !== tail) lbl.style.setProperty('--tail-x', tail);
+          const d = it.lift && it.side ? it.lift[it.side] : null, at = d ? d.x + 'px ' + d.y + 'px' : '';
           if (it.pin && it.pin.classList.contains('pin-drawn') !== !!it.drawn) it.pin.classList.toggle('pin-drawn', !!it.drawn);
           if (lbl.dataset.lift !== at) { lbl.dataset.lift = at; lbl.style.translate = at; }
           if (lbl.classList.contains('collision-occluded') !== it.occluded) lbl.classList.toggle('collision-occluded', it.occluded);
@@ -10058,9 +10077,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
 
         const nameSpan = document.createElement('span');
         nameSpan.className = 'inst-pin-label-name';
-        // The whole name is in the badge; the CSS cuts it at 22ch with an ellipsis and opens it out on hover, focus and selection.
         const pinYearWords = window.atlasYearWords ? window.atlasYearWords(inst) : '';
-        nameSpan.textContent = inst.name + (pinYearWords ? ', ' + pinYearWords : '');
+        nameSpan.textContent = tagLines(inst.name + (pinYearWords ? ', ' + pinYearWords : ''), inst.name);
         nameSpan.setAttribute('aria-hidden', 'true');
         if (pinYearWords) { pinEl.setAttribute('data-closed', ''); labelEl.setAttribute('aria-label', inst.name + ', ' + pinYearWords); }
         if (inst.tier === 'A' || inst.tier === 'B') labelEl.setAttribute('data-tier', inst.tier);
@@ -12014,14 +12032,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1320';
+    const ATLAS_RELEASE = 'culture-atlas-v1321';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1320').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1321').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12796,9 +12814,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
     window.atlasPaintSpaceMark = atlasPaintSpaceMark;
     window.atlasMarkR = atlasMarkR;
-    // How far a name's bubble stands off its mark: the tail's length.
+    // How far a name's tag stands off its mark.
     const ATLAS_TAIL = 6;
-    const SEL_RING_OUT = 1.5;   // air round the picked mark (it has no ring since 23 Nov 2026), kept clear by its name's tail and the funders' names
+    const SEL_RING_OUT = 1.5;   // air round the picked mark (it has no ring since 23 Nov 2026), kept clear by its name and the funders' names
     window.atlasDropPinRefresh = () => scheduleRender();
 
     let renderFrameId = 0;
@@ -13231,53 +13249,32 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         };
         // The type and outline colour of a city label, and of the card it opens into.
         const pillTextColor = (tier) => isGossipModeActive ? (GLOBE_LIGHT ? '#2a6010' : '#cfcfba') : (tier && typeof tier === 'object' ? spaceInk(tier, GLOBE_LIGHT) : tierInk(tier, GLOBE_LIGHT));
-        // A NAME IS A BUBBLE, as on the street map (sheet.css, #cityMapContainer.street-poster .inst-pin-label): ink, the
-        // name in the ground's colour, corners of 7px, and a tail toward its mark. It replaces the city's outlined pill and
+        // A NAME IS A PLAIN RECTANGLE, no tail and no round corners (user, 27 Dec 2026), as on the street map (sheet.css, #cityMapContainer.street-poster .inst-pin-label): ink, the
+        // name in the ground's colour. It replaces the city's outlined pill and
         // the space's plain coloured name of 16 Nov; the grade's colour is now on the mark. The box measured is the size the
         // old pill was (the name's width + 28, or + ATLAS_SEL_PAD; 22 or ATLAS_SEL_H high), so every hit box and clash
-        // test holds; the bubble is drawn 5px in from each end of it. `mark` is the mark the tail points at: its centre and
+        // test holds; the bubble is drawn 5px in from each end of it. `mark` is the mark it names: its centre and
         // radius. Ground on ink is 21:1 on the light theme and 14:1 or better on the dark.
         const drawPillLabel = (text, cx0, cy0, active, tier, mark) => {
           ctx.save();
           ctx.font = active ? atlasSelFont() : atlasMonoFont();
           const w = ctx.measureText(text).width + (active ? ATLAS_SEL_PAD : 28), h = active ? ATLAS_SEL_H : 22;
           const x0 = Math.round(cx0 - w / 2), y0 = Math.round(cy0 - h / 2);
-          const inset = active ? 7 : 5, bx0 = x0 + inset, bw0 = w - 2 * inset, rr = active ? 9 : 7;
-          // The tail toward the mark is part of the bubble's outline, filled with it in one path, so it never reads as a
-          // loose chevron over the ground (user, 20 Nov 2026: "fill in and attach triangle part of badge"). tail is
-          // [x, tip y, side]: side 1 hangs it from the foot, -1 stands it on the head.
-          let tail = null;
-          if (mark && !mark.side) {
-            const tx = Math.max(bx0 + rr + 6, Math.min(bx0 + bw0 - rr - 6, mark.x));
-            const below = mark.y - mark.r - 1, above = mark.y + mark.r + 1;
-            if (below > y0 + h) tail = [tx, Math.min(below, y0 + h + 9), 1];
-            else if (above < y0) tail = [tx, Math.max(above, y0 - 9), -1];
-          }
-          const box = () => {
-            ctx.beginPath();
-            ctx.moveTo(bx0 + rr, y0);
-            if (tail && tail[2] < 0) { ctx.lineTo(tail[0] - 6, y0); ctx.lineTo(tail[0], tail[1]); ctx.lineTo(tail[0] + 6, y0); }
-            ctx.arcTo(bx0 + bw0, y0, bx0 + bw0, y0 + h, rr);
-            ctx.arcTo(bx0 + bw0, y0 + h, bx0, y0 + h, rr);
-            if (tail && tail[2] > 0) { ctx.lineTo(tail[0] + 6, y0 + h); ctx.lineTo(tail[0], tail[1]); ctx.lineTo(tail[0] - 6, y0 + h); }
-            ctx.arcTo(bx0, y0 + h, bx0, y0, rr);
-            ctx.arcTo(bx0, y0, bx0 + bw0, y0, rr);
-            ctx.closePath();
-          };
+          const inset = active ? 7 : 5, bx0 = x0 + inset, bw0 = w - 2 * inset;
+          const box = () => { ctx.beginPath(); ctx.rect(bx0, y0, bw0, h); };
           // On the dark theme the bubble is dark too (user, 20 Nov 2026: "make button and map call outs dark color on dark
           // mode"): black, the name in the light ink (19:1), with a thin pale edge so it keeps its shape on the dark ground.
           // The light theme keeps the ink bubble with the name in the ground's colour.
-          // A space's name (tier is its record) is filled with its grade's colour, so a space's tag never reads as a
-          // city's (user, 20 Nov 2026: "fix museum tag color"). The light theme's grade inks are dark, so the name is
-          // white on them (5:1 or better); the dark theme's are bright, so the name is black on them.
-          const spaceFill = !isGossipModeActive && tier && typeof tier === 'object' ? spaceInk(tier, GLOBE_LIGHT) : null;
-          const bubFill = spaceFill || (GLOBE_LIGHT ? G_TEXT : '#000000');
-          const bubInk = spaceFill ? (GLOBE_LIGHT ? '#ffffff' : '#000000') : (GLOBE_LIGHT ? G_GROUND : '#f4f4f4');
+          // A space's name (tier is its record) is the ground with its outline and words in the map's grey, as on the street map
+          // (user, 27 Dec 2026), so a space's tag never reads as a city's, which is filled.
+          const spaceGrey = tier && typeof tier === 'object' ? (isGossipModeActive ? (GLOBE_LIGHT ? '#000000' : '#cfcfba') : (GLOBE_LIGHT ? '#404040' : '#c0c0c0')) : null;
+          const bubFill = spaceGrey ? G_GROUND : (GLOBE_LIGHT ? G_TEXT : '#000000');
+          const bubInk = spaceGrey || (GLOBE_LIGHT ? G_GROUND : '#f4f4f4');
           // A hairline of the ground round the bubble parts it from a mark or another bubble under it.
           box(); ctx.strokeStyle = G_GROUND; ctx.lineWidth = 2; ctx.stroke();
           ctx.fillStyle = bubFill;
           if (mark && mark.side) {
-            // A name beside its mark: a hairline from the bubble's near edge to the mark, in place of the tail.
+            // A name beside its mark: a hairline from the bubble's near edge to the mark.
             const ex = mark.x < bx0 ? bx0 : bx0 + bw0, ey = Math.max(y0 + 5, Math.min(y0 + h - 5, mark.y));
             const d = Math.hypot(mark.x - ex, mark.y - ey);
             if (d > mark.r + 2) {
@@ -13286,21 +13283,21 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
               ctx.lineWidth = 1.2; ctx.strokeStyle = GLOBE_LIGHT ? G_TEXT : 'rgba(244, 244, 244, 0.7)'; ctx.stroke();
             }
           } else if (mark) {
-            const tx = Math.max(bx0 + rr + 6, Math.min(bx0 + bw0 - rr - 6, mark.x));
+            const tx = Math.max(bx0 + 6, Math.min(bx0 + bw0 - 6, mark.x));
             const below = mark.y - mark.r - 1, above = mark.y + mark.r + 1;
-            // A name set a row off its mark (mark.far, a city name clearing its neighbours' marks) carries on from the tail's
-            // point to the mark in a hairline of the bubble's ink.
+            // A name set a row off its mark (mark.far, a city name clearing its neighbours' marks) is joined
+            // to it by a hairline of the tag's ink.
             const gap = below > y0 + h ? below - (y0 + h + 9) : above < y0 ? (y0 - 9) - above : 0;
             if (mark.far && gap > 0) {
-              const from = below > y0 + h ? y0 + h + 9 : y0 - 9, to = below > y0 + h ? below : above;
+              const from = below > y0 + h ? y0 + h : y0, to = below > y0 + h ? below : above;
               ctx.beginPath(); ctx.moveTo(tx, from); ctx.lineTo(mark.x, to);
               ctx.lineWidth = 1.2; ctx.strokeStyle = GLOBE_LIGHT ? G_TEXT : 'rgba(244, 244, 244, 0.7)'; ctx.stroke();
             }
           }
           box(); ctx.fill();
-          if (!GLOBE_LIGHT) {
+          if (spaceGrey || !GLOBE_LIGHT) {
             box();
-            ctx.lineJoin = 'miter'; ctx.strokeStyle = 'rgba(244, 244, 244, 0.45)'; ctx.lineWidth = 1; ctx.stroke();
+            ctx.lineJoin = 'miter'; ctx.strokeStyle = spaceGrey || 'rgba(244, 244, 244, 0.45)'; ctx.lineWidth = 1; ctx.stroke();
           }
           ctx.fillStyle = bubInk;
           ctx.textAlign = 'center';
@@ -24996,27 +24993,27 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1320"></script>
-<script src="assets/note-aids.js?v=1320" defer></script>
-<script src="assets/place-list.js?v=1320" defer></script>
-<script src="assets/chat-share.js?v=1320" defer></script>
-<script src="assets/note-files.js?v=1320" defer></script>
-<script src="assets/funding-views.js?v=1320"></script>
-<script src="assets/years.js?v=1320"></script>
-<script src="assets/layers.js?v=1320"></script>
-<script src="assets/critique-gallery-data.js?v=1320"></script>
-<script src="assets/critique-captions.js?v=1320"></script>
-<script src="assets/critique-gallery.js?v=1320"></script>
-<script src="assets/hq-detail.js?v=1320"></script>
-<script src="assets/influence-lenses.js?v=1320"></script>
-<script src="assets/influence-mode.js?v=1320"></script>
-<script src="assets/bubbles.js?v=1320" defer></script>
-<script src="assets/phone-maps.js?v=1320"></script>
-<script src="assets/desktop-maps.js?v=1320"></script>
-<script src="assets/chat-resize.js?v=1320"></script>
-<script src="assets/frame-refusers.js?v=1320"></script>
-<script src="assets/link-pane.js?v=1320"></script>
-<script src="assets/tab-suggest.js?v=1320"></script>
-<script src="assets/permalinks.js?v=1320"></script>
+<script src="assets/typeset.js?v=1321"></script>
+<script src="assets/note-aids.js?v=1321" defer></script>
+<script src="assets/place-list.js?v=1321" defer></script>
+<script src="assets/chat-share.js?v=1321" defer></script>
+<script src="assets/note-files.js?v=1321" defer></script>
+<script src="assets/funding-views.js?v=1321"></script>
+<script src="assets/years.js?v=1321"></script>
+<script src="assets/layers.js?v=1321"></script>
+<script src="assets/critique-gallery-data.js?v=1321"></script>
+<script src="assets/critique-captions.js?v=1321"></script>
+<script src="assets/critique-gallery.js?v=1321"></script>
+<script src="assets/hq-detail.js?v=1321"></script>
+<script src="assets/influence-lenses.js?v=1321"></script>
+<script src="assets/influence-mode.js?v=1321"></script>
+<script src="assets/bubbles.js?v=1321" defer></script>
+<script src="assets/phone-maps.js?v=1321"></script>
+<script src="assets/desktop-maps.js?v=1321"></script>
+<script src="assets/chat-resize.js?v=1321"></script>
+<script src="assets/frame-refusers.js?v=1321"></script>
+<script src="assets/link-pane.js?v=1321"></script>
+<script src="assets/tab-suggest.js?v=1321"></script>
+<script src="assets/permalinks.js?v=1321"></script>
 </body>
 </html>

@@ -1870,14 +1870,22 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 :root:not([data-theme="dark"]) body.gossip-mode-active #globeViewport{background:#ffeff1!important}
 
 @layer sheet{
+/* The tag is the map's paper with its outline and its words in one grey, that of the map's own names (user, 27 Dec 2026: "no need
+   to make such a heavy color background ... outline and the text the same as the gray color"). The grade's colour is on the mark
+   and on the building's roof. */
+#cityMapContainer.street-poster .inst-pin-label{--tag-ink:#404040;--tag-paper:#fffff3}
+:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#c0c0c0;--tag-paper:#151412}
+body.gossip-mode-active #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#000;--tag-paper:#ffeff1}
+:root[data-theme="dark"] body.gossip-mode-active #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#cfcfba;--tag-paper:#000050}
 #cityMapContainer.street-poster .inst-pin-label,
 #cityMapContainer.street-poster .custom-inst-pin:hover .inst-pin-label,
 #cityMapContainer.street-poster .inst-pin-label:hover,
 #cityMapContainer.street-poster .inst-pin-label:focus-visible,
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label{height:auto!important;padding:4px 9px 5px!important;gap:0!important;background:var(--wc-ink)!important;color:var(--wc-ground)!important;border:0!important;border-radius:7px!important;box-shadow:none!important}
-#cityMapContainer.street-poster .inst-pin-label .inst-pin-label-name{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label{height:auto!important;padding:4px 9px 5px!important;gap:0!important;background:var(--tag-paper)!important;color:var(--tag-ink)!important;align-items:flex-start!important;text-align:left!important;border:1px solid var(--tag-ink)!important;border-radius:0!important;box-shadow:none!important}
+/* A plain rectangle, no tail, set from the left; a name breaks only where tagLines (index.html) breaks it, past three words (user, 27 Dec 2026). */
+#cityMapContainer.street-poster .inst-pin-label .inst-pin-label-name{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:pre!important;text-align:left!important}
 #cityMapContainer.street-poster .inst-pin-label *,
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-grade{color:var(--wc-ground)!important}
+#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-grade{color:var(--tag-ink)!important}
 #cityMapContainer.street-poster .inst-pin-label .inst-pin-label-name{font-family:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif!important;font-weight:400!important;font-size:15px!important;line-height:18px!important;letter-spacing:0!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-name{font-size:18px!important;line-height:22px!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-grade{font-family:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif!important;font-size:14px!important;line-height:17px!important}
@@ -1890,12 +1898,6 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 #cityMapContainer.street-poster .inst-pin-label.label-pos-left{right:calc(100% + 6px)!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label{bottom:calc(100% + 7px)!important}
 
-#cityMapContainer.street-poster .inst-pin-label::after{content:""!important;position:absolute!important;left:50%!important;top:calc(100% - 1px)!important;width:12px!important;height:9px!important;margin-left:-6px!important;background:var(--wc-ink)!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;pointer-events:none!important}
-/* A tag slid in from the map's edge keeps its tail on its building (--tail-x, resolveCityMarkerCollisions). */
-#cityMapContainer.street-poster .inst-pin-label:is(.label-pos-top,.label-pos-bottom)::after{translate:var(--tail-x,0) 0}
-#cityMapContainer.street-poster .inst-pin-label.label-pos-bottom::after{top:auto!important;bottom:100%!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}
-#cityMapContainer.street-poster .inst-pin-label.label-pos-right::after{left:auto!important;right:100%!important;top:50%!important;width:7px!important;height:12px!important;margin:-6px 0 0!important;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
-#cityMapContainer.street-poster .inst-pin-label.label-pos-left::after{left:100%!important;top:50%!important;width:7px!important;height:12px!important;margin:-6px 0 0!important;clip-path:polygon(0 0,100% 50%,0 100%)!important}
 }
 
 :root:root:root #workBottomDock #workInputCard:not(.is-mode):not(#a):not(#b) #noteInputBlock{min-height:32px!important;padding-top:4px!important;padding-bottom:4px!important}
@@ -2102,16 +2104,9 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 }
 
 @layer sheet{
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label{background:var(--wc-mark)!important}
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label::after{background:var(--wc-mark)!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.label-pos-bottom{bottom:auto!important}
 }
 
-@layer sheet{
-  @media (max-width:767px){
-    #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-name:not(#sh-x):not(#sh-y){max-width:min(24ch,62vw)!important;overflow:hidden!important;text-overflow:ellipsis!important}
-  }
-}
 
 @layer sheet{
 :root:is(.gm-map,.gm-record) #mobileStickyInputBar #gmMapShareBtn:not(#sh-x):not(#sh-y):not(#gs1):not(#gs2){background:var(--sh-green)!important;border-color:var(--sh-green)!important;color:var(--sh-paper)!important}
@@ -2139,23 +2134,8 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 :root:root:root[data-theme="dark"] body #workInputCard #noteFormIntro .nf-to-chat.nf-to-chat:is(:hover,:focus-visible){
   background:var(--sh-share-dark)!important;border-color:var(--sh-share-dark)!important;color:#f4f4f4!important}
 
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label{--wc-ink:#000;--wc-ground:#f4f4f4;
-  box-shadow:0 0 0 1px rgba(244,244,244,.45)!important}
 
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label{--wc-tail:var(--wc-ink)}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label{--wc-tail:var(--wc-mark)}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label::after{top:100%!important;width:14px!important;height:8px!important;margin-left:-7px!important;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 0 7 8 14 0' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(0 0,100% 0,50% 100%)!important}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label.label-pos-bottom::after{top:auto!important;bottom:100%!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 8 7 0 14 8' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label.label-pos-right::after{top:50%!important;right:100%!important;left:auto!important;width:8px!important;height:14px!important;margin:-7px 0 0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' viewBox='0 0 8 14'%3E%3Cpath d='M8 0 0 7 8 14' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label.label-pos-left::after{top:50%!important;left:100%!important;width:8px!important;height:14px!important;margin:-7px 0 0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' viewBox='0 0 8 14'%3E%3Cpath d='M0 0 8 7 0 14' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(0 0,100% 50%,0 100%)!important}
 
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label{--wc-mark:#6b6b6b}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="1"] .inst-pin-label.inst-pin-label{--wc-mark:#007a80}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="2"] .inst-pin-label.inst-pin-label{--wc-mark:#0000ff}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="3"] .inst-pin-label.inst-pin-label{--wc-mark:#6e6a00}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="4"] .inst-pin-label.inst-pin-label{--wc-mark:#8a322e}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="5"] .inst-pin-label.inst-pin-label{--wc-mark:#b000b0}
 }
 
 @layer sheet{
