@@ -8,7 +8,8 @@ Each office is drawn from, in this order:
 A flat roof gets a parapet, a rim a metre wide and a metre high, so its edge is two parallel lines: Polina's references of
 27 Dec 2026 (Kazumasa Yamashita's Face House, the plans with double-lined walls). A building OpenStreetMap maps in many
 parts keeps its own roof line.
-A building mapped as a home is not drawn and its point is dropped (tools/office_points.py says why).
+A building mapped as a home is not drawn and its point is dropped (tools/office_points.py says why), except a public body's or one
+the map marks as an office: Arts Council England has a floor of a building in Manchester mapped as apartments.
 
 Usage: python3 tools/office_buildings.py [--no-ask]            write every office; --no-ask: only answers already kept
        python3 tools/office_buildings.py --check SLUG [PNG]    one office, checked, with a picture
@@ -115,7 +116,8 @@ def entries():
         s = slug(o)
         e = by.get(s)
         if not e:
-            e = by[s] = {'s': s, 'n': o['n'], 'k': o['k'], 'c': o['c'], 'a': a, 'lat': pt['lat'], 'lon': pt['lon'], 'keys': []}
+            e = by[s] = {'s': s, 'n': o['n'], 'k': o['k'], 'c': o['c'], 'a': a, 'lat': pt['lat'], 'lon': pt['lon'], 'keys': [],
+                          'public': o['k'] == 'gov' or str(pt.get('as')).startswith(('office/', 'amenity/'))}
         for key in [k, *o.get('also', [])]:
             if key not in e['keys']:
                 e['keys'].append(key)
@@ -127,7 +129,7 @@ def mapped(o, elements):
     near = [el for el in elements if (el.get('tags') or {}).get('building')]
     for el in near:
         for poly in bm.polygons(el):
-            if bm.inside(poly[0], o['lon'], o['lat']) and el['tags']['building'] in HOMES:
+            if bm.inside(poly[0], o['lon'], o['lat']) and el['tags']['building'] in HOMES and not o['public']:
                 return None, True
     m = bm.model(o, elements)
     if m:
@@ -217,7 +219,7 @@ def main():
             if m:
                 json.dump(m, open(DEST / (o['s'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
                 wrote.add(o['s'])
-            out.append({**{k: v for k, v in o.items() if k != 'keys'}, **({'m': 1} if m else {}), 'keys': o['keys']})
+            out.append({**{k: v for k, v in o.items() if k not in ('keys', 'public')}, **({'m': 1} if m else {}), 'keys': o['keys']})
         if batch[0]['s'] not in kept:
             print(f'{count}/{len(es)}, {len(wrote)} drawn', file=sys.stderr, flush=True)
     for f in DEST.glob('*.json'):

@@ -1,6 +1,7 @@
 {
 "100 North Tryon Street, Charlotte, NC 28255|Charlotte|United States": {"lat": 35.227312, "lon": -80.842235, "why": "the address finds Founders Hall, the shops beside it; this is the tower, OpenStreetMap way 341587198"},
 "17 Alexander Stamboliyski Blvd, Sofia|Sofia|Bulgaria": {"lat": 42.696729, "lon": 23.320077, "why": "OpenStreetMap node 2655808247, the ministry"},
+"2 Place Jean Millier, 92400 Courbevoie|Courbevoie|France": {"lat": 48.892812, "lon": 2.243246, "why": "OpenStreetMap relation 3071549, Tour Total Coupole"},
 "20-22 Bouboulinas Street, 10682 Athens|Athens|Greece": {"lat": 37.98871, "lon": 23.733764, "why": "OpenStreetMap relation 3015194, the ministry"},
 "411 Fifth Avenue, 7th Floor, New York, NY 10016|New York|United States": {"lat": 40.750432, "lon": -73.982891, "why": "the lookup found Pelham; this is Manhattan"},
 "4111 East 37th Street North|Wichita|United States": {"lat": 37.751415, "lon": -97.287974, "why": "OpenStreetMap way 55552176, Koch Industries Office Tower"},
@@ -18,7 +19,9 @@
 "Regionens hus, 462 80 Vänersborg|Vänersborg|Sweden": {"lat": 58.376642, "lon": 12.329077, "why": "OpenStreetMap relation 4065761, Regionens Hus"},
 "Rheinstraße 23-25, 65185 Wiesbaden|Wiesbaden|Germany": {"lat": 50.078179, "lon": 8.243199, "why": "OpenStreetMap way 75929561, the ministry"},
 "Rue Belliard 25-33, 1040 Brussels|Brussels|Belgium": {"lat": 50.841921, "lon": 4.370566, "why": "33 Rue Belliard, the last number of the address"},
+"Rue de la Loi 200, 1049 Bruxelles|Brussels|Belgium": {"lat": 50.843625, "lon": 4.382544, "why": "OpenStreetMap way 117777680, Berlaymont"},
 "Rådhusplassen 1, 0037 Oslo|Oslo|Norway": {"lat": 59.912081, "lon": 10.733725, "why": "OpenStreetMap way 24900009, Oslo rådhus"},
 "Via del Collegio Romano 27, Rome|Rome|Italy": {"lat": 41.89873, "lon": 12.480424, "why": "OpenStreetMap way 130807588, Ministero della Cultura"},
-"Waverley Court, 4 East Market Street, Edinburgh EH8 8BG|Edinburgh|United Kingdom": {"lat": 55.952059, "lon": -3.183624, "why": "OpenStreetMap relation 283091, Waverley Court"}
+"Waverley Court, 4 East Market Street, Edinburgh EH8 8BG|Edinburgh|United Kingdom": {"lat": 55.952059, "lon": -3.183624, "why": "OpenStreetMap relation 283091, Waverley Court"},
+"Малый Гнездниковский переулок 7/6, Москва|Moscow|Russia": {"lat": 55.762367, "lon": 37.605367, "why": "OpenStreetMap way 52132608, the ministry"}
 }
