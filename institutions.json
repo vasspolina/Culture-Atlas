@@ -332892,12 +332892,20 @@
         ],
         "basis": "OpenStreetMap, name lookup",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://en.narodnimuzej.me/contact/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Novice Cerovi\u0107a bb, Cetinje"
   },
   {
     "name": "Home for Cooperation",
@@ -341796,8 +341804,8 @@
       "https://www.finestresullarte.info/attualita/apre-galleria-nazionale-san-marino",
       "https://www.culturalpolicies.net/wp-content/uploads/2022/08/San-Marino-Short-Profile-July-2022.pdf"
     ],
-    "lat": 43.93715,
-    "lon": 12.44555,
+    "lat": 43.93718,
+    "lon": 12.44577,
     "country": "San Marino",
     "city": "City of San Marino",
     "website": "https://www.museidistato.sm/",
@@ -341805,7 +341813,7 @@
     "aliases": [
       "National Gallery of San Marino"
     ],
-    "visit_url": "https://www.gallerianazionale.sm",
+    "visit_url": "https://www.museidistato.sm/",
     "address": "Logge dei Volontari, Giardino dei Liburni, San Marino",
     "year_founded": 2018,
     "field_sources": {
@@ -341824,10 +341832,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.waymarking.com/waymarks/WM10KJK_Galleria_Nazionale_San_Marino_Citt_di_San_Marino_San_Marino"
+          "https://www.openstreetmap.org/#map=19/43.93718/12.44577"
         ],
-        "basis": "Coordinates logged at the gallery on Waymarking; OpenStreetMap node/6485336085 (Museo d'Arte Contemporanea) is about 15 m away",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself; OpenStreetMap does not map it",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -346941,12 +346949,20 @@
         ],
         "basis": "stated on the page",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mau.rs/en/visit-us.html"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Andre Nikoli\u0107a 14, 11000 Belgrade"
   },
   {
     "name": "National Museum of Natural History",
@@ -348144,8 +348160,8 @@
       "https://www.culture.gouv.fr/fr/nous-connaitre/organisation-du-ministere/etablissements-et-services-deconcentres/services-a-competence-nationale",
       "https://www.napoleon.org/magazine/lieux/musee-national-de-la-maison-bonaparte-ajaccio/"
     ],
-    "lat": 41.9179,
-    "lon": 8.7383,
+    "lat": 41.91797,
+    "lon": 8.73863,
     "country": "France",
     "city": "Ajaccio",
     "website": "https://musees-nationaux-malmaison.fr/musee-maisonbonaparte/",
@@ -348156,10 +348172,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3124818"
+          "https://www.openstreetmap.org/#map=19/41.91797/8.73863"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -350213,8 +350229,8 @@
       "https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/bund-und-laender-unterzeichnen-finanzierungsabkommen-fuer-die-stiftung-preussische-schloesser-und-gaerten-54-5-millionen-euro-jaehrlich-fuer-den-erhalt-von-schloessern-gaerten-und-kunstsammlungen-2461154",
       "https://www.spsg.de/schloesser-gaerten/objekt/jagdschloss-grunewald/"
     ],
-    "lat": 52.4672,
-    "lon": 13.2614,
+    "lat": 52.46735,
+    "lon": 13.26139,
     "country": "Germany",
     "city": "Berlin",
     "website": "https://www.spsg.de/schloesser-gaerten/objekt/jagdschloss-grunewald/",
@@ -350224,10 +350240,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q531032"
+          "https://www.openstreetmap.org/#map=19/52.46735/13.26139"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -350665,8 +350681,8 @@
       "https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/bund-und-laender-unterzeichnen-finanzierungsabkommen-fuer-die-stiftung-preussische-schloesser-und-gaerten-54-5-millionen-euro-jaehrlich-fuer-den-erhalt-von-schloessern-gaerten-und-kunstsammlungen-2461154",
       "https://www.spsg.de/schloesser-gaerten/objekt/bildergalerie/"
     ],
-    "lat": 52.4038,
-    "lon": 13.041,
+    "lat": 52.40391,
+    "lon": 13.04108,
     "country": "Germany",
     "city": "Potsdam",
     "website": "https://www.spsg.de/schloesser-gaerten/objekt/bildergalerie/",
@@ -350679,10 +350695,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q451555"
+          "https://www.openstreetmap.org/#map=19/52.40391/13.04108"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -350936,8 +350952,8 @@
       "https://www.srf.ch/news/zuerich-schaffhausen-centre-le-corbusier-zuerich-uebernimmt-das-kulturelle-juwel",
       "https://www.zuerich.com/en/visit/attractions/pavillon-le-corbusier"
     ],
-    "lat": 47.35635,
-    "lon": 8.551119444,
+    "lat": 47.35608,
+    "lon": 8.55093,
     "country": "Switzerland",
     "city": "Z\u00fcrich",
     "website": "https://www.pavillon-le-corbusier.ch/",
@@ -350952,10 +350968,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q638236"
+          "https://www.openstreetmap.org/#map=19/47.35608/8.55093"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -351037,8 +351053,8 @@
       "https://www.bak.admin.ch/dam/de/sd-web/Zt29AmeaubSF/BAK_JB2025_D.pdf",
       "https://www.roemerholz.ch/dam/en/sd-web/qKHzCJ4inYuG/Pressemitteilung_Wiedereroeffnung_en.pdf"
     ],
-    "lat": 47.511111111,
-    "lon": 8.731666666,
+    "lat": 47.51139,
+    "lon": 8.73163,
     "country": "Switzerland",
     "city": "Winterthur",
     "website": "http://www.roemerholz.ch",
@@ -351053,10 +351069,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q682406"
+          "https://www.openstreetmap.org/#map=19/47.51139/8.73163"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -352996,8 +353012,8 @@
       "https://www.iltirreno.it/prato/cronaca/2025/09/30/news/poggio-a-caiano-anche-i-residenti-pagano-per-entrare-nel-parco-la-minoranza-inaccettabile-1.100768283",
       "https://www.lanazione.it/prato/cronaca/visite-record-alla-villa-medicea-e3cea750"
     ],
-    "lat": 43.816448,
-    "lon": 11.055525,
+    "lat": 43.8174,
+    "lon": 11.0563,
     "country": "Italy",
     "city": "Poggio a Caiano",
     "id": "villa-medicea-poggio-a-caiano",
@@ -353009,16 +353025,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q733389"
+          "https://www.openstreetmap.org/#map=19/43.8174/11.0563"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://cultura.gov.it/luogo/villa-medicea-di-poggio-a-caiano-e-giardino"
+        ],
+        "basis": "Italian Ministry of Culture, which runs it",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Piazza de' Medici 14, 59016 Poggio a Caiano"
   },
   {
     "name": "Museo Bagatti Valsecchi",
@@ -353082,8 +353106,8 @@
       "https://www.lanazione.it/firenze/cronaca/ticket-per-ville-e-giardini-52070d10",
       "https://www.regione.toscana.it/-/villa-la-petraia"
     ],
-    "lat": 43.818977,
-    "lon": 11.235275,
+    "lat": 43.81945,
+    "lon": 11.237,
     "country": "Italy",
     "city": "Florence",
     "website": "https://www.regione.toscana.it/-/villa-la-petraia",
@@ -353097,10 +353121,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q958758"
+          "https://www.openstreetmap.org/#map=19/43.81945/11.237"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -353153,7 +353177,7 @@
         "urls": [
           "https://palazzorealegenova.cultura.gov.it/"
         ],
-        "basis": "the space's own site",
+        "basis": "Italian Ministry of Culture, which runs it",
         "retrieved": "2026-12-26"
       }
     },
@@ -353442,8 +353466,8 @@
     "sources": [
       "https://www.lanazione.it/pisa/cronaca/musei-pisani-da-rilanciare-solo-6ce60755"
     ],
-    "lat": 43.715202,
-    "lon": 10.407747,
+    "lat": 43.71469,
+    "lon": 10.40789,
     "country": "Italy",
     "city": "Pisa",
     "id": "museo-nazionale-di-san-matteo",
@@ -353453,16 +353477,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1081881"
+          "https://www.openstreetmap.org/#map=19/43.71469/10.40789"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://cultura.gov.it/luogo/museo-nazionale-di-san-matteo"
+        ],
+        "basis": "Italian Ministry of Culture, which runs it",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Piazza San Matteo in Soarta 1, 56126 Pisa"
   },
   {
     "name": "Museo del Vetro",
