@@ -131,7 +131,7 @@ def check(rec, m):
             bad.append(f'part {i}: roof {roof} does not fit between base {base} and top {top}')
         if shape not in SHAPES:
             bad.append(f'part {i}: roof shape {shape!r} is not one the page draws')
-        if top > 400:
+        if top > 450:
             bad.append(f'part {i}: {top} m high')
         for ring in rings:
             if len(ring) < 4 or ring[0] != ring[-1]:

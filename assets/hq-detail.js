@@ -59,7 +59,7 @@
     b = h('button', { type: 'button', class: 'hq-mark', 'aria-haspopup': 'dialog', 'aria-label': markName(e) });
     b.addEventListener('focus', () => { hq().hover(e); if (window.atlasHoldGlobe) window.atlasHoldGlobe(); });
     b.addEventListener('blur', () => hq().hover(null));
-    b.addEventListener('click', () => openRecord(e, b));
+    b.addEventListener('click', () => openFromMap(e, b));
     buttons.set(e, b);
     return b;
   }
@@ -94,6 +94,14 @@
     ask(e.kind === 'org' ? `Which institutions does ${e.n} fund?` : `Tell me about ${e.n} and museum board conflicts`);
   }
 
+  // A mark picked on the map opens its record and goes to its building, where that is known (assets/offices.js). A finger has
+  // no hover to show the lines first, so its first tap opens the record and the second goes in.
+  function openFromMap(e, from) {
+    const touch = window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen', again = openFor === e && panel && !panel.hidden;
+    if (!again) openRecord(e, from);
+    if (window.atlasOffices && (!touch || again)) window.atlasOffices.zoom(e);
+  }
+
   // ---- Pointer: the globe's own handlers ask these first ----
   window.atlasHqPointer = {
     hover(mx, my, dots) {
@@ -111,7 +119,7 @@
       if (named) { askInChat(named); return true; }
       const t = hq().at(mx, my, hq().reach(), dots);
       if (!t.marks.length) return false;
-      if (t.marks.length + t.spaces.length === 1) { openRecord(t.marks[0].e, null); return true; }
+      if (t.marks.length + t.spaces.length === 1) { openFromMap(t.marks[0].e, null); return true; }
       // The list is placed in the viewport's own box, and the globe's canvas starts below its top (sheet.css: the globe drops
       // below the name), so the spot is taken from the pointer's page position, not the canvas's.
       const r = viewport().getBoundingClientRect();
@@ -141,7 +149,7 @@
     const vp = viewport(); if (!vp) return;
     chooserReturn = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     const nm = t.marks.length, ns = t.spaces.length, mixed = nm > 0 && ns > 0, n = nm + ns;
-    const funders = t.marks.map(m => ({ label: m.e.n, sub: [hq().kindLabel(m.e), m.e.c].filter(Boolean).join(' / '), go: () => openRecord(m.e, null) }));
+    const funders = t.marks.map(m => ({ label: m.e.n, sub: [hq().kindLabel(m.e), m.e.c].filter(Boolean).join(' / '), go: () => openFromMap(m.e, null) }));
     const spaces = t.spaces.map(s => ({ label: s.inst.name, sub: s.inst.city || '', go: () => { if (typeof window.selectInstitution === 'function') window.selectInstitution(s.inst, false); } }));
     const title = !ns ? plural(nm, 'funder here', 'funders here') : !nm ? plural(ns, 'museum here', 'museums here') : `${n} places here`;
     const row = it => {
@@ -314,6 +322,10 @@
     const title = h('div', { class: 'hq-head' }, h('div', null, h('p', { class: 'hq-kind', text: hq().kindLabel(e) }), h('h2', { id: 'hqPanelTitle', class: 'dossier-main-heading', text: e.n })), close);
     const ask = h('button', { type: 'button', class: 'record-action', text: 'Ask in chat' });
     ask.addEventListener('click', () => askInChat(e));
+    // The way to the building for a record opened from the search, the chat or a museum's record.
+    const office = window.atlasOffices ? window.atlasOffices.of(e) : null;
+    const goIn = office ? h('button', { type: 'button', class: 'record-action', text: 'See the office' }) : null;
+    if (goIn) goIn.addEventListener('click', () => window.atlasOffices.zoom(office));
 
     // Head: the pill on the left; the place as the row's title, the address under it, then the note and the source as the row's points.
     const facts = h('ul', { class: 'd-row-list' });
@@ -325,7 +337,7 @@
     // A record with no place, address, note or website has no info row: it was a bare "Record" title with nothing under it.
     const info = where(e) || e.a || facts.childElementCount ? row('hqInfoT', where(e) || 'Record', e.a || '', facts) : null;
     const head = h('div', { class: 'record-head head-sheet rule-b hq-sheet' }, title,
-      h('div', { class: 'head-grid' }, h('div', { class: 'head-side record-actions record-action-row' }, ask), h('div', { class: 'head-main' }, info ? h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Info' }, info) : null)));
+      h('div', { class: 'head-grid' }, h('div', { class: 'head-side record-actions record-action-row' }, ask, goIn), h('div', { class: 'head-main' }, info ? h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Info' }, info) : null)));
 
     const rows = h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Names and connections' });
     // A row is shown only when it has something in it: no 'no other name', 'no space', 'None' lines (user, 3 Nov 2026).
@@ -372,6 +384,8 @@
     toTop(p);
   }
 
+  // The offices come after the first screen: a record already open then gets its button.
+  document.addEventListener('atlas:offices', () => { if (panel && !panel.hidden && openFor && openFor.kind === 'org' && window.atlasOffices.of(openFor)) fill(openFor); });
   function openRecord(e, from, keepFocusOrigin) {
     const p = ensurePanel(); if (!p) return;
     closeChooser(false);

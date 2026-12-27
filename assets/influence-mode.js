@@ -134,6 +134,7 @@
     DATA.funders.forEach(f => { delete f._ms; });
     fan = null;
     mergeStudy();
+    repick();
     followRecord();   // a record opened from a link before the funding maps were in
     if (window.scheduleRender) window.scheduleRender();
   }
@@ -142,6 +143,13 @@
   // MoMA among its museums; the rest are new dots at their offices, with MoMA as their one museum. Run once, after the
   // funding maps have joined, so a funder they name is never drawn twice.
   let studyMerged = false;
+  // A funder picked before a file was in (a link to its record) keeps the museums that file adds too: its set was made from
+  // the ledger alone, and BMW's street map in Munich said "none of 21 museums shown".
+  function repick() {
+    if (!picked) return;
+    pickedSpaces = lensIds ? new Set([...keptSpaces(picked)].filter(id => lensIds.has(id))) : keptSpaces(picked);
+    if (typeof window.atlasRefilter === 'function') window.atlasRefilter();
+  }
   function mergeStudy() {
     if (studyMerged || !merged || !DATA || !STUDY || !STUDY.funders) return;
     studyMerged = true;
@@ -161,6 +169,7 @@
       delete f._ms;
     });
     fan = null;
+    repick();
     if (window.scheduleRender) window.scheduleRender();
   }
 
@@ -216,6 +225,8 @@
   window.atlasModeListKeep = () => { const kept = on && pickedSpaces; return kept ? (i => !!(i && kept.has(i.id))) : null; };
   // Names the picked funder, so a list is written again when one funder follows another.
   window.atlasModeListKey = () => (on && picked ? picked.name : '');
+  // The museums of the funder one of these keys names, for the lines from its office over the streets (assets/layers.js).
+  window.atlasInfluenceSpaces = keys => { const f = DATA && keys.map(k => BY_FUNDER.get(k)).find(Boolean); return f ? spacesOf(f) : null; };
   function pick(f) {
     LENS = 'reach'; lensIds = null;
     picked = f; pickedSpaces = f ? keptSpaces(f) : null;
@@ -255,7 +266,8 @@
     return { dx: Math.cos(o.a) * d, dy: Math.sin(o.a) * d };
   }
   // A great-circle path from the office to a space, cut where it goes behind the globe.
-  function arc(ctx, project, r, cx, cy, a, b) {
+  // `from`: how far the funder's dot stands from its office; the line leaves from the dot and eases onto its true way.
+  function arc(ctx, project, r, cx, cy, a, b, from) {
     const rad = Math.PI / 180, v = (lon, lat) => [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];
     const p = v(a.lon, a.lat), q = v(b.lon, b.lat);
     const w = Math.acos(Math.max(-1, Math.min(1, p[0] * q[0] + p[1] * q[1] + p[2] * q[2])));
@@ -264,7 +276,8 @@
     for (let i = 0; i <= n; i++) {
       const t = i / n, s1 = w ? Math.sin((1 - t) * w) / Math.sin(w) : 1 - t, s2 = w ? Math.sin(t * w) / Math.sin(w) : t;
       const x = s1 * p[0] + s2 * q[0], y = s1 * p[1] + s2 * q[1], z = s1 * p[2] + s2 * q[2];
-      pts.push(project(Math.atan2(y, x) / rad, Math.atan2(z, Math.hypot(x, y)) / rad, r, cx, cy));
+      const pt = project(Math.atan2(y, x) / rad, Math.atan2(z, Math.hypot(x, y)) / rad, r, cx, cy);
+      pts.push(from ? Object.assign({}, pt, { x: pt.x + from[0] * (1 - t), y: pt.y + from[1] * (1 - t) }) : pt);
     }
     // On the flat (Winkel) map every point is "front", so a path that runs off one edge comes back in at the other: the
     // pen lifts there, as the coastlines do (index.html), or the two ends are joined by a straight line across the map.
@@ -669,14 +682,29 @@
     if (picked && picked.hq) {
       const byId = new Map(insts.map(i => [i.id, i]));
       const hovInst = g('hoveredInstitution'), pointed = hoverSpace || (hovInst && hovInst.id);
-      ctx.strokeStyle = ink; ctx.lineWidth = 1;
+      ctx.strokeStyle = colourOf(picked);
       pickedMap().forEach((x, id) => {
-        if (!LINES && x.open && x.direct !== false && id !== pointed) return;
         const i = byId.get(id); if (!i || typeof i.lat !== 'number') return;
         ctx.setLineDash(x.direct === false ? [1, 3] : x.open ? [] : [4, 4]);
-        arc(ctx, project, r, cx, cy, picked.hq, i);
+        ctx.lineWidth = id === pointed ? 1.8 : 0.9;
+        arc(ctx, project, r, cx, cy, picked.hq, i, OFF.get(picked));
       });
       ctx.setLineDash([]);
+    }
+    // The funder pointed at shows its ties before any click (user, 27 Dec 2026: "with the hover, I could see the connections
+    // between funder and other places, museums"): a line from its dot to each of its museums, a small dot at each end. The
+    // same marks as a picked funder's: dashed where every tie has ended. Until then only a click showed the museums.
+    if (hover && hover !== picked && hover.hq) {
+      const byId = new Map(insts.map(i => [i.id, i])), ends = [];
+      ctx.strokeStyle = ctx.fillStyle = colourOf(hover); ctx.lineWidth = 0.9;
+      mapSpaces(hover).forEach((x, id) => {
+        const i = byId.get(id); if (!i || typeof i.lat !== 'number') return;
+        ctx.setLineDash(x.direct === false ? [1, 3] : x.open ? [] : [4, 4]);
+        arc(ctx, project, r, cx, cy, hover.hq, i, OFF.get(hover));
+        const pt = project(i.lon, i.lat, r, cx, cy); if (pt.front) ends.push(pt);
+      });
+      ctx.setLineDash([]);
+      ctx.beginPath(); ends.forEach(q => { ctx.moveTo(q.x + 2.5, q.y); ctx.arc(q.x, q.y, 2.5, 0, Math.PI * 2); }); ctx.fill();
     }
     // A space opened in the mode (its record's Money map button, the search, the chat) is joined to each funder's office, as
     // the old money map set a space's funders round it; those funders' names are placed first.
@@ -1124,8 +1152,14 @@
       const sp = spaceAt(mx, my);
       if (sp) { if (typeof window.selectInstitution === 'function') window.selectInstitution(sp, false); return true; }
       const f = hitAt(mx, my); if (!f) return false;
+      // A click goes to the funder's building, where that is known (assets/offices.js). A finger has no hover, so its first
+      // tap shows the lines and the record and the second goes in.
+      const touch = window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen', OF = window.atlasOffices;
+      const goIn = () => !!(OF && OF.zoom({ key: f.key, keys: f.keys, name: f.name, hq: f.hq }));
+      if (picked === f && goIn()) return true;
       if (picked === f) { pick(null); if (typeof window.atlasHqClose === 'function') window.atlasHqClose(); return true; }
       openFunder(f.key, true);
+      if (!touch) goIn();
       return true;
     }
   };
@@ -1405,6 +1439,7 @@ ${body}
   // they are all in view already, or for a click on the funder's dot, which leaves the map where the visitor put it.
   function frame(f) {
     if (!on || typeof window.flyTo !== 'function' || !window.getView || !window.getBaseRadius) return;
+    if (typeof window.getIsCityStreetViewActive === 'function' && window.getIsCityStreetViewActive()) return;   // the street map is in front, on the funder's building
     const byId = new Map((g('ALL_INSTITUTIONS') || []).map(i => [i.id, i])), pts = f.hq ? [f.hq] : [];
     keptSpaces(f).forEach(id => { const i = byId.get(id); if (i && typeof i.lat === 'number') pts.push(i); });
     if (!pts.length) return;

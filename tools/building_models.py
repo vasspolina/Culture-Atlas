@@ -323,49 +323,54 @@ def model(rec, elements):
     return {'o': [rounded(r) for r in poly], 'p': parts}
 
 
-records = [r for r in json.load(open(ROOT / 'institutions.json', encoding='utf-8'))
-           if r.get('id') and isinstance(r.get('lat'), (int, float)) and isinstance(r.get('lon'), (int, float))]
-if only:
-    records = [r for r in records if r['id'] in only]
-if limit:
-    records = records[:limit]
+def main():
+    records = [r for r in json.load(open(ROOT / 'institutions.json', encoding='utf-8'))
+               if r.get('id') and isinstance(r.get('lat'), (int, float)) and isinstance(r.get('lon'), (int, float))]
+    if only:
+        records = [r for r in records if r['id'] in only]
+    if limit:
+        records = records[:limit]
 
-dest = ROOT / 'assets' / 'buildings'
-dest.mkdir(exist_ok=True)
-index = dest / 'index.json'
-have = set(json.load(open(index, encoding='utf-8'))) if index.exists() else set()
-# Buildings drawn by hand (tools/buildings_by_hand.py) are left as they are: not asked for, not overwritten, not removed.
-by_hand = dest / 'by_hand.json'
-kept = set(json.load(open(by_hand, encoding='utf-8'))) if by_hand.exists() else set()
-records = [r for r in records if r['id'] not in kept]
-have |= kept
-asked, failed = set(), 0
-for at in range(0, len(records), BATCH):
-    batch = records[at:at + BATCH]
-    d = ask(batch)
-    if d is None:
-        failed += len(batch)
-        print(f'  no answer for {[r["id"] for r in batch]}', file=sys.stderr)
-        continue
-    for r in batch:
-        asked.add(r['id'])
-        m = model(r, d['elements'])
-        f = dest / (r['id'] + '.json')
-        if m:
-            json.dump(m, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-            have.add(r['id'])
-        else:
-            have.discard(r['id'])
-            if f.exists():
+    dest = ROOT / 'assets' / 'buildings'
+    dest.mkdir(exist_ok=True)
+    index = dest / 'index.json'
+    have = set(json.load(open(index, encoding='utf-8'))) if index.exists() else set()
+    # Buildings drawn by hand (tools/buildings_by_hand.py) are left as they are: not asked for, not overwritten, not removed.
+    by_hand = dest / 'by_hand.json'
+    kept = set(json.load(open(by_hand, encoding='utf-8'))) if by_hand.exists() else set()
+    records = [r for r in records if r['id'] not in kept]
+    have |= kept
+    asked, failed = set(), 0
+    for at in range(0, len(records), BATCH):
+        batch = records[at:at + BATCH]
+        d = ask(batch)
+        if d is None:
+            failed += len(batch)
+            print(f'  no answer for {[r["id"] for r in batch]}', file=sys.stderr)
+            continue
+        for r in batch:
+            asked.add(r['id'])
+            m = model(r, d['elements'])
+            f = dest / (r['id'] + '.json')
+            if m:
+                json.dump(m, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+                have.add(r['id'])
+            else:
+                have.discard(r['id'])
+                if f.exists():
+                    f.unlink()
+        print(f'{min(at + BATCH, len(records))}/{len(records)} asked, {len(have)} kept', file=sys.stderr, flush=True)
+
+    if not only and not limit and not failed:
+        # A whole run: a file whose record is gone from the atlas goes too.
+        for f in dest.glob('*.json'):
+            if f.name not in ('index.json', 'by_hand.json') and f.stem not in asked and f.stem not in kept:
                 f.unlink()
-    print(f'{min(at + BATCH, len(records))}/{len(records)} asked, {len(have)} kept', file=sys.stderr, flush=True)
+                have.discard(f.stem)
+    json.dump(sorted(have), open(index, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    size = sum(f.stat().st_size for f in dest.glob('*.json')) // 1024
+    print(f'{len(have)} buildings in {dest.relative_to(ROOT)}/ ({size} KB); {failed} records got no answer')
 
-if not only and not limit and not failed:
-    # A whole run: a file whose record is gone from the atlas goes too.
-    for f in dest.glob('*.json'):
-        if f.name not in ('index.json', 'by_hand.json') and f.stem not in asked and f.stem not in kept:
-            f.unlink()
-            have.discard(f.stem)
-json.dump(sorted(have), open(index, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-size = sum(f.stat().st_size for f in dest.glob('*.json')) // 1024
-print(f'{len(have)} buildings in {dest.relative_to(ROOT)}/ ({size} KB); {failed} records got no answer')
+
+if __name__ == '__main__':
+    main()
