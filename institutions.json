@@ -322721,7 +322721,8 @@
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
-    "watch": "The EU-backed Sound Connects Fund paid for one of its projects by 2024. It takes part in a British-funded digitisation project (May 2026)."
+    "watch": "The EU-backed Sound Connects Fund paid for one of its projects by 2024. It takes part in a British-funded digitisation project (May 2026).",
+    "website": "https://www.morijamuseum.org/"
   },
   {
     "name": "CACAU, Casa das Artes Cria\u00e7\u00e3o Ambiente Utopias",
@@ -332784,8 +332785,8 @@
       "https://www.theartnewspaper.com/2025/06/09/albanian-dictators-fortress-like-palace-becomes-hub-for-artistic-experimentation",
       "https://artexplora.org/en/les-residences-dartistes-tirana-residents"
     ],
-    "lat": 41.3207683,
-    "lon": 19.8170263,
+    "lat": 41.321035,
+    "lon": 19.817209,
     "country": "Albania",
     "city": "Tirana",
     "website": "https://artexplora.org/en",
@@ -332800,10 +332801,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Vila%2031%2C%20Tirana"
+          "https://www.openstreetmap.org/#map=19/41.321035/19.817209"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -340435,8 +340436,8 @@
       "https://nkwazimagazine.com/5-art-galleries-in-lusaka-you-need-to-visit",
       "https://artreview.com/zambias-artist-run-institutions/"
     ],
-    "lat": -15.396815,
-    "lon": 28.312895,
+    "lat": -15.39697,
+    "lon": 28.31268,
     "country": "Zambia",
     "city": "Lusaka",
     "id": "henry-tayali-gallery-lusaka",
@@ -340448,10 +340449,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://ca.trip.com/travel-guide/attraction/lusaka/henry-tayali-gallery-61850697/?curr=CAD&locale=en-CA"
+          "https://www.openstreetmap.org/#map=19/-15.39697/28.31268"
         ],
-        "basis": "Map pin on the Trip.com listing; its plus code J837+75C decodes to the same point",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself; OpenStreetMap maps it without a name",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -347183,8 +347184,8 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Saraj_(Resen)"
     ],
-    "lat": 41.088333333,
-    "lon": 21.016111111,
+    "lat": 41.08813,
+    "lon": 21.0159,
     "country": "North Macedonia",
     "city": "Resen",
     "id": "saraj-resen",
@@ -347195,10 +347196,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3133611"
+          "https://www.openstreetmap.org/#map=19/41.08813/21.0159"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -352177,8 +352178,8 @@
       "https://www.artribune.com/attualita/2011/11/accademici-contemporanei/",
       "https://www.turismoroma.it/it/luoghi/accademia-nazionale-di-san-luca"
     ],
-    "lat": 41.90166,
-    "lon": 12.483586,
+    "lat": 41.901557,
+    "lon": 12.4837,
     "country": "Italy",
     "city": "Rome",
     "website": "https://accademiasanluca.it/",
@@ -352192,10 +352193,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q338523"
+          "https://www.openstreetmap.org/#map=19/41.901557/12.4837"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -355118,8 +355119,8 @@
       "https://museumjorn.dk/en/upcoming-exhibitions/",
       "https://www.st-group.com/investor/shareholder-information"
     ],
-    "lat": 56.16115,
-    "lon": 9.55838,
+    "lat": 56.161314,
+    "lon": 9.558602,
     "country": "Denmark",
     "city": "Silkeborg",
     "website": "http://www.museumjorn.dk",
@@ -355129,10 +355130,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3125109"
+          "https://www.openstreetmap.org/#map=19/56.161314/9.558602"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -357271,8 +357272,8 @@
       "https://www.oldham.gov.uk/news/article/2674/two_of_oldhams_best_used_public_venues_to_benefit_from_560000_plus_funding_boost",
       "https://www.artfund.org/explore/museums-and-galleries/gallery-oldham"
     ],
-    "lat": 53.5403,
-    "lon": -2.10917,
+    "lat": 53.540156,
+    "lon": -2.109254,
     "country": "UK",
     "city": "Oldham",
     "website": "https://hla.oldham.gov.uk/gallery/",
@@ -357283,10 +357284,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5518996"
+          "https://www.openstreetmap.org/#map=19/53.540156/-2.109254"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
