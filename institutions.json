@@ -358759,8 +358759,8 @@
       "https://www.bahianoticias.com.br/noticia/284853-com-celebracao-a-cultura-museu-de-arte-contemporanea-da-bahia-inaugura-em-salvador",
       "https://www.ba.gov.br/ipac/noticias/2026-10/10131/exposicao-de-paulo-bruscky-no-macbahia-chega-ultima-semana-apos-receber"
     ],
-    "lat": -12.99781,
-    "lon": -38.52545,
+    "lat": -12.99794,
+    "lon": -38.52558,
     "country": "Brazil",
     "city": "Salvador",
     "id": "mac-bahia-salvador",
@@ -358773,10 +358773,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10333619"
+          "https://www.openstreetmap.org/#map=19/-12.99794/-38.52558"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -362380,8 +362380,8 @@
       "https://koihm.ru/wp-content/uploads/2025/04/muzei39_13.pdf",
       "https://www.gov.uk/government/news/uk-sanctions-russias-second-richest-man"
     ],
-    "lat": 54.71375,
-    "lon": 20.51852222,
+    "lat": 54.7137,
+    "lon": 20.5183,
     "country": "Russia",
     "city": "Kaliningrad",
     "website": "https://koihm.ru/",
@@ -362395,10 +362395,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1194823"
+          "https://www.openstreetmap.org/#map=19/54.7137/20.5183"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       },
       "address": {
         "urls": [
@@ -374105,8 +374105,8 @@
       "https://fr.wikipedia.org/wiki/Mus%C3%A9e_national_du_Togo",
       "https://www.theartnewspaper.com/2019/11/26/togo-opens-ground-breaking-arts-centre-in-former-colonial-palace"
     ],
-    "lat": 6.130482,
-    "lon": 1.217473,
+    "lat": 6.13067,
+    "lon": 1.21797,
     "country": "Togo",
     "city": "Lom\u00e9",
     "id": "togo-national-museum-lome",
@@ -374119,10 +374119,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1960688"
+          "https://www.openstreetmap.org/#map=19/6.13067/1.21797"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the museum itself, in the Palais des Congr\u00e8s",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -375224,8 +375224,8 @@
       "https://www.tshwane.gov.za/wp-content/uploads/2026/02/08.-Council-Agenda-Community-and-Social-Development-Services-27-11-2025.pdf",
       "https://sahistory.org.za/place/pretoria-art-museum"
     ],
-    "lat": -25.747,
-    "lon": 28.213,
+    "lat": -25.7482,
+    "lon": 28.2136,
     "country": "South Africa",
     "city": "Pretoria",
     "id": "pretoria-art-museum",
@@ -375234,10 +375234,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3643223"
+          "https://www.openstreetmap.org/#map=19/-25.7482/28.2136"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself; OpenStreetMap maps its walled plot",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -387702,12 +387702,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://cultura.rj.gov.br/museu-do-inga/"
+        ],
+        "basis": "Rio de Janeiro state department of culture",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Rua Presidente Pedreira 78, Ing\u00e1, Niter\u00f3i"
   },
   {
     "name": "Museo Leonora Carrington",
@@ -394501,8 +394509,8 @@
       "https://intelpoint.co/insights/the-national-commission-for-museums-and-monuments-received-the-largest-allocation-%e2%82%a615-billion-among-the-ministrys-mdas/",
       "https://www.turkiyetoday.com/lifestyle/nigerias-kebbi-kingdom-legacy-lives-on-at-kanta-museum-3214604"
     ],
-    "lat": 12.7495,
-    "lon": 4.5367,
+    "lat": 12.74655,
+    "lon": 4.5235,
     "country": "Nigeria",
     "city": "Argungu",
     "id": "kanta-museum-argungu",
@@ -394513,10 +394521,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6365296"
+          "https://www.openstreetmap.org/#map=19/12.74655/4.5235"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the palace itself, matched to photographs of its front; OpenStreetMap does not map it",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -394678,8 +394686,8 @@
       "https://www.hurriyetdailynews.com/amp/izmirs-historic-factory-transformed-into-cultural-hub-206061",
       "https://izmirkultursanatfabrikasi.gov.tr/en/muzeler/izmir-resim-heykel-muzesi"
     ],
-    "lat": 38.436056074,
-    "lon": 27.148086564,
+    "lat": 38.43572,
+    "lon": 27.14858,
     "country": "Turkey",
     "city": "Izmir",
     "website": "https://izmirkultursanatfabrikasi.gov.tr/en/muzeler/izmir-resim-heykel-muzesi",
@@ -394693,10 +394701,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6061648"
+          "https://www.openstreetmap.org/#map=19/38.43572/27.14858"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -394804,10 +394812,18 @@
         ],
         "basis": "Page opened",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.omenka.gallery/contact"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
-    "research_retrieved": "2026-12-26b"
+    "research_retrieved": "2026-12-26b",
+    "address": "24 Ikoyi Crescent, Ikoyi, Lagos"
   },
   {
     "name": "The Queen's Gallery",
@@ -394988,8 +395004,8 @@
       "https://www.cambridge.org/core/journals/african-research-and-documentation/article/do-we-need-museums-in-the-cameroon-grassfields/6E45CDE4966E87DC19C07655E25D1FDD",
       "https://en.wikipedia.org/wiki/Mankon_Museum"
     ],
-    "lat": 6.003055555,
-    "lon": 10.104722222,
+    "lat": 6.00318,
+    "lon": 10.1047,
     "country": "Cameroon",
     "city": "Bamenda",
     "id": "mankon-museum-bamenda",
@@ -395002,10 +395018,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q108912427"
+          "https://www.openstreetmap.org/#map=19/6.00318/10.1047"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the hall itself; OpenStreetMap maps the museum as a point beside it",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -395579,12 +395595,20 @@
         ],
         "basis": "Page opened",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://arkassanat.com/iletisim/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-26b",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Fransa Sokak (1380 Sk.) No:1, Alsancak, \u0130zmir"
   },
   {
     "name": "Bursa Museum of Turkish and Islamic Art",
@@ -399103,8 +399127,8 @@
       "https://www.correio24horas.com.br/salvador/museu-em-salvador-que-guarda-mais-de-3-mil-pecas-e-joias-raras-lanca-campanha-para-reafirmar-sua-identidade-1026",
       "https://www.bahianoticias.com.br/cultura/noticia/36023-bibliotecas-e-museus-salvador-e-estado-nao-acompanham-queda-brasileira-dizem-orgaos"
     ],
-    "lat": -12.994586111,
-    "lon": -38.527163888,
+    "lat": -12.99476,
+    "lon": -38.52731,
     "country": "Brazil",
     "city": "Salvador",
     "website": "https://www.museucostapinto.com.br/",
@@ -399117,10 +399141,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10333420"
+          "https://www.openstreetmap.org/#map=19/-12.99476/-38.52731"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -399175,8 +399199,8 @@
       "https://diariodorio.com/arte-nordestina-retrata-os-460-anos-do-rio-em-mostra-no-museu-chacara-do-ceu",
       "https://diariodorio.com/o-bolao-museal-uma-dor-reveladora-museus-na-quadra-e-servidores-em-wo/index.html"
     ],
-    "lat": -22.91749,
-    "lon": -43.18288,
+    "lat": -22.91796,
+    "lon": -43.18291,
     "country": "Brazil",
     "city": "Rio de Janeiro",
     "id": "museu-da-chacara-do-ceu-rio",
@@ -399189,10 +399213,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10333663"
+          "https://www.openstreetmap.org/#map=19/-22.91796/-43.18291"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -399211,8 +399235,8 @@
       "https://portaldeprefeitura.com.br/entretenimento/2026/05/08/fim-de-semana-museus-do-recife-tem-inauguracao-de-quatro-exposicoes.html",
       "https://www.folhape.com.br/cultura/mamam-participa-da-feira-de-arte-contemporanea-de-pernambuco-confira/280094/"
     ],
-    "lat": -8.06156,
-    "lon": -34.88152,
+    "lat": -8.0614,
+    "lon": -34.88148,
     "country": "Brazil",
     "city": "Recife",
     "id": "mamam-recife",
@@ -399223,10 +399247,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10333766"
+          "https://www.openstreetmap.org/#map=19/-8.0614/-34.88148"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -399246,8 +399270,8 @@
       "https://www.correio24horas.com.br/minha-bahia/museu-de-arte-sacra-da-ufba-e-fechado-por-risco-de-desabamento-e-problemas-na-infraestrutura-0824",
       "https://atarde.com.br/politica/obra-milionaria-vai-recuperar-igreja-historica-em-salvador-1352541"
     ],
-    "lat": -12.9790088,
-    "lon": -38.515848,
+    "lat": -12.97896,
+    "lon": -38.51624,
     "country": "Brazil",
     "city": "Salvador",
     "id": "museu-de-arte-sacra-ufba-salvador",
@@ -399259,10 +399283,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10333776"
+          "https://www.openstreetmap.org/#map=19/-12.97896/-38.51624"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -399318,8 +399342,8 @@
       "https://www.correio24horas.com.br/bahia/museu-do-reconcavo-wanderley-pinho-renasce-com-protagonismo-negro-e-indigena-1225",
       "https://www.jornaldamidia.com.br/2026/12/23/museus-do-estado-divulgam-programacao-semanal-e-horarios-especiais-de-fim-de-ano/"
     ],
-    "lat": -12.7617896,
-    "lon": -38.4990271,
+    "lat": -12.76279,
+    "lon": -38.49851,
     "country": "Brazil",
     "city": "Candeias",
     "id": "museu-do-reconcavo-wanderley-pinho",
@@ -399329,16 +399353,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10333923"
+          "https://www.openstreetmap.org/#map=19/-12.76279/-38.49851"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the house itself, matched to photographs from the air",
+        "retrieved": "2026-12-27"
+      },
+      "address": {
+        "urls": [
+          "https://www.ba.gov.br/ipac/museus-0"
+        ],
+        "basis": "IPAC, the Bahia state heritage institute, which runs it",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-26b",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Via Matoim s/n, Enseada de Caboto, Candeias"
   },
   {
     "name": "Casa do Benin",
@@ -413711,8 +413743,8 @@
       "https://www.aljazeera.com/program/my-nigeria/2015/9/27/from-slave-trading-post-to-royal-prison/",
       "https://en.wikipedia.org/wiki/Old_Residency_Museum"
     ],
-    "lat": 4.9674,
-    "lon": 8.32163,
+    "lat": 4.96695,
+    "lon": 8.32116,
     "country": "Nigeria",
     "city": "Calabar",
     "id": "old-residency-museum-calabar",
@@ -413723,10 +413755,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer"
+          "https://www.openstreetmap.org/#map=19/4.96695/8.32116"
         ],
-        "basis": "Named place in the ArcGIS World Geocoder",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -413746,8 +413778,8 @@
       "https://www.maspero.eg/art-and-culture/2025/04/21/857023/\u0628\u0627\u0644\u0635\u0648\u0631-\u0641\u0639\u0627\u0644\u064a\u0627\u062a-\u0627\u0644\u064a\u0648\u0645-\u0627\u0644\u0639\u0627\u0644\u0645\u064a-\u0644\u0644\u062a\u0631\u0627\u062b-\u0628\u0645\u062a\u0627\u062d\u0641-\u0642\u0637\u0627\u0639-\u0627\u0644\u0641\u0646\u0648\u0646-\u0627\u0644\u062a\u0634\u0643\u064a\u0644\u064a\u0629",
       "https://en.wikipedia.org/wiki/Museum_of_Modern_Art_in_Egypt"
     ],
-    "lat": 31.26813,
-    "lon": 32.30774,
+    "lat": 31.26771,
+    "lon": 32.30409,
     "country": "Egypt",
     "city": "Port Said",
     "id": "el-nasr-museum-of-modern-art-port-said",
@@ -413760,10 +413792,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer"
+          "https://www.openstreetmap.org/#map=19/31.26771/32.30409"
         ],
-        "basis": "Named place in the ArcGIS World Geocoder",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the Martyrs' Memorial that houses it; OpenStreetMap does not map it",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -414701,8 +414733,8 @@
       "https://www.aps.dz/es/cultura/patrimonio/moo0ze2l-museo-nacional-cirta-reservorio-de-memoria-y-testigo-de-las-civilizaciones-sucesivas",
       "https://dome.mit.edu/handle/1721.3/111955"
     ],
-    "lat": 36.3631,
-    "lon": 6.6073,
+    "lat": 36.36288,
+    "lon": 6.60714,
     "country": "Algeria",
     "city": "Constantine",
     "website": "http://www.cirtamuseum.org.dz/",
@@ -414715,10 +414747,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16665606"
+          "https://www.openstreetmap.org/#map=19/36.36288/6.60714"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -415180,8 +415212,8 @@
       "https://monasteremontfebe.com/index.php/musee",
       "https://revues.acaref.net/wp-content/uploads/sites/3/2025/10/11-Luc-Bertrand-ONDOBO.pdf"
     ],
-    "lat": 3.915537633,
-    "lon": 11.498139199,
+    "lat": 3.91546,
+    "lon": 11.49854,
     "country": "Cameroon",
     "city": "Yaound\u00e9",
     "website": "https://monasteremontfebe.com/index.php/musee",
@@ -415194,10 +415226,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q43074951"
+          "https://www.openstreetmap.org/#map=19/3.91546/11.49854"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the monastery that houses it",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -415222,8 +415254,8 @@
       "https://en.wikipedia.org/wiki/Dar_Essid_Museum",
       "https://www.lonelyplanet.com/points-of-interest/musee-dar-essid/440276"
     ],
-    "lat": 35.827142,
-    "lon": 10.6333142,
+    "lat": 35.82715,
+    "lon": 10.63544,
     "country": "Tunisia",
     "city": "Sousse",
     "id": "dar-essid-museum-sousse",
@@ -415233,10 +415265,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16665608"
+          "https://www.openstreetmap.org/#map=19/35.82715/10.63544"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the museum itself, mapped as a point",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -415523,8 +415555,8 @@
       "https://www.theheritageportal.co.za/notice/official-opening-regiments-room-ditsong-national-museum-military-history-24-may-2026",
       "https://en.wikipedia.org/wiki/Paramount_Group"
     ],
-    "lat": -26.1633,
-    "lon": 28.042,
+    "lat": -26.1631,
+    "lon": 28.0415,
     "country": "South Africa",
     "city": "Johannesburg",
     "id": "ditsong-national-museum-of-military-history-johannesburg",
@@ -415536,10 +415568,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7565751"
+          "https://www.openstreetmap.org/#map=19/-26.1631/28.0415"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       },
       "address": {
         "urls": [
@@ -416560,8 +416592,8 @@
       "https://www.diariodepernambuco.com.br/amp/viver/2026/06/11717776-governo-de-pe-reabre-mac-igreja-de-sao-pedro-e-mosteiro-de-sao-bento-apos-reformas-veja-imagens.html",
       "https://www.diariodepernambuco.com.br/viver/2026/04/11711936-fechado-ha-10-anos-museu-de-arte-contemporanea-de-pe-deve-ser-reaberto-neste-semestre-em-olinda.html"
     ],
-    "lat": -8.016185,
-    "lon": -34.853463,
+    "lat": -8.01634,
+    "lon": -34.85337,
     "country": "Brazil",
     "city": "Olinda",
     "id": "museu-de-arte-contemporanea-de-pernambuco",
@@ -416575,10 +416607,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/786287470"
+          "https://www.openstreetmap.org/#map=19/-8.01634/-34.85337"
         ],
-        "basis": "OpenStreetMap",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself, matched to photographs of its corner; OpenStreetMap marks the house beside it",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
