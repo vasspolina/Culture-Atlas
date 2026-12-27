@@ -322142,8 +322142,8 @@
       "https://ccemalabo.aecid.es/documents/d/cc-malabo/plan-de-centro-2023-cce-malabo_guinea-ecuatorial",
       "https://cvc.cervantes.es/lengua/anuario/anuario_24/bibang-larre/p06.htm"
     ],
-    "lat": 3.7519006,
-    "lon": 8.7731526,
+    "lat": 3.752106,
+    "lon": 8.773321,
     "country": "Equatorial Guinea",
     "city": "Malabo",
     "website": "https://ccemalabo.aecid.es",
@@ -322158,10 +322158,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Centro%20Cultural%20de%20Espa%C3%B1a%2C%20Malabo"
+          "https://www.openstreetmap.org/#map=19/3.752106/8.773321"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -325509,8 +325509,8 @@
       "https://www.algerie360.com/initiee-par-lagence-algerienne-pour-le-rayonnement-culturel-residence-de-creation-dart-plastique-lafrique-au-coeur-a-dar-abdellatif/",
       "https://www.aps.dz/fr/culture/arts/mofx9dhn-regard-intime-sur-le-patrimoine-une-exposition-de-toiles-de-mohammed-es-salih-tebaibia-a-la-villa-dar-abdelatif"
     ],
-    "lat": 36.7448078,
-    "lon": 3.0730953,
+    "lat": 36.7444,
+    "lon": 3.0732,
     "country": "Algeria",
     "city": "Algiers",
     "id": "dar-abdellatif-algiers",
@@ -325522,7 +325522,16 @@
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/36.7444/3.0732"
+        ],
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      }
+    }
   },
   {
     "name": "Mus\u00e9e Public National d'Art Moderne et Contemporain d'Oran (MAMO)",
@@ -349138,12 +349147,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.musee-beaux-arts-nice.org/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "33 avenue des Baumettes, 06000 Nice"
   },
   {
     "name": "Mus\u00e9e des Beaux-Arts et d'Arch\u00e9ologie de Besan\u00e7on",
@@ -349173,12 +349190,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.mbaa.besancon.fr/infos-pratiques/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "1 place de la R\u00e9volution, 25000 Besan\u00e7on"
   },
   {
     "name": "Mus\u00e9e Matisse",
@@ -349236,13 +349261,13 @@
     "lon": 7.269536,
     "country": "France",
     "city": "Nice",
-    "website": "http://www.musee-chagall.fr/",
+    "website": "https://musees-nationaux-alpesmaritimes.fr/chagall/",
     "id": "musee-national-marc-chagall",
     "aliases": [
       "Mus\u00e9e national Message Biblique Marc Chagall",
       "mus\u00e9e Marc-Chagall"
     ],
-    "visit_url": "http://www.musee-chagall.fr/",
+    "visit_url": "https://musees-nationaux-alpesmaritimes.fr/chagall/",
     "address": "Avenue Docteur M\u00e9nard, 06000 Nice, France",
     "field_sources": {
       "coordinates": {
@@ -349362,8 +349387,8 @@
       "https://miromallorca.com/uploads/2024/11/ndp_ajuntament_patronat-fundaci-mir.doc",
       "https://www.mallorca.com/en/magazin/mallorca-society-culture/miro-grant-cut-palma"
     ],
-    "lat": 39.555,
-    "lon": 2.60916667,
+    "lat": 39.55495,
+    "lon": 2.6097,
     "country": "Spain",
     "city": "Palma",
     "website": "http://www.miromallorca.com",
@@ -349375,10 +349400,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q949576"
+          "https://www.openstreetmap.org/#map=19/39.55495/2.6097"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -349565,8 +349590,8 @@
       "https://visitandorra.com/en/culture/escaldes-engordany-centre-of-art",
       "https://www.vilaweb.cat/noticies/polemica-cancellada-exposicio-andorra-seguretat-nacional/"
     ],
-    "lat": 42.50885,
-    "lon": 1.541166,
+    "lat": 42.50889,
+    "lon": 1.54099,
     "country": "Andorra",
     "city": "Escaldes-Engordany",
     "website": "https://visitandorra.com/en/culture/escaldes-engordany-centre-of-art",
@@ -349580,10 +349605,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://visitandorra.com/en/culture/escaldes-engordany-centre-of-art"
+          "https://www.openstreetmap.org/#map=19/42.50889/1.54099"
         ],
-        "basis": "Coordinates embedded in the Visit Andorra page for Av. Carlemany 30",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -351308,8 +351333,8 @@
       "https://www.lausanne.ch/apps/agir/affaire/doc/cc/cc005a1f70324efbacb4fbcb71b2e274.pdf",
       "https://artbrut.ch/en/partners"
     ],
-    "lat": 46.5275,
-    "lon": 6.624722222,
+    "lat": 46.52732,
+    "lon": 6.6247,
     "country": "Switzerland",
     "city": "Lausanne",
     "website": "https://www.artbrut.ch",
@@ -351322,10 +351347,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2982900"
+          "https://www.openstreetmap.org/#map=19/46.52732/6.6247"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -351661,8 +351686,8 @@
       "https://www.musec.ch/wp-content/uploads/2026/06/01.-Sintesi-generale.pdf",
       "https://www.lugano.ch/en/la-mia-citta/amministrazione/dicasteri-divisioni/dicastero-cultura-sport-eventi.html"
     ],
-    "lat": 45.996444444,
-    "lon": 8.946833333,
+    "lat": 45.99635,
+    "lon": 8.94662,
     "country": "Switzerland",
     "city": "Lugano",
     "website": "https://www.musec.ch",
@@ -351676,10 +351701,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q665206"
+          "https://www.openstreetmap.org/#map=19/45.99635/8.94662"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -353289,8 +353314,8 @@
       "https://mit.gov.it/node/20392",
       "https://residenzerealisabaude.com/en/villa-della-regina/"
     ],
-    "lat": 45.058037,
-    "lon": 7.707995,
+    "lat": 45.05806,
+    "lon": 7.70833,
     "country": "Italy",
     "city": "Turin",
     "website": "https://residenzerealisabaude.com/en/villa-della-regina/",
@@ -353303,10 +353328,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q19833"
+          "https://www.openstreetmap.org/#map=19/45.05806/7.70833"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -356328,8 +356353,8 @@
       "https://www.russborough.ie/about-us/the-alfred-beit-foundation/",
       "https://www.travelextra.ie/russborough-house-draws-down-e600000-from-investment-reserves-to-support-operations/"
     ],
-    "lat": 53.141252,
-    "lon": -6.569235,
+    "lat": 53.14165,
+    "lon": -6.56953,
     "country": "Ireland",
     "city": "Blessington",
     "website": "https://www.russborough.ie/",
@@ -356341,16 +356366,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q281359"
+          "https://www.openstreetmap.org/#map=19/53.14165/-6.56953"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://www.russborough.ie/contact"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Russborough, Blessington, Co. Wicklow, W91 W284"
   },
   {
     "name": "Petworth House",
@@ -356850,7 +356883,7 @@
       "https://rhagallery.ie/us/"
     ],
     "lat": 53.3371,
-    "lon": -6.25456,
+    "lon": -6.25484,
     "country": "Ireland",
     "city": "Dublin",
     "website": "https://rhagallery.ie/",
@@ -356865,10 +356898,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5291784"
+          "https://www.openstreetmap.org/#map=19/53.3371/-6.25484"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -357536,8 +357569,8 @@
     "sources": [
       "https://opencharities.uk/ew/525774/files/2025-03-31-accounts.md"
     ],
-    "lat": 52.026,
-    "lon": -4.399,
+    "lat": 52.02591,
+    "lon": -4.3993,
     "country": "UK",
     "city": "Dre-fach Felindre",
     "website": "https://museum.wales/wool/",
@@ -357551,10 +357584,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6979452"
+          "https://www.openstreetmap.org/#map=19/52.02591/-4.3993"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
