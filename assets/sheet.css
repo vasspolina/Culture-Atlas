@@ -595,6 +595,21 @@ main#main .study{border:0!important}
 #shIndex .sh-index-row[data-g="5"] .sh-index-name,.inst-pin-label[data-g="5"],.inst-pin-label[data-g="5"] *{color:var(--g5)!important;--lc:var(--g5)}
 :root.gmd #shIndex [data-g="5"] .sh-index-dot{background:var(--g5)!important}
 .custom-inst-pin.popup-active .inst-pin-label,.custom-inst-pin.popup-active .inst-pin-label *{color:var(--sh-ink)!important}
+/* A funder's office on the street map (assets/offices.js, 27 Dec 2026): its name on the same
+   bubble as a museum's, since only a museum has a grade, after a
+   small square in its kind's colour, the colour of its dot on the globe. The square stands on the place itself where no
+   building is drawn. */
+.office-pin{--of:#a2124c}
+.office-pin[data-kind="gov"]{--of:#8250ff}
+.office-pin[data-kind="corp"]{--of:#ff351a}
+.office-pin[data-kind="found"]{--of:#3b9291}
+:root[data-theme="dark"] .office-pin{--of:#ffa0ff}
+:root[data-theme="dark"] .office-pin[data-kind="gov"]{--of:#a26bff}
+:root[data-theme="dark"] .office-pin[data-kind="corp"]{--of:#ff351a}
+:root[data-theme="dark"] .office-pin[data-kind="found"]{--of:#b8fbff}
+#cityMapContainer .office-pin .inst-pin-label .inst-pin-label-name::before{content:""!important;display:inline-block!important;position:static!important;width:8px!important;height:8px!important;margin:0 7px 1px 0!important;background:var(--of)!important}
+.office-pin-dot{width:9px;height:9px;background:var(--of)}
+.office-pin.pin-drawn .office-pin-dot{visibility:hidden}
 :root:root .custom-inst-pin:not(.popup-active):hover .inst-pin-label,:root:root .custom-inst-pin:not(.popup-active):hover .inst-pin-label *,:root:root .inst-pin-label:focus-visible,:root:root .inst-pin-label:focus-visible *{color:var(--sh-hover)!important}
 
 @media (min-width:768px){

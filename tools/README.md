@@ -100,6 +100,8 @@ Each description below is the script's own docstring; read the script for detail
 | `site_outlines.py` | The outline of each space's own ground, from OpenStreetMap, for the street map. |
 | `building_models.py` | Each space's building as OpenStreetMap maps it in three dimensions (parts, heights, roofs), for the building view: `assets/buildings/`. |
 | `buildings_by_hand.py` | Landmark buildings that OpenStreetMap maps as one flat block, or as a slab of one height, described by hand from photographs (the Guggenheim in New York, the Louvre), in the same form: `assets/buildings/`. |
+| `office_points.py` | Where each funder's head office stands, to the building (`data/office_points.json`), from the address in `assets/hq.json` or `data/office_addresses.json`; points put right by hand are in `data/office_point_fixes.json`. Private people and families are left out. |
+| `office_buildings.py` | The funders' offices as buildings, by the museums' method: `assets/offices/`. A drawing by hand goes in `tools/by_hand_offices/<slug>.py`. |
 | `update_sponsor_atlas.py` | Bring a newer Sponsor Atlas study into the records. |
 | `verify_claims.py` | Check what each record says against the sources it cites. |
 | `wikidata_pins.py` | Second pass for the pins tools/geocode_pins.py could not place: |

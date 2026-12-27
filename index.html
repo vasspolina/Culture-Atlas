@@ -7590,7 +7590,7 @@ return maplibregl$1;
         const labels = Array.from(document.querySelectorAll('.custom-inst-pin .inst-pin-label'));
         if (!labels.length) return;
 
-        const currentActiveInst = selectedInstitution;
+        const currentActiveInst = XRAY.inst && XRAY.inst.office ? XRAY.inst : selectedInstitution;
         const currentActiveId = currentActiveInst ? (currentActiveInst.id || currentActiveInst.name) : null;
         const idOf = lbl => lbl.getAttribute('data-entity-id') || lbl.getAttribute('data-name');
         const box = document.getElementById('cityMapContainer');
@@ -7619,7 +7619,7 @@ return maplibregl$1;
           // A pin's mark is the middle of its 32px box; the label's own pin is skipped when that label is tried.
           const cx = (pr.left + pr.right) / 2, cy = (pr.top + pr.bottom) / 2, h = 13;
           // Where its building is drawn large enough to see, the building is the mark: no dot stands on it (assets/atlas.css).
-          const shade = edge ? buildingShade(liftById.get(String(idOf(lbl))), edge) : null;
+          const shade = edge ? buildingShade(liftById.get(String(idOf(lbl))) || officeById(idOf(lbl)), edge) : null;
           const drawn = !!shade && Math.max(shade.right - shade.left, shade.bottom - shade.top) >= 18;
           if (shade) shades.push(shade);
           if (!drawn) pinMarks.push({ pin, left: cx - h, right: cx + h, top: cy - h, bottom: cy + h });
@@ -7805,6 +7805,7 @@ return maplibregl$1;
       cityVectorMap.on('moveend', () => {
         if (tagFrame) { cancelAnimationFrame(tagFrame); tagFrame = 0; }
         if (streetPinsMore) streetPinsMore();
+        officePinsMore();
         resolveCityMarkerCollisions();
         if (typeof xrayTownSync === 'function') xrayTownSync();
       });
@@ -8562,6 +8563,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (!inst || !inst.lat || !inst.lon) return;
 
       if (XRAY.inst && XRAY.inst !== inst) hideBuildingXray();
+      officeOpen = null; window.atlasOffices?.hold(null);
       selectedInstitution = inst;
       if (typeof updateDesktopDossier === 'function') { updateDesktopDossier(inst); }
 
@@ -8596,6 +8598,55 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       }
     }
     window.zoomToBuilding = zoomToBuilding;
+
+    // A FUNDER'S OFFICE IS A BUILDING ON THE MAP TOO (user, 27 Dec 2026: "draw the funders' offices also. Same way as the
+    // museums ... with the hover, I could see the connections between funder and other places, museums, and with the click,
+    // I could zoom in on the funder's office"). assets/offices.js holds the offices with a known building and hands each over
+    // in the shape of a space (id 'office:<slug>', lat, lon, name), so the building view, the name tags and the town of
+    // buildings below treat it as they treat a museum's. It is never the selected space: the record beside it is the
+    // funder's own (assets/hq-detail.js), and a museum that was open stays so.
+    let officeOpen = null;
+    const officeById = id => (window.atlasOffices ? window.atlasOffices.byId(id) : null);
+    function zoomToOffice(o) {
+      if (!o || !Number.isFinite(o.lat) || !Number.isFinite(o.lon)) return false;
+      if (XRAY.inst && XRAY.inst !== o) hideBuildingXray();
+      officeOpen = o; window.atlasOffices?.hold(o);
+      document.getElementById('floatingCard')?.classList.add('hidden');
+      document.querySelectorAll('.maplibregl-popup').forEach(p => p.remove());
+      if (window.innerWidth < 768 && typeof setMobileViewMode === 'function') setMobileViewMode('map');
+      if (!isCityStreetViewActive || !matchC(cityStreetViewCity, o.city)) {
+        const was = openCityQuietly;
+        openCityQuietly = true;   // the city's own sheet stays shut: the funder's record is open
+        selectedCityFilter = o.city;
+        try { openCityStreetView(o.city, o.lat, o.lon); } finally { openCityQuietly = was; }
+      }
+      if (!cityVectorMap) return false;
+      XRAY.mode = 'xray';
+      XRAY.fit = o;
+      officePinsMore(o);
+      if (xrayMapIsMock()) { showBuildingXray(o); return true; }
+      cityVectorMap.flyTo({ center: [o.lon, o.lat], zoom: 17.2, pitch: 55, bearing: 0, duration: 900, essential: true, offset: xrayFlyOffset() });
+      xrayWhenSettled(o);
+      return true;
+    }
+    window.zoomToOffice = zoomToOffice;
+    // The offices in view get a pin each once the map is close enough to stand buildings. `first`: this one whatever the view.
+    const OFFICE_PINS_MAX = 60, officePins = new Map();
+    function officePinsClear() { officePins.forEach(m => m.remove()); officePins.clear(); }
+    function officePinsMore(first) {
+      if (!window.atlasOffices || !isCityStreetViewActive || !cityVectorMap || typeof cityVectorMap.getBounds !== 'function' || typeof maplibregl === 'undefined' || xrayMapIsMock()) return;
+      const close = cityVectorMap.getZoom() >= XRAY_TOWN_ZOOM;
+      if (!close && !first && !officeOpen) { officePinsClear(); return; }
+      const b = cityVectorMap.getBounds(), c = cityVectorMap.getCenter();
+      const near = close ? window.atlasOffices.within(b.getWest(), b.getSouth(), b.getEast(), b.getNorth()) : [];
+      near.sort((p, q) => Math.hypot(p.lon - c.lng, p.lat - c.lat) - Math.hypot(q.lon - c.lng, q.lat - c.lat));
+      const want = new Set(near.slice(0, OFFICE_PINS_MAX));
+      if (first) want.add(first);
+      if (officeOpen) want.add(officeOpen);
+      officePins.forEach((m, o) => { if (!want.has(o)) { m.remove(); officePins.delete(o); } });
+      want.forEach(o => { if (!officePins.has(o)) officePins.set(o, new maplibregl.Marker({ element: window.atlasOffices.pin(o) }).setLngLat([o.lon, o.lat]).addTo(cityVectorMap)); });
+    }
+    window.atlasOfficePins = officePinsMore;
 
     // =========================================================================
     //  BUILDING X-RAY. The selected building's own outline from the map data (OpenStreetMap via the vector tiles), drawn as a
@@ -9243,7 +9294,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
 
     function xrayWhenSettled(inst) {
       if (!cityVectorMap || typeof cityVectorMap.once !== 'function') return;
-      cityVectorMap.once('idle', () => { if (selectedInstitution === inst && isCityStreetViewActive) showBuildingXray(inst); });
+      cityVectorMap.once('idle', () => { if ((selectedInstitution === inst || officeOpen === inst) && isCityStreetViewActive) showBuildingXray(inst); });
     }
     window.xrayWhenSettled = xrayWhenSettled;
 
@@ -9254,6 +9305,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     function xrayMarkSync() {
       const el = document.getElementById('cityMapContainer');
       if (el) el.classList.toggle('xray-has-building', !!(XRAY.inst && XRAY.building));
+      const open = XRAY.inst && XRAY.inst.office ? XRAY.inst.id : null;
+      document.querySelectorAll('#cityMapContainer .office-pin').forEach(p => p.classList.toggle('popup-active', p.getAttribute('data-entity-id') === open));
     }
     function xrayClearDrawing() {
       XRAY.building = null; xrayOwn.at = '';
@@ -9266,8 +9319,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (!inst || !cityVectorMap || !isCityStreetViewActive) return;
       if (XRAY.inst && XRAY.inst !== inst) xrayClearDrawing();
       XRAY.inst = inst;
-      if (xrayMapIsMock()) { XRAY.waiting = false; XRAY.building = null; xraySyncModeBar(true); renderBuildingInsidePanel(inst); return; }
-      if (!xrayLayersReady()) { XRAY.waiting = true; xrayClearDrawing(); xraySyncModeBar(true); xrayWhenSettled(inst); renderBuildingInsidePanel(inst); return; }
+      if (xrayMapIsMock()) { XRAY.waiting = false; XRAY.building = null; xraySyncModeBar(true); if (!inst.office) renderBuildingInsidePanel(inst); return; }
+      if (!xrayLayersReady()) { XRAY.waiting = true; xrayClearDrawing(); xraySyncModeBar(true); xrayWhenSettled(inst); if (!inst.office) renderBuildingInsidePanel(inst); return; }
       XRAY.waiting = false;
       // The building as OpenStreetMap maps it in three dimensions, where the atlas holds that (assets/buildings/); the tiles'
       // footprint and height otherwise, and until the file has come.
@@ -9281,6 +9334,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       xrayDraw(inst);
       if (XRAY.building) { try { xrayFacadeMark(inst, xrayFacadeGlyph(XRAY.building)); } catch (e) { /* the mark stays as it was */ } }
       xrayTownSync();
+      if (inst.office) return;   // the panel and Wikidata's photograph are a museum's
       renderBuildingInsidePanel(inst);
       fetchWikidataFacts(inst).then(() => { if (XRAY.inst === inst) { xrayDraw(inst); renderBuildingInsidePanel(inst); } });
     }
@@ -9300,11 +9354,17 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     function xrayModelOf(inst) {
       if (!inst || !inst.id) return null;
       if (xrayModels[inst.id] !== undefined) return xrayModels[inst.id];
+      if (inst.office) return inst.drawn ? undefined : null;   // a funder's office (assets/offices.js) says itself whether it has a drawing
       if (xrayModelIds && !xrayModelIds.has(inst.id)) return null;
       return undefined;
     }
     function xrayModelLoad(inst) {
       if (!inst || !inst.id || typeof fetch !== 'function') return Promise.resolve(null);
+      if (inst.office) {
+        return fetch('assets/offices/' + encodeURIComponent(inst.office) + '.json?v=' + ATLAS_RELEASE.replace(/\D+/g, ''))
+          .then(r => (r.ok ? r.json() : null)).catch(() => null)
+          .then(m => (xrayModels[inst.id] = m && Array.isArray(m.o) && Array.isArray(m.p) && m.p.length ? m : null));
+      }
       if (!xrayModelIdsAsked) xrayModelIdsAsked = fetch('assets/buildings/index.json?v=' + ATLAS_RELEASE.replace(/\D+/g, '')).then(r => (r.ok ? r.json() : [])).catch(() => []).then(ids => { xrayModelIds = new Set(Array.isArray(ids) ? ids : []); });
       return xrayModelIdsAsked.then(() => {
         if (xrayModels[inst.id] !== undefined) return xrayModels[inst.id];
@@ -9423,7 +9483,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       });
       if (!(e > w) || !(no > so)) return;
       const lat = (so + no) / 2, k = Math.cos(lat * Math.PI / 180);
-      const reach = Math.hypot((e - w) * 111320 * k, (no - so) * 111320) + top * 0.4, size = xrayMapSize();
+      const reach = Math.hypot((e - w) * 111320 * k, (no - so) * 111320) + top * (XRAY.inst && XRAY.inst.office ? 1.25 : 0.4), size = xrayMapSize();   // an office is often a tower: its height is what has to fit
       // The name stands over the building, so the building is set a little under the middle of the map in sight: on a phone
       // that is the band between the title and the card.
       const band = typeof window.atlasPhoneMapBand === 'function' ? window.atlasPhoneMapBand(true) : null;
@@ -9465,7 +9525,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // volume with a ring at the foot and the eave and a standing edge at every corner, and the roof over them. A part with a
     // courtyard keeps a flat top: the roof shapes are for a plain outline.
     function xrayShellOf(b, shell, volumes, inst) {
-      const colour = gradeKey(inst);
+      const colour = inst && inst.office ? 0 : gradeKey(inst);   // a grade is a museum's; a funder's roof stays white
       const parts = b.parts && b.parts.length ? b.parts : null;
       const h = parts ? Math.max(...parts.map(q => q.height)) : Math.max(b.height, b.base + 3);
       (parts || [{ geometry: b.geometry, base: b.base, height: h }]).forEach(q => {
@@ -9523,6 +9583,17 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       }
       return pts;
     }
+    // The shapes a drawn office covers on the screen, one per part of it, so its lines pass behind it (assets/layers.js).
+    window.atlasOfficeShape = o => {
+      const tr = cityVectorMap && cityVectorMap.transform, m = tr && tr.pixelMatrix;
+      if (!m || !o) return [];
+      const at = (x, y, z) => { const X = x * tr.worldSize, Y = y * tr.worldSize, w = m[3] * X + m[7] * Y + m[11] * z + m[15]; return w > 0 ? [(m[0] * X + m[4] * Y + m[8] * z + m[12]) / w, (m[1] * X + m[5] * Y + m[9] * z + m[13]) / w] : null; };
+      const parts = XRAY.inst === o && XRAY.building ? XRAY.building.parts : null;
+      const hull = pts => (pts.every(Boolean) && pts.length > 2 ? xrayHull(pts) : null);
+      if (parts && parts.length) return parts.map(q => hull(xrayHull((q.geometry.coordinates[0] || []).map(p => [p[0], p[1]])).flatMap(p => { const c = maplibregl.MercatorCoordinate.fromLngLat(p); return [at(c.x, c.y, q.base), at(c.x, c.y, q.height)]; }))).filter(Boolean);
+      const top = xrayTopOf(o), h = top && hull(top.map(p => at(p[0], p[1], p[2])));
+      return h ? [h] : [];
+    };
     // What tells one building from another: the first corner of its outline. Two spaces in one building have the same.
     function xrayAt(b) { const p = (xrayRings(b.geometry)[0] || [])[0]; return p ? JSON.stringify(p) : ''; }
     function xrayTownSet(segs, volumes, key) {
@@ -9537,7 +9608,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const size = xrayMapSize(), near = [];
       document.querySelectorAll('#cityMapContainer .custom-inst-pin[data-entity-id]').forEach(pin => {
         if (pin.style.display === 'none') return;
-        const inst = xrayTown.byId.get(pin.getAttribute('data-entity-id'));
+        const inst = xrayTown.byId.get(pin.getAttribute('data-entity-id')) || officeById(pin.getAttribute('data-entity-id'));
         if (!inst || (inst === XRAY.inst && XRAY.building) || !Number.isFinite(inst.lon) || !Number.isFinite(inst.lat)) return;
         let pt = null;
         try { pt = cityVectorMap.project([inst.lon, inst.lat]); } catch (e) { pt = null; }
@@ -9553,7 +9624,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           const mapped = xrayModelOf(inst);
           if (mapped === undefined) xrayModelLoad(inst).then(m => { if (m) xrayTownSync(); });
           // Its own drawing is on its way: not the tiles' rough block meanwhile, which has no courtyards and lay over a neighbour's.
-          if (mapped === undefined && xrayModelIds && xrayModelIds.has(inst.id)) return;
+          if (mapped === undefined && (inst.office || (xrayModelIds && xrayModelIds.has(inst.id)))) return;
           let b = null;
           try { b = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst)); } catch (e) { b = null; }
           if (!b || !b.geometry) return;
@@ -10231,6 +10302,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         }
       }
       isCityStreetViewActive = false;
+      officeOpen = null; officePinsClear(); window.atlasOffices?.hold(null);
       if (window.atlasStreetLayers) window.atlasStreetLayers.stop();
       const mapEl = document.getElementById('cityMapContainer');
       if (mapEl) mapEl.classList.add('hidden');
@@ -25007,6 +25079,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
 <script src="assets/critique-gallery-data.js?v=1322"></script>
 <script src="assets/critique-captions.js?v=1322"></script>
 <script src="assets/critique-gallery.js?v=1322"></script>
+<script src="assets/offices.js?v=1322"></script>
 <script src="assets/hq-detail.js?v=1322"></script>
 <script src="assets/influence-lenses.js?v=1322"></script>
 <script src="assets/influence-mode.js?v=1322"></script>

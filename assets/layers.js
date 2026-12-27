@@ -136,7 +136,7 @@
   const repaint = () => { if (typeof scheduleRender === 'function') scheduleRender(); svSchedule(); };
   function clearReach() { clearTimeout(reachTimer); reachTimer = 0; if (!REACH) return; REACH = null; if (typeof renderTop === 'function') renderTop(); repaint(); }
   function setReach(m) {
-    if (REACH && (REACH.pinned || REACH.tapped)) return;
+    if (REACH && (REACH.pinned || REACH.tapped || REACH.office)) return;
     if (m && m.key) {
       clearTimeout(reachTimer); reachTimer = 0;
       if (!REACH || REACH.key !== m.key || REACH.space !== m.space) { REACH = { key: m.key, keys: [m.key], kind: m.kind, space: m.space, name: m.name }; repaint(); }
@@ -399,8 +399,10 @@
     return c;
   }
 
+  const moneyWaits = [];
   function loadMoney(cb) {
     if (recById) return cb && cb();
+    if (cb) moneyWaits.push(cb);
     if (loading) return;
     loading = true;
     fetch('assets/money-maps.json').then(r => r.json()).then(D => {
@@ -427,7 +429,7 @@
       loading = false;
       updateCounts();
       document.dispatchEvent(new CustomEvent('atlas:money'));
-      if (cb) cb();
+      moneyWaits.splice(0).forEach(f => f());
       if (window.atlasLayerKeep()) refilter(); else repaint();
     }).catch(() => { loading = false; });
   }
@@ -581,7 +583,7 @@
   function drawReach(ctx, project, r, cx, cy) {
     if (!recById) return;
     FILTERS.forEach(t => { if (!(REACH && REACH.top === t)) drawOneReach(ctx, project, r, cx, cy, { key: t.keys[0], keys: t.keys, kind: t.kind, space: hubOf(t), name: t.name, top: t }); });
-    if (REACH) drawOneReach(ctx, project, r, cx, cy, REACH);
+    if (REACH && !(STREET && REACH.office)) drawOneReach(ctx, project, r, cx, cy, REACH);
   }
   function drawOneReach(ctx, project, r, cx, cy, R) {
     if (!kindOn(R.kind)) return;
@@ -1315,6 +1317,16 @@
     reach: () => (window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen') ? 22 : 12,
     hover(e) { if (HQ_HOV === e) return; HQ_HOV = e; repaint(); },
     select(e) { HQ_SEL = e; repaint(); },
+    // The lines from a funder's building to the museums it funds, while the building is pointed at (assets/offices.js).
+    reachOffice(o) {
+      if (!o) { if (REACH && REACH.office) clearReach(); return; }
+      if (REACH && REACH.pinned) return;
+      if (REACH && REACH.office === o) return;
+      clearTimeout(reachTimer); reachTimer = 0;
+      REACH = { key: o.keys[0], keys: o.keys, kind: o.kind, space: { lat: o.lat, lon: o.lon }, name: o.name, office: o };
+      loadMoney(() => { if (REACH && REACH.office) repaint(); });
+      repaint();
+    },
     selected: () => HQ_SEL,
     screenPos(e) { const m = HQ_HITS.find(x => x.e === e); return m ? { x: m.x, y: m.y } : null; },
     // Turn on the layer an office belongs to, so the mark being named is on the map.
@@ -1444,7 +1456,7 @@
           const n = reachOfKeys(f.keys), st = tag.a && tag.b ? `${tag.a.n} – ${tag.b.n}` : null;
           LM_HOV = { line: true, key: f.key, x: mx, y: my, col: COL[f.kind], label: f.name, sub: `${KIND_WORD[f.kind] || 'Funder'} – funds ${plural(n.n, 'museum')} in ${n.countries} ${n.countries === 1 ? 'country' : 'countries'}`, sub2: st, tip: REACH && REACH.pinned && REACH.key === f.key ? 'Pinned: click to open its page' : 'Click for details' };
         } else { LM_HOV.x = mx; LM_HOV.y = my; }
-        if (!(REACH && (REACH.pinned || REACH.tapped)) && (!REACH || REACH.key !== f.key)) { clearTimeout(reachTimer); reachTimer = 0; REACH = { key: f.key, keys: f.keys, kind: f.kind, space: f.office || tag.a || f.space, name: f.name, top: f.top, line: true }; }
+        if (!(REACH && (REACH.pinned || REACH.tapped || REACH.office)) && (!REACH || REACH.key !== f.key)) { clearTimeout(reachTimer); reachTimer = 0; REACH = { key: f.key, keys: f.keys, kind: f.kind, space: f.office || tag.a || f.space, name: f.name, top: f.top, line: true }; }
         else { clearTimeout(reachTimer); reachTimer = 0; }
         repaint();
         return true;
@@ -1589,6 +1601,83 @@
   // as they do on the globe.
   const SV = { map: null, el: null, canvas: null, raf: 0, dots: [], on: false, bound: null };
   function svSchedule() { if (SV.on && !SV.raf) SV.raf = requestAnimationFrame(svRender); }
+  // From a funder's building to the museums it funds, over the streets. Most of them are in other cities, so each line is
+  // followed from the building until it reaches its museum or leaves the clear part of the map, and there the museum is named
+  // with its city: the nearest first, as many as fit. How many there are in all stands under the building.
+  const OFFICE_LIGHT = { gov: '#8250ff', corp: '#ff351a', found: '#3b9291', priv: '#a2124c' }, OFFICE_DARK = { gov: '#a26bff', corp: '#ff351a', found: '#b8fbff', priv: '#ffa0ff' };   // as .office-pin in assets/sheet.css
+  let instById = null;
+  function drawOfficeReach(ctx, map, W, H, R) {
+    if (!keyIndex || !recById) return;
+    const merc = (lon, lat) => [lon / 360, -Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI)];
+    const back = (x, y) => [x * 360, (Math.atan(Math.exp(-y * 2 * Math.PI)) - Math.PI / 4) * 360 / Math.PI];
+    const h = R.space, a = merc(h.lon, h.lat), from = map.project([h.lon, h.lat]);
+    const pad = map.getPadding ? map.getPadding() : {}, m = 14;
+    const box = { l: (pad.left || 0) + m, r: W - (pad.right || 0) - m, t: (pad.top || 0) + m, b: H - (pad.bottom || 0) - m };
+    const inside = p => p.x >= box.l && p.x <= box.r && p.y >= box.t && p.y <= box.b;
+    const px = 1 / (512 * Math.pow(2, map.getZoom())), dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const col = (dark ? OFFICE_DARK : OFFICE_LIGHT)[R.kind] || (dark ? OFFICE_DARK : OFFICE_LIGHT).priv, ink = dark ? '#fff' : '#161616';
+    // The same museums the funder's dot counts on the globe, where the funders' map has it; else those its keys name.
+    let ids = typeof window.atlasInfluenceSpaces === 'function' ? window.atlasInfluenceSpaces(R.keys) : null;
+    if (!ids) { ids = new Set(); R.keys.forEach(k => (keyIndex.get(k) || []).forEach(id => ids.add(id))); }
+    if (!instById) { instById = new Map(); ALL_INSTITUTIONS.forEach(i => instById.set(i.id, i)); }
+    const lands = new Set();
+    const ends = [];
+    ids.forEach(id => {
+      const o = instById.get(id), rec = recById.get(id); if (rec && rec.co) lands.add(rec.co);
+      if (!o || typeof o.lat !== 'number' || (!o.lat && !o.lon)) return;
+      const b = merc(o.lon, o.lat); let dx = b[0] - a[0]; const dy = b[1] - a[1];
+      if (dx > 0.5) dx -= 1; else if (dx < -0.5) dx += 1;   // the short way round the world
+      const len = Math.hypot(dx, dy); if (len < px) return;
+      ends.push({ o, len, dx: dx / len, dy: dy / len });
+    });
+    ends.sort((p, q) => p.len - q.len);
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 1; ctx.strokeStyle = col; ctx.globalAlpha = 0.9;
+    if (inside(from)) ends.forEach(e => {
+      const step = 24 * px; let last = from;
+      e.way = [];
+      ctx.beginPath(); ctx.moveTo(from.x, from.y);
+      for (let d = step; ; d += step) {
+        const at = Math.min(d, e.len), p = map.project(back(a[0] + e.dx * at, a[1] + e.dy * at));
+        // Off the map's own edge the line runs on; the last place still clear is where its museum is named.
+        if (p.x < 0 || p.x > W || p.y < 0 || p.y > H || Math.hypot(p.x - last.x, p.y - last.y) > W) break;
+        ctx.lineTo(p.x, p.y); last = p; if (inside(p)) e.way.push(p);
+        if (at === e.len) { e.here = p; break; }
+        if (d > 300 * step) break;
+      }
+      ctx.stroke();
+    });
+    // The building stands in front of its own lines, and no name is set on it.
+    const boxes = [], shape = typeof window.atlasOfficeShape === 'function' ? window.atlasOfficeShape(R.office) : [];
+    ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
+    shape.forEach(h => { ctx.beginPath(); h.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); ctx.fill(); });
+    ctx.restore();
+    if (shape.length) { const xs = shape.flatMap(h => h.map(q => q[0])), ys = shape.flatMap(h => h.map(q => q[1])), x0 = Math.min(...xs), y0 = Math.min(...ys); boxes.push({ x: x0, y: y0, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 }); }
+    ctx.globalAlpha = 1; ctx.textBaseline = 'middle';
+    ctx.font = '400 15px "Atlas Serif", "Times New Roman", Times, "EB Garamond", serif';
+    const halo = (t, x, y) => { ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = dark ? '#151412' : '#ffffff'; ctx.strokeText(t, x, y); ctx.fillStyle = ink; ctx.fillText(t, x, y); };
+    // The names already on the map (the pins' own) and the page's buttons over it keep their place.
+    const mr = SV.el.getBoundingClientRect();
+    const taken = el => { if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return; const q = el.getBoundingClientRect(); if (q.width) boxes.push({ x: q.left - mr.left - 4, y: q.top - mr.top - 4, w: q.width + 8, h: q.height + 8 }); };
+    SV.el.querySelectorAll('.inst-pin-label').forEach(taken);
+    document.querySelectorAll('#gmdChips .gmd-chip, #gmdMapCtl, #gmdTitle, #cityViewControlBanner').forEach(taken);
+    const put = (t, x, y) => {
+      const w = ctx.measureText(t).width; if (w > box.r - box.l) return false;
+      x = Math.max(box.l, Math.min(box.r - w, x - w / 2)); y = Math.max(box.t + 10, Math.min(box.b - 10, y));
+      const b = { x: x - 6, y: y - 12, w: w + 12, h: 24 }; if (collides(b, boxes)) return false;
+      boxes.push(b); halo(t, x, y); return true;
+    };
+    if (ids.size && inside(from)) {
+      const total = `Funds ${plural(ids.size, 'museum')}` + (lands.size > 1 ? ` in ${lands.size} countries` : '');
+      const foot = shape.length ? Math.max(...shape.flatMap(h => h.map(q => q[1]))) : from.y; [22, 46, 70, 94].some(dy => [0, 0.35, -0.35, 0.7, -0.7].some(k => put(total, from.x + k * ctx.measureText(total).width, foot + dy)));
+    }
+    ends.forEach(e => {
+      if (e.here) { ctx.beginPath(); ctx.arc(e.here.x, e.here.y, 4.5, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); return; }   // its own pin names it
+      if (!e.way || !e.way.length) return;
+      const city = e.o.city || '', t = city && !e.o.name.includes(city) ? `${e.o.name}, ${city}` : e.o.name, last = e.way.length - 1;
+      [1, 0.92, 0.84, 0.76, 0.68, 0.6, 0.52].some(k => { const p = e.way[Math.round(last * k)]; return put(t, p.x, p.y); });
+    });
+    ctx.restore();
+  }
   function svRender() {
     SV.raf = 0; if (!SV.on || !SV.map || typeof ALL_INSTITUTIONS === 'undefined') return;
     const map = SV.map, W = SV.el.clientWidth, H = SV.el.clientHeight, dpr = window.devicePixelRatio || 1, cv = SV.canvas;
@@ -1615,6 +1704,7 @@
       window.atlasLayersDrawNodes(ctx, dots, r, base, sel, null, false, project, W / 2, H / 2);
       window.atlasLayersDrawTip(ctx);
       window.atlasLayersDrawLate(ctx, null);
+      if (REACH && REACH.office) drawOfficeReach(ctx, map, W, H, REACH);
     } finally { STREET = false; }
   }
   window.atlasStreetLayers = {

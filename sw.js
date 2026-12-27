@@ -21,6 +21,8 @@ const ASSETS_TO_CACHE = [
   './assets/funding-views.js',
   './assets/layers.js',
   './assets/years.js',
+  './assets/offices.js',
+  './assets/offices/index.json',
   './assets/hq-detail.js',
   './assets/influence-lenses.js',
   './assets/influence-mode.js',
