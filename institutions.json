@@ -322983,8 +322983,8 @@
       "https://allafrica.com/stories/202607020371.html",
       "https://commonwealthfoundation.com/?p=20477"
     ],
-    "lat": -1.2989783,
-    "lon": 36.8293886,
+    "lat": -1.30363,
+    "lon": 36.83139,
     "country": "Kenya",
     "city": "Nairobi",
     "website": "https://www.thegodown.org/",
@@ -322995,10 +322995,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=GoDown%20Arts%20Centre%2C%20Nairobi"
+          "https://artsandculture.google.com/partner/godown-arts-centre"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "Google Arts & Culture's map code for its construction site, and the cleared plot in satellite imagery",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -323455,7 +323455,7 @@
         "urls": [
           "https://www.openstreetmap.org/#map=19/-25.9519/32.5717"
         ],
-        "basis": "OpenStreetMap, the building itself",
+        "basis": "Esri World Imagery, the building itself",
         "retrieved": "2026-12-26"
       }
     },
@@ -324249,7 +324249,8 @@
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "website": "https://bogdkhaanpalacemuseum.com/"
   },
   {
     "name": "State Silk Museum",
@@ -325208,8 +325209,8 @@
       "https://kurdistanchronicle.com/babat/3392",
       "https://pukmedia.com/EN/Details/80716"
     ],
-    "lat": 35.5622403,
-    "lon": 45.4254032,
+    "lat": 35.56209,
+    "lon": 45.42582,
     "country": "Iraq",
     "city": "Sulaymaniyah",
     "id": "amna-suraka-museum-sulaymaniyah",
@@ -325229,10 +325230,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Amna%20Suraka%2C%20Sulaymaniyah"
+          "https://www.openstreetmap.org/#map=19/35.56209/45.42582"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -325249,8 +325250,8 @@
       "https://mmagfoundation.org/en/faqs",
       "https://www.thenationalnews.com/arts-culture/art/exhibition-gives-colour-to-old-pictures-of-palestinian-cause-1.897720"
     ],
-    "lat": 31.9507754,
-    "lon": 35.9318721,
+    "lat": 31.951017,
+    "lon": 35.931847,
     "country": "Jordan",
     "city": "Amman",
     "website": "https://mmagfoundation.org",
@@ -325274,6 +325275,13 @@
         ],
         "basis": "",
         "retrieved": "2026-12-25"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/31.951017/35.931847"
+        ],
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
@@ -326996,8 +327004,8 @@
       "https://nepalitimes.com/kathmandus-newest-museum-documents-its-recent-past",
       "https://nepaltraveller.com/sidetrack/where-art-meets-history-discovering-the-taragaon-museum"
     ],
-    "lat": 27.7200363,
-    "lon": 85.3566196,
+    "lat": 27.720389,
+    "lon": 85.35625,
     "country": "Nepal",
     "city": "Kathmandu",
     "id": "taragaon-museum-kathmandu",
@@ -327008,10 +327016,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Taragaon%20Museum%2C%20Kathmandu"
+          "https://www.openstreetmap.org/#map=19/27.720389/85.35625"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, its long vaulted gallery",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -327088,8 +327096,8 @@
       "https://hyperallergic.com/activists-protest-at-rubin-museum-backed-exhibition-in-nepal",
       "https://nepalitimes.com/itumbahas-living-museum"
     ],
-    "lat": 27.7066603,
-    "lon": 85.3083304,
+    "lat": 27.706789,
+    "lon": 85.308029,
     "country": "Nepal",
     "city": "Kathmandu",
     "id": "itumbaha-museum-kathmandu",
@@ -327097,10 +327105,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Itum%20Bahal%2C%20Kathmandu"
+          "https://www.openstreetmap.org/#map=19/27.706789/85.308029"
         ],
-        "basis": "OpenStreetMap, name lookup (the monastery that houses it)",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the monastery that houses it",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -327755,12 +327763,20 @@
         ],
         "basis": "opening or founding year stated on the page",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://bencabmuseum.org/contact-us/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Km. 6 Asin Road, Tadiangan, Tuba, Benguet"
   },
   {
     "name": "Museum Siam",
@@ -327963,8 +327979,8 @@
     "sources": [
       "https://www.praemiumimperiale.org/en/recipient/komunitas/"
     ],
-    "lat": -6.2836727,
-    "lon": 106.8382448,
+    "lat": -6.283768,
+    "lon": 106.838306,
     "country": "Indonesia",
     "city": "Jakarta",
     "website": "https://salihara.org",
@@ -327978,10 +327994,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Komunitas%20Salihara%2C%20Jakarta"
+          "https://www.openstreetmap.org/#map=19/-6.283768/106.838306"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, its round gallery",
+        "retrieved": "2026-12-27"
       },
       "address": {
         "urls": [
@@ -328336,8 +328352,8 @@
       "https://www.pacificislandtimes.com/amp/2018/10/15/bank-of-guam-employees-donate-to-yap-cultural-museum",
       "https://en.wikipedia.org/wiki/Yap_Living_History_Museum"
     ],
-    "lat": 9.5162265,
-    "lon": 138.1216797,
+    "lat": 9.51631,
+    "lon": 138.12152,
     "country": "Micronesia",
     "city": "Colonia",
     "id": "yap-living-history-museum",
@@ -328345,10 +328361,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Yap%20Living%20History%20Museum"
+          "https://www.openstreetmap.org/#map=19/9.51631/138.12152"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -328633,8 +328649,8 @@
       "https://thescoop.co/2021/05/05/former-royal-customs-building-to-house-new-oil-gas-exhibition-centre/",
       "https://en.wikipedia.org/wiki/Brunei_Energy_Hub"
     ],
-    "lat": 4.8867579,
-    "lon": 114.9430369,
+    "lat": 4.886876,
+    "lon": 114.942934,
     "country": "Brunei",
     "city": "Bandar Seri Begawan",
     "id": "brunei-energy-hub",
@@ -328645,10 +328661,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Dermaga%20Diraja%2C%20Brunei"
+          "https://www.openstreetmap.org/#map=19/4.886876/114.942934"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself",
+        "retrieved": "2026-12-27"
       },
       "year_founded": {
         "urls": [
@@ -331088,12 +331104,21 @@
         ],
         "basis": "first concert 15 September 1978",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://organhall.md/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "bd. \u0218tefan cel Mare \u0219i Sf\u00e2nt 81, MD-2012 Chi\u0219in\u0103u",
+    "website": "https://organhall.md/"
   },
   {
     "name": "Philharmonie Luxembourg",
@@ -332467,7 +332492,8 @@
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "website": "https://varnacityartgallery.com/"
   },
   {
     "name": "Swimming Pool",
@@ -332963,7 +332989,8 @@
     "flags": null,
     "research_retrieved": "2026-12-25h",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "website": "https://www.home4cooperation.info/"
   },
   {
     "name": "Canadian Museum for Human Rights",
@@ -340656,7 +340683,7 @@
         "urls": [
           "https://www.openstreetmap.org/#map=19/-26.17432/28.033"
         ],
-        "basis": "OpenStreetMap, the building itself",
+        "basis": "Esri World Imagery, the building itself; OpenStreetMap does not map it",
         "retrieved": "2026-12-26"
       }
     },
@@ -340705,7 +340732,7 @@
         "urls": [
           "https://www.openstreetmap.org/#map=19/-26.143521/28.036229"
         ],
-        "basis": "OpenStreetMap, the building itself",
+        "basis": "Esri World Imagery, the building itself",
         "retrieved": "2026-12-26"
       }
     },
@@ -340937,8 +340964,8 @@
       "https://elle.in/article/kulinbhai-lalbhai-museum-ahmedabad",
       "https://www.kasturbhailalbhaimuseum.com/"
     ],
-    "lat": 23.052236635981693,
-    "lon": 72.59293765777416,
+    "lat": 23.052235,
+    "lon": 72.593165,
     "country": "India",
     "city": "Ahmedabad",
     "website": "https://www.kasturbhailalbhaimuseum.com/",
@@ -340961,10 +340988,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://kasturbhailalbhaimuseum.com/visit/location/"
+          "https://www.openstreetmap.org/#map=19/23.052235/72.593165"
         ],
-        "basis": "Centre of the close-zoom Google map on the museum's own location page",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the house itself, matched to the architects' site plan",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -340984,8 +341011,8 @@
       "https://www.outlooktraveller.com/News/arthshila-inspires-creativity-with-its-new-art-centre-in-delhi",
       "https://www.lokmattimes.com/business/arthshila-launches-its-third-multi-arts-centre/amp"
     ],
-    "lat": 28.5357346,
-    "lon": 77.2761754,
+    "lat": 28.535676,
+    "lon": 77.276055,
     "country": "India",
     "city": "New Delhi",
     "website": "https://arthshila.org/",
@@ -341008,10 +341035,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://maps.app.goo.gl/7qZPLxr7L9ciPH1y5"
+          "https://www.openstreetmap.org/#map=19/28.535676/77.276055"
         ],
-        "basis": "Google Maps link on the centre's own visit page, https://www.arthshila.org/delhi/visit/",
-        "retrieved": "2026-12-25"
+        "basis": "Esri World Imagery, the building itself",
+        "retrieved": "2026-12-27"
       }
     },
     "flags": null,
@@ -345258,12 +345285,20 @@
         ],
         "basis": "established 1959",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.tmja.org.il/eng/Map"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 3,
-    "grade_basis": "A funder worth knowing about, outside the flagged categories."
+    "grade_basis": "A funder worth knowing about, outside the flagged categories.",
+    "address": "HaNassi Blvd 89, Haifa"
   },
   {
     "name": "National Museum of Mauritania",
@@ -345818,8 +345853,8 @@
       "https://jordantimes.com/news/local/heritage-stakeholders-join-forces-preserve-archaeological-artifacts",
       "https://museums.visitjordan.com/en/Museum/15"
     ],
-    "lat": 31.954,
-    "lon": 35.9343,
+    "lat": 31.95414,
+    "lon": 35.93429,
     "country": "Jordan",
     "city": "Amman",
     "website": "https://museums.visitjordan.com/en/Museum/15",
@@ -345829,10 +345864,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1444552"
+          "https://www.openstreetmap.org/#map=19/31.95414/35.93429"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "year_founded": {
         "urls": [
@@ -346271,8 +346306,8 @@
       "https://www.orthodoxianewsagency.gr/pdf.php?id=402208",
       "https://www.mnep.gr/en/"
     ],
-    "lat": 37.975951,
-    "lon": 23.725918,
+    "lat": 37.975962,
+    "lon": 23.726038,
     "country": "Greece",
     "city": "Athens",
     "website": "https://www.mnep.gr/en/",
@@ -346286,10 +346321,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q15958739"
+          "https://www.openstreetmap.org/#map=19/37.975962/23.726038"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -347334,8 +347369,8 @@
       "https://documentation.rsuh.ru/jour/article/viewFile/173/173",
       "https://en.wikipedia.org/wiki/Marc_Chagall_Museum"
     ],
-    "lat": 55.200518055,
-    "lon": 30.190571111,
+    "lat": 55.19983,
+    "lon": 30.20209,
     "country": "Belarus",
     "city": "Vitebsk",
     "id": "marc-chagall-museum-vitebsk",
@@ -347347,10 +347382,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1995542"
+          "https://www.openstreetmap.org/#map=19/55.19983/30.20209"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
       },
       "address": {
         "urls": [
@@ -354626,8 +354661,8 @@
     "sources": [
       "https://www.jernbanedirektoratet.no/content/uploads/2026/02/Tildelingsbrev-2026-Norsk-jernbanemuseum.pdf"
     ],
-    "lat": 60.7975,
-    "lon": 11.035,
+    "lat": 60.80045,
+    "lon": 11.0276,
     "country": "Norway",
     "city": "Hamar",
     "website": "https://jernbanemuseet.no/",
@@ -354639,16 +354674,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1188798"
+          "https://www.openstreetmap.org/#map=19/60.80045/11.0276"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://jernbanemuseet.no/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Strandvegen 161, 2316 Hamar"
   },
   {
     "name": "Turku Art Museum",
@@ -355506,8 +355549,8 @@
       "https://www.regjeringen.no/contentassets/10cf7bc0012f4aae94edda040d54b011/no/docx/prp202520260001kudddddocx.docx",
       "https://ems.dimu.org/file/069ELhfF47who"
     ],
-    "lat": 63.4272,
-    "lon": 10.3944,
+    "lat": 63.42736,
+    "lon": 10.3945,
     "country": "Norway",
     "city": "Trondheim",
     "website": "http://trondheimkunstmuseum.no/",
@@ -355516,16 +355559,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q12007630"
+          "https://www.openstreetmap.org/#map=19/63.42736/10.3945"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-26"
+      },
+      "address": {
+        "urls": [
+          "https://trondheimkunstmuseum.no/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-26"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25i",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Bispegata 7b, 7013 Trondheim"
   },
   {
     "name": "Derby Museum and Art Gallery",
