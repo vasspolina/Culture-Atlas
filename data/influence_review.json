@@ -20135,14 +20135,6 @@
   "check": "record",
   "checked_missing": "The Art Newspaper article of 11 October 2024 is not among the cited pages and was not found."
  },
- "b3af3a57a3": {
-  "kinds": [
-   "programme",
-   "tax"
-  ],
-  "summary": "Paid for the €43 million purchase of Caillebotte’s La Partie de bateau (2023).",
-  "date": "2023-01"
- },
  "7ec8ff834b": {
   "drop": true,
   "why": "Same tie as the Caillebotte entry."
@@ -26477,5 +26469,60 @@
  },
  "2733f69e2d": {
   "drop": "the same tie as another kept entry for this space"
+ },
+ "23eaa1aa79": {
+  "kinds": [
+   "status",
+   "tax"
+  ],
+  "summary": "LVMH paid EUR 43 million for Caillebotte’s Partie de bateau; acquired in 2022, unveiled in 2023 with exclusive patron credit. A 2025 analysis describes a 90% tax reduction, not an audited tax amount.",
+  "date": "2022",
+  "check": "partial",
+  "checked_source": "https://www.musee-orsay.fr/fr/oeuvres/partie-de-bateau-265643",
+  "extra_sources": [
+   "https://www.theartnewspaper.com/2023/01/30/musee-dorsay-acquires-caillebotte-masterpiece-lvmh-donation"
+  ],
+  "checked_missing": "Actual tax reduction claimed by LVMH was not verified."
+ },
+ "26581cc156": {
+  "kinds": [
+   "status"
+  ],
+  "summary": "Exclusive acquisition patron; the museum credits Société Générale as Grand Mécène.",
+  "date": "2026-12-04",
+  "check": "source",
+  "checked_source": "https://www.musee-orsay.fr/fr/magazine/2026-12-04/boulevard-vu-den-haut-de-gustave-caillebotte-un-nouveau-tresor-national-pour-le-musee-dorsay"
+ },
+ "13a057bc33": {
+  "kinds": [
+   "name",
+   "building"
+  ],
+  "summary": "Named photography and media arts centre and endowed curator; the new gift supports an assistant curator and gallery renovation.",
+  "date": "2026-12-16",
+  "check": "source",
+  "checked_source": "https://mam.org/info/pressroom/2026/12/milwaukee-art-museum-announces-1-95-million-commitment-from-the-herzfeld-foundation/"
+ },
+ "959c538cc4": {
+  "kinds": [
+   "name",
+   "building"
+  ],
+  "summary": "The $1 million commitment secures the new education centre lobby’s name; no term is disclosed.",
+  "date": "2026-12-16",
+  "check": "source",
+  "checked_source": "https://hvilleblast.com/cook-museum-million-sponsorship-redstone/",
+  "extra_sources": [
+   "https://thecudaily.com/redstone-fcu-commits-1m-to-expand-museum-of-natural-science/"
+  ]
+ },
+ "d7a5bd218d": {
+  "kinds": [
+   "programme"
+  ],
+  "summary": "A $1 million sponsorship grants lead exhibit sponsor status at a proposed facility; exhibit details were not yet announced.",
+  "date": "2026-12-10",
+  "check": "source",
+  "checked_source": "https://www.themosh.org/2026-12-10/1-million-sponsorship-to-advance-new-museum-and-science-education"
  }
 }

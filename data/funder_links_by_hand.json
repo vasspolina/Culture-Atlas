@@ -42,6 +42,12 @@
   },
   "b7l9-art-centre-tunis": {
    "auswrtigesamt": "German Foreign Office"
+  },
+  "cook-museum-of-natural-science-decatur": {
+   "redstonefederalcreditunion": "Redstone Federal Credit Union"
+  },
+  "museum-of-science-and-history-jacksonville": {
+   "johnsonjohnson": "Johnson"
   }
  },
  "labels": {
@@ -272,7 +278,11 @@
   "madridcitycouncil|Spain": "Madrid City Council",
   "tucker": "Tucker Foundation",
   "guangdongprovincialauthorities|China": "Guangdong Provincial Government",
-  "ministryofcultureandmonuments|Georgia": "Ministry of Culture of Georgia"
+  "ministryofcultureandmonuments|Georgia": "Ministry of Culture of Georgia",
+  "socgen": "Société Générale",
+  "herzfeldfoundation": "Herzfeld Foundation",
+  "redstonefederalcreditunion": "Redstone Federal Credit Union",
+  "johnsonjohnson": "Johnson & Johnson"
  },
  "kinds": {
   "bloomberg": "corp",
@@ -502,7 +512,11 @@
   "madridcitycouncil|Spain": "gov",
   "tucker": "found",
   "guangdongprovincialauthorities|China": "gov",
-  "ministryofcultureandmonuments|Georgia": "gov"
+  "ministryofcultureandmonuments|Georgia": "gov",
+  "socgen": "corp",
+  "herzfeldfoundation": "found",
+  "redstonefederalcreditunion": "corp",
+  "johnsonjohnson": "corp"
  },
  "links": {
   "somerset-house-london": {
@@ -1097,6 +1111,18 @@
   },
   "joseph-stalin-museum": {
    "ministryofcultureandmonuments|Georgia": "the Georgian state, through the Ministry of Culture"
+  },
+  "musée-dorsay-paris": {
+   "socgen": "Société Générale was the sole patron of the 2026 acquisition of Caillebotte’s Boulevard vu d’en haut; the museum credits the bank as a Grand Mécène (4 December 2026)."
+  },
+  "milwaukee-art-museum": {
+   "herzfeldfoundation": "Earlier gifts from the Herzfeld Foundation established the Herzfeld Center for Photography and Media Arts and an endowed curatorial post; the new gift supports an assistant curator and gallery renovation."
+  },
+  "cook-museum-of-natural-science-decatur": {
+   "redstonefederalcreditunion": "Redstone Federal Credit Union pledged $1 million for the Cook Museum of Natural Science expansion on 16 December 2026; the new STEM Learning Center lobby will bear its name."
+  },
+  "museum-of-science-and-history-jacksonville": {
+   "johnsonjohnson": "Johnson & Johnson pledged $1 million on 10 December 2026 and will be lead exhibit sponsor at the Museum of Science & History’s proposed Northbank facility."
   }
  }
 }
