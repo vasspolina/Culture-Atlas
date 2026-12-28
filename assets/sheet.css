@@ -2446,22 +2446,26 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
      other filter chips"): the measures and Clear all, which stays faint while nothing is on. */
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--sh-violet)!important;color:var(--sh-violet)!important;box-shadow:none!important;outline:0!important}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):is(:hover,[aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-violet)!important;border-color:var(--sh-violet)!important;color:var(--sh-paper)!important;outline:0!important}
-  :root:root:root :is(#gmdChips,#gmChips).ik-picking>button.ik-chip:not([aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
+  :root:root:root :is(#gmdChips,#gmChips).ik-picking>button.ik-chip:not([aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.65!important}
   /* Colour coded again (user, 24 Dec 2026: "the filters on influense map are not color coded anymore, can you color code
      it"): each filter is filled with its own colour, a kind with the very colour of its dots in the theme shown
      (--ik-light, --ik-dark), a measure with its MEASURE_COLOURS (assets/influence-mode.js). Hovered, a filter inverts to
-     paper with a ring of its colour, not black; pressed, a measure's pale fill comes up to full strength. Clear all stays violet. */
+     paper with a ring of its colour, not black. Clear all stays violet. */
   :root :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-light);--ik-ring:var(--ik-light);--ik-type:var(--ik-on)}
   :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik:var(--layer-color);--ik-ring:var(--ik-dot);--ik-type:#000}
   :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-dark);--ik-ring:var(--ik-dark);--ik-type:#000}
-  /* Pressed, a measure fills with the colour its dots take on the map (--ik-dot, MEASURE_DOTS), and the kinds wear it too. */
-  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure][aria-pressed="true"]{--ik:var(--ik-dot)}
+  /* Pressed, a measure goes to text and outline (user, 28 Dec 2026: "When clicked, it needs to go into text and outline"):
+     paper, a ring in the colour its dots take on the map (--ik-dot, MEASURE_DOTS; 3.2:1 or better on every paper) and type
+     in a deeper ink of it (5.2:1 or better), on the dark paper in its bright fill colour (5.9:1 or better). The kinds wear
+     the dots' colour too. */
+  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik-on-type:color-mix(in srgb,var(--ik-dot) 75%,#000)}
+  :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik-on-type:var(--layer-color)}
   :root:root :is(#gmdChips,#gmChips).ik-measured>button.ik-chip{--ik:var(--ik-measure);--ik-ring:var(--ik-measure);--ik-type:#000}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important;box-shadow:none!important;outline:0!important}
   @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik-ring)!important;color:var(--sh-ink)!important}}
-  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure])[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.has-color[data-influence-measure])[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik-ring)!important;color:var(--ik-on-type)!important}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,.has-color[data-influence-measure]):focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
-  /* One ring at most (user, 25 Dec 2026: "the focus interaction looks like a slop"): the fill says a filter is pressed, and
+  /* One ring at most (user, 25 Dec 2026: "the focus interaction looks like a slop"): the fill (a kind) or its loss (a measure) says a filter is pressed, and
      the ink ring above is keyboard focus alone. A pressed, focused filter had a ring outside and a line inside. */
   /* The four kinds are outlines (user, 25 Dec 2026: "make bottom one just color outlines with black text"): a paper chip
      with a ring of its colour and ink type. Hovered or pressed it fills with that colour. The fill alone says it is
@@ -2469,8 +2473,9 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik)!important;color:var(--sh-ink)!important}
   @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}}
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}
-  /* Clear all, first in the row (it was the Culture filter): faint while nothing is on. */
-  :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear.ik-idle:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
+  /* Clear all, first in the row (it was the Culture filter): a little faint while nothing is on, still 4.5:1 or better, as
+     are the kinds not picked, above (both were at .4, about 2:1 and 3:1, until 28 Dec 2026). */
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear.ik-idle:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.8!important}
   :is(#gmdChips,#gmChips)>.ik-break{flex-basis:100%;height:0;margin:0;padding:0}
   body:not(.influence-mode-active) :is(#gmdChips,#gmChips)>.ik-break{display:none}
   #gmChips>.ik-break{display:none}
