@@ -359915,12 +359915,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.teien-art-museum.ne.jp/en/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "5-21-9 Shirokanedai, Minato-ku, Tokyo 108-0071"
   },
   {
     "name": "Treasury of National Jewels",
@@ -360349,7 +360357,7 @@
       "https://cms-web.seamuseum.net/sites/default/files/2025-07/reportable-contracts-list-fy-2024-2025.pdf"
     ],
     "lat": -33.8692,
-    "lon": 151.199,
+    "lon": 151.1987,
     "country": "Australia",
     "city": "Sydney",
     "website": "https://www.sea.museum/",
@@ -360361,16 +360369,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q844329"
+          "https://www.openstreetmap.org/#map=19/-33.8692/151.1987"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://www.sea.museum/en/contact-us"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "2 Murray Street, Darling Harbour, Sydney NSW"
   },
   {
     "name": "Chichiri Museum",
@@ -360571,12 +360587,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://topmuseum.jp/contents/pages/access"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "1-13-3 Mita, Meguro-ku, Tokyo 153-0062"
   },
   {
     "name": "\u014cta Memorial Museum of Art",
@@ -361282,12 +361306,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.nfaj.go.jp/visit/access/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "3-7-6 Kyobashi, Chuo-ku, Tokyo 104-0031"
   },
   {
     "name": "Suntory Museum of Art",
@@ -373700,8 +373732,8 @@
       "https://www.loughboora.com/",
       "https://www.bnm.ie/wp-content/uploads/2025/10/BnM_Annual-Report-2025_English.pdf"
     ],
-    "lat": 53.22747,
-    "lon": -7.72933,
+    "lat": 53.218,
+    "lon": -7.732,
     "country": "Ireland",
     "city": "Lough Boora",
     "website": "https://www.loughboora.com/",
@@ -373715,10 +373747,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1397947"
+          "https://www.openstreetmap.org/#map=19/53.218/-7.732"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, middle of the sculpture park",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -375440,11 +375472,21 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://rotoruamuseum.co.nz/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "research_retrieved": "2026-12-25k",
     "grade": 4,
-    "grade_basis": "A funder tied to gambling."
+    "grade_basis": "A funder tied to gambling.",
+    "website": "https://rotoruamuseum.co.nz/",
+    "visit_url": "https://rotoruamuseum.co.nz/",
+    "address": "Oruawhata Drive, Government Gardens, Rotorua"
   },
   {
     "name": "Museum and Art Gallery of the Northern Territory",
@@ -376572,8 +376614,8 @@
       "https://bijutsutecho.com/magazine/news/headline/27740",
       "https://dali.jp/pdf/annual_report_2025.pdf"
     ],
-    "lat": 37.65361111,
-    "lon": 140.09638889,
+    "lat": 37.6539,
+    "lon": 140.0964,
     "country": "Japan",
     "city": "Kitashiobara",
     "website": "https://dali.jp/",
@@ -376587,10 +376629,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3248015"
+          "https://www.openstreetmap.org/#map=19/37.6539/140.0964"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -377661,8 +377703,8 @@
     "sources": [
       "https://www.city.sapporo.jp/documents/184629/r7houkokusyo_moere.pdf"
     ],
-    "lat": 43.12447222,
-    "lon": 141.42991389,
+    "lat": 43.122537,
+    "lon": 141.43074,
     "country": "Japan",
     "city": "Sapporo",
     "website": "https://moerenumapark.jp/",
@@ -377675,10 +377717,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1298335"
+          "https://www.openstreetmap.org/#map=19/43.122537/141.43074"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -377867,8 +377909,8 @@
       "https://hokusai-museum.jp/modules/Page/pages/view/2909",
       "https://www.hamatomo.co.jp/company/"
     ],
-    "lat": 35.69675,
-    "lon": 139.800389,
+    "lat": 35.69633,
+    "lon": 139.80049,
     "country": "Japan",
     "city": "Tokyo",
     "website": "https://hokusai-museum.jp/",
@@ -377881,10 +377923,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q17220332"
+          "https://www.openstreetmap.org/#map=19/35.69633/139.80049"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "research_retrieved": "2026-12-25k",
@@ -396002,8 +396044,8 @@
       "https://gusfishergallery.auckland.ac.nz/?p=19591",
       "https://gusfishergallery.auckland.ac.nz/about"
     ],
-    "lat": -36.846983,
-    "lon": 174.76951,
+    "lat": -36.846742,
+    "lon": 174.769367,
     "country": "New Zealand",
     "city": "Auckland",
     "website": "https://gusfishergallery.auckland.ac.nz",
@@ -396014,10 +396056,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q15222331"
+          "https://www.openstreetmap.org/#map=19/-36.846742/174.769367"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -404150,8 +404192,8 @@
     "sources": [
       "https://www.pref.chiba.lg.jp/kansa/chousei/gaibu/houkatsu/documents/r07houkatsu4.pdf"
     ],
-    "lat": 35.608904,
-    "lon": 140.124748,
+    "lat": 35.6012,
+    "lon": 140.1011,
     "country": "Japan",
     "city": "Chiba",
     "website": "http://www2.chiba-muse.or.jp/ART/",
@@ -404165,10 +404207,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q11406332"
+          "https://www.openstreetmap.org/#map=19/35.6012/140.1011"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -404822,30 +404864,38 @@
       "https://www.mof.go.jp/policy/budget/topics/budget_execution_audit/fy2026/sy0806/27.pdf",
       "https://www.hokkaido-np.co.jp/article/1192652/"
     ],
-    "lat": 42.561347,
-    "lon": 141.366885,
+    "lat": 42.559665,
+    "lon": 141.365935,
     "country": "Japan",
     "city": "Shiraoi",
-    "website": "https://nam.go.jp/",
+    "website": "https://ainu-upopoy.go.jp/museum/",
     "id": "national-ainu-museum",
     "aliases": [
       "\u56fd\u7acb\u30a2\u30a4\u30cc\u6c11\u65cf\u535a\u7269\u9928",
       "Upopoy"
     ],
-    "visit_url": "https://nam.go.jp/",
+    "visit_url": "https://ainu-upopoy.go.jp/museum/",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q116872384"
+          "https://www.openstreetmap.org/#map=19/42.559665/141.365935"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://ainu-upopoy.go.jp/museum/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-27a",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "2-3 Wakakusa-cho, Shiraoi, Hokkaido 059-0902"
   },
   {
     "name": "National Science and Technology Museum, Kaohsiung",
@@ -404921,10 +404971,18 @@
         ],
         "basis": "opening or founding year stated",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.eiseibunko.com/traffic.html"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
-    "research_retrieved": "2026-12-27a"
+    "research_retrieved": "2026-12-27a",
+    "address": "1-1-1 Mejirodai, Bunkyo-ku, Tokyo 112-0015"
   },
   {
     "name": "China Millennium Monument Art Museum",
@@ -414404,8 +414462,8 @@
       "https://register.charities.govt.nz/Charity/CC60980",
       "https://en.wikipedia.org/wiki/Pah_Homestead"
     ],
-    "lat": -36.9145,
-    "lon": 174.763,
+    "lat": -36.914498,
+    "lon": 174.763201,
     "country": "New Zealand",
     "city": "Auckland",
     "website": "https://www.artshousetrust.co.nz",
@@ -414420,10 +414478,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16896320"
+          "https://www.openstreetmap.org/#map=19/-36.914498/174.763201"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -414500,8 +414558,8 @@
       "https://www.pittwateronlinenews.com/From-the-Council-Chamber-June-17-2025-M-Korzy.php",
       "https://www.northernbeaches.nsw.gov.au/sites/default/files/media/files/2024-05/mag%26m-business-plan-2024-2027.pdf?1781330484"
     ],
-    "lat": -33.7985,
-    "lon": 151.281,
+    "lat": -33.79845,
+    "lon": 151.2813,
     "country": "Australia",
     "city": "Sydney",
     "website": "https://www.northernbeaches.nsw.gov.au/things-to-do/arts-and-culture/manly-art-gallery-museum",
@@ -414515,10 +414573,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6750607"
+          "https://www.openstreetmap.org/#map=19/-33.79845/151.2813"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -423573,8 +423631,8 @@
       "https://www.city.sapporo.jp/documents/187720/r7hyoukasi-to_geimori_1.pdf",
       "https://artpark.or.jp/about/"
     ],
-    "lat": 42.9392735,
-    "lon": 141.3401389,
+    "lat": 42.942015,
+    "lon": 141.342392,
     "country": "Japan",
     "city": "Sapporo",
     "website": "https://artpark.or.jp/",
@@ -423587,10 +423645,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/327522416"
+          "https://www.openstreetmap.org/#map=19/42.942015/141.342392"
         ],
-        "basis": "OpenStreetMap",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -424611,8 +424669,8 @@
       "https://niigata-kankou.or.jp/blog/detail_529.html",
       "https://sadoukan.jp/"
     ],
-    "lat": 37.359722194,
-    "lon": 138.544722194,
+    "lat": 37.35974,
+    "lon": 138.54491,
     "country": "Japan",
     "city": "Kashiwazaki",
     "website": "https://sadoukan.jp/",
@@ -424633,10 +424691,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q28669360"
+          "https://www.openstreetmap.org/#map=19/37.35974/138.54491"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
