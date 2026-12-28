@@ -362832,8 +362832,8 @@
       "https://www.inforlex.pl/download/akty_pdf,U18,2025,352,71.pdf",
       "https://bip.umww.pl/artykuly/2832146/pliki/20250331070744_1541.pdf"
     ],
-    "lat": 52.31611111,
-    "lon": 16.79777778,
+    "lat": 52.31447,
+    "lon": 16.79577,
     "country": "Poland",
     "city": "Szreniawa",
     "website": "https://muzeum-szreniawa.pl/",
@@ -362845,10 +362845,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q11787091"
+          "https://www.openstreetmap.org/#map=19/52.31447/16.79577"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -367305,8 +367305,8 @@
       "https://en.worldtempus.com/article/vacheron-constantin-barbier-mueller-museum-cultural-foundation-7901.html",
       "https://www.museums.ch/fr/visite-au-musee/musees/musees/musee-barbier-mueller-2029.html"
     ],
-    "lat": 46.20173,
-    "lon": 6.14667,
+    "lat": 46.201971,
+    "lon": 6.146633,
     "country": "Switzerland",
     "city": "Geneva",
     "website": "https://www.barbier-mueller.ch/",
@@ -367320,10 +367320,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3329082"
+          "https://www.openstreetmap.org/#map=19/46.201971/6.146633"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -368549,12 +368549,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://heritagemalta.mt/explore/fort-st-elmo-national-war-museum/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Mediterranean Street, Valletta"
   },
   {
     "name": "Museo Archeologico Nazionale di Cagliari",
@@ -369732,8 +369740,8 @@
       "https://www.akvarellmuseet.org/om/historia",
       "https://via.tt.se/pressmeddelande/4619596/fortsatta-satsningar-pa-kulturell-infrastruktur-i-hela-vastra-gotaland-i-kulturnamndens-budget-2027?lang=sv"
     ],
-    "lat": 57.987777777,
-    "lon": 11.540277777,
+    "lat": 57.9881,
+    "lon": 11.53993,
     "country": "Sweden",
     "city": "Sk\u00e4rhamn",
     "website": "https://www.akvarellmuseet.org/",
@@ -369746,10 +369754,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3115696"
+          "https://www.openstreetmap.org/#map=19/57.9881/11.53993"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -369757,12 +369765,20 @@
         ],
         "retrieved": "2026-12-25",
         "basis": "opened 16 June 2000"
+      },
+      "address": {
+        "urls": [
+          "https://www.akvarellmuseet.org/en/history"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "S\u00f6dra Hamnen 6, 471 32 Sk\u00e4rhamn"
   },
   {
     "name": "National Museum of Resistance and Human Rights",
@@ -370752,12 +370768,20 @@
         ],
         "retrieved": "2026-12-25",
         "basis": "opened 4 July 2017"
+      },
+      "address": {
+        "urls": [
+          "https://www.nasjonalmuseet.no/en/exhibitions-and-events/other-locations/exhibitions/2021/an-audience-with-art.-the-national-museum-in-the-queen-sonja-art-stable"
+        ],
+        "basis": "the National Museum's page on the venue",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Parkveien 50, 0010 Oslo"
   },
   {
     "name": "Ostrobothnian Museum",
@@ -371062,8 +371086,8 @@
       "https://www.buenkulturhus.no/tekst/om-oss",
       "https://www.lindesnes.kommune.no/_f/p1/i3c45a0d7-3a26-478c-a2f3-28854b9f2c80/radmannens-forslag-til-publisering-pa-nett.pdf"
     ],
-    "lat": 58.025925,
-    "lon": 7.45687778,
+    "lat": 58.02536,
+    "lon": 7.45604,
     "country": "Norway",
     "city": "Mandal",
     "website": "https://www.buenkulturhus.no",
@@ -371073,10 +371097,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q14388827"
+          "https://www.openstreetmap.org/#map=19/58.02536/7.45604"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -371241,8 +371265,8 @@
       "https://ekebergparken.com/en/etableringen-av-ekebergparken",
       "https://snl.no/Ekebergparken"
     ],
-    "lat": 59.898333333,
-    "lon": 10.763055555,
+    "lat": 59.8986,
+    "lon": 10.75965,
     "country": "Norway",
     "city": "Oslo",
     "website": "https://ekebergparken.com/",
@@ -371256,10 +371280,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q11966924"
+          "https://www.openstreetmap.org/#map=19/59.8986/10.75965"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -371502,12 +371526,20 @@
         ],
         "retrieved": "2026-12-25",
         "basis": "founded in 1993, opened in 1995"
+      },
+      "address": {
+        "urls": [
+          "https://vestfoldmuseene.no/haugar-kunstmuseum/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Graabr\u00f8dregaten 17, 3110 T\u00f8nsberg"
   },
   {
     "name": "Museum Ovartaci",
@@ -371613,8 +371645,8 @@
       "https://www.regjeringen.no/contentassets/10cf7bc0012f4aae94edda040d54b011/no/docx/prp202520260001kudddddocx.docx",
       "https://www.vitimusea.no/en/musea/Svor-museum"
     ],
-    "lat": 61.96539,
-    "lon": 6.52397,
+    "lat": 61.96523,
+    "lon": 6.52349,
     "country": "Norway",
     "city": "Hornindal",
     "website": "https://www.vitimusea.no/musea/Svor-museet",
@@ -371626,10 +371658,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q11031610"
+          "https://www.openstreetmap.org/#map=19/61.96523/6.52349"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -371784,8 +371816,8 @@
       "https://brorhjorthshus.se/om-museet/",
       "https://www.uppsala.se/contentassets/c84de48ce3f643408905ebb9e45de266/22.-verksamhetsstod-2017---bror-hjorthstiftelsen.pdf"
     ],
-    "lat": 59.84944444,
-    "lon": 17.62027778,
+    "lat": 59.849348,
+    "lon": 17.620173,
     "country": "Sweden",
     "city": "Uppsala",
     "website": "https://brorhjorthshus.se/",
@@ -371795,10 +371827,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3369210"
+          "https://www.openstreetmap.org/#map=19/59.849348/17.620173"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -382698,8 +382730,8 @@
       "https://www4.ti.ch/decs/dcsu/pinacoteca-zuest/home",
       "https://mendrisio.ch/dam/jcr:b5877781-34dc-4a53-8921-a432633ad8ee/27.11.2024_Pinacoteca%20Z%C3%BCst%20Comunicato%20Stampa.pdf"
     ],
-    "lat": 45.871152281,
-    "lon": 8.968664557,
+    "lat": 45.871181,
+    "lon": 8.96857,
     "country": "Switzerland",
     "city": "Mendrisio",
     "website": "https://www4.ti.ch/decs/dcsu/pinacoteca-zuest/home",
@@ -382713,10 +382745,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3905095"
+          "https://www.openstreetmap.org/#map=19/45.871181/8.96857"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -384918,8 +384950,8 @@
       "https://italiavola.com/2022/12/22/giunti-in-dirittura-di-arrivo-i-lavori-di-restauro-del-museo-gypsotheca-antonio-canova-finanziati-da-volotea/",
       "https://www.ilfattoquotidiano.it/2024/01/31/vittorio-sgarbi-non-sara-piu-il-presidente-della-fondazione-canova-ecco-perche-il-sindaco-di-possagno-lo-ha-silurato/7429444/"
     ],
-    "lat": 45.85175,
-    "lon": 11.87491,
+    "lat": 45.8542,
+    "lon": 11.8815,
     "country": "Italy",
     "city": "Possagno",
     "website": "https://www.museocanova.it/",
@@ -384929,21 +384961,21 @@
       "Museo Canova"
     ],
     "visit_url": "https://www.museocanova.it/",
-    "address": "Via Canova 84, Possagno",
+    "address": "Via Canova 74, Possagno",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3768553"
+          "https://www.openstreetmap.org/#map=19/45.8542/11.8815"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
           "https://www.museocanova.it/"
         ],
-        "basis": "Page opened",
-        "retrieved": "2026-12-25"
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -385908,8 +385940,8 @@
       "https://kunstmeranoarte.org/en/about/kunsthaus-goals-and-vision",
       "https://www.suedtirolerland.it/it/cultura-e-territorio/musei-e-mostre/kunst-meran-merano-arte/"
     ],
-    "lat": 46.671505,
-    "lon": 11.162409,
+    "lat": 46.671507,
+    "lon": 11.162287,
     "country": "Italy",
     "city": "Merano",
     "website": "https://kunstmeranoarte.org/en/",
@@ -385924,10 +385956,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1316490"
+          "https://www.openstreetmap.org/#map=19/46.671507/11.162287"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -388556,8 +388588,8 @@
       "https://saemiensijte.no/om-saemien-sijte/historikk/",
       "https://www.newsinenglish.no/2020/10/07/sami-emerge-as-state-budget-winners/"
     ],
-    "lat": 64.2624,
-    "lon": 12.3407,
+    "lat": 64.263,
+    "lon": 12.3411,
     "country": "Norway",
     "city": "Sn\u00e5sa",
     "website": "https://saemiensijte.no/",
@@ -388572,10 +388604,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6517168"
+          "https://www.openstreetmap.org/#map=19/64.263/12.3411"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -390525,8 +390557,8 @@
       "https://gallerif15.no/wp-content/uploads/2026/09/ACC8Arsrapport_F15_2025_web2-komprimert.pdf",
       "https://artreview.com/artists-withdraw-from-norway-momentum-biennial-over-curator-sacking/"
     ],
-    "lat": 59.42456,
-    "lon": 10.60995,
+    "lat": 59.42426,
+    "lon": 10.61051,
     "country": "Norway",
     "city": "Moss",
     "website": "https://gallerif15.no/",
@@ -390543,10 +390575,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7260440"
+          "https://www.openstreetmap.org/#map=19/59.42426/10.61051"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -401206,8 +401238,8 @@
       "https://zorn.se/en/about-us/zorn-collections/",
       "https://www.visitdalarna.se/en/do/attractions/zorn-museum-world-class-art-museum"
     ],
-    "lat": 61.006944444,
-    "lon": 14.538055555,
+    "lat": 61.006947,
+    "lon": 14.537939,
     "country": "Sweden",
     "city": "Mora",
     "website": "https://zorn.se/en/",
@@ -401221,10 +401253,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q113468011"
+          "https://www.openstreetmap.org/#map=19/61.006947/14.537939"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -401797,8 +401829,8 @@
       "https://download.data.public.lu/resources/centre-culturel-mamer-convention/20250312-151128/80-kinnekesbond-8-avenant-10032025.pdf",
       "https://www.kinneksbond.lu/fr"
     ],
-    "lat": 49.62805556,
-    "lon": 6.03055556,
+    "lat": 49.62875,
+    "lon": 6.031,
     "country": "Luxembourg",
     "city": "Mamer",
     "website": "https://www.kinneksbond.lu/fr",
@@ -401812,10 +401844,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6414056"
+          "https://www.openstreetmap.org/#map=19/49.62875/6.031"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411921,8 +411953,8 @@
       "https://www.finestresullarte.info/focus/cultura-senza-barriere-piano-italia-accessibilita-luoghi-della-cultura",
       "https://www.turismofvg.it/musei/museo-archeologico-di-cividale"
     ],
-    "lat": 46.093594,
-    "lon": 13.431767,
+    "lat": 46.093492,
+    "lon": 13.432065,
     "country": "Italy",
     "city": "Cividale del Friuli",
     "website": "https://www.turismofvg.it/musei/museo-archeologico-di-cividale",
@@ -411935,10 +411967,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867697"
+          "https://www.openstreetmap.org/#map=19/46.093492/13.432065"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -412073,7 +412105,7 @@
         "urls": [
           "https://www.isprambiente.gov.it/it/attivita/museo/regioni/musei/museo-civico-guido-sutermeister"
         ],
-        "basis": "the space's own site",
+        "basis": "ISPRA's register of museums",
         "retrieved": "2026-12-28"
       }
     },
@@ -420177,8 +420209,8 @@
       "https://www.dalslandskonstmuseum.se/museet",
       "https://via.tt.se/pressmeddelande/4619596/fortsatta-satsningar-pa-kulturell-infrastruktur-i-hela-vastra-gotaland-i-kulturnamndens-budget-2027?lang=sv"
     ],
-    "lat": 58.808056,
-    "lon": 12.436944,
+    "lat": 58.806879,
+    "lon": 12.436867,
     "country": "Sweden",
     "city": "\u00c5sensbruk",
     "website": "https://www.dalslandskonstmuseum.se/",
@@ -420191,10 +420223,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10466272"
+          "https://www.openstreetmap.org/#map=19/58.806879/12.436867"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -420629,21 +420661,20 @@
     "sources": [
       "https://www.visitvarmland.com/arvika/en/culture-history/art/arvika-konsthall-art-gallery/"
     ],
-    "lat": 59.654167,
-    "lon": 12.594611,
+    "lat": 59.65424,
+    "lon": 12.59417,
     "country": "Sweden",
     "city": "Arvika",
-    "website": "http://arvikakonsthall.se/",
     "id": "arvika-konsthall",
     "visit_url": "https://www.visitvarmland.com/arvika/en/culture-history/art/arvika-konsthall-art-gallery/",
     "address": "Storgatan 24, 671 31 Arvika",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10418975"
+          "https://www.openstreetmap.org/#map=19/59.65424/12.59417"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -430691,8 +430722,8 @@
       "https://www.memofonte.it/files/AMMINISTRAZIONE/DI_2-5-2024-tabella_triennale_2024_2026_signed.pdf",
       "https://www.coronini.it/en/58/history"
     ],
-    "lat": 45.949188888,
-    "lon": 13.620644444,
+    "lat": 45.949219,
+    "lon": 13.620356,
     "country": "Italy",
     "city": "Gorizia",
     "website": "https://www.coronini.it/it/home",
@@ -430706,10 +430737,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q26258068"
+          "https://www.openstreetmap.org/#map=19/45.949219/13.620356"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -431458,8 +431489,8 @@
       "https://www.museionline.info/musei/camus-museo-camuno",
       "https://www.lombardiabeniculturali.it/opere-arte/schede-complete/U1080-00054/"
     ],
-    "lat": 45.95504,
-    "lon": 10.301684,
+    "lat": 45.9547,
+    "lon": 10.30211,
     "country": "Italy",
     "city": "Breno",
     "id": "camus-museo-camuno-breno",
@@ -431470,10 +431501,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867748"
+          "https://www.openstreetmap.org/#map=19/45.9547/10.30211"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
