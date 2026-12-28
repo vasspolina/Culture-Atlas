@@ -364218,12 +364218,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.chateaubelcastel.com/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "12390 Belcastel"
   },
   {
     "name": "Ch\u00e2teau-Mus\u00e9e de Nemours",
@@ -364911,8 +364919,8 @@
       "https://avignon-tourisme.com/en/offres/calvet-museum-avignon-en-4143815/",
       "https://pop.culture.gouv.fr/notice/museo/M0946"
     ],
-    "lat": 43.946944444,
-    "lon": 4.803333333,
+    "lat": 43.94695,
+    "lon": 4.80396,
     "country": "France",
     "city": "Avignon",
     "website": "https://www.avignon.fr/les-equipements/les-musees/musee-calvet",
@@ -364921,10 +364929,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1142988"
+          "https://www.openstreetmap.org/#map=19/43.94695/4.80396"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -373699,8 +373707,8 @@
       "https://opencharities.uk/ni/103729/files/2025-03-31-accounts.md",
       "https://www.communities-ni.gov.uk/news/communities-minister-announces-ps750000-museum-investment-during-washington-visit"
     ],
-    "lat": 54.659,
-    "lon": -7.334,
+    "lat": 54.65941,
+    "lon": -7.33446,
     "country": "UK",
     "city": "Omagh",
     "website": "https://www.ulsteramericanfolkpark.org/",
@@ -373711,10 +373719,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3133615"
+          "https://www.openstreetmap.org/#map=19/54.65941/-7.33446"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -381391,8 +381399,8 @@
       "https://www.boamp.fr/telechargements/FILES/PDF/2026/02/26-18860.pdf",
       "https://patrimoines.savoie.fr/web/288_DBEvenement/musee-des-beaux-arts"
     ],
-    "lat": 45.5683,
-    "lon": 5.91963,
+    "lat": 45.568177,
+    "lon": 5.91972,
     "country": "France",
     "city": "Chamb\u00e9ry",
     "website": "http://musees.chambery.fr/387-musee-des-beaux-arts.htm",
@@ -381404,10 +381412,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3330197"
+          "https://www.openstreetmap.org/#map=19/45.568177/5.91972"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -382262,8 +382270,8 @@
       "https://directoriomuseos.mcu.es/dirmuseos/generaPDF.do?tipoPDF=fichaDetalle&id=1168",
       "https://www.eleconomista.es/economia/noticias/14024200/10/26/la-diputacion-de-pontevedra-destinara-427-millones-a-inversiones-en-la-capital-en-2027.html"
     ],
-    "lat": 42.432555,
-    "lon": -8.642944,
+    "lat": 42.433589,
+    "lon": -8.641869,
     "country": "Spain",
     "city": "Pontevedra",
     "website": "https://museo.depo.gal/",
@@ -382274,16 +382282,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q9046913"
+          "https://www.openstreetmap.org/#map=19/42.433589/-8.641869"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://museo.depo.gal/en/visita"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "R\u00faa Padre Amoedo Carballo 3, Pontevedra"
   },
   {
     "name": "Fondation Dubuffet, Closerie Falbala",
@@ -401026,8 +401042,8 @@
       "https://patrimoineculturel.cfwb.be/fileadmin/sites/colpat/uploads/GRAPHISME/Patrimoine_fwb/ListeMuseeSubventionne2024.pdf",
       "https://www.verviers.be/musees-de-verviers/les-implantations/projet-biolley"
     ],
-    "lat": 50.5949,
-    "lon": 5.867261,
+    "lat": 50.595413,
+    "lon": 5.866859,
     "country": "Belgium",
     "city": "Verviers",
     "website": "https://www.verviers.be/musees-de-verviers",
@@ -401041,10 +401057,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q23037686"
+          "https://www.openstreetmap.org/#map=19/50.595413/5.866859"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -407366,8 +407382,8 @@
       "https://musees-occitanie.fr/en/musee/palais-musee-des-archeveques-de-narbonne/",
       "https://pop.culture.gouv.fr/notice/museo/M0445"
     ],
-    "lat": 43.1837,
-    "lon": 3.00382,
+    "lat": 43.18415,
+    "lon": 3.0037,
     "country": "France",
     "city": "Narbonne",
     "website": "https://webmuseo.com/ws/musees-narbonne/app/collection/expo/1",
@@ -407381,10 +407397,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3329619"
+          "https://www.openstreetmap.org/#map=19/43.18415/3.0037"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -407417,8 +407433,8 @@
       "https://www.musee-ceret.com/content/uploads/2025/12/ca-du-5-11-2025-1.pdf",
       "https://pop.culture.gouv.fr/notice/museo/M0488"
     ],
-    "lat": 42.48583333,
-    "lon": 2.74777778,
+    "lat": 42.4863,
+    "lon": 2.7487,
     "country": "France",
     "city": "C\u00e9ret",
     "website": "https://www.musee-ceret.com/",
@@ -407430,10 +407446,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3329642"
+          "https://www.openstreetmap.org/#map=19/42.4863/2.7487"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -425774,8 +425790,8 @@
       "https://www.konbini.com/popculture/cest-le-succession-de-lart-112-oeuvres-de-vasarely-saisies-par-le-fbi-et-une-famille-qui-se-dechire/",
       "https://www.fondationvasarely.org/mecenat/nos-mecenes-et-partenaires/"
     ],
-    "lat": 43.521154,
-    "lon": 5.424693,
+    "lat": 43.52136,
+    "lon": 5.42484,
     "country": "France",
     "city": "Aix-en-Provence",
     "website": "https://www.fondationvasarely.org/",
@@ -425784,10 +425800,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3075583"
+          "https://www.openstreetmap.org/#map=19/43.52136/5.42484"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -425899,8 +425915,8 @@
       "https://jobpublic.fr/jobs/charge-des-collections-archeologiques-au-musee-bargoin-fh",
       "https://www.ville-gerzat.fr/wp-content/uploads/2023/06/Brochure-musees_Juillet-Septembre2023.pdf"
     ],
-    "lat": 45.793801,
-    "lon": 3.116381,
+    "lat": 45.79397,
+    "lon": 3.11616,
     "country": "France",
     "city": "Clermont-Ferrand",
     "website": "https://www.clermontmetropole.eu/bouger-se-divertir/le-dynamisme-culturel/les-musees-de-clermont-auvergne-metropole/marq-musee-dart-roger-quilliot/",
@@ -425909,10 +425925,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1495869"
+          "https://www.openstreetmap.org/#map=19/45.79397/3.11616"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -426723,8 +426739,8 @@
       "https://carcassonne.org/sites/default/files/actes-administratifs-2025-12/D%C3%A9lib%2030.pdf",
       "https://carcassonne.org/sites/default/files/actes-administratifs-2026-07/D%C3%A9lib%2041.pdf"
     ],
-    "lat": 43.211552,
-    "lon": 2.355531,
+    "lat": 43.2125,
+    "lon": 2.3551,
     "country": "France",
     "city": "Carcassonne",
     "website": "https://www.carcassonne.org/article-page/musee-des-beaux-arts-de-carcassonne",
@@ -426734,10 +426750,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://pop.culture.gouv.fr/notice/museo/M0440"
+          "https://www.openstreetmap.org/#map=19/43.2125/2.3551"
         ],
-        "basis": "Mus\u00e9ofile",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -426821,8 +426837,8 @@
       "https://pop.culture.gouv.fr/notice/museo/M0169",
       "https://www.cluny-abbaye.fr/visiter/informations-pratiques"
     ],
-    "lat": 46.433938,
-    "lon": 4.658048,
+    "lat": 46.435615,
+    "lon": 4.65758,
     "country": "France",
     "city": "Cluny",
     "website": "https://www.cluny-abbaye.fr/visiter/informations-pratiques",
@@ -426834,10 +426850,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://pop.culture.gouv.fr/notice/museo/M0169"
+          "https://www.openstreetmap.org/#map=19/46.435615/4.65758"
         ],
-        "basis": "Mus\u00e9ofile",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -426864,8 +426880,8 @@
       "https://museedesbeauxarts.larochelle.fr/a-la-une/une/la-renovation-du-musee-des-beaux-arts",
       "https://museedesbeauxarts.larochelle.fr/soutenir-le-musee/mecenat-et-partenariat"
     ],
-    "lat": 46.1619,
-    "lon": -1.15167,
+    "lat": 46.16209,
+    "lon": -1.15175,
     "country": "France",
     "city": "La Rochelle",
     "website": "https://museedesbeauxarts.larochelle.fr/",
@@ -426875,10 +426891,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3330205"
+          "https://www.openstreetmap.org/#map=19/46.16209/-1.15175"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -426912,8 +426928,8 @@
       "https://www.museedevalence.fr/fr/musee/partenaires-mecenat",
       "https://www.lejournaldesentreprises.com/article/avec-tikehau-ace-capital-crouzet-compte-prendre-son-envol-1931093"
     ],
-    "lat": 44.9317,
-    "lon": 4.88944,
+    "lat": 44.93112,
+    "lon": 4.88896,
     "country": "France",
     "city": "Valence",
     "website": "https://www.museedevalence.fr/",
@@ -426926,10 +426942,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3330224"
+          "https://www.openstreetmap.org/#map=19/44.93112/4.88896"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -427065,8 +427081,8 @@
       "https://www.tourisme-pyrenees-mediterranee.com/en/cultural-site/aristide-maillol-museum/",
       "https://www.tourisme-occitanie.com/fr/fiche/patrimoine-culturel/musee-aristide-maillol-banyuls-sur-mer_TFOPCULAR066FS0002T/"
     ],
-    "lat": 42.4618,
-    "lon": 3.1061,
+    "lat": 42.46192,
+    "lon": 3.10666,
     "country": "France",
     "city": "Banyuls-sur-Mer",
     "website": "https://museemaillol.com/",
@@ -427080,10 +427096,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q60832377"
+          "https://www.openstreetmap.org/#map=19/42.46192/3.10666"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
