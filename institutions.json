@@ -361953,8 +361953,8 @@
       "https://www.culturalpolicies.net/database/search-by-country/country-profile/category/?g1=7&id=1",
       "https://muzeumet-berat.al/muzeu-onufri/"
     ],
-    "lat": 40.709,
-    "lon": 19.945,
+    "lat": 40.709132,
+    "lon": 19.945318,
     "country": "Albania",
     "city": "Berat",
     "website": "https://muzeumet-berat.al/muzeu-onufri/",
@@ -361967,10 +361967,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16349422"
+          "https://www.openstreetmap.org/#map=19/40.709132/19.945318"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -367719,8 +367719,8 @@
       "https://www.museum-franzgertsch.ch/de/museum/geschichte",
       "https://www.meer.com/de/91107-vielfaeltiges-emmental"
     ],
-    "lat": 47.058063888,
-    "lon": 7.624941666,
+    "lat": 47.05792,
+    "lon": 7.62517,
     "country": "Switzerland",
     "city": "Burgdorf",
     "website": "https://www.museum-franzgertsch.ch",
@@ -367731,10 +367731,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q682543"
+          "https://www.openstreetmap.org/#map=19/47.05792/7.62517"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -369721,12 +369721,20 @@
         ],
         "retrieved": "2026-12-25",
         "basis": "opened to the public in 1931"
+      },
+      "address": {
+        "urls": [
+          "https://www.tampereentaidemuseo.fi/en/visit-us/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Puutarhakatu 34, 33230 Tampere"
   },
   {
     "name": "Nordic Watercolour Museum",
@@ -370114,8 +370122,8 @@
       "https://www.svt.se/kultur/for-forsta-gangen-konstmuseets-chef-talar-ut",
       "https://regionkalmar.se/globalassets/dokument/press/pressmeddelande/2023/run/maj/run230517riktlinjer-verksamhetsbidrag-kultur-.pdf"
     ],
-    "lat": 56.660375,
-    "lon": 16.35584167,
+    "lat": 56.66083,
+    "lon": 16.356,
     "country": "Sweden",
     "city": "Kalmar",
     "website": "https://www.kalmarkonstmuseum.se/",
@@ -370128,10 +370136,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q10542825"
+          "https://www.openstreetmap.org/#map=19/56.66083/16.356"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -370344,8 +370352,8 @@
       "https://wanaskonst.se/en/about-us/",
       "https://formdesigncenter.com/en/partners/wanas"
     ],
-    "lat": 56.18676,
-    "lon": 14.04639,
+    "lat": 56.18752,
+    "lon": 14.04649,
     "country": "Sweden",
     "city": "Knislinge",
     "website": "https://wanaskonst.se/en/",
@@ -370359,10 +370367,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1497867"
+          "https://www.openstreetmap.org/#map=19/56.18752/14.04649"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -390126,8 +390134,8 @@
       "https://soderlangvik.fi/en/about-soderlangvik/museum/",
       "https://www.visitkimitoon.fi/en/destinations/soderlangvik-manor-museum/"
     ],
-    "lat": 60.033333333,
-    "lon": 22.433333333,
+    "lat": 60.03322,
+    "lon": 22.43388,
     "country": "Finland",
     "city": "Dragsfj\u00e4rd",
     "website": "https://soderlangvik.fi/en/",
@@ -390143,10 +390151,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6581530"
+          "https://www.openstreetmap.org/#map=19/60.03322/22.43388"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -401972,8 +401980,8 @@
       "https://www.mynewsdesk.com/se/landskrona_stad/pressreleases/inbjudan-pressvisning-av-fladdergaang-thale-vangen-paa-landskrona-konsthall-3446215",
       "https://ilandskrona.se/en/visit/culture/landskrona-art-gallery/"
     ],
-    "lat": 55.87055556,
-    "lon": 12.82416667,
+    "lat": 55.87118,
+    "lon": 12.82441,
     "country": "Sweden",
     "city": "Landskrona",
     "website": "https://ilandskrona.se/en/visit/culture/landskrona-art-gallery/",
@@ -401987,10 +401995,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q599940"
+          "https://www.openstreetmap.org/#map=19/55.87118/12.82441"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -409162,8 +409170,8 @@
       "https://schoenthal.ch/login/medienspiegel/bilder/2023_VS_August2023_Interview_LucaSelva.pdf",
       "https://www.swiss-spectator.ch/skulpturpark-schoenthal/"
     ],
-    "lat": 47.359402,
-    "lon": 7.772986,
+    "lat": 47.35965,
+    "lon": 7.77342,
     "country": "Switzerland",
     "city": "Langenbruck",
     "website": "https://www.schoenthal.ch/",
@@ -409178,10 +409186,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q682866"
+          "https://www.openstreetmap.org/#map=19/47.35965/7.77342"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
