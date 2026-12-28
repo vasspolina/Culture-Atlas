@@ -361911,8 +361911,8 @@
       "https://www.auth.gr/wp-content/uploads/%CE%94%CE%B5%CE%BB%CF%84%CE%AF%CE%BF-%CE%A4%CF%8D%CF%80%CE%BF%CF%85-%CE%91%CE%A0%CE%98.pdf",
       "https://thessaloniki.gr/wp-content/uploads/2025/09/%CE%B1%CE%BD%CE%B1%CF%83%CF%84%CE%AE%CE%BB%CF%89%CF%83%CE%B7-Casa-Bianca.pdf"
     ],
-    "lat": 40.599,
-    "lon": 22.9544,
+    "lat": 40.5965,
+    "lon": 22.9558,
     "country": "Greece",
     "city": "Thessaloniki",
     "id": "municipal-art-gallery-of-thessaloniki",
@@ -361924,10 +361924,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6936124"
+          "https://www.openstreetmap.org/#map=19/40.5965/22.9558"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -362788,8 +362788,8 @@
       "https://en.wikipedia.org/wiki/National_Transport_Museum,_Bulgaria",
       "https://www.bdz.bg/en/a/national-museum-of-transport-and-communications-ruse"
     ],
-    "lat": 43.86066667,
-    "lon": 25.96361111,
+    "lat": 43.86087,
+    "lon": 25.96409,
     "country": "Bulgaria",
     "city": "Ruse",
     "website": "https://www.bdz.bg/en/a/national-museum-of-transport-and-communications-ruse",
@@ -362803,10 +362803,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3441843"
+          "https://www.openstreetmap.org/#map=19/43.86087/25.96409"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -362902,8 +362902,8 @@
       "https://www.mstf.gr/to-mouseio/mstf-istoriko/",
       "https://www.mstf.gr/"
     ],
-    "lat": 40.777472222,
-    "lon": 21.404583333,
+    "lat": 40.77847,
+    "lon": 21.40549,
     "country": "Greece",
     "city": "Florina",
     "website": "https://www.mstf.gr/",
@@ -362918,10 +362918,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3557814"
+          "https://www.openstreetmap.org/#map=19/40.77847/21.40549"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -363327,8 +363327,8 @@
       "https://www.iefimerida.gr/politismos/tehni-athina-opanda-symboyloi",
       "https://www.opanda.gr/"
     ],
-    "lat": 37.9830099,
-    "lon": 23.7193483,
+    "lat": 37.98297,
+    "lon": 23.71931,
     "country": "Greece",
     "city": "Athens",
     "id": "municipal-gallery-of-athens",
@@ -363339,10 +363339,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1576793"
+          "https://www.openstreetmap.org/#map=19/37.98297/23.71931"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -363415,8 +363415,8 @@
       "https://www.naftemporiki.gr/culture/613231/yppoa-1-047-000-evro-gia-tin-enischysi-ton-eikastikon-kai-draseis-mouseion/",
       "https://metheraklion.gr/museum/"
     ],
-    "lat": 35.34194444,
-    "lon": 25.12666667,
+    "lat": 35.34,
+    "lon": 25.1463,
     "country": "Greece",
     "city": "Heraklion",
     "website": "https://metheraklion.gr/",
@@ -363431,10 +363431,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4306279"
+          "https://www.openstreetmap.org/#map=19/35.34/25.1463"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Nymfon street on OpenStreetMap, not the door",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -370337,10 +370337,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://retretti.fi/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
-    "research_retrieved": "2026-12-25j"
+    "research_retrieved": "2026-12-25j",
+    "address": "Tuunaansaarentie 3, 58450 Punkaharju",
+    "website": "https://retretti.fi/"
   },
   {
     "name": "Wan\u00e5s Konst",
@@ -370543,8 +370552,8 @@
       "https://okm.fi/documents/1410845/3900145/2027+Museoiden+valtionosuudet.pdf/d0b1f130-13ea-4fcc-2694-47981d43e90b?version=1.1&t=1795166236484",
       "https://ouluntaidemuseo.fi/en/about-the-oulu-art-museum/"
     ],
-    "lat": 65.01833333,
-    "lon": 25.48194444,
+    "lat": 65.018951,
+    "lon": 25.482367,
     "country": "Finland",
     "city": "Oulu",
     "website": "https://ouluntaidemuseo.fi/en/",
@@ -370557,10 +370566,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3662289"
+          "https://www.openstreetmap.org/#map=19/65.018951/25.482367"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -370803,8 +370812,8 @@
       "https://yle.fi/a/74-20138453",
       "https://www.sttinfo.fi/tiedote/72559899/"
     ],
-    "lat": 63.099446,
-    "lon": 21.601806,
+    "lat": 63.099509,
+    "lon": 21.601544,
     "country": "Finland",
     "city": "Vaasa",
     "website": "https://www.vaasa.fi/en/vaasa-museums/",
@@ -370818,10 +370827,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q18346676"
+          "https://www.openstreetmap.org/#map=19/63.099509/21.601544"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -371806,12 +371815,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.vaasa.fi/en/vaasa-museums/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Sis\u00e4satama, 65100 Vaasa"
   },
   {
     "name": "Bror Hjorths Hus",
@@ -378788,8 +378805,8 @@
       "https://muzejohrid.mk/en/author/patcevd/",
       "https://mia.mk/en/story/pm-mickoski-attends-launch-of-reconstructed-museum-complex-at-lake-ohrids-bay-of-bones"
     ],
-    "lat": 41.113138888,
-    "lon": 20.794583333,
+    "lat": 41.11238,
+    "lon": 20.79612,
     "country": "North Macedonia",
     "city": "Ohrid",
     "website": "https://muzejohrid.mk/en/",
@@ -378803,10 +378820,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6039557"
+          "https://www.openstreetmap.org/#map=19/41.11238/20.79612"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -378925,8 +378942,8 @@
       "https://greece20.gov.gr/en/?p=27014",
       "https://www.moneyandlife.gr/synantiseis-chr-dima-stin-kavala-gia-themata-tou-politismou-sto-epikentro-ta-erga-tou-tameiou-anakampsis/"
     ],
-    "lat": 40.93760833,
-    "lon": 24.41286667,
+    "lat": 40.9384,
+    "lon": 24.4095,
     "country": "Greece",
     "city": "Kavala",
     "id": "kavala-municipal-museum",
@@ -378938,10 +378955,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6379041"
+          "https://www.openstreetmap.org/#map=19/40.9384/24.4095"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -380285,8 +380302,8 @@
       "https://zavodimuzejstip.mk/wp-content/uploads/2026/03/zavrsna-2025-603-budzetska.pdf",
       "https://zavodimuzejstip.mk/en/?p=5348"
     ],
-    "lat": 41.7375,
-    "lon": 22.1925,
+    "lat": 41.73753,
+    "lon": 22.19268,
     "country": "North Macedonia",
     "city": "\u0160tip",
     "website": "https://zavodimuzejstip.mk/en/?p=5348",
@@ -380299,10 +380316,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q32963909"
+          "https://www.openstreetmap.org/#map=19/41.73753/22.19268"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -380321,8 +380338,8 @@
       "https://www.news247.gr/politismos/mouseio-vorre-me-draseis-ergastiria-kai-mousiki-mexri-to-telos-tou-xronou/",
       "https://www.thisisathens.org/arts-entertainment/visual-arts/vorres-museum-athens-greece"
     ],
-    "lat": 37.9532771,
-    "lon": 23.8467148,
+    "lat": 37.95315,
+    "lon": 23.84725,
     "country": "Greece",
     "city": "Paiania",
     "website": "http://www.vorresmuseum.gr/",
@@ -380336,10 +380353,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7941879"
+          "https://www.openstreetmap.org/#map=19/37.95315/23.84725"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -397773,8 +397790,8 @@
       "https://gevgelija.gov.mk/wp-content/uploads/2026/02/gm-februari-2026.pdf",
       "https://en.wikivoyage.org/wiki/Gevgelija"
     ],
-    "lat": 41.140833333,
-    "lon": 22.501666666,
+    "lat": 41.14094,
+    "lon": 22.50183,
     "country": "North Macedonia",
     "city": "Gevgelija",
     "id": "amam-art-gallery-gevgelija",
@@ -397785,10 +397802,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q27587957"
+          "https://www.openstreetmap.org/#map=19/41.14094/22.50183"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -398266,8 +398283,8 @@
       "https://bg.wikipedia.org/wiki/%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B0_%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D1%8F_%E2%80%9E%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%E2%80%9C",
       "https://en.wikivoyage.org/wiki/Vidin"
     ],
-    "lat": 43.985277777,
-    "lon": 22.878888888,
+    "lat": 43.98551,
+    "lon": 22.87898,
     "country": "Bulgaria",
     "city": "Vidin",
     "id": "nikola-petrov-art-gallery-vidin",
@@ -398279,10 +398296,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q12298612"
+          "https://www.openstreetmap.org/#map=19/43.98551/22.87898"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -400637,8 +400654,8 @@
       "https://kokkola10.oncloudos.com/kokous/20261160-7-112351.PDF",
       "https://www.kokkola.fi/en/leisure/museums-2/khr-en/"
     ],
-    "lat": 63.837252,
-    "lon": 23.130157,
+    "lat": 63.837194,
+    "lon": 23.130642,
     "country": "Finland",
     "city": "Kokkola",
     "website": "https://www.khrenlundmuseum.fi/",
@@ -400651,10 +400668,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q18346678"
+          "https://www.openstreetmap.org/#map=19/63.837194/23.130642"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -402187,8 +402204,8 @@
       "https://visit.cesis.lv/en/place/vienkoci-park/",
       "https://vienkoci.lv/en/home/"
     ],
-    "lat": 57.191709,
-    "lon": 25.055075,
+    "lat": 57.19149,
+    "lon": 25.05177,
     "country": "Latvia",
     "city": "L\u012bgatne",
     "website": "https://vienkoci.lv/en/home/",
@@ -402202,10 +402219,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16355787"
+          "https://www.openstreetmap.org/#map=19/57.19149/25.05177"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -417987,8 +418004,8 @@
       "https://www.zografou.gov.gr/nomiko/mouseio-gounaropoulou/",
       "https://gounaropoulos.gr/en/exhibitions/"
     ],
-    "lat": 37.975,
-    "lon": 23.76152778,
+    "lat": 37.97494,
+    "lon": 23.76175,
     "country": "Greece",
     "city": "Zografou",
     "website": "https://gounaropoulos.gr/",
@@ -418003,10 +418020,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5588347"
+          "https://www.openstreetmap.org/#map=19/37.97494/23.76175"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -419167,8 +419184,8 @@
       "http://janossykeptar.hu/",
       "https://www.programturizmus.hu/partner-janossy-keptar-balassagyarmat.html"
     ],
-    "lat": 48.076388888,
-    "lon": 19.290277777,
+    "lat": 48.07631,
+    "lon": 19.29039,
     "country": "Hungary",
     "city": "Balassagyarmat",
     "website": "http://janossykeptar.hu/",
@@ -419182,10 +419199,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q23469599"
+          "https://www.openstreetmap.org/#map=19/48.07631/19.29039"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -420864,8 +420881,8 @@
       "https://www.kaleva.fi/andreas-alarieston-syntymasta-120-vuotta-museo-gal/3151725",
       "https://kaukosorjosensaatio.fi/alariesto-museo/"
     ],
-    "lat": 67.414722,
-    "lon": 26.593639,
+    "lat": 67.414568,
+    "lon": 26.593471,
     "country": "Finland",
     "city": "Sodankyl\u00e4",
     "website": "https://alariestomuseo.fi/en/",
@@ -420879,10 +420896,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q60977461"
+          "https://www.openstreetmap.org/#map=19/67.414568/26.593471"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
