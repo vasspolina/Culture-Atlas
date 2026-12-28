@@ -367810,8 +367810,8 @@
       "https://gestione.fondazionetorinomusei.it/media/2026/11/CONTRIBUTI-pubblici-liquidati_2025.pdf",
       "https://www.fondazionetorinomusei.it/it/amministrazione-trasparente/bilanci/"
     ],
-    "lat": 45.0744144,
-    "lon": 7.679353,
+    "lat": 45.07456,
+    "lon": 7.68013,
     "country": "Italy",
     "city": "Turin",
     "website": "https://www.maotorino.it/it/",
@@ -367826,10 +367826,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867873"
+          "https://www.openstreetmap.org/#map=19/45.07456/7.68013"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -368113,8 +368113,8 @@
       "https://web.archive.org/web/20230422072949/https://pnrr.cultura.gov.it/wp-content/uploads/2023/03/All1_ElencoMuseiDRM.pdf",
       "https://www.imtlucca.it/en/comunicato-stampa/the-kings-painter-norfini-the-italy-of-risorgimento"
     ],
-    "lat": 43.845493,
-    "lon": 10.512439,
+    "lat": 43.84495,
+    "lon": 10.51234,
     "country": "Italy",
     "city": "Lucca",
     "website": "https://museinazionalilucca.cultura.gov.it/",
@@ -368126,10 +368126,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3330090"
+          "https://www.openstreetmap.org/#map=19/43.84495/10.51234"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -369110,12 +369110,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.museidigenova.it/it/museo-darte-orientale-e-chiossone"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Piazzale Giuseppe Mazzini 4, 16122 Genoa"
   },
   {
     "name": "MA*GA",
@@ -369215,8 +369223,8 @@
       "https://web.archive.org/web/20230422072949/https://pnrr.cultura.gov.it/wp-content/uploads/2023/03/All1_ElencoMuseiDRM.pdf",
       "https://www.toscana-notizie.it/documents/735693/1423402/La-Villa-di-Cerreto-Guidi.pdf"
     ],
-    "lat": 43.75899,
-    "lon": 10.878987,
+    "lat": 43.75863,
+    "lon": 10.87926,
     "country": "Italy",
     "city": "Cerreto Guidi",
     "website": "https://cultura.gov.it/luogo/villa-medicea-di-cerreto-guidi-e-museo-storico-della-caccia-e-del-territorio",
@@ -369229,16 +369237,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1585931"
+          "https://www.openstreetmap.org/#map=19/43.75863/10.87926"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://cultura.gov.it/luogo/villa-medicea-di-cerreto-guidi-e-museo-storico-della-caccia-e-del-territorio"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Via Ponti Medicei 7, 50050 Cerreto Guidi"
   },
   {
     "name": "Museo Diocesano Carlo Maria Martini",
@@ -385023,8 +385039,8 @@
       "https://www.lanazione.it/siena/cronaca/il-colosso-vitol-scommette-sul-museo-darte-ea13a41e",
       "https://www.museodarte.org/"
     ],
-    "lat": 43.050202777,
-    "lon": 11.820083333,
+    "lat": 43.050204,
+    "lon": 11.819927,
     "country": "Italy",
     "city": "Chianciano Terme",
     "website": "https://www.museodarte.org/",
@@ -385037,10 +385053,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1627379"
+          "https://www.openstreetmap.org/#map=19/43.050204/11.819927"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -385129,11 +385145,19 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://cultura.gov.it/luogo/museo-nazionale-di-ravenna"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "research_retrieved": "2026-12-25k",
     "grade": 3,
-    "grade_basis": "The record holds a public protest."
+    "grade_basis": "The record holds a public protest.",
+    "address": "Via San Vitale 17, 48121 Ravenna"
   },
   {
     "name": "Palazzina Marfisa d'Este",
@@ -385475,8 +385499,8 @@
       "https://www.lanazione.it/pisa/cronaca/le-avanguardie-palazzo-blu-celebra-il-900-39a73695",
       "https://palazzoblu.it/mostra/?lang=en"
     ],
-    "lat": 43.715675,
-    "lon": 10.398234,
+    "lat": 43.71559,
+    "lon": 10.39976,
     "country": "Italy",
     "city": "Pisa",
     "website": "https://palazzoblu.it/",
@@ -385485,16 +385509,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q55674421"
+          "https://www.openstreetmap.org/#map=19/43.71559/10.39976"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://palazzoblu.it/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Lungarno Gambacorti 9, 56125 Pisa"
   },
   {
     "name": "Museo Carlo Bilotti",
@@ -385754,7 +385786,7 @@
       "https://www.gonews.it/2026/07/04/riapre-museo-fattori-livorno/"
     ],
     "lat": 43.5354,
-    "lon": 10.3054,
+    "lon": 10.30583,
     "country": "Italy",
     "city": "Livorno",
     "website": "https://www.museofattori.livorno.it/",
@@ -385763,10 +385795,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867777"
+          "https://www.openstreetmap.org/#map=19/43.5354/10.30583"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -386105,8 +386137,8 @@
       "https://www.museisenesi.org/museo/museo-darte-sacra-della-val-darbia/",
       "https://www.visittuscany.com/en/attractions/museum-of-sacred-art-in-val-darbia/"
     ],
-    "lat": 43.138695,
-    "lon": 11.481899,
+    "lat": 43.13868,
+    "lon": 11.48201,
     "country": "Italy",
     "city": "Buonconvento",
     "website": "https://www.museisenesi.org/museo/museo-darte-sacra-della-val-darbia/",
@@ -386119,10 +386151,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3868204"
+          "https://www.openstreetmap.org/#map=19/43.13868/11.48201"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -386147,8 +386179,8 @@
       "https://dium.uniud.it/documents/3206/bando_2025-2026_inglese.pdf",
       "https://www.fondazionelonghi.it/collezione-darte/"
     ],
-    "lat": 43.759539,
-    "lon": 11.277747,
+    "lat": 43.75605,
+    "lon": 11.2784,
     "country": "Italy",
     "city": "Florence",
     "website": "https://www.fondazionelonghi.it/",
@@ -386158,10 +386190,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1634770"
+          "https://www.openstreetmap.org/#map=19/43.75605/11.2784"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -410861,8 +410893,8 @@
       "https://www.artribune.com/mostre-evento-arte/design-funzione-arte-2026-la-visione-artigianale/",
       "https://www.finestresullarte.info/en/news/maremma-archaeological-museum-writes-to-franceschini-lack-of-staff-in-the-sector-serious-crisis"
     ],
-    "lat": 42.761528,
-    "lon": 11.113697,
+    "lat": 42.76132,
+    "lon": 11.11376,
     "country": "Italy",
     "city": "Grosseto",
     "website": "https://maam.comune.grosseto.it/",
@@ -410875,10 +410907,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3328381"
+          "https://www.openstreetmap.org/#map=19/42.76132/11.11376"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -410984,8 +411016,8 @@
     "sources": [
       "https://www.museoarcheosavona.it/en/istituto-internazionale-di-studi-liguri-en/"
     ],
-    "lat": 43.78208,
-    "lon": 7.66785,
+    "lat": 43.78195,
+    "lon": 7.66802,
     "country": "Italy",
     "city": "Bordighera",
     "website": "http://www.museobicknell.com/",
@@ -411000,10 +411032,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q20443735"
+          "https://www.openstreetmap.org/#map=19/43.78195/7.66802"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411225,8 +411257,8 @@
       "https://www.lanazione.it/siena/cronaca/papesse-anno-uno-domani-la-91a5f0f8",
       "https://www.artribune.com/arti-visive/arte-contemporanea/2024/06/papesse-palazzo-siena-acquistato/"
     ],
-    "lat": 43.317,
-    "lon": 11.3306,
+    "lat": 43.31702,
+    "lon": 11.33043,
     "country": "Italy",
     "city": "Siena",
     "website": "https://palazzodellepapesse.it/",
@@ -411236,10 +411268,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3361362"
+          "https://www.openstreetmap.org/#map=19/43.31702/11.33043"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411428,8 +411460,8 @@
       "https://www.visittuscany.com/it/attrazioni/museo-diocesano-del-capitolo-di-cortona/",
       "https://www.cortonaweb.net/en/museums-in-cortona/diocesan-museum/"
     ],
-    "lat": 43.27621,
-    "lon": 11.98379,
+    "lat": 43.276264,
+    "lon": 11.983876,
     "country": "Italy",
     "city": "Cortona",
     "website": "https://www.cortonamia.com/en/museum-diocesano-cortona/",
@@ -411444,10 +411476,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer"
+          "https://www.openstreetmap.org/#map=19/43.276264/11.983876"
         ],
-        "basis": "ArcGIS World Geocoder, museum name and street address",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411639,8 +411671,8 @@
       "https://www.regione.toscana.it/-/casa-machiavelli-san-casciano",
       "https://www.chianti.it/comuni/san-casciano-in-val-di-pesa/"
     ],
-    "lat": 43.68262,
-    "lon": 11.19767,
+    "lat": 43.682741,
+    "lon": 11.1974,
     "country": "Italy",
     "city": "San Casciano in Val di Pesa",
     "website": "https://www.villamachiavelli.it/",
@@ -411655,10 +411687,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer"
+          "https://www.openstreetmap.org/#map=19/43.682741/11.1974"
         ],
-        "basis": "ArcGIS World Geocoder, museum name and street address",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411772,8 +411804,8 @@
       "https://www.lanazione.it/firenze/cultura/museo-bardini-100-anni-5e9d0f78",
       "https://www.gonews.it/2025/05/08/museo-bardini-100-anni-restauro-san-michele-arcangelo-pollaiolo-firenze/"
     ],
-    "lat": 43.765167,
-    "lon": 11.258481,
+    "lat": 43.764915,
+    "lon": 11.258281,
     "country": "Italy",
     "city": "Florence",
     "website": "https://cultura.comune.fi.it/musei",
@@ -411788,10 +411820,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867573"
+          "https://www.openstreetmap.org/#map=19/43.764915/11.258281"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411921,12 +411953,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.museocapitolareatri.it/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-27a",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Via dei Musei 12, 64032 Atri"
   },
   {
     "name": "Museo Civico Guido Sutermeister",
@@ -411974,8 +412014,8 @@
       "https://radioerre.media/2023/11/26/recanati-montefiore-villa-colloredo-ed-ex-campo-boario-avviati-i-cantieri-del-pnrr/",
       "https://radioerre.media/2025/10/18/recanati-cantiere-aperto-al-pubblico-a-villa-colloredo-al-via-il-restauro-di-tre-storici-manoscritti/"
     ],
-    "lat": 43.406268,
-    "lon": 13.543544,
+    "lat": 43.40632,
+    "lon": 13.5427938,
     "country": "Italy",
     "city": "Recanati",
     "website": "https://www.italia.it/it/marche/recanati/musei/museo-civico-villa-colloredo-mels",
@@ -411988,10 +412028,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867781"
+          "https://www.openstreetmap.org/#map=19/43.40632/13.5427938"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -412182,9 +412222,9 @@
     "lon": 12.581,
     "country": "Italy",
     "city": "Assisi",
-    "website": "https://www.porziuncola.org/il-museo.html",
+    "website": "https://porziuncola.org/il-museo-della-porziuncola/",
     "id": "museo-porziuncola",
-    "visit_url": "https://www.porziuncola.org/il-museo.html",
+    "visit_url": "https://porziuncola.org/il-museo-della-porziuncola/",
     "field_sources": {
       "coordinates": {
         "urls": [
@@ -412192,12 +412232,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://porziuncola.org/il-museo-della-porziuncola/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-27a",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Piazza Porziuncola 1, 06081 Santa Maria degli Angeli, Assisi"
   },
   {
     "name": "Museo Martinitt e Stelline",
@@ -412290,8 +412338,8 @@
       "https://www.fondazionetancredidibarolo.com/percorso-libro/",
       "https://www.diocesi.torino.it/site/wd-appuntamenti/a-palazzo-barolo-apre-il-nuovo-pop-app-museum/"
     ],
-    "lat": 45.07464,
-    "lon": 7.67867,
+    "lat": 45.07482,
+    "lon": 7.67859,
     "country": "Italy",
     "city": "Turin",
     "website": "http://operabarolo.it/",
@@ -412304,10 +412352,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3889607"
+          "https://www.openstreetmap.org/#map=19/45.07482/7.67859"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -412333,8 +412381,8 @@
       "https://www.artribune.com/arti-visive/2023/07/palazzo-chigi-ariccia/",
       "https://www.comune.ariccia.rm.it/it/unita_organizzative/ufficio-palazzo-chigi"
     ],
-    "lat": 41.72104,
-    "lon": 12.672,
+    "lat": 41.72158,
+    "lon": 12.67229,
     "country": "Italy",
     "city": "Ariccia",
     "website": "https://www.palazzochigiariccia.it",
@@ -412347,10 +412395,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer"
+          "https://www.openstreetmap.org/#map=19/41.72158/12.67229"
         ],
-        "basis": "ArcGIS World Geocoder, museum name and street address",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -429646,8 +429694,8 @@
       "https://www.quotidiano.net/itinerari/umbria/museo-sagrantino-montefalco-o5cednm5",
       "https://www.museomontefalco.it/"
     ],
-    "lat": 42.894806,
-    "lon": 12.653119,
+    "lat": 42.8945,
+    "lon": 12.65335,
     "country": "Italy",
     "city": "Montefalco",
     "website": "https://www.museomontefalco.it/",
@@ -429660,10 +429708,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16336153"
+          "https://www.openstreetmap.org/#map=19/42.8945/12.65335"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -429911,8 +429959,8 @@
       "https://www.avvenire.it/agora/cultura/castello-bufalini-un-castello-di-storie-alle-porte-dellumbria_81298",
       "https://www.artribune.com/progettazione/architettura/2024/07/umbria-castello-bufalini-architetti-miglioreservetto/"
     ],
-    "lat": 43.549378366,
-    "lon": 12.176826209,
+    "lat": 43.549497,
+    "lon": 12.176563,
     "country": "Italy",
     "city": "San Giustino",
     "website": "https://www.italia.it/it/umbria/san-giustino/luoghi-della-cultura/castello-bufalini",
@@ -429922,10 +429970,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2967848"
+          "https://www.openstreetmap.org/#map=19/43.549497/12.176563"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -430045,8 +430093,8 @@
       "https://www.lanazione.it/pontedera/cronaca/il-sindacato-cub-vogliamo-luoghi-di-lavoro-dignitosi-e-a-norma-135b3ca9",
       "https://www.lanazione.it/pontedera/cronaca/musei-civici-duello-sulla-gestione-d1f17d82"
     ],
-    "lat": 43.402683,
-    "lon": 10.859601,
+    "lat": 43.40293,
+    "lon": 10.85948,
     "country": "Italy",
     "city": "Volterra",
     "website": "https://www.museidivolterra.com/",
@@ -430059,10 +430107,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3181094"
+          "https://www.openstreetmap.org/#map=19/43.40293/10.85948"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -430089,8 +430137,8 @@
       "https://www.umbriatourism.it/en/w/national-archaeological-museum-orvieto",
       "https://www.bellaumbria.net/it/musei-e-gallerie-d-arte/museo-archeologico-nazionale-di-orvieto"
     ],
-    "lat": 42.716927,
-    "lon": 12.113956,
+    "lat": 42.716827,
+    "lon": 12.114257,
     "country": "Italy",
     "city": "Orvieto",
     "website": "https://www.umbriatourism.it/en/w/national-archaeological-museum-orvieto",
@@ -430101,10 +430149,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3328376"
+          "https://www.openstreetmap.org/#map=19/42.716827/12.114257"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -430131,8 +430179,8 @@
       "https://tg24.sky.it/cronaca/2025/12/21/museo-nazionale-abruzzo",
       "https://museonazionaledabruzzo.it/"
     ],
-    "lat": 42.353333333,
-    "lon": 13.404166666,
+    "lat": 42.35393,
+    "lon": 13.40471,
     "country": "Italy",
     "city": "L'Aquila",
     "website": "https://museonazionaledabruzzo.it/",
@@ -430146,10 +430194,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3328396"
+          "https://www.openstreetmap.org/#map=19/42.35393/13.40471"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -430178,8 +430226,8 @@
       "https://www.artribune.com/arti-visive/arte-contemporanea/2026/12/apertura-museo-emilio-greco-orvieto-recupero-opera-duomo/",
       "https://www.finestresullarte.info/attualita/orvieto-chiusura-museo-opera-duomo-un-anno-caso-in-parlamento"
     ],
-    "lat": 42.716812,
-    "lon": 12.112799,
+    "lat": 42.716514,
+    "lon": 12.113874,
     "country": "Italy",
     "city": "Orvieto",
     "website": "https://www.duomodiorvieto.it/",
@@ -430192,10 +430240,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3328410"
+          "https://www.openstreetmap.org/#map=19/42.716514/12.113874"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -430346,8 +430394,8 @@
       "https://www.lanazione.it/umbria/cronaca/palazzo-ducale-e-teatro-romano-d6dbe216",
       "https://www.italia.it/it/umbria/gubbio/luoghi-della-cultura/palazzo-ducale-gubbio"
     ],
-    "lat": 43.354156,
-    "lon": 12.579023,
+    "lat": 43.35395,
+    "lon": 12.57955,
     "country": "Italy",
     "city": "Gubbio",
     "website": "https://www.italia.it/it/umbria/gubbio/luoghi-della-cultura/palazzo-ducale-gubbio",
@@ -430360,10 +430408,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3361295"
+          "https://www.openstreetmap.org/#map=19/43.35395/12.57955"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
