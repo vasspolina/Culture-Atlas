@@ -1,10 +1,10 @@
 // Culture Atlas Service Worker (network-first for the page, same-origin cache only)
-const CACHE_NAME = 'culture-atlas-v1337';
+const CACHE_NAME = 'culture-atlas-v1338';
 // The records (6 MB compressed) have a cache of their own that outlives a release. The address carries the hash of the file's
 // contents and is written by tools/embed_data.py, so a stored copy is right for as long as the address is asked for, and
 // a release that leaves the records alone downloads none of them again.
 const RECORDS_CACHE = 'culture-atlas-records';
-const RECORDS_URL = './assets/institutions.js?h=7ecf7af04b2437eb';
+const RECORDS_URL = './assets/institutions.js?h=185fa27cc033f56e';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
