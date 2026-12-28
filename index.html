@@ -8,7 +8,7 @@
        Shown once only, on the first visit (user, 1 Dec 2026: "show an image from images when atlas is loading for first
        time, but do not show anything later when reloading"); the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1332"></script>
+  <script src="assets/load-image-data.js?v=1333"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -99,20 +99,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1332">
-  <link rel="stylesheet" href="assets/sheet.css?v=1332">
-  <script src="assets/config.js?v=1332"></script>
-  <script src="assets/analytics.js?v=1332"></script>
-  <script src="assets/subtopic.js?v=1332"></script>
-  <script src="assets/record-questions.js?v=1332"></script>
-  <script src="assets/landing.js?v=1332"></script>
-  <script src="assets/names.js?v=1332"></script>
-  <script src="assets/grounding.js?v=1332"></script>
-  <script src="assets/repeats.js?v=1332"></script>
-  <script src="assets/plain-words.js?v=1332"></script>
-  <script src="assets/critic-answer.js?v=1332"></script>
-  <script src="assets/intro-narration.js?v=1332"></script>
-  <script src="assets/first-search.js?v=1332"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1333">
+  <link rel="stylesheet" href="assets/sheet.css?v=1333">
+  <script src="assets/config.js?v=1333"></script>
+  <script src="assets/analytics.js?v=1333"></script>
+  <script src="assets/subtopic.js?v=1333"></script>
+  <script src="assets/record-questions.js?v=1333"></script>
+  <script src="assets/landing.js?v=1333"></script>
+  <script src="assets/names.js?v=1333"></script>
+  <script src="assets/grounding.js?v=1333"></script>
+  <script src="assets/repeats.js?v=1333"></script>
+  <script src="assets/plain-words.js?v=1333"></script>
+  <script src="assets/critic-answer.js?v=1333"></script>
+  <script src="assets/intro-narration.js?v=1333"></script>
+  <script src="assets/first-search.js?v=1333"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -178,7 +178,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1332"></script>
+  <script src="assets/load-image.js?v=1333"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1222,7 +1222,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=293561e426ea4f97"></script>
-  <script src="assets/money-ids.js?v=1332"></script>
+  <script src="assets/money-ids.js?v=1333"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -6870,9 +6870,9 @@ return maplibregl$1;
     // their face, sizes and inks. Colour is never the only cue: a museum is known by its mark and name.
     const MAP_COLOURS = {
       light:       { ground: '#fffff3', kerb: '#9a9a94', grid: '#1f2023', green: '#56b447', wood: '#1d4f24', field: '#e4e4df', sport: '#ee82b0', water: '#cdcdcd', dot: '#2f7f28', hatch: '#8c8c8c', tree: '#1f2023', treeWood: '#b7ad62', rail: '#1f2023', museum: '#fffff3', museumLine: '#1f2023', sea: '#d6d6d4' },
-      dark:        { ground: '#151412', kerb: '#5f5d57', grid: '#6b6963', green: '#2c6428', wood: '#143619', field: '#2b2a28', sport: '#83405f', water: '#3a3b3e', dot: '#5d9a52', hatch: '#66676b', tree: '#a9c79f', treeWood: '#7f7a4a', rail: '#b9b4a8', museum: '#151412', museumLine: '#efebdf', sea: '#262629' },
+      dark:        { ground: '#151412', kerb: '#5f5d57', grid: '#6b6963', green: '#2c6428', wood: '#143619', field: '#2b2a28', sport: '#83405f', water: '#3a3b3e', dot: '#5d9a52', hatch: '#66676b', tree: '#a9c79f', treeWood: '#7f7a4a', rail: '#b9b4a8', museum: '#23221e', museumLine: '#efebdf', sea: '#262629' },
       gossip:      { ground: '#ffeff1', kerb: '#7a5a60', grid: '#000000', green: '#ffb9c6', wood: '#c2476a', field: '#ffd9a8', sport: '#ff8fb8', water: '#dcccd0', dot: '#c2476a', hatch: '#9c868b', tree: '#000000', treeWood: '#ffd5dc', rail: '#000000', museum: '#ffeff1', museumLine: '#000000', sea: '#f3d9dd' },
-      gossipDark:  { ground: '#000050', kerb: '#8c8fd0', grid: '#8c8fd0', green: '#23238c', wood: '#0b0b2e', field: '#5a4a8c', sport: '#7a3a8c', water: '#3d3d78', dot: '#8c8fd0', hatch: '#7d7fb8', tree: '#cfcfba', treeWood: '#8c8fd0', rail: '#cfcfba', museum: '#cfcfba', museumLine: '#cfcfba', museumInk: '#000050', sea: '#14146e' }
+      gossipDark:  { ground: '#000050', kerb: '#8c8fd0', grid: '#8c8fd0', green: '#23238c', wood: '#0b0b2e', field: '#5a4a8c', sport: '#7a3a8c', water: '#3d3d78', dot: '#8c8fd0', hatch: '#7d7fb8', tree: '#cfcfba', treeWood: '#8c8fd0', rail: '#cfcfba', museum: '#0c0c66', museumLine: '#cfcfba', sea: '#14146e' }
     };
     const mapColours = (dark, gossip) => MAP_COLOURS[gossip ? (dark ? 'gossipDark' : 'gossip') : dark ? 'dark' : 'light'];
     const CITY_MAP_LINE_STYLE = {
@@ -8036,12 +8036,13 @@ return maplibregl$1;
           else if (l.type === 'symbol') { map.setPaintProperty(l.id, 'text-halo-color', ground); map.setPaintProperty(l.id, 'text-color', label); }
         } catch (e) { /* a layer this map does not have */ }
       });
-      // The buildings are drawn in black on white with coloured roofs in light and dark (xrayPaper); in gossip mode the
-      // walls and edges take the map's own colours and the roofs keep their grade (user, 27 Dec 2026).
-      // In the dark the walls are the light of the two colours and the edges the navy (museumInk): light edges were lost on
-      // the aqua and yellow roofs.
-      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', xrayPaper(isGossipModeActive ? colours.museum : null)); } catch (e) { /* not on this map */ }
-      [['xray-wire', colours.museumLine], ['xray-shell', isGossipModeActive ? colours.museumInk || colours.museumLine : XRAY_INK], [STREET_LINE_ID, line], ['xray-grid', colours.grid], ['xray-trees', colours.tree], ['xray-trees-wood', colours.treeWood]]
+      // The buildings: by day black lines on white (gossip mode: on its own paper) with the roof in the grade's colour. In the
+      // dark they are dark (user, 28 Dec 2026: "maybe the outline can be bright instead of black. But otherwise, it needs to
+      // be a dark mode"): dark walls, the grade's colour in the outline, and only a deep tint of it on the roof, so that the
+      // bright lines show on every roof.
+      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', xrayPaper(isGossipModeActive || dark ? colours.museum : null, dark)); } catch (e) { /* not on this map */ }
+      try { const shell = cityScreenLayer('xray-shell'); if (shell) shell.setPalette(dark ? [colours.museumLine].concat(XRAY_LINES_DARK.slice(1)) : null); } catch (e) { /* not on this map */ }
+      [['xray-wire', colours.museumLine], ['xray-shell', isGossipModeActive || dark ? colours.museumLine : XRAY_INK], [STREET_LINE_ID, line], ['xray-grid', colours.grid], ['xray-trees', colours.tree], ['xray-trees-wood', colours.treeWood]]
         .forEach(([id, hex]) => { try { const l = cityScreenLayer(id); if (l) l.setColor(hex); } catch (e) { /* that layer is not on the map */ } });
       if (typeof streetSiteColours === 'function') streetSiteColours();
       if (typeof streetDropPinPaint === 'function') streetDropPinPaint();
@@ -8931,10 +8932,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     const XRAY_DEPTH_BIAS = 0.00003; // of the depth range: how far a tested line is brought toward the eye, so it clears the wall or roof it lies on
     function screenLineLayer(id) {
       const VS = [
-        'attribute vec3 a_pos; attribute vec3 a_other; attribute float a_side;',
+        'attribute vec3 a_pos; attribute vec3 a_other; attribute float a_side; attribute float a_ink;',
+        'uniform mediump vec4 u_inks[6]; varying mediump vec4 v_ink;',
         'uniform highp mat4 u_matrix; uniform highp vec2 u_res; uniform mediump float u_half_px; uniform highp float u_bias;',
         'varying float v_side;',
         'void main() {',
+        '  v_ink = u_inks[int(a_ink + 0.5)];',
         '  vec4 p = u_matrix * vec4(a_pos, 1.0);',
         '  vec4 q = u_matrix * vec4(a_other, 1.0);',
         '  const float eps = 0.0001;',
@@ -8956,19 +8959,19 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       ].join('\n');
       const FS = [
         'precision mediump float;',
-        'uniform vec4 u_color; uniform mediump float u_half_px; uniform mediump float u_feather;',
-        'varying float v_side;',
+        'uniform mediump float u_half_px; uniform mediump float u_feather;',
+        'varying float v_side; varying mediump vec4 v_ink;',
         'void main() {',
         // Coverage falls from full to none over u_feather (one device pixel) centred on the line's edge, with a smoothstep, so a line
         // at a slant is a soft edge and not a run of steps. A wider ramp (a pixel and a half, until 9 Nov 2026) never let a one-pixel
         // line reach full ink at its centre and spread it over two and a half pixels of grey.
         '  float c = clamp((u_half_px - abs(v_side) * u_half_px) / u_feather, 0.0, 1.0);',
-        '  gl_FragColor = u_color * (c * c * (3.0 - 2.0 * c));',
+        '  gl_FragColor = v_ink * (c * c * (3.0 - 2.0 * c));',
         '}'
       ].join('\n');
       return {
         id, type: 'custom', renderingMode: '3d',
-        color: [22 / 255, 22 / 255, 22 / 255, 1], data: null, count: 0, origin: null, dirty: false,
+        color: [22 / 255, 22 / 255, 22 / 255, 1], palette: null, data: null, count: 0, origin: null, dirty: false,
         fade: null,   // optional zoom -> 0..1; the street layer fades in with the zoom, the building view does not
         width: XRAY_LINE_WIDTH, // device pixels
         depth: false, // true: the lines are hidden where a building's volume stands in front of them (the street layer)
@@ -8979,8 +8982,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           gl.attachShader(this.program, shader(gl.VERTEX_SHADER, VS));
           gl.attachShader(this.program, shader(gl.FRAGMENT_SHADER, FS));
           gl.linkProgram(this.program);
-          this.a = { pos: gl.getAttribLocation(this.program, 'a_pos'), other: gl.getAttribLocation(this.program, 'a_other'), side: gl.getAttribLocation(this.program, 'a_side') };
-          this.u = { matrix: gl.getUniformLocation(this.program, 'u_matrix'), res: gl.getUniformLocation(this.program, 'u_res'), halfPx: gl.getUniformLocation(this.program, 'u_half_px'), feather: gl.getUniformLocation(this.program, 'u_feather'), bias: gl.getUniformLocation(this.program, 'u_bias'), color: gl.getUniformLocation(this.program, 'u_color') };
+          this.a = { pos: gl.getAttribLocation(this.program, 'a_pos'), other: gl.getAttribLocation(this.program, 'a_other'), side: gl.getAttribLocation(this.program, 'a_side'), ink: gl.getAttribLocation(this.program, 'a_ink') };
+          this.u = { matrix: gl.getUniformLocation(this.program, 'u_matrix'), res: gl.getUniformLocation(this.program, 'u_res'), halfPx: gl.getUniformLocation(this.program, 'u_half_px'), feather: gl.getUniformLocation(this.program, 'u_feather'), bias: gl.getUniformLocation(this.program, 'u_bias'), inks: gl.getUniformLocation(this.program, 'u_inks') };
           this.buffer = gl.createBuffer();
           this.dirty = true;
         },
@@ -8989,19 +8992,21 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         setSegments(segments) {
           const flat = new Float64Array(segments.length * 6);
           segments.forEach((seg, i) => { for (let e = 0; e < 2; e++) { flat[i * 6 + e * 3] = seg[e][0]; flat[i * 6 + e * 3 + 1] = seg[e][1]; flat[i * 6 + e * 3 + 2] = seg[e][2] || 0; } });
-          this.setSegmentsFlat(flat, segments.length);
+          this.setSegmentsFlat(flat, segments.length, i => segments[i].c || 0);
         },
         // The same from a flat run of lon, lat, metres for the first end and then the second, six numbers a segment.
-        setSegmentsFlat(flat, n) {
+        // ink: which colour of the palette (setPalette) a segment takes, by its number; without one all take the layer's colour.
+        setSegmentsFlat(flat, n, ink) {
           const M = maplibregl.MercatorCoordinate;
           const at = j => M.fromLngLat([flat[j], flat[j + 1]], flat[j + 2]);
           const first = n ? at(0) : null;
           this.origin = first ? { x: first.x, y: first.y, z: first.z } : null;
-          const o = this.origin, data = new Float32Array(n * 6 * 7);
-          let k = 0;
-          const put = (a, b, side) => { data[k++] = a.x - o.x; data[k++] = a.y - o.y; data[k++] = a.z - o.z; data[k++] = b.x - o.x; data[k++] = b.y - o.y; data[k++] = b.z - o.z; data[k++] = side; };
+          const o = this.origin, data = new Float32Array(n * 6 * 8);
+          let k = 0, own = 0;
+          const put = (a, b, side) => { data[k++] = a.x - o.x; data[k++] = a.y - o.y; data[k++] = a.z - o.z; data[k++] = b.x - o.x; data[k++] = b.y - o.y; data[k++] = b.z - o.z; data[k++] = side; data[k++] = own; };
           for (let i = 0; i < n; i++) {
             const a = at(i * 6), b = at(i * 6 + 3);
+            own = ink ? ink(i) : 0;
             // The far end sees the segment turned round, so its sides are swapped to keep the quad flat; they are marked 2 so the
             // shader can tell that end.
             put(a, b, 1); put(a, b, -1); put(b, a, -2); put(a, b, -1); put(b, a, 2); put(b, a, -2);
@@ -9009,11 +9014,21 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           this.data = data; this.count = n * 6; this.dirty = true;
           if (this.map && typeof this.map.triggerRepaint === 'function') this.map.triggerRepaint();
         },
-        setColor(hex) {
+        rgba(hex) {
           const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
-          if (!m) return;
+          if (!m) return null;
           const v = parseInt(m[1], 16);
-          this.color = [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255, 1];
+          return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255, 1];
+        },
+        setColor(hex) {
+          const c = this.rgba(hex);
+          if (!c) return;
+          this.color = c;
+          if (this.map && typeof this.map.triggerRepaint === 'function') this.map.triggerRepaint();
+        },
+        // Six colours, or null for the one colour of the whole layer.
+        setPalette(list) {
+          this.palette = list ? list.map(h => this.rgba(h)) : null;
           if (this.map && typeof this.map.triggerRepaint === 'function') this.map.triggerRepaint();
         },
         render(gl, matrix) {
@@ -9034,20 +9049,23 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           // The colour is premultiplied (the blend is ONE, ONE_MINUS_SRC_ALPHA), so the fade scales all four channels.
           const k = typeof this.fade === 'function' ? this.fade(map.getZoom()) : 1;
           if (k <= 0) return;
-          gl.uniform4fv(this.u.color, this.color.map(v => v * k));
+          const inks = new Float32Array(24);
+          for (let i = 0; i < 6; i++) ((this.palette && this.palette[i]) || this.color).forEach((v, j) => { inks[i * 4 + j] = v * k; });
+          gl.uniform4fv(this.u.inks, inks);
           gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
           if (this.dirty) { gl.bufferData(gl.ARRAY_BUFFER, this.data, gl.STATIC_DRAW); this.dirty = false; }
-          const stride = 7 * 4;
+          const stride = 8 * 4;
           gl.enableVertexAttribArray(this.a.pos); gl.vertexAttribPointer(this.a.pos, 3, gl.FLOAT, false, stride, 0);
           gl.enableVertexAttribArray(this.a.other); gl.vertexAttribPointer(this.a.other, 3, gl.FLOAT, false, stride, 12);
           gl.enableVertexAttribArray(this.a.side); gl.vertexAttribPointer(this.a.side, 1, gl.FLOAT, false, stride, 24);
+          gl.enableVertexAttribArray(this.a.ink); gl.vertexAttribPointer(this.a.ink, 1, gl.FLOAT, false, stride, 28);
           // The street layer is tested against the depth the building volumes wrote (they draw before it) and writes none itself.
           gl.uniform1f(this.u.bias, this.depth ? XRAY_DEPTH_BIAS : 0);
           if (this.depth) { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(false); } else gl.disable(gl.DEPTH_TEST);
           gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE);
           gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
           gl.drawArrays(gl.TRIANGLES, 0, this.count);
-          gl.disableVertexAttribArray(this.a.pos); gl.disableVertexAttribArray(this.a.other); gl.disableVertexAttribArray(this.a.side);
+          gl.disableVertexAttribArray(this.a.pos); gl.disableVertexAttribArray(this.a.other); gl.disableVertexAttribArray(this.a.side); gl.disableVertexAttribArray(this.a.ink);
         }
       };
     }
@@ -9351,13 +9369,20 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // display reference, display website"). Every building is an axonometric line drawing as the user's axonometric-drawing
     // skill has it: white faces, near-black hairlines, no shading, and one flat colour used only as information. The colour is
     // on the roofs and is the space's funding grade, A to F, in the grade colours that were taken from displaay.net/typefaces
-    // (the dark theme's --g1 to --g5 in assets/sheet.css: aqua, violet, yellow, red, pink). They are the same in light and
-    // dark, since the paper is. A space with no grade stays black and white.
+    // (the dark theme's --g1 to --g5 in assets/sheet.css: aqua, violet, yellow, red, pink). In the dark the building is dark and the
+    // colour is in its outline (XRAY_LINES_DARK, applyCityMapGossip). A space with no grade has no colour.
     const XRAY_INK = '#111111', XRAY_ROOFS = ['#ffffff', '#b8fbff', '#9466ff', '#ffff3c', '#ff3b1f', '#ff5eff'];
     // walls: the colour of everything but the graded roofs (gossip mode's paper), or null for white.
-    function xrayPaper(walls) {
-      return ['match', ['get', 'c'], 1, XRAY_ROOFS[1], 2, XRAY_ROOFS[2], 3, XRAY_ROOFS[3], 4, XRAY_ROOFS[4], 5, XRAY_ROOFS[5], walls || XRAY_ROOFS[0]];
+    // tint: in the dark a roof is the wall with some of the grade's colour in it.
+    function xrayPaper(walls, tint) {
+      const wall = walls || XRAY_ROOFS[0], hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), w = hex(wall);
+      const roof = c => (tint ? 'rgb(' + hex(XRAY_TINTS_DARK[c]).map((v, k) => Math.round(w[k] + (v - w[k]) * 0.3)).join(',') + ')' : XRAY_ROOFS[c]);
+      return ['match', ['get', 'c'], 1, roof(1), 2, roof(2), 3, roof(3), 4, roof(4), 5, roof(5), wall];
     }
+    // The outlines in the dark, by grade: the roofs' colours, the violet and the red lighter, since a hairline needs more light than a roof.
+    // The tints are the full colours: the aqua is so pale that its own tint was a grey.
+    const XRAY_TINTS_DARK = [null, '#12bcd2', '#7440ff', '#e8d400', '#ff2a08', '#ee2cf0'];
+    const XRAY_LINES_DARK = [null, '#b8fbff', '#b59bff', '#ffff3c', '#ff6a4d', '#ff7dff'];
     // A flat roof is a thin sheet on top of its walls. Steps, plinths, columns and other small tops stay white: colour on
     // each of them hid the shape of the building.
     const XRAY_ROOF_SHEET = 0.3, XRAY_ROOF_LOW = 2.5, XRAY_ROOF_SMALL = 15;
@@ -9624,6 +9649,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // courtyard keeps a flat top: the roof shapes are for a plain outline.
     function xrayShellOf(b, shell, volumes, inst) {
       const colour = inst && inst.office ? 0 : gradeKey(inst);   // a grade is a museum's; a funder's roof stays white
+      const first = shell.length;
       const parts = b.parts && b.parts.length ? b.parts : null;
       const h = parts ? Math.max(...parts.map(q => q.height)) : Math.max(b.height, b.base + 3);
       (parts || [{ geometry: b.geometry, base: b.base, height: h }]).forEach(q => {
@@ -9643,6 +9669,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           } else rings.forEach(r => xrayRingSegments(r, q.base, shell));
         });
       });
+      for (let i = first; i < shell.length; i++) shell[i].c = colour;   // the outline's colour in the dark
       return h;
     }
 
@@ -9745,7 +9772,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       });
       seen.forEach(({ id, had, mixed }) => {
         key.push(id + ':' + had.segs.length + (mixed ? 'w' : '') + far);
-        long(had).forEach(sg => segs.push(sg));
+        long(had).forEach(sg => segs.push(mixed && sg.c ? [sg[0], sg[1]] : sg));
         had.volumes.forEach(v => volumes.push(mixed ? Object.assign({}, v, { c: 0 }) : v));
       });
       xrayTown.drawn = drawn;
@@ -12184,14 +12211,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1332';
+    const ATLAS_RELEASE = 'culture-atlas-v1333';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1332').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1333').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -25145,28 +25172,28 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1332"></script>
-<script src="assets/note-aids.js?v=1332" defer></script>
-<script src="assets/place-list.js?v=1332" defer></script>
-<script src="assets/chat-share.js?v=1332" defer></script>
-<script src="assets/note-files.js?v=1332" defer></script>
-<script src="assets/funding-views.js?v=1332"></script>
-<script src="assets/years.js?v=1332"></script>
-<script src="assets/layers.js?v=1332"></script>
-<script src="assets/critique-gallery-data.js?v=1332"></script>
-<script src="assets/critique-captions.js?v=1332"></script>
-<script src="assets/critique-gallery.js?v=1332"></script>
-<script src="assets/offices.js?v=1332"></script>
-<script src="assets/hq-detail.js?v=1332"></script>
-<script src="assets/influence-lenses.js?v=1332"></script>
-<script src="assets/influence-mode.js?v=1332"></script>
-<script src="assets/bubbles.js?v=1332" defer></script>
-<script src="assets/phone-maps.js?v=1332"></script>
-<script src="assets/desktop-maps.js?v=1332"></script>
-<script src="assets/chat-resize.js?v=1332"></script>
-<script src="assets/frame-refusers.js?v=1332"></script>
-<script src="assets/link-pane.js?v=1332"></script>
-<script src="assets/tab-suggest.js?v=1332"></script>
-<script src="assets/permalinks.js?v=1332"></script>
+<script src="assets/typeset.js?v=1333"></script>
+<script src="assets/note-aids.js?v=1333" defer></script>
+<script src="assets/place-list.js?v=1333" defer></script>
+<script src="assets/chat-share.js?v=1333" defer></script>
+<script src="assets/note-files.js?v=1333" defer></script>
+<script src="assets/funding-views.js?v=1333"></script>
+<script src="assets/years.js?v=1333"></script>
+<script src="assets/layers.js?v=1333"></script>
+<script src="assets/critique-gallery-data.js?v=1333"></script>
+<script src="assets/critique-captions.js?v=1333"></script>
+<script src="assets/critique-gallery.js?v=1333"></script>
+<script src="assets/offices.js?v=1333"></script>
+<script src="assets/hq-detail.js?v=1333"></script>
+<script src="assets/influence-lenses.js?v=1333"></script>
+<script src="assets/influence-mode.js?v=1333"></script>
+<script src="assets/bubbles.js?v=1333" defer></script>
+<script src="assets/phone-maps.js?v=1333"></script>
+<script src="assets/desktop-maps.js?v=1333"></script>
+<script src="assets/chat-resize.js?v=1333"></script>
+<script src="assets/frame-refusers.js?v=1333"></script>
+<script src="assets/link-pane.js?v=1333"></script>
+<script src="assets/tab-suggest.js?v=1333"></script>
+<script src="assets/permalinks.js?v=1333"></script>
 </body>
 </html>
