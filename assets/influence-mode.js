@@ -551,15 +551,15 @@
   // buttons are put back whenever they go.
   // Since 27 Dec 2026 both tables are inks sampled from the books and posters on Joris Kritis's site, joriskritis.com (user:
   // "change these colors to colors you can find at joris kritis web"): the bright one fills the button, a deeper one of the
-  // same family is the dots on the map and the pressed button. Black type reads 4.5:1 or better on all of them.
+  // same family is the dots on the map and the pressed button's ring. Black type reads 4.5:1 or better on all of them.
   const MEASURE_COLOURS = { culture: '#ffb066', lobbying: '#f3dd57',
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 6.7:1 or better.
     private: '#f9981d', public: '#55b447', name: '#6dcbdc', seat: '#5799d2', building: '#d3c979', programme: '#f8c595',
     propaganda: '#f67599',
     changed: '#fe5854' };
   // Under a filter every dot is that filter's own colour (user, 25 Dec 2026: "filters are not properly color coded", of a
-  // green Public money over violet dots). The pressed button fills with this same value, so the button is the key to the
-  // map: a deeper ink of its fill's family, black text on it and the dot on white both readable (4.5:1, 3:1).
+  // green Public money over violet dots). The pressed button is outlined in this same value (filled with it until
+  // 28 Dec 2026), so the button is the key to the map: a deeper ink of its fill's family, 3:1 or better on the map.
   // With no filter on, the dots are coloured by kind, and the four kind buttons are the key.
   const MEASURE_DOTS = { lobbying: '#9a7833', private: '#cd5821', public: '#189743', name: '#018a89', seat: '#488bc9', building: '#767a16', programme: '#b57a56', propaganda: '#e43775', changed: '#e94646' };
   function measureButtons() {
@@ -578,7 +578,7 @@
         const b = document.createElement('button');
         b.type = 'button'; b.className = cls; b.dataset.influenceMeasure = k; b.textContent = M.label;
         // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
-        // atlas.css (.has-color + --layer-color): a pale wash off, the full fill on. Black text on every fill measures 10.9:1 or better.
+        // atlas.css (.has-color + --layer-color): the full fill off, text and outline on (sheet.css). Black text on every fill measures 6.7:1 or better.
         b.style.setProperty('--layer-color', MEASURE_COLOURS[k]); b.style.setProperty('--ik-dot', MEASURE_DOTS[k]); b.classList.add('has-color');
         b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : `${M.label} at a museum`;
         // A chip leaves one-space mode (user, 20 Nov 2026: "when i click filter map need to show spaces back and get out of
