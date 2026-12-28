@@ -365146,8 +365146,8 @@
       "https://musee-ecole-de-nancy.nancy.fr/accueil",
       "https://www.culture.gouv.fr/Media/medias-creation-rapide/dossier_de_presse_ein_nancy.pdf"
     ],
-    "lat": 48.68027778,
-    "lon": 6.16583333,
+    "lat": 48.6805,
+    "lon": 6.16595,
     "country": "France",
     "city": "Nancy",
     "website": "https://musee-ecole-de-nancy.nancy.fr/accueil",
@@ -365156,10 +365156,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3277928"
+          "https://www.openstreetmap.org/#map=19/48.6805/6.16595"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -370858,11 +370858,19 @@
           "https://www.st-group.com/investor/shareholder-information"
         ],
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.glaskunst.dk/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "research_retrieved": "2026-12-25j",
     "grade": 4,
-    "grade_basis": "A funder tied to tobacco."
+    "grade_basis": "A funder tied to tobacco.",
+    "address": "Strandvejen 8, 8400 Ebeltoft"
   },
   {
     "name": "FOMU",
@@ -371303,8 +371311,8 @@
       "https://msj.dk/en/the-art-museum-brundlund-castle/",
       "https://cdn.sanity.io/files/2zozkngb/production/46f7780bf54e46b888ca05cdf8f5b71aa01f8eed.pdf?dl="
     ],
-    "lat": 55.039262,
-    "lon": 9.414124,
+    "lat": 55.039318,
+    "lon": 9.413905,
     "country": "Denmark",
     "city": "Aabenraa",
     "website": "https://msj.dk/brundlund-slot/",
@@ -371317,10 +371325,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q175769"
+          "https://www.openstreetmap.org/#map=19/55.039318/9.413905"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -381490,8 +381498,8 @@
       "https://www.menton-presse.fr/loisirs-culture/il-va-rouvrir-a-menton-alexandra-masson-acte-le-retour-du-musee-jean-cocteau-et-fixe-une-date/",
       "https://museecocteaumenton.fr/"
     ],
-    "lat": 43.774886111,
-    "lon": 7.506291666,
+    "lat": 43.7747,
+    "lon": 7.50579,
     "country": "France",
     "city": "Menton",
     "website": "https://museecocteaumenton.fr/",
@@ -381506,10 +381514,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3329214"
+          "https://www.openstreetmap.org/#map=19/43.7747/7.50579"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -381757,8 +381765,8 @@
       "https://www.culture.gouv.fr/regions/drac-provence-alpes-cote-d-azur/politique-et-actions-culturelles/architecture-contemporaine-remarquable-en-provence-alpes-cote-d-azur/le-label-architecture-contemporaine-remarquable-en-provence-alpes-cote-d-azur/label-acr-alpes-maritimes/biot-musee-national-fernand-leger",
       "https://pop.culture.gouv.fr/notice/museo/M5028"
     ],
-    "lat": 43.6221,
-    "lon": 7.11285,
+    "lat": 43.62222,
+    "lon": 7.11242,
     "country": "France",
     "city": "Biot",
     "website": "http://www.musee-fernandleger.fr/",
@@ -381771,10 +381779,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3330673"
+          "https://www.openstreetmap.org/#map=19/43.62222/7.11242"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -382290,8 +382298,8 @@
       "https://www.culture.gouv.fr/presse/communiques-de-presse/les-deux-tableaux-de-renoir-derobes-au-musee-de-cagnes-sur-mer-sont-transferes-au-centre-interdisciplinaire-de-conservation-et-de-restauration-du-p",
       "https://www.explorenicecotedazur.com/culture/ferme-jusqua-nouvel-ordre-musee-renoir/"
     ],
-    "lat": 43.66758,
-    "lon": 7.156954,
+    "lat": 43.66767,
+    "lon": 7.15695,
     "country": "France",
     "city": "Cagnes-sur-Mer",
     "website": "https://musees.cagnes.fr/en/musee-renoir/",
@@ -382303,16 +382311,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2317145"
+          "https://www.openstreetmap.org/#map=19/43.66767/7.15695"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://musees.cagnes.fr/en/musee-renoir/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "19 Chemin des Collettes, Cagnes-sur-Mer"
   },
   {
     "name": "Museo de Pontevedra",
@@ -384446,8 +384462,8 @@
       "https://museumspass.com/en/museum/kunsthalle-weishaupt",
       "https://www.weishaupt.de/unternehmen"
     ],
-    "lat": 48.3976,
-    "lon": 9.99492,
+    "lat": 48.39752,
+    "lon": 9.99426,
     "country": "Germany",
     "city": "Ulm",
     "website": "https://kunsthalle-weishaupt.de/",
@@ -384461,10 +384477,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1792420"
+          "https://www.openstreetmap.org/#map=19/48.39752/9.99426"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -389798,8 +389814,8 @@
       "https://www.st-group.com/investors/shareholder-information/",
       "https://chpeamuseum.dk/om-museet/organisation"
     ],
-    "lat": 56.13251,
-    "lon": 9.02401,
+    "lat": 56.133385,
+    "lon": 9.022395,
     "country": "Denmark",
     "city": "Herning",
     "website": "https://chpeamuseum.dk/",
@@ -389813,10 +389829,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3606420"
+          "https://www.openstreetmap.org/#map=19/56.133385/9.022395"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -390166,8 +390182,8 @@
       "https://cdn.sanity.io/files/2zozkngb/production/7b2bd684312b34d49ccce4db0384f3b3a38ee3c5.pdf?dl=",
       "https://www.st-group.com/investors/shareholder-information/"
     ],
-    "lat": 56.4497,
-    "lon": 9.4157,
+    "lat": 56.44996,
+    "lon": 9.41567,
     "country": "Denmark",
     "city": "Viborg",
     "website": "https://viborgkunsthal.viborg.dk/",
@@ -390180,10 +390196,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q12304521"
+          "https://www.openstreetmap.org/#map=19/56.44996/9.41567"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -401208,8 +401224,8 @@
       "https://obel.com/bevillingsoversigt/",
       "https://www.st-group.com/investors/shareholder-information/"
     ],
-    "lat": 56.716998,
-    "lon": 8.469071,
+    "lat": 56.716903,
+    "lon": 8.468995,
     "country": "Denmark",
     "city": "Doverodde",
     "website": "https://www.smkthy.dk/",
@@ -401220,10 +401236,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q136553498"
+          "https://www.openstreetmap.org/#map=19/56.716903/8.468995"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -419361,8 +419377,8 @@
       "https://cdn.sanity.io/files/hojrp2fu/production/6f08775e4e0c38314650f6a734f18fb4190fa84e.pdf",
       "https://obel.com/bevillingsoversigt/"
     ],
-    "lat": 55.0944,
-    "lon": 10.2469,
+    "lat": 55.09458,
+    "lon": 10.24713,
     "country": "Denmark",
     "city": "Faaborg",
     "website": "https://www.faaborgmuseum.dk/",
@@ -419372,10 +419388,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q12310929"
+          "https://www.openstreetmap.org/#map=19/55.09458/10.24713"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -419577,8 +419593,8 @@
       "https://rebildcentret.com/english/",
       "https://lex.dk/Thingb%C3%A6k_Kalkminer"
     ],
-    "lat": 56.832,
-    "lon": 9.81185,
+    "lat": 56.832303,
+    "lon": 9.811572,
     "country": "Denmark",
     "city": "Sk\u00f8rping",
     "website": "https://rebildcentret.com/english/",
@@ -419593,10 +419609,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q12339179"
+          "https://www.openstreetmap.org/#map=19/56.832303/9.811572"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -427096,8 +427112,8 @@
       "https://www.codart.nl/guide/museums/mus-e-d-partemental-d-art-ancien-et-contemporain-d-pinal/",
       "https://en.francevelotourisme.com/leasure/museums-attractions/musee-departemental-d-art-ancien-et-contemporain"
     ],
-    "lat": 48.17326,
-    "lon": 6.446595,
+    "lat": 48.17278,
+    "lon": 6.44633,
     "country": "France",
     "city": "\u00c9pinal",
     "website": "https://mudaac.vosges.fr/",
@@ -427108,10 +427124,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://pop.culture.gouv.fr/notice/museo/M0536"
+          "https://www.openstreetmap.org/#map=19/48.17278/6.44633"
         ],
-        "basis": "Mus\u00e9ofile",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
