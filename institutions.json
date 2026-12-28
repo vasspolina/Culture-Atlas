@@ -367855,8 +367855,8 @@
       "https://www.savevenice.org/news-and-stories/save-venice-launches-campaign-for-the-second-floor-of-the-scuola-di-san-giorgio-degli-schiavoni",
       "https://www.finestresullarte.info/en/ancient-art/venice-save-venice-launches-fundraiser-to-restore-the-ceiling-of-the-scuola-dalmata"
     ],
-    "lat": 45.43638889,
-    "lon": 12.34611111,
+    "lat": 45.43622,
+    "lon": 12.34594,
     "country": "Italy",
     "city": "Venice",
     "website": "https://www.scuoladalmatavenezia.com/",
@@ -367870,10 +367870,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1290662"
+          "https://www.openstreetmap.org/#map=19/45.43622/12.34594"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -368049,12 +368049,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://reggiadimonza.it/informazioni-utili/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Viale Brianza 1, Monza"
   },
   {
     "name": "Museo Nazionale di Palazzo Mansi",
@@ -368238,8 +368246,8 @@
       "https://www.ilgiorno.it/brescia/cronaca/alleanza-per-la-cultura-altri-c4ece707",
       "https://forbes.it/2025/04/03/beretta-cresce-sempre-piu-riarmo-europa/"
     ],
-    "lat": 45.534534,
-    "lon": 10.225837,
+    "lat": 45.534696,
+    "lon": 10.225823,
     "country": "Italy",
     "city": "Brescia",
     "website": "https://www.bresciamusei.com/en/musei-e-luoghi/pinacoteca-tosio-martinengo/",
@@ -368252,10 +368260,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3388589"
+          "https://www.openstreetmap.org/#map=19/45.534696/10.225823"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -368707,12 +368715,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://gndm.it/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Piazza Rinascimento 13, 61029 Urbino"
   },
   {
     "name": "Museo della Verna",
@@ -369274,8 +369290,8 @@
       "https://www.finestresullarte.info/musei/museo-diocesano-carlo-maria-martini-milano-apre-nuova-sala-dedicata-a-via-crucis-gaetano-previati",
       "https://www.ilgiorno.it/milano/cronaca/museo-diocesano-bando-sospeso-un-3e5daa95"
     ],
-    "lat": 45.454151,
-    "lon": 9.181111,
+    "lat": 45.454776,
+    "lon": 9.18138,
     "country": "Italy",
     "city": "Milan",
     "website": "https://museodiocesano.it/",
@@ -369290,10 +369306,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1846306"
+          "https://www.openstreetmap.org/#map=19/45.454776/9.18138"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -369434,8 +369450,8 @@
       "https://www.adidesignmuseum.org/static/upload/fon/fondazione_bilancio_2024.pdf",
       "https://www.finestresullarte.info/musei/adi-design-museum-nasce-spazio-gio-ponti-firmata-convenzione-con-regione-lombardia"
     ],
-    "lat": 45.483333333,
-    "lon": 9.180277777,
+    "lat": 45.483093,
+    "lon": 9.178873,
     "country": "Italy",
     "city": "Milan",
     "website": "https://www.adidesignmuseum.org/",
@@ -369447,16 +369463,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q85859030"
+          "https://www.openstreetmap.org/#map=19/45.483093/9.178873"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://www.adidesignmuseum.org/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Piazza Compasso d'Oro 1, Milan"
   },
   {
     "name": "Museo Nazionale Ferroviario di Pietrarsa",
@@ -369627,7 +369651,7 @@
       "https://web.archive.org/web/20230422072949/https://pnrr.cultura.gov.it/wp-content/uploads/2023/03/All1_ElencoMuseiDRM.pdf",
       "https://www.ilrestodelcarlino.it/ferrara/cronaca/pioggia-di-euro-per-la-e04e7ba9"
     ],
-    "lat": 44.8275,
+    "lat": 44.8272,
     "lon": 11.6271,
     "country": "Italy",
     "city": "Ferrara",
@@ -369641,10 +369665,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q637189"
+          "https://www.openstreetmap.org/#map=19/44.8272/11.6271"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -384849,8 +384873,8 @@
       "https://www.finestresullarte.info/en/museums/five-million-euros-by-2026-for-restoration-and-refurbishment-of-man-marche",
       "https://web.archive.org/web/20260720133122/https://cultura.gov.it/luogo/museo-archeologico-nazionale-delle-marche"
     ],
-    "lat": 43.623165,
-    "lon": 13.510938,
+    "lat": 43.62339,
+    "lon": 13.51072,
     "country": "Italy",
     "city": "Ancona",
     "website": "https://cultura.gov.it/luogo/museo-archeologico-nazionale-delle-marche",
@@ -384863,16 +384887,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867709"
+          "https://www.openstreetmap.org/#map=19/43.62339/13.51072"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://cultura.gov.it/luogo/museo-archeologico-nazionale-delle-marche"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Via Ferretti 6, 60121 Ancona"
   },
   {
     "name": "Museo Gypsotheca Antonio Canova",
@@ -385236,8 +385268,8 @@
       "https://www.finestresullarte.info/musei/palazzo-d-arco-mantova-l-arte-incalza-nuova-linea-sala-dello-zodiaco",
       "https://www.museodarcomantova.it/"
     ],
-    "lat": 45.161283,
-    "lon": 10.788804,
+    "lat": 45.160804,
+    "lon": 10.789061,
     "country": "Italy",
     "city": "Mantua",
     "website": "https://www.museodarcomantova.it/",
@@ -385247,10 +385279,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3891147"
+          "https://www.openstreetmap.org/#map=19/45.160804/10.789061"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -385275,8 +385307,8 @@
       "https://www.villaimperialepesaro.com/",
       "https://www.italia.it/en/marche/pesaro-urbino/villa-imperiale-of-pesaro"
     ],
-    "lat": 43.92098889,
-    "lon": 12.87966111,
+    "lat": 43.92104,
+    "lon": 12.87925,
     "country": "Italy",
     "city": "Pesaro",
     "website": "https://www.villaimperialepesaro.com/",
@@ -385288,16 +385320,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4012132"
+          "https://www.openstreetmap.org/#map=19/43.92104/12.87925"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://www.villaimperialepesaro.com/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Strada San Bartolo 63, 61121 Pesaro"
   },
   {
     "name": "Museo Archeologico Nazionale di Tarquinia",
@@ -385348,8 +385388,8 @@
       "https://torcello.visitmuve.it/",
       "https://www.visitmuve.it/wp-content/uploads/2026/06/Attivita-Fondazione-Musei-Civici-2025.pdf"
     ],
-    "lat": 45.4985,
-    "lon": 12.4187,
+    "lat": 45.49844,
+    "lon": 12.41871,
     "country": "Italy",
     "city": "Venice",
     "website": "https://torcello.visitmuve.it/",
@@ -385361,10 +385401,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q17199095"
+          "https://www.openstreetmap.org/#map=19/45.49844/12.41871"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -385397,12 +385437,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.villamonastero.eu/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Viale Giovanni Polvani 4, Varenna"
   },
   {
     "name": "Palazzo Ducale di Guastalla",
@@ -385965,12 +386013,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://fondazioneboschidistefano.it/the-museum-home/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Via Giorgio Jan 15, 20129 Milan"
   },
   {
     "name": "Castel Beseno",
@@ -386025,8 +386081,8 @@
       "https://www.ilpost.it/2025/07/31/max-mara-polo-della-moda-reggio-emilia/",
       "https://www.ilrestodelcarlino.it/reggio-emilia/cronaca/manifattura-san-maurizio-accordo-raggiunto-02969645"
     ],
-    "lat": 44.709217,
-    "lon": 10.600574,
+    "lat": 44.708105,
+    "lon": 10.601422,
     "country": "Italy",
     "city": "Reggio Emilia",
     "website": "https://www.collezionemaramotti.org/",
@@ -386035,16 +386091,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3683045"
+          "https://www.openstreetmap.org/#map=19/44.708105/10.601422"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://collezionemaramotti.org/en/place"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 3,
-    "grade_basis": "A funder worth knowing about, outside the flagged categories."
+    "grade_basis": "A funder worth knowing about, outside the flagged categories.",
+    "address": "Via Fratelli Cervi 66, 42124 Reggio Emilia"
   },
   {
     "name": "Fondazione Magnani-Rocca",
@@ -386058,8 +386122,8 @@
       "https://www.fondazionecrp.it/wp-content/uploads/2026/05/Bilancio-di-Missione-2025.pdf",
       "https://www.artribune.com/arti-visive/2026/04/fondazione-magnani-rocca-lettera-aperta-furto-bellezza/"
     ],
-    "lat": 44.667649,
-    "lon": 10.348469,
+    "lat": 44.667307,
+    "lon": 10.34931,
     "country": "Italy",
     "city": "Mamiano di Traversetolo",
     "website": "https://www.magnanirocca.it/",
@@ -386072,10 +386136,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3747192"
+          "https://www.openstreetmap.org/#map=19/44.667307/10.34931"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -386102,8 +386166,8 @@
       "https://www.querinistampalia.org/wp-content/uploads/2025/10/Report-2024-Fondazione-Querini-Stampalia.pdf",
       "https://skny.com/news-events/joseph-kosuth-the-material-of-the-ornament"
     ],
-    "lat": 45.437748,
-    "lon": 12.341961,
+    "lat": 45.43655,
+    "lon": 12.34125,
     "country": "Italy",
     "city": "Venice",
     "website": "https://www.querinistampalia.org/en/",
@@ -386115,16 +386179,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3747209"
+          "https://www.openstreetmap.org/#map=19/45.43655/12.34125"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://www.querinistampalia.org/en/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "Castello 5252, Santa Maria Formosa, 30122 Venice"
   },
   {
     "name": "Museo d'Arte Sacra della Val d'Arbia",
@@ -386305,8 +386377,8 @@
       "https://museicivicidomodossola.it/",
       "https://www.visitossola.it/en/poi/palazzo-silva/"
     ],
-    "lat": 46.11623,
-    "lon": 8.29087,
+    "lat": 46.116182,
+    "lon": 8.290555,
     "country": "Italy",
     "city": "Domodossola",
     "website": "https://museicivicidomodossola.it/",
@@ -386316,10 +386388,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3890898"
+          "https://www.openstreetmap.org/#map=19/46.116182/8.290555"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -410849,8 +410921,8 @@
       "https://www.finestresullarte.info/musei/ferrara-palazzo-massari-si-prepara-riaprire-50-sale-per-raccontare-due-secoli-arte",
       "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/205197"
     ],
-    "lat": 44.84205278,
-    "lon": 11.62468333,
+    "lat": 44.84212,
+    "lon": 11.6247,
     "country": "Italy",
     "city": "Ferrara",
     "website": "http://artemoderna.comune.fe.it/",
@@ -410864,10 +410936,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3329178"
+          "https://www.openstreetmap.org/#map=19/44.84212/11.6247"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411095,8 +411167,8 @@
       "https://www.ilrestodelcarlino.it/bologna/cronaca/addio-a-bargellini-imprenditore-e-mecenate-48226a51",
       "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26847"
     ],
-    "lat": 44.710625,
-    "lon": 11.302642,
+    "lat": 44.711,
+    "lon": 11.3038,
     "country": "Italy",
     "city": "Pieve di Cento",
     "website": "https://www.magi900.com/",
@@ -411110,10 +411182,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3841198"
+          "https://www.openstreetmap.org/#map=19/44.711/11.3038"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411759,8 +411831,8 @@
       "https://www.artribune.com/arti-visive/arte-contemporanea/2025/08/falegnameria-palazzo-mosca-fondazione-pesaro/",
       "https://www.viverepesaro.it/2026/12/23/stop-alla-convenzione-con-la-fondazione-pescheria-il-comune-riorganizza-la-gestione-dei-musei/237598"
     ],
-    "lat": 43.91116,
-    "lon": 12.91327,
+    "lat": 43.91124,
+    "lon": 12.9131,
     "country": "Italy",
     "city": "Pesaro",
     "website": "https://www.pesaromusei.it/palazzo-mosca-musei-civici/",
@@ -411775,10 +411847,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867515"
+          "https://www.openstreetmap.org/#map=19/43.91124/12.9131"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -411996,12 +412068,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.isprambiente.gov.it/it/attivita/museo/regioni/musei/museo-civico-guido-sutermeister"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-27a",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "Corso Giuseppe Garibaldi 225a, Legnano"
   },
   {
     "name": "Museo Civico Villa Colloredo Mels",
@@ -412260,8 +412340,8 @@
       "https://www.milanotoday.it/cronaca/presidio-pat-8-aprile-contro-sfratti.html",
       "https://www.ilgiorno.it/milano/cronaca/via-al-piano-pat-e-290fb96e"
     ],
-    "lat": 45.465601,
-    "lon": 9.172526,
+    "lat": 45.46567,
+    "lon": 9.17322,
     "country": "Italy",
     "city": "Milan",
     "website": "https://iltrivulzio.it/museo",
@@ -412272,10 +412352,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3972975"
+          "https://www.openstreetmap.org/#map=19/45.46567/9.17322"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -412423,8 +412503,8 @@
     "sources": [
       "https://www.atnews.it/2026/11/asti-a-palazzo-mazzetti-apre-al-pubblico-la-mostra-alphonse-mucha-297233/"
     ],
-    "lat": 44.89938611,
-    "lon": 8.20049722,
+    "lat": 44.89952,
+    "lon": 8.20068,
     "country": "Italy",
     "city": "Asti",
     "website": "https://www.palazzomazzetti.eu",
@@ -412434,10 +412514,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3890462"
+          "https://www.openstreetmap.org/#map=19/44.89952/8.20068"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -412538,8 +412618,8 @@
       "https://upel.va.it/it/upel-cultura/casalzuigno/villa-della-porta-bozzolo",
       "https://fondoambiente.it/luoghi/villa-della-porta-bozzolo"
     ],
-    "lat": 45.906832,
-    "lon": 8.712161,
+    "lat": 45.90697,
+    "lon": 8.711858,
     "country": "Italy",
     "city": "Casalzuigno",
     "website": "https://fondoambiente.it/luoghi/villa-della-porta-bozzolo",
@@ -412549,10 +412629,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4011939"
+          "https://www.openstreetmap.org/#map=19/45.90697/8.711858"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -430437,8 +430517,8 @@
       "https://www.archaeology.wiki/blog/2018/10/05/chr-arabatzis-the-hellenic-institute-in-venice-is-being-reborn/",
       "https://istitutoellenico.org/museum/"
     ],
-    "lat": 45.435418,
-    "lon": 12.3440828,
+    "lat": 45.43559,
+    "lon": 12.34473,
     "country": "Italy",
     "city": "Venice",
     "website": "https://istitutoellenico.org/museum/",
@@ -430452,10 +430532,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q63331707"
+          "https://www.openstreetmap.org/#map=19/45.43559/12.34473"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -431336,8 +431416,8 @@
       "https://museionline.info/musei/museo-pio-ix",
       "https://www.diocesisenigallia.it/wp-content/uploads/2024/06/Inaugurata-Il-tempo-dei-Papi_Palazzo-Mastai_Senigallia_esposizione-con-orologio-Torrino-Quirinale.pdf"
     ],
-    "lat": 43.71477,
-    "lon": 13.217496,
+    "lat": 43.71463,
+    "lon": 13.21738,
     "country": "Italy",
     "city": "Senigallia",
     "website": "https://www.papapionono.it/",
@@ -431351,10 +431431,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3867632"
+          "https://www.openstreetmap.org/#map=19/43.71463/13.21738"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
