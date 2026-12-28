@@ -360194,8 +360194,8 @@
       "https://www.koreajoongangdaily.com/lifestyle/seoul-arts-center-to-spend-5-billion-won-on-seasonal-orchestra-for-young-musicians/12901788",
       "https://www.mcst.go.kr/site/s_data/corpNaru/corpView.jsp?pSeq=507"
     ],
-    "lat": 37.480433,
-    "lon": 127.0111903,
+    "lat": 37.479251,
+    "lon": 127.013768,
     "country": "South Korea",
     "city": "Seoul",
     "website": "https://www.sac.or.kr/",
@@ -360209,10 +360209,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q490606"
+          "https://www.openstreetmap.org/#map=19/37.479251/127.013768"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -361369,12 +361369,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.pen-kanagawa.ed.jp/kanazawabunko/index.html"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "142 Kanazawa-cho, Kanazawa-ku, Yokohama 236-0015"
   },
   {
     "name": "Kitakyushu Municipal Museum of Art",
@@ -375146,8 +375154,8 @@
       "https://region.com.au/eureka-questacon-wins-big-after-60-million-found-in-federal-budget/657102/",
       "https://zenopa.com/news/questacon-drops-fossil-fuel-science-sponsors"
     ],
-    "lat": -35.29805556,
-    "lon": 149.13138889,
+    "lat": -35.2985,
+    "lon": 149.1314,
     "country": "Australia",
     "city": "Canberra",
     "website": "https://www.questacon.edu.au",
@@ -375159,10 +375167,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q497181"
+          "https://www.openstreetmap.org/#map=19/-35.2985/149.1314"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "research_retrieved": "2026-12-25k",
@@ -376074,8 +376082,8 @@
       "https://www.newsis.com/view/NISX20220128_0001741317",
       "https://v.daum.net/v/20251205050321086"
     ],
-    "lat": 37.59420278,
-    "lon": 126.99657778,
+    "lat": 37.5936,
+    "lon": 126.9969,
     "country": "South Korea",
     "city": "Seoul",
     "website": "https://kansong.org/",
@@ -376089,10 +376097,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q496451"
+          "https://www.openstreetmap.org/#map=19/37.5936/126.9969"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -376291,12 +376299,12 @@
     "lon": 127.3858,
     "country": "South Korea",
     "city": "Daejeon",
-    "website": "http://dmma.metro.daejeon.kr/",
+    "website": "https://www.daejeon.go.kr/dma/index.do",
     "id": "daejeon-museum-of-art",
     "aliases": [
       "\ub300\uc804\uc2dc\ub9bd\ubbf8\uc220\uad00"
     ],
-    "visit_url": "http://dmma.metro.daejeon.kr/",
+    "visit_url": "https://www.daejeon.go.kr/dma/index.do",
     "field_sources": {
       "coordinates": {
         "urls": [
@@ -376304,12 +376312,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.daejeon.go.kr/dma/index.do"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "155 Dunsan-daero, Seo-gu, Daejeon 35204"
   },
   {
     "name": "Idemitsu Museum of Arts",
@@ -376615,12 +376631,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://daegu.museum.go.kr/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "321 Cheongho-ro, Suseong-gu, Daegu 42111"
   },
   {
     "name": "Jinju National Museum",
@@ -376650,12 +376674,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://jinju.museum.go.kr/kor/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "626-35 Namgang-ro, Jinju 52692"
   },
   {
     "name": "National Museum of Taiwan Literature",
@@ -376813,12 +376845,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://buyeo.museum.go.kr/index.do"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "5 Geumseong-ro, Buyeo-eup, Buyeo-gun 33156"
   },
   {
     "name": "Gongju National Museum",
@@ -376848,12 +376888,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://gongju.museum.go.kr/kor/index.do"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "34 Gwangwangdanji-gil, Gongju 32535"
   },
   {
     "name": "National Museum of Marine Biology and Aquarium",
@@ -376938,8 +376986,8 @@
       "https://www.mcst.go.kr/site/s_data/corpNaru/corpView.jsp?pSeq=423",
       "https://www.ktriptips.com/kor/culture/129799"
     ],
-    "lat": 37.48083333,
-    "lon": 126.91861111,
+    "lat": 37.480826,
+    "lon": 126.918244,
     "country": "South Korea",
     "city": "Seoul",
     "website": "http://www.horimmuseum.org",
@@ -376953,10 +377001,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q486358"
+          "https://www.openstreetmap.org/#map=19/37.480826/126.918244"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -377391,12 +377439,20 @@
         ],
         "basis": "opening or founding year stated",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://gwangju.museum.go.kr/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "110 Haseo-ro, Buk-gu, Gwangju 61066"
   },
   {
     "name": "Chuncheon National Museum",
@@ -377701,12 +377757,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.spmoa.shizuoka.shizuoka.jp/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "53-2 Yada, Suruga-ku, Shizuoka 422-8002"
   },
   {
     "name": "Guanfu Museum",
@@ -377755,8 +377819,8 @@
       "https://www.city.kawasaki.jp/530/cmsfiles/contents/0000096/96596/r7hyouka.pdf",
       "https://www.taromuseum.jp/wp/wp-content/uploads/2026/06/%E3%80%90%E5%B2%A1%E6%9C%AC%E5%A4%AA%E9%83%8E%E7%BE%8E%E8%A1%93%E9%A4%A8%E3%80%91%E3%80%8CVR%E3%81%A7%E6%A5%BD%E3%81%97%E3%82%80%E5%B2%A1%E6%9C%AC%E5%A4%AA%E9%83%8E%E7%BE%8E%E8%A1%93%E9%A4%A8%E3%80%8D_PR.pdf"
     ],
-    "lat": 35.6076,
-    "lon": 139.557,
+    "lat": 35.60791,
+    "lon": 139.5575,
     "country": "Japan",
     "city": "Kawasaki",
     "website": "https://www.taromuseum.jp/",
@@ -377768,16 +377832,24 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7686506"
+          "https://www.openstreetmap.org/#map=19/35.60791/139.5575"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
+      },
+      "address": {
+        "urls": [
+          "https://www.taromuseum.jp/access.html"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25k",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "7-1-5 Masugata, Tama-ku, Kawasaki 214-0032"
   },
   {
     "name": "The Sumida Hokusai Museum",
@@ -395338,8 +395410,8 @@
       "https://www.parliament.vic.gov.au/parliamentary-activity/hansard/hansard-details/HANSARD-2145855009-25494",
       "https://mcclelland.org.au/pages/help-save-mcclelland"
     ],
-    "lat": -38.146058,
-    "lon": 145.176314,
+    "lat": -38.1459,
+    "lon": 145.1766,
     "country": "Australia",
     "city": "Langwarrin",
     "website": "https://mcclelland.org.au",
@@ -395352,10 +395424,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1915022"
+          "https://www.openstreetmap.org/#map=19/-38.1459/145.1766"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "year_founded": {
         "urls": [
@@ -395363,11 +395435,19 @@
         ],
         "basis": "Page opened",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://mcclelland.org.au/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "research_retrieved": "2026-12-26b",
     "grade": 3,
-    "grade_basis": "The record holds a public protest."
+    "grade_basis": "The record holds a public protest.",
+    "address": "390 McClelland Drive, Langwarrin VIC 3910"
   },
   {
     "name": "National Railway Museum, Port Adelaide",
@@ -395381,8 +395461,8 @@
       "https://www.library.gov.au/news-media/community-heritage-grant-national-railway-museum",
       "https://www.indailysa.com.au/news/local/2022/09/23/railway-museum-to-shunt-trains-for-port-rail-line-revival/"
     ],
-    "lat": -34.8455,
-    "lon": 138.508,
+    "lat": -34.84566,
+    "lon": 138.50857,
     "country": "Australia",
     "city": "Port Adelaide",
     "website": "https://nrm.org.au",
@@ -395392,10 +395472,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6975187"
+          "https://www.openstreetmap.org/#map=19/-34.84566/138.50857"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -404624,8 +404704,8 @@
       "https://www.koreatimes.co.kr/lifestyle/travel-food/20261019/as-foreign-tourists-crowd-seouls-natl-museums-regional-venues-struggle-to-keep-pace",
       "https://www.jjan.kr/article/20260709500519"
     ],
-    "lat": 35.801,
-    "lon": 127.0897,
+    "lat": 35.80133,
+    "lon": 127.08981,
     "country": "South Korea",
     "city": "Jeonju",
     "website": "https://jeonju.museum.go.kr/",
@@ -404638,10 +404718,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4845795"
+          "https://www.openstreetmap.org/#map=19/35.80133/127.08981"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -404676,12 +404756,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://jeju.museum.go.kr/html/kr/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-27a",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "17 Iljudong-ro, Jeju 63284"
   },
   {
     "name": "National Museum of Marine Science and Technology",
@@ -414465,8 +414553,8 @@
       "https://benallaartgallery.com.au/wp-content/uploads/2026/06/Benalla-Art-Gallery-Annual-Report-2025_lr.pdf",
       "https://www.countrynews.com.au/news/benalla-art-gallery-redevelopment-set-to-begin/"
     ],
-    "lat": -36.5525,
-    "lon": 145.979,
+    "lat": -36.55222,
+    "lon": 145.97949,
     "country": "Australia",
     "city": "Benalla",
     "website": "https://benallaartgallery.com.au",
@@ -414476,10 +414564,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16254173"
+          "https://www.openstreetmap.org/#map=19/-36.55222/145.97949"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       },
       "address": {
         "urls": [
@@ -414987,12 +415075,20 @@
         ],
         "basis": "Page opened",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://pgav.org.au/Frankston-Arts-Centre~15377"
+        ],
+        "basis": "Public Galleries Association of Victoria",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-27b",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "27-37 Davey Street, Frankston VIC 3199"
   },
   {
     "name": "Mazeh 9 (Berlin-Pasovsky House)",
@@ -423683,8 +423779,8 @@
       "https://www.pref.toyama.jp/documents/558/r6senteikekka.pdf",
       "https://www.pref.toyama.jp/documents/48363/10.pdf"
     ],
-    "lat": 36.71055556,
-    "lon": 137.21,
+    "lat": 36.71085,
+    "lon": 137.21017,
     "country": "Japan",
     "city": "Toyama",
     "website": "https://tad-toyama.jp/en/",
@@ -423698,10 +423794,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q28689689"
+          "https://www.openstreetmap.org/#map=19/36.71085/137.21017"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
@@ -424068,8 +424164,8 @@
       "https://animeanime.jp/release/prtimes/20260910/311811.html",
       "https://www.utsukushi-oam.jp/"
     ],
-    "lat": 36.2301303,
-    "lon": 138.1394641,
+    "lat": 36.2307,
+    "lon": 138.14035,
     "country": "Japan",
     "city": "Ueda",
     "website": "https://www.utsukushi-oam.jp/",
@@ -424090,10 +424186,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/529186782"
+          "https://www.openstreetmap.org/#map=19/36.2307/138.14035"
         ],
-        "basis": "OpenStreetMap",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-28"
       }
     },
     "flags": null,
