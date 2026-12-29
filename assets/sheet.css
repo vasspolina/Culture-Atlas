@@ -1097,6 +1097,10 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
   border:0!important;border-radius:0!important;background:transparent!important}
 .gm-alert-mark .gm-alert-px{display:block;width:28px;height:28px}
 .gm-alert-mark .gm-alert-glyph{fill:#111}
+/* How many alerts one icon stands for: the black tag of the city names, on the icon's right edge. */
+.gm-alert-mark .gm-alert-n:not(#sh-x):not(#sh-y){position:absolute!important;left:27px!important;top:0!important;box-sizing:border-box!important;height:28px!important;min-width:22px!important;padding:0 6px!important;
+  background:#000!important;color:#fff!important;border:1px solid #fff!important;font:400 16px/26px var(--sh-serif)!important;text-align:center!important;letter-spacing:0!important}
+.gm-alert-mark .gm-alert-n[hidden]:not(#sh-x):not(#sh-y){display:none!important}
 .gm-alert-mark .gm-alert-sheet{fill:#fff;stroke:#111;stroke-width:1.15}
 .gm-alert-mark:is(:hover,:focus-visible) .gm-alert-sheet{fill:var(--sh-mark)}
 
