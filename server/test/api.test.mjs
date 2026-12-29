@@ -277,7 +277,7 @@ describe('listing a place', () => {
   });
 });
 
-// What readers added lately (user, 6 Dec 2026): the page's Latest panel lists the newest approved reviews of every place.
+// What readers added lately: the page's Latest panel lists the newest approved reviews of every place.
 describe('listing what readers added lately', () => {
   const recent = async () => (await call('/api/reviews/recent')).json();
 

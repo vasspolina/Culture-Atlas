@@ -1,5 +1,4 @@
-// The background story of each work in the collection, shown under Learn more on artists-images.html (user, 15 Nov 2026:
-// "add learn more dropdown explaining whats the background story"). Keyed by artist and project as
+// The background story of each work in the collection, shown under Learn more on artists-images.html. Keyed by artist and project as
 // assets/critique-collection-data.js has them; the works added later carry theirs in data/critique_additions.json.
 // Written from each work's source page and established accounts; where a source said little, the story says little.
 window.CRITIQUE_STORIES = {

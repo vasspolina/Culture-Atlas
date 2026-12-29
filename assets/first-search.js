@@ -1,5 +1,4 @@
-// A search on the first screen for a museum, a space or a funder by name (user, 30 Nov 2026: "Let visitors search by
-// institution or funder from the first screen"). The chat's box asks a question; this one opens a record. It sits under the
+// A search on the first screen for a museum, a space or a funder by name. The chat's box asks a question; this one opens a record. It sits under the
 // greeting's opening lines (assets/intro-narration.js), in the desktop column and in the phone's chat drawer, and goes
 // with the greeting when the first question is asked.
 //

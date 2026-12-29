@@ -1,13 +1,11 @@
-// The record rules as contracts: each rule the user set for record text is stated once here and checked against every
-// record, in both places a record is shown, the Details rows of the atlas (index.html) and the static page of each space
-// (tools/build_space_pages.py). Until 26 Dec 2026 the rules lived only in the page's code and its comments, so nothing
-// stopped a second renderer from breaking them: the static pages showed the "Unverified:" label on 178 spaces, and one
-// funding point ("Loans: Unverified: journalist ...") kept it on the atlas itself.
+// The record rules as contracts: each rule for record text is stated once here and checked against every record, in both
+// places a record is shown, the Details rows of the atlas (index.html) and the static page of each space
+// (tools/build_space_pages.py). A second renderer that drifts from the page's rules fails here.
 //
-//   1. No "Unverified:" label in record text (user, 3 Nov 2026).
-//   2. A row or line with no information is left out (user, Nov 2026: "slop").
-//   3. The Bureaucracy chapter reports bureaucratic issues only, and is left out where none is reported (user, 3 Nov 2026).
-//   4. The left column of a Details row holds its title and nothing else (user, 5 Nov 2026: "delete all the subtext").
+//   1. No "Unverified:" label in record text.
+//   2. A row or line with no information is left out.
+//   3. The Bureaucracy chapter reports bureaucratic issues only, and is left out where none is reported.
+//   4. The left column of a Details row holds its title and nothing else.
 //
 // A label that repeats its own line is the fifth rule of this kind; tools/unlabel_repeats.py and tests/repeats.test.mjs hold it.
 import test from 'node:test';

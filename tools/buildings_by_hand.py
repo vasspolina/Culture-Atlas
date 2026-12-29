@@ -7,7 +7,7 @@ building view then shows a box. Such a building is described here instead, in me
 dimensions: one file each, tools/by_hand/<record id>.py, with a function draw(h) that returns
     {'o': outline rings, 'p': parts, 'v': bearing the camera looks along when the building opens, 'g': its mark}
 in the form of the mapped ones (assets/buildings/<record id>.json). `h` gives the file what it needs:
-    h.pin                    (lat, lon) of the record
+    h.pin                    (lat, lon) the drawing was measured from: the record's pin when it was drawn (by_hand/pins.json)
     h.site(bearing)          a frame in metres at the pin (or h.site(bearing, lat, lon)): .at .ring .box .circle .arc
     h.part(ring, base, top, roof=0, shape='')    one part; roof is the roof's height, inside base..top
     h.mapped                 what OpenStreetMap maps (tools/by_hand/mapped/<id>.json: {'o', 'p'}), or None
@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / 'assets' / 'buildings'
 HAND = ROOT / 'tools' / 'by_hand'
+PINS = HAND / 'pins.json'     # record id: the pin its drawing was measured from
 SHAPES = {'', 'flat', 'gabled', 'hipped', 'half-hipped', 'pyramidal', 'cone', 'skillion', 'mansard', 'round', 'dome', 'onion'}
 
 
@@ -75,10 +76,24 @@ def part(ring, base, top, roof=0, shape=''):
     return [[ring], base, top, roof, shape, None, 0]
 
 
+def drawn_from():
+    return json.load(open(PINS, encoding='utf-8')) if PINS.exists() else {}
+
+
+def keep_pins(ids, records):
+    """Keep the pin of each drawing not kept yet. Run it before a record's pin is moved."""
+    pins = drawn_from()
+    for i in ids:
+        pins.setdefault(i, [records[i]['lat'], records[i]['lon']])
+    lines = ',\n'.join(json.dumps(i, ensure_ascii=False) + ': ' + json.dumps(pins[i]) for i in sorted(pins))
+    PINS.write_text('{\n' + lines + '\n}\n', encoding='utf-8')
+
+
 class Hand:
     def __init__(self, rec):
         self.id = rec['id']
-        self.pin = (rec['lat'], rec['lon'])
+        # The pin the drawing was measured from, which stays put when the record's own pin is moved.
+        self.pin = tuple(drawn_from().get(rec['id']) or (rec['lat'], rec['lon']))
         f = HAND / 'mapped' / (rec['id'] + '.json')
         self.mapped = json.load(open(f, encoding='utf-8')) if f.exists() else None
         self.part = part
@@ -116,7 +131,7 @@ def check(rec, m):
             bad.append(f'part {i}: roof {roof} does not fit between base {base} and top {top}')
         if shape not in SHAPES:
             bad.append(f'part {i}: roof shape {shape!r} is not one the page draws')
-        if top > 400:
+        if top > 450:
             bad.append(f'part {i}: {top} m high')
         for ring in rings:
             if len(ring) < 4 or ring[0] != ring[-1]:
@@ -198,12 +213,19 @@ def main():
         print(f"{rid}: {len(m['p'])} parts, tallest {max(tops)} m, opens looking along {m.get('v')}")
         for row in m.get('g') or ['(no mark)']:
             print('   ' + row)
+        kept = drawn_from().get(rid)
+        if kept and kept != [rec['lat'], rec['lon']]:
+            print(f'measured from {kept[0]}, {kept[1]}, not from the record\'s present pin')
         for b in bad:
             print('WRONG: ' + b)
         if len(sys.argv) > i + 2:
             picture(rec, m, sys.argv[i + 2])
             print('picture: ' + sys.argv[i + 2])
         sys.exit(1 if bad else 0)
+    # --keep-pins ID,ID: before pins are moved, keep the ones these drawings were measured from
+    if '--keep-pins' in sys.argv:
+        keep_pins(sys.argv[sys.argv.index('--keep-pins') + 1].split(','), records)
+        return
     # --skip ID,ID: leave these out (a file still being written)
     if '--skip' in sys.argv:
         skip = set(sys.argv[sys.argv.index('--skip') + 1].split(','))
@@ -222,6 +244,7 @@ def main():
         done.append(rid)
     json.dump(sorted(have), open(index, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(sorted(done), open(DEST / 'by_hand.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    keep_pins(done, records)
     print(f'{len(done)} drawn by hand')
 
 

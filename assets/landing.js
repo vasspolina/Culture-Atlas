@@ -1,4 +1,4 @@
-// Where the atlas opens (user, 6 Dec 2026: "Switch influence map and museums", then "So it lands on influence map").
+// Where the atlas opens.
 // A plain address opens on the Influence map, the funders at their head offices, and the museums are the view a visitor
 // switches to. An address that names something of the museums' still opens on them, so no link made before the change
 // lands somewhere else than it did:

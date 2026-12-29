@@ -20,7 +20,7 @@
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
   <script>(function(){var c=(/[?&]cover=([12])/.exec(location.search)||[])[1]||String(1+Math.floor(Math.random()*2));document.documentElement.setAttribute("data-cover",c);document.documentElement.classList.add("ip-loading")})()</script>
   <style>
-    /* The front page, opened from the name in the atlas's header (user, 30 Nov 2026). The opening: three artists'
+    /* The front page, opened from the name in the atlas's header. The opening: three artists'
        images from the Images page on a grey band, a different three each day, with "Leaving it" and "on the table"
        set large and askew over them. Below, the day's records as one page in two columns with hairline dividers:
        today's space, Did you know, the latest reports, On this day, spaces by flag and the other parts of the atlas,
@@ -41,7 +41,7 @@
         gap:0 var(--sh-pad)!important;flex-wrap:wrap!important;min-height:var(--sh-head)!important;padding:0 var(--sh-pad)!important;
         background:var(--sh-stone)!important;border-bottom:1px solid var(--sh-rule)!important}
       header.top nav{display:flex!important;flex-wrap:wrap!important;gap:0 var(--sh-indent)!important}
-      /* The grey band fits the window's height (user, 30 Nov 2026: "make grey window less tall so it fits the browser"):
+      /* The grey band fits the window's height:
          at most the window less the header and the band's own padding. */
       :root{--ip-band:clamp(420px,min(64vw,100svh - 7rem),940px)}
       main{display:block!important;max-width:78rem!important;margin:0 auto!important;padding:var(--sh-s-lh) var(--sh-pad) calc(var(--sh-s-lh) * 3)!important}
@@ -51,7 +51,7 @@
       main#main > div.welcome{position:relative!important;isolation:isolate!important;padding-bottom:calc(var(--sh-s-lh) * 1.5)!important}
       main#main > div.welcome::before{content:""!important;position:absolute!important;z-index:-1!important;top:calc(-1 * var(--sh-s-lh))!important;bottom:0!important;
         left:50%!important;width:100vw!important;transform:translateX(-50%)!important;
-        /* Plain grey, no dots (user, 30 Nov 2026: "take yellow out"). */
+        /* Plain grey, no dots. */
         background:var(--ip-table)!important}
       main#main > div.welcome h1.tilt{display:block!important;position:relative!important;width:100vw!important;margin:calc(-1 * var(--sh-s-lh)) 0 0 calc(50% - 50vw)!important;
         height:var(--ip-band)!important;padding:0!important;font-weight:normal!important;line-height:1!important;border:0!important;overflow:hidden!important;
@@ -64,10 +64,9 @@
       main#main > div.welcome .collage .cl1{left:9%!important;top:33%!important;width:27vw!important;z-index:1!important}
       main#main > div.welcome .collage .cl2{left:44%!important;top:66%!important;width:36vw!important;z-index:2!important}
       main#main > div.welcome .collage .cl3{left:66%!important;top:54%!important;width:33vw!important;z-index:3!important}
-      /* The top picture 40% larger (user, 30 Nov 2026: "make this 40% larger"): 20vw to 28vw. */
+      /* The top picture 40% larger: 20vw to 28vw. */
       main#main > div.welcome .collage .cl4{left:36%!important;top:4%!important;width:33vw!important;z-index:1!important}
-      /* Under the pointer or keyboard focus a picture turns black and white (user, 30 Nov 2026: "make picture black and white
-         in hover"), with no frame; it fades back to colour when the pointer leaves. */
+      /* Under the pointer or keyboard focus a picture turns black and white, with no frame; it fades back to colour when the pointer leaves. */
       main#main > div.welcome .collage a.cl img{transition:filter .25s ease!important}
       main#main > div.welcome .collage a.cl:hover img,main#main > div.welcome .collage a.cl:focus-visible img{filter:grayscale(1)!important;outline:none!important}
       @media (prefers-reduced-motion:reduce){main#main > div.welcome .collage a.cl img{transition:none!important}}
@@ -75,13 +74,13 @@
         main#main > div.welcome h1.tilt,main#main > div.welcome .collage{height:150vw!important}
         main#main > div.welcome .collage .cl1{left:5%!important;top:4%!important;width:44vw!important}
         main#main > div.welcome .collage .cl2{left:30%!important;top:70%!important;width:62vw!important}
-        /* The third picture hangs from its bottom edge, 14vw above the second, whatever its height: the title has a clear strip between the two (user, 5 Dec 2026: "widen the gap between the poster and the print on phones"). */
+        /* The third picture hangs from its bottom edge, 14vw above the second, whatever its height: the title has a clear strip between the two. */
         main#main > div.welcome .collage .cl3{left:48%!important;top:auto!important;bottom:59vw!important;width:48vw!important}
         main#main > div.welcome .collage .cl4{left:41%!important;top:6%!important;width:56vw!important}
         }
       main#main > div.page{max-width:50rem!important;margin:calc(var(--sh-s-lh) * 2) auto calc(var(--sh-s-lh) * 2)!important;columns:2 18rem!important;column-gap:2.4rem!important;
         font-size:.9em!important;line-height:1.32!important;text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
-      /* No title over the page's columns (user, 1 Dec 2026: "delete title"). */
+      /* No title over the page's columns. */
       main#main > div.page::before{content:none!important;display:none!important}
       main#main > div.page::after{content:none!important}
       main#main > div.page > p.go{column-span:all!important;display:block!important;text-align:center!important;margin:1.4em 0 0!important;padding-top:.6em!important;border-top:1px solid var(--sh-ink)!important}
@@ -112,9 +111,8 @@
       main#main .act:hover,main#main button.act:hover{color:var(--sh-ink)!important}
       main#main > div.welcome .words{position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
         top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;pointer-events:none!important;overflow:hidden!important}
-      /* The title set like a hand-cut opening notice (user, 1 Dec 2026, after a "Welcome to the opening of
-         #TheCartoonMuseum" poster: "design this like this, keep pictures, just text"): the atlas serif bold in
-         capitals (user, 1 Dec 2026: "use the serif font"), "Welcome" on an arc, the lines stacked on the centre, each letter a little off in size, tilt and
+      /* The title set like a hand-cut opening notice: the atlas serif bold in
+         capitals, "Welcome" on an arc, the lines stacked on the centre, each letter a little off in size, tilt and
          baseline, O as a zero and a few small lowercase letters raised to the cap line. Built by the script below. */
       main#main > div.welcome :is(.words,.splash) .wl{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
         display:flex!important;flex-direction:column!important;align-items:center!important;gap:.22em!important;width:max-content!important;
@@ -128,8 +126,7 @@
         transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1))!important}
       main#main > div.welcome :is(.words,.splash) .ln .ch.sm{font-size:.7em!important;vertical-align:.3em!important}
       main#main > div.welcome :is(.words,.splash) .ch.gap{width:.32em!important}
-      /* Black over a light ground, white over a dark one (user, 1 Dec 2026: "make it white when overlaps black and
-         other way around"), point by point (user, 5 Dec 2026: "not precise" letter by letter): .words-w is a white
+      /* Black over a light ground, white over a dark one, point by point: .words-w is a white
          copy of the title on top of the black one, shown only over the dark ground by a mask the script below draws. */
       main#main > div.welcome .words-w{-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
         -webkit-mask-image:linear-gradient(transparent,transparent)!important;mask-image:linear-gradient(transparent,transparent)!important}
@@ -138,15 +135,14 @@
         main#main > div.welcome .words{height:150vw!important}
         main#main > div.welcome :is(.words,.splash) .wl{font-size:6.6vw!important}
       }
-      /* Two covers (user, 1 Dec 2026: "keep this and this one and change them on load"), one at random on each load, or
+      /* Two covers, one at random on each load, or
          fixed with ?cover=1 or 2 and the switch at the band's foot. 1: the opening notice over the artists' pictures.
-         2: the day's spaces as a necklace of pixel glyphs, on the page's own ground (user: "delete grey background"). */
+         2: the day's spaces as a necklace of pixel glyphs, on the page's own ground. */
       main#main > div.welcome::before{background:none!important}
-      /* The necklace larger than the window (user, 1 Dec 2026: "make it bigger, user can scroll down a bit"): the band is a
+      /* The necklace larger than the window: the band is a
          little taller than the screen and the stones and names grow with it. */
       :root{--ip-band:clamp(640px,128svh,1500px)}
-      /* While the page loads, the welcome notice small over the pictures (user, 1 Dec 2026: "put this small above
-         picture when loading", "yes, while loading"): white letters with a difference blend, so they invert whatever
+      /* While the page loads, the welcome notice small over the pictures: white letters with a difference blend, so they invert whatever
          lies under them. The cover's own title waits under it and both cross-fade once the pictures are in. */
       main#main > div.welcome .splash{position:absolute!important;z-index:7!important;left:calc(50% - 50vw)!important;width:100vw!important;
         top:calc(-1 * var(--sh-s-lh))!important;height:var(--ip-band)!important;pointer-events:none!important;mix-blend-mode:difference!important;
@@ -166,10 +162,10 @@
       /* Cover 4: the black bust, gold chain, glyph stones on small gold settings. */
       main#main > div.welcome .n{display:none!important}
       :root[data-cover="2"] main#main > div.welcome .words,:root[data-cover="2"] main#main > div.welcome .collage,:root[data-cover="2"] main#main > div.welcome .n .n-title{display:none!important}
-      /* No title over the necklace (user, 1 Dec 2026: "add it on top of this", then "actually delete this top text"). */
+      /* No title over the necklace. */
       :root[data-cover="2"] main#main > div.welcome .n{display:block!important;position:absolute!important;z-index:4!important;left:calc(50% - 50vw)!important;width:100vw!important;
         top:calc(-1 * var(--sh-s-lh) - 100px)!important;height:var(--ip-band)!important;overflow:visible!important}
-      /* The necklace 100px higher (user, 1 Dec 2026: "move this up by 100 px"). */
+      /* The necklace 100px higher. */
       @media (max-width:600px){html:root[data-cover="2"] main#main > div.welcome :is(.n,h1.tilt){height:190vw!important}}
       main#main > div.welcome .n .n-art{position:absolute!important;left:0!important;top:0!important}
       main#main > div.welcome .n .nl-at{position:absolute!important;width:0!important;height:0!important}
@@ -234,7 +230,7 @@
 <body>
 <a class="skip" href="#main">Skip to the front page</a>
 <header class="top">
-  <!-- The way back, named as such (user, 1 Dec 2026: "rename into back to atlas and delete open atlas button"). -->
+  <!-- The way back, named as such. -->
   <a href="./" title="Back to the chat and map">Back to atlas</a>
   <nav aria-label="The atlas">
     <a class="act" href="./?mode=gossip">Gossip mode</a>
@@ -308,12 +304,12 @@
   const wl = document.querySelector('.welcome .words .wl');
   if (!wl) return;
   const lines = [
-    // Normal case, one size, one face (user, 1 Dec 2026: "make letters same size same font and normal case").
+    // Normal case, one size, one face.
     { arc: true, t: [...'Welcome'] },
     { t: [...'to'] },
-    // No hashtag (user, 1 Dec 2026: "delete hashtag"); the site's address in full (user, 1 Dec 2026: "add .com").
+    // No hashtag; the site's address in full.
     { t: [...'leavingitonthetable.com'] },
-    // The question the atlas answers, in place of the poster's date (user, 1 Dec 2026: "instead of 1st december say who funds the museum?").
+    // The question the atlas answers, in place of the poster's date.
     { sp: true, t: [...'Who funds the museum?'] }
   ];
   const h = k => { const x = Math.sin(k * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -335,9 +331,7 @@
     return `<span class="ln${L.arc ? ' ln-arc' : ''}${L.sp ? ' ln-sp' : ''}">${cells}</span>`;
   }).join('');
 
-  // The title black over a light ground and white over a dark one (user, 1 Dec 2026: "make it white when overlaps
-  // black and other way around"), decided point by point and not letter by letter (user, 5 Dec 2026: "black and white
-  // treatment is not precise": a letter across a picture's edge took one colour and vanished on one side). The black
+  // The title black over a light ground and white over a dark one, decided point by point and not letter by letter. The black
   // title has a white copy on top; the copy is masked to the dark ground. The mask is drawn here: the page ground,
   // then each picture (same-origin) as its own brightness, smoothed a little and cut at the middle.
   const lum = (r, g, b) => (.2126 * r + .7152 * g + .0722 * b) / 255;
@@ -375,8 +369,7 @@
       };
       const fine = Math.max(1, Math.round(w / 160));
       blur(fine, 2);
-      // A mid-toned picture (a purple cloth, say) flickers between the two colours in small patches (user, 5 Dec
-      // 2026: "smooth the mask more over the purple flag"). So each point takes the colour of most of its
+      // A mid-toned picture (a purple cloth, say) flickers between the two colours in small patches. So each point takes the colour of most of its
       // neighbourhood: small patches go, and a straight edge (the cloth against its white margin) stays where it
       // is, which a wider blur of the brightness would move.
       for (let i = 0; i < v.length; i++) v[i] = v[i] < .5 ? 0 : 1;
@@ -447,7 +440,7 @@
     const imgs = document.documentElement.getAttribute('data-cover') === '2' ? [] : [...document.querySelectorAll('.welcome .collage img')];
     Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(finish);
   });
-  // The title always in the middle of the window as the page opens (user, 1 Dec 2026: "always center"): the band is
+  // The title always in the middle of the window as the page opens: the band is
   // taller than the window, so its own middle sat low and off to the side of the scrollbar. Each title (the cover's and
   // the loading copy) is placed on the middle of the space under the header, across the page's width without the scrollbar.
   function centre() {
@@ -466,8 +459,7 @@
     });
   }
   // On a phone the title is small and the pictures are stacked, so a picture's top or bottom edge can run along a
-  // line of the title and cut every letter of it across, black above and white below (user, 5 Dec 2026: "move the
-  // title off the print's edge on phones"). The title is moved up or down by the least that leaves no line cut
+  // line of the title and cut every letter of it across, black above and white below. The title is moved up or down by the least that leaves no line cut
   // that way; an edge crossing a line from the side, which splits single letters, is left alone.
   function clear(el, min, max) {
     if (window.innerWidth > 600) return 0;
@@ -501,7 +493,7 @@
 </script>
 <script src="assets/intro-page-data.js?v=963"></script>
 <script src="assets/critique-collection-data.js?v=963"></script>
-<!-- Report links open beside the page, as in the atlas (user, 30 Nov 2026: "make these links open in browser like claude"). -->
+<!-- Report links open beside the page, as in the atlas. -->
 <script src="assets/frame-refusers.js?v=963"></script>
 <script src="assets/link-pane.js?v=963"></script>
 <script>
@@ -529,7 +521,7 @@
     const all = COL.works.flatMap((w, wi) => w.images.map(im => ({ im, wi })));
     const tall = all.filter(x => x.im.h > x.im.w), wide = all.filter(x => x.im.w >= x.im.h);
     const chosen = [pick(tall, 401)];
-    // A fourth picture, wide, for the space above the title (user, 30 Nov 2026: "add an image here").
+    // A fourth picture, wide, for the space above the title.
     for (let j = 0; chosen.length < 4 && j < 60; j++) {
       const x = pick(wide, 402 + j * 3);
       if (!chosen.some(c => c.wi === x.wi)) chosen.push(x);
@@ -544,7 +536,7 @@
   const cov = document.documentElement.getAttribute('data-cover');
   document.querySelectorAll('.covers a').forEach(a => a.setAttribute('aria-current', String(a.textContent === cov)));
 
-  // The map's pixel glyphs (index.html, atlasPixelGlyph; user, 1 Dec 2026: "now add these instead of dots"): each space
+  // The map's pixel glyphs (index.html, atlasPixelGlyph): each space
   // is a 5 by 5 sprite, mirrored, seeded from its name, inside its tier's outline (round clean, square flagged, peak
   // unverified) and in its grade's colour, so a bead here is the same figure as the space's mark on the map.
   const PIXEL_MASK = { circle: ['01110', '11111', '11111', '11111', '01110'], square: ['11111', '11111', '11111', '11111', '11111'],
@@ -598,10 +590,9 @@
     return { svg: `<svg viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="${d}"/></svg>`, grade: b[3] || 0, tier: b[2] };
   }
 
-  // Cover 2: a bridal necklace (the black bust taken away, user, 1 Dec 2026: "delete the girl figure") (user, 1 Dec 2026, after a gold kundan set: "add also option like this
-  // one that will change on load"). A choker of square stones, three rows of scalloped swags with drops under it, a
+  // Cover 2: a bridal necklace (the black bust taken away). A choker of square stones, three rows of scalloped swags with drops under it, a
   // medallion on each shoulder, three long strands joined at the centre by small medallions, and a flower pendant. Every
-  // stone is a space, drawn bare as its pixel glyph (user: "literally these shapes in place of diamonds"), and opens it on the map; the spaces are drawn afresh on each load.
+  // stone is a space, drawn bare as its pixel glyph, and opens it on the map; the spaces are drawn afresh on each load.
   const N = document.querySelector('.welcome .n');
   const shuffled = (D.beads || []).slice();
   for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
@@ -632,7 +623,7 @@
       }
     }
     // shoulder medallions and the three long strands between them
-    // Narrow enough that the names beside the shoulder stones fit the window whole (user, 1 Dec 2026: "text cuts").
+    // Narrow enough that the names beside the shoulder stones fit the window whole.
     const mx = Math.min(sw * .86, cw * 2.9, W * .26), my = yl + dep * 2.6;
     [-1, 1].forEach(sd => { add(cx + sd * mx, my - 34 * Math.max(.6, sc), 24, "big"); add(cx + sd * mx, my, 34, "big", 0, sd < 0 ? 180 : 0); });
     const bottoms = [H * .54, H * .6, H * .66];
@@ -648,8 +639,7 @@
         while (samp[k][1] < d) k++;
         const p = samp[k][0];
         pts.push(p);
-        // The lowest strand carries the names, pointing away from the necklace as on a specimen chart (user, 1 Dec 2026:
-        // "add museum names like this"), except under the pendant.
+        // The lowest strand carries the names, pointing away from the necklace as on a specimen chart, except under the pendant.
         let ang;
         if (j === 2 && Math.abs(p[0] - cx) > 31 * Math.max(.6, sc) * 1.7) {
           const a = samp[Math.max(0, k - 2)][0], c = samp[Math.min(samp.length - 1, k + 2)][0];
@@ -665,7 +655,7 @@
     const rF = 31 * Math.max(.6, sc), pyc = bottoms[2] + rF * 1.6;
     for (let k = 0; k < 12; k++) { const a = k * 30 * Math.PI / 180; add(cx + rF * Math.sin(a), pyc - rF * Math.cos(a), 15, 'drop', k * 30); }
     add(cx, pyc, 36, "drop");
-    // No chain between the stones (user, 1 Dec 2026: "delete the rope"): the glyphs alone make the necklace.
+    // No chain between the stones: the glyphs alone make the necklace.
     let html = "";
     stones.forEach((st, i) => {
       const b = shuffled[i % shuffled.length];
@@ -712,7 +702,7 @@
   showDyk();
   document.getElementById('dykMore').addEventListener('click', showDyk);
 
-  // Each headline links to the report it comes from (user, 30 Nov 2026: "link"), the record's first source.
+  // Each headline links to the report it comes from, the record's first source.
   const headline = r => r.url && /^https?:\/\//.test(r.url)
     ? `<a class="src" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.headline)}</a>` : esc(r.headline);
   document.getElementById('news').innerHTML = D.news.slice(0, 7).map(r =>

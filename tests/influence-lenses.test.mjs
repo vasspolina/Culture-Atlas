@@ -1,4 +1,4 @@
-// The five dimensions of a funder's influence (assets/influence-lenses.js; user, 6 Dec 2026: "then five dimensions"):
+// The five dimensions of a funder's influence (assets/influence-lenses.js):
 // each lens counts only what the ledger and the funding maps hold, and a lens with nothing to show is not offered.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

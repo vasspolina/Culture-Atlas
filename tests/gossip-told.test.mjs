@@ -1,5 +1,4 @@
-// In Gossip mode a gossip item is told in the mode's voice: its `told`, shown in place of `said` (user, 21 Nov 2026: "it just
-// not changing content to gossip", then "Retell in gossip voice"). A retelling adds nothing to the item it retells.
+// In Gossip mode a gossip item is told in the mode's voice: its `told`, shown in place of `said`. A retelling adds nothing to the item it retells.
 // tools/attach_gossip.py (told_errors) is the gate when a retelling is written; this checks what is in the files.
 import test from 'node:test';
 import assert from 'node:assert/strict';

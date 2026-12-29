@@ -1,6 +1,5 @@
-// Phone layout after a maps app (user, 3 Nov 2026: "make the cultural atlas work like the Google app on mobile").
-// The globe fills the screen; the search and chat box floats over it at the bottom (user, 3 Nov 2026: "add a chat at the
-// bottom not on top") with the suggested questions as a row of chips over it; a row of filters sits at the top, one at a time; Layers is a round button under it at the right that opens its menu as a sheet; a space's record is a sheet with three heights
+// Phone layout after a maps app.
+// The globe fills the screen; the search and chat box floats over it at the bottom with the suggested questions as a row of chips over it; a row of filters sits at the top, one at a time; Layers is a round button under it at the right that opens its menu as a sheet; a space's record is a sheet with three heights
 // (peek, half, full) that follows the finger and snaps to the nearest one, and a pull down from peek closes it.
 // Only phones (under 768px) are touched. The look itself is in assets/atlas.css, "PHONE: MAPS APP".
 (function () {
@@ -64,7 +63,7 @@
 
   // ---- A mouse drags a sheet too (16 Dec 2026) ----
   // A desktop window under 768px gets the phone layout and has no finger. The sheets listened for touches only, so a mouse
-  // could not move them (user: "bottom sheet cant drag on desctop"). The sheet's own start, move and end run from a mouse
+  // could not move them. The sheet's own start, move and end run from a mouse
   // or a pen as well: on.start(x, y, t, target) returns false to refuse, on.move(x, y, t, target, true) returns true once
   // the sheet is following, on.end(t) lands it. While it follows, nothing is selected and no link or picture is dragged
   // out of the page; the click a mouse sends when it lets go is swallowed, so a drag is never read as a press.
@@ -125,8 +124,7 @@
       const onMap = PHONE() && mode !== 'chat' && mode !== 'split'
         && !(chatDrawer && !chatDrawer.classList.contains('hidden'))
         && !(detailDrawer && !detailDrawer.classList.contains('hidden'));
-      // gm-chat: the phone's chat, set as a sheet over the map like the record (user, 4 Nov 2026: "make chat part of the app,
-      // same as the map"). The map stays drawn behind it.
+      // gm-chat: the phone's chat, set as a sheet over the map like the record. The map stays drawn behind it.
       const onChat = PHONE() && mode === 'chat' && !(detailDrawer && !detailDrawer.classList.contains('hidden'));
       const changed = root.classList.contains('gm-map') !== onMap || root.classList.contains('gm-chat') !== onChat;
       root.classList.toggle('gm-chat', onChat);
@@ -134,8 +132,7 @@
       // The bar at the top comes and goes with this, so the map's height changes: let the globe redraw to fit.
       if (changed) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
       root.classList.toggle('gm-sheet', onMap && !!sheet && !sheet.classList.contains('hidden'));
-      // gm-record: the full record page is open. Its question box and top buttons are the map's (user, 16 Nov 2026: "make it
-      // same as on other modes"); assets/atlas.css and assets/sheet.css key the box off :is(.gm-map,.gm-record).
+      // gm-record: the full record page is open. Its question box and top buttons are the map's; assets/atlas.css and assets/sheet.css key the box off :is(.gm-map,.gm-record).
       const onRecord = PHONE() && !!detailDrawer && !detailDrawer.classList.contains('hidden');
       if (root.classList.contains('gm-record') !== onRecord) { root.classList.toggle('gm-record', onRecord); requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); }
       if (!onMap && !onChat && !onRecord) closeMenu();
@@ -148,10 +145,9 @@
     // ---- Search box: a magnifier at the start, a menu at the end ------------------------------------------------
     let menuBtn = null, menu = null, anchorBtn = null;
     if (card && input) {
-      // No icon before the words (user, 16 Nov 2026: "delete chat icon next to text in chat"): the box was led by a speech mark.
-      // The desktop's prompt, word for word (user, 16 Nov 2026: "chat window says ask the atlas but it should say same as on
-      // desktop"); it was "Ask the atlas". The box's name also says it finds places.
-      // "a city" is out of the prompt (user, 30 Nov 2026: the first search field "also asks for a city"); a city's name
+      // No icon before the words: the box was led by a speech mark.
+      // The desktop's prompt, word for word; it was "Ask the atlas". The box's name also says it finds places.
+      // "a city" is out of the prompt; a city's name
       // still finds the city.
       input.setAttribute('aria-label', 'Ask about a museum or a funder, or type a name to open its record');
       input.setAttribute('placeholder', 'Ask about a museum or a funder…');
@@ -174,7 +170,7 @@
         const exact = A.filter((i) => names(i).includes(f));
         if (exact.length === 1) return { inst: exact[0] };
         // One word on its own finds a space only by its full name or a recorded short name: a word that only starts a name
-        // ("tate" for Tate Modern) goes to the chat, which can say what is on the atlas under that word (user, 4 Nov 2026).
+        // ("tate" for Tate Modern) goes to the chat, which can say what is on the atlas under that word.
         const oneWord = f.split(' ').length === 1;
         if (oneWord) return null;
         const prefix = A.filter((i) => names(i).some((n) => n.startsWith(f + ' ') || n === f));
@@ -222,7 +218,7 @@
         if (hasTalk) { input.blur(); openChat(); }
       });
 
-      // Chat stays one tap away on the map (user, 3 Nov 2026: "keep features like chat"): a button in the box opens
+      // Chat stays one tap away on the map: a button in the box opens
       // the conversation where it was left, or a fresh one when there is none yet. The menu's New chat starts over.
       const chatBtn = document.createElement('button');
       chatBtn.type = 'button';
@@ -252,8 +248,7 @@
 
       // The menu holds the controls the top bar holds on the other screens, and calls the same buttons, so their
       // labels and pressed states are always the bar's own.
-      // Gossip mode and Dark are on the buttons at the top of the screen, and Share information under the chat's box
-      // (user, 16 Nov 2026), so they are not repeated here.
+      // Gossip mode and Dark are on the buttons at the top of the screen, and Share information under the chat's box, so they are not repeated here.
       const items = [
         ['mobileStickyVoiceBtn', 'Read answers aloud'],
         ['reset-state-btn', 'New chat'],
@@ -340,13 +335,13 @@
     }
 
     // ---- The chat's header, as the record sheet's: a title, the same menu, and one cross ----------------------------
-    // The chat's box keeps the desktop's prompt (user, 16 Nov 2026: "it should say same as on desktop"). It had been cut to
+    // The chat's box keeps the desktop's prompt. It had been cut to
     // "Ask about a space or a funder" when the box was a one-line pill; it is now the full width over its buttons, so the
     // whole prompt fits.
 
     const chatHead = $('phoneChatHead');
     if (chatHead) {
-      // Chat and Details are tabs (user, 9 Nov 2026: "chat details into tab"), as the Claude app sets Chat and Preview over
+      // Chat and Details are tabs, as the Claude app sets Chat and Preview over
       // an artifact: a strip at the left of the head, the open one underlined, the ⋮ menu and the cross at the right. In
       // the chat the Chat tab is the open one and does nothing; Details opens the record as a page of its own, whose own
       // strip (below) has Details open and Chat as the way back. Details is there only once a space is known.
@@ -384,7 +379,7 @@
         scroller.addEventListener('scroll', mark, { passive: true });
         mark();
       }
-      // The Share information form as the chat (user, 17 Nov 2026: "Make the share information form look like this too"). The
+      // The Share information form as the chat. The
       // form opens in the chat's window, so it takes the chat's head instead of its own row (Back, the title, Close): the title
       // centred where Chat stands, and the round cross at the left closing the form back to the chat, where in the chat it
       // closes the chat to the map. The form's own row is put away in assets/sheet.css; its heading stays for screen readers,
@@ -412,7 +407,7 @@
       }).observe(body, { attributes: true, attributeFilter: ['class'] });
     }
 
-    // ---- Buttons at the top of the screen: Back to chat, Dark, Gossip mode (user, 16 Nov 2026) ----------------------
+    // ---- Buttons at the top of the screen: Back to chat, Dark, Gossip mode ----------------------
     // On the map and in the chat the phone's top bar is hidden, so Dark and Gossip mode had been two taps away in the ⋮
     // menu. They sit in a row at the top instead, with Back to chat beside them wherever the chat is not what is on screen:
     // on the map, and on the Share information form. The row calls the top bar's own buttons, so their labels and pressed
@@ -451,8 +446,7 @@
       [srcTheme, srcGossip].forEach((el) => el && new MutationObserver(mirror).observe(el, { attributes: true, childList: true, characterData: true, subtree: true }));
       mirror();
     }
-    // ---- Share information under the map's box too (user, 16 Nov 2026: "where is share information button underneath
-    // the chat like on desktop?") ----
+    // ---- Share information under the map's box too ----
     // The map's box is the chat's way in, so Share information hangs under it as it does under the chat's own box. The bar
     // is a reversed column (the box at the bottom), so the button goes in first to land under the box. It opens the chat
     // and the note form in it, where the note is written. The look is in assets/sheet.css, "THE PHONE'S TOP BUTTONS".
@@ -492,10 +486,10 @@
     };
     if (!watchChips()) ready(() => setTimeout(watchChips, 0));
 
-    // ---- One of each in the chat (user, 6 Nov 2026: "make chat window not repeating buttons") ----
+    // ---- One of each in the chat ----
     // The keyboard's own close key does what the composer's chevron did, and the chevron sat over the words being typed,
     // so on a phone it goes. On the note screen itself it stays. Share information is no longer hidden here: it hangs under
-    // the chat's box (user, 16 Nov 2026; assets/sheet.css places it) and has left the ⋮ menu instead.
+    // the chat's box and has left the ⋮ menu instead.
     const shareBtn = $('chatShareBtn');
     if (shareBtn) {
       const syncShare = () => {
@@ -543,7 +537,7 @@
       if (e.target === layersControl && PHONE()) layersControl.querySelector('.layers-close')?.click();
     });
 
-    // ---- Colour key: in the Layers sheet, not on the map (user, 9 Nov 2026: "rethink the color key") --------------
+    // ---- Colour key: in the Layers sheet, not on the map --------------
     // On a phone the key is the first section of the Layers sheet, whose title already says legend: the map carries only the
     // Layers and location buttons, as a maps app does, and what the colours mean is read where the layers are chosen. Open on
     // the map by default it had covered it (at 320px wide it left 31px of map between its foot and the composer), and folded
@@ -563,20 +557,17 @@
     }
 
     // ---- The filter row at the top of the map --------------------------------------------------------------------
-    // All spaces, then one chip per filter from the Layers menu, one at a time (user, 7 Nov 2026: "make filters above
-    // instead of layers, so if clicked it only shows what clicked"). assets/layers.js builds the row and owns the rule.
+    // All spaces, then one chip per filter from the Layers menu, one at a time. assets/layers.js builds the row and owns the rule.
     // The look is in assets/atlas.css under PHONE: MAPS APP (#gmChips); it shows on the map screen only.
     if (!$('gmChips')) {
       const row = document.createElement('div');
       row.id = 'gmChips';
       body.appendChild(row);
-      // Clean, Flagged and Unverified follow the other filters, as on the desktop (user, 11 Nov 2026: "filters and chat need
-      // to match desktop version"). They drive the grade filter in assets/layers.js; one at a time, pressed again for all.
-      // Unverified is not a filter (user, 15 Nov 2026: "delete images filter and unverified").
-      // The five funding grades, A to F, in place of Clean and Flagged, as on the desktop (user, 19 Nov 2026): they drive
+      // Clean, Flagged and Unverified follow the other filters, as on the desktop. They drive the grade filter in assets/layers.js; one at a time, pressed again for all.
+      // Unverified is not a filter.
+      // The five funding grades, A to F, in place of Clean and Flagged, as on the desktop: they drive
       // the grade filter the list of grades does (assets/layers.js atlasSetLetterGrade). data-grade is 1 to 5.
-      // One grade chip, grade A, named Untainted funding, in place of the five (user, 1 Dec 2026: "delete grades from filters,
-      // just add one for grade a and call it Untainted funding"; then of Grade F: "rename grade f filter as well", "Flagged").
+      // One grade chip, grade A, named Untainted funding, in place of the five.
       // Each drives the same grade filter, set to 1 or 5.
       // Named by the grade (a review of the page, 5 Dec 2026: the chips and the letters under How grades work were two words for
       // one filter): "Grade A, untainted" and "Grade F, flagged".
@@ -627,8 +618,7 @@
       // close the sheet through this button too.
       closeBtn?.addEventListener('click', () => { if (sheet.classList.contains('is-hq-sheet') && typeof window.atlasHqClose === 'function') window.atlasHqClose(true); });
       const chrome = $('sheet-drag-handle');
-      // Two heights on a phone (user, 20 Nov 2026: "interaction between half sheet and then full sheet ... I like to be able to
-      // browse on the map"): a short card over the foot of the map, and the full page. A space or a city chosen on the map
+      // Two heights on a phone: a short card over the foot of the map, and the full page. A space or a city chosen on the map
       // opens as the card, so the map stays in sight and the next space is one tap away; pulled up, or its grabber or a tab
       // tapped, it is the full page of 19 Nov, with the chat's Chat and Details tabs. Opened from the chat it is that page at
       // once. The third height, half, went: three stops a few dozen pixels apart were what made the sheet hard to place.
@@ -658,15 +648,14 @@
       function heightOf(d) {
         const h = room();
         if (d === 'full') {
-          // Full opens up to the row of top buttons and no further, as the chat does (user, 17 Nov 2026: "Make other windows
-          // look like this too"): it stops 4px under the row's foot. Opened from the chat it is a page of its own, the whole map.
+          // Full opens up to the row of top buttons and no further, as the chat does: it stops 4px under the row's foot. Opened from the chat it is a page of its own, the whole map.
           const row = $('gmTopBtns');
           if (root.classList.contains('gm-from-chat') || !row || !row.offsetHeight || !sheet.parentElement) return h;
           const over = Math.round(row.getBoundingClientRect().bottom + 4 - sheet.parentElement.getBoundingClientRect().top);
           return over > 0 ? h - over : h;
         }
         if (d === 'half') return Math.round(h * 0.55);
-        // Peek holds the title and the description (user, 3 Nov 2026: "bottom drawer needs to fit title and description"):
+        // Peek holds the title and the description:
         // for a space, its name, grade, place and actions down to the end of its summary; for a funder's record (assets/hq-detail.js),
         // its head block (kind, name, place, source). Never more than 70% of the map, so some map stays in sight, never less than 168px.
         const bottomOf = (el) => (el && el.offsetParent !== null ? el.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top + sheet.scrollTop : 0);
@@ -683,7 +672,7 @@
           end = bottomOf(actions) || bottomOf(titleBlock);
         }
         // The iPhone's home strip covers the page's bottom edge (the page runs under it, viewport-fit=cover), so peek leaves
-        // room for it, or the actions sat under it (user, 4 Nov 2026: text overlapped at the bottom when a space was opened).
+        // room for it, or the actions sat under it.
         // The card never takes more than 45% of the map, so the spaces around the chosen one stay in sight (it was 70%).
         // Where the actions do not fit under that, the card ends under the description, whole, and not through the middle of
         // the buttons: they are the first thing in the page when it is pulled up.
@@ -742,7 +731,7 @@
       // again restyled the page while it was being scrolled, which on an iPhone stops the scroll (28 Nov 2026).
       // Nor for any record at full: opened from the map and pulled up it is the same pinned page (pageLook), and an iPhone
       // fires resize while it scrolls (its toolbar grows and shrinks), so each one rewrote the sheet's height and classes
-      // under the finger and the scroll froze mid-page (user, 6 Dec 2026: "still stuck on mobile"). Only the card is refitted.
+      // under the finger and the scroll froze mid-page. Only the card is refitted.
       window.addEventListener('resize', () => { if (PHONE() && !viaChat && detent !== 'full' && !sheet.classList.contains('hidden')) setDetent(detent, false); });
       // While at peek, a record that fills in after it opened (a funder's record waits for assets/hq.json) is measured again.
       let remeasure = 0;
@@ -803,8 +792,7 @@
       // The listener can stop a scroll, so the browser asks the page before it scrolls the record at all, and waits for the
       // answer while the page is busy: on an iPhone the scroll then stuck. The record opened from the chat is never
       // dragged, so it has no listener (28 Nov 2026). The full record opened from the map kept one on the whole sheet, for a
-      // pull down from the record's top, and froze mid-page the same way (user, 2 Dec 2026: "the scroll still is getting
-      // stuck on details on mobile", "freezes mid-page"). At full the listener sits on the top bar alone, so the record
+      // pull down from the record's top, and froze mid-page the same way. At full the listener sits on the top bar alone, so the record
       // itself scrolls without asking; below full it is on the whole sheet, which moves rather than scrolls.
       let moveAt = null;
       function placeMove() {
@@ -833,8 +821,7 @@
       mouseDrag(sheet, { start: dragStart, move: dragMove, end: dragEnd });
 
       // The wheel (16 Dec 2026). Below full the sheet moves and does not scroll, so a mouse wheel or a trackpad over the
-      // card did nothing, and with no finger to pull it up the rest of the record could not be reached (user: "the scroll
-      // through content still getting stuck"). A scroll down over the card opens the full page, which then scrolls.
+      // card did nothing, and with no finger to pull it up the rest of the record could not be reached. A scroll down over the card opens the full page, which then scrolls.
       // The listener is passive: it never holds up a scroll.
       let wheelSum = 0, wheelAt = 0;
       sheet.addEventListener('wheel', (e) => {
@@ -846,8 +833,7 @@
         if (wheelSum > 24) { wheelSum = 0; askedFull = false; setDetent('full'); }
       }, { passive: true });
 
-      // ---- Details from the chat, as the Claude app opens an artifact (user, 6 Nov 2026: "function more like Claude with
-      // details toggle and back button"; 9 Nov 2026: "chat details into tab") ----
+      // ---- Details from the chat, as the Claude app opens an artifact ----
       // The chat's Details tab opens the record as a page of its own: full height, scrolling, never dragged, with the same
       // strip of two tabs at its top as the chat's head, Chat and Details, Details now the open one. Chat goes back to the
       // conversation where it was left, scrolled where it was. The sheet's grabber and cross are put away while it is open,
@@ -936,8 +922,7 @@
         if (e.key === 'Escape' && root.classList.contains('gm-from-chat') && !sheet.classList.contains('hidden')) { e.preventDefault(); closeBtn?.click(); }
       });
       // Anything else that closes the record (a link to another screen, the map's own controls) ends the mode too.
-      // The record is the same full page wherever it is opened from (user, 19 Nov 2026: "make it full sheet mode always
-      // covering full screen", "where is chat details button"): opened from the map it takes the chat's Chat and Details
+      // The record is the same full page wherever it is opened from: opened from the map it takes the chat's Chat and Details
       // tabs, the cross at the left and the whole screen, instead of a half sheet that jumped to full. Chat opens the chat.
       // Since 20 Nov 2026 that page is the sheet's full height only: from the map it opens as the card first (see DETENTS).
       pageLook = (on) => { if (on) showPage(); else if (!viaChat) hidePage(); };
@@ -945,7 +930,7 @@
         .observe(sheet, { attributes: true, attributeFilter: ['class'] });
       window.addEventListener('resize', () => { if (!PHONE()) clearFromChat(); });
 
-      // ---- The record's actions as toggles (user, 7 Nov 2026: "make buttons toggles") ----
+      // ---- The record's actions as toggles ----
       // Ask in chat is pressed while the record is open over the chat, and pressing it then goes back to the chat. Money map is
       // pressed while the money layers (the funders and their ties) are on, and pressing it then turns them off; off, it opens
       // the money map as before. The record's own click handlers run only when a button is not pressed: this listener sits on
@@ -976,11 +961,11 @@
       syncToggles();
     }
 
-    // ---- The record as a maps app's place card (user, 3 Nov 2026) ----
+    // ---- The record as a maps app's place card ----
     // Under the name, a rating line: the funding grade as the words "Grade B" in its colour, where a place card has stars.
     // The actions are pills of words, the first one filled. Then tabs (Overview, Funding, Record, Sources) with the
     // open one underlined, and on Overview the visiting facts as rows: address, hours, admission, website. No icons on the
-    // pills or the rows, and no Website pill while the website is one of the rows (user, 7 Nov 2026: "delete slop").
+    // pills or the rows, and no Website pill while the website is one of the rows.
     // The record's own blocks are moved into the tabs, never copied, so everything the sheet showed is still in it.
     function buildPlaceCard(sheet, titleBlock, actions) {
       const pane = $('dossier-sheet-verified-pane');
@@ -1027,7 +1012,7 @@
         const next = list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length];
         next.focus(); setTab(next.dataset.tab);
       });
-      // The tabs are the record's first row, over its name (user, 14 Nov 2026: "put overview funding on top"): they are in
+      // The tabs are the record's first row, over its name: they are in
       // sight and in reach before anything is scrolled, and stay there as the record scrolls under them (sticky, atlas.css).
       titleBlock.insertAdjacentElement('beforebegin', tabs);
       pane.setAttribute('role', 'tabpanel');
@@ -1037,8 +1022,7 @@
       info.className = 'gm-info';
       info.dataset.tab = 'overview';
       pane.prepend(info);
-      // The full record lives in the sheet's tabs (user, 3 Nov 2026: the sheet and the separate Full record page showed the
-      // same things twice). recordHtml is the page's own record, the one the Full record page and the desktop's Details show;
+      // The full record lives in the sheet's tabs. recordHtml is the page's own record, the one the Full record page and the desktop's Details show;
       // its sections are sorted into the tabs, and the sheet's shorter blocks that say the same give way to it.
       const full = document.createElement('div');
       full.id = 'gmFull';
@@ -1149,17 +1133,14 @@
         // Address, hours and admission are Overview's own rows (info, above); under Record they were said a second time.
         if (el.classList.contains('d-row-visit')) return 'visit';
         if (/^sources\b/.test(t)) return 'sources';
-        // The artists' images of a space (assets/critique-gallery.js) have a tab of their own (user, 14 Nov 2026: "add images
-        // tab"). Few spaces have any, and the tab is offered only for those.
+        // The artists' images of a space (assets/critique-gallery.js) have a tab of their own. Few spaces have any, and the tab is offered only for those.
         if (/^artists.? images\b/.test(t)) return 'images';
         // A flag about money (fossil fuels, opioids, arms, tobacco and the rest) is about who funds the space; a protest,
         // a case or a personal account is part of its record. A flag goes under Funding only when its title names money or
         // a funder, or, where the title names neither money nor an event, when its text names a sponsor or donor. Before
         // 19 Nov 2026 every flag went there unless its title held one of seven words, so "2024 dispute over a Nan Goldin
-        // slide", censorship, governance and labour disputes were all read under Funding (user: "this is funding but the
-        // info it's not funding").
-        // A protest or boycott over a sponsor, a donor, a trustee or the source of the money is about who funds the space
-        // (user, 20 Nov 2026: "put protest over sponsors under Funding"): its title says so ("Protest over BP",
+        // slide", censorship, governance and labour disputes were all read under Funding.
+        // A protest or boycott over a sponsor, a donor, a trustee or the source of the money is about who funds the space: its title says so ("Protest over BP",
         // "Protests against Koç sponsorship"), or its opening lines name the sponsorship protested, or its text speaks of
         // the sponsorships. A protest over a director, a work or a cancelled show stays in Record. Read against the 170
         // protest and boycott sections in the records: 31 moved to Funding, the rest stay in Record.
@@ -1275,16 +1256,15 @@
         try { status = typeof tierName === 'function' ? tierName(inst) : ''; } catch (_) { status = ''; }
         if (g) {
           // The grade as a maps app writes a place's standing ("Open" in green, "Closed" in red): the words
-          // "Grade F" in the grade's colour, and nothing after them. No letter in a circle (user, 7 Nov 2026: "Don't do F in
-          // circles on mobile. Just say grade F"), and no phrase from the grade's label after a dot ("One flagged funder":
-          // user, 9 Nov 2026, "do not add phrases like 1 flagged funder, this is slop"). What the grade means is the i
+          // "Grade F" in the grade's colour, and nothing after them. No letter in a circle, and no phrase from the grade's label after a dot ("One flagged funder":
+          //). What the grade means is the i
           // button's panel beside it.
           rating.innerHTML = '<span class="gm-grade-text">'
             + '<span class="gm-grade-word" data-grade="' + esc(g.letter) + '">Grade ' + esc(g.letter) + '</span></span>';
         } else {
           rating.innerHTML = status ? '<span class="gm-grade-text">' + esc(status) + '</span>' : '';
         }
-        // The i button on the rating line opens how grades work, this space's grade marked (user, 6 Nov 2026).
+        // The i button on the rating line opens how grades work, this space's grade marked.
         const parts = typeof window.atlasGradeInfoParts === 'function' && rating.innerHTML ? window.atlasGradeInfoParts(inst) : null;
         const oldPanel = rating.nextElementSibling && rating.nextElementSibling.classList.contains('grade-info') ? rating.nextElementSibling : null;
         if (oldPanel) oldPanel.remove();
@@ -1322,7 +1302,7 @@
         });
         // A tab is offered only when something can be read under it: an element tagged for it with words or a picture in it. The
         // reviews list is tagged Record and is empty until a place has approved reviews, so a record with nothing else under
-        // Record offered an empty tab (user, 9 Nov 2026, Hamhung Grand Theatre: "Slop"). When reviews arrive the pane changes
+        // Record offered an empty tab. When reviews arrive the pane changes
         // and the tabs are filled again, so the tab appears then.
         const inFull = (t) => [...full.querySelectorAll('[data-tab="' + t + '"]')].some((el) => el.textContent.trim().length > 0 || el.querySelector('img, svg, figure, video'));
         // A tab with nothing in it is not offered; the open one falls back to Overview.
@@ -1345,7 +1325,7 @@
       fill();
     }
 
-    // ---- The map's gestures and buttons, as a maps app's (user, 3 Nov 2026) ----
+    // ---- The map's gestures and buttons, as a maps app's ----
     // The globe already turns with one finger (with momentum), zooms with two about the point between them, and zooms in
     // on a double click. On a phone this adds: a double tap zooms in where it lands (phones do not all send a double
     // click), a tap with two fingers zooms out, panning the map lowers a half-open record to its peek so the map is free,
@@ -1484,7 +1464,7 @@
       })();
     })();
 
-    // ---- Top story, alerts and the minute-by-minute check (user, 3 Nov 2026) ----
+    // ---- Top story, alerts and the minute-by-minute check ----
     // "Add the top story UI features like last reports on culture spaces", "add alerts about a scandal or protest at the museum
     // at the moment", "gossip mode needs super recent info, updated up to the minute", "make sure the info is not made up".
     //
@@ -1505,7 +1485,7 @@
       const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const gossipOn = () => !!window.isGossipModeActive;
       const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
-      // Plain words, not research terms (user, 13 Nov 2026: "doesn't need to act like research, use plain language").
+      // Plain words, not research terms.
       const STATUS = { confirmed: 'Confirmed', resolved: 'Settled', talk: 'Rumour', denied: 'Denied', stale: 'Old rumour', documented: 'Documented', user: 'Not checked' };
       const KIND = { dispute: 'Dispute', report: 'Report', departure: 'Departure', money: 'Money', allegation: 'Allegation', leak: 'Leak', rumour: 'Rumour', case: 'Case', account: 'Post' };
       // What the item rests on, said outright. The two user-generated kinds say so.
@@ -1587,7 +1567,7 @@
       const shown = (x) => gossipOn() || x.status === 'confirmed' || x.status === 'resolved' || x.status === 'documented' || x.status === 'user';
       function items() { return allItems().filter(shown); }
 
-      // ---- Added by readers (user, 6 Dec 2026: "How to invite users to work on content, think of Wikipedia") ----
+      // ---- Added by readers ----
       // People add what they know once they see that others do, so the newest notes readers sent, and the editor let
       // through, have a section of their own in Latest. They come from the report service (GET /api/reviews/recent,
       // server/app.js), which lists approved reviews only, each under the id of its record. They are readers' own words
@@ -1647,8 +1627,7 @@
       strip.type = 'button';
       strip.id = 'gmStoryStrip';
       bar.appendChild(strip);
-      // On desktop the same strip, feed, toast and alert marks serve the wide window (user, 4 Nov 2026: "add notifications same
-      // as on mobile on desktop"). The strip and the toast float over the globe there, so they move into its viewport; the feed
+      // On desktop the same strip, feed, toast and alert marks serve the wide window. The strip and the toast float over the globe there, so they move into its viewport; the feed
       // opens as a panel at the left of the globe. The look is in assets/atlas.css, "DESKTOP: TOP STORY AND ALERTS".
       const placeStrip = () => {
         const home = PHONE() ? bar : ($('globeViewport') || document.body);
@@ -1660,15 +1639,15 @@
         strip.hidden = !top;
         if (!top) return;
         strip.classList.toggle('is-alert', !!alerts.length);
-        // An alert now is the top story (user, 4 Nov 2026: "make alert to be a top story"): the strip keeps its name, takes the
+        // An alert now is the top story: the strip keeps its name, takes the
         // alert's colour and headline, and says the report is an alert, and how many more there are.
-        // The panel is called Latest (user, 12 Nov 2026, picked from a list of names; Recent news since 11 Nov 2026), and so is
+        // The panel is called Latest, and so is
         // the strip that opens it.
         const label = 'Latest';
         const more = alerts.length > 1 ? ', ' + (alerts.length - 1) + ' more' : '';
-        // No "Alert" word on the strip either (user, 5 Nov 2026): the meta line is the space, when, and how many more.
+        // No "Alert" word on the strip either: the meta line is the space, when, and how many more.
         const meta = top.inst.name + ', ' + ago(top.when) + more;
-        // No badge: the strip is its headline and meta line only (user, 5 Nov 2026: "delete icon"); its aria-label still says "Latest".
+        // No badge: the strip is its headline and meta line only; its aria-label still says "Latest".
         strip.innerHTML = '<span class="gm-strip-head">' + esc(top.head) + '</span><span class="gm-strip-meta">' + esc(meta) + '</span>';
         strip.setAttribute('aria-label', label + (alerts.length ? ', an alert now' : '') + ': ' + top.head + '. ' + top.inst.name + ', ' + ago(top.when) + more + '. Open the latest reports');
       }
@@ -1677,7 +1656,7 @@
       const feed = document.createElement('section');
       feed.id = 'gmFeed';
       feed.hidden = true;
-      // Not modal (user, 5 Nov 2026: "make this notification UI work like google map"): the feed is a maps app's results
+      // Not modal: the feed is a maps app's results
       // panel, so the map stays in sight and in use beside it or above it, and focus is not held inside it.
       feed.setAttribute('role', 'region');
       feed.setAttribute('aria-labelledby', 'gmFeedTitle');
@@ -1697,15 +1676,14 @@
       toast.setAttribute('aria-live', 'polite');
       document.body.appendChild(toast);
       placeStrip();
-      // The notice is set as typography, not as a line of text (user, 5 Nov 2026: "design mobile notifications as detailed
-      // typography"). A plain message (Alerts on, blocked) is one line of Serrif. A report or an alert is four lines, each in its
+      // The notice is set as typography, not as a line of text. A plain message (Alerts on, blocked) is one line of Serrif. A report or an alert is four lines, each in its
       // own voice: a kicker in tracked capitals over a hairline (what kind of notice, with how long ago hung on the right in
       // tabular figures), the name of the space large and tight in Jokker, the headline in Serrif Light, and a meta line of
       // status, source and place. The look is in assets/atlas.css, "NOTIFICATIONS AS TYPOGRAPHY". It stays up longer the more
       // there is to read: 6s, plus a quarter second a word past the first twelve, to 12s.
       let toastTimer = 0, toastClear = 0;
       const nb = (t) => esc(t).replace(/ (\S+)$/, '\u00a0$1');
-      const dot = ', ';   // parts are set off by commas, not middle dots (user, 15 Nov 2026)
+      const dot = ', ';   // parts are set off by commas, not middle dots
       const noteHtml = (n) => '<p class="gm-toast-kick"><span class="gm-toast-mark" data-tone="' + esc(n.tone || 'report') + '" aria-hidden="true"></span>'
         + '<span class="gm-toast-label">' + n.label.map(esc).join(dot) + '</span>'
         + (n.when ? '<span class="gm-toast-when">' + esc(n.when) + '</span>' : '') + '</p>'
@@ -1743,8 +1721,7 @@
       };
       const monthsText = (t) => String(t || '').replace(/\d{4}-\d{2}(?:-\d{2})?/g, (m) => dateText(m));
       let list = [];
-      // The feed is set as an info block (user, 5 Nov 2026: "layout needs to be similar to
-      // this and use serif font, delete slop like icons, greyed out text etc, badges"). A 4px ink rule and a large plain title;
+      // The feed is set as an info block. A 4px ink rule and a large plain title;
       // each part of a report under a small uppercase label with a 1px rule beneath it; the headline and the words in Serrif;
       // the facts as key and value lines, the key hung in a column. No icons, no pills, no status colours, no grey type: the
       // status is a line in the facts, said in words. Ink and paper only. The look is "TOP STORY: INFO BLOCK" in atlas.css.
@@ -1755,14 +1732,12 @@
         const src = SOURCE[x.who] || [x.urls[0] ? String(x.urls[0]).replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '', false];
         // A reply printed in full is its own part; only its absence is a line in the facts.
         const hasReply = x.type === 'gossip' && x.reply && !/^no reply/i.test(x.reply);
-        // Each fact is said once (user, 4 Nov 2026: "remove all repetition"). A leak's own dating (months) is kept when it says
+        // Each fact is said once. A leak's own dating (months) is kept when it says
         // more than the day.
-        // Four short lines (user, 13 Nov 2026: "Outcome and details is a slop", then "use plain language and do not be overly
-        // descriptive"): status, date, place, source. The source's name is its link; a user post says "(unverified)" and no more.
+        // Four short lines: status, date, place, source. The source's name is its link; a user post says "(unverified)" and no more.
         const day = dateText(x.when);
         const leakDated = x.type === 'leak' && x.dated ? monthsText(x.dated) : '';
-        // In Gossip mode a gossip report is told in the mode's voice where it has a retelling (user, 21 Nov 2026: "it just not
-        // changing content to gossip", then "Retell in gossip voice"); otherwise the record's own words.
+        // In Gossip mode a gossip report is told in the mode's voice where it has a retelling; otherwise the record's own words.
         const said = gossipOn() && x.told ? x.told : saidRest(x);
         const place = x.inst.city && x.inst.city === x.inst.country ? x.inst.city : placeOf(x.inst);
         const link = (u, t) => '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';
@@ -1778,12 +1753,11 @@
           + '</dl>';
         // An outcome that only says nothing is known, or what the sources did not say, is left out rather than filled.
         const outcome = /^(not yet known|no outcome found|unknown|none|pending|n\/a)\.?$|not (yet )?(known|reported|verified|confirmed)|sources read|no .{0,40} found/i.test(String(x.outcome || '').trim()) ? '' : x.outcome;
-        // Each article opens with a title, the space's name on a stone band (user, 11 Nov 2026: "add titles to top story
-        // articles and color background to the titles"). The name is the way from a report to its place on the map, so the
+        // Each article opens with a title, the space's name on a stone band. The name is the way from a report to its place on the map, so the
         // Space line in the facts is gone and the name is not said twice.
         return '<article class="gm-story ts-story' + (poster ? ' is-top' : '') + (alert ? ' is-alert' : '') + '" data-i="' + i + '" data-key="' + esc(x.key) + '" data-type="' + esc(x.type) + '">'
           + '<p class="ts-name"><button type="button" class="gm-open ts-space" data-i="' + i + '">' + esc(x.inst.name) + '</button></p>'
-          // The label is the kind alone: no "Alert" word and no middle dot (user, 15 Nov 2026).
+          // The label is the kind alone: no "Alert" word and no middle dot.
           + '<p class="ts-label">' + esc(KIND[x.kind] || 'Report') + '</p>'
           + '<h3 class="ts-headline">' + esc(x.head) + '</h3>'
           + (said ? '<p class="ts-prose">' + esc(said) + '</p>' : '')
@@ -1843,9 +1817,8 @@
             ? 'Gossip mode is on, so rumours and denials are shown too.'
             : 'Confirmed news only. Turn on Gossip mode to see rumours.');
         const alertRule = 'Alerts are protests, strikes, disputes and allegations from the last ' + ALERT_DAYS + ' days that are still open.';
-        // The close is the record's big thin cross, two 1.1px lines on a paper square with no circle (user, 7 Nov 2026: "make proper
-        // cross like big one with no outline"). It sits before the head in a sticky holder of no height, so the head scrolls away with
-        // the reports and the cross alone stays at the top right (user, 7 Nov 2026: "keep cross on scroll").
+        // The close is the record's big thin cross, two 1.1px lines on a paper square with no circle. It sits before the head in a sticky holder of no height, so the head scrolls away with
+        // the reports and the cross alone stays at the top right.
         feed.innerHTML = '<div class="ts">'
           + '<div class="ts-pin"><button type="button" class="gm-feed-close ts-btn ts-x" aria-label="Close the reports"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><line x1="21" y1="3" x2="3" y2="21"></line><line x1="3" y1="3" x2="21" y2="21"></line></svg></button></div>'
           + '<header class="gm-feed-head ts-bar"><button type="button" class="ts-grab" aria-label="' + grabLabel() + '"></button><h2 id="gmFeedTitle" class="ts-title">Latest</h2>'
@@ -1853,10 +1826,10 @@
           + '</header>'
           + (top ? card(top, true, topIsAlert) : '')
           + sec(topIsAlert ? 'More stories' : 'Alerts now', '', alertList, true)
-          // What readers added comes before the long lists, where it is seen (user, 6 Dec 2026).
+          // What readers added comes before the long lists, where it is seen.
           + readerSection()
           + sec('Near you', near.length + (near.length === 1 ? ' report' : ' reports'), near, false)
-          // No count beside Latest (user, 7 Nov 2026: "delete 1 in the past 30 days").
+          // No count beside Latest.
           // Worldwide in every case now that the panel itself is called Latest (12 Nov 2026); it was Latest after alerts or Near you.
           + sec('Worldwide', '', world, false)
           + sec('From staff and visitors', 'User posts', posts, false, 'From review sites and Reddit. Not checked.')
@@ -1867,60 +1840,18 @@
           + (alertList.length || topIsAlert ? '<p class="ts-prose ts-note">' + alertRule + '</p>' : '')
           + '</section></div>';
       }
-      // The line that said when the reports were last checked and the newest date on record is gone (user, 7 Nov 2026:
-      // "delete this text Checked for new reports 41 s ago · newest on record 28 Oct 2026"); the check itself still runs.
+      // The line that said when the reports were last checked and the newest date on record is gone; the check itself still runs.
 
       // Map marks for the alerts: a ring at each space with an alert now, which opens the alert.
       const marks = new Map();
       const viewport = $('globeViewport') || document.body;
       const canvas = $('globeCanvas');
-      // Pixel alerts (user, 1 Dec 2026: "design these circles as pixelated things ... can be always different"): each alert
-      // is its own mirrored 5 by 5 glyph in black, set in a one-cell outline of the mark colour, on a 7 by 7 grid. The glyph
-      // is drawn from a seed taken from the alert's space, so each alert keeps its own glyph and no two look alike. Only the
-      // alerts are pixelated; the spaces' dots stay dots (user, 1 Dec 2026: "i meant just for news alerts").
-      function pixelGlyph(name) {
-        let h = 2166136261;
-        for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
-        const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-        // One piece: every cell reaches every other through its sides, so the glyph reads as one figure and not as crumbs.
-        const onePiece = (g, n) => {
-          const start = g.flat().indexOf(true); if (start < 0) return false;
-          const seen = new Set([start]), todo = [start];
-          while (todo.length) {
-            const i = todo.pop(), r = Math.floor(i / 5), c = i % 5;
-            [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([rr, cc]) => {
-              const j = rr * 5 + cc;
-              if (rr >= 0 && rr < 5 && cc >= 0 && cc < 5 && g[rr][cc] && !seen.has(j)) { seen.add(j); todo.push(j); }
-            });
-          }
-          return seen.size === n;
-        };
-        let g = null;
-        for (let tries = 0; tries < 60; tries++) {
-          const t = [];
-          let n = 0;
-          for (let r = 0; r < 5; r++) {
-            const half = [rnd() < 0.62, rnd() < 0.62, rnd() < 0.62];
-            const row = [half[0], half[1], half[2], half[1], half[0]];
-            row.forEach(v => { if (v) n++; });
-            t.push(row);
-          }
-          if (n >= 14 && n <= 21 && onePiece(t, n)) { g = t; break; }
-        }
-        return g || [0, 1, 2, 3, 4].map(() => [true, true, true, true, true]);
-      }
-      function alertGlyph(k) {
-        const g = pixelGlyph('alert|' + k);
-        const on = (r, c) => r >= 1 && r <= 5 && c >= 1 && c <= 5 && g[r - 1][c - 1];
-        let ink = '', rim = '';
-        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-          if (on(r, c)) { ink += `M${c} ${r}h1v1h-1z`; continue; }
-          let near = false;
-          for (let dr = -1; dr <= 1 && !near; dr++) for (let dc = -1; dc <= 1; dc++) if (on(r + dr, c + dc)) { near = true; break; }
-          if (near) rim += `M${c} ${r}h1v1h-1z`;
-        }
-        return `<svg class="gm-alert-px" viewBox="0 0 7 7" width="28" height="28" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path class="gm-alert-rim" d="${rim}"/><path class="gm-alert-ink" d="${ink}"/></svg>`;
-      }
+      // Each alert is IBM Carbon's article icon ("blog", 32px: a picture over columns of text), its paths unchanged, in ink on a
+      // small white sheet so it reads over the map.
+      // The same icon for every alert, so it reads as news and not as a place.
+      const ALERT_ICON = '<svg class="gm-alert-px" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">'
+        + '<rect class="gm-alert-sheet" x=".6" y=".6" width="30.8" height="30.8"/>'
+        + '<path class="gm-alert-glyph" d="M4 24H14V26H4zM4 18H14V20H4zM26 14H6a2 2 0 01-2-2V6A2 2 0 016 4H26a2 2 0 012 2v6A2 2 0 0126 14zM6 6v6H26V6zM26 28H20a2 2 0 01-2-2V20a2 2 0 012-2h6a2 2 0 012 2v6A2 2 0 0126 28zm-6-8v6h6V20z"/></svg>';
       function paintMarks(alerts) {
         const want = new Map();
         alerts.forEach((x) => { const k = x.inst.id || x.inst.name; if (!want.has(k) && typeof x.inst.lat === 'number') want.set(k, x); });
@@ -1931,14 +1862,14 @@
             el = document.createElement('button');
             el.type = 'button';
             el.className = 'gm-alert-mark';
-            el.innerHTML = '<span aria-hidden="true">!</span>' + alertGlyph(k);
+            el.innerHTML = '<span aria-hidden="true">!</span>' + ALERT_ICON + '<b class="gm-alert-n" aria-hidden="true" hidden></b>';
             el.addEventListener('click', () => open(el.dataset.key));
             viewport.appendChild(el);
             marks.set(k, el);
           }
           el.dataset.key = x.key;
           el._x = x;
-          el.setAttribute('aria-label', 'Alert at ' + x.inst.name + ': ' + x.head);
+          el._said = null;
         });
       }
       (function follow() {
@@ -1949,18 +1880,37 @@
         const project = g('project'), r = g('currentRadius'), w = g('width'), h = g('height');
         const ok = (PHONE() ? root.classList.contains('gm-map') : root.classList.contains('gmd')) && typeof project === 'function' && !g('isCityStreetViewActive') && canvas;
         const rect = ok ? canvas.getBoundingClientRect() : null, vr = ok ? viewport.getBoundingClientRect() : null;
-        // A filter on the map (assets/layers.js) hides the ring of a museum it does not keep, as it hides the museum's dot
-        // (user, 28 Nov 2026: "show only independent"). The alert stays in the Latest list.
+        // A filter on the map (assets/layers.js) hides the ring of a museum it does not keep, as it hides the museum's dot. The alert stays in the Latest list.
         const keep = ok && typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep() : null;
+        // Alerts whose icons would overlap are one icon with their number, at the place of the first (the newest), and come
+        // apart as the map is zoomed in. A group forms at 32px (52px
+        // sideways, for the number beside the icon) and parts 6px further out, so an icon at the edge does not flicker while the map turns.
+        const heads = [];
         marks.forEach((el) => {
           const x = el._x;
           // The map's own projection (window.__project, index.html): since the globe was centred under the atlas's name
-          // (globeCY), half the canvas's height put each ring about 40px above its space (user, 20 Nov 2026: "fix overlap").
+          // (globeCY), half the canvas's height put each ring about 40px above its space.
           const p = ok ? (window.__project ? window.__project(x.inst.lon, x.inst.lat) : project(x.inst.lon, x.inst.lat, r, w / 2, h / 2)) : null;
-          const on = !!(p && p.front) && (!keep || keep(x.inst));
+          const shown = !!(p && p.front) && (!keep || keep(x.inst));
+          const near = (q, d) => Math.abs(q.p.x - p.x) < d + 20 && Math.abs(q.p.y - p.y) < d;
+          const head = shown ? heads.find((q) => q.el === el._head && near(q, 38)) || heads.find((q) => near(q, 32)) : null;
+          el._head = head ? head.el : null;
+          if (head) head.all.push(x);
+          else if (shown) heads.push({ el, p, all: [x] });
+          const on = shown && !head;
           el.classList.toggle('is-on', on);
           el.tabIndex = on ? 0 : -1;
           if (on) el.style.transform = 'translate(' + (rect.left - vr.left + p.x) + 'px,' + (rect.top - vr.top + p.y) + 'px)';
+        });
+        heads.forEach(({ el, all }) => {
+          const said = all.length === 1 ? 'Alert at ' + all[0].inst.name + ': ' + all[0].head
+            : all.length + ' alerts: ' + all.map((x) => x.inst.name).join(', ');
+          if (el._said === said) return;
+          el._said = said;
+          el.setAttribute('aria-label', said);
+          const n = el.querySelector('.gm-alert-n');
+          n.hidden = all.length === 1;
+          n.textContent = all.length === 1 ? '' : all.length;
         });
       })();
 
@@ -2027,7 +1977,7 @@
       setInterval(check, 60000);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
 
-      // ---- The feed as a maps app's results panel (user, 5 Nov 2026: "make this notification UI work like google map") ----
+      // ---- The feed as a maps app's results panel ----
       // On a phone it is a bottom sheet with three heights, as the maps app's list is: peek (the title and the top story's
       // headline, with the map in sight above), half, and full, where the reports scroll. It follows the finger and snaps to
       // the nearest height, a flick goes one further, and a pull down from peek closes it; the grabber, tapped, steps up a
@@ -2046,8 +1996,7 @@
           return v[side];
         };
       })();
-      // Full stops 4px under the row of top buttons, as the chat does (user, 17 Nov 2026: "Make the reports feed look like this
-      // too"); with the row away it is the phone's own top, as before.
+      // Full stops 4px under the row of top buttons, as the chat does; with the row away it is the phone's own top, as before.
       const room = () => {
         const row = $('gmTopBtns');
         if (row && row.offsetHeight) return Math.round(window.innerHeight - row.getBoundingClientRect().bottom - 4);
@@ -2189,7 +2138,7 @@
           if (typeof window.toggleChatShare === 'function') window.toggleChatShare();
           return;
         }
-        // Only the space's name, the article's title, opens the space (user, 5 Nov 2026: "Headline stops being a link").
+        // Only the space's name, the article's title, opens the space.
         const go = e.target.closest('.gm-open');
         if (!go) return;
         // A reader's note names its record by id; a report is found by its place in the list.
@@ -2197,8 +2146,7 @@
         const x = noteOf ? { inst: noteOf } : list[+go.dataset.i]; if (!x) return;
         const hasRecord = typeof window.selectInstitution === 'function' && !!recordOf(x.inst.id || x.inst.name);
         // As in the maps app: on a phone the list steps aside for the space's record (or drops to peek when there is no
-        // record, so the map shows the place). On desktop the panel closes, so the space's record and the map have the room
-        // (user, 5 Nov 2026: "close panel on desktop too when opening museum").
+        // record, so the map shows the place). On desktop the panel closes, so the space's record and the map have the room.
         if (PHONE()) { if (hasRecord) park(); else setDetent('peek'); }
         else close(false);
         if (hasRecord) window.selectInstitution(x.inst, false);
@@ -2271,7 +2219,7 @@
       // Crossing between the phone and desktop layouts closes the feed, since it is a sheet on one and a panel on the other.
       let wasPhone = PHONE();
       window.addEventListener('resize', () => { if (PHONE() !== wasPhone) { wasPhone = PHONE(); close(false); placeStrip(); } });
-      // A click on the map no longer closes the feed (user, 5 Nov 2026: "work like google map"): the panel stays beside the
+      // A click on the map no longer closes the feed: the panel stays beside the
       // map while it is panned and zoomed, and is folded away by its tab or closed by Close.
       window.atlasAlerts = () => list.filter(isAlert);
       announce(refresh(), true);
@@ -2282,7 +2230,7 @@
       if (window.ResizeObserver) new ResizeObserver(() => root.style.setProperty('--gm-stack-h', bar.offsetHeight + 'px')).observe(bar);
     })();
 
-    // ---- Suggested questions from where the visitor is (user, 3 Nov 2026: "make prompt suggestions hooked to location") ----
+    // ---- Suggested questions from where the visitor is ----
     // The chips over the search box ask about the place in view: the visitor's own city once the location button has found
     // them, otherwise the city the map is looking at when zoomed in, otherwise the city picked on the map. Each question is one
     // the chat answers from the records (who funds a named space, the flagged spaces in a city, the oil and gas money there,
@@ -2377,11 +2325,9 @@
       }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
     })();
 
-    // ---- The chat's suggestions on a phone (user, 21 Nov 2026) ----
-    // Over the box of an empty chat stand the short suggestions in one row that scrolls sideways ("make suggestions
-    // scroll"), as round buttons holding a few words each, with no icons. It began as a sheet under the box with marks in circles and tiles of longer questions; the user took the
-    // icons out ("no icons"), then the sheet ("don't do it half sheet"), then most of the questions ("make them more
-    // concise and these are too many"). The buttons are the suggestion chips of the map's search box (#mobileSuggestChips),
+    // ---- The chat's suggestions on a phone ----
+    // Over the box of an empty chat stand the short suggestions in one row that scrolls sideways, as round buttons holding a few words each, with no icons. It began as a sheet under the box with marks in circles and tiles of longer questions.
+    // The buttons are the suggestion chips of the map's search box (#mobileSuggestChips),
     // so they follow the place in view as those do, said shorter. Each is a .starter-prompt with its question in data-query,
     // so the page's one click handler asks it. They go when the first question is asked and while a note is written
     // (assets/sheet.css), and the greeting's own longer list is put away on a phone while they show.

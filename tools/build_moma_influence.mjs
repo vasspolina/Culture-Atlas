@@ -1,5 +1,4 @@
-// Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map
-// (user, 17 Nov 2026: "add moma money map to moma on our influence map ... just add info ... skip visualisation").
+// Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map.
 //
 // Reads the study's list of entries (const N in moma-money-map.html) and writes
 // assets/moma-influence.json: for each entry its name, the study's group, its role, the money where the study gives a
@@ -39,7 +38,7 @@ const groups = GROUPS.map(([key, title]) => ({
 const left = N.filter(n => n.id !== 'moma' && !GROUPS.some(([k]) => (n.cats || [])[0] === k));
 if (left.length) throw new Error('Entries in no group: ' + left.map(n => n.id).join(', '));
 
-// MoMA's private funders as dots on the Influence map (user, 17 Nov 2026: "show moma funders as dots on the influence map").
+// MoMA's private funders as dots on the Influence map.
 // Only the entries the study says gave MoMA money: a company, foundation or person, with the head office or home city the
 // study or the company's own site gives. A funder the map already draws (a ledger key in `keys`, or the same name in
 // `names`) gains MoMA among its museums instead of a second dot. Public bodies are listed last; the funding maps' own
@@ -51,7 +50,7 @@ const FUNDERS = [
   { name: 'Pfizer', kind: 'corp', hq: NY, from: ['Pfizer Inc.', 'Albert Bourla · David Rockefeller Award 2021'] },
   { name: 'Johnson & Johnson', kind: 'corp', hq: { c: 'New Brunswick', co: 'United States', lat: 40.4862, lon: -74.4518 }, from: ['Johnson & Johnson'] },
   { name: 'Axsome Therapeutics', kind: 'corp', hq: NY, from: ['Axsome Therapeutics'] },
-  // Matching gifts only (user, 17 Nov 2026: "keep working on this"): each matched an employee's own gift to MoMA, so its
+  // Matching gifts only: each matched an employee's own gift to MoMA, so its
   // record says so. One study entry names all five.
   { name: 'Regeneron', kind: 'corp', kindLabel: 'Company, matching gifts only', hq: { c: 'Tarrytown', co: 'United States', lat: 41.0762, lon: -73.8587 }, from: ['Regeneron · Merck · BMS · Lilly · Vertex'] },
   { name: 'Merck', kind: 'corp', kindLabel: 'Company, matching gifts only', names: ['Merck & Co.', 'Merck & Co'], hq: { c: 'Rahway', co: 'United States', lat: 40.6082, lon: -74.2776 }, from: ['Regeneron · Merck · BMS · Lilly · Vertex'] },
@@ -81,7 +80,7 @@ const FUNDERS = [
   // David Rockefeller's gifts are the family funder's (the ledger's 'Rockefeller family and foundations'); the trustees
   // Nelson, David Jr. and Sharon Percy Rockefeller keep their own dots below, as board members.
   { name: 'David Rockefeller', kind: 'family', keys: ['rockefellerbrothers'], from: ['David Rockefeller'] },
-  // The other trustees and board members the study names (user, 17 Nov 2026: "add the other MoMA trustees as dots too"),
+  // The other trustees and board members the study names,
   // at the city they live or work in, whether or not the study gives a gift: the board is where the money governs.
   { name: 'Laurence D. Fink', kind: 'family', kindLabel: 'MoMA trustee', hq: NY, from: ['Laurence D. Fink'] },
   { name: 'Sharon Percy Rockefeller', kind: 'family', kindLabel: 'MoMA trustee', hq: DC, from: ['Sharon Percy Rockefeller'] },
@@ -96,7 +95,7 @@ const FUNDERS = [
   { name: 'William S. Paley', kind: 'family', kindLabel: 'Former MoMA trustee', hq: NY, from: ['William S. Paley'] },
   { name: 'Peter G. Peterson', kind: 'family', kindLabel: 'Former MoMA trustee', hq: NY, from: ['Peter G. Peterson'] },
   { name: 'Julius Fleischmann', kind: 'family', kindLabel: 'MoMA International Program board', hq: { c: 'Cincinnati', co: 'United States', lat: 39.1031, lon: -84.512 }, from: ['Julius Fleischmann', 'Farfield Foundation'] },
-  // Public money (user, 17 Nov 2026: "show government funders too"): the bodies the study says paid MoMA, gave it a tax or
+  // Public money: the bodies the study says paid MoMA, gave it a tax or
   // bond advantage, or bought its work, each at its seat. A foreign government is set at its capital, since it is that
   // government's money, not its consulate's or mission's.
   { name: 'City of New York', kind: 'gov', hq: NY, from: ['City of New York'] },
@@ -107,7 +106,7 @@ const FUNDERS = [
   { name: 'Office of the Coordinator of Inter-American Affairs', kind: 'gov', hq: DC, from: ['Office of the Coordinator of Inter-American Affairs', 'MoMA Film Library (Iris Barry)'] },
   { name: 'Government of Switzerland', kind: 'gov', hq: { c: 'Bern', co: 'Switzerland', lat: 46.948, lon: 7.4474 }, from: ['Consulate General of Switzerland'] },
   { name: 'State of Qatar', kind: 'gov', hq: { c: 'Doha', co: 'Qatar', lat: 25.2854, lon: 51.531 }, from: ['Permanent Mission of Qatar'] },
-  // The study's other public bodies (user, 17 Nov 2026: "add the other public bodies too"): the study does not say they
+  // The study's other public bodies: the study does not say they
   // paid MoMA (notFunder: their record says "Public body"), but it ties each to it: buyers of its members' products, the offices its leaders held, the Cold War agencies that used
   // its exhibitions, and the inquiries into a trustee. The CIA's fronts are drawn as the CIA, since the money was its.
   { name: 'Federal Reserve', kind: 'gov', notFunder: true, hq: DC, from: ['Federal Reserve'] },
@@ -115,8 +114,7 @@ const FUNDERS = [
   { name: 'US State Department', kind: 'gov', notFunder: true, hq: DC, from: ['US State Department'] },
   { name: 'US Information Agency', kind: 'gov', notFunder: true, hq: DC, from: ['US Information Agency'] },
   { name: 'Office of Strategic Services', kind: 'gov', notFunder: true, hq: DC, from: ['Office of Strategic Services'] },
-  // The CIA is a funder, if an indirect one (user, 17 Nov 2026: "are you sure there is no CIA record calls to moma, please
-  // research it"): its Farfield Foundation paid for MoMA's exhibitions abroad, and its chief historian records its ties with
+  // The CIA is a funder, if an indirect one: its Farfield Foundation paid for MoMA's exhibitions abroad, and its chief historian records its ties with
   // David Rockefeller, whose entry is listed here too.
   { name: 'CIA', kind: 'gov', kindLabel: 'Public funder, indirect', hq: { c: 'Langley', co: 'United States', lat: 38.9517, lon: -77.1467 }, from: ['CIA International Organizations Division', 'Congress for Cultural Freedom', 'Farfield Foundation', 'Whitney Trust', 'David Rockefeller'] },
   { name: 'US Senate Finance Committee', kind: 'gov', notFunder: true, hq: DC, from: ['Senate Finance Committee (Sen. Wyden)'] },

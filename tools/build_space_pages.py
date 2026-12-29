@@ -89,7 +89,7 @@ def link(u, text=None):
     return f'<a href="{escape(u)}" rel="nofollow noopener">{escape(text or u)}</a>'
 
 
-# A "Unverified:" label before a claim is not shown (user, 3 Nov 2026): the words after it stay, opening with a capital.
+# A "Unverified:" label before a claim is not shown: the words after it stay, opening with a capital.
 # The same rule as proseUnlabel in index.html, so a space's static page and its record on the globe read alike;
 # tests/record-rules.test.mjs holds both to it.
 UNVERIFIED = re.compile(r'(^|[.!?…:]["”’\')\]]?\s+)Unverified:\s*(\S)')

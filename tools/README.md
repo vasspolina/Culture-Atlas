@@ -69,7 +69,7 @@ Each description below is the script's own docstring; read the script for detail
 | `ford_audit.py` | The Ford Foundation audit: writes `data/ford_audit/` and applies its corrections; `--layer` rebuilds the influence layer for the Ford and edited lines only, `--links` sets the Ford funder-link counts. |
 | `build_influence.py` | Step 1 of the sender view: |
 | `build_live_feed.py` | Write assets/live.json, the latest reports on the spaces, from institutions.json. |
-| `build_moma_influence.mjs` | Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map (user, 17 Nov 2026: |
+| `build_moma_influence.mjs` | Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map. |
 | `build_money_maps.py` | Build assets/money-maps.json, the data behind money-maps.html. |
 | `build_people_batches.py` | Cut institutions.json into research batches for data/people_prompt.md. |
 | `build_studies.py` | Build assets/studies.json, the data behind studies.html, from the Sponsor Atlas case studies and `data/studies_added.json` (`--added-only` adds just the latter to the current file). |
@@ -100,6 +100,8 @@ Each description below is the script's own docstring; read the script for detail
 | `site_outlines.py` | The outline of each space's own ground, from OpenStreetMap, for the street map. |
 | `building_models.py` | Each space's building as OpenStreetMap maps it in three dimensions (parts, heights, roofs), for the building view: `assets/buildings/`. |
 | `buildings_by_hand.py` | Landmark buildings that OpenStreetMap maps as one flat block, or as a slab of one height, described by hand from photographs (the Guggenheim in New York, the Louvre), in the same form: `assets/buildings/`. |
+| `office_points.py` | Where each funder's head office stands, to the building (`data/office_points.json`), from the address in `assets/hq.json` or `data/office_addresses.json`; points put right by hand are in `data/office_point_fixes.json`. Private people and families are left out. |
+| `office_buildings.py` | The funders' offices as buildings, by the museums' method: `assets/offices/`. A drawing by hand goes in `tools/by_hand_offices/<slug>.py`. |
 | `update_sponsor_atlas.py` | Bring a newer Sponsor Atlas study into the records. |
 | `verify_claims.py` | Check what each record says against the sources it cites. |
 | `wikidata_pins.py` | Second pass for the pins tools/geocode_pins.py could not place: |

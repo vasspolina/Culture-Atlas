@@ -1,4 +1,4 @@
-/* Share information as a chat (user, 19 Nov 2026: "make share information as chat as well, so it can edit your info or send it").
+/* Share information as a chat.
    The note form stays as it is. This is a second way to the same note: Clio asks which place it is about (a record of the
    atlas, or a place it is missing and its city), then what the visitor knows, and writes the answers into a draft card in
    the chat. Under the card: the visitor's own tick that nothing identifies them, Send, Edit in the form, and Cancel.
@@ -11,7 +11,7 @@
    - Clio points at words in the draft that could identify the visitor (an email, a phone number, "my name is", "my manager").
      The tick stays the visitor's own.
    - None of these turns enter the chat's history, so a note is never sent to the model with a later question.
-   - A record's open question (assets/record-questions.js; user, 6 Dec 2026) starts here too: start({ placeId, question })
+   - A record's open question (assets/record-questions.js) starts here too: start({ placeId, question })
      skips "which place" and asks that one question. The note that is drafted opens with the question, so the editor reads
      what was asked, and once it is sent the record's next open question is offered. */
 (function () {
@@ -81,7 +81,7 @@
     scroll();
   }
   // The way out under every question: the form instead (it takes what was answered so far), or stop.
-  // A typed name that is keyboard mash is not a new place (user, 19 Nov 2026).
+  // A typed name that is keyboard mash is not a new place.
   function nameOk(name) { return typeof window.atlasLooksLikeName !== 'function' || window.atlasLooksLikeName(name); }
   function OUT() { return [{ label: 'Or fill in a form', act: 'form' }, { label: 'Cancel', act: 'cancel' }]; }
   function p(text) { return '<p class="no-indent">' + esc(text) + '</p>'; }
@@ -206,8 +206,8 @@
       clio(p('Is it about ' + known.name + '? If not, write the place it is about.'),
         [{ label: 'Yes, ' + known.name, act: 'place', value: known.id }].concat(OUT()));
     } else {
-      // The flyer sentence (user, 30 Nov 2026), also in the opening narration (assets/intro-narration.js); this form's two
-      // opening paragraphs desloped the same day (user: "deslop this text").
+      // The flyer sentence, also in the opening narration (assets/intro-narration.js); this form's two
+      // opening paragraphs desloped the same day.
       clio(p('Which place is it about? It can be one the atlas is missing, or one that closed long ago. A flyer someone kept from it is enough to start a record.'), OUT());
     }
   }
@@ -280,7 +280,7 @@
   function newPlace(name) {
     name = tidy(name);
     if (name.length < 2) { clio(p('Write the place’s name, two letters or more.'), OUT()); return; }
-    // Keyboard mash is not a new place (window.atlasLooksLikeName in index.html; user, 19 Nov 2026).
+    // Keyboard mash is not a new place (window.atlasLooksLikeName in index.html).
     if (!nameOk(name)) {
       s.step = 'place';
       clio(p('That does not look like the name of a place. Write it the way it is written on the place or in the press.'), OUT());
@@ -303,7 +303,7 @@
     var m = /^(?:on|at)\s+(.+)$/i.exec(where || '');
     if (m && !s.address) s.address = m[1].slice(0, 200);
   }
-  // A new place's street address, optional (user, 19 Nov 2026: "add adress field"). Asked once, when the city is known.
+  // A new place's street address, optional. Asked once, when the city is known.
   function askAddress(lead) {
     s.step = 'address';
     clio(p(lead ? lead + ' What is its address? If you do not know it, skip this.' : 'What is the address of ' + s.name + '? If you do not know it, skip this.'),
@@ -352,7 +352,7 @@
   }
 
   // ---- the draft card ----
-  // The card is edited in place (user, 19 Nov 2026: "i need to edit it inside of this"): the place, a new place's city, the
+  // The card is edited in place: the place, a new place's city, the
   // name shown and the note are fields of the card itself. What is typed there is the draft; a change asked for in the chat
   // redraws the card from it. The checks under the card (words that could identify the writer, a note too short) follow
   // the typing.

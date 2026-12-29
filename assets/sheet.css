@@ -68,7 +68,7 @@ body :is(input,textarea)::placeholder{text-transform:none!important}
 em,i:not([class]),cite{font-style:italic!important}
 a,button,summary,[role="button"],[role="tab"],[role="option"]{transition:color .2s,opacity .2s!important}
 :focus-visible{outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
-/* A funder's record takes focus when it opens, so a screen reader starts there; it is not a control, so no ring is drawn round the whole page (user, 6 Dec 2026: "What's this frame? Delete the box"). */
+/* A funder's record takes focus when it opens, so a screen reader starts there; it is not a control, so no ring is drawn round the whole page. */
 #hqPanel:focus-visible,#hqPanel [tabindex="-1"]:focus-visible{outline:0!important}
 ::selection{background:var(--sh-stone-2);color:#000}
 hr{border:0!important;border-top:1px solid var(--sh-rule)!important}
@@ -206,7 +206,8 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .head-grid{display:flex!important;flex-direction:column!important;gap:0!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .head-main{order:1!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .head-side{order:2!important}
-:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .institution-summary{padding:0 0 0 var(--sh-indent)!important;margin:0!important;max-width:none!important}
+/* Flush under the title: it is always one paragraph. */
+:is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body) .institution-summary{padding:0!important;margin:0!important;max-width:none!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row{margin:var(--sh-s-lh) 0 0!important;padding:0!important;border:0!important;}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action{margin:0!important;text-align:left!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action::before{display:inline!important;position:static!important;background:none!important;width:auto!important;height:auto!important}
@@ -214,7 +215,7 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
 
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) :is(.d-rows,.d-row,.prose-part){border:0!important;padding:0!important;margin:0!important;display:block!important;background:transparent!important}
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-head{display:block!important;margin:var(--sh-s-lh) 0 var(--sh-gap)!important;padding:0!important;border:0!important}
-/* A row with no title (Size and money, user 19 Dec 2026) keeps the space a title's top margin gave it, so its points do not run on from the row above. */
+/* A row with no title (Size and money) keeps the space a title's top margin gave it, so its points do not run on from the row above. */
 :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row-untitled>.d-row-list{margin-top:var(--sh-s-lh)!important}
 
 #dossier-bottom-sheet #gmFull section.d-row.gm-same-as-tab>.d-row-head{display:none!important}
@@ -594,6 +595,19 @@ main#main .study{border:0!important}
 #shIndex .sh-index-row[data-g="5"] .sh-index-name,.inst-pin-label[data-g="5"],.inst-pin-label[data-g="5"] *{color:var(--g5)!important;--lc:var(--g5)}
 :root.gmd #shIndex [data-g="5"] .sh-index-dot{background:var(--g5)!important}
 .custom-inst-pin.popup-active .inst-pin-label,.custom-inst-pin.popup-active .inst-pin-label *{color:var(--sh-ink)!important}
+/* A funder's office on the street map (assets/offices.js, 27 Dec 2026): its name on the same tag as a museum's, with
+   nothing before it. Where no building is drawn, a small square in the colour of
+   its dot on the globe marks the place itself. */
+.office-pin{--of:#a2124c}
+.office-pin[data-kind="gov"]{--of:#8250ff}
+.office-pin[data-kind="corp"]{--of:#ff351a}
+.office-pin[data-kind="found"]{--of:#3b9291}
+:root[data-theme="dark"] .office-pin{--of:#ffa0ff}
+:root[data-theme="dark"] .office-pin[data-kind="gov"]{--of:#a26bff}
+:root[data-theme="dark"] .office-pin[data-kind="corp"]{--of:#ff351a}
+:root[data-theme="dark"] .office-pin[data-kind="found"]{--of:#b8fbff}
+.office-pin-dot{width:9px;height:9px;background:var(--of)}
+.office-pin.pin-drawn .office-pin-dot{visibility:hidden}
 :root:root .custom-inst-pin:not(.popup-active):hover .inst-pin-label,:root:root .custom-inst-pin:not(.popup-active):hover .inst-pin-label *,:root:root .inst-pin-label:focus-visible,:root:root .inst-pin-label:focus-visible *{color:var(--sh-hover)!important}
 
 @media (min-width:768px){
@@ -1061,14 +1075,14 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 
 #gmFeed .ts .ts-name:not(#sh-x){display:block!important;margin:var(--sh-l-lh) 0 0!important;padding:calc(4px * var(--sh-k)) calc(8px * var(--sh-k))!important;
   background:var(--sh-stone)!important;color:var(--sh-ink)!important;border:0!important;text-indent:0!important;text-align:center!important}
-/* A paragraph break after the italic headline (user, 25 Dec 2026). */
+/* A paragraph break after the italic headline. */
 #gmFeed .ts .ts-headline+.ts-prose:not(#sh-x){margin-top:var(--sh-s-lh)!important}
 #gmFeed .ts > .ts-story:first-of-type .ts-name:not(#sh-x){margin-top:var(--sh-s-lh)!important}
 #gmFeed .ts .ts-name .ts-space:not(#sh-x){display:inline!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
   border:0!important;background:transparent!important;color:var(--sh-ink)!important;font:inherit!important;font-style:normal!important;text-align:center!important;text-decoration:none!important}
 #gmFeed .ts .ts-name .ts-space:not(#sh-x):hover{color:var(--sh-hover)!important}
 
-/* A bright light blue (user, 25 Dec 2026: the deep blue was "too dark on dark, not enough contrast" beside the black glyph). */
+/* A bright light blue. */
 :root{--sh-mark:#5cc8ff}
 :root[data-theme="dark"]{--sh-mark:#39ff5a}
 
@@ -1079,13 +1093,19 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 .gm-alert-mark:not(#sh-x):not(#sh-y):is(:hover,:focus-visible){background:var(--sh-mark)!important;border-color:#000!important;outline:0!important}
 .gm-alert-mark:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-outline)!important;outline-offset:2px!important}
 
-.gm-alert-mark:not(#sh-x):not(#sh-y):has(.gm-alert-px){left:-14px!important;top:-14px!important;width:28px!important;height:28px!important;min-height:28px!important;
+.gm-alert-mark:not(#sh-x):not(#sh-y):has(.gm-alert-px){left:-14px!important;top:-14px!important;width:28px!important;height:28px!important;min-height:0!important;
   border:0!important;border-radius:0!important;background:transparent!important}
 .gm-alert-mark .gm-alert-px{display:block;width:28px;height:28px}
-.gm-alert-mark .gm-alert-rim{fill:var(--sh-mark)}
-.gm-alert-mark .gm-alert-ink{fill:#000}
-.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-rim{fill:#000}
-.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-ink{fill:var(--sh-mark)}
+.gm-alert-mark .gm-alert-glyph{fill:#111}
+/* How many alerts one icon stands for: the black tag of the city names, on the icon's right edge. */
+.gm-alert-mark .gm-alert-n:not(#sh-x):not(#sh-y){position:absolute!important;left:27px!important;top:0!important;box-sizing:border-box!important;height:28px!important;min-width:22px!important;padding:0 6px!important;
+  background:#000!important;color:#fff!important;border:1px solid #fff!important;font:400 16px/26px var(--sh-serif)!important;text-align:center!important;letter-spacing:0!important}
+.gm-alert-mark .gm-alert-n[hidden]:not(#sh-x):not(#sh-y){display:none!important}
+.gm-alert-mark .gm-alert-sheet{fill:#fff;stroke:#111;stroke-width:1.15}
+.gm-alert-mark:is(:hover,:focus-visible) .gm-alert-sheet{fill:var(--sh-mark)}
+
+/* What lies on the map has the map's ivory behind it, not the page's white (MAP_COLOURS in index.html, 27 Dec 2026). */
+:root:not([data-theme="dark"]) body:not(.gossip-mode-active) :is(#gmdMapCtl,#cityViewControlBanner,.maplibregl-ctrl-group){--sh-paper:#ffffff;--paper:#ffffff}
 
 @media (max-width:767px){
   #gmChips:not(#sh-x){top:0!important;left:0!important;right:0!important;height:auto!important;min-height:0!important;margin:0!important;
@@ -1866,14 +1886,21 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 :root:not([data-theme="dark"]) body.gossip-mode-active #globeViewport{background:#ffeff1!important}
 
 @layer sheet{
+/* The tag is the map's paper with its outline and its words in one grey, that of the map's own names. The grade's colour is on the mark
+   and on the building's roof. */
+#cityMapContainer.street-poster .inst-pin-label{--tag-ink:#404040;--tag-paper:#ffffff}
+:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#c0c0c0;--tag-paper:#151412}
+body.gossip-mode-active #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#000;--tag-paper:#ffeff1}
+:root[data-theme="dark"] body.gossip-mode-active #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#cfcfba;--tag-paper:#000050}
 #cityMapContainer.street-poster .inst-pin-label,
 #cityMapContainer.street-poster .custom-inst-pin:hover .inst-pin-label,
 #cityMapContainer.street-poster .inst-pin-label:hover,
 #cityMapContainer.street-poster .inst-pin-label:focus-visible,
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label{height:auto!important;padding:4px 9px 5px!important;gap:0!important;background:var(--wc-ink)!important;color:var(--wc-ground)!important;border:0!important;border-radius:7px!important;box-shadow:none!important}
-#cityMapContainer.street-poster .inst-pin-label .inst-pin-label-name{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label{height:auto!important;padding:4px 9px 5px!important;gap:0!important;background:var(--tag-paper)!important;color:var(--tag-ink)!important;align-items:flex-start!important;text-align:left!important;border:1px solid var(--tag-ink)!important;border-radius:0!important;box-shadow:none!important}
+/* A plain rectangle, no tail, set from the left; a name breaks only where tagLines (index.html) breaks it, past three words. */
+#cityMapContainer.street-poster .inst-pin-label .inst-pin-label-name{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:pre!important;text-align:left!important}
 #cityMapContainer.street-poster .inst-pin-label *,
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-grade{color:var(--wc-ground)!important}
+#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-grade{color:var(--tag-ink)!important}
 #cityMapContainer.street-poster .inst-pin-label .inst-pin-label-name{font-family:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif!important;font-weight:400!important;font-size:15px!important;line-height:18px!important;letter-spacing:0!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-name{font-size:18px!important;line-height:22px!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-grade{font-family:"Atlas Serif","Times New Roman",Times,"EB Garamond",serif!important;font-size:14px!important;line-height:17px!important}
@@ -1886,10 +1913,6 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 #cityMapContainer.street-poster .inst-pin-label.label-pos-left{right:calc(100% + 6px)!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label{bottom:calc(100% + 7px)!important}
 
-#cityMapContainer.street-poster .inst-pin-label::after{content:""!important;position:absolute!important;left:50%!important;top:calc(100% - 1px)!important;width:12px!important;height:9px!important;margin-left:-6px!important;background:var(--wc-ink)!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;pointer-events:none!important}
-#cityMapContainer.street-poster .inst-pin-label.label-pos-bottom::after{top:auto!important;bottom:100%!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}
-#cityMapContainer.street-poster .inst-pin-label.label-pos-right::after{left:auto!important;right:100%!important;top:50%!important;width:7px!important;height:12px!important;margin:-6px 0 0!important;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
-#cityMapContainer.street-poster .inst-pin-label.label-pos-left::after{left:100%!important;top:50%!important;width:7px!important;height:12px!important;margin:-6px 0 0!important;clip-path:polygon(0 0,100% 50%,0 100%)!important}
 }
 
 :root:root:root #workBottomDock #workInputCard:not(.is-mode):not(#a):not(#b) #noteInputBlock{min-height:32px!important;padding-top:4px!important;padding-bottom:4px!important}
@@ -2096,16 +2119,9 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 }
 
 @layer sheet{
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label{background:var(--wc-mark)!important}
-#cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label::after{background:var(--wc-mark)!important}
 #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.label-pos-bottom{bottom:auto!important}
 }
 
-@layer sheet{
-  @media (max-width:767px){
-    #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label .inst-pin-label-name:not(#sh-x):not(#sh-y){max-width:min(24ch,62vw)!important;overflow:hidden!important;text-overflow:ellipsis!important}
-  }
-}
 
 @layer sheet{
 :root:is(.gm-map,.gm-record) #mobileStickyInputBar #gmMapShareBtn:not(#sh-x):not(#sh-y):not(#gs1):not(#gs2){background:var(--sh-green)!important;border-color:var(--sh-green)!important;color:var(--sh-paper)!important}
@@ -2133,23 +2149,8 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 :root:root:root[data-theme="dark"] body #workInputCard #noteFormIntro .nf-to-chat.nf-to-chat:is(:hover,:focus-visible){
   background:var(--sh-share-dark)!important;border-color:var(--sh-share-dark)!important;color:#f4f4f4!important}
 
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label{--wc-ink:#000;--wc-ground:#f4f4f4;
-  box-shadow:0 0 0 1px rgba(244,244,244,.45)!important}
 
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label{--wc-tail:var(--wc-ink)}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label{--wc-tail:var(--wc-mark)}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label::after{top:100%!important;width:14px!important;height:8px!important;margin-left:-7px!important;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 0 7 8 14 0' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(0 0,100% 0,50% 100%)!important}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label.label-pos-bottom::after{top:auto!important;bottom:100%!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 8 7 0 14 8' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label.label-pos-right::after{top:50%!important;right:100%!important;left:auto!important;width:8px!important;height:14px!important;margin:-7px 0 0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' viewBox='0 0 8 14'%3E%3Cpath d='M8 0 0 7 8 14' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
-:root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label.inst-pin-label.label-pos-left::after{top:50%!important;left:100%!important;width:8px!important;height:14px!important;margin:-7px 0 0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' viewBox='0 0 8 14'%3E%3Cpath d='M0 0 8 7 0 14' fill='none' stroke='%23f4f4f4' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") no-repeat,var(--wc-tail)!important;clip-path:polygon(0 0,100% 50%,0 100%)!important}
 
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active .inst-pin-label.inst-pin-label{--wc-mark:#6b6b6b}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="1"] .inst-pin-label.inst-pin-label{--wc-mark:#007a80}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="2"] .inst-pin-label.inst-pin-label{--wc-mark:#0000ff}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="3"] .inst-pin-label.inst-pin-label{--wc-mark:#6e6a00}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="4"] .inst-pin-label.inst-pin-label{--wc-mark:#8a322e}
-:root[data-theme="dark"] #cityMapContainer.street-poster .custom-inst-pin.popup-active[data-grade="5"] .inst-pin-label.inst-pin-label{--wc-mark:#b000b0}
 }
 
 @layer sheet{
@@ -2300,7 +2301,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   .first-search input::placeholder{color:var(--ink)!important;opacity:.55!important}
   /* Focus is one 1px light grey box, the rule's grey, on the field's own edges (it takes the place of the rule, so no second line shows inside it),
      as wide as the Share button below, and the text keeps the button's 21px inset from it; the padding gives back the
-     border's width so nothing moves (user, 1 Dec 2026: "fix this focus", "make search margin same as button at the bottom", "make border light grey and 1px"). The rule under it
+     border's width so nothing moves. The rule under it
      is half as dark ("50% lighter"). */
   .first-search input:focus{outline:0!important;border:1px solid color-mix(in srgb,var(--line,#787878) 50%,var(--paper,#fff))!important;padding:calc(.35em - 1px) 20px .35em!important}
   .first-search-list{position:static!important;margin:0!important;padding:.25em 21px!important;list-style:none!important;background:var(--paper,var(--bg,#fff))!important;border-bottom:1px solid color-mix(in srgb,var(--line,#787878) 50%,var(--paper,#fff))!important;max-height:22em!important;overflow:auto!important}
@@ -2327,7 +2328,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) h1:not(#sh-x):not(#sh-y):not(#sh-z){white-space:nowrap!important;max-width:none!important;text-wrap:nowrap!important;font-size:min(39.2px,6.05cqi)!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-narration:not(#sh-x){max-width:34em!important;margin:0 0 1.1em!important}
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) .intro-line:not(#sh-x){margin:0!important;text-wrap:pretty!important}
-  /* As long as the Share information button below (user, 1 Dec 2026: "make search line same length as share information button"). */
+  /* As long as the Share information button below. */
   :is(#curatorHeroGreeting,#curatorDrawerGreeting) > .first-search:not(#sh-x){margin:0 0 1.6em!important;max-width:none!important}
   :is(#curatorStarterPrompts,#curatorDrawerStarterPrompts):not(#sh-x) .starter-prompt{margin:0 0 .5em!important;line-height:1.25!important;text-wrap:pretty!important;max-width:34em!important}
 }
@@ -2351,7 +2352,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
 }
 
 /* The map's title and the city line stand on the street map, so they take the paper halo the place names and the pins'
-   names have (user, 1 Dec 2026: "add same thin around letters as on map places"). */
+   names have. */
 @layer sheet{
   @media (min-width:768px){
     :root.gmd.gmd:not(#sh-mid):not(#sh-top) :is(#gmdTitle button,#gmdTitle button *,#cityViewControlBanner:not(#sh-x),#cityViewControlBanner *):not(#sh-y){
@@ -2403,8 +2404,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   .record-question:not(#sh-x):not(#sh-y):is(:hover,:active){color:var(--sh-hover)!important}
   .record-question:not(#sh-x):not(#sh-y):focus-visible{outline:2px solid var(--sh-green)!important;outline-offset:2px!important}
   .record-question:not(#sh-x):not(#sh-y)::before,.record-question:not(#sh-x):not(#sh-y)::after{content:none!important}
-  /* A paragraph break under the title, the same line of space as between two questions (user, 19 Dec 2026: "add
-     paragraph break after title"). */
+  /* A paragraph break under the title, the same line of space as between two questions. */
   :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#desktopDossierInside) .d-row.is-questions .d-row-head:not(#sh-x):not(#sh-y){margin-bottom:var(--sh-s-lh)!important}
 }
 /* The Influence map is where the atlas opens (6 Dec 2026: "Switch influence map and museums", "So it lands on influence
@@ -2423,8 +2423,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
       1.5px 1.5px 0 var(--sh-paper),-1.5px 1.5px 0 var(--sh-paper),1.5px -1.5px 0 var(--sh-paper),-1.5px -1.5px 0 var(--sh-paper)!important}
   #influenceLine[hidden]:not(#sh-x):not(#sh-y){display:none!important}
   /* A funder's or a city's record in the side panel: its close button is a 44px outlined square, its right edge on the end
-     of the record's rule and its top on the first line, with the cross centred in it (user, 24 Dec 2026: "it needs to be
-     bigger and alligned", "and in a sqware"). It was squashed to 44 by 22 with no edge, the cross 12px short of the rule. */
+     of the record's rule and its top on the first line, with the cross centred in it. It was squashed to 44 by 22 with no edge, the cross 12px short of the rule. */
   /* Room for the button, from 768px up only: the phone's sheet hides it (assets/atlas.css, .is-hq-sheet .hq-close). */
   @media (min-width:768px){#hqPanel#hqPanel.is-details .hq-head:not(#sh-x):not(#sh-y)>div:first-child{padding-right:60px!important}}
   #hqPanel#hqPanel.is-details .hq-close:not(#sh-x):not(#sh-y):not(#sh-z){position:absolute!important;top:0!important;right:0!important;box-sizing:border-box!important;
@@ -2440,43 +2439,48 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
      the colour of its dots on the map (the bright shade in both themes, so black text reads 8:1 or better); the first starts a row of its own. Pressed, a ring of ink
      round it and the other kinds step back (pressed, a kind keeps its fill: the phone's black pressed chip is not used); pressed again, all kinds. They took the place of the colour key, 8 Dec 2026. Seven ids, to win over
      the phone's chip rules and the dark theme's pressed chip. */
-    /* Since 21 Dec 2026 (user: "make it white background with purple outline, means inverted on hover, do not do the black
-     hover") the kinds are paper chips with a violet ring and violet type; hovered or pressed, they invert to violet with
-     paper type. No ink outline. The same day the rest of the row took the same look (user: "do the same for the
-     other filter chips"): the measures and Clear all, which stays faint while nothing is on. */
+    /* Since 21 Dec 2026 the kinds are paper chips with a violet ring and violet type; hovered or pressed, they invert to violet with
+     paper type. No ink outline. The same day the rest of the row took the same look: the measures and Clear all, which stays faint while nothing is on. */
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--sh-violet)!important;color:var(--sh-violet)!important;box-shadow:none!important;outline:0!important}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,[data-influence-measure]):is(:hover,[aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-violet)!important;border-color:var(--sh-violet)!important;color:var(--sh-paper)!important;outline:0!important}
-  :root:root:root :is(#gmdChips,#gmChips).ik-picking>button.ik-chip:not([aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
-  /* Colour coded again (user, 24 Dec 2026: "the filters on influense map are not color coded anymore, can you color code
-     it"): each filter is filled with its own colour, a kind with the very colour of its dots in the theme shown
+  :root:root:root :is(#gmdChips,#gmChips).ik-picking>button.ik-chip:not([aria-pressed="true"]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.65!important}
+  /* Colour coded again: each filter is filled with its own colour, a kind with the very colour of its dots in the theme shown
      (--ik-light, --ik-dark), a measure with its MEASURE_COLOURS (assets/influence-mode.js). Hovered, a filter inverts to
-     paper with a ring of its colour, not black; pressed, a measure's pale fill comes up to full strength. Clear all stays violet. */
+     paper with a ring of its colour, not black. Clear all stays violet. */
   :root :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-light);--ik-ring:var(--ik-light);--ik-type:var(--ik-on)}
   :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik:var(--layer-color);--ik-ring:var(--ik-dot);--ik-type:#000}
   :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.ik-chip{--ik:var(--ik-dark);--ik-ring:var(--ik-dark);--ik-type:#000}
-  /* Pressed, a measure fills with the colour its dots take on the map (--ik-dot, MEASURE_DOTS), and the kinds wear it too. */
-  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure][aria-pressed="true"]{--ik:var(--ik-dot)}
+  /* Pressed, a measure goes to text and outline:
+     paper, a ring in the colour its dots take on the map (--ik-dot, MEASURE_DOTS; 3.2:1 or better on every paper) and type
+     in a deeper ink of it (5.2:1 or better), on the dark paper in its bright fill colour (5.9:1 or better). The kinds wear
+     the dots' colour too. */
+  :root :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik-on-type:color-mix(in srgb,var(--ik-dot) 75%,#000)}
+  :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.has-color[data-influence-measure]{--ik-on-type:var(--layer-color)}
   :root:root :is(#gmdChips,#gmChips).ik-measured>button.ik-chip{--ik:var(--ik-measure);--ik-ring:var(--ik-measure);--ik-type:#000}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important;box-shadow:none!important;outline:0!important}
   @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure]):hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik-ring)!important;color:var(--sh-ink)!important}}
-  :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.has-color[data-influence-measure])[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button:is(.has-color[data-influence-measure])[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik-ring)!important;color:var(--ik-on-type)!important}
   :root:root:root :is(#gmdChips,#gmChips)>button:is(.ik-chip,.ik-clear,.has-color[data-influence-measure]):focus-visible:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
-  /* One ring at most (user, 25 Dec 2026: "the focus interaction looks like a slop"): the fill says a filter is pressed, and
+  /* One ring at most: coloured type on paper says a filter is pressed, and
      the ink ring above is keyboard focus alone. A pressed, focused filter had a ring outside and a line inside. */
-  /* The four kinds are outlines (user, 25 Dec 2026: "make bottom one just color outlines with black text"): a paper chip
-     with a ring of its colour and ink type. Hovered or pressed it fills with that colour. The fill alone says it is
-     pressed, so the only ring a kind ever has is the ink one of keyboard focus. The measures over them stay filled. */
+  /* The four kinds are outlines: a paper chip
+     with a ring of its colour and ink type. Hovered it fills with that colour. Pressed, it is text and outline as the
+     measures are: its type takes the colour, and
+     its ring is twice as thick, since a kind is an outline at rest too. Type 4.5:1 or better on every paper. */
+  :root :is(#gmdChips,#gmChips)>button.ik-chip{--ik-on-type:color-mix(in srgb,var(--ik) 75%,#000)}
+  :root[data-theme="dark"] :is(#gmdChips,#gmChips)>button.ik-chip{--ik-on-type:color-mix(in srgb,var(--ik) 75%,#fff)}
   :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik)!important;color:var(--sh-ink)!important}
   @media (hover:hover){:root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip:hover:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}}
-  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--ik)!important;border-color:var(--ik)!important;color:var(--ik-type)!important}
-  /* Clear all, first in the row (it was the Culture filter): faint while nothing is on. */
-  :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear.ik-idle:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.4!important}
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-chip.ik-chip[aria-pressed="true"]:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4):not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){background:var(--sh-paper)!important;border-color:var(--ik)!important;color:var(--ik-on-type)!important;box-shadow:inset 0 0 0 1px var(--ik)!important}
+  /* Clear all, first in the row (it was the Culture filter): a little faint while nothing is on, still 4.5:1 or better, as
+     are the kinds not picked, above (both were at .4, about 2:1 and 3:1, until 28 Dec 2026). */
+  :root:root:root :is(#gmdChips,#gmChips)>button.ik-clear.ik-idle:not(#sh-x):not(#sh-y):not(#dk1):not(#dk2):not(#dk3):not(#dk4){opacity:.8!important}
   :is(#gmdChips,#gmChips)>.ik-break{flex-basis:100%;height:0;margin:0;padding:0}
   body:not(.influence-mode-active) :is(#gmdChips,#gmChips)>.ik-break{display:none}
   #gmChips>.ik-break{display:none}
   @media (min-width:768px){
     /* Right under the map's title (its top is var(--sh-pad) * .6 below the bar, its height var(--sh-l-lh) * .8), so the line
-       stands clear of the globe's rim (user, 14 Dec 2026: "the text line needs to go up"); it was var(--sh-pad) +
+       stands clear of the globe's rim; it was var(--sh-pad) +
        var(--sh-l-lh) + 6px, measured from a larger title, and sat 25px below it, on the globe. */
     #influenceLine:not(#sh-x):not(#sh-y){top:calc(var(--sh-pad) * .6 + var(--sh-l-lh) * .8 + 3px)!important}
   }
@@ -2490,7 +2494,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     body.influence-mode-active #gmChips:not(#sh-x):not(#sh-y):not(#sh-z) > *{flex:none!important}
   }
 }
-/* INFLUENCE MAP: THE FIVE LENSES (user, 6 Dec 2026: "then five dimensions"). Under a picked funder's first line in the chat,
+/* INFLUENCE MAP: THE FIVE LENSES. Under a picked funder's first line in the chat,
    a row of pills reads the funder by Reach, Selection, Dependence, Power or Network (assets/influence-lenses.js). The pill
    for the lens in use is filled in ink, as a pressed filter is. */
 :root[data-theme] .influence-chat .influence-lenses{margin:0 0 var(--sh-gap,12px) 0}
@@ -2538,8 +2542,7 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     :root.gm-map #gmLocateNote:not(#sh-x):not(#sh-y){right:var(--gm-gap)!important;bottom:calc(var(--safe-b,0px) + 76px + var(--gm-stack-h,104px))!important}
   }
 }
-/* THE REPORTS PANEL'S WIDTH AND CROSS (user, 25 Dec 2026: "I need to be able to adjust and drag any window", and the cross
-   "the same as the cross on the other section that we just designed with the yellow"). With the index column open the panel
+/* THE REPORTS PANEL'S WIDTH AND CROSS. With the index column open the panel
    is exactly as wide as the column, so the column's handle stands on its edge; it was at least 340px and ran past the handle
    on a window under 1360px. Elsewhere its own handle (assets/chat-resize.js, REPORTS) sets --sh-feed-w. */
 @layer sheet{

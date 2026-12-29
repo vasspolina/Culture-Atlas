@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add the case notes on funders' lobbying through a space (data/research_attach/lobbying_case_notes_*.json) to the records.
 
-Influence mode shows lobbying and political giving only where a record ties it to a space (user, 17 Nov 2026), so each
+Influence mode shows lobbying and political giving only where a record ties it to a space, so each
 such tie needs its sentence in the space's own record first; tools/build_influence.py then finds it as a candidate and
 data/influence_review.json keeps it with its `links`. A note already on the record is not added twice.
 Usage: python3 tools/attach_lobbying_notes.py && python3 tools/embed_data.py && python3 -I tools/build_influence.py

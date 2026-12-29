@@ -56,8 +56,7 @@ GENERIC_GOV={'city government','state government','regional government','governm
   'municipal government','provincial government','canton','departmental government'}
 # A funding sentence's verb rides along with the last name in it ("Mondriaan Fund also give", "Ville de Marseille support it",
 # "Stadt Wien gives an annual subsidy", "Logos include the National Lottery"): the verb and what follows it are cut off, so the
-# name keys with the same funder named elsewhere instead of making a second funder called "...also give" (user, 19 Nov 2026:
-# the Beisheim foundation's page was titled from "Beisheim foundations also give").
+# name keys with the same funder named elsewhere instead of making a second funder called "...also give".
 # A closing "help" goes too: "Indigenous bodies, Air North and Northwestel help" made a second Northwestel, "Northwestel
 # help", beside the ledger's (8 Dec 2026).
 VERB_TAIL_RE=re.compile(r"\s+(?:also\s+|each\s+|both\s+)?(?:gives?|support(?:s)?(?=\s+(?:it|its|the|in)\b)|fund(?:s)?\s+it|leads?\s+support|takes?\s+gifts?|helps?(?=\s+(?:fund|it|pay)\b|\s*$))\b.*$",re.I)
@@ -188,7 +187,7 @@ RECORD_KEY={
 def record_key(rid,k): return RECORD_KEY.get((rid,k),k)
 # Funders the page can highlight as right-wing sponsors. The atlas records carry no political field, so this is a short
 # curated list: only funders that appear in the records AND have a published source for their partisan giving.
-# Ronald Lauder is left off (user, 17 Nov 2026: "remove Ronald Lauder from the money maps list too").
+# Ronald Lauder is left off.
 RIGHT=[  # (id, label, regex on a sponsor name, regex on record text, basis, sources)
  ('koch','Koch',re.compile(r"(?<!Waldemar )(?<!Nikolaus )\bkoch\b",re.I),re.compile(r"(?<!Robert )(?<!Robert-)\b(David |Charles )?Koch\b(?! Institut)"),
   "The Koch family funds a conservative and libertarian political network, including Americans for Prosperity.",
@@ -207,7 +206,7 @@ def right_basis(label):
     for rid,lab,rx,tx,basis,urls in RIGHT:
         if rx.search(label): return {'id':rid,'b':basis,'u':urls}
     return None
-# Hedge funds and investors (user, 17 Nov 2026: "add private funders not only corporations, like hedge funds etc"): money
+# Hedge funds and investors: money
 # made by managing money, given by the firm or in the name of the person or family it made rich. A sponsor whose name
 # matches is its own group, 'priv', instead of a company or a foundation, under one key per funder: the key Influence mode
 # uses (assets/influence.json), so the two views name the same funder. Banks stay companies: they lend and take deposits.
@@ -244,6 +243,7 @@ def as_finance(n):
     if k: n['cat']='priv'; n['key']=k; n['fin']=True
     return n
 def cat_of(tok):
+    if re.search(r'\bFederal Credit Union\b', tok, re.I): return 'corp'
     if FOUND.search(tok) and not re.search(r"\b(state|city|government|ministry)\b",tok,re.I): return 'found'
     if GOV.search(tok): return 'gov'
     if FOUND.search(tok): return 'found'

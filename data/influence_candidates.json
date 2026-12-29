@@ -51848,6 +51848,32 @@
   ]
  },
  {
+  "cid": "13a057bc33",
+  "funder": "herzfeldfoundation",
+  "funder_name": "Herzfeld Foundation",
+  "funder_kind": "family",
+  "space": "milwaukee-art-museum",
+  "space_name": "Milwaukee Art Museum",
+  "city": "Milwaukee",
+  "field": "details.funding",
+  "text": "Earlier gifts from the Herzfeld Foundation established the Herzfeld Center for Photography and Media Arts and an endowed curatorial post; the new gift supports an assistant curator and gallery renovation.",
+  "kinds": [
+   "name",
+   "building"
+  ],
+  "ended": false,
+  "protest": false,
+  "date": "",
+  "sources": [
+   "https://mam.org/info/pressroom/2026/12/milwaukee-art-museum-announces-1-95-million-commitment-from-the-herzfeld-foundation/",
+   "https://mam.org/info/pressroom/?p=6659",
+   "https://urbanmilwaukee.com/2025/05/14/polednik-leaving-milwaukee-art-museum/",
+   "https://urbanmilwaukee.com/pressrelease/supervisor-steve-f-taylor-demands-answers-as-milwaukee-art-museum-slashes-staff-while-directors-pay-skyrockets/",
+   "https://urbanmilwaukee.com/2025/07/15/murphys-law-trouble-at-milwaukee-art-museum/",
+   "https://projects.propublica.org/nonprofits/organizations/390806316"
+  ]
+ },
+ {
   "cid": "d0c3169bdf",
   "funder": "hiridjee",
   "funder_name": "Hiridjee family (Axian)",
@@ -60190,6 +60216,29 @@
    "https://princeclausfund.org",
    "https://khojstudios.org/supporters/",
    "https://www.theartnewspaper.com/2025/02/03/khoj-artists-association-in-delhi-holds-fundraising-show-at-perilous-time-for-indias-non-profits"
+  ]
+ },
+ {
+  "cid": "d7a5bd218d",
+  "funder": "johnsonjohnson",
+  "funder_name": "Johnson & Johnson",
+  "funder_kind": "corp",
+  "space": "museum-of-science-and-history-jacksonville",
+  "space_name": "Museum of Science & History (planned Northbank site)",
+  "city": "Jacksonville",
+  "field": "funding",
+  "text": "Johnson & Johnson pledged $1 million on 10 December 2026 and will be lead exhibit sponsor at the Museum of Science & History’s proposed Northbank facility.",
+  "kinds": [
+   "programme"
+  ],
+  "ended": false,
+  "protest": false,
+  "date": "2026",
+  "sources": [
+   "https://www.themosh.org/2026-12-10/1-million-sponsorship-to-advance-new-museum-and-science-education",
+   "https://jaxtoday.org/2026/12/10/mosh-1-million-johnson-and-johnson/",
+   "https://www.jaxdailyrecord.com/news/2026/dec/21/mosh-northbank-proceeds-toward-construction/",
+   "https://www.themosh.org/"
   ]
  },
  {
@@ -69716,29 +69765,6 @@
   ]
  },
  {
-  "cid": "b3af3a57a3",
-  "funder": "lvmhlouisvuitton",
-  "funder_name": "LVMH (Arnault family)",
-  "funder_kind": "corp",
-  "space": "musée-dorsay-paris",
-  "space_name": "Musée d'Orsay",
-  "city": "Paris",
-  "field": "details.funding",
-  "text": "LVMH: funded the January 2023 acquisition of Gustave Caillebotte's \"La Partie de bateau\" (1877), priced at EUR 43 million against an acquisition budget of around EUR 3 million a year (The Conversation; LVMH announcement, 2 January 2023).",
-  "kinds": [],
-  "ended": false,
-  "protest": false,
-  "date": "2023",
-  "sources": [
-   "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
-   "https://fr.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
-   "https://theconversation.com/the-group-louis-vuitton-lvmh-a-gift-to-the-musee-dorsay-and-a-huge-tax-incentive-business-as-usual-265403",
-   "https://www.slate.fr/culture/marche-art-lvmh-mecenat-optimisation-fiscale-tableau-partie-bateau-musee-orsay-caillebotte-influence-arnault",
-   "https://www.theartnewspaper.com/2026/02/13/epstein-papers-reveal-leon-black-as-key-collector-of-van-gogh-works",
-   "https://www.artnews.com/art-news/news/jeffrey-epstein-musee-dorsay-woody-allen-visit-1234771983/"
-  ]
- },
- {
   "cid": "7ec8ff834b",
   "funder": "lvmhlouisvuitton",
   "funder_name": "LVMH (Arnault family)",
@@ -69762,6 +69788,29 @@
    "https://www.slate.fr/culture/marche-art-lvmh-mecenat-optimisation-fiscale-tableau-partie-bateau-musee-orsay-caillebotte-influence-arnault",
    "https://www.theartnewspaper.com/2026/02/13/epstein-papers-reveal-leon-black-as-key-collector-of-van-gogh-works",
    "https://www.artnews.com/art-news/news/jeffrey-epstein-musee-dorsay-woody-allen-visit-1234771983/"
+  ]
+ },
+ {
+  "cid": "23eaa1aa79",
+  "funder": "lvmhlouisvuitton",
+  "funder_name": "LVMH (Arnault family)",
+  "funder_kind": "corp",
+  "space": "musée-dorsay-paris",
+  "space_name": "Musée d'Orsay",
+  "city": "Paris",
+  "field": "details.funding",
+  "text": "LVMH paid EUR 43 million for Caillebotte’s Partie de bateau; the museum dates the acquisition to 2022 and the public presentation took place on 30 January 2023 (museum collection record; The Art Newspaper).",
+  "kinds": [],
+  "ended": false,
+  "protest": false,
+  "date": "2022",
+  "sources": [
+   "https://www.musee-orsay.fr/fr/magazine/2026-12-04/boulevard-vu-den-haut-de-gustave-caillebotte-un-nouveau-tresor-national-pour-le-musee-dorsay",
+   "https://www.musee-orsay.fr/fr/oeuvres/partie-de-bateau-265643",
+   "https://www.theartnewspaper.com/2023/01/30/musee-dorsay-acquires-caillebotte-masterpiece-lvmh-donation",
+   "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+   "https://fr.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+   "https://theconversation.com/the-group-louis-vuitton-lvmh-a-gift-to-the-musee-dorsay-and-a-huge-tax-incentive-business-as-usual-265403"
   ]
  },
  {
@@ -90825,6 +90874,29 @@
   ]
  },
  {
+  "cid": "959c538cc4",
+  "funder": "redstonefederalcreditunion",
+  "funder_name": "Redstone Federal Credit Union",
+  "funder_kind": "corp",
+  "space": "cook-museum-of-natural-science-decatur",
+  "space_name": "Cook Museum of Natural Science",
+  "city": "Decatur",
+  "field": "funding",
+  "text": "Redstone Federal Credit Union pledged $1 million for the Cook Museum of Natural Science expansion on 16 December 2026; the new STEM Learning Center lobby will bear its name.",
+  "kinds": [
+   "name",
+   "licence"
+  ],
+  "ended": false,
+  "protest": false,
+  "date": "2026",
+  "sources": [
+   "https://hvilleblast.com/cook-museum-million-sponsorship-redstone/",
+   "https://thecudaily.com/redstone-fcu-commits-1m-to-expand-museum-of-natural-science/",
+   "https://www.cookmuseum.org/contact/"
+  ]
+ },
+ {
   "cid": "18ed663cd3",
   "funder": "reliance",
   "funder_name": "Reliance (Ambani family)",
@@ -104810,6 +104882,31 @@
    "https://fnm.ma/exposition/exposition-habba-chajara-zahra",
    "https://fnm.ma/exposition/110-ans-110-oeuvres-collection-societe-generale",
    "https://fnm.ma/uploads/press-releases/communiquedepresseexpositionmohamedmelehi-69fe219ab9382.pdf"
+  ]
+ },
+ {
+  "cid": "26581cc156",
+  "funder": "socgen",
+  "funder_name": "Société Générale",
+  "funder_kind": "corp",
+  "space": "musée-dorsay-paris",
+  "space_name": "Musée d'Orsay",
+  "city": "Paris",
+  "field": "details.funding",
+  "text": "Société Générale was the sole patron of the 2026 acquisition of Caillebotte’s Boulevard vu d’en haut; the museum credits the bank as a Grand Mécène (4 December 2026).",
+  "kinds": [
+   "seat"
+  ],
+  "ended": false,
+  "protest": false,
+  "date": "2026",
+  "sources": [
+   "https://www.musee-orsay.fr/fr/magazine/2026-12-04/boulevard-vu-den-haut-de-gustave-caillebotte-un-nouveau-tresor-national-pour-le-musee-dorsay",
+   "https://www.musee-orsay.fr/fr/oeuvres/partie-de-bateau-265643",
+   "https://www.theartnewspaper.com/2023/01/30/musee-dorsay-acquires-caillebotte-masterpiece-lvmh-donation",
+   "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+   "https://fr.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+   "https://theconversation.com/the-group-louis-vuitton-lvmh-a-gift-to-the-musee-dorsay-and-a-huge-tax-incentive-business-as-usual-265403"
   ]
  },
  {

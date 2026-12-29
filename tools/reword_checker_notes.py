@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Checker notes as sentences a reader can follow: checked_missing in data/influence_review.json (and the parked file).
 
-The user, 7 Dec 2026, on a tie that read "in use since December 2003 ... Not known: the date it came into use." and
-another that read "Not known: a page beside Wikipedia": "looks like slop or undeveloped feature". The note was written
+The note was written
 by the checker as the tail of "the page checked does not give ...", and the page printed it after "Not known:", so a date
 the entry states looked unknown. Each note is now a whole sentence that says what was and was not found, and the page
 prints it as written (assets/influence-mode.js, grantMeta).
