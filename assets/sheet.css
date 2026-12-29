@@ -2601,3 +2601,10 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
     :root.gm-chat #workBottomDock #workInputCard #chatShareBtn:not(#a):not(#b):not(#c)::after{content:""!important;display:block!important;position:absolute!important;inset:-4px 0!important;background:none!important;border:0!important}
   }
 }
+/* THE RECORD'S CROSS stands at the left in the half sheet too, where the full page and the chat have it, so it no longer
+   jumps from one side to the other as the sheet is pulled up. */
+@layer sheet{
+  @media (max-width:767px){
+    :root.gm-map:not(.gm-from-chat) #globeViewport #dossier-bottom-sheet .sheet-close:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){position:absolute!important;left:16px!important;right:auto!important}
+  }
+}
