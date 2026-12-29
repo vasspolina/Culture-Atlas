@@ -15895,7 +15895,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // in the middle of the map left over the half sheet.
     window.atlasZoomToFunder = (lon, lat, city) => setTimeout(() => {
       const r = getCityTargetRadius(city), cr = canvas.getBoundingClientRect(), sheet = document.getElementById('dossier-bottom-sheet');
-      const sheetH = parseFloat(sheet?.style.getPropertyValue('--gm-h')) || window.innerHeight * 0.45;
+      const sheetH = Math.max(parseFloat(sheet?.style.getPropertyValue('--gm-h')) || 0, window.innerHeight * 0.45);   // it grows as the record fills
       // Under the top buttons and one row of filters. The row itself is not measured: it wraps for a moment as the sheet opens.
       const top = (document.getElementById('gmTopBtns')?.getBoundingClientRect().bottom || cr.top) + 30;
       const free = (top + Math.min(cr.bottom, window.innerHeight - sheetH)) / 2;
