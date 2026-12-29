@@ -8040,7 +8040,7 @@ return maplibregl$1;
       // dark they are dark (user, 28 Dec 2026: "maybe the outline can be bright instead of black. But otherwise, it needs to
       // be a dark mode"): dark walls, the grade's colour in the outline, and only a deep tint of it on the roof, so that the
       // bright lines show on every roof.
-      try { if (map.getLayer('xray-volume')) map.setPaintProperty('xray-volume', 'fill-extrusion-color', xrayPaper(isGossipModeActive || dark ? colours.museum : null, dark)); } catch (e) { /* not on this map */ }
+      try { if (map.getLayer('xray-volume')) cityScreenLayer('xray-volume').setPalette(xrayPaper(isGossipModeActive || dark ? colours.museum : null, dark)); } catch (e) { /* not on this map */ }
       try { const shell = cityScreenLayer('xray-shell'); if (shell) shell.setPalette(dark ? [colours.museumLine].concat(XRAY_LINES_DARK.slice(1)) : null); } catch (e) { /* not on this map */ }
       [['xray-wire', colours.museumLine], ['xray-shell', isGossipModeActive || dark ? colours.museumLine : XRAY_INK], [STREET_LINE_ID, line], ['xray-grid', colours.grid], ['xray-trees', colours.tree], ['xray-trees-wood', colours.treeWood]]
         .forEach(([id, hex]) => { try { const l = cityScreenLayer(id); if (l) l.setColor(hex); } catch (e) { /* that layer is not on the map */ } });
@@ -8649,9 +8649,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       XRAY.fit = inst;   // once its building is known the camera is set to take the whole of it in (xrayFit)
       if (xrayMapIsMock()) { showBuildingXray(inst); return; }
       if (cityVectorMap && typeof cityVectorMap.flyTo === 'function') {
-        cityVectorMap.flyTo({ center: [inst.lon, inst.lat], zoom: 17.2, pitch: 55, bearing: 0, duration: 900, essential: true, offset: xrayFlyOffset() });
-        xrayFlyToModel(inst);
-        xrayWhenSettled(inst);
+        xrayGoTo(inst);
       }
     }
     window.zoomToBuilding = zoomToBuilding;
@@ -8682,9 +8680,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       XRAY.fit = o;
       officePinsMore(o);
       if (xrayMapIsMock()) { showBuildingXray(o); return true; }
-      cityVectorMap.flyTo({ center: [o.lon, o.lat], zoom: 17.2, pitch: 55, bearing: 0, duration: 900, essential: true, offset: xrayFlyOffset() });
-      xrayFlyToModel(o);
-      xrayWhenSettled(o);
+      xrayGoTo(o);
       return true;
     }
     window.zoomToOffice = zoomToOffice;
@@ -9071,6 +9067,120 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         }
       };
     }
+    // THE BUILDINGS' WALLS AND ROOFS, drawn by the page itself (user, 29 Dec 2026: "The map is glitching now. It's like blinking,
+    // adding the outline and then moving it out. Can you make it static?"). They were a MapLibre extrusion over a GeoJSON
+    // source, which is cut into tiles in a worker: the lines changed at once and the walls 20 to 150 ms later, so each time the
+    // set of buildings changed bare outlines flashed up. This layer and the lines (screenLineLayer) change in the same frame.
+    // A volume is { ring | rings, b, h, c }: a prism from b to h metres, in colour c of the palette.
+    function screenVolumeLayer(id) {
+      const lines = screenLineLayer(id);   // for its colour reading
+      return {
+        id, type: 'custom', renderingMode: '3d', palette: null, data: null, count: 0, origin: null, dirty: false, kept: new WeakMap(),
+        onAdd(map, gl) {
+          this.map = map;
+          const shader = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
+          this.program = gl.createProgram();
+          gl.attachShader(this.program, shader(gl.VERTEX_SHADER, 'attribute vec3 a_pos; attribute float a_ink; uniform highp mat4 u_matrix; uniform mediump vec4 u_inks[6]; varying mediump vec4 v_ink; void main() { v_ink = u_inks[int(a_ink + 0.5)]; gl_Position = u_matrix * vec4(a_pos, 1.0); }'));
+          gl.attachShader(this.program, shader(gl.FRAGMENT_SHADER, 'precision mediump float; varying mediump vec4 v_ink; void main() { gl_FragColor = v_ink; }'));
+          gl.linkProgram(this.program);
+          this.a = { pos: gl.getAttribLocation(this.program, 'a_pos'), ink: gl.getAttribLocation(this.program, 'a_ink') };
+          this.u = { matrix: gl.getUniformLocation(this.program, 'u_matrix'), inks: gl.getUniformLocation(this.program, 'u_inks') };
+          this.buffer = gl.createBuffer(); this.dirty = true;
+        },
+        onRemove(map, gl) { try { gl.deleteBuffer(this.buffer); gl.deleteProgram(this.program); } catch (e) { /* context gone */ } },
+        setPalette(list) { this.palette = list.map(h => lines.rgba(h) || [1, 1, 1, 1]); if (this.map) this.map.triggerRepaint(); },
+        // One volume as a run of x, y, z in the map's own units; worked out once.
+        mesh(v) {
+          let out = this.kept.get(v);
+          if (out) return out;
+          out = [];
+          const rings = (v.rings || [v.ring]).map(r => r.map(p => [p[0], p[1]])), M = maplibregl.MercatorCoordinate;
+          const at = (p, z) => { const c = M.fromLngLat(p, z); out.push(c.x, c.y, c.z); };
+          xrayTriangles(rings).forEach(p => at(p, v.h));
+          rings.forEach(r => r.forEach((p, i) => { const q = r[(i + 1) % r.length]; if (p[0] === q[0] && p[1] === q[1]) return; at(p, v.b); at(q, v.b); at(q, v.h); at(p, v.b); at(q, v.h); at(p, v.h); }));
+          this.kept.set(v, out);
+          return out;
+        },
+        setVolumes(volumes) {
+          const runs = volumes.map(v => this.mesh(v)), n = runs.reduce((a, m) => a + m.length / 3, 0), first = runs.find(m => m.length);
+          const o = first ? { x: first[0], y: first[1], z: first[2] } : null, data = new Float32Array(n * 4);
+          let k = 0;
+          runs.forEach((m, i) => { for (let j = 0; j < m.length; j += 3) { data[k++] = m[j] - o.x; data[k++] = m[j + 1] - o.y; data[k++] = m[j + 2] - o.z; data[k++] = volumes[i].c || 0; } });
+          this.origin = o; this.data = data; this.count = n; this.dirty = true;
+          if (this.map) this.map.triggerRepaint();
+        },
+        render(gl, matrix) {
+          if (!this.count || !this.origin || !this.palette) return;
+          const m = Array.from(matrix), o = this.origin, t = m.slice();
+          for (let i = 0; i < 4; i++) t[12 + i] = m[i] * o.x + m[4 + i] * o.y + m[8 + i] * o.z + m[12 + i];
+          gl.useProgram(this.program);
+          gl.uniformMatrix4fv(this.u.matrix, false, new Float32Array(t));
+          gl.uniform4fv(this.u.inks, new Float32Array(this.palette.flat()));
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+          if (this.dirty) { gl.bufferData(gl.ARRAY_BUFFER, this.data, gl.STATIC_DRAW); this.dirty = false; }
+          gl.enableVertexAttribArray(this.a.pos); gl.vertexAttribPointer(this.a.pos, 3, gl.FLOAT, false, 16, 0);
+          gl.enableVertexAttribArray(this.a.ink); gl.vertexAttribPointer(this.a.ink, 1, gl.FLOAT, false, 16, 12);
+          gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+          gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+          gl.drawArrays(gl.TRIANGLES, 0, this.count);
+          gl.disableVertexAttribArray(this.a.pos); gl.disableVertexAttribArray(this.a.ink);
+        }
+      };
+    }
+    // A flat outline with its courtyards as triangles, three points each: every courtyard is joined to the outline by a cut,
+    // and corners are clipped off until none is left.
+    function xrayTriangles(rings) {
+      const o = rings[0][0], k = Math.cos(o[1] * Math.PI / 180);
+      const area = r => r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p.x * q.y - q.x * p.y; }, 0) / 2;
+      const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+      const inside = (p, a, b, c) => cross(a, b, p) >= 0 && cross(b, c, p) >= 0 && cross(c, a, p) >= 0;
+      const same = (a, b) => a.x === b.x && a.y === b.y;
+      const clean = (r, sign) => {
+        let l = r.map(p => ({ x: (p[0] - o[0]) * 111320 * k, y: (p[1] - o[1]) * 111320, p }));
+        l = l.filter((p, i) => !same(p, l[(i + 1) % l.length]));
+        return l.length > 2 && area(l) * sign < 0 ? l.reverse() : l;
+      };
+      let poly = clean(rings[0], 1);
+      if (poly.length < 3) return [];
+      const right = h => h.reduce((a, p) => Math.max(a, p.x), -Infinity);
+      rings.slice(1).map(r => clean(r, -1)).filter(h => h.length > 2).sort((a, b) => right(b) - right(a)).forEach(h => {
+        const mi = h.reduce((a, p, i) => (p.x > h[a].x ? i : a), 0), m = h[mi];
+        // The nearest side of the outline to the right of the courtyard's rightmost corner, then a corner of it that is in sight.
+        let best = -1, bx = Infinity;
+        poly.forEach((a, i) => {
+          const b = poly[(i + 1) % poly.length];
+          if (a.y > m.y || b.y < m.y || a.y === b.y) return;
+          const x = a.x + (m.y - a.y) / (b.y - a.y) * (b.x - a.x);
+          if (x >= m.x && x < bx) { bx = x; best = a.x > b.x ? i : (i + 1) % poly.length; }
+        });
+        if (best < 0) return;
+        const hit = { x: bx, y: m.y }, tip = poly[best];
+        if (!same(hit, tip)) {
+          let slope = Infinity;
+          const tri = cross(m, hit, tip) >= 0 ? [m, hit, tip] : [m, tip, hit];
+          poly.forEach((p, i) => {
+            if (p.x < m.x || same(p, m) || !inside(p, ...tri)) return;
+            const a = poly[(i + poly.length - 1) % poly.length], b = poly[(i + 1) % poly.length];
+            const open = cross(a, p, b) >= 0 ? cross(p, m, a) >= 0 && cross(p, b, m) >= 0 : !(cross(p, m, b) >= 0 && cross(p, a, m) >= 0);
+            const t = Math.abs(p.y - m.y) / Math.max(p.x - m.x, 1e-9);
+            if (open && t < slope) { slope = t; best = i; }
+          });
+        }
+        poly = poly.slice(0, best + 1).concat(h.slice(mi), h.slice(0, mi + 1), poly.slice(best));
+      });
+      const out = [];
+      let i = 0, idle = 0;
+      while (poly.length > 3) {
+        const n = poly.length; i %= n;
+        const a = poly[(i + n - 1) % n], b = poly[i], c = poly[(i + 1) % n], turn = cross(a, b, c);
+        const flat = Math.abs(turn) < 1e-7;
+        const ear = flat || (turn > 0 && !poly.some(p => p !== a && p !== b && p !== c && !same(p, a) && !same(p, b) && !same(p, c) && inside(p, a, b, c)));
+        // An outline that crosses itself runs out of clean corners: then any corner that turns the right way is taken.
+        if (ear || (idle > n && turn > 0) || idle > 2 * n) { if (!flat && turn > 0) out.push(a.p, b.p, c.p); poly.splice(i, 1); idle = 0; } else { i++; idle++; }
+      }
+      if (Math.abs(cross(poly[0], poly[1], poly[2])) > 1e-7) out.push(poly[0].p, poly[1].p, poly[2].p);
+      return out;
+    }
     const xrayWireLayer = () => screenLineLayer('xray-wire');
     const cityScreenLayer = id => {
       if (!cityVectorMap || typeof cityVectorMap.getLayer !== 'function') return null;
@@ -9381,8 +9491,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // tint: in the dark a roof is the wall with some of the grade's colour in it.
     function xrayPaper(walls, tint) {
       const wall = walls || XRAY_ROOFS[0], hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), w = hex(wall);
-      const roof = c => (tint ? 'rgb(' + hex(XRAY_TINTS_DARK[c]).map((v, k) => Math.round(w[k] + (v - w[k]) * 0.3)).join(',') + ')' : XRAY_ROOFS[c]);
-      return ['match', ['get', 'c'], 1, roof(1), 2, roof(2), 3, roof(3), 4, roof(4), 5, roof(5), wall];
+      const roof = c => (tint ? '#' + hex(XRAY_TINTS_DARK[c]).map((v, k) => Math.round(w[k] + (v - w[k]) * 0.3)).map(v => v.toString(16).padStart(2, '0')).join('') : XRAY_ROOFS[c]);
+      return [wall, roof(1), roof(2), roof(3), roof(4), roof(5)];
     }
     // The outlines in the dark, by grade: the roofs' colours, the violet and the red lighter, since a hairline needs more light than a roof.
     // The tints are the full colours: the aqua is so pale that its own tint was a grey.
@@ -9399,17 +9509,16 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
 
     function xrayLayersReady() {
-      if (!cityVectorMap || typeof cityVectorMap.getLayer !== 'function' || typeof cityVectorMap.isStyleLoaded !== 'function' || !cityVectorMap.isStyleLoaded()) return false;
+      if (!cityVectorMap || typeof cityVectorMap.getLayer !== 'function') return false;
+      // Once they are on the map they are ready. (The style counts as loading while any tile is: the open building was wiped and
+      // waited for it.)
+      try { if (cityVectorMap.getLayer('xray-wire') && cityVectorMap.getLayer('xray-shell') && cityVectorMap.getLayer('xray-volume')) return true; } catch (e) { return false; }
+      if (typeof cityVectorMap.isStyleLoaded !== 'function' || !cityVectorMap.isStyleLoaded()) return false;
       // The open building's volume, then its edges (tested against the volume, so a wall hides the edges behind it), then the
       // contents (xray-wire: seen through, as before).
       if (typeof cityVectorMap.addSource === 'function' && !cityVectorMap.getLayer('xray-volume')) {
         try {
-          if (!cityVectorMap.getSource('xray-volume')) cityVectorMap.addSource('xray-volume', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-          cityVectorMap.addLayer({ id: 'xray-volume', type: 'fill-extrusion', source: 'xray-volume', paint: { 'fill-extrusion-color': xrayPaper(null), 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } });
-          // No shading: the building is paper with its edges drawn, like the rest of the sheet. (The roofs are level slices,
-          // and under the style's own light every slice's edge showed as a stripe.) This is the only volume the map draws,
-          // so the light is its alone.
-          if (typeof cityVectorMap.setLight === 'function') cityVectorMap.setLight({ anchor: 'viewport', intensity: 0 });
+          cityVectorMap.addLayer(screenVolumeLayer('xray-volume'));
           const shell = screenLineLayer('xray-shell'); shell.depth = true;
           shell.width = Math.max(1.4, 0.9 * (window.devicePixelRatio || 1));   // device pixels: the museum's edges are the drawing's heaviest line
           cityVectorMap.addLayer(shell);
@@ -9449,16 +9558,16 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       XRAY.inst = inst;
       if (xrayMapIsMock()) { XRAY.waiting = false; XRAY.building = null; xraySyncModeBar(true); if (!inst.office) renderBuildingInsidePanel(inst); return; }
       if (!xrayLayersReady()) { XRAY.waiting = true; xrayClearDrawing(); xraySyncModeBar(true); xrayWhenSettled(inst); if (!inst.office) renderBuildingInsidePanel(inst); return; }
-      XRAY.waiting = false;
       // The building as OpenStreetMap maps it in three dimensions, where the atlas holds that (assets/buildings/); the tiles'
-      // footprint and height otherwise, and until the file has come.
+      // footprint and height otherwise. While it is not known which, nothing is drawn: a rough block put up meanwhile and then
+      // swapped for the drawing was one more flash.
       const mapped = xrayModelOf(inst);
-      XRAY.building = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst));
-      // The camera is set again when the file comes, if it was set on the tiles' footprint meanwhile: the file may say which side to look from.
-      if (mapped === undefined) xrayModelLoad(inst).then(m => { const again = XRAY.refit === inst; XRAY.refit = null; if (m && XRAY.inst === inst && isCityStreetViewActive) { if (again) XRAY.fit = inst; showBuildingXray(inst); } });
+      XRAY.waiting = mapped === undefined;
+      XRAY.building = mapped ? xrayFromModel(mapped) : mapped === null ? xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst)) : null;
+      if (mapped === undefined) xrayModelLoad(inst).then(() => { XRAY.waiting = false; if (XRAY.inst === inst && isCityStreetViewActive && xrayModelOf(inst) !== undefined) showBuildingXray(inst); });
       xrayMarkSync();
       xraySyncModeBar(true);
-      if (XRAY.fit === inst && XRAY.building) { XRAY.fit = null; if (mapped === undefined) XRAY.refit = inst; xrayFit(XRAY.building); }
+      if (XRAY.fit === inst && XRAY.building) { XRAY.fit = null; xrayFit(XRAY.building); }
       xrayDraw(inst);
       if (XRAY.building) { try { xrayFacadeMark(inst, xrayFacadeGlyph(XRAY.building)); } catch (e) { /* the mark stays as it was */ } }
       xrayTownSync();
@@ -9620,22 +9729,32 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       const cam = XRAY_CAMERAS[XRAY.mode] || XRAY_CAMERAS.xray;
       return { center: [(w + e) / 2, lat], zoom, pitch: cam.pitch, bearing: b.view != null ? b.view : cam.bearing, essential: true, offset };
     }
+    // The camera goes to a building in one cut, with no flight (user, 29 Dec 2026: "It doesn't need to be that animated").
+    // easeTo of no length and not jumpTo, which leaves out the offset.
+    function xrayCut(cam) {
+      XRAY.framed = JSON.stringify(cam);
+      cityVectorMap.easeTo(Object.assign({}, cam, { duration: 0, essential: true }));
+    }
     function xrayFit(b) {
       if (!cityVectorMap || typeof cityVectorMap.easeTo !== 'function') return;
       const cam = xrayFitCamera(b, XRAY.inst);
-      if (cam) cityVectorMap.easeTo(Object.assign(cam, { duration: 700 }));
+      if (cam && JSON.stringify(cam) !== XRAY.framed) xrayCut(cam);
     }
-    // A building the atlas has a drawing of: the flight goes straight to the camera that takes it all in. That camera was set
-    // only once the map had gone quiet, so for some seconds the building stood too near and, on a phone, half under the buttons
-    // at the top (user, 28 Dec 2026: "Move it lower"). XRAY.fit stands: the camera is set again if the band changes meanwhile.
-    function xrayFlyToModel(inst) {
+    // To a space's or an office's building: its drawing is asked for first, so the camera is set once, on the whole of it.
+    // Where the atlas has no drawing (or it is slow to come) the camera goes to the place, and xrayFit sets it when the
+    // building is found.
+    function xrayGoTo(inst) {
+      let gone = false;
       const go = m => {
-        if (!m || XRAY.fit !== inst || !isCityStreetViewActive || !cityVectorMap || typeof cityVectorMap.flyTo !== 'function') return;
-        const cam = xrayFitCamera(xrayFromModel(m), inst);
-        if (cam) cityVectorMap.flyTo(Object.assign(cam, { duration: 900 }));
+        if (gone || XRAY.fit !== inst || !isCityStreetViewActive || !cityVectorMap || typeof cityVectorMap.easeTo !== 'function') return;
+        gone = true;
+        xrayCut((m && xrayFitCamera(xrayFromModel(m), inst)) || { center: [inst.lon, inst.lat], zoom: 17.2, pitch: 55, bearing: 0, offset: xrayFlyOffset() });
+        xrayWhenSettled(inst);
       };
       const known = xrayModelOf(inst);
-      if (known === undefined) xrayModelLoad(inst).then(go); else go(known);
+      if (known !== undefined) { go(known); return; }
+      xrayModelLoad(inst).then(go);
+      setTimeout(go, 1200);
     }
     // A wall's lines: its foot, its top, and a standing edge where the wall turns a corner. A curved wall is mapped as many
     // short straight runs, and an edge at each of them made a fence of it (the Louvre); a turn under 20 degrees gets none.
@@ -9652,15 +9771,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       }
     }
     function xrayShellSet(segs, volumes) {
-      if (!cityVectorMap || typeof cityVectorMap.getSource !== 'function') return false;
-      let src = null;
-      try { src = cityVectorMap.getSource('xray-volume'); } catch (e) { src = null; }
-      const shell = cityScreenLayer('xray-shell');
-      if (!src || !shell) return false;
+      if (!cityVectorMap || typeof cityVectorMap.getLayer !== 'function') return false;
+      const walls = cityScreenLayer('xray-volume'), shell = cityScreenLayer('xray-shell');
+      if (!walls || !shell) return false;
       xrayOwn.segs = segs; xrayOwn.volumes = volumes;
-      const shut = r => (r.length && (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1]) ? r.concat([r[0]]) : r).map(p => [p[0], p[1]]);
-      const all = volumes.concat(xrayTown.volumes);
-      src.setData({ type: 'FeatureCollection', features: all.map(w => ({ type: 'Feature', properties: { b: w.b, h: w.h, c: w.c || 0 }, geometry: { type: 'Polygon', coordinates: w.rings ? w.rings.map(shut) : [shut(w.ring)] } })) });
+      walls.setVolumes(volumes.concat(xrayTown.volumes));
       shell.setSegments(xrayTown.segs.length ? segs.concat(xrayTown.segs) : segs);
       if (typeof window.resolveCityMarkerCollisions === 'function') window.resolveCityMarkerCollisions();
       return true;
@@ -9747,7 +9862,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       xrayTown.segs = segs; xrayTown.volumes = volumes; xrayTown.key = key;
       xrayShellSet(xrayOwn.segs, xrayOwn.volumes);
     }
-    function xrayTownSync() {
+    function xrayTownSync() { xrayTownDraw(); xrayKeepOut(); }
+    function xrayTownDraw() {
       if (!cityVectorMap || !isCityStreetViewActive || typeof cityVectorMap.getZoom !== 'function' || cityVectorMap.getZoom() < XRAY_TOWN_ZOOM) { xrayTown.drawn = new Map(); xrayTownSet([], [], ''); return; }
       if (!xrayLayersReady() || !cityScreenLayer('xray-shell')) return;
       if (!xrayTown.byId) { xrayTown.byId = new Map(); ALL_INSTITUTIONS.forEach(i => xrayTown.byId.set(String(i.id || i.name), i)); }
@@ -9801,6 +9917,48 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (typeof window.resolveCityMarkerCollisions === 'function') window.resolveCityMarkerCollisions();   // the names stand clear of what is drawn now
     }
     window.xrayTownSync = xrayTownSync;
+
+    // THE MAP'S LETTERING KEEPS CLEAR OF THE BUILDINGS (user, 29 Dec 2026, of SOUTH BANK running in under the National Theatre).
+    // The lettering is on the ground and the buildings stand over it. A layer of clear squares takes the place each building
+    // covers on the screen, walls and roof; it is the top one, so MapLibre places it first, and a name that would touch a
+    // square is not set. Worked out again where the camera comes to rest somewhere else, or when the buildings change.
+    let xrayKeepKey = '';
+    function xrayKeepOut() {
+      const map = cityVectorMap, CELL = 20, tr = map && map.transform;
+      if (!map || typeof map.addSource !== 'function' || !tr || !tr.pixelMatrix || !map.getLayer || !map.getLayer('xray-volume') || (map.isMoving && map.isMoving())) return;
+      const c = map.getCenter(), z = map.getZoom(), at = Math.pow(2, z) * 4;
+      const ids = [...xrayTown.drawn.keys()], open = XRAY.building ? XRAY.inst : null;
+      // The museums' name tags as well: they are set over the map's own names.
+      const box = document.getElementById('cityMapContainer').getBoundingClientRect();
+      const tags = [...document.querySelectorAll('#cityMapContainer .custom-inst-pin .inst-pin-label')].map(el => ({ el, r: el.getBoundingClientRect() }))
+        .filter(({ el, r }) => r.width && r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).opacity !== '0')
+        .map(({ r }) => [r.left - box.left, r.top - box.top, r.right - box.left, r.bottom - box.top]);
+      const key = [Math.round(c.lng * at), Math.round(c.lat * at), Math.round(z * 10), Math.round(map.getBearing() / 3), Math.round(map.getPitch() / 3), open ? open.id : '', xrayTown.key, tags.map(t => t.map(v => Math.round(v / 6)).join(',')).join(';')].join('|');
+      if (key === xrayKeepKey) return;
+      const m = tr.pixelMatrix, W = tr.worldSize, size = xrayMapSize(), cells = new Map();
+      ids.map(id => xrayTown.byId.get(id) || officeById(id)).concat(open || []).forEach(inst => {
+        const pts = inst && xrayTopOf(inst);
+        if (!pts) return;
+        const on = pts.map(([px, py, h]) => { const x = px * W, y = py * W, w = m[3] * x + m[7] * y + m[11] * h + m[15]; return w > 0 ? [(m[0] * x + m[4] * y + m[8] * h + m[12]) / w, (m[1] * x + m[5] * y + m[9] * h + m[13]) / w] : null; });
+        if (!on.every(Boolean)) return;
+        const hull = xrayHull(on), xs = hull.map(p => p[0]), ys = hull.map(p => p[1]);
+        const x0 = Math.floor(Math.max(Math.min(...xs), -60) / CELL), x1 = Math.floor(Math.min(Math.max(...xs), size.w + 60) / CELL), y0 = Math.floor(Math.max(Math.min(...ys), -60) / CELL), y1 = Math.floor(Math.min(Math.max(...ys), size.h + 60) / CELL);
+        for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) {
+          const x = (i + 0.5) * CELL, y = (j + 0.5) * CELL;
+          if (x1 - x0 < 2 || y1 - y0 < 2 || xrayInRing(hull, x, y)) cells.set(i + ',' + j, [x, y]);
+        }
+      });
+      tags.forEach(([l, t, rt, b]) => { for (let i = Math.floor(l / CELL); i <= Math.floor(rt / CELL); i++) for (let j = Math.floor(t / CELL); j <= Math.floor(b / CELL); j++) cells.set(i + ',' + j, [(i + 0.5) * CELL, (j + 0.5) * CELL]); });
+      try {
+        if (!map.getSource('xray-keepout')) {
+          map.addImage('xray-clear', { width: CELL, height: CELL, data: new Uint8Array(CELL * CELL * 4) });
+          map.addSource('xray-keepout', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addLayer({ id: 'xray-keepout', type: 'symbol', source: 'xray-keepout', layout: { 'icon-image': 'xray-clear', 'icon-allow-overlap': true, 'icon-padding': 1 } });
+        }
+        map.getSource('xray-keepout').setData({ type: 'FeatureCollection', features: [...cells.values()].map(p => { const g = map.unproject(p); return { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [g.lng, g.lat] } }; }) });
+        xrayKeepKey = key;
+      } catch (e) { /* the style is not ready: at the next rest */ }
+    }
 
     // A SPACE'S MARK AS ITS OWN FACADE (user, 17 Dec 2026: "make these icons look more like facades of museums its belongs
     // too"). Close in, the mark was a five-by-five glyph made from the space's name. Once the building is known (its file,
