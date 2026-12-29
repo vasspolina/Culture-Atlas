@@ -35,6 +35,7 @@ import buildings_by_hand as hand  # noqa: E402
 import office_points as op        # noqa: E402
 
 bm.SERVERS = bm.SERVERS[::-1]     # the main server first: on 27 Dec 2026 the French mirror let every request run out
+bm.SERVERS.insert(1, 'https://overpass.private.coffee/api/interpreter')     # both others refused on 29 Dec 2026
 ROOT = op.ROOT
 DEST = ROOT / 'assets' / 'offices'
 HAND = ROOT / 'tools' / 'by_hand_offices'
@@ -165,6 +166,11 @@ def entries():
 
 def mapped(o, elements):
     """What OpenStreetMap maps at the point: (model or None, is it a home)."""
+    for el in elements:             # a height too low for its own storeys (Tainan's city hall: 16 in 6 m) is a slip: the count stands
+        t = el.get('tags') or {}
+        h, n = bm.num(t.get('height')), bm.num(t.get('building:levels'))
+        if h and n and h / n < 2:
+            del t['height']
     near = [el for el in elements if (el.get('tags') or {}).get('building')]
     for el in near:
         for poly in bm.polygons(el):
@@ -261,12 +267,16 @@ def main():
             m = None
             if d is None:
                 unasked += 1
+                was = old.get(o['s']) if '--plain' in sys.argv else None
+                if was and (was['lat'], was['lon']) == (o['lat'], o['lon']) and o['s'] in parts:     # still plain; asked again next time
+                    m = json.load(open(DEST / (o['s'] + '.json'), encoding='utf-8'))
+                    m['kept'] = True
             else:
                 m, home = mapped(o, d['elements'])
                 if home:
                     homes += 1
                     continue
-            m = build(o, m)
+            m = m if m and m.pop('kept', None) else build(o, m)
             if m:
                 bad = hand.check(o, m)
                 if bad:
@@ -278,8 +288,6 @@ def main():
             out.append({**{k: v for k, v in o.items() if k not in ('keys', 'public')}, **({'m': 1} if m else {}), 'keys': o['keys']})
         if batch[0]['s'] not in kept:
             print(f'{count}/{len(es)}, {len(wrote)} drawn', file=sys.stderr, flush=True)
-    if unasked and '--plain' in sys.argv:
-        sys.exit(f'{unasked} not asked yet: run it again; the index is not written')
     for f in DEST.glob('*.json'):
         if f.stem != 'index' and f.stem not in wrote:
             f.unlink()

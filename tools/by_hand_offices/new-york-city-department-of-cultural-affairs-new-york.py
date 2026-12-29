@@ -17,8 +17,10 @@ def draw(h):
     part, W, D = h.part, 58.9, 46.0
     ring = h.mapped['o'][0]
     p = []
-    for lo, hi in ((0, 6.2), (6.2, 11.4), (11.4, 12.2), (12.2, 17.2), (17.2, 22.0), (22.0, 26.6), (28.2, 32.4)):
+    for lo, hi in ((0, 6.2), (6.2, 11.4), (11.4, 12.2), (26.6, 28.2), (28.2, 32.4)):
         p.append(part(ring, lo, hi))
+    for lo, hi in ((12.2, 17.2), (17.2, 22.0), (22.0, 26.6)):       # the wall stands back behind the columns
+        p.append(part(s.box(0, W, -D, 0), lo, hi))
     def wide(d, lo, hi):
         return part(s.box(-d, W + d, -D - d, d), lo, hi)
     p += [wide(0.5, 26.6, 27.4), wide(1.0, 27.4, 28.2), wide(0.7, 32.4, 32.9), wide(1.3, 32.9, 33.6)]
@@ -29,11 +31,12 @@ def draw(h):
     for sign, face in ((1, 0.0), (-1, -D)):
         o = lambda x: face + sign * x
         box = lambda a0, a1, x0, x1: s.box(a0, a1, *sorted((o(x0), o(x1))))
-        p.append(part(box(mid - 14.8, mid + 14.8, -1.2, 1.3), 11.0, 12.2))
+        p.append(part(box(mid - 14.9, mid + 14.9, -1.2, 2.3), 27.4, 28.2))
+        p.append(part(box(mid - 14.9, mid + 14.9, -1.2, 2.5), 32.9, 33.6))
         for c in cols:
-            p.append(part(s.circle(mid + c, o(0.35), 0.6, 10), 12.2, 26.6))
+            p.append(part(s.circle(mid + c, o(0.9), 0.62, 10), 12.2, 26.6))
         for c in (-6.0, 0, 6.0):                 # the three doors
-            p.append(part(box(mid + c - 1.7, mid + c + 1.7, -1.2, 0.5), 0, 7.4, 1.7, 'round'))
+            p.append(part(box(mid + c - 1.7, mid + c + 1.7, -1.2, 2.3), 0, 7.4, 1.7, 'round'))
         for c, w, t in ((-17.6, 1.4, 38.2), (-11.4, 1.4, 38.2), (-5.7, 1.4, 38.2), (0, 2.9, 41.4), (5.7, 1.4, 38.2), (11.4, 1.4, 38.2), (17.6, 1.4, 38.2)):
             p.append(part(box(mid + c - w, mid + c + w, -4.2, -0.4), 33.6, t, 1.6 if w < 2 else 2.4, 'gabled'))
         for c in (-20.6, 20.6):
