@@ -358133,12 +358133,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.tibetanmuseum.org/visit"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "address": "338 Lighthouse Avenue, Staten Island, NY 10306"
   },
   {
     "name": "Nicholas Roerich Museum",
@@ -358149,8 +358157,8 @@
     "sources": [
       "https://grantedai.com/org/nicholas-roerich-museum-136161674"
     ],
-    "lat": 40.8029,
-    "lon": -73.9691,
+    "lat": 40.802917,
+    "lon": -73.969017,
     "country": "USA",
     "city": "New York",
     "website": "https://www.roerich.org/",
@@ -358160,10 +358168,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7026138"
+          "https://www.openstreetmap.org/#map=19/40.802917/-73.969017"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
@@ -358530,8 +358538,8 @@
       "https://www.nyc.gov/site/dcla/about/pressrelease/PR-2025-01-28-DCLA-and-EDC-Cut-Ribbon-on-L10-Cultural-Center-Brooklyn.page",
       "https://www.nyc.gov/assets/dcla/downloads/pdf/FY25-CDF-Grantees.pdf"
     ],
-    "lat": 40.68675,
-    "lon": -73.97827,
+    "lat": 40.68644,
+    "lon": -73.97841,
     "country": "USA",
     "city": "New York",
     "website": "https://mocada.org/",
@@ -358544,10 +358552,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocoding.geo.census.gov/geocoder/"
+          "https://www.openstreetmap.org/#map=19/40.68644/-73.97841"
         ],
-        "basis": "US Census geocoder",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
@@ -358715,8 +358723,8 @@
       "https://dmarketforces.com/gcr-upgrades-dangote-industries-ratings-forecasts-debt-to-rise/",
       "https://theafricacenter.org/support/"
     ],
-    "lat": 40.79638889,
-    "lon": -73.94916667,
+    "lat": 40.796258,
+    "lon": -73.949199,
     "country": "USA",
     "city": "New York",
     "website": "https://theafricacenter.org/",
@@ -358729,15 +358737,23 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/The_Africa_Center"
+          "https://www.openstreetmap.org/#map=19/40.796258/-73.949199"
         ],
-        "basis": "Wikipedia",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
+      },
+      "address": {
+        "urls": [
+          "https://theafricacenter.org/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-29"
       }
     },
     "research_retrieved": "2026-12-25j",
     "grade": 4,
-    "grade_basis": "A funder tied to fossil fuels."
+    "grade_basis": "A funder tied to fossil fuels.",
+    "address": "1280 Fifth Avenue, New York, NY 10029"
   },
   {
     "name": "The Wolfsonian-FIU",
@@ -358881,12 +358897,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.heckscher.org/visit/"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "2 Prime Avenue, Huntington, NY 11743"
   },
   {
     "name": "American Visionary Art Museum",
@@ -358916,12 +358940,20 @@
         ],
         "basis": "Wikidata",
         "retrieved": "2026-12-25"
+      },
+      "address": {
+        "urls": [
+          "https://www.avam.org/visit"
+        ],
+        "basis": "the space's own site",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "address": "800 Key Highway, Baltimore, MD"
   },
   {
     "name": "Museum of Contemporary Art Jacksonville",
@@ -359500,8 +359532,8 @@
       "https://impala.digital/public/profiles/16-0796341",
       "https://www.mountainhomemag.com/2025/01/01/518041/pillars-of-the-community"
     ],
-    "lat": 42.0908,
-    "lon": -76.8025,
+    "lat": 42.090833,
+    "lon": -76.802569,
     "country": "USA",
     "city": "Elmira",
     "website": "https://www.arnotartmuseum.org/",
@@ -359511,10 +359543,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4795381"
+          "https://www.openstreetmap.org/#map=19/42.090833/-76.802569"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
@@ -372397,8 +372429,8 @@
     "sources": [
       "https://opencharities.uk/ew/1046374/files/2025-06-30-accounts.md"
     ],
-    "lat": 51.5439,
-    "lon": -0.1,
+    "lat": 51.543891,
+    "lon": -0.100434,
     "country": "UK",
     "city": "London",
     "website": "https://www.estorickcollection.com",
@@ -372412,10 +372444,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5401727"
+          "https://www.openstreetmap.org/#map=19/51.543891/-0.100434"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       },
       "address": {
         "urls": [
@@ -390844,8 +390876,8 @@
       "https://www.change.org/p/save-the-jazz-centre-uk",
       "https://www.southend.gov.uk/news/article/3520/now-open-explore-close-to-500000-incredible-objects-from-south-essex-at-the-southend-museums-collections-centre"
     ],
-    "lat": 51.54223,
-    "lon": 0.71066,
+    "lat": 51.54168,
+    "lon": 0.71063,
     "country": "UK",
     "city": "Southend-on-Sea",
     "website": "https://www.southendmuseums.co.uk/beecroft",
@@ -390856,10 +390888,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4879717"
+          "https://www.openstreetmap.org/#map=19/51.54168/0.71063"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       },
       "address": {
         "urls": [
@@ -391134,8 +391166,8 @@
     "sources": [
       "https://opencharities.uk/ew/1050792/files/2025-03-31-accounts.md"
     ],
-    "lat": 53.485555555,
-    "lon": -2.241944444,
+    "lat": 53.48555,
+    "lon": -2.24212,
     "country": "UK",
     "city": "Manchester",
     "website": "https://nationalfootballmuseum.com/",
@@ -391149,10 +391181,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2500370"
+          "https://www.openstreetmap.org/#map=19/53.48555/-2.24212"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       },
       "address": {
         "urls": [
@@ -391530,8 +391562,8 @@
       "https://www.change.org/p/formal-objection-to-section-73-p2026-0186-s73-quentin-blake-centre-for-illustration",
       "https://opencharities.uk/ew/1095210/files/2025-12-31-accounts.md"
     ],
-    "lat": 51.528416111,
-    "lon": -0.107658888,
+    "lat": 51.52868,
+    "lon": -0.10905,
     "country": "UK",
     "city": "London",
     "website": "https://qbcentre.org.uk/",
@@ -391544,10 +391576,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q23304808"
+          "https://www.openstreetmap.org/#map=19/51.52868/-0.10905"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       },
       "address": {
         "urls": [
@@ -391862,8 +391894,8 @@
       "https://operawire.com/britten-pears-arts-awarded-1-9-million-grant-for-snape-maltings-concert-hall-restoration/",
       "https://www.sizewellc.com/community/sizewell-creative/"
     ],
-    "lat": 52.1634,
-    "lon": 1.49636,
+    "lat": 52.163712,
+    "lon": 1.497687,
     "country": "UK",
     "city": "Snape",
     "website": "https://www.brittenpearsarts.org/",
@@ -391874,10 +391906,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7547298"
+          "https://www.openstreetmap.org/#map=19/52.163712/1.497687"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       },
       "address": {
         "urls": [
@@ -392362,8 +392394,8 @@
       "https://opencharities.uk/ew/313111/files/2025-06-30-accounts.md",
       "https://www.themoscowtimes.com/2023/04/09/debates-over-ukraine-war-rock-uk-universities-cultural-institutions-a80605"
     ],
-    "lat": 51.5182,
-    "lon": -0.1231,
+    "lat": 51.51826,
+    "lon": -0.12309,
     "country": "UK",
     "city": "London",
     "website": "https://www.pushkinhouse.org/",
@@ -392374,10 +392406,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7382027"
+          "https://www.openstreetmap.org/#map=19/51.51826/-0.12309"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       },
       "address": {
         "urls": [
@@ -393724,8 +393756,8 @@
     "sources": [
       "https://www.thedartmouth.com/article/2014/06/donor-puts-10-million-toward-hood-learning-center"
     ],
-    "lat": 43.70222222,
-    "lon": -72.28805556,
+    "lat": 43.70192,
+    "lon": -72.2874,
     "country": "USA",
     "city": "Hanover",
     "website": "https://hoodmuseum.dartmouth.edu",
@@ -393737,10 +393769,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q3140304"
+          "https://www.openstreetmap.org/#map=19/43.70192/-72.2874"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
@@ -412923,8 +412955,8 @@
       "https://www.alexandriava.gov/arts/arts-grant-opportunities",
       "https://www.nvfaa.org/support"
     ],
-    "lat": 38.80332,
-    "lon": -77.04177,
+    "lat": 38.80343,
+    "lon": -77.04184,
     "country": "USA",
     "city": "Alexandria",
     "website": "https://www.nvfaa.org/",
@@ -412939,10 +412971,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=201+Prince+St%2C+Alexandria%2C+VA+22314"
+          "https://www.openstreetmap.org/#map=19/38.80343/-77.04184"
         ],
-        "basis": "US Census Bureau geocoder for the street address; Wikidata is about 220 metres off",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
@@ -414260,8 +414292,8 @@
       "https://www.jmkac.org/about-us/",
       "https://www.wpr.org/news/trump-administration-cuts-impact-wisconsin-art-centers-national-endowment-arts"
     ],
-    "lat": 43.752222,
-    "lon": -87.709722,
+    "lat": 43.75254,
+    "lon": -87.71045,
     "country": "USA",
     "city": "Sheboygan",
     "website": "https://www.jmkac.org/",
@@ -414276,10 +414308,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6248642"
+          "https://www.openstreetmap.org/#map=19/43.75254/-87.71045"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
@@ -414442,8 +414474,8 @@
       "https://www.lywam.org/exhibitions-archive/cultivating-beauty/",
       "https://www.lywam.org/museums-in-wausau/"
     ],
-    "lat": 44.962,
-    "lon": -89.613,
+    "lat": 44.96278,
+    "lon": -89.61344,
     "country": "USA",
     "city": "Wausau",
     "website": "https://www.lywam.org/",
@@ -414454,10 +414486,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6519707"
+          "https://www.openstreetmap.org/#map=19/44.96278/-89.61344"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       }
     },
     "flags": null,
@@ -422307,8 +422339,8 @@
       "https://opencharities.uk/ew/276611/files/2025-03-31-accounts.md",
       "https://www.visit-nottinghamshire.co.uk//dbimgs/Harley%20Foundation%202026%20Exhibition%20Lineup.pdf"
     ],
-    "lat": 53.26228,
-    "lon": -1.1774,
+    "lat": 53.26203,
+    "lon": -1.178855,
     "country": "UK",
     "city": "Welbeck",
     "website": "https://www.harleygallery.co.uk/",
@@ -422323,10 +422355,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5658802"
+          "https://www.openstreetmap.org/#map=19/53.26203/-1.178855"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-29"
       },
       "year_founded": {
         "urls": [
