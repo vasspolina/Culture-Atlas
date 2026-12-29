@@ -1105,7 +1105,7 @@ mark.flag-epstein:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){color:#000!importa
 .gm-alert-mark:is(:hover,:focus-visible) .gm-alert-sheet{fill:var(--sh-mark)}
 
 /* What lies on the map has the map's ivory behind it, not the page's white (MAP_COLOURS in index.html, 27 Dec 2026). */
-:root:not([data-theme="dark"]) body:not(.gossip-mode-active) :is(#gmdMapCtl,#cityViewControlBanner,.maplibregl-ctrl-group){--sh-paper:#fffff3;--paper:#fffff3}
+:root:not([data-theme="dark"]) body:not(.gossip-mode-active) :is(#gmdMapCtl,#cityViewControlBanner,.maplibregl-ctrl-group){--sh-paper:#ffffff;--paper:#ffffff}
 
 @media (max-width:767px){
   #gmChips:not(#sh-x){top:0!important;left:0!important;right:0!important;height:auto!important;min-height:0!important;margin:0!important;
@@ -1889,7 +1889,7 @@ body.influence-mode-active :is(#gmdChips,#gmChips)>button:not([data-influence-me
 /* The tag is the map's paper with its outline and its words in one grey, that of the map's own names (user, 27 Dec 2026: "no need
    to make such a heavy color background ... outline and the text the same as the gray color"). The grade's colour is on the mark
    and on the building's roof. */
-#cityMapContainer.street-poster .inst-pin-label{--tag-ink:#404040;--tag-paper:#fffff3}
+#cityMapContainer.street-poster .inst-pin-label{--tag-ink:#404040;--tag-paper:#ffffff}
 :root[data-theme="dark"] #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#c0c0c0;--tag-paper:#151412}
 body.gossip-mode-active #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#000;--tag-paper:#ffeff1}
 :root[data-theme="dark"] body.gossip-mode-active #cityMapContainer.street-poster .inst-pin-label{--tag-ink:#cfcfba;--tag-paper:#000050}
