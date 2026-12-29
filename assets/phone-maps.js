@@ -1874,15 +1874,12 @@
       const marks = new Map();
       const viewport = $('globeViewport') || document.body;
       const canvas = $('globeCanvas');
-      // Each alert is a folded newspaper lying on the map, drawn the way the museums are: a parallel projection of the real thing
-      // (a 28 by 34 cm folded tabloid, its thickness drawn up so the fold shows at this size), white faces, near-black hairlines
-      // in two weights, no shading, and one flat colour, on the front page's picture (user, 27 Dec 2026: "draw ... the newspaper
-      // icon the same way as our illustration skill"). The same drawing for every alert, so it reads as news and not as a place.
-      const ALERT_ICON = '<svg class="gm-alert-px" viewBox="0 0 40 28.54" width="40" height="28.54" aria-hidden="true" focusable="false">'
-        + '<path class="gm-alert-sheet" d="M21.84 1L39 10.91L39 15.51L18.16 27.54L1 17.63L1 13.03zM1 13.03L18.16 22.94L39 10.91M18.16 22.94L18.16 27.54"/>'
-        + '<path class="gm-alert-line" d="M1 15.33L18.16 25.24L39 13.21M24.6 12.15L28.58 14.45M21.72 13.81L25.7 16.11M18.77 15.51L22.76 17.81M6.33 12.43L19.2 19.86"/>'
-        + '<path class="gm-alert-line" d="M21.84 3.48L34.71 10.91L31.65 12.68L18.77 5.25z"/>'
-        + '<path class="gm-alert-rim" d="M16.32 6.66L23.37 10.73L16.32 14.8L9.27 10.73z"/></svg>';
+      // Each alert is IBM Carbon's article icon ("blog", 32px: a picture over columns of text), its paths unchanged, in ink on a
+      // small white sheet so it reads over the map (user, 29 Dec 2026, in place of the folded newspaper drawn on 27 Dec 2026).
+      // The same icon for every alert, so it reads as news and not as a place.
+      const ALERT_ICON = '<svg class="gm-alert-px" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">'
+        + '<rect class="gm-alert-sheet" x=".6" y=".6" width="30.8" height="30.8"/>'
+        + '<path class="gm-alert-glyph" d="M4 24H14V26H4zM4 18H14V20H4zM26 14H6a2 2 0 01-2-2V6A2 2 0 016 4H26a2 2 0 012 2v6A2 2 0 0126 14zM6 6v6H26V6zM26 28H20a2 2 0 01-2-2V20a2 2 0 012-2h6a2 2 0 012 2v6A2 2 0 0126 28zm-6-8v6h6V20z"/></svg>';
       function paintMarks(alerts) {
         const want = new Map();
         alerts.forEach((x) => { const k = x.inst.id || x.inst.name; if (!want.has(k) && typeof x.inst.lat === 'number') want.set(k, x); });
