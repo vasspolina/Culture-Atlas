@@ -15894,7 +15894,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // A funder with no building on the map (assets/offices.js holds those that have one): the globe closes in on its city, set
     // in the middle of the map left over the half sheet.
     window.atlasZoomToFunder = (lon, lat, city) => setTimeout(() => {
-      const r = getCityTargetRadius(city), cr = canvas.getBoundingClientRect(), sheet = document.getElementById('dossier-bottom-sheet');
+      const r = Math.min(getMaxRadius(), getCityTargetRadius(city)), cr = canvas.getBoundingClientRect(), sheet = document.getElementById('dossier-bottom-sheet');
       const sheetH = Math.max(parseFloat(sheet?.style.getPropertyValue('--gm-h')) || 0, window.innerHeight * 0.45);   // it grows as the record fills
       // Under the top buttons and one row of filters. The row itself is not measured: it wraps for a moment as the sheet opens.
       const top = (document.getElementById('gmTopBtns')?.getBoundingClientRect().bottom || cr.top) + 30;
