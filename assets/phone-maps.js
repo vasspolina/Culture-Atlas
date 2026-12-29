@@ -1890,14 +1890,14 @@
             el = document.createElement('button');
             el.type = 'button';
             el.className = 'gm-alert-mark';
-            el.innerHTML = '<span aria-hidden="true">!</span>' + ALERT_ICON;
+            el.innerHTML = '<span aria-hidden="true">!</span>' + ALERT_ICON + '<b class="gm-alert-n" aria-hidden="true" hidden></b>';
             el.addEventListener('click', () => open(el.dataset.key));
             viewport.appendChild(el);
             marks.set(k, el);
           }
           el.dataset.key = x.key;
           el._x = x;
-          el.setAttribute('aria-label', 'Alert at ' + x.inst.name + ': ' + x.head);
+          el._said = null;
         });
       }
       (function follow() {
@@ -1911,15 +1911,35 @@
         // A filter on the map (assets/layers.js) hides the ring of a museum it does not keep, as it hides the museum's dot
         // (user, 28 Nov 2026: "show only independent"). The alert stays in the Latest list.
         const keep = ok && typeof window.atlasLayerKeep === 'function' ? window.atlasLayerKeep() : null;
+        // Alerts whose icons would overlap are one icon with their number, at the place of the first (the newest), and come
+        // apart as the map is zoomed in (user, 29 Dec 2026: "fix the overlapping alerts in Europe"). A group forms at 32px (52px
+        // sideways, for the number beside the icon) and parts 6px further out, so an icon at the edge does not flicker while the map turns.
+        const heads = [];
         marks.forEach((el) => {
           const x = el._x;
           // The map's own projection (window.__project, index.html): since the globe was centred under the atlas's name
           // (globeCY), half the canvas's height put each ring about 40px above its space (user, 20 Nov 2026: "fix overlap").
           const p = ok ? (window.__project ? window.__project(x.inst.lon, x.inst.lat) : project(x.inst.lon, x.inst.lat, r, w / 2, h / 2)) : null;
-          const on = !!(p && p.front) && (!keep || keep(x.inst));
+          const shown = !!(p && p.front) && (!keep || keep(x.inst));
+          const near = (q, d) => Math.abs(q.p.x - p.x) < d + 20 && Math.abs(q.p.y - p.y) < d;
+          const head = shown ? heads.find((q) => q.el === el._head && near(q, 38)) || heads.find((q) => near(q, 32)) : null;
+          el._head = head ? head.el : null;
+          if (head) head.all.push(x);
+          else if (shown) heads.push({ el, p, all: [x] });
+          const on = shown && !head;
           el.classList.toggle('is-on', on);
           el.tabIndex = on ? 0 : -1;
           if (on) el.style.transform = 'translate(' + (rect.left - vr.left + p.x) + 'px,' + (rect.top - vr.top + p.y) + 'px)';
+        });
+        heads.forEach(({ el, all }) => {
+          const said = all.length === 1 ? 'Alert at ' + all[0].inst.name + ': ' + all[0].head
+            : all.length + ' alerts: ' + all.map((x) => x.inst.name).join(', ');
+          if (el._said === said) return;
+          el._said = said;
+          el.setAttribute('aria-label', said);
+          const n = el.querySelector('.gm-alert-n');
+          n.hidden = all.length === 1;
+          n.textContent = all.length === 1 ? '' : all.length;
         });
       })();
 
