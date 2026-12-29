@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Retell the gossip items in the voice of Gossip mode: the `told` field of data/gossip_items.json.
 
-In Gossip mode the page shows an item's `told` in place of its `said` (user, 21 Nov 2026: "Retell in gossip voice", after
-"it just not changing content to gossip"). `said` stays the record: the chat model is given it, and the page shows it
+In Gossip mode the page shows an item's `told` in place of its `said`. `said` stays the record: the chat model is given it, and the page shows it
 outside Gossip mode and wherever an item has no `told` yet.
 
 The voice: an investigative journalist who talks the way a voice assistant with a character does. Quick and dry, a little

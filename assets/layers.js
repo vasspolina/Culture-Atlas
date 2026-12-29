@@ -8,8 +8,7 @@
 // funding map names, with the sponsor's or the person's name when the space is in focus or the view is close.
 (function () {
   const L = window.atlasLayers = { ties: false, flags: false, money: false, right: false, epstein: false, hq: false, people: false, propaganda: false, independent: false, artist: false, openbooks: false, bundle: false, flows: false, hulls: false, choro: false, glyphs: false, halos: false, lifted: false, flagged: false, years: null, choroMode: 'abroad', kinds: { gov: true, corp: true, found: true, priv: true }, pkinds: { today: true, historical: true } };
-  // No two layers share a colour, and none repeats a tier colour of the pins (menthol clean, magenta flagged, yellow unverified)
-  // (user, 6 Nov 2026). Open books was the clean tier's cyan and propaganda sat beside the flagged magenta. Every pair below,
+  // No two layers share a colour, and none repeats a tier colour of the pins (menthol clean, magenta flagged, yellow unverified). Open books was the clean tier's cyan and propaganda sat beside the flagged magenta. Every pair below,
   // and every layer against each tier colour and the person grey, is 21 or more apart in CIELAB (dE76) on both grounds.
   const COL = { gov: '#7c9bff', corp: '#63c4fd', found: '#ffa3c8', priv: '#ffe14d', flag: '#f9ab30', right: '#ff7b6e', epstein: '#d39bff', person: '#e5e7eb', prop: '#ff5fa0', indep: '#3fe05a', artist: '#b7d40c', open: '#0af0b0' };
   // Open books: the clean grade (tier A) — filings linked, no flagged funder or funding protest on record.
@@ -26,7 +25,7 @@
     return k;
   }
   window.atlasSelfKinds = selfKinds;
-  // Self-funded (moved here from the Influence map, user, 6 Dec 2026: "It shows cultural space rather sponsors"): a space
+  // Self-funded (moved here from the Influence map): a space
   // pays its own way when either
   //   - its accounts (the record's `finance`, read from a filed annual report) show at least half its income earned:
   //     tickets, shop, hire, sales, the money a place makes itself rather than is given; or
@@ -49,8 +48,8 @@
   const REDUCE = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const propGlow = () => (REDUCE() ? 1 : 0.975 + 0.175 * Math.sin(performance.now() / 3200 * Math.PI * 2));
   let propTimer = 0;
-  // Every flagged layer glows (user, 6 Nov 2026): flagged spaces, right-wing funders, the Epstein files and propaganda.
-  // No dot glows any more (user, 16 Nov 2026: "make dots do not glow"): the halos are gone, so nothing asks for frames.
+  // Every flagged layer glows: flagged spaces, right-wing funders, the Epstein files and propaganda.
+  // No dot glows any more: the halos are gone, so nothing asks for frames.
   const GLOWING = () => false;
   function propPulse() {
     if (!GLOWING() || REDUCE() || propTimer) return;
@@ -90,8 +89,7 @@
   }
   window.atlasShapePath = shapePath;
   // A space a filter keeps: its own pixel glyph (the mark index.html draws, atlasPixelGlyph) in ink on a square tile of the
-  // filter's colour, set over the space's own mark (user, 1 Dec 2026: "its still showing dots when filter is on instead of
-  // museum icon with background color coded"). The street map's glyph is 20px (r 9); the globe's follows its mark's size.
+  // filter's colour, set over the space's own mark. The street map's glyph is 20px (r 9); the globe's follows its mark's size.
   // `hollow` keeps the tile in the ground with an edge and glyph in the colour (a past propaganda use).
   function spaceTile(ctx, d, col, hollow) {
     const i = d.inst; if (!i) return;
@@ -151,13 +149,13 @@
   // about, over every grade, since the grade switch alone would hide most of them (a propaganda space is rarely graded
   // clean). A widest-reaching funder switched on narrows that further, to the spaces it funds. With nothing on, the map is
   // as it was.
-  // One at a time (user, 7 Nov 2026: "make filters above instead of layers, so if clicked it only shows what clicked"): the
+  // One at a time: the
   // six are a row of filters over the map, and picking one shows only what it is about. Picking the one that is on, or
   // All spaces, shows every space again. The boxes in the Layers menu are the same six, so they follow the same rule.
   const SPACE_TEST = {
     funding: i => { const rec = recById && recById.get(i.id); return !!(rec && rec.nodes.some(FUNDER)); },
     epstein: i => { const rec = recById && recById.get(i.id); return !!(rec && epsteinOf(rec).length); },
-    // Independent before Propaganda: this order is the chips' order over the map (user, 1 Dec 2026: "put independent first").
+    // Independent before Propaganda: this order is the chips' order over the map.
     independent: i => selfKinds(i).independent,
     propaganda: i => !!(i.propaganda && i.propaganda.length),
     // Spaces where a work was altered, taken off display or cancelled before opening (a record's `changed_works`).
@@ -165,7 +163,7 @@
     openbooks: i => isOpenBooks(i),
     artist: i => selfKinds(i).artist,
     self: i => isSelfFunded(i),
-    // Spaces with artists' images (user, 13 Nov 2026: "add filter that has places with images by artists"): the spaces the
+    // Spaces with artists' images: the spaces the
     // cultural space critique collection names, from assets/critique-gallery-data.js.
     images: i => !!(i && window.CRITIQUE_GALLERY && window.CRITIQUE_GALLERY.spaces[i.id])
   };
@@ -177,21 +175,20 @@
   window.atlasSpaceFilter = () => spaceLayersOn()[0] || null;
   // Make `key` the one filter on (null: none), and redraw.
   function applySpaceFilter(key) {
-    // Propaganda and Clean cannot be on together (user, 13 Nov 2026): the newer pick wins, so the grade goes off here.
+    // Propaganda and Clean cannot be on together: the newer pick wins, so the grade goes off here.
     if (key && CLASH[key] && GRADE === CLASH[key]) { GRADE = null; syncKey(); }
     spaceBoxes().forEach(inp => setBox(inp, inp.dataset.layer === key));
     refilter();
   }
   // A filter switched on tells the chat, which says what it shows and what can be learnt from it (index.html,
-  // atlasExplainFilter; user, 12 Nov 2026: "clicking filters need to pull info into chat").
+  // atlasExplainFilter).
   const explain = (kind, key) => { if (key) document.dispatchEvent(new CustomEvent('atlas:filter-explain', { detail: { kind, key } })); };
   window.atlasLayerDesc = key => {
     const inp = document.querySelector(`#layersPanel input[data-layer="${key}"]`), label = inp && inp.closest('label');
     const nm = label && label.querySelector('.layer-name'), ds = label && label.querySelector('.layer-desc');
     return { name: nm ? nm.textContent.trim() : key, desc: ds ? ds.textContent.trim() : '' };
   };
-  // The colour a space is coded in (user, 13 Nov 2026: "when filter clicked, make violet color a color of filter or actually
-  // always color code it"): the colour of the first chip over the map whose filter keeps it, in the chips' order (Epstein
+  // The colour a space is coded in: the colour of the first chip over the map whose filter keeps it, in the chips' order (Epstein
   // connections, Independent, Propaganda, Artist-run), else the colour of its grade (Clean, Flagged, Unverified). Epstein
   // connections reads the funding maps, which load on first use; until then a space is coded by the other filters, and
   // atlas:money tells the lists to code again once they are in. { key, color } for a filter, { grade } for a grade.
@@ -223,8 +220,7 @@
       b.addEventListener('click', () => window.atlasSetSpaceFilter(key && window.atlasSpaceFilter() === key ? null : key));
       host.appendChild(b);
     };
-    // Only a box marked data-chip gets a chip, and there is no All spaces chip (the four in index.html; user, 7 Nov 2026:
-    // "only keep these 4 on top"): pressing the chip that is on shows every space again, and the row fits beside the box.
+    // Only a box marked data-chip gets a chip, and there is no All spaces chip (the four in index.html): pressing the chip that is on shows every space again, and the row fits beside the box.
     list.filter(inp => inp.hasAttribute('data-chip')).forEach(inp => {
       const label = inp.closest('label'), nm = label && label.querySelector('.layer-name');
       const name = (nm ? nm.textContent : inp.dataset.layer).trim();
@@ -233,11 +229,10 @@
     // The phone adds its grade chips to the same row (assets/phone-maps.js) and keeps their state itself, so they are left out:
     // painted here they all showed pressed whenever the Images chip was pressed.
     // The influence map's own chips (assets/influence-mode.js) are left to it: marked pressed here, every one of them filled
-    // for a frame on each repaint until it put them back, a blink on every reload (user, 14 Dec 2026: "this is blinking
-    // when page reload, fix").
+    // for a frame on each repaint until it put them back, a blink on every reload.
     const paint = () => { const on = window.atlasSpaceFilter(); host.querySelectorAll('button:not([data-grade]):not([data-years]):not([data-influence-measure]):not([data-influence-kind]):not([data-influence-clear])').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer ? b.dataset.layer === on : !on))); };
     paint(); document.addEventListener('atlas:filter', paint);
-    // The row wraps rather than scrolls (user, 7 Nov 2026: "make the filters row not scroll, fit all on screen"), so its
+    // The row wraps rather than scrolls, so its
     // height varies with the width. It is published as --<id>-h on the root, and what sits under the row (the page's name
     // on the desktop, the Layers button and the colour key on a phone) is placed from it in assets/atlas.css.
     if (host.id && 'ResizeObserver' in window) {
@@ -262,7 +257,7 @@
     });
   }
   ['atlas:filter', 'atlas:letter-grade', 'atlas:list'].forEach(ev => document.addEventListener(ev, () => setTimeout(shownCount, 60)));
-  // The grade as a filter (user, 10 Nov 2026: "color key needs to be a filter as well"): the colour key's three rows are
+  // The grade as a filter: the colour key's three rows are
   // buttons, one on at a time, pressed again to show every grade. It narrows with whatever other filter is on.
   let GRADE = null;
   const gradeOf = i => (i.tier === 'A' || i.tier === 'B') ? i.tier : 'U';
@@ -275,8 +270,7 @@
     GRADE = g; syncKey(); refilter(); explain('grade', g); };
   keyRows().forEach(b => b.addEventListener('click', () => window.atlasSetGradeFilter(GRADE === b.dataset.grade ? null : b.dataset.grade)));
   syncKey();
-  // The funding grade, A to F, as a filter (user, 15 Nov 2026, of the list of the five grades: "make these into color coded
-  // clickable filters"). 1 to 5 as a record stores it (A, B, C, D, F); one on at a time, and it narrows with whatever other
+  // The funding grade, A to F, as a filter. 1 to 5 as a record stores it (A, B, C, D, F); one on at a time, and it narrows with whatever other
   // filter is on, as the key's Clean and Flagged do. The buttons are in index.html ("GRADE FILTERS"), which listens for
   // atlas:letter-grade to show which one is on.
   let LETTER = null;
@@ -360,7 +354,7 @@
     }).catch(() => { hqLoading = false; });
   }
 
-  // COMPANY LOGOS (user, 16 Nov 2026: "add logos in color code next to companies title on money map"). One sheet of
+  // COMPANY LOGOS. One sheet of
   // one-colour masks, built by tools/build_funder_logos.py from each company's logo on Wikidata (assets/funder-logos.png,
   // and assets/funder-logos.json: office key -> [x, y, w, h] in the sheet). On the map a mask is filled with the colour
   // its name is set in, so a logo is the company's colour code, not its own brand colours. A company with no logo on
@@ -506,7 +500,7 @@
   // Under the dots: the funding ties.
   const streetUp = () => !STREET && typeof window.getIsCityStreetViewActive === 'function' && window.getIsCityStreetViewActive();
   // The funder names round the space in focus (the money map's lists). On the street map they also show whenever the Influence
-  // map is on (user, 7 Dec 2026: "make the Influence map button turn on the funder names"): the mode draws its funders on the
+  // map is on: the mode draws its funders on the
   // globe only (index.html skips it under the street map), so a space opened from its record's Influence map button and seen
   // close in had a bare pin. On the globe the mode's own names stand, and this stays the money map's alone.
   const influenceUp = () => !!(window.isInfluenceModeActive && window.isInfluenceModeActive());
@@ -519,8 +513,7 @@
     // The funding views (assets/funding-views.js): bundles, flows, territories, flagged money and funders above the globe.
     if (window.atlasFundingViews) window.atlasFundingViews.under(ctx, project, r, cx, cy, sel, hov, baseRadius);
     // The money map is a map mode, not a web: its funders are set on the map as names, and no tie is drawn, with a space in
-    // focus or without one (user, 16 Nov 2026: "i dont think lines are needed"; then, of the whole web drawn over the globe
-    // once the space was let go: "this view still shows lines").
+    // focus or without one.
     if (L.money) return;
     if (!L.ties) { drawReach(ctx, project, r, cx, cy); return; }
     if (!recById) { loadMoney(); return; }
@@ -607,8 +600,7 @@
   }
 
   // A funder's or company's name on the map: plain text in the deeper step of its kind's colour, with a halo of ground round
-  // the letters as a printed map sets a name over a coastline, as the money mode sets its names. No filled block behind it
-  // (user, 16 Nov 2026: "no need of background for companies title").
+  // the letters as a printed map sets a name over a coastline, as the money mode sets its names. No filled block behind it.
   function haloName(ctx, text, x, y, col) {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = dark ? '#151412' : '#ffffff';
@@ -709,8 +701,7 @@
 
   // How many spaces name an office's funder: the bigger the diamond, the wider its reach.
   const orgReach = e => { if (e._reach === undefined) e._reach = keysOf(e).reduce((a, k) => a + (keyIndex.get(k) || []).length, 0); return e._reach; };
-  // A business's office mark is never drawn on a space's own icon (user, 7 Dec 2026, of the grey dots over Ian Potter in
-  // Melbourne: "dont put dots for bisiness on topp of museum icons"): a mark nearer an icon than SPACE_CLEAR pixels is moved
+  // A business's office mark is never drawn on a space's own icon: a mark nearer an icon than SPACE_CLEAR pixels is moved
   // straight out from it to that distance. Two passes, so a mark pushed off one icon onto the next is moved again.
   const SPACE_CLEAR = 16;
   function clearOfSpaces(pts, dots) {
@@ -815,7 +806,7 @@
       ctx.globalAlpha = rec ? 0.55 : 1; ctx.lineWidth = 0.8; ctx.fillStyle = col; ctx.strokeStyle = '#000';
       ctx.beginPath(); ctx.arc(px, py, s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.globalAlpha = 1;
-      // No number in the circle (user, 16 Nov 2026: "what is this mess of numbers, simplify"); a click still names the offices.
+      // No number in the circle; a click still names the offices.
       const names = list.slice(0, 3).map(e => e.n).join(', ') + (n > 3 ? ` and ${n - 3} more` : '');
       LM.push({ x: px, y: py, r: s + 3, col, label: `${e0.c}, ${e0.co}`, sub: `${n} funder offices`, sub2: names, ask: `Which funders are headquartered in ${e0.c}?`,
         go() { if (typeof window.flyTo === 'function') window.flyTo(mlon, mlat, baseRadius * (CLUSTER_AT + 1.5)); } });
@@ -823,8 +814,7 @@
     ctx.font = '400 15px "Atlas Serif", "Times New Roman", Times, "EB Garamond", serif';
     // Names: on blocks for the focused space's own funders and people. With nothing in focus, only a very close view names them,
     // as plain text on a halo, so the map is not covered in blocks.
-    // With the money map on, the offices are its companies and funders, so each dot carries its name at any zoom
-    // (user, 16 Nov 2026: "money map doesn't show ... companys names"), widest-reaching first, so where two names would
+    // With the money map on, the offices are its companies and funders, so each dot carries its name at any zoom, widest-reaching first, so where two names would
     // collide the bigger funder keeps its name; the one left out still names itself under a click.
     const veryClose = !rec && (L.money || r >= baseRadius * 30);
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -890,7 +880,7 @@
         spaceTile(ctx, d, COL.flag);
       });
       if (flagged) propPulse();
-      // No flagged count beside the city's label (user, 16 Nov 2026: "what are these orange numbers, delete"): the city's
+      // No flagged count beside the city's label: the city's
       // label already gives its count, and the flagged spaces show as orange dots.
     }
 
@@ -922,7 +912,7 @@
     // Both highlights on: the Epstein square sits to the right of the right-wing one, so a space in both shows both.
     // Neither is drawn under the Influence map, which shows funders and hides the spaces: the Funding connections box it
     // turns on (turnOn('money')) carries `right`, so every museum with a right-wing funder came up as a salmon disc ringed
-    // in paper over the funders' dots (user, 8 Dec 2026: "why do the dots have these white fills and outlines??").
+    // in paper over the funders' dots.
     const spacesHidden = influenceUp() && !STREET;
     if (L.right && recById && !spacesHidden) drawHighlight(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, COL.right, rec => rec.nodes.filter(RIGHT).map(n => n[0]), L.epstein ? -7 : 0, 'circle', 'Right-wing funder', rec => `Who funds ${rec.n}?`, true);
     if (L.epstein && recById && !spacesHidden) drawHighlight(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, COL.epstein, epsteinOf, L.right ? 7 : 0, 'circle', 'Named in the Epstein files', rec => `What is ${rec.n}'s Epstein link?`, true);
@@ -930,7 +920,7 @@
     // The offices step aside under Influence mode (assets/influence-mode.js), which draws the private funders at their
     // offices itself and places their names round each other. Left on, this layer drew a second set: coloured dots for every
     // office, public bodies too, and names that knew nothing of the mode's, so the two printed over each other across
-    // Europe (user, 17 Nov 2026: "Banca Transilvania" over "Komerční banka", "Puig" under the exit button).
+    // Europe.
     const influenceOn = !!(window.isInfluenceModeActive && window.isInfluenceModeActive());
     if ((L.hq || L.people) && !influenceOn) drawHq(ctx, project, r, baseRadius, cx, cy, sel, hov, boxes, dots);
     if (window.atlasFundingViews && recById) window.atlasFundingViews.over(ctx, dots, r, baseRadius, sel, hov, project, cx, cy, boxes);
@@ -958,16 +948,14 @@
   // The block naming the mark or line under the pointer is drawn last of all, over the city names (index.html calls this
   // after them; the street map calls it after the nodes), so nothing covers it.
   let TIP_BOXES = [];
-  // MONEY MODE (user, 16 Nov 2026: "make money map layer to look not papped on globe but like changing a map mode"; then,
-  // of a wash at 0.82 that left every other label, dot and glow showing through: "its very messy"). With the money map on
+  // MONEY MODE. With the money map on
   // and a space in focus, the map changes over. atlasLayersDraw keeps a copy of the canvas as it is before any space is
   // drawn (the land, the lines and the country names); here, after everything else, that copy goes back over the whole
   // canvas, so the other spaces, city names, glows and layers are gone rather than faded. On that clean map go the space in
   // focus (its dot and its name in plain ink) and its funders' names, in the deeper step of their kind's colour, each with
   // a halo of ground round the letters as a printed map sets a name over a coastline. No boxes and no lines. The alert
   // rings, which are buttons over the canvas, step aside too (html.atlas-money-mode in assets/atlas.css).
-  // WHERE THE NAMES GO (user, 16 Nov 2026: "put each funder at its real head office on the map, so the money visibly
-  // comes from New York, Zurich, Riyadh"). A funder with a head office on record (assets/hq.json) is set at that office:
+  // WHERE THE NAMES GO. A funder with a head office on record (assets/hq.json) is set at that office:
   // a small dot, the city's name in ink and under it the funders based there, in their kind's colour. Offices that
   // land within 24 px of each other share one list. A funder with no office on record is listed at the space itself,
   // under its name, so nothing is dropped; the space's list is the only one with no city above it. The country names
@@ -1065,7 +1053,7 @@
     if (el.classList.contains('atlas-money-mode') !== on) el.classList.toggle('atlas-money-mode', on);
     if (on) moneyExitBtn();
   }
-  // THE WAY OUT (user, 16 Nov 2026: "money map missing exit mode"). The mode is entered from a record's Money map button,
+  // THE WAY OUT. The mode is entered from a record's Money map button,
   // and the Layers menu that used to turn it off is gone, so nothing on screen left it. A pill at the map's foot, shown
   // only while the mode is on (html.atlas-money-mode in assets/atlas.css), turns the money map and its ties off and gives
   // back the full map. Escape does the same.
@@ -1081,7 +1069,7 @@
   }
   window.atlasExitMoney = exitMoney;
   // The way out shows for the old layer only. It also showed for Influence mode until the atlas began to open on the
-  // Influence map (user, 6 Dec 2026: "Switch influence map and museums", "So it lands on influence map"): the view a
+  // Influence map: the view a
   // visitor lands on has nothing to exit, and its button in the top bar, which reads Museums there, is the way across.
   // Escape no longer leaves it either, or closing a record with the key twice would change the map.
   const moneyOn = () => !!L.money;
@@ -1096,7 +1084,7 @@
     b.addEventListener('click', exitMoney);
     host.appendChild(b);
     // On a phone the map runs on under the chat dock, so a fixed distance from the map's foot put the pill on top of
-    // Share information (user, 28 Nov 2026: "The button on bottom overlaps fix"). The pill stands 12px over whatever part
+    // Share information. The pill stands 12px over whatever part
     // of the dock covers the map's foot, and keeps the CSS distance where nothing does.
     const place = () => {
       // The phone's map dock (#mobileStickyInputBar, with its own Share information) and the desktop's chat dock.
@@ -1132,8 +1120,7 @@
       exitMoney();
     });
   }
-  // MONEY MODE (user, 16 Nov 2026: "make money map layer to look not papped on globe but like changing a map mode"; then,
-  // of a wash at 0.82 that left every other label, dot and glow showing through: "its very messy"). With the money map on
+  // MONEY MODE. With the money map on
   // and a space selected, the map changes over. atlasLayersDraw keeps a copy of the canvas as it is before any space is
   // drawn (the land, the lines and the country names); here, after everything else, that copy goes back over the whole
   // canvas, so the other spaces, city names, glows and layers are gone rather than faded. On that clean map go the
@@ -1159,7 +1146,7 @@
     m.lists.forEach(({ g }) => { if (!g.home) dot(g.x, g.y, 3); });
     // The space's own dot and name, on the globe only. On the street map its pin (the pixel glyph) and its name's bubble are
     // already there, under this overlay, and the two were drawn again over them: a grey disc on The Bass's yellow glyph and a
-    // second "The Bass" over its bubble (user, 7 Dec 2026: "whats this? fix").
+    // second "The Bass" over its bubble.
     if (!STREET) {
       dot(m.d.x, m.d.y, 5);
       ctx.textAlign = 'center'; ctx.font = SPACE_FONT; ctx.lineWidth = 5;
@@ -1181,7 +1168,7 @@
     }));
     ctx.restore();
   };
-  // No longer drawn (user, 11 Nov 2026: "delete hovers"): the map shows no card under the pointer, on the globe or the street
+  // No longer drawn: the map shows no card under the pointer, on the globe or the street
   // map. A click on a mark still does what it did (asks the chat, or opens the funder's record in the sheet).
   window.atlasLayersDrawTip = function () {};
   void drawMarkTip; void TIP_BOXES;
@@ -1260,7 +1247,7 @@
   // ---- Offices as things you can pick: hit-testing, the connections in the data, and the selection ----
   const KIND_LABEL = { gov: 'Public funder', corp: 'Company', found: 'Foundation or individual donor', priv: 'Hedge fund or investor', person: 'Individual\u2019s office' };
   // A record can name its own kind: a public body the MoMA study ties to MoMA without paying it is not a "Public funder"
-  // (assets/influence-mode.js, user, 17 Nov 2026: "add the other public bodies too").
+  // (assets/influence-mode.js).
   const kindLabel = e => e.kindLabel || KIND_LABEL[e.kind === 'org' ? e.k : 'person'];
   // An office is keyed by funder key, and the same body can sit under two keys ('artscouncilengland|UK' and '|United Kingdom').
   const keysOf = e => { const ks = [e.key, ...(e.also || [])]; HQ.orgs.forEach(o => { if (o !== e && o.n === e.n && o.co === e.co) ks.push(o.key); }); return ks; };
@@ -1373,8 +1360,7 @@
     FUNDER_LIST = [...byKey.values()].filter(x => x.name).map(x => ({ key: x.key, name: x.name, k: x.k, n: x.ids.size }));
     return FUNDER_LIST;
   };
-  // THE MONEY MAP IS INFLUENCE MODE (user, 17 Nov 2026: "Influence mode is now money map. Combine the research. Make money map
-  // go into influence mode"). The mode (assets/influence-mode.js) draws every private funder with a head office on record,
+  // THE MONEY MAP IS INFLUENCE MODE. The mode (assets/influence-mode.js) draws every private funder with a head office on record,
   // not only the ones whose ledgers are read by hand. These two give it the funding maps' side: the spaces a funder key is
   // named on (every key the map groups with it), and every non-public office with the spaces its keys reach.
   const spacesOfKeys = keys => {
@@ -1390,8 +1376,7 @@
     const keys = [o.key, ...(o.also || [])];
     return { key: o.key, keys, name: o.n, k: o.k, hq: { n: o.n, c: o.c, co: o.co, lat: o.lat, lon: o.lon, a: o.a }, spaces: spacesOfKeys(keys) };
   }).filter(f => f.spaces.length) : []);
-  // Public funders join the Influence map too (user, 6 Dec 2026: "Add more information to influence map", and of the four
-  // things offered, "Public funders too"): governments, ministries, arts councils and cities, each at its office, with
+  // Public funders join the Influence map too: governments, ministries, arts councils and cities, each at its office, with
   // the spaces its keys reach. One entry per body: the same body can sit under two keys ('artscouncilengland|UK' and
   // '|United Kingdom'), so offices of one name in one country are one funder, under the first key, with every key's spaces.
   hq.publicFunders = () => {

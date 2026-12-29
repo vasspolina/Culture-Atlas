@@ -16,7 +16,7 @@
 // KV layout:
 //   chat:<hash>    answers sent to one address in the current hour (expires on its own)
 
-// OpenAI gpt-oss-120b since 8 Dec 2026 (user: "make the chat answers smarter"): a 120B open reasoning model with a
+// OpenAI gpt-oss-120b since 8 Dec 2026: a 120B open reasoning model with a
 // 128,000-token context (the page's grounding runs to about 40,000 tokens), $0.35 per million input tokens and $0.75 per
 // million output, about a cent and a half a question. Granite 4.0 H Micro (3B, chosen 18 Nov 2026) lost the thread of a
 // conversation and miscounted the records it was given; it stays as the fallback, so the chat still answers when the large

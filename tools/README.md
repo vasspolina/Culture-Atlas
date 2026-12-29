@@ -69,7 +69,7 @@ Each description below is the script's own docstring; read the script for detail
 | `ford_audit.py` | The Ford Foundation audit: writes `data/ford_audit/` and applies its corrections; `--layer` rebuilds the influence layer for the Ford and edited lines only, `--links` sets the Ford funder-link counts. |
 | `build_influence.py` | Step 1 of the sender view: |
 | `build_live_feed.py` | Write assets/live.json, the latest reports on the spaces, from institutions.json. |
-| `build_moma_influence.mjs` | Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map (user, 17 Nov 2026: |
+| `build_moma_influence.mjs` | Copies what the MoMA Influence Map study says about each funder, trustee, agency and protest into the Influence map. |
 | `build_money_maps.py` | Build assets/money-maps.json, the data behind money-maps.html. |
 | `build_people_batches.py` | Cut institutions.json into research batches for data/people_prompt.md. |
 | `build_studies.py` | Build assets/studies.json, the data behind studies.html, from the Sponsor Atlas case studies and `data/studies_added.json` (`--added-only` adds just the latter to the current file). |

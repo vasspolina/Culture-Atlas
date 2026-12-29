@@ -5,11 +5,10 @@ Each office is drawn from, in this order:
   1. tools/by_hand_offices/<slug>.py, a drawing by hand, with draw(h) as tools/buildings_by_hand.py describes it;
   2. the building OpenStreetMap maps at the address (tools/building_models.py), its parts and roofs;
   3. nothing here: the page then stands the street tiles' own outline and height, as it does for a museum.
-A flat roof gets a parapet, a rim a metre wide and a metre high, so its edge is two parallel lines: Polina's references of
-27 Dec 2026 (Kazumasa Yamashita's Face House, the plans with double-lined walls). A building OpenStreetMap maps in many
+A flat roof gets a parapet, a rim a metre wide and a metre high, so its edge is two parallel lines. A building OpenStreetMap maps in many
 parts keeps its own roof line.
 A plain block (at most three parts) whose storeys OpenStreetMap counts is drawn storey by storey, a line round the building at
-each floor (Polina, 28 Dec 2026, of an office that was one blank box: "it's missing the details"). The count is the mapped one,
+each floor. The count is the mapped one,
 or a published one in data/office_storeys.json, never a guess from the height; over 24 storeys a line stands for every second or third floor, so a tower does not go black.
 A building mapped as a home is not drawn and its point is dropped (tools/office_points.py says why), except a public body's or one
 the map marks as an office: Arts Council England has a floor of a building in Manchester mapped as apartments.

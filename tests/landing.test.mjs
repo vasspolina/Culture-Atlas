@@ -1,5 +1,4 @@
-// Where the atlas opens (assets/landing.js; user, 6 Dec 2026: "Switch influence map and museums", "So it lands on
-// influence map"). A plain address opens on the Influence map. These tests hold the other half of the rule: an address
+// Where the atlas opens (assets/landing.js). A plain address opens on the Influence map. These tests hold the other half of the rule: an address
 // that names something of the museums' still opens on the museums, so no link made before the change lands elsewhere.
 import test from 'node:test';
 import assert from 'node:assert/strict';

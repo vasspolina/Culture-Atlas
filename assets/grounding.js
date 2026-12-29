@@ -78,7 +78,7 @@
         (f.url ? '. Source: ' + f.url : ''));
     }
     if (i.funder_links && i.funder_links.length) fin.push('Funders also named at other museums on the atlas: ' + i.funder_links.filter(function (x) { return x && x.funder; }).map(function (x) { return x.funder + ' (' + x.institutions + ' museums)'; }).join(', '));
-    // records_note ("What it publishes") is not given to the chat: deleted from the record as slop (user, 16 Nov 2026).
+    // records_note ("What it publishes") is not given to the chat: deleted from the record as slop.
     if (i.statutory_filings_url) fin.push('Statutory filings: ' + i.statutory_filings_url);
     else if (i.audit_dossier_url) fin.push('Statutory filings: ' + i.audit_dossier_url);
     parts.push(section('FUNDING AND FINANCES', fin));
@@ -207,8 +207,7 @@
     return '<place_summary>\n' + lines.join('\n') + '\n</place_summary>';
   }
 
-  // Why a record carries no grade, in the words every count of ungraded records is followed by (user, 20 Nov 2026: "713 of
-  // 2,091 spaces are ungraded. Say why ... so it reads as honesty, not a gap"). tools/grade_funding.py leaves a record
+  // Why a record carries no grade, in the words every count of ungraded records is followed by. tools/grade_funding.py leaves a record
   // ungraded when no source outside the museum lists its funders; most of them still carry the museum's own funding line.
   var UNGRADED_WHY = 'no outside source lists their funders yet';
 

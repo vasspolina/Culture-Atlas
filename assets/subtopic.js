@@ -10,7 +10,7 @@
     { key: 'cafe', label: 'café', ask: /\b(caf[eé]|restaurant)\b/i, held: /\b(caf[eé]|restaurant)\b/i },
     { key: 'garden', label: 'garden', ask: /\b(gardens?|sculpture park)\b/i, held: /\b(gardens?|sculpture park)\b/i },
     // The record's propaganda list is not one of the text fields, so "How is Museum für Deutsche Geschichte used for propaganda?"
-    // was answered "The Atlas holds no record on the used propaganda of ..." while the record held it (user, 30 Nov 2026).
+    // was answered "The Atlas holds no record on the used propaganda of ..." while the record held it.
     { key: 'propaganda', label: 'propaganda', ask: /\bpropagand/i, held: /\bpropagand/i }
   ];
   var FIELDS = ['highlight', 'funding', 'watch', 'why_flagged', 'curatorial_focus', 'governance_details', 'architecture_status', 'description'];
@@ -35,7 +35,7 @@
 
   // Any other thing asked about a space ("symbol of the museum", "who is the director at MoMA"): the words left once the space's
   // name and the question's own words are cut out. Only the record answer's last branch uses it, after funding, hours, flags and
-  // the rest have had their turn, so the visitor gets an answer to what was asked and not the whole record again (user, 4 Nov 2026).
+  // the rest have had their turn, so the visitor gets an answer to what was asked and not the whole record again.
   // A question with nothing left ("tell me about it", "what is this museum") is about the space as a whole and gets null.
   var STOP = new Set(('a an the of at in on for to from by with and or about tell me us more show give find what whats what\'s who whos ' +
     'is are was were be does do did has have had can could would should will it its it\'s this that these those there here please ' +
@@ -93,7 +93,7 @@
     return '<sub_topic>\nThe visitor asked about the ' + topic.label + ' of ' + inst.name + ', not about the museum as a whole. Answer about the ' + topic.label + ' in the first sentence. ' +
       (held.length
         ? 'The record text that mentions it, and all you may say about it:\n' + held.map(function (s) { return '- ' + s; }).join('\n') + '\nDo not add funders, amounts, dates or claims that these lines do not hold, and do not fall back on the space\'s grade or general record.'
-        : 'The record text holds nothing on it. Say so in one sentence (' + noRecordText(topic, inst) + '), then answer about the ' + topic.label + ' from your own knowledge, opening that part with the words "From general knowledge," and giving no figure, date or name you are not sure of (user, 9 Nov 2026: the model fills the gap). Do not give the space\'s grade, funding or general record in its place.') +
+        : 'The record text holds nothing on it. Say so in one sentence (' + noRecordText(topic, inst) + '), then answer about the ' + topic.label + ' from your own knowledge, opening that part with the words "From general knowledge," and giving no figure, date or name you are not sure of. Do not give the space\'s grade, funding or general record in its place.') +
       '\n</sub_topic>\n\n';
   }
 

@@ -113,7 +113,7 @@ export function createApp({
     return storeNote(req, res, next, result, 'Review submitted for the editor to read. It appears here once approved.');
   });
 
-  // A place the atlas is missing (user, 18 Nov 2026). Stored PENDING as kind "new-place" with no placeId, so it never
+  // A place the atlas is missing. Stored PENDING as kind "new-place" with no placeId, so it never
   // shows as a review; the editor reads it on reports-admin.html and adds the place to the atlas by hand.
   app.post('/api/new-places', (req, res, next) => {
     const result = validateNewPlace(req.body, institutions);
@@ -144,7 +144,7 @@ export function createApp({
     }
   });
 
-  // What readers added lately, across the atlas (user, 6 Dec 2026): the newest approved reviews, each with the id and
+  // What readers added lately, across the atlas: the newest approved reviews, each with the id and
   // name of the record it is filed under, so the page can list them and open each one's place. Reviews only: a new place
   // the editor accepted is added to the atlas by hand and is never listed. A review stored before places had ids is
   // matched to its record by name, as the place's own list does, and one whose place the atlas no longer has is left

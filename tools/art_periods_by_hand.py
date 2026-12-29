@@ -1,7 +1,6 @@
 """Spaces the rules of tools/build_art_periods.py cannot read, read by hand on 7 Dec 2026.
 
-The user, 7 Dec 2026, on a funder's "What art it backs" row that ended "Not stated. 1 museum: ACMI / the atlas does not
-yet say what these show": "looks like slop or undeveloped feature". 188 spaces had first words the rules do not parse
+188 spaces had first words the rules do not parse
 ("A museum of screen culture", "Villa at Hroznová 14", "National museum devoted to Pablo Picasso"), so each was read here,
 once, by its own record.
 
@@ -121,7 +120,7 @@ BY_HAND = {
 
 
 # ---- Art spaces the rules read as art but cannot date ----
-# The user, 7 Dec 2026: "fix the Period not stated ones too". 515 art spaces had no period. Each record was read
+# 515 art spaces had no period. Each record was read
 # whole on 7 Dec 2026 and given the periods a sentence of it names: a period or century, dated works, or artists
 # whose working years are well known. A building, a founding date or a donor never counts. Where the record names
 # nothing, the space stays undated: the famous ones among them (the Louvre, the Met, the National Gallery) need a
@@ -494,7 +493,7 @@ PERIODS_BY_HAND = {
 
 
 # ---- Collection sentences added on 7 Dec 2026 ----
-# The user, 7 Dec 2026: "research the nulls too". Each space below had no sentence about its collection. One was
+# Each space below had no sentence about its collection. One was
 # researched from a page opened that day, checked against that page (SLOP.md) and added to its overview; the entry
 # quotes its opening words. These win over the rules: the checker read each sentence against its page, while the rules
 # misread long ranges ("from the 12th to the early 20th century" gave the Prado modern art alone).
@@ -649,7 +648,7 @@ COLLECTION_BY_HAND = {
     'yale-university-art-gallery': (['ancient', 'old', 'c19', 'modern', 'contemporary'], 'Its collection runs from ancient times to the present'),
     'yemisi-shyllon-museum-of-art-lagos': (['ancient', 'old', 'c19', 'modern', 'contemporary'], 'Its collection runs from the pre-colonial period to the'),
     'ze-dos-bois-zdb-lisbon': ('mixed', 'It produces and shows contemporary art, with newly commissioned'),
-    # The last 8 art spaces with no period, researched on 7 Dec 2026 (user: "research the last 8 undated ones too").
+    # The last 8 art spaces with no period, researched on 7 Dec 2026.
     'kaohsiung-museum-of-fine-arts-kaohsiung': (['modern', 'contemporary'], 'A 2023 show from its collection traced Greater Kaohsiung'),
     'frist-art-museum-nashville': (['c19', 'modern', 'contemporary'], 'Its exhibitions have ranged from The Impressionist Revolution: Monet'),
     'national-asian-culture-center-acc-gwangju': (['modern', 'contemporary'], "The Asia Culture Museum's permanent exhibition presents the experience"),

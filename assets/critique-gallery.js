@@ -3,13 +3,12 @@
 // credit, note or source page names a space the atlas has a record for are in it.
 //
 // With the layer on (Layers panel, "Artists’ images"), each of those spaces gets a diamond ring on the globe, and pointing
-// at it opens a card with its images (user, 13 Nov 2026: "pop ups on map, like a layer when hovering a space"). This is
+// at it opens a card with its images. This is
 // the one hover card on the map, and it shows only while the layer is on; a click on the space still opens its sheet as
 // before. A thumbnail or Open gallery opens the gallery, which steps through the space's images (arrows, swipe, keys).
 // Touch screens have no hover: the record carries the same images in an Artists' images row (critiqueGalleryRowHtml).
 //
-// On a desktop the images show in the chat window, not over the map (user, 15 Nov 2026: "the images can show in chat
-// window when user hovers map"): pointing at a marked space lays its images over the right column, one large picture with
+// On a desktop the images show in the chat window, not over the map: pointing at a marked space lays its images over the right column, one large picture with
 // its title and artist under it and the rest as a strip, as a gallery site shows an exhibition's picture beside its list
 // when a name is pointed at. The column keeps the picture while the pointer travels from the map into it; leaving it, or
 // pointing at empty map, gives the conversation back. Where the column is not on screen the card over the map is kept.
@@ -45,7 +44,7 @@
   // A diamond ring around the dot: told by its shape, not its colour, so it reads beside the tier circles, squares and
   // triangles. Ink on a paper halo, so it holds on the globe's black and on the light theme's white alike.
   // At world zoom the map draws one dot per city and leaves most spaces out, so a diamond tied only to the dots on
-  // screen showed nothing until a city was zoomed into (user, 13 Nov 2026: "dont see any changes"). A space with no dot
+  // screen showed nothing until a city was zoomed into. A space with no dot
   // drawn is placed from its own coordinates with the page's projection, on the visible side of the globe only.
   let recs = null;
   const recFor = id => {
@@ -99,7 +98,7 @@
   function popHtml(id, sp) {
     const shown = sp.images.slice(0, 4);
     const more = sp.images.length - shown.length;
-    // One image fills the card's width, so a single picture is not a 96px strip (user, 14 Nov 2026: "image is too small");
+    // One image fills the card's width, so a single picture is not a 96px strip;
     // several sit in a row at 160px. The single one offers the full file too, since the 480px thumb is soft at card width.
     const one = sp.images.length === 1;
     return `<p class="critique-pop-name space-name">${e(sp.name)}</p>
@@ -248,8 +247,8 @@
     img.src = im.src; img.width = im.w; img.height = im.h;
     // The caption is the hand-written one of assets/critique-captions.js, as on artists-images.html: the work, the people,
     // what the picture is and where, then the photographer when the credit names one. The raw credit is not printed: it
-    // restated the title and the artist the two lines above already give (user, 14 Nov 2026: "the description is a slop"),
-    // and neither is the collection's type label, which read the same way (user, 15 Nov 2026: "slop?").
+    // restated the title and the artist the two lines above already give,
+    // and neither is the collection's type label, which read the same way.
     const c = window.critiqueCaption(im);
     img.alt = `${c.title}, ${c.who}`;
     dlg.querySelector('.cg-cap').innerHTML = `<p class="cg-project">${e(c.title)}</p>

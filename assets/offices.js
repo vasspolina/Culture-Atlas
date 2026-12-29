@@ -1,6 +1,4 @@
-// The funders' head offices as places on the map (user, 27 Dec 2026: "draw the funders' offices also. Same way as the
-// museums ... either clicking with one click or with the hover, I could see the connections between funder and other
-// places, museums, and with the click, I could zoom in on the funder's office").
+// The funders' head offices as places on the map.
 // assets/offices/index.json (tools/office_buildings.py) lists the offices whose building is known, found from the address on
 // record; assets/offices/<slug>.json draws one. An office with no such address is not here, and its funder's dot opens the
 // record as before. Private people's and families' offices are never here.

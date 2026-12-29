@@ -118,8 +118,7 @@ def grade(rec):
         return 4, f'A funder tied to {phrase_list(heavy)}.'
     if ties or objections:
         # The label beside the grade already says no funder is flagged, so the sentence names only what is on record. It used to
-        # open "No flagged funder, but on record:" and list the flag names, which the chat read back word for word (user, 14 Nov
-        # 2026: "this text is a slop").
+        # open "No flagged funder, but on record:" and list the flag names, which the chat read back word for word.
         return 3, f"The record holds {phrase_list(ties + objections)}."
     if tier == 'B':
         return 3, 'A funder worth knowing about, outside the flagged categories.'

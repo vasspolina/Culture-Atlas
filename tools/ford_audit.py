@@ -1,5 +1,4 @@
-"""Ford Foundation audit (user, 6 Dec 2026: "Audit and improve all Ford Foundation records ... make every connection
-historically, financially and institutionally precise").
+"""Ford Foundation audit.
 
 Holds the evidence gathered for the audit and applies it. Run from the repository root:
 
@@ -517,8 +516,7 @@ def apply_found(rows):
     for r in rows:
         if not r['grant_id'].startswith('FF-'):
             continue
-        # No "An amount not shown" opener and no "purpose not shown in the index" (user, 19 Dec 2026, slop check of the funder
-        # card): a grant with no amount is "A grant", one with no purpose ends at its dates.
+        # No "An amount not shown" opener and no "purpose not shown in the index": a grant with no amount is "A grant", one with no purpose ends at its dates.
         amt = f"${r['amount']:,}" if r['amount'] is not None else 'A grant'
         when = ''
         if r['start'] and r['end']:

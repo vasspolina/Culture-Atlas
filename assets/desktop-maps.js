@@ -1,10 +1,8 @@
-// Desktop layout after a maps app (user, 4 Nov 2026: "make the desktop version of atlas now function like google map,
-// keep features"). The globe fills the window left of the Details and Chat panel, which sits at the right edge and
+// Desktop layout after a maps app. The globe fills the window left of the Details and Chat panel, which sits at the right edge and
 // stays open ("just move this to the right and keep it open"). A search box floats at the top left: it finds spaces
 // and cities as you type and flies to them, and anything else goes to the curator as a question. The layers sit as
 // chips beside it and as a square Layers tile at the bottom left. Zoom, your location and the world view are buttons
-// at the bottom right. Gossip mode, Dark and Images stay words in the head bar and New chat stays in the panel (user, 17 Nov 2026: "do not
-// fold buttons like this on desktop"; the Menu of release 724 is gone). Only windows 768px and wider are
+// at the bottom right. Gossip mode, Dark and Images stay words in the head bar and New chat stays in the panel. Only windows 768px and wider are
 // touched; the phone keeps assets/phone-maps.js. The look is in assets/atlas.css, "DESKTOP: MAPS APP".
 (function () {
   'use strict';
@@ -228,8 +226,7 @@
     }
 
     // ---- The filter row beside the box ---------------------------------------------------------------------------
-    // All spaces, then one chip per filter from the Layers menu, one at a time (user, 7 Nov 2026: "make filters above
-    // instead of layers, so if clicked it only shows what clicked"). assets/layers.js builds the row and owns the rule, so
+    // All spaces, then one chip per filter from the Layers menu, one at a time. assets/layers.js builds the row and owns the rule, so
     // the chips and the menu's boxes always agree; the funding views stay in the menu, they draw lines and are not filters.
     const chips = document.createElement('div');
     chips.id = 'gmdChips';
@@ -274,7 +271,7 @@
     zoom.lastChild.dataset.mapZoom = 'out';
     // World view resets the globe itself: the header's name now opens the front page (intro.html).
     ctl.appendChild(mk('gmdWorld', 'World view', ICON.globe, () => { if (typeof window.resetGlobeView === 'function') window.resetGlobeView(); }));
-    // Turn and tilt (user, 26 Dec 2026: "make sure I can rotate the map somehow, like Google Maps"). The buttons' tips also
+    // Turn and tilt. The buttons' tips also
     // name the drag that does it. Tilt is the street map's alone: the world map is flat.
     const DRAG_TIP = ', or drag with the right button or Shift';
     [['gmdTurnLeft', 'Turn the map left', ICON.turnL, 1], ['gmdTurnRight', 'Turn the map right', ICON.turnR, -1]].forEach(([id, label, icon, dir]) => {
@@ -299,7 +296,7 @@
     placeLocate();
     window.addEventListener('resize', placeLocate);
 
-    // ---- The index column's list of places (THE SHEET; user, 10 Nov 2026: "Yes, build both") ---------------------
+    // ---- The index column's list of places (THE SHEET) ---------------------
     // The column at the left is the sheet's index. Under the search line, the filters and Layers it lists the places the
     // map is showing: every city with its count at the world view, a country's cities inside a country, a city's spaces
     // (each with a dot in its grade's colour) inside a city. A filter that is on narrows the list as it narrows the map.
@@ -310,7 +307,7 @@
     idx.innerHTML = '<h2 id="shIndexTitle" class="sh-index-title title-small"></h2><input id="shIndexFind" type="text" autocomplete="off" spellcheck="false" aria-label="Find in this list"><ul class="sh-index-list"></ul>';
     document.body.appendChild(idx);
     const idxTitle = idx.querySelector('h2'), idxList = idx.querySelector('ul');
-    // A line to find a name in the list (user, 10 Nov 2026: "add search here"): the list narrows as you type, Enter opens
+    // A line to find a name in the list: the list narrows as you type, Enter opens
     // the first name left, Escape clears. It is emptied when the list changes from cities to a city's spaces or back.
     const idxFind = idx.querySelector('input');
     let idxQuery = '', idxScope = '';
@@ -319,8 +316,7 @@
       if (e.key === 'Enter') { e.preventDefault(); const first = idxList.querySelector('.sh-index-row:not(.sh-index-back)'); if (first) first.click(); }
       else if (e.key === 'Escape' && idxFind.value) { e.preventDefault(); idxFind.value = ''; idxQuery = ''; renderIndex(true); }
     });
-    // (A title block stood over the list, the place in large italic with its counts; the user had it deleted, 10 Nov 2026.
-    // The list's band says what it lists and how many.)
+    // The list's band says what it lists and how many.
     const plural = (n, one, many) => n.toLocaleString('en-GB') + ' ' + (n === 1 ? one : many);
     const low = (v) => String(v || '').toLowerCase().trim();
     let byCity = null;
@@ -332,7 +328,7 @@
       insts.forEach((i) => { if (!i || !i.name) return; const k = low(i.city); if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(i); });
       return byCity;
     }
-    // g0 is the space's grade, 0 to 5 (0: none), which colours the row (user, 19 Nov 2026; assets/sheet.css).
+    // g0 is the space's grade, 0 to 5 (0: none), which colours the row.
     const idxRow = (name, right, tier, current, fn, g0) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
@@ -411,10 +407,9 @@
     setInterval(() => renderIndex(false), 500);
     renderIndex(true);
 
-    // ---- The latest reports, in the index column (THE SHEET; user, 10 Nov 2026: "pull articles on the left as
-    // well, no need bottom button") ---------------------------------------------------------------------------------------
+    // ---- The latest reports, in the index column (THE SHEET) ---------------------------------------------------------------------------------------
     // The reports the foot bar's strip used to name one at a time are listed under the places, every one of them, newest
-    // first, in a list that scrolls (user, 10 Nov 2026: "reports also need to be able to scroll"): each its headline on up
+    // first, in a list that scrolls: each its headline on up
     // to two lines and, indented, how long ago and its space. A report opens the reports panel at it; the line under the
     // list opens them all. The list comes from assets/phone-maps.js (window.atlasReports), which also keeps the panel.
     const rep = document.createElement('nav');
@@ -425,7 +420,7 @@
     const repList = rep.querySelector('ul'), repFoot = rep.querySelector('.sh-reports-foot');
     const openReport = (key) => { if (typeof window.atlasOpenTopStory === 'function') window.atlasOpenTopStory(key); };
     let repKey = '';
-    // The reports follow the filters over the map (user, 13 Nov 2026: "make it filter reports by epstein connections"):
+    // The reports follow the filters over the map:
     // with a filter or a grade on, only the reports about the spaces it keeps are listed, and the title names the filter.
     // Funding reads the funding maps, which load on first use; until then the list is empty, and it fills in
     // when layers.js fires atlas:filter again after the load.
@@ -482,8 +477,7 @@
     document.addEventListener('atlas:money', renderReports);
     renderReports();
 
-    // ---- Closing and opening the index column (user, 13 Nov 2026: "add cross here to close this panel and put open
-    // button on top to open it like in claude") ------------------------------------------------------------------------
+    // ---- Closing and opening the index column ------------------------------------------------------------------------
     // A cross at the column's top right closes it: the search line, the filters, Layers, the places, the reports and the
     // colour key go, and the map takes the width. A sidebar mark at the top left of the head bar opens it again, as
     // Claude's sidebar does. Only where the column exists (1080px and wider); the choice is remembered in this browser.
@@ -513,14 +507,12 @@
     }
     colClose.addEventListener('click', () => setCol(true, true));
     colOpen.addEventListener('click', () => setCol(false, true));
-    // The page loads with the column closed, the chat beside the map (user, 15 Nov 2026: "make it load like this", a screenshot
-    // of the chat and the map alone). A visitor who opened the column keeps it open: only their own '0' says so.
+    // The page loads with the column closed, the chat beside the map. A visitor who opened the column keeps it open: only their own '0' says so.
     let colStart = true;
     try { colStart = localStorage.getItem(COL_KEY) !== '0'; } catch (_) {}
     setCol(colStart, false);
 
-    // ---- What the atlas is, at the map's top right (user, 10 Nov 2026: "use this typesetting but with times to put tagline
-    // and explain what atlas does in right corner of the map space") ------------------------------------------------------
+    // ---- What the atlas is, at the map's top right ------------------------------------------------------
     // Set flush right: the counts underlined with a small italic
     // "in" between them, the tagline in italic, then each thing the atlas does as a small italic lead-in before a large
     // phrase. The counts are the atlas's own: its spaces, and the cities the list of places shows.
@@ -538,7 +530,7 @@
       const map = cityIndex();
       if (!insts.length || !map) return false;
       const cities = (g('ALL_CITIES_REGISTRY') || []).filter((c) => c && c.name && (map.get(low(c.name)) || []).length).length;
-      // The map's top right (user, 10 Nov 2026): a first line of two
+      // The map's top right: a first line of two
       // underlined phrases with a small joining word and a small figure after them;
       // a short paragraph whose first line steps in from the right, ending on an underlined italic credit; a small italic
       // "with"; then two large names, each with a tiny italic tag at its top left. The atlas's name is the
@@ -556,8 +548,7 @@
       tag.querySelector('.pt-credit').addEventListener('click', () => { const sw = window.setWorkspaceTab || g('setWorkspaceTab'); if (typeof sw === 'function') sw('chat'); const w = $('workInput'); if (w) w.focus(); });
       const syncNames = () => { const on = typeof window.atlasSpaceFilter === 'function' ? window.atlasSpaceFilter() : null; document.querySelectorAll('#shTagline .pt-big, #shStrip .pt-big').forEach((b) => b.setAttribute('aria-pressed', String(on === b.dataset.layer))); };
       tag.querySelectorAll('.pt-big').forEach((b) => b.addEventListener('click', () => { if (typeof window.atlasSetSpaceFilter === 'function') window.atlasSetSpaceFilter(window.atlasSpaceFilter() === b.dataset.layer ? null : b.dataset.layer); syncNames(); }));
-      // The paragraph, "with" and the names run on one line in a band under the map, over the foot bar (user, 11 Nov 2026: "put this below map in one
-      // line"); the name and count stay at the top right. placeChips() fits the line to the map's width.
+      // The paragraph, "with" and the names run on one line in a band under the map, over the foot bar; the name and count stay at the top right. placeChips() fits the line to the map's width.
       strip.textContent = '';
       tag.querySelectorAll('.pt-para, .pt-with, .pt-lineup').forEach((el) => strip.appendChild(el));
       if (!syncNames.on) { document.addEventListener('atlas:filter', syncNames); syncNames.on = true; }
@@ -569,7 +560,7 @@
     }
     if (!renderTagline()) { const tt = setInterval(() => { if (renderTagline()) clearInterval(tt); }, 500); setTimeout(() => clearInterval(tt), 20000); }
 
-    // ---- Where the filter pills go (user, 11 Nov 2026: "these can go on top of map section") ------------------------
+    // ---- Where the filter pills go ------------------------
     // At the map's top left, in the room the block at its top right leaves; when that room is narrower than the widest
     // pill (a narrow window or a wide chat), they go to the map's bottom left instead. sheet.css reads the variables.
     function fitStrip() {
@@ -580,7 +571,7 @@
       if (Math.abs(next - fs) >= 0.1) strip.style.setProperty('--ps-fs', next + 'px');
     }
     // The question box grows with what is typed, as Claude's does: one line to start, up to two fifths of the window,
-    // then it scrolls (user, 11 Nov 2026: "chat need to expand and work like claude chat UI UX"). Enter sends and
+    // then it scrolls. Enter sends and
     // Shift+Enter starts a new line already (index.html). An inline !important height beats the sheet's layered rules.
     const wi = $('workInput');
     // placeChips calls this twice a second. Setting the box to 0px and back each time made the browser lay out the whole
@@ -605,16 +596,13 @@
       if (sb) sb.addEventListener('click', () => { setTimeout(growInput, 0); setTimeout(growInput, 120); });
       window.addEventListener('resize', growInput);
     }
-    // The grade filters join the filter pills at the top, after the others, and the colour key goes (user, 11 Nov 2026:
-    // "add clean flagged verified filter to the top to other filters and delete color key"). They drive the same grade
+    // The grade filters join the filter pills at the top, after the others, and the colour key goes. They drive the same grade
     // filter the key's rows did (assets/layers.js atlasSetGradeFilter). Rebuilt if the row is ever redrawn.
-    // Unverified is not a filter (user, 15 Nov 2026: "delete images filter and unverified").
-    // The five funding grades, A to F, in place of Clean and Flagged (user, 19 Nov 2026: "color code all text and map dots
-    // for each grade"): the map's colours are now the grades', so its filters are too. Each chip drives the same grade filter
+    // Unverified is not a filter.
+    // The five funding grades, A to F, in place of Clean and Flagged: the map's colours are now the grades', so its filters are too. Each chip drives the same grade filter
     // as the list of grades (assets/layers.js atlasSetLetterGrade); one at a time, pressed again for every space. The data-grade
     // values are 1 to 5, as a record stores them; assets/layers.js leaves any chip with data-grade alone when it repaints.
-    // One grade chip, grade A, named Untainted funding, in place of the five (user, 1 Dec 2026: "delete grades from filters,
-    // just add one for grade a and call it Untainted funding"; then of Grade F: "rename grade f filter as well", "Flagged").
+    // One grade chip, grade A, named Untainted funding, in place of the five.
     // Each drives the same grade filter, set to 1 or 5.
     // Named by the grade (a review of the page, 5 Dec 2026: the chips and the letters under How grades work were two words for
     // one filter): "Grade A, untainted" and "Grade F, flagged".
@@ -668,10 +656,10 @@
       set('--sh-chips-t', top ? `${Math.round(v.top + pad * 0.6)}px` : 'auto');
       // At the foot they stand above the scale bar and the coordinates the globe draws there (15px figures whose tops reach
       // about 49px up from the map's foot); a pad's height left the pills over "0 … km" (20 Nov 2026). 20px lower than that
-      // since 1 Dec 2026 (user: "drop filter 20px down").
+      // since 1 Dec 2026.
       set('--sh-chips-b', top ? 'auto' : `${Math.round(window.innerHeight - v.bottom + Math.max(pad, 60) - 20)}px`);
       // At the foot they also keep left of the street map's scale bar, which stands at the map's bottom right at their height;
-      // the last pill ran into its figure (user, 30 Nov 2026). Its room is its widest (110px bar, padding and rules), as it
+      // the last pill ran into its figure. Its room is its widest (110px bar, padding and rules), as it
       // changes length with the zoom.
       const sc = document.querySelector('#cityMapContainer.street-poster .maplibregl-ctrl-scale');
       const s = sc && sc.getClientRects().length ? sc.getBoundingClientRect() : null;
@@ -679,8 +667,7 @@
       // to World the row wrapped differently, and a tap where Flagged had been landed on Closed 2006–2026). The row has one
       // width in every view, so each pill stays where it was.
       if (s && s.right > v.left) scaleRoom = Math.round(v.right - Math.min(s.left, s.right - 124));
-      // On the Influence map the row and its colour key run the map's full width, up to the zoom buttons (user, 8 Dec 2026:
-      // "make this full bleed"): kept to the street map's room, the nine filters stood five rows deep in a narrow column
+      // On the Influence map the row and its colour key run the map's full width, up to the zoom buttons: kept to the street map's room, the nine filters stood five rows deep in a narrow column
       // with the right half of the map's foot empty. A street map's scale bar, when one shows, still keeps its room.
       const ctl = $('gmdMapCtl'), c = ctl && ctl.getClientRects().length ? ctl.getBoundingClientRect() : null;
       const bleed = document.body.classList.contains('influence-mode-active') && !(s && s.right > v.left) && c && c.left > v.left;

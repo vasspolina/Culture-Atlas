@@ -1,4 +1,4 @@
-/* Links open beside the atlas (user, 19 Nov 2026: "make culture atlas open links in the app"). A click on a link that leaves
+/* Links open beside the atlas. A click on a link that leaves
    the atlas (a source under a chat answer, a funder, press or record link, a place's website) opens the page in a pane at the
    window's right, over the map, with the chat still in sight at the left. The pane has the page's host, "Open in new tab" and a close button; its left edge can be dragged, or focused and
    moved with the arrow keys. On a phone the pane covers the whole screen.
@@ -70,7 +70,7 @@
     built = true;
     pane = el('section', { id: 'shWeb', 'class': 'sh-web', role: 'region', 'aria-label': 'Linked page', hidden: '' });
     bar = el('div', { 'class': 'sh-web-bar' });
-    // No back, forward or reload buttons (user, 7 Dec 2026: "what are these controls fix delete"): a link clicked in the
+    // No back, forward or reload buttons: a link clicked in the
     // atlas opens its page here, and the close button returns to the atlas.
     host = el('span', { 'class': 'sh-web-host', 'aria-live': 'polite' });
     newTabB = el('a', { 'class': 'sh-web-btn sh-web-newtab', target: '_blank', rel: 'noopener noreferrer', 'data-no-pane': '', 'aria-label': 'Open in new tab', title: 'Open in new tab' });
@@ -252,8 +252,7 @@
     return nativeOpen.apply(window, arguments);
   };
 
-  // The top bar's map controls close the pane, since it covers the map they change (user, 20 Nov 2026: "if i press top
-  // menu button switch to influence map"): Influence map, and the title that goes back to the map.
+  // The top bar's map controls close the pane, since it covers the map they change: Influence map, and the title that goes back to the map.
   var MAP_CONTROLS = '#topInfluenceBtn, #mobileInfluenceBtn, #topBrandLogoBtn, #mobileTopBrandBtn';
   document.addEventListener('click', function (e) {
     if (!pane || pane.hidden || !e.target || !e.target.closest) return;

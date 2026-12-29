@@ -131,8 +131,7 @@
   // ---- A crowded spot: everything under the pointer, each one pickable ----
   // The list is a callout, as the map's own names are (index.html, drawPillLabel: an ink bubble, the name in the ground's
   // colour, a tail toward its mark). Its tail points at the spot that was clicked and the box stands beside it, so the spot
-  // stays in view (user, 20 Nov 2026: "design this", a screenshot of the plain white box laid over the spot and the city
-  // names). The heading says how many and of what; where funders and museums share the spot they are listed under their own
+  // stays in view. The heading says how many and of what; where funders and museums share the spot they are listed under their own
   // small heads, and a museum's line then gives only its city, since its head already says what it is.
   // Keyboard: the box takes focus when it opens (no row is picked for you); Up and Down move between the rows, Home and End
   // go to the first and last, Tab walks the rows and the close button, Escape or a click elsewhere closes it, and focus goes
@@ -299,7 +298,7 @@
     return h('li', null, b);
   };
 
-  // The record is set like a space's record (user, 2 Nov 2026): the name over a rule, then two columns, a third and two thirds. In the head
+  // The record is set like a space's record: the name over a rule, then two columns, a third and two thirds. In the head
   // the Ask in chat pill is on the left and the place, address, note and source on the right. Under the head each part is a row under a
   // hairline: Names, then each connections group, its title on the left and its items on the right. All the classes are the space record's,
   // so the funder's record takes its typesetting (sizes, rhythm, the narrow one-column form) from the same rules.
@@ -340,21 +339,20 @@
       h('div', { class: 'head-grid' }, h('div', { class: 'head-side record-actions record-action-row' }, ask, goIn), h('div', { class: 'head-main' }, info ? h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Info' }, info) : null)));
 
     const rows = h('div', { class: 'prose-part d-rows', role: 'region', 'aria-label': 'Names and connections' });
-    // A row is shown only when it has something in it: no 'no other name', 'no space', 'None' lines (user, 3 Nov 2026).
+    // A row is shown only when it has something in it: no 'no other name', 'no space', 'None' lines.
     // While the offices load, the slot stays empty rather than showing a "Loading…" row; fill() runs again once they arrive.
     if (ready) {
       // The spellings the funding lines use for this funder: they find its gifts in each space's record. They are not
-      // listed: the "Also written" row is gone (user, 28 Nov 2026: "whats this", then "remove it").
+      // listed: the "Also written" row is gone.
       // `sn` is the profile's short name (tools/build_hq.py): one more spelling the records can use for this funder.
       const names = hq().names(e).concat(e.sn && !hq().names(e).some(n => n.toLowerCase() === e.sn.toLowerCase()) ? [e.sn] : []);
-      // The profile: what the funder is ('Who this is' on a person's page: user, 29 Nov 2026, a title says what is under it; a person's
-      // office is an org record with kindLabel 'Individual donor', tools/build_hq.py), where its money comes from, what it gives to culture, each a sentence from a
+      // The profile: what the funder is ('Who this is' on a person's page), where its money comes from, what it gives to culture, each a sentence from a
       // source opened for it, with those sources under them; then the dated facts the influence study read.
       if (pf) {
         const said = [pf.what, pf.arts].filter(Boolean);
         if (said.length) rows.append(row('hqWhatT', e.kind === 'person' || e.kindLabel === 'Individual donor' ? 'Who this is' : 'What it is', '', h('div', { class: 'hq-prose' }, said.map(t => h('p', { class: 'no-indent', text: t })))));
         // A sentence that says where the money comes from ("BP's money comes from producing ... oil and gas") needs no title
-        // saying it too (user, 19 Dec 2026: "these titles are redundand"); a line that does not ("Car sales: revenue of ...")
+        // saying it too; a line that does not ("Car sales: revenue of ...")
         // keeps it. Both are marked hq-money, so the influence map's record can take them in (assets/influence-mode.js).
         if (pf.money) {
           const prose = h('div', { class: 'hq-prose' }, h('p', { class: 'no-indent', text: pf.money }));
@@ -372,10 +370,10 @@
       const at = cite ? sp.findIndex(s => s.rec.id === cite) : -1;
       if (at > 0) sp.unshift(sp.splice(at, 1)[0]);
       const group = (id, title, list, build) => { if (list.length) rows.append(row(id, title, '', listOf(list, build, LIST_SHOWN))); };
-      // The row's title is the relation, not a count ("Funds 1 space": user, 9 Nov 2026, "Slop"); the list under it is the count.
+      // The row's title is the relation, not a count ("Funds 1 space"); the list under it is the count.
       group('hqConnSpaces', e.kind === 'org' ? 'Funds' : 'Named on', sp, spaceRow);
       if (e.kind === 'org') {
-        // No "Funds alongside" row (user, 6 Dec 2026: "Looks like a slop", then "Cut it everywhere"): the other funders on the same
+        // No "Funds alongside" row: the other funders on the same
         // museums, with a count of shared museums, said nothing a visitor could use.
         group('hqConnPeople', 'Named with these museums in the Epstein files', rel.people, r => officeRow(r.e, r.shared));
       }
@@ -393,8 +391,7 @@
     openFor = e;
     // Influence mode draws its own funders and asks for no office layer. A funder opened there from its link (?funder=) or
     // the search asked for none either, and got one: the office layer's box is Funding connections, so the whole filter came
-    // on with it and every flagged museum of the funder's sat on an orange tile (user, 21 Dec 2026: "why is there a yellow
-    // otline"). While the mode is on no office layer is turned on, whoever opens the record.
+    // on with it and every flagged museum of the funder's sat on an orange tile. While the mode is on no office layer is turned on, whoever opens the record.
     const influenceOn = typeof window.isInfluenceModeActive === 'function' && window.isInfluenceModeActive();
     if (!e.noOffice && !e.noLayer && !influenceOn) hq().showLayer(e);
     hq().select(e);
@@ -422,8 +419,7 @@
     document.dispatchEvent(new CustomEvent('atlas:record', { detail: { closed: !!(restore || byVisitor) } }));
   }
   // ---- A city's place sheet ----
-  // A tap on a city opens its sheet, as a maps app opens a place's (user, 11 Nov 2026: "when a place or pin drops the info
-  // shows in sheet not like on hover"). It takes the funder's record's panel and host, so it sits in the Details tab: the
+  // A tap on a city opens its sheet, as a maps app opens a place's. It takes the funder's record's panel and host, so it sits in the Details tab: the
   // right column on a desktop, the record sheet at its peek height on a phone. It holds what the city's hover slip held:
   // the city, its country, and its spaces by name, the large ones first, each a button that opens that space's record.
   const SIZE_RANK = { XL: 0, L: 1, M: 2, S: 3, XS: 4 };

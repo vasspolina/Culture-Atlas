@@ -1,4 +1,4 @@
-// Open questions (user, 6 Dec 2026: "How to invite users to work on content, think of Wikipedia", then "Let's do that").
+// Open questions.
 // "Share information" asks for everything at once. A small question that a visitor, a neighbour or a former member of staff
 // can answer in a minute gets an answer, as "citation needed" does on Wikipedia. Each record is asked two or three, chosen
 // from what that record leaves open:

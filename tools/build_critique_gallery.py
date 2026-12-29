@@ -29,7 +29,7 @@ FULL, THUMB = 2400, 480
 MID = 1200
 # The images the atlas shows while it loads (assets/load-image.js picks one at random): strong, legible pieces at 1000px or
 # more, saved again at 1400px so the picture at 40% of a desktop screen stays sharp without the weight of the full file.
-# Mostly memes and caricatures (user, 15 Nov 2026: "use mostly memes and caricatures on load"): ten of the thirteen are
+# Mostly memes and caricatures: ten of the thirteen are
 # cartoons, caricatures or meme-like posters (Conde and Beveridge's cartoon, the ArtLeaks Gazette drawings, W.A.G.E.'s
 # MISSING poster); the other three are Trbuljak's Retrospective, the W.A.G.E. survey poster and the Artist Placement Group.
 # The ArtLeaks drawings under 1000px (1965, 1971, 1976, 1979) are left out by the 1000px rule above.
@@ -37,8 +37,7 @@ MID = 1200
 SPLASH = [1810, 1826, 1840, 1854, 1861, 1868, 1905, 1916, 1925, 1946, 1811, 1874, 1906]
 SPLASH_SIZE = 1400
 
-# No low-resolution or blurry images (user, 15 Nov 2026: "do not add low res or blurry images", then "crop, blurry" of the
-# Gaba cover). A source under MIN_LONG pixels on its long side is left out by rule: the images page sets a picture about
+# No low-resolution or blurry images. A source under MIN_LONG pixels on its long side is left out by rule: the images page sets a picture about
 # 700px wide, twice that on a dense screen, and a smaller file is enlarged to fill it. LEFT_OUT are the ones the rule
 # cannot see, found by looking at every image at full size: a file its source had already enlarged, a strip cut out of
 # a larger picture, a photograph that is itself out of focus. They are left out of the map layer and the page alike.

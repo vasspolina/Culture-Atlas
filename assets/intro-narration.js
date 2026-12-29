@@ -1,7 +1,5 @@
-/* The empty chat narrates what the atlas does (user, 13 Nov 2026: "make chat at the beginning explain while typing what
-   Leaving it on the table is doing as narration"). The opening line is typed out under the chat's title,
-   with the suggested questions under them. The diagram that once built beside them was taken out the same day (user: "dont do
-   that illustration add questions prompts underneath").
+/* The empty chat narrates what the atlas does. The opening line is typed out under the chat's title,
+   with the suggested questions under them. The diagram that once built beside them was taken out the same day.
 
    Layout never moves while it types: every sentence is laid out at full length from the start, and the untyped letters
    are only hidden, so the question list under it is measured once against its final height. A screen reader gets the
@@ -10,11 +8,10 @@
 (function () {
   'use strict';
 
-  // The homepage's line under its heading, "Who funds the cultural spaces you visit?" (user, 30 Nov 2026). It took the
+  // The homepage's line under its heading, "Who funds the cultural spaces you visit?". It took the
   // place of six sentences on what a record holds, the grades and the Share information form. Five more lines in the same
-  // form take turns with it, one per load (user, 30 Nov 2026: "add more text options introducing atlas main concept for
-  // intros on load"), each on one side of the atlas: the funders, the flyer, the grades, the search, the spaces with little
-  // record. The flyer line is the user's (30 Nov 2026), also in the share form's first question (assets/chat-share.js).
+  // form take turns with it, one per load, each on one side of the atlas: the funders, the flyer, the grades, the search, the spaces with little
+  // record. The flyer line is also in the share form's first question (assets/chat-share.js).
   // The grade line follows "How grades work" in index.html. The count is kept in localStorage; without storage the first
   // line is shown. The last two words of each line are joined by a no-break space, as the first one was.
   var INTROS = [
@@ -60,8 +57,7 @@
     box.classList.add('is-done');
   }
 
-  // The typing runs on from the last sentence into the suggested questions (user, 14 Nov 2026: "combine the intro and
-  // suggestions so it all looks like intro and types like intro"). The questions are the buttons index.html renders into
+  // The typing runs on from the last sentence into the suggested questions. The questions are the buttons index.html renders into
   // the same greeting; they stay buttons. While the typing runs the greeting carries .intro-pending, which hides (but
   // still lays out) every question not yet reached, so nothing moves. index.html renders the list again on a resize and
   // swaps single questions after checking them: the observer marks the ones already typed before the next paint, and a

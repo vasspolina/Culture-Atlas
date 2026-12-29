@@ -34,7 +34,7 @@
       .act{color:var(--sh-ink)!important;text-decoration:none!important;cursor:pointer!important}
       .act::before{content:"– "}
       .act:hover{color:var(--sh-hover)!important}
-      /* The bar stays at the top while the page scrolls (user, 13 Nov 2026: "keep the top bar with buttons"), with the
+      /* The bar stays at the top while the page scrolls, with the
          view switch in it, as the atlas keeps its head bar. */
       header.top{position:sticky!important;top:0!important;z-index:10!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
         gap:0 var(--sh-pad)!important;flex-wrap:wrap!important;min-height:var(--sh-head)!important;padding:0 var(--sh-pad)!important;
@@ -58,7 +58,7 @@
       .ai-group .label{display:flex!important;justify-content:space-between!important;gap:var(--sh-pad)!important;align-items:baseline!important}
       .ai-group h2{margin:0!important}
       .ai-group .ai-tie{margin:0 0 var(--sh-s-lh)!important;max-width:40em!important}
-      /* Learn more: the work's background story, closed until asked for (user, 15 Nov 2026). The summary is an action like
+      /* Learn more: the work's background story, closed until asked for. The summary is an action like
          the others, a word opening with an en dash that turns blue under the pointer; open, it is in italic and says so. */
       .ai-more{margin:calc(var(--sh-s-lh) * -1) 0 var(--sh-s-lh)!important;max-width:40em!important}
       .ai-more summary{display:block!important;list-style:none!important;cursor:pointer!important;color:var(--sh-ink)!important;width:fit-content!important}
@@ -67,7 +67,7 @@
       .ai-more summary:hover{color:var(--sh-hover)!important}
       .ai-more[open] summary{font-style:italic!important}
       .ai-more p{margin:calc(var(--sh-s-lh) / 2) 0 0!important;text-wrap:pretty!important}
-      /* Two pictures to a row (user, 13 Nov 2026: "make two per row"). */
+      /* Two pictures to a row. */
       .ai-grid{list-style:none!important;margin:0!important;padding:0!important;columns:2!important;column-gap:var(--sh-pad)!important}
       .ai-grid li{break-inside:avoid!important;margin:0 0 var(--sh-s-lh)!important}
       .ai-grid button{display:block!important;width:100%!important;line-height:0!important;cursor:zoom-in!important;background:var(--sh-stone-2)!important}
@@ -76,15 +76,14 @@
       .ai-cap{margin:calc(var(--sh-s-lh) / 4) 0 0!important}
       .ai-cap span{display:block!important}
       .ai-cap .t,.zv-cap .t{font-style:italic!important}
-      /* Grid or one by one, on a phone only (user, 13 Nov 2026: "on mobile should be able to change from grid to just one
-         by one"). Two columns at 390px leave each picture about 170px wide, too small to read a poster or a map, and the
+      /* Grid or one by one, on a phone only. Two columns at 390px leave each picture about 170px wide, too small to read a poster or a map, and the
          caption runs to four lines under it; one by one gives both the full measure. Desktop keeps its columns. */
       .layout{display:none!important;gap:0 var(--sh-indent)!important}
       .layout button{color:var(--sh-ink)!important}
       .layout button::before{content:"– "}
       .layout button:hover{color:var(--sh-hover)!important}
       footer.foot{display:flex!important;align-items:center!important;justify-content:center!important;min-height:var(--sh-foot)!important;background:var(--sh-stone)!important;border-top:1px solid var(--sh-rule)!important}
-      /* The name in the foot bar goes home, as the atlas's own does (user, 13 Nov 2026: "this need to return home on click"). */
+      /* The name in the foot bar goes home, as the atlas's own does. */
       footer.foot a{font-size:var(--sh-l)!important;line-height:var(--sh-l-lh)!important;color:var(--sh-ink)!important;text-decoration:none!important}
       footer.foot a:hover{color:var(--sh-hover)!important}
       /* The viewer */
@@ -108,7 +107,7 @@
       .zv-cap p{margin:0!important}
       .zv-cap .p{font-style:italic!important}
       @media (max-width:640px){.ai-grid{columns:2!important;column-gap:calc(var(--sh-pad) * .6)!important}.layout{display:flex!important}main.one .ai-grid{columns:1!important}main.one .ai-grid li{margin-bottom:calc(var(--sh-s-lh) * 1.5)!important}main,header.top{padding-left:calc(var(--sh-pad) * .6)!important;padding-right:calc(var(--sh-pad) * .6)!important}.zv-foot{flex-direction:column!important}
-        /* The head bar on a phone (user, 16 Nov 2026: "fix top menu"): rows that wrap whole items instead of four items run
+        /* The head bar on a phone: rows that wrap whole items instead of four items run
            together, the page's name and the way back on the first, the two switches under them, each switch kept on one
            line; on a narrow phone (320px) Grid and One by one drop to a row of their own, right-aligned. */
         header.top{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;justify-content:space-between!important;
@@ -119,10 +118,10 @@
         header.top .layout{order:4!important;flex:0 0 auto!important;flex-wrap:nowrap!important;margin-left:auto!important}
         header.top .views,header.top .layout{gap:0 calc(var(--sh-indent) * .75)!important}
         header.top button{white-space:nowrap!important}
-        /* The descriptions under each title, and their stories, 20% smaller on a phone (user, 16 Nov 2026). */
+        /* The descriptions under each title, and their stories, 20% smaller on a phone. */
         .ai-group .ai-tie,.ai-more,.ai-more summary,.ai-more p{font-size:calc(var(--sh-s) * .8)!important;line-height:calc(var(--sh-s-lh) * .8)!important}
         .ai-more{margin-top:calc(var(--sh-s-lh) * -.8)!important}
-        /* Captions 30% smaller on a phone (user, 16 Nov 2026), so the picture leads. */
+        /* Captions 30% smaller on a phone, so the picture leads. */
         .ai-cap{font-size:calc(var(--sh-s) * .7)!important;line-height:calc(var(--sh-s-lh) * .7)!important}}
     }
   </style>
@@ -191,11 +190,9 @@
   const CAP = window.CRITIQUE_CAPTIONS || {};
   const caption = window.critiqueCaption;
 
-  // By date: one group per work, from the oldest to the newest (user, 15 Nov 2026: "rearrange it starting from the
-  // oldest criticism"). The dates are in assets/critique-captions.js; the works added on 15 Nov 2026
+  // By date: one group per work, from the oldest to the newest. The dates are in assets/critique-captions.js; the works added on 15 Nov 2026
   // (assets/critique-additions-data.js) carry their own. The contents line lists the decades.
-  // Each work's background story, under Learn more (user, 15 Nov 2026: "add learn more dropdown explaining whats the
-  // background story"): assets/critique-stories.js for the collection, the additions' own story field for the rest.
+  // Each work's background story, under Learn more: assets/critique-stories.js for the collection, the additions' own story field for the rest.
   const ADD = window.CRITIQUE_ADDITIONS || { works: [] }, STORY = window.CRITIQUE_STORIES || {};
   const byWork = C.works.map(w => { const c = CAP[w.artist + '|' + w.project] || {};
     return { title: c.title || w.project, sub: c.who || w.artist, year: c.year || '', from: c.from || 9999, story: STORY[w.artist + '|' + w.project] || '', images: w.images }; })
@@ -249,7 +246,7 @@
     document.getElementById('main').classList.toggle('one', l === 'one');
     document.querySelectorAll('[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === l)));
   };
-  // One by one is the default (user, 16 Nov 2026: "make one image per page on mobile not two in one row"); the key is new
+  // One by one is the default; the key is new
   // so a Grid chosen under the old default does not carry over.
   let saved = null; try { saved = localStorage.getItem('artists-images-layout-2'); } catch (e) {}
   setLayout(saved === 'grid' ? 'grid' : 'one');
