@@ -1108,6 +1108,12 @@
       // tap shows the lines and the record and the second goes in.
       const touch = window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen', OF = window.atlasOffices;
       const goIn = () => !!(OF && OF.zoom({ key: f.key, keys: f.keys, name: f.name, hq: f.hq }));
+      // On a phone, as in a maps app, one tap brings up the record as the half sheet and zooms in on the funder.
+      if (window.innerWidth < 768 && window.atlasZoomToFunder) {
+        openFunder(f.key, true);
+        if (!goIn() && f.hq) window.atlasZoomToFunder(f.hq.lon, f.hq.lat, f.hq.c);
+        return true;
+      }
       if (picked === f && goIn()) return true;
       if (picked === f) { pick(null); if (typeof window.atlasHqClose === 'function') window.atlasHqClose(); return true; }
       openFunder(f.key, true);

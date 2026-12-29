@@ -4,6 +4,7 @@
 // record as before. Private people's and families' offices are never here.
 //   on the globe    pointing at a funder shows its lines to its museums; a click opens its record and goes to its building
 //   on the streets  every office in view stands as a building with its name; pointing at it shows its lines, a click opens it
+//   on a phone      one tap opens the record and goes to the building
 //   by touch        the first tap shows the lines and the record, the second goes to the building; so does the record's button
 (function () {
   let LIST = [], byKey = new Map(), byIdMap = new Map(), byName = new Map(), asked = null;
