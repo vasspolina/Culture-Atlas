@@ -822,7 +822,7 @@
     // a desktop). A hidden row measures nothing and takes no place. The phone's top buttons (#gmTopBtns) count as well: a
     // name ran under Gossip mode and Museums (16 Dec 2026).
     const cr = ctx.canvas.getBoundingClientRect();
-    ['gmdChips', 'gmChips', 'gmTopBtns'].forEach(id => {
+    ['gmdChips', 'gmChips', 'gmTopBtns', ...(window.innerWidth < 768 ? ['gmdMapCtl'] : [])].forEach(id => {
       const h = document.getElementById(id); if (!h) return;
       h.querySelectorAll('button').forEach(b => { const q = b.getBoundingClientRect(); if (q.width && q.height) names.push({ x: q.left - cr.left - 4, y: q.top - cr.top - 4, w: q.width + 8, h: q.height + 8 }); });
     });
@@ -1102,12 +1102,18 @@
       if (!on) return false;
       // A space's name opens that space, as its name in the chat does.
       const sp = spaceAt(mx, my);
-      if (sp) { if (typeof window.selectInstitution === 'function') window.selectInstitution(sp, false); return true; }
+      if (sp) { (window.atlasTapSpace || window.selectInstitution)(sp); return true; }
       const f = hitAt(mx, my); if (!f) return false;
       // A click goes to the funder's building, where that is known (assets/offices.js). A finger has no hover, so its first
       // tap shows the lines and the record and the second goes in.
       const touch = window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen', OF = window.atlasOffices;
       const goIn = () => !!(OF && OF.zoom({ key: f.key, keys: f.keys, name: f.name, hq: f.hq }));
+      // On a phone, as in a maps app, one tap brings up the record as the half sheet and zooms in on the funder.
+      if (window.innerWidth < 768 && window.atlasZoomToFunder) {
+        openFunder(f.key, true);
+        if (!goIn() && f.hq) window.atlasZoomToFunder(f.hq.lon, f.hq.lat, f.hq.c);
+        return true;
+      }
       if (picked === f && goIn()) return true;
       if (picked === f) { pick(null); if (typeof window.atlasHqClose === 'function') window.atlasHqClose(); return true; }
       openFunder(f.key, true);

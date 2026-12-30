@@ -7,7 +7,7 @@
       . assets/load-image.js shows the same pick.
        Shown once only, on the first visit; the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1361"></script>
+  <script src="assets/load-image-data.js?v=1366"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-title" content="Leaving it on the table" />
   <meta name="format-detection" content="telephone=no" />
   <title>Who funds museums and art spaces? – Leaving It on the Table</title>
-  <meta name="description" content="Who funds 2,116 museums, galleries and art spaces, the concerns raised about those funders, and the sources." />
+  <meta name="description" content="Who funds 4,674 museums, galleries and art spaces, the concerns raised about those funders, and the sources." />
   <!-- Link previews (LinkedIn, Bluesky, Slack, iMessage) and search engines read these. The card image is
        drawn from institutions.json by a script, a dot per institution; redraw it when the count moves far. -->
   <link rel="canonical" href="https://leavingitonthetable.com/">
@@ -28,7 +28,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Leaving it on the table">
   <meta property="og:title" content="Who funds museums and art spaces? – Leaving It on the Table">
-  <meta property="og:description" content="Who funds 2,116 museums, galleries and art spaces, the concerns raised about those funders, and the sources.">
+  <meta property="og:description" content="Who funds 4,674 museums, galleries and art spaces, the concerns raised about those funders, and the sources.">
   <meta property="og:url" content="https://leavingitonthetable.com/">
   <meta property="og:image" content="https://leavingitonthetable.com/assets/icons/share-card.png">
   <meta property="og:image:width" content="1200">
@@ -36,7 +36,7 @@
   <meta property="og:image:alt" content="A world map with a dot for each of the 2,116 cultural institutions in the atlas">
   <meta name="twitter:card" content="summary_large_image">
   <!-- What search engines read about the site: the site itself, and the records as a dataset whose index is spaces/. -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://leavingitonthetable.com/#site","name":"Leaving it on the table","url":"https://leavingitonthetable.com/","description":"Who funds the world's cultural institutions, with the sources."},{"@type":"Dataset","name":"Who funds museums, galleries and art spaces","description":"Records of 2,116 museums, galleries and art spaces across the world: who funds each, the concerns raised about those funders, and the sources.","url":"https://leavingitonthetable.com/spaces/","isPartOf":{"@id":"https://leavingitonthetable.com/#site"},"keywords":["museum funding","arts sponsorship","philanthropy","cultural institutions","art spaces"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://leavingitonthetable.com/#site","name":"Leaving it on the table","alternateName":["Leaving it on a table","Leaving It on the Table: who funds museums","Culture Atlas","leavingitonthetable.com"],"url":"https://leavingitonthetable.com/","description":"Who funds the world's cultural institutions, with the sources.","inLanguage":"en"},{"@type":"Dataset","name":"Who funds museums, galleries and art spaces","description":"Records of 4,674 museums, galleries and art spaces across the world: who funds each, the concerns raised about those funders, and the sources.","url":"https://leavingitonthetable.com/spaces/","isPartOf":{"@id":"https://leavingitonthetable.com/#site"},"creator":{"@type":"Organization","name":"Leaving it on the table","url":"https://leavingitonthetable.com/"},"isAccessibleForFree":true,"spatialCoverage":"Worldwide","keywords":["museum funding","arts sponsorship","philanthropy","cultural institutions","art spaces"]}]}</script>
   <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
   <script>
     // The chat's name: Clio or Iris, a new pick on every load. Clio is the muse of history and of the written record; Iris
@@ -96,20 +96,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1361">
-  <link rel="stylesheet" href="assets/sheet.css?v=1361">
-  <script src="assets/config.js?v=1361"></script>
-  <script src="assets/analytics.js?v=1361"></script>
-  <script src="assets/subtopic.js?v=1361"></script>
-  <script src="assets/record-questions.js?v=1361"></script>
-  <script src="assets/landing.js?v=1361"></script>
-  <script src="assets/names.js?v=1361"></script>
-  <script src="assets/grounding.js?v=1361"></script>
-  <script src="assets/repeats.js?v=1361"></script>
-  <script src="assets/plain-words.js?v=1361"></script>
-  <script src="assets/critic-answer.js?v=1361"></script>
-  <script src="assets/intro-narration.js?v=1361"></script>
-  <script src="assets/first-search.js?v=1361"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1366">
+  <link rel="stylesheet" href="assets/sheet.css?v=1366">
+  <script src="assets/config.js?v=1366"></script>
+  <script src="assets/analytics.js?v=1366"></script>
+  <script src="assets/subtopic.js?v=1366"></script>
+  <script src="assets/record-questions.js?v=1366"></script>
+  <script src="assets/landing.js?v=1366"></script>
+  <script src="assets/names.js?v=1366"></script>
+  <script src="assets/grounding.js?v=1366"></script>
+  <script src="assets/repeats.js?v=1366"></script>
+  <script src="assets/plain-words.js?v=1366"></script>
+  <script src="assets/critic-answer.js?v=1366"></script>
+  <script src="assets/intro-narration.js?v=1366"></script>
+  <script src="assets/first-search.js?v=1366"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -175,7 +175,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1361"></script>
+  <script src="assets/load-image.js?v=1366"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -359,6 +359,7 @@ return maplibregl$1;
             <h2 class="layers-section-title">Studies</h2>
             <div class="layers-list layers-studies">
               <a href="spaces/"><span class="layer-name">Every space, one page each</span><span class="layer-desc">All the spaces by country, each with who funds it and the sources</span></a>
+              <a href="funders/"><span class="layer-name">Funders, one page each</span><span class="layer-desc">Public bodies, foundations and companies, each with the spaces that name it</span></a>
               <a href="studies.html"><span class="layer-name">Studies across the atlas</span><span class="layer-desc">Epstein, Democracy Now!, Bellingcat, WikiLeaks, shared funders, Brazil’s tax incentives and more</span></a>
               <a href="artists-images.html"><span class="layer-name">Artists&rsquo; images</span><span class="layer-desc">Artists&rsquo; work on cultural institutions on one page, from the oldest to the newest, each open to zoom</span></a>
               <a href="moma-money-map.html"><span class="layer-name">MoMA Influence Map</span><span class="layer-desc">Who funds and governs MoMA, drawn as one network</span></a>
@@ -1216,7 +1217,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=c6427a442aabe291"></script>
-  <script src="assets/money-ids.js?v=1361"></script>
+  <script src="assets/money-ids.js?v=1366"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -7701,7 +7702,8 @@ return maplibregl$1;
 
         // On a desktop the filter buttons and the map's controls lie over its foot: a name does not go under them.
         const placedRects = [];
-        if (!band) ['#gmdChips .gmd-chip', '#gmdMapCtl'].forEach(sel => document.querySelectorAll(sel).forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.height) placedRects.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }); }));
+        // On a phone only the zoom and location buttons do; the rest is outside the band.
+        (band ? ['#gmdMapCtl', '#gmLocateBtn'] : ['#gmdChips .gmd-chip', '#gmdMapCtl']).forEach(sel => document.querySelectorAll(sel).forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.height) placedRects.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }); }));
         const overlaps = (r, m) => !(r.right <= m.left || r.left >= m.right || r.bottom <= m.top || r.top >= m.bottom);
         order.forEach(it => {
           if (it.hidden) { it.side = null; it.occluded = false; return; }
@@ -7786,6 +7788,9 @@ return maplibregl$1;
           let y = Math.min(mb.bottom, window.innerHeight) - 4;
           while (y > top + 120 && !xs.every(x => inMap(x, y))) y -= 12;
           bottom = Math.min(bottom, y + 4);
+          // The bar's own foot lets touches through to the map, so the probe can stop there, under the question box: its top counts.
+          const bar = document.getElementById('mobileStickyInputBar')?.getBoundingClientRect();
+          if (bar && bar.height && bar.top > top) bottom = Math.min(bottom, bar.top);
         }
         // The full page lies over the whole map: then the band is the map under the top rows, as it will be once it is closed.
         const full = bottom - top < 120;
@@ -7825,6 +7830,18 @@ return maplibregl$1;
         const dy = band && !band.full ? (band.top + band.bottom) / 2 - (band.map.top + band.map.bottom) / 2 : 0;
         cityVectorMap.easeTo({ center: [inst.lon, inst.lat], zoom: Math.min(z + 1.5, 16.6), offset: [0, Math.round(dy) + 14], duration: 500, essential: true });
       };
+
+      // On a phone a tap on the empty map puts the half sheet away, as in a maps app. A double tap zooms and leaves it.
+      let emptyTap = 0;
+      const recordUp = () => (selectedInstitution ? selectedInstitution.id : '') + '|' + (window.atlasHqOpenKey?.() || '');
+      cityVectorMap.on('click', () => {
+        clearTimeout(emptyTap);
+        const sheet = document.getElementById('dossier-bottom-sheet');
+        if (window.innerWidth >= 768 || !sheet || sheet.classList.contains('hidden')) return;
+        const was = recordUp();
+        emptyTap = setTimeout(() => { if (recordUp() === was) document.getElementById('close-sheet-btn')?.click(); }, 280);
+      });
+      cityVectorMap.on('dblclick', () => clearTimeout(emptyTap));
 
       cityVectorMap.on('zoom', updateCityZoomClasses);
       // Once a frame while the camera moves ('zoom' comes with a 'move'), in the frame after the markers have followed it.
@@ -8017,8 +8034,8 @@ return maplibregl$1;
       // dark they are dark: dark walls, the grade's colour in the outline, and only a deep tint of it on the roof, so that the
       // bright lines show on every roof.
       try { if (map.getLayer('xray-volume')) cityScreenLayer('xray-volume').setPalette(xrayPaper(isGossipModeActive || dark ? colours.museum : null, dark)); } catch (e) { /* not on this map */ }
-      try { const shell = cityScreenLayer('xray-shell'); if (shell) shell.setPalette(dark ? [colours.museumLine].concat(XRAY_LINES_DARK.slice(1)) : null); } catch (e) { /* not on this map */ }
-      [['xray-wire', colours.museumLine], ['xray-shell', isGossipModeActive || dark ? colours.museumLine : XRAY_INK], [STREET_LINE_ID, line], ['xray-grid', colours.grid], ['xray-trees', colours.tree], ['xray-trees-wood', colours.treeWood]]
+      try { ['xray-shell', 'xray-detail', 'xray-hatch'].forEach(id => { const l = cityScreenLayer(id); if (l) l.setPalette(dark ? [colours.museumLine].concat(XRAY_LINES_DARK.slice(1)) : null); }); } catch (e) { /* not on this map */ }
+      [['xray-wire', colours.museumLine], ...['xray-shell', 'xray-detail', 'xray-hatch'].map(id => [id, isGossipModeActive || dark ? colours.museumLine : XRAY_INK]), ['xray-people', dark ? XRAY_PEOPLE_DARK : XRAY_PEOPLE], [STREET_LINE_ID, line], ['xray-grid', colours.grid], ['xray-trees', colours.tree], ['xray-trees-wood', colours.treeWood]]
         .forEach(([id, hex]) => { try { const l = cityScreenLayer(id); if (l) l.setColor(hex); } catch (e) { /* that layer is not on the map */ } });
       if (typeof streetSiteColours === 'function') streetSiteColours();
       if (typeof streetDropPinPaint === 'function') streetDropPinPaint();
@@ -9450,6 +9467,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // (the dark theme's --g1 to --g5 in assets/sheet.css: aqua, violet, yellow, red, pink). In the dark the building is dark and the
     // colour is in its outline (XRAY_LINES_DARK, applyCityMapGossip). A space with no grade has no colour.
     const XRAY_INK = '#111111', XRAY_ROOFS = ['#ffffff', '#b8fbff', '#9466ff', '#ffff3c', '#ff3b1f', '#ff5eff'];
+    const XRAY_PEOPLE = '#1414e0', XRAY_PEOPLE_DARK = '#a9b4ff';   // the people around a building: the blue of the drawings they come from
     // walls: the colour of everything but the graded roofs (gossip mode's paper), or null for white.
     // tint: in the dark a roof is the wall with some of the grade's colour in it.
     function xrayPaper(walls, tint) {
@@ -9485,6 +9503,9 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           const shell = screenLineLayer('xray-shell'); shell.depth = true;
           shell.width = Math.max(1.4, 0.9 * (window.devicePixelRatio || 1));   // device pixels: the museum's edges are the drawing's heaviest line
           cityVectorMap.addLayer(shell);
+          // What a building shows only close in, lighter than its edges and hidden behind its walls as they are.
+          XRAY_DETAIL_LAYERS.forEach(([id, from, to, most]) => { const l = screenLineLayer(id); l.depth = true; l.fade = z => most * Math.max(0, Math.min(1, (z - from) / (to - from))); cityVectorMap.addLayer(l); });
+          ['move', 'zoomend'].forEach(e => cityVectorMap.on(e, xrayPeopleTurn));
         } catch (e) { /* a map that cannot take them: the building stays lines seen through */ }
       }
       if (!cityVectorMap.getLayer('xray-wire')) cityVectorMap.addLayer(xrayWireLayer());
@@ -9777,6 +9798,75 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     // xrayDraw and left out here. Runs where the camera comes to rest and when the tiles have come; the layers are set again
     // only when the set of buildings changed.
     const XRAY_TOWN_ZOOM = 14, XRAY_TOWN_MAX = 80;
+    // THE BUILDINGS UP CLOSE (assets/building-detail.js): [layer, zoom it starts at, zoom it is full at, how much ink]. The nearest
+    // few buildings only, since at these zooms no more than that are in sight.
+    const XRAY_DETAIL_LAYERS = [['xray-detail', 16.2, 17, 0.5], ['xray-hatch', 17.4, 18.2, 0.4], ['xray-people', 16.6, 17.2, 1]];
+    const XRAY_DETAIL_MAX = 12, xrayDetail = { near: [], count: 0, key: '', spots: [], turned: '', kept: new Map() };
+    function xrayDetailParts(b) {
+      const parts = b.parts && b.parts.length ? b.parts : [{ geometry: b.geometry, base: b.base, height: Math.max(b.height, b.base + 3) }], out = [];
+      parts.forEach(q => (q.geometry.type === 'Polygon' ? [q.geometry.coordinates] : q.geometry.coordinates).forEach(rings => {
+        if (!rings || !rings[0] || rings[0].length < 4) return;
+        const roofed = rings.length === 1 && q.roof > 0 && q.shape && q.shape !== 'flat';
+        out.push({ rings, base: q.base, top: q.height, eave: roofed ? Math.max(q.base, q.height - q.roof) : q.height, shape: roofed ? q.shape : '', dir: q.dir, across: q.across });
+      }));
+      return out;
+    }
+    // Where nobody is drawn standing: a house, water, a street's roadway. Read from the tiles around the buildings given.
+    function xrayBlocked(boxes) {
+      const areas = [], roads = [], HALF = { motorway: 13, trunk: 12, primary: 10, secondary: 8, tertiary: 7, minor: 6, service: 3, rail: 5 };
+      const near = pts => { let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity; pts.forEach(p => { w = Math.min(w, p[0]); e = Math.max(e, p[0]); s = Math.min(s, p[1]); n = Math.max(n, p[1]); }); return boxes.some(b => e >= b.w && w <= b.e && n >= b.s && s <= b.n) ? { w, e, s, n } : null; };
+      const each = (layer, fn) => cityVectorMap.querySourceFeatures(STREET_SOURCE, { sourceLayer: layer }).forEach(f => f.geometry && fn(f.geometry, f.properties || {}));
+      ['building', 'water'].forEach(layer => each(layer, g => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).forEach(rings => { const box = near(rings[0]); if (box) areas.push({ rings, box }); })));
+      each('transportation', (g, p) => { const half = HALF[p.class]; if (!half || p.brunnel === 'tunnel') return; (g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []).forEach(line => { if (near(line)) roads.push({ line, half }); }); });
+      return (lon, lat) => {
+        if (areas.some(({ rings, box }) => lon >= box.w && lon <= box.e && lat >= box.s && lat <= box.n && AtlasBuildingDetail.inside(rings, lon, lat))) return true;
+        const kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 111320;
+        return roads.some(({ line, half }) => line.some((q, i) => {
+          if (!i) return false;
+          const ax = (line[i - 1][0] - lon) * kx, ay = (line[i - 1][1] - lat) * ky, dx = (q[0] - line[i - 1][0]) * kx, dy = (q[1] - line[i - 1][1]) * ky;
+          const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+          return Math.hypot(ax + dx * f, ay + dy * f) < half;
+        }));
+      };
+    }
+    function xrayDetailSync() {
+      const lines = cityScreenLayer('xray-detail'), hatch = cityScreenLayer('xray-hatch'), folk = cityScreenLayer('xray-people');
+      if (!lines || !hatch || !folk || !window.AtlasBuildingDetail) return;
+      const clear = () => { if (xrayDetail.key) { xrayDetail.key = ''; xrayDetail.spots = []; [lines, hatch, folk].forEach(l => l.setSegments([])); } };
+      if (!isCityStreetViewActive || cityVectorMap.getZoom() < XRAY_DETAIL_LAYERS[0][1]) return clear();
+      const own = XRAY.inst && XRAY.building ? [{ b: XRAY.building, c: XRAY.inst.office ? 0 : gradeKey(XRAY.inst) }] : [];
+      const list = own.concat(xrayDetail.near).slice(0, XRAY_DETAIL_MAX);
+      if (!list.length) return clear();
+      const work = list.map(({ b, c }) => {
+        const seed = xrayAt(b) + (b.parts || []).length + '|' + b.height;   // a building opened again keeps its lines and its people
+        let had = xrayDetail.kept.get(seed);
+        if (!had) { had = { id: ++xrayDetail.count, parts: xrayDetailParts(b), spots: null }; Object.assign(had, AtlasBuildingDetail.of(had.parts)); xrayDetail.kept.set(seed, had); }
+        return { had, b, c };
+      });
+      // The people wait for the zoom they show at and for the ground around them to have come.
+      const fresh = cityVectorMap.getZoom() >= XRAY_DETAIL_LAYERS[2][1] && cityVectorMap.isSourceLoaded(STREET_SOURCE) ? work.filter(w => !w.had.spots) : [];
+      if (fresh.length) {
+        const boxes = fresh.map(({ had }) => { let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity; had.parts.forEach(q => q.rings[0].forEach(p => { w = Math.min(w, p[0]); e = Math.max(e, p[0]); s = Math.min(s, p[1]); n = Math.max(n, p[1]); })); const m = 25 / 111320, k = m / Math.cos(s * Math.PI / 180); return { w: w - k, e: e + k, s: s - m, n: n + m }; });
+        const blocked = xrayBlocked(boxes);
+        fresh.forEach(({ had, b }) => { had.spots = AtlasBuildingDetail.crowd(had.parts, b.view, blocked); });
+      }
+      const key = work.map(({ had, c }) => had.id + '.' + c + (had.spots ? '+' : '')).join('|');
+      if (key === xrayDetail.key) return;
+      xrayDetail.key = key;
+      const put = (layer, of) => { const segs = [], inks = []; work.forEach(({ had, c }) => had[of].forEach(sg => { segs.push(sg); inks.push(c); })); const flat = new Float64Array(segs.length * 6); segs.forEach(([a, b], i) => flat.set([a[0], a[1], a[2], b[0], b[1], b[2]], i * 6)); layer.setSegmentsFlat(flat, segs.length, i => inks[i]); };
+      put(lines, 'grid'); put(hatch, 'hatch');
+      xrayDetail.spots = work.flatMap(w => w.had.spots || []); xrayDetail.turned = '';
+      xrayPeopleTurn();
+    }
+    // The people face whoever is looking, so they are drawn again as the map turns, and only then.
+    function xrayPeopleTurn() {
+      const folk = cityScreenLayer('xray-people');
+      if (!folk || (!xrayDetail.spots.length && !folk.count)) return;
+      const turned = Math.round(cityVectorMap.getBearing()) + (cityVectorMap.getPitch() < 25 ? 'plan' : '');
+      if (turned === xrayDetail.turned) return;
+      xrayDetail.turned = turned;
+      folk.setSegments(AtlasBuildingDetail.people(xrayDetail.spots, cityVectorMap.getBearing(), cityVectorMap.getPitch()));
+    }
     const xrayOwn = { segs: [], volumes: [], at: '' };
     const xrayTown = { segs: [], volumes: [], kept: new Map(), key: '', byId: null, drawn: new Map() };
     // The corners of a drawn building, foot and roof, as map points with a height in metres; null where none is drawn. Kept
@@ -9824,7 +9914,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     }
     function xrayTownSync() { xrayTownDraw(); xrayKeepOut(); }
     function xrayTownDraw() {
-      if (!cityVectorMap || !isCityStreetViewActive || typeof cityVectorMap.getZoom !== 'function' || cityVectorMap.getZoom() < XRAY_TOWN_ZOOM) { xrayTown.drawn = new Map(); xrayTownSet([], [], ''); return; }
+      if (!cityVectorMap || !isCityStreetViewActive || typeof cityVectorMap.getZoom !== 'function' || cityVectorMap.getZoom() < XRAY_TOWN_ZOOM) { xrayTown.drawn = new Map(); xrayTownSet([], [], ''); xrayDetail.near = []; xrayDetailSync(); return; }
       if (!xrayLayersReady() || !cityScreenLayer('xray-shell')) return;
       if (!xrayTown.byId) { xrayTown.byId = new Map(); ALL_INSTITUTIONS.forEach(i => xrayTown.byId.set(String(i.id || i.name), i)); }
       const size = xrayMapSize(), near = [];
@@ -9853,7 +9943,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           let b = null;
           try { b = mapped ? xrayFromModel(mapped) : xrayFindBuilding(inst.lon, inst.lat, atlasSiteOf(inst)); } catch (e) { b = null; }
           if (!b || !b.geometry) return;
-          had = { segs: [], volumes: [], at: xrayAt(b) || id, mark: xrayFacadeGlyph(b) };
+          had = { b, segs: [], volumes: [], at: xrayAt(b) || id, mark: xrayFacadeGlyph(b) };
           xrayShellOf(b, had.segs, had.volumes, inst);
           if (mapped !== undefined) xrayTown.kept.set(id, had);
         }
@@ -9873,6 +9963,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         had.volumes.forEach(v => volumes.push(mixed ? Object.assign({}, v, { c: 0 }) : v));
       });
       xrayTown.drawn = drawn;
+      xrayDetail.near = [...seen.values()].map(({ had, grade, mixed }) => ({ b: had.b, c: mixed ? 0 : grade }));
+      xrayDetailSync();
       xrayTownSet(segs, volumes, key.join('|'));
       if (typeof window.resolveCityMarkerCollisions === 'function') window.resolveCityMarkerCollisions();   // the names stand clear of what is drawn now
     }
@@ -10375,8 +10467,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         labelEl.setAttribute('aria-label', inst.name);
         labelEl.addEventListener('click', (e) => {
           e.stopPropagation();
-          selectedInstitution = inst;
-          if (typeof selectInstitution === 'function') selectInstitution(inst, false);
+          tapSpace(inst);
         });
         labelEl.addEventListener('keydown', (e) => {
           if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -10449,12 +10540,8 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
 
         pinEl.addEventListener('click', (e) => {
           e.stopPropagation();
-          // On a phone a tap on the mark that is already chosen, with its card up, goes closer (atlasCloserToSpace).
-          const cardUp = !document.getElementById('dossier-bottom-sheet')?.classList.contains('hidden');
-          if (window.innerWidth < 768 && selectedInstitution === inst && cardUp && typeof window.atlasCloserToSpace === 'function') {
-            window.atlasCloserToSpace(inst);
-            return;
-          }
+          // On a phone a tap goes to the space and brings up its half sheet (tapSpace).
+          if (window.innerWidth < 768) { tapSpace(inst); return; }
           selectedInstitution = inst;
           if (typeof selectInstitution === 'function') selectInstitution(inst, false);
           if (typeof curatorContext !== 'undefined' && inst) {
@@ -12346,14 +12433,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1361';
+    const ATLAS_RELEASE = 'culture-atlas-v1366';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1361').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1366').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12684,6 +12771,11 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       if (bottom - top < 60) return;   // a short screen still fits the map into what room there is
       wtPhoneHalfH = (bottom - top) / 2;
       wtOffsetY = (top + bottom) / 2 - (cRect.top + cRect.height / 2);
+      // Where the screen's width sets the map's size there is height to spare: the map sits up to 24px above the middle of it,
+      // clear of the filters and of the sentence that says what the dots are.
+      const half = wtScale(baseRadius) * WT_H / 2, line = document.getElementById('influenceLine')?.getBoundingClientRect();
+      const lift = (top + bottom) / 2 - half - (line && line.height ? Math.max(top, line.bottom + 2) : top + 16);   // room for the city names over its top
+      wtOffsetY -= Math.max(0, Math.min(24, lift));
     }
     function wtScale(r) {
       let roomW = (width - wtRightInset) * 0.94, roomH = (height - globeTop) * 0.9;
@@ -13643,7 +13735,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
           const cRect = canvas.getBoundingClientRect();
           // shTagline: the block that says what the atlas is, at the map's top right (assets/desktop-maps.js).
           // gmdChips: the filter pills at the map's top left. getClientRects, not offsetParent, so fixed boxes count too.
-          ['mobileFilterChipsSection', 'desktopGlobeTopControls', 'zoomControls', 'layersControl', 'dossier-bottom-sheet', 'shTagline', 'gmdChips', 'shStrip'].forEach(id => {
+          ['mobileFilterChipsSection', 'desktopGlobeTopControls', 'zoomControls', 'layersControl', 'dossier-bottom-sheet', 'shTagline', 'gmdChips', 'shStrip', ...(window.innerWidth < 768 ? ['gmdMapCtl', 'gmLocateBtn'] : [])].forEach(id => {
             const el = document.getElementById(id);
             if (!el || !el.getClientRects().length) return;
             const b = el.getBoundingClientRect();
@@ -15843,6 +15935,52 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         setWorkspaceTab('chat');
       }
     }
+
+    // A SPACE TAPPED ON THE MAP. On a phone it works as a maps app does: one tap zooms in on the space and brings its record up
+    // as the half sheet, with the space in the middle of the map left over it. A tap on it again goes closer
+    // (atlasCloserToSpace); a tap on the empty map puts the sheet away. Wider than a phone, a click opens the record beside
+    // the map as before.
+    const TAP_SPACE_ZOOM = 16.6;
+    function tapSpace(space) {
+      const inst = resolveInstitutionByIdOrName(space);   // the Influence map hands over an id
+      if (!inst) return;
+      if (window.innerWidth >= 768 || !inst.city || !Number.isFinite(inst.lon) || !Number.isFinite(inst.lat) || !(inst.lon || inst.lat)) {
+        selectInstitution(inst, false);
+        return;
+      }
+      const cardUp = !document.getElementById('dossier-bottom-sheet')?.classList.contains('hidden');
+      if (isCityStreetViewActive && cityVectorMap && cardUp && selectedInstitution === inst) { window.atlasCloserToSpace?.(inst); return; }
+      if (!isCityStreetViewActive || !matchC(cityStreetViewCity, inst.city)) {
+        selectedCityFilter = inst.city;
+        const place = cityPlaceFor(inst.city, inst);
+        if (place && place.country) lastSelectedCountry = place.country;
+        const was = openCityQuietly;
+        openCityQuietly = true;   // the city's own sheet stays shut
+        try { openCityStreetView(inst.city, inst.lat, inst.lon); } finally { openCityQuietly = was; }
+      }
+      selectInstitution(inst, false);
+      // After the sheet has taken its height (and after atlasKeepSpaceInSight), so the free part of the map can be measured.
+      setTimeout(() => {
+        if (!isCityStreetViewActive || !cityVectorMap || selectedInstitution !== inst) return;
+        const band = window.atlasPhoneMapBand?.(true);
+        const dy = band && !band.full ? (band.top + band.bottom) / 2 - (band.map.top + band.map.bottom) / 2 : 0;
+        cityVectorMap.flyTo({ center: [inst.lon, inst.lat], zoom: Math.max(cityVectorMap.getZoom(), TAP_SPACE_ZOOM), offset: [0, Math.round(dy) + 14], duration: 850, essential: true });
+      }, 180);
+    }
+    // A funder with no building on the map (assets/offices.js holds those that have one): the globe closes in on its city, set
+    // in the middle of the map left over the half sheet.
+    window.atlasZoomToFunder = (lon, lat, city) => setTimeout(() => {
+      const r = Math.min(getMaxRadius(), getCityTargetRadius(city)), cr = canvas.getBoundingClientRect(), sheet = document.getElementById('dossier-bottom-sheet');
+      const sheetH = Math.max(parseFloat(sheet?.style.getPropertyValue('--gm-h')) || 0, window.innerHeight * 0.45);   // it grows as the record fills
+      // Under the top buttons and one row of filters. The row itself is not measured: it wraps for a moment as the sheet opens.
+      const top = (document.getElementById('gmTopBtns')?.getBoundingClientRect().bottom || cr.top) + 30;
+      const free = (top + Math.min(cr.bottom, window.innerHeight - sheetH)) / 2;
+      const down = cr.top + globeCY() + wtOffsetY - free;   // how far under that middle the globe's own middle is
+      isAutoSpinning = false;
+      targetRadius = r;
+      flyTo(lon, Math.max(-80, lat - down / (wtScale(r) * Math.PI / 180)), r);
+    }, 180);
+    window.atlasTapSpace = tapSpace;
 
     function selectInstitution(instOrId, shouldSwitchToGlobe = false) {
       if (typeof window.atlasHqClose === 'function') window.atlasHqClose();   // a funder's record in the Details tab gives way to the space
@@ -24046,7 +24184,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
         const insideBadge = mx >= m.x && mx <= m.x + m.w && my >= m.y && my <= m.y + m.h;
         const nearPin = Math.hypot(m.pinX - mx, m.pinY - my) < 18;
         if (insideBadge || nearPin) {
-          selectInstitution(m.inst, false);
+          tapSpace(m.inst);
           return;
         }
       }
@@ -24082,7 +24220,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
           const dist = Math.hypot(d.labelBox.x + d.labelBox.w / 2 - mx, d.labelBox.y + d.labelBox.h / 2 - my);
           if (dist < namedDist) { namedDist = dist; named = d; }
         });
-        if (named) { selectInstitution(named.inst, false); return; }
+        if (named) { tapSpace(named.inst); return; }
       }
 
       // Influence mode: a funder's mark opens its ledger and shows its spaces (assets/influence-mode.js).
@@ -24097,7 +24235,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       const resolvedClick = resolveGlobeTarget(mx, my);
       const clickedInst = resolvedClick && resolvedClick.inst;
       if (clickedInst) {
-        selectInstitution(clickedInst, false);
+        tapSpace(clickedInst);
         return;
       }
 
@@ -25254,28 +25392,29 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1361"></script>
-<script src="assets/note-aids.js?v=1361" defer></script>
-<script src="assets/place-list.js?v=1361" defer></script>
-<script src="assets/chat-share.js?v=1361" defer></script>
-<script src="assets/note-files.js?v=1361" defer></script>
-<script src="assets/funding-views.js?v=1361"></script>
-<script src="assets/years.js?v=1361"></script>
-<script src="assets/layers.js?v=1361"></script>
-<script src="assets/critique-gallery-data.js?v=1361"></script>
-<script src="assets/critique-captions.js?v=1361"></script>
-<script src="assets/critique-gallery.js?v=1361"></script>
-<script src="assets/offices.js?v=1361"></script>
-<script src="assets/hq-detail.js?v=1361"></script>
-<script src="assets/influence-lenses.js?v=1361"></script>
-<script src="assets/influence-mode.js?v=1361"></script>
-<script src="assets/bubbles.js?v=1361" defer></script>
-<script src="assets/phone-maps.js?v=1361"></script>
-<script src="assets/desktop-maps.js?v=1361"></script>
-<script src="assets/chat-resize.js?v=1361"></script>
-<script src="assets/frame-refusers.js?v=1361"></script>
-<script src="assets/link-pane.js?v=1361"></script>
-<script src="assets/tab-suggest.js?v=1361"></script>
-<script src="assets/permalinks.js?v=1361"></script>
+<script src="assets/typeset.js?v=1366"></script>
+<script src="assets/note-aids.js?v=1366" defer></script>
+<script src="assets/place-list.js?v=1366" defer></script>
+<script src="assets/chat-share.js?v=1366" defer></script>
+<script src="assets/note-files.js?v=1366" defer></script>
+<script src="assets/funding-views.js?v=1366"></script>
+<script src="assets/years.js?v=1366"></script>
+<script src="assets/layers.js?v=1366"></script>
+<script src="assets/critique-gallery-data.js?v=1366"></script>
+<script src="assets/critique-captions.js?v=1366"></script>
+<script src="assets/critique-gallery.js?v=1366"></script>
+<script src="assets/building-detail.js?v=1366"></script>
+<script src="assets/offices.js?v=1366"></script>
+<script src="assets/hq-detail.js?v=1366"></script>
+<script src="assets/influence-lenses.js?v=1366"></script>
+<script src="assets/influence-mode.js?v=1366"></script>
+<script src="assets/bubbles.js?v=1366" defer></script>
+<script src="assets/phone-maps.js?v=1366"></script>
+<script src="assets/desktop-maps.js?v=1366"></script>
+<script src="assets/chat-resize.js?v=1366"></script>
+<script src="assets/frame-refusers.js?v=1366"></script>
+<script src="assets/link-pane.js?v=1366"></script>
+<script src="assets/tab-suggest.js?v=1366"></script>
+<script src="assets/permalinks.js?v=1366"></script>
 </body>
 </html>

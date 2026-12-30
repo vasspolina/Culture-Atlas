@@ -2533,11 +2533,11 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   #gmdMapCtl .gmd-zoom button[aria-disabled="true"]:not(#sh-x){cursor:default!important}
   body.influence-mode-active:not(.influence-picked):has(#cityMapContainer:not(.hidden)) :is(#gmdChips,#gmChips):not(#sh-x):not(#sh-y){visibility:hidden!important}
   @media (max-width:767px){
-    :root.gm-map:not(.gm-sheet):not(.gm-feed-open):not(.gm-from-chat) #gmdMapCtl:not(#sh-x):not(#sh-y){display:flex!important;position:fixed!important;right:var(--gm-gap)!important;padding-right:44px!important;bottom:calc(var(--safe-b,0px) + 14px + var(--gm-stack-h,104px))!important;z-index:43!important;background:var(--sh-paper)!important}
+    :root.gm-map:not(.gm-sheet):not(.gm-feed-open):not(.gm-from-chat) #gmdMapCtl:not(#sh-x):not(#sh-y){display:flex!important;position:fixed!important;right:var(--gm-gap)!important;padding-right:44px!important;bottom:calc(var(--safe-b,0px) + 14px + var(--gm-stack-h,104px))!important;z-index:43!important;background:none!important;pointer-events:none!important}
     :root.gm-map #gmdMapCtl:not(#sh-x):not(#sh-y)>button{display:none!important}
-    :root.gm-map #gmdMapCtl .gmd-zoom:not(#sh-x){display:flex!important;flex-direction:row-reverse!important;background:none!important;border:0!important;box-shadow:none!important}
+    :root.gm-map #gmdMapCtl .gmd-zoom:not(#sh-x){pointer-events:auto!important;display:flex!important;flex-direction:row-reverse!important;background:none!important;border:0!important;box-shadow:none!important}
     :root.gm-map #gmdMapCtl .gmd-zoom button:not(#sh-x){display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;background:none!important;color:var(--sh-ink)!important}
-    :root.gm-map #gmdMapCtl .gmd-zoom svg:not(#sh-x){width:24px!important;height:24px!important}
+    :root.gm-map #gmdMapCtl .gmd-zoom svg:not(#sh-x){width:24px!important;height:24px!important;filter:drop-shadow(0 0 1px var(--sh-paper)) drop-shadow(0 0 1px var(--sh-paper)) drop-shadow(0 0 1px var(--sh-paper))}
     :root.gm-map:has(#layersPanel:not([hidden])) #gmdMapCtl:not(#sh-x):not(#sh-y):not(#sh-z){display:none!important}
     :root.gm-map #gmLocateNote:not(#sh-x):not(#sh-y){right:var(--gm-gap)!important;bottom:calc(var(--safe-b,0px) + 76px + var(--gm-stack-h,104px))!important}
   }
@@ -2575,4 +2575,55 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   /* On a phone the round cross lay over the end of "Alert me". */
   @media (max-width:767px){:root.gm-feed-open #gmFeed .ts-bar .gm-bell:not(#sh-x){margin-right:52px!important}}
   @media (prefers-reduced-motion:reduce){#shFeedResizeHandle::before,#shFeedResizeHandle::after{transition:none!important}}
+}
+/* THE PHONE'S QUESTION BOXES, ONE LINE. Both boxes, over the map and in the chat, stand one line tall and grow with what is
+   typed, up to five lines. The text is 16px: under that an iPhone zooms the page when the box is tapped. Share information
+   under them is 36px tall and keeps a 44px touch area. */
+@layer sheet{
+  @media (max-width:767px){
+    :root:is(.gm-map,.gm-record) #mobileStickyInputBar>#mobileComposerCard:not(#sh-x):not(#sh-y):not(#sh-z){min-height:48px!important;height:auto!important;padding:1px 2px 1px 16px!important;border-radius:24px!important;align-items:flex-end!important}
+    :root:is(.gm-map,.gm-record) #mobileComposerCard #chat-input:not(#sh-x):not(#sh-y):not(#sh-z){field-sizing:content;height:44px!important;min-height:44px!important;max-height:132px!important;padding:11px 4px 11px 0!important;font-size:16px!important;line-height:22px!important;overflow-y:auto!important;scrollbar-width:none}
+    @supports (field-sizing:content){
+      :root:is(.gm-map,.gm-record) #mobileComposerCard #chat-input:not(#sh-x):not(#sh-y):not(#sh-z){height:auto!important}
+    }
+    :root:is(.gm-map,.gm-record) #mobileComposerCard #mobileComposerActions:not(#sh-x):not(#sh-y):not(#sh-z){align-self:flex-end!important;align-items:center!important;height:44px!important}
+    :root:is(.gm-map,.gm-record) #mobileComposerCard :is(#mobileStickySendBtn,#mobileKbCloseBtn):not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;border-radius:50%!important}
+    :root:is(.gm-map,.gm-record) #mobileComposerCard #mobileStickySendBtn:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){background:var(--sh-ink)!important;color:var(--sh-paper)!important}
+    :root:is(.gm-map,.gm-record) #mobileComposerCard #mobileStickySendBtn:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w) svg{color:var(--sh-paper)!important;stroke:var(--sh-paper)!important}
+    :root:is(.gm-map,.gm-record) #mobileStickyInputBar #gmMapShareBtn:not(#sh-x):not(#sh-y):not(#sh-z){position:relative!important;height:36px!important;font-size:16px!important}
+
+    :root:root:root.gm-chat body:not(.chat-input-mode-active) #workBottomDock #workInputCard:not(#a):not(#b):not(#c):not(#d){grid-template-columns:minmax(0,1fr) auto auto auto!important;grid-template-areas:"field kb voice send"!important;align-items:end!important;row-gap:0!important;column-gap:4px!important;min-height:48px!important;padding:5px 5px 5px 16px!important;border-radius:24px!important;margin-bottom:46px!important}
+    :root:root:root.gm-chat body:not(.chat-input-mode-active) #workBottomDock #workInputCard:not(#a):not(#b):not(#c):not(#d)>#noteInputBlock{min-height:36px!important;padding:0!important;margin:0!important}
+    :root:root:root.gm-chat body:not(.chat-input-mode-active) #workBottomDock #workInputCard:not(#a):not(#b):not(#c):not(#d) #workInput{min-height:36px!important;max-height:124px!important;padding:7px 4px 7px 0!important;font-size:16px!important;line-height:22px!important}
+    :root:root:root.gm-chat body:not(.chat-input-mode-active) #workBottomDock #workInputCard :is(#workSendBtn,#curatorVoiceToggleBtn):not(#a):not(#b):not(#c):not(#d){align-self:end!important}
+    :root:root:root.gm-chat body:not(.chat-input-mode-active) #workBottomDock #workInputCard #chatShareBtn:not(#a):not(#b):not(#c):not(#d){top:calc(100% + 9px)!important;height:36px!important;min-height:0!important;font-size:16px!important}
+    :root #mobileStickyInputBar #gmMapShareBtn:not(#sh-x):not(#sh-y)::after,
+    :root.gm-chat #workBottomDock #workInputCard #chatShareBtn:not(#a):not(#b):not(#c)::after{content:""!important;display:block!important;position:absolute!important;inset:-4px 0!important;background:none!important;border:0!important}
+  }
+}
+/* THE RECORD'S CROSS stands at the left in the half sheet too, where the full page and the chat have it, so it no longer
+   jumps from one side to the other as the sheet is pulled up. */
+@layer sheet{
+  @media (max-width:767px){
+    :root.gm-map:not(.gm-from-chat) #globeViewport #dossier-bottom-sheet .sheet-close:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){position:absolute!important;left:16px!important;right:auto!important}
+  }
+}
+/* THE SUGGESTED QUESTIONS IN COLOUR: the map filters' colours, black type on each. */
+@layer sheet{
+  @media (max-width:767px){
+    #gmSuggestSheet .gss-kind:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w),
+    #mobileSuggestChips .curator-suggest-chip:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){background:var(--sg,#6dcbdc)!important;color:#000!important;border:0!important;box-shadow:none!important}
+    #mobileSuggestChips:not(#sh-x):not(#sh-y):not(#sh-z){gap:8px!important}
+    #mobileSuggestChips .curator-suggest-chip:not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){flex:none!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0 14px!important;border-radius:16px!important;font-size:15px!important}
+    :is(#gmSuggestSheet .gss-kind,#mobileSuggestChips .curator-suggest-chip):is(:hover,:active):not(#sh-x):not(#sh-y):not(#sh-z):not(#sh-w){background:color-mix(in srgb,var(--sg,#6dcbdc) 82%,#000)!important}
+    :is(#gmSuggestSheet,#mobileSuggestChips)>button:nth-child(6n+1){--sg:#6dcbdc}
+    :is(#gmSuggestSheet,#mobileSuggestChips)>button:nth-child(6n+2){--sg:#f9981d}
+    :is(#gmSuggestSheet,#mobileSuggestChips)>button:nth-child(6n+3){--sg:#f67599}
+    :is(#gmSuggestSheet,#mobileSuggestChips)>button:nth-child(6n+4){--sg:#f3dd57}
+    :is(#gmSuggestSheet,#mobileSuggestChips)>button:nth-child(6n+5){--sg:#55b447}
+    :is(#gmSuggestSheet,#mobileSuggestChips)>button:nth-child(6n+6){--sg:#fe5854}
+    /* The filters 6px closer to the top buttons, and the map's sentence with them. */
+    :root:is(.gm-map,.gm-chat):not(.gm-from-chat) #gmChips:not(#sh-x):not(#sh-y):not(#sh-z){padding-top:2px!important}
+    #influenceLine:not(#sh-x):not(#sh-y):not(#sh-z){top:calc(env(safe-area-inset-top,0px) + 92px)!important}
+  }
 }

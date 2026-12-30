@@ -63,13 +63,14 @@ jobs:
           echo leavingitonthetable.com > _site/CNAME
           test -s _site/index.html
 
-      # One static page per space (spaces/<slug>.html), their index (spaces/index.html) and the full sitemap, so search
-      # engines see every record; the globe draws them from JavaScript, which they read poorly. Overwrites the copied
+      # One static page per space (spaces/), per funder (funders/) and per country (countries/), their indexes, the 404 page
+      # and the full sitemap, so search engines see every record; the globe draws them from JavaScript, which they read poorly. Overwrites the copied
       # sitemap.xml, which lists the static pages the generated one starts with.
-      - name: Build a page for every space, and the sitemap
+      - name: Build a page for every space, funder and country, and the sitemap
         run: |
           python3 tools/build_space_pages.py _site
           test -s _site/spaces/index.html
+          test -s _site/funders/index.html
 
       - name: Push _site to gh-pages
         run: |

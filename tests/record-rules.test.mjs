@@ -58,15 +58,20 @@ function* strings(v, path = '') {
 }
 const LABEL = /Unverified\s*:/;
 
-// The static pages, built once into a temporary folder as the deploy builds them.
+// The static pages (spaces, funders, countries), built once into a temporary folder as the deploy builds them.
 let pages = null;
 function staticPages() {
   if (pages) return pages;
-  const out = mkdtempSync(join(tmpdir(), 'atlas-spaces-'));
+  const out = mkdtempSync(join(tmpdir(), 'atlas-pages-'));
   try {
     execFileSync('python3', [join(ROOT, 'tools', 'build_space_pages.py'), out], { stdio: 'pipe' });
-    const dir = join(out, 'spaces');
-    pages = readdirSync(dir).filter(f => f.endsWith('.html')).map(f => [f, readFileSync(join(dir, f), 'utf8')]);
+    pages = [];
+    for (const kind of readdirSync(out, { withFileTypes: true })) {
+      if (!kind.isDirectory()) continue;
+      for (const f of readdirSync(join(out, kind.name))) {
+        if (f.endsWith('.html')) pages.push([`${kind.name}/${f}`, readFileSync(join(out, kind.name, f), 'utf8')]);
+      }
+    }
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
@@ -90,7 +95,8 @@ test('rule 1: the atlas sets no record text with an "Unverified:" label', () => 
   assert.equal(proseEnd('The register lists the gift as unverified.'), 'The register lists the gift as unverified.');
 });
 
-test('rule 1: no static space page shows an "Unverified:" label', () => {
+test('rule 1: no static page shows an "Unverified:" label', () => {
+  assert.ok(staticPages().length > ALL.length / 2, 'the static pages were built');
   const bad = staticPages().filter(([, t]) => LABEL.test(t)).map(([f]) => f);
   assert.deepEqual(bad, []);
 });
@@ -113,7 +119,7 @@ test('rule 2: no stored point is only a placeholder', () => {
   assert.deepEqual(bad, []);
 });
 
-test('rule 2: no static space page has an empty element or a heading with nothing under it', () => {
+test('rule 2: no static page has an empty element or a heading with nothing under it', () => {
   const EMPTY = /<(li|p|dd|dt|td|h1|h2|h3|ul|ol|dl|section)\b[^>]*>\s*<\/\1>/;
   const BARE = /<\/h2>\s*(<h2\b|<a class="open"|<\/main>)|<\/h3>\s*(<h[23]\b|<a class="open"|<\/main>)/;
   const bad = staticPages().filter(([, t]) => EMPTY.test(t) || BARE.test(t)).map(([f]) => f);
