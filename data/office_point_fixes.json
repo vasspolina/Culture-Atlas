@@ -201,5 +201,10 @@
  },
  "Grattan Street, Parkville VIC 3010|Melbourne|Australia": {
   "miss": "the address finds the hospital post office; it names a street, not a building"
+ },
+ "Plaza del Rey 1, 28004 Madrid|Madrid|Spain": {
+  "lat": 40.420217,
+  "lon": -3.696518,
+  "why": "the lookup found a charging point across the square; this is the Casa de las Siete Chimeneas, OpenStreetMap way 179677457"
  }
 }
