@@ -16,12 +16,13 @@ before(() => {
   execFileSync('python3', [join(root, 'tools/build_space_pages.py'), out]);
 });
 after(() => rmSync(out, { recursive: true, force: true }));
+const FOLDERS = ['spaces', 'funders', 'countries', 'cities', 'topics'];
 const pages = (d) => readdirSync(join(out, d)).filter((f) => f.endsWith('.html')).map((f) => `${d}/${f}`);
 
 test('every link between the pages leads to a page', () => {
   const broken = new Set();
-  for (const p of [...pages('spaces'), ...pages('funders'), ...pages('countries')]) {
-    for (const [, href] of readFileSync(join(out, p), 'utf8').matchAll(/<a href="((?:\.\.\/(?:spaces|funders|countries)\/)?[\w-]+\.html)"/g)) {
+  for (const p of FOLDERS.flatMap(pages)) {
+    for (const [, href] of readFileSync(join(out, p), 'utf8').matchAll(/<a href="((?:\.\.\/(?:spaces|funders|countries|cities|topics)\/)?[\w-]+\.html)"/g)) {
       if (!existsSync(join(out, p, '..', href))) broken.add(`${p} -> ${href}`);
     }
   }
@@ -31,7 +32,7 @@ test('every link between the pages leads to a page', () => {
 test('the sitemap lists each page once, and every structured-data block parses', () => {
   const locs = [...readFileSync(join(out, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(new Set(locs).size, locs.length);
-  for (const p of [...pages('funders'), ...pages('countries'), ...pages('spaces')]) {
+  for (const p of FOLDERS.flatMap(pages)) {
     const html = readFileSync(join(out, p), 'utf8');
     if (html.includes('http-equiv="refresh"')) continue;
     if (!p.endsWith('/index.html')) assert.ok(locs.includes(`https://leavingitonthetable.com/${p}`), `${p} is in the sitemap`);
@@ -48,4 +49,43 @@ test('organisations get a funder page and people do not', () => {
 test('the front page states the number of records there are', () => {
   const n = JSON.parse(readFileSync(join(root, 'institutions.json'), 'utf8')).length.toLocaleString('en-US');
   assert.ok(readFileSync(join(out, 'index.html'), 'utf8').includes(`Who funds ${n} museums, galleries and art spaces`));
+});
+
+test('a topic page gives each space it lists a sentence from that space\'s own record', () => {
+  const text = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
+  const records = new Map();
+  for (const x of JSON.parse(readFileSync(join(root, 'institutions.json'), 'utf8'))) {
+    records.set(x.name, (records.get(x.name) || '') + JSON.stringify([x.why_flagged, x.watch, x.funding, x.details?.red_flags]).replace(/\\"/g, '"').replace(/\s+/g, ' '));
+  }
+  let n = 0;
+  for (const p of pages('topics').filter((f) => !f.endsWith('/index.html'))) {
+    for (const [, name, rest] of readFileSync(join(out, p), 'utf8').matchAll(/<li><a href="\.\.\/spaces\/[^"]+">([^<]+)<\/a>([^<]*)<\/li>/g)) {
+      // ", Singapore, Singapore. Casino operator.": the line follows the first full stop after the place.
+      const last = text(rest).replace(/^, .*?\. /, '').trim().slice(-40);
+      assert.ok(last.length > 5 && records.get(text(name))?.includes(last), `${p}: ${name}: ${last}`);
+      n += 1;
+    }
+  }
+  assert.ok(n > 500, `${n} lines`);
+});
+
+test('no topic page is made for flags that say too little on their own', () => {
+  const all = pages('topics').join(' ');
+  assert.ok(!/epstein|campaign/i.test(all), all);
+});
+
+test('every page has its own title and a description', () => {
+  const seen = new Map();
+  for (const p of ['countries', 'cities', 'topics'].flatMap(pages)) {
+    const html = readFileSync(join(out, p), 'utf8');
+    const title = /<title>([^<]+)<\/title>/.exec(html)[1];
+    assert.ok(!seen.has(title), `${p} and ${seen.get(title)}: ${title}`);
+    seen.set(title, p);
+    assert.ok(/<meta name="description" content="[^"]{40,}"/.test(html), p);
+  }
+});
+
+test('the page hashes cover the sitemap\'s generated pages', () => {
+  const hashes = JSON.parse(readFileSync(join(out, 'page-hashes.json'), 'utf8'));
+  for (const u of ['spaces/', 'cities/london-uk.html', 'topics/tobacco.html']) assert.match(hashes[`https://leavingitonthetable.com/${u}`], /^[0-9a-f]{12}$/);
 });
