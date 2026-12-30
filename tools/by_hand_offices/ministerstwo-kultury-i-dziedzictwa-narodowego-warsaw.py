@@ -32,7 +32,7 @@ def draw(h):
     # The wings along the forecourt and their taller ends on the street.
     house(-32.3, -21.9, 4.5, 21, 8.8, 12.8, 'gabled')
     house(-32.4, -21.3, 21, 42.3, 9.2, 13.4)
-    house(-32.3, -21.9, 42.3, 52.5, 8.8, 12.8, 'gabled')
+    house(-32.3, -21.9, 41.0, 53.4, 8.8, 12.8, 'gabled')
     house(-32.6, -21.0, 52.5, 64.3, 10.4, 15.6)
     house(22.7, 32.6, 5.0, 31.8, 8.8, 12.8, 'gabled')
     house(22.3, 32.2, 31.8, 51.2, 9.2, 13.4)
