@@ -46,7 +46,7 @@ def months_between(a, b):
 
 
 # `told` is `said` retold in the voice of Gossip mode: an investigative journalist who talks the way a voice assistant with a
-# character does (user, 21 Nov 2026: "Retell in gossip voice", after "it just not changing content to gossip"). It is optional,
+# character does. It is optional,
 # shown in place of `said` while Gossip mode is on, and written with tools/tell_gossip.py. It is a retelling and nothing else,
 # so it is checked against the item it retells: no figure, quotation or name that the item does not carry, at least one of
 # the item's sources named, no dash, no claim to a source of its own, and no longer than what it retells.
@@ -137,8 +137,7 @@ def main(check_only=False):
             errors.append(f'{iid}: status {it.get("status")!r} not in {sorted(STATUS)}')
         if len(str(it.get('headline', ''))) > 90:
             errors.append(f'{iid}: headline over 90 characters')
-        # A headline is said in the source's own register (user, 4 Nov 2026: "do not make alerts criminal, the article has
-        # neutral language"): no violent or criminal verb of the editor's own. Words inside quotation marks are the source's.
+        # A headline is said in the source's own register: no violent or criminal verb of the editor's own. Words inside quotation marks are the source's.
         unquoted = re.sub(r"(?<!\w)'[^']*'(?!\w)|\"[^\"]*\"|‘[^’]*’|“[^”]*”", '', str(it.get('headline', '')))
         loaded = LOADED.findall(unquoted)
         if loaded:

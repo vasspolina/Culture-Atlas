@@ -1,5 +1,4 @@
-// Captions and dates for Artists' images, by hand (user, 13 Nov 2026: "proper captions with artists names and occasion";
-// 15 Nov 2026: "rearrange it starting from the oldest criticism" and "make sure image captions make sense").
+// Captions and dates for Artists' images, by hand.
 // tools/build_critique_gallery.py rewrites critique-collection-data.js, so these live apart from it and survive a rebuild.
 // Keyed by the work's artist and project as that file has them.
 //   year   the date of the work as a reader sees it; from is its first year, which the images page sorts by, oldest first.
@@ -10,7 +9,7 @@
 //          exhibition views, a cover among spreads). Written after looking at each picture.
 // A caption is title, who, that one line, then the photographer, which the pages read from each image's credit. The
 // collection's type label ("Graphic design / artist-run exhibition") is not printed anywhere: it is a filing category,
-// and read as filler under a picture (user, 15 Nov 2026: "slop?").
+// and read as filler under a picture.
 // Dates come from the image's own credit or what it shows (a poster's dates, a gazette's masthead) and from the source
 // page: rietlanden.womensoffice.nl for the MsHeresies issues, wageforwork.com for the W.A.G.E. materials,
 // flattimeho.org.uk for Offer for Sale, bureaudetudes.org for the 2010 map.

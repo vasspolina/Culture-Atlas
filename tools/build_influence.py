@@ -48,8 +48,7 @@ FUNDERS = [
     ('riotinto', 'Rio Tinto', 'corp', r'Rio Tinto'),
     ('vale', 'Vale', 'corp', r'\bVale\b(?! of)'),
     ('lauder', 'Lauder family', 'family', r'\bLauder\b'),
-    # Private money that is not a company's (user, 17 Nov 2026: "add private funders not only corporations, like hedge funds
-    # etc"): hedge fund and private equity fortunes, given in a person's or a family's name, and the firms where a record ties
+    # Private money that is not a company's: hedge fund and private equity fortunes, given in a person's or a family's name, and the firms where a record ties
     # the firm itself. Then billionaires whose money the records tie to a space directly. 'fund' is a firm that manages others'
     # money; 'family' is a person's or a family's own money, however it was made.
     ('leonblack', 'Leon Black (Apollo)', 'family', r'Leon Black|Apollo Global|Apollo Management'),
@@ -67,17 +66,16 @@ FUNDERS = [
     ('vladimirpotanin', 'Vladimir Potanin', 'family', r'Potanin|Norilsk Nickel|Nornickel|Interros'),
     ('leonidmikhelsonvac', 'Leonid Mikhelson / V-A-C', 'family', r'Mikhelson|V-A-C Foundation|Novatek'),
     ('viktorvekselberg', 'Viktor Vekselberg', 'family', r'Vekselberg'),
-    # Individual donors (user, 17 Nov 2026: "donors", then "add more individual donors"): families and people the records
+    # Individual donors: families and people the records
     # name often whose money is their own or their family foundation's, and that no batch above already covers.
     ('wolfson', 'Wolfson family (Wolfson Foundation)', 'family', r'Wolfson'),
     ('sigridrausingtrust', 'Rausing family', 'family', r'Rausing'),
     ('arisonarts', 'Arison family', 'family', r'Arison'),
     ('agnesgund', 'Agnes Gund', 'family', r'Agnes Gund'),
     ('safra', 'Safra family', 'family', r'\bSafra\b'),
-    # Added for one tie (user, 17 Nov 2026: "add the Sony LACMA link"): the leaked Sony emails put its lobbying at LACMA.
+    # Added for one tie: the leaked Sony emails put its lobbying at LACMA.
     ('sonypictures', 'Sony Pictures Entertainment', 'corp', r'\bSony\b'),
-    # Batch 5 (user, 17 Nov 2026: "add african or other not covered contryes sponsors to the influense map, do same
-    # proffesional datat research"): private and listed money headquartered in Africa, and in the regions the first four
+    # Batch 5: private and listed money headquartered in Africa, and in the regions the first four
     # batches left out (Latin America, Turkey, the Gulf, South and Southeast Asia). Keys reuse assets/hq.json's office keys
     # where it has one. A state-controlled listed company (Petrobras, Aramco) is kept, as Equinor and Eni are; a state body,
     # a state airline or a multilateral bank (Afreximbank) is not, since the question is what private money buys.
@@ -132,8 +130,7 @@ FUNDERS = [
     ('ayalapresentsshows', 'Ayala Corporation', 'corp', r'Ayala (?:Corporation|Foundation|Land|Museum|family)|Zobel de Ayala'),
     ('thaibev', 'ThaiBev (Sirivadhanabhakdi family)', 'family', r'ThaiBev|Thai Beverage|Sirivadhanabhakdi'),
     ('cpgroup', 'Chearavanont family (CP Group)', 'family', r'Charoen Pokphand|\bCP Group|Chearavanont'),
-    # Batch 6 (user, 17 Nov 2026: "also add south korea and japan sponsors", "add nrth korea sponsors", "add russian
-    # sponsors", "add ukranian sponsors"). North Korea's spaces are paid by the party and the state, so its senders here are
+    # Batch 6. North Korea's spaces are paid by the party and the state, so its senders here are
     # the private money the records tie to its venues (a client of a state studio, the airline that flew an orchestra in).
     # Russia adds the state-controlled listed companies and banks (as Gazprom's peers Equinor and Aramco are kept) and the
     # private fortunes beyond the four already read; Rostec and Rosatom, state corporations, are left out as public bodies.
@@ -183,7 +180,7 @@ FUNDERS = [
     ('borismints', 'Boris Mints', 'family', r'Boris Mints|\bMints\b'),
     ('pinchuk', 'Victor Pinchuk', 'family', r'Pinchuk|Interpipe|EastOne'),
     ('mykhaylova', 'Liubov Mykhaylova', 'family', r'Mykhaylova|Mykhailova'),
-    # Batch 7 (user, 17 Nov 2026: "add chinese sponsors"): private and listed money from mainland China, Hong Kong and
+    # Batch 7: private and listed money from mainland China, Hong Kong and
     # Macau. Most of China's spaces in the atlas are party or state museums with no sender; what is left are collectors'
     # and developers' museums, and companies abroad. State-owned enterprises (CNPC, Bank of China, OCT) are kept as listed
     # or commercial companies, as Aramco and Gazprom are; ministries, city bureaus and the West Bund Group's park are not.
@@ -208,7 +205,7 @@ FUNDERS = [
     ('jardine', 'Jardine Matheson', 'corp', r'Jardine'),
     ('nanfung', 'Nan Fung Group (Chen family)', 'family', r'Nan Fung|Vanessa Cheung|Mill6|D\. ?H\. Chen'),
     ('anta', 'Anta Sports', 'corp', r'\bAnta\b'),
-    # Batch 8 (user, 17 Nov 2026: "add taiwan sponsors too"): Taiwan's bank and family foundations and its companies.
+    # Batch 8: Taiwan's bank and family foundations and its companies.
     # Epson, a Japanese company, is read here with MOCA Taipei's other sponsors. Applied Materials (US) and Thermos are
     # left out: the countries they answer to are already in the map.
     ('ctbc', 'CTBC (Koo family)', 'corp', r'CTBC|Chinatrust'),
@@ -218,9 +215,9 @@ FUNDERS = [
     ('chewsculture', "Chew's Culture Foundation (Hong Gah)", 'family', r"Chew's|Chew Culture"),
     ('royalinn', 'Royal Inn', 'corp', r'Royal Inn'),
     ('epson', 'Epson', 'corp', r'Epson'),
-    # HSBC (user, 17 Nov 2026: "add hsbc too"): founded in Hong Kong and Shanghai in 1865, head office in London since 1993.
+    # HSBC: founded in Hong Kong and Shanghai in 1865, head office in London since 1993.
     ('hsbc', 'HSBC', 'corp', r'HSBC|Hongkong and Shanghai Bank'),
-    # India beyond the first four (user, 17 Nov 2026: "add indian sponsors too"): the industrial families and companies the
+    # India beyond the first four: the industrial families and companies the
     # records name as donors, building donors and festival founders.
     ('bajaj', 'Bajaj family (Jamnalal Bajaj Foundation)', 'family', r'Bajaj'),
     ('munjal', 'Munjal family (Hero)', 'family', r'Munjal|Hero (?:Enterprise|MotoCorp|Insurance|Realty|Group)'),
@@ -237,7 +234,7 @@ FUNDERS = [
     ('mphasis', 'Mphasis', 'corp', r'Mphasis'),
     ('apeejay', 'Apeejay (Paul family)', 'family', r'Apeejay'),
     ('tvs', 'TVS', 'corp', r'\bTVS\b'),
-    # Europe beyond the first batches (user, 17 Nov 2026: "add european sponsors too"): the European companies, banks and
+    # Europe beyond the first batches: the European companies, banks and
     # family fortunes the records name at three or more spaces. Auction houses and audit firms are left out: a sale or an
     # audit is a fee for a service, not a gift. Keys reuse assets/hq.json's office keys where it has one.
     ('rothschild', 'Rothschild family', 'family', r'Rothschild'),
@@ -299,7 +296,7 @@ FUNDERS = [
     ('wurth', 'Würth (Reinhold Würth)', 'family', r'Würth|Wurth'),
     ('vitra', 'Vitra (Fehlbaum family)', 'family', r'\bVitra\b|Fehlbaum'),
     ('klm', 'Air France-KLM', 'corp', r'\bKLM\b|Air France'),
-    # The United States beyond the first batches (user, 17 Nov 2026: "add us sponsors too"): the large private foundations,
+    # The United States beyond the first batches: the large private foundations,
     # whose money is old industrial fortunes (Mellon banking and oil, Ford, Getty oil, Rockefeller oil), the companies, and
     # the billionaire families the records tie to spaces. Elected officials acting in office are left out: the question is
     # what private money buys. Keys reuse assets/hq.json's office keys where it has one.
@@ -361,7 +358,7 @@ FUNDERS = [
     ('moody', 'Moody Foundation', 'family', r'Moody Foundation'),
     ('nasher', 'Nasher family', 'family', r'Nasher'),
     ('millennium', 'Izzy Englander (Millennium Management)', 'family', r'Millennium Management|Englander'),
-    # Australia (user, 17 Nov 2026: "add australian sponsors too"): mining and gas money, the banks, and the family
+    # Australia: mining and gas money, the banks, and the family
     # foundations the records tie to spaces. Murdoch is read with the US funders, Rio Tinto in the first batch.
     ('ianpotter', 'Ian Potter Foundation', 'family', r'Ian Potter|Potter Foundation'),
     ('gordondarling', 'Gordon Darling Foundation', 'family', r'Gordon Darling'),
@@ -391,7 +388,7 @@ FUNDERS = [
     ('mordant', 'Simon Mordant', 'family', r'Mordant'),
     ('timfairfax', 'Tim Fairfax', 'family', r'Tim Fairfax'),
     ('canva', 'Canva', 'corp', r'\bCanva\b'),
-    # Canada beyond RBC and BMO (user, 17 Nov 2026: "add canadian sponsors too"): the banks, the oil sands and mining
+    # Canada beyond RBC and BMO: the banks, the oil sands and mining
     # companies, and the family fortunes. Hydro-Québec, a state-owned utility, is kept as a company, as Equinor is; the
     # Caisse de dépôt, a public pension fund, is not. The Garfield Weston Foundation is the British arm of the Weston family.
     ('tdbank', 'TD Bank Group', 'corp', r'TD Bank|TD Ready|Toronto-Dominion|\bTD\b(?= (?:Securities|Asset|Wealth|Canada Trust|sponsor|is|was|Bank|Ready|Insurance))'),
@@ -421,7 +418,7 @@ FUNDERS = [
     ('barrick', 'Barrick Gold', 'corp', r'Barrick'),
     ('leechin', 'Michael Lee-Chin (Portland Holdings)', 'family', r'Lee-Chin'),
     ('bellcanada', 'BCE (Bell Canada)', 'corp', r'Bell Canada|Bell Media|\bBCE Inc'),
-    # New Zealand (user, 17 Nov 2026: "add new zealand sponsors too"): the trusts, firms and families on its galleries'
+    # New Zealand: the trusts, firms and families on its galleries'
     # partner lists. The gaming-machine trusts (Pub Charity, Lion Foundation, NZCT) give pokie money and are kept as
     # gambling money; Lotto NZ, a Crown entity, is not. Methanex (Vancouver) is read here for its one tie, at Bocas Lit Fest.
     ('chartwelltrust', 'Chartwell Trust (Rob Gardiner)', 'family', r'Chartwell Trust|Chartwell Charitable'),
@@ -447,7 +444,7 @@ FUNDERS = [
     ('steeltube', 'Steel & Tube', 'corp', r'Steel & Tube'),
     ('dulux', 'Dulux (DuluxGroup and AkzoNobel paint businesses)', 'corp', r'Dulux'),
     ('methanex', 'Methanex', 'corp', r'Methanex'),
-    # Latin America and the Caribbean beyond batch 5 (user, 17 Nov 2026: "add latin american"): the banks, the media and
+    # Latin America and the Caribbean beyond batch 5: the banks, the media and
     # tobacco families, and the companies on the region's sponsor lists. State companies that act as a ministry's arm
     # (PDVSA's art centre, NGC, EPM, Sabesp) and central-bank foundations are left out as public money.
     ('nubank', 'Nubank', 'corp', r'Nubank'),
@@ -482,10 +479,10 @@ FUNDERS = [
     ('bago', 'Laboratorios Bagó', 'corp', r'Bag[óo]\b'),
     ('grupohabita', 'Grupo Habita', 'corp', r'Grupo Habita'),
     ('aes', 'AES Corporation', 'corp', r'\bAES\b'),
-    # Added on main with the lobbying links (user, 17 Nov 2026: "same for funders ... keep adding both to atlas").
+    # Added on main with the lobbying links.
     ('santos', 'Santos', 'corp', r'\bSantos (?:GLNG|Ltd|Limited|Energy)\b'),
     ('woodside', 'Woodside Energy', 'corp', r'\bWoodside\b(?! (?:Avenue|Road|Street|Park))'),
-    # The poles (user, 17 Nov 2026: "research atarktika spaces and funders", "add arctic spaces and funders too"): the
+    # The poles: the
     # private money at the Antarctic heritage sites and programmes and at the new Arctic spaces. Public Antarctic programmes
     # and Arctic councils and ministries are recorded on the spaces, not here.
     ('hxexpeditions', 'HX (Hurtigruten Expeditions)', 'corp', r'\bHX\b|Hurtigruten'),
@@ -516,7 +513,7 @@ HQ_EXTRA = {
     'equinor': {'n': 'Equinor', 'c': 'Stavanger', 'co': 'Norway', 'lat': 58.9700, 'lon': 5.7331},
     'riotinto': {'n': 'Rio Tinto', 'c': 'London', 'co': 'United Kingdom', 'lat': 51.5074, 'lon': -0.1278},
     'philipmorris': {'n': 'Altria', 'c': 'Richmond, Virginia', 'co': 'United States', 'lat': 37.5407, 'lon': -77.4360},
-    # Private money (user, 17 Nov 2026: "add private funders not only corporations, like hedge funds etc"): the firm the
+    # Private money: the firm the
     # fortune came from, at the city of its listed head office.
     'leonblack': {'n': 'Apollo Global Management (Leon Black)', 'c': 'New York', 'co': 'United States', 'lat': 40.7128, 'lon': -74.0060},
     'glenndubin': {'n': 'Highbridge Capital (Glenn Dubin)', 'c': 'New York', 'co': 'United States', 'lat': 40.7128, 'lon': -74.0060},
@@ -704,8 +701,7 @@ def build_layer(cands):
             **({'via': v['via']} if v.get('via') else {}),
             **({'unmatched': True} if unmatched else {}),
         })
-    # What came with the money, researched on the web for the funders whose ledger held money alone (user, 27 Nov 2026:
-    # "collect content as proffesional data researcher to add to this section but if there is none keep title out"):
+    # What came with the money, researched on the web for the funders whose ledger held money alone:
     # data/influence_found.json, merged from data/influence_runs/2026-11-27-came-with/results by tools/merge_came_with.py.
     # Each entry has one source read in that run. An entry naming the gift of a record's line more fully replaces it.
     fpath = os.path.join(ROOT, 'data', 'influence_found.json')
@@ -726,8 +722,7 @@ def build_layer(cands):
                     'summary': e['summary'], 'quote': e['summary'], 'field': 'research', 'date': e.get('date', ''),
                     'sources': [e['source']], 'check': 'source', 'checked_source': e['source'], 'checked_missing': None,
                     'found': True,
-                    # A researched entry can tie a money measure to the space too (user, 6 Dec 2026: "Add more information
-                    # that influence map filters reflect"): the same [{measure, text, source, gov?}] as a review verdict's.
+                    # A researched entry can tie a money measure to the space too: the same [{measure, text, source, gov?}] as a review verdict's.
                     **({'links': e['links']} if e.get('links') else {}),
                     # A grant from a funder's own database (Ford audit, 6 Dec 2026): amount, dates, class, restriction, channel and
                     # what is not known, for the record to show. `via` names a body the money went through.
@@ -736,7 +731,7 @@ def build_layer(cands):
                 })
     for f in funders.values():
         f['ties'].sort(key=lambda t: (t['space_name'], t['date']))
-    # The sender's side (user, 17 Nov 2026: "If the money doesn't go to culture it doesn't disappear so who is at fault?"):
+    # The sender's side:
     # what each funder's money is made from and what else it pays for beside culture. Hand-sourced, one source per fact,
     # read on that page; keyed by the same funder keys. A funder with no entry simply has no such rows.
     spath = os.path.join(ROOT, 'data', 'influence_senders.json')

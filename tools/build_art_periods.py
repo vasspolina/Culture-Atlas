@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """What kind of art each funder's money goes to: assets/art-periods.json.
 
-Reader feedback, passed on by the user on 19 Nov 2026: "switch the perspective a little from the receivers to the senders,
-and see what kind of influence they're buying. I.e. are they funding modern art, contemporary, or old masters?"
+Whether a funder pays for modern art, contemporary art or old masters.
 
 Nothing here is looked up or guessed. Each space is read from its own words in institutions.json:
 

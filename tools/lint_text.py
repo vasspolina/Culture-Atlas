@@ -44,7 +44,7 @@ VERDICT = re.compile(r"\b(controversial|problematic|troubling|concerning)\b", re
 VAGUE = re.compile(r"\b(a major (oil|tobacco|mining|arms|gas)\b|various (donors|funders)|several (donors|funders)|many foundations|"
                    r"unnamed (donors|funders)|private donors|corporate partners)\b", re.I)
 STAT_IN_FUNDING = re.compile(r"\b\d[\d,.]*\s?[kKmM]?\s+(annual |yearly )?(visitors|visits)\b|visitors \(\d{4}", re.I)
-# From the Humanizer skill (github.com/blader/humanizer, v4.0.0; user, 21 Nov 2026: "apply Humanizer to cultural atlas"):
+# From the Humanizer skill (github.com/blader/humanizer, v4.0.0):
 # the patterns the earlier rules did not cover. Report only, since each needs the sentence rewritten, not a word swapped.
 # COPULA is its section 18 (serves as, operates as: say "is"); AIWORD its section 12 words not already in FILLER; INFLATE
 # its sections 13 and 17 (a fact dressed as a turning point, or credited to everyone); SOFTCLOSE its section 2 and 15
@@ -55,7 +55,7 @@ AIWORD = re.compile(r"\b(crucial|enduring|enhanc(e|es|ed|ing)|garner\w*|interpla
 INFLATE = re.compile(r"\b(widely (seen|regarded|considered) as|turning point|marking (a|the) (new|turning|shift)|one of the most significant|"
                      r"lasting legacy|set the stage|in the heart of)\b", re.I)
 SOFTCLOSE = re.compile(r", (highlighting|underscoring|emphasi[sz]ing|reflecting|symboli[sz]ing|fostering|showcasing)\b", re.I)
-# No rule of three and no gerunds (user, 22 Nov 2026: "No rule of thirds no gerunds for cultural atlas text"). Report only:
+# No rule of three and no gerunds. Report only:
 # each needs the sentence rewritten. TRIAD is a series of exactly three short items ("free, open and public"); a series
 # whose items are names or figures (three funders, three cities, three shares of a budget) is a list of facts, not a cadence, and is not counted.
 # GERUND is any -ing form of a verb, gerund or participle alike ("including", "naming", "covering"): write a finite verb

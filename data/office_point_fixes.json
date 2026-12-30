@@ -1,27 +1,205 @@
 {
-"100 North Tryon Street, Charlotte, NC 28255|Charlotte|United States": {"lat": 35.227312, "lon": -80.842235, "why": "the address finds Founders Hall, the shops beside it; this is the tower, OpenStreetMap way 341587198"},
-"17 Alexander Stamboliyski Blvd, Sofia|Sofia|Bulgaria": {"lat": 42.696729, "lon": 23.320077, "why": "OpenStreetMap node 2655808247, the ministry"},
-"2 Place Jean Millier, 92400 Courbevoie|Courbevoie|France": {"lat": 48.892812, "lon": 2.243246, "why": "OpenStreetMap relation 3071549, Tour Total Coupole"},
-"20-22 Bouboulinas Street, 10682 Athens|Athens|Greece": {"lat": 37.98871, "lon": 23.733764, "why": "OpenStreetMap relation 3015194, the ministry"},
-"411 Fifth Avenue, 7th Floor, New York, NY 10016|New York|United States": {"lat": 40.750432, "lon": -73.982891, "why": "the lookup found Pelham; this is Manhattan"},
-"4111 East 37th Street North|Wichita|United States": {"lat": 37.751415, "lon": -97.287974, "why": "OpenStreetMap way 55552176, Koch Industries Office Tower"},
-"600 Fifth Avenue, 25th Floor, New York, NY 10020|New York|United States": {"lat": 40.75768, "lon": -73.978447, "why": "the lookup found Pelham; this is Manhattan"},
-"6a. Calle y 6a. Avenida, Zona 1, Palacio Nacional de la Cultura, Guatemala City|Guatemala City|Guatemala": {"lat": 14.642919, "lon": -90.513067, "why": "OpenStreetMap relation 8610919, Palacio Nacional de la Cultura"},
-"85-4 Yabunouchi-cho, Shimochoja-machi-dori, Shinmachi-nishi-iru, Kamigyo-ku, Kyoto 602-8959|Kyoto|Japan": {"lat": 35.020746, "lon": 135.756316, "why": "OpenStreetMap node 10778515085, 文化庁"},
-"955 L'Enfant Plaza North SW|Washington|United States": {"lat": 38.884541, "lon": -77.024934, "why": "OpenStreetMap way 48040380"},
-"Borgvägen 1-5, Stockholm|Stockholm|Sweden": {"lat": 59.339777, "lon": 18.104173, "why": "1 Borgvägen, the first number of the address"},
-"Brückenstraße 3-7, 60594 Frankfurt am Main|Frankfurt am Main|Germany": {"lat": 50.106655, "lon": 8.68797, "why": "3 Brückenstraße, the first number of the address"},
-"Bulevardul Unirii nr. 22, sector 3, București|Bucharest|Romania": {"lat": 44.424917, "lon": 26.110121, "why": "OpenStreetMap node 4119563321, the ministry, in the National Library"},
-"Bute Place, Cardiff CF10 5AL|Cardiff|United Kingdom": {"lat": 51.465152, "lon": -3.162241, "why": "OpenStreetMap way 94474700, Arts Council of Wales"},
-"Einar Gerhardsens plass 1, Oslo|Oslo|Norway": {"lat": 59.9154, "lon": 10.747214, "why": "OpenStreetMap node 14381167060, the ministry"},
-"Gjuro Gjakovikj 61, Skopje|Skopje|North Macedonia": {"lat": 42.000276, "lon": 21.421886, "why": "OpenStreetMap way 123008849, the ministry"},
-"No. 439 Zhongping Road, Xinzhuang District, New Taipei City|New Taipei|Taiwan": {"lat": 25.056077, "lon": 121.443237, "why": "OpenStreetMap node 5844060083, 文化部"},
-"Regionens hus, 462 80 Vänersborg|Vänersborg|Sweden": {"lat": 58.376642, "lon": 12.329077, "why": "OpenStreetMap relation 4065761, Regionens Hus"},
-"Rheinstraße 23-25, 65185 Wiesbaden|Wiesbaden|Germany": {"lat": 50.078179, "lon": 8.243199, "why": "OpenStreetMap way 75929561, the ministry"},
-"Rue Belliard 25-33, 1040 Brussels|Brussels|Belgium": {"lat": 50.841921, "lon": 4.370566, "why": "33 Rue Belliard, the last number of the address"},
-"Rue de la Loi 200, 1049 Bruxelles|Brussels|Belgium": {"lat": 50.843625, "lon": 4.382544, "why": "OpenStreetMap way 117777680, Berlaymont"},
-"Rådhusplassen 1, 0037 Oslo|Oslo|Norway": {"lat": 59.912081, "lon": 10.733725, "why": "OpenStreetMap way 24900009, Oslo rådhus"},
-"Via del Collegio Romano 27, Rome|Rome|Italy": {"lat": 41.89873, "lon": 12.480424, "why": "OpenStreetMap way 130807588, Ministero della Cultura"},
-"Waverley Court, 4 East Market Street, Edinburgh EH8 8BG|Edinburgh|United Kingdom": {"lat": 55.952059, "lon": -3.183624, "why": "OpenStreetMap relation 283091, Waverley Court"},
-"Малый Гнездниковский переулок 7/6, Москва|Moscow|Russia": {"lat": 55.762367, "lon": 37.605367, "why": "OpenStreetMap way 52132608, the ministry"}
+ "100 North Tryon Street, Charlotte, NC 28255|Charlotte|United States": {
+  "lat": 35.227312,
+  "lon": -80.842235,
+  "why": "the address finds Founders Hall, the shops beside it; this is the tower, OpenStreetMap way 341587198"
+ },
+ "17 Alexander Stamboliyski Blvd, Sofia|Sofia|Bulgaria": {
+  "lat": 42.696729,
+  "lon": 23.320077,
+  "why": "OpenStreetMap node 2655808247, the ministry"
+ },
+ "2 Place Jean Millier, 92400 Courbevoie|Courbevoie|France": {
+  "lat": 48.892812,
+  "lon": 2.243246,
+  "why": "OpenStreetMap relation 3071549, Tour Total Coupole"
+ },
+ "20-22 Bouboulinas Street, 10682 Athens|Athens|Greece": {
+  "lat": 37.98871,
+  "lon": 23.733764,
+  "why": "OpenStreetMap relation 3015194, the ministry"
+ },
+ "411 Fifth Avenue, 7th Floor, New York, NY 10016|New York|United States": {
+  "lat": 40.750432,
+  "lon": -73.982891,
+  "why": "the lookup found Pelham; this is Manhattan"
+ },
+ "4111 East 37th Street North|Wichita|United States": {
+  "lat": 37.751415,
+  "lon": -97.287974,
+  "why": "OpenStreetMap way 55552176, Koch Industries Office Tower"
+ },
+ "600 Fifth Avenue, 25th Floor, New York, NY 10020|New York|United States": {
+  "lat": 40.75768,
+  "lon": -73.978447,
+  "why": "the lookup found Pelham; this is Manhattan"
+ },
+ "6a. Calle y 6a. Avenida, Zona 1, Palacio Nacional de la Cultura, Guatemala City|Guatemala City|Guatemala": {
+  "lat": 14.642919,
+  "lon": -90.513067,
+  "why": "OpenStreetMap relation 8610919, Palacio Nacional de la Cultura"
+ },
+ "85-4 Yabunouchi-cho, Shimochoja-machi-dori, Shinmachi-nishi-iru, Kamigyo-ku, Kyoto 602-8959|Kyoto|Japan": {
+  "lat": 35.020746,
+  "lon": 135.756316,
+  "why": "OpenStreetMap node 10778515085, 文化庁"
+ },
+ "955 L'Enfant Plaza North SW|Washington|United States": {
+  "lat": 38.884541,
+  "lon": -77.024934,
+  "why": "OpenStreetMap way 48040380"
+ },
+ "Borgvägen 1-5, Stockholm|Stockholm|Sweden": {
+  "lat": 59.339777,
+  "lon": 18.104173,
+  "why": "1 Borgvägen, the first number of the address"
+ },
+ "Brückenstraße 3-7, 60594 Frankfurt am Main|Frankfurt am Main|Germany": {
+  "lat": 50.106655,
+  "lon": 8.68797,
+  "why": "3 Brückenstraße, the first number of the address"
+ },
+ "Bulevardul Unirii nr. 22, sector 3, București|Bucharest|Romania": {
+  "lat": 44.424917,
+  "lon": 26.110121,
+  "why": "OpenStreetMap node 4119563321, the ministry, in the National Library"
+ },
+ "Bute Place, Cardiff CF10 5AL|Cardiff|United Kingdom": {
+  "lat": 51.465152,
+  "lon": -3.162241,
+  "why": "OpenStreetMap way 94474700, Arts Council of Wales"
+ },
+ "Einar Gerhardsens plass 1, Oslo|Oslo|Norway": {
+  "lat": 59.9154,
+  "lon": 10.747214,
+  "why": "OpenStreetMap node 14381167060, the ministry"
+ },
+ "Gjuro Gjakovikj 61, Skopje|Skopje|North Macedonia": {
+  "lat": 42.000276,
+  "lon": 21.421886,
+  "why": "OpenStreetMap way 123008849, the ministry"
+ },
+ "No. 439 Zhongping Road, Xinzhuang District, New Taipei City|New Taipei|Taiwan": {
+  "lat": 25.056077,
+  "lon": 121.443237,
+  "why": "OpenStreetMap node 5844060083, 文化部"
+ },
+ "Regionens hus, 462 80 Vänersborg|Vänersborg|Sweden": {
+  "lat": 58.376642,
+  "lon": 12.329077,
+  "why": "OpenStreetMap relation 4065761, Regionens Hus"
+ },
+ "Rheinstraße 23-25, 65185 Wiesbaden|Wiesbaden|Germany": {
+  "lat": 50.078179,
+  "lon": 8.243199,
+  "why": "OpenStreetMap way 75929561, the ministry"
+ },
+ "Rue Belliard 25-33, 1040 Brussels|Brussels|Belgium": {
+  "lat": 50.841921,
+  "lon": 4.370566,
+  "why": "33 Rue Belliard, the last number of the address"
+ },
+ "Rue de la Loi 200, 1049 Bruxelles|Brussels|Belgium": {
+  "lat": 50.843625,
+  "lon": 4.382544,
+  "why": "OpenStreetMap way 117777680, Berlaymont"
+ },
+ "Rådhusplassen 1, 0037 Oslo|Oslo|Norway": {
+  "lat": 59.912081,
+  "lon": 10.733725,
+  "why": "OpenStreetMap way 24900009, Oslo rådhus"
+ },
+ "Via del Collegio Romano 27, Rome|Rome|Italy": {
+  "lat": 41.89873,
+  "lon": 12.480424,
+  "why": "OpenStreetMap way 130807588, Ministero della Cultura"
+ },
+ "Waverley Court, 4 East Market Street, Edinburgh EH8 8BG|Edinburgh|United Kingdom": {
+  "lat": 55.952059,
+  "lon": -3.183624,
+  "why": "OpenStreetMap relation 283091, Waverley Court"
+ },
+ "Малый Гнездниковский переулок 7/6, Москва|Moscow|Russia": {
+  "lat": 55.762367,
+  "lon": 37.605367,
+  "why": "OpenStreetMap way 52132608, the ministry"
+ },
+ "Mangilik El Avenue 8, House of Ministries, entrance 14, 010000 Astana|Astana|Kazakhstan": {
+  "lat": 51.122978,
+  "lon": 71.439433,
+  "why": "number 10 finds the golden tower beside it, a courthouse; the ministry is in the House of Ministries, number 8, entrance 14 (gov.kz), OpenStreetMap relation 19990253, southern wing"
+ },
+ "Palácio Nacional da Ajuda, 1300-018 Lisboa|Lisbon|Portugal": {
+  "lat": 38.707731,
+  "lon": -9.197857,
+  "why": "the address finds the National Library, across the city; this is the palace, relation 6053715"
+ },
+ "Avenida Brasília, Central Tejo, 1300-598 Lisboa|Lisbon|Portugal": {
+  "lat": 38.695822,
+  "lon": -9.195111,
+  "why": "the address finds the National Library, across the city; this is the Central Tejo power station, way 522306708"
+ },
+ "Praça do Município, 1100-365 Lisboa|Lisbon|Portugal": {
+  "lat": 38.708202,
+  "lon": -9.138527,
+  "why": "the address finds the National Library, across the city; this is the city hall, way 95417254"
+ },
+ "Av. João Crisóstomo, 11, 1000-177 Lisboa|Lisbon|Portugal": {
+  "miss": "the address finds the National Library, across the city; the house number is not mapped"
+ },
+ "Marktplatz 1, 70173 Stuttgart|Stuttgart|Germany": {
+  "lat": 48.775034,
+  "lon": 9.177829,
+  "why": "the address finds the church in Bad Cannstatt; this is the city hall, relation 365948"
+ },
+ "Praça General Humberto Delgado, 4049-001 Porto|Porto|Portugal": {
+  "lat": 41.149935,
+  "lon": -8.610705,
+  "why": "the address finds a hotel up the river; this is the city hall, relation 3012085"
+ },
+ "Belvedere Road, London SE1 8XX|London|United Kingdom": {
+  "lat": 51.505783,
+  "lon": -0.116721,
+  "why": "the address finds the London Coliseum; this is the Royal Festival Hall, way 5987419"
+ },
+ "Civic Centre, Barras Bridge, Newcastle upon Tyne NE1 8QH|Newcastle upon Tyne|United Kingdom": {
+  "lat": 54.979141,
+  "lon": -1.611399,
+  "why": "the address finds a post office; this is the Civic Centre, relation 2364042"
+ },
+ "Mayborn House, Balliol Business Park, Benton Lane, Newcastle upon Tyne NE12 8EW|Newcastle upon Tyne|United Kingdom": {
+  "miss": "the address finds a post office in the city centre; the building is not mapped by name"
+ },
+ "School Place, Kirkwall, Orkney KW15 1NY|Kirkwall|United Kingdom": {
+  "lat": 58.981533,
+  "lon": -2.956808,
+  "why": "the address finds the museum; these are the Council Offices, way 615386856"
+ },
+ "2810-201 Portage Avenue, Winnipeg, MB R3B 3K6|Winnipeg|Canada": {
+  "lat": 49.895755,
+  "lon": -97.13927,
+  "why": "the address finds the arena; this is 201 Portage, way 102585905"
+ },
+ "Tverskaya 16, bld 1, Moscow 125375|Moscow|Russia": {
+  "lat": 55.764569,
+  "lon": 37.606419,
+  "why": "the address finds 4th Tverskaya-Yamskaya Street; this is Tverskaya 16 building 1, way 47973323"
+ },
+ "No. 6, Sec. 2, Yonghua Road, Anping District, Tainan City 708201|Tainan|Taiwan": {
+  "lat": 22.992209,
+  "lon": 120.185144,
+  "why": "the address finds a house in the East District; this is the city hall, way 205717615"
+ },
+ "Plot 63016, Airport Road, Block 8, Gaborone|Gaborone|Botswana": {
+  "miss": "the address finds a kindergarten; only the plot is mapped"
+ },
+ "VIC 3065|Melbourne|Australia": {
+  "miss": "only a postcode is on record, and it finds a museum"
+ },
+ "Oil Sector Complex, Shuwaikh Industrial 1, Block 1, Street 74, Kuwait|Kuwait City|Kuwait": {
+  "miss": "the address finds a restaurant; the complex is not mapped by name"
+ },
+ "Grattan Street, Parkville VIC 3010|Melbourne|Australia": {
+  "miss": "the address finds the hospital post office; it names a street, not a building"
+ }
 }

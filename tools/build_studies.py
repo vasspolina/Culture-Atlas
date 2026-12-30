@@ -93,7 +93,7 @@ for c in CASES:
     if link and 'TZtzbbCNYH8tNjEomKoyob' in str(link[1]):
         link = ['Open the interactive MoMA Influence Map', MOMA_PAGE]
     out.append({
-        # The MoMA study is called the MoMA Influence Map here (user, 17 Nov 2026: "rename MoMA Money Map too"), whatever the source says.
+        # The MoMA study is called the MoMA Influence Map here, whatever the source says.
         'key': c['key'], 'title': c['title'].replace('MoMA Money Map', 'MoMA Influence Map'), 'kick': c.get('kick', ''),
         'summary': c.get('summary', []), 'bullets': c.get('bullets', []), 'timeline': c.get('timeline', []),
         'stats': c.get('stats', []), 'tables': tabs, 'sources': c.get('sources', ''),

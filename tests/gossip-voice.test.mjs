@@ -1,5 +1,4 @@
-// Gossip mode speaks in one voice: an investigative journalist who talks the way a voice assistant with a character does
-// (user, 21 Nov 2026: "make gossip mode talk like yandex alisa, it needs to sound like investigative journalist").
+// Gossip mode speaks in one voice: an investigative journalist who talks the way a voice assistant with a character does.
 // It reports what others published and never claims a source of its own, and read aloud it uses a woman's voice from
 // those installed on the device.
 import test from 'node:test';

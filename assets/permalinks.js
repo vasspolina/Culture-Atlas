@@ -1,5 +1,4 @@
-// A permanent link for every record (user, 30 Nov 2026: "Give every space and funding relationship a permanent link"; the
-// address bar had stayed on the homepage whatever was open, so a record could not be cited).
+// A permanent link for every record.
 //
 //   ?space=<id>                 a space's record            ?space=british-museum-london
 //   ?funder=<key>               a funder's record           ?funder=sackler

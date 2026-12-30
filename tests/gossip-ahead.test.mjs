@@ -1,5 +1,4 @@
-// In Gossip mode a money or governance question about one space is answered as asked, and the space's gossip comes first
-// (user, 21 Nov 2026: "It's just giving me general answers not gossip"). The page prints those lines itself: with the chat
+// In Gossip mode a money or governance question about one space is answered as asked, and the space's gossip comes first. The page prints those lines itself: with the chat
 // model the answer to "Who funds MoMA?" was the plain funding record and no gossip at all.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -74,7 +73,6 @@ test('the page puts the lines ahead of both kinds of answer, and tells the model
 });
 
 test('gossip in the chat is set upright, in its colour alone', () => {
-  // User, 21 Nov 2026: "do not make it italics".
   const rules = css.match(/[^{}]*\.is-gossip \[data-gossip\][^{}]*\{[^{}]*\}/g) || [];
   assert.ok(rules.length > 0);
   for (const r of rules) assert.doesNotMatch(r, /font-style\s*:\s*italic/, r.slice(0, 120));
@@ -82,7 +80,7 @@ test('gossip in the chat is set upright, in its colour alone', () => {
 });
 
 test('the line of the text carries the 10% added on 21 Nov 2026', () => {
-  // User: "add 10% line height to all text". One factor, on the text's line and the large size's line, phone and desktop.
+  // One factor, on the text's line and the large size's line, phone and desktop.
   assert.match(css, /--sh-up:1\.1;/);
   assert.match(css, /--sh-lead:calc\(var\(--sh-s-lh\) \* 0\.85 \* var\(--sh-up\)\);/);
   const large = css.match(/--sh-l-lh:calc\([^;}]*\)/g) || [];

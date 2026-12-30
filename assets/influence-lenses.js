@@ -1,4 +1,4 @@
-// The five dimensions of a funder's influence (user, 6 Dec 2026: "Project text first and then five dimensions"), read from
+// The five dimensions of a funder's influence, read from
 // the data the Influence map already holds. A funder gets no single influence score: picked on the map, it can be read
 // through five lenses, each a different question about the same money.
 //
@@ -11,7 +11,7 @@
 //   network     Network formation          who becomes connected through it: the governments and officials the
 //                                          records say it reached through a museum
 //
-// A lens is offered only where the records hold something for it (user, Nov 2026: no rows that carry no information).
+// A lens is offered only where the records hold something for it.
 // Nothing here is inferred: every count is of ledger ties or funding-map links, each with its record and source.
 //
 // Pure functions, no DOM: assets/influence-mode.js draws the lenses, and tests/influence-lenses.test.mjs loads this file

@@ -1,5 +1,4 @@
-// Influence mode: the atlas seen from the sender's side (user, 17 Nov 2026: "switch the perspective a little from the receivers
-// to the senders ... and see what kind of influence they're buying"; "build it as layer on top of the app for now like a gossip mode").
+// Influence mode: the atlas seen from the sender's side.
 //
 // It reads assets/influence.json, written by tools/build_influence.py from the reviewed entries in data/influence_review.json:
 // for each pilot funder, every tie where a record says what came with the money (a name, a seat, a programme, access, a
@@ -7,25 +6,21 @@
 // entry is a sentence of the record, summarised by the editor, with the record's sources for it.
 //
 // Switched on, it does four things and nothing else:
-//   - the map shows the funders at their head offices instead of the spaces (user, 17 Nov 2026: "Influence mode needs to
-//     switch the map from culture spaces to cultural funders"); a picked funder shows its spaces, joined to its office
+//   - the map shows the funders at their head offices instead of the spaces; a picked funder shows its spaces, joined to its office
 //     (window.atlasModeKeep, read by assets/layers.js; atlasInfluenceDraw and atlasInfluencePointer, called by index.html)
 //   - the chat says in two lines what the mode is
 //   - a space's record leads with "What influence the sponsorship buys" (once "What came with the money")
 //   - a funder's record (assets/hq-detail.js) leads with its ledger: what it got, kind by kind, space by space
 //
-// The sender is the subject (user, 17 Nov 2026: "If the money doesn't go to culture it doesn't disappear so who is at
-// fault?"). A space that says no ends one tie, not the money: so a funder's ledger also says where its money comes from and
+// The sender is the subject. A space that says no ends one tie, not the money: so a funder's ledger also says where its money comes from and
 // what else it pays for beside culture (hand-sourced facts, data/influence_senders.json, each with its own source), and,
 // when a space ended a tie, which ties the records still date after that and do not say ended. On the map every space stays,
 // faint where no money goes and darker the more funders reach it; a picked funder's spaces come up in full ink and the rest of
 // the world stays pale (see "The field" below). An ended tie is a dashed line, the one line drawn unasked.
 // Switched off, all four go and the page is as it was. Its look is the "INFLUENCE MODE" block at the end of assets/sheet.css.
 //
-// The atlas opens on this map since 6 Dec 2026 (user: "Switch influence map and museums", then "So it lands on influence
-// map"), and the museums are the view a visitor switches to: see "The toggle" and init() below, and assets/landing.js for
-// the addresses that still open on the museums. The same day the map took on more (user: "Add more information to
-// influence map", and of four things offered, all four): the public funders (mergeMoney), a filter for each thing a funder
+// The atlas opens on this map since 6 Dec 2026, and the museums are the view a visitor switches to: see "The toggle" and init() below, and assets/landing.js for
+// the addresses that still open on the museums. The same day the map took on more: the public funders (mergeMoney), a filter for each thing a funder
 // got (the measures), more funders named at world zoom (the names, in atlasInfluenceDraw) and one sentence over the map
 // that says what the dots are (explain).
 (function () {
@@ -56,20 +51,18 @@
   }
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // What came with the money, one plain label per kind, the user's own list (user, 19 Nov 2026: "just keep this not need
-  // another column"): no second wording for the influence, and no note under a ledger row's heading. assets/influence.json
-  // keeps its own labels and these win. "Its name on something" became "Its name on a building, room or prize" (user, 19 Nov 2026).
+  // What came with the money, one plain label per kind: no second wording for the influence, and no note under a ledger row's heading. assets/influence.json
+  // keeps its own labels and these win. "Its name on something" became "Its name on a building, room or prize".
   const CAME = { name: 'Its name on a building, room or prize', seat: 'A board seat', programme: 'A show or programme it paid for',
     building: 'A building or endowment', access: 'Galas and perks', silence: 'Secrecy', licence: 'An image clean-up',
     tax: 'A tax break', money: 'Money only', status: 'Honours and standing' };
   const label = k => { if (CAME[k]) return CAME[k]; const x = DATA && DATA.kinds.find(q => q.key === k); return x ? x.label : k; };
-  // The ledger's title (user, 27 Nov 2026: "rename it nto What influence does museum sponsorship buy or similar"); it was
+  // The ledger's title; it was
   // "What came with the money". On 28 Nov 2026 the row titles were made plain labels ("What the funder got", "Museums
-  // that ended the tie" ...) and the user put eleven of them back the same day, shown the list: "actually keep these".
+  // that ended the tie" ...) and eleven of them were put back the same day.
   // They stay as they are here and in assets/hq-detail.js: this title, An image clean-up, Galas and perks, Honours and
-  // standing, When a museum said no, What art it backs, Political giving. (Funds alongside was cut: user, 6 Dec 2026.)
-  // A funder's record lost three more on 19 Dec 2026 (user, on Interceramic: "these titles are redundand: Where the money
-  // comes from, Money only, and Giving to museums / Gives to 1 museum"; "sometimes the title is not neded"): its record
+  // standing, When a museum said no, What art it backs, Political giving. (Funds alongside was cut)
+  // A funder's record lost three more on 19 Dec 2026: its record
   // opens with untitled lines (where the money comes from, how many museums it gives to, and its gifts when nothing came
   // with any of them), and "Where the money comes from" is kept only over words that do not say it themselves. A museum's
   // record lost "Money only" the same day (spacePart).
@@ -78,8 +71,7 @@
   // The order a ledger lists kinds: what was bought first, money alone last.
   const ORDER = ['name', 'seat', 'status', 'programme', 'building', 'access', 'silence', 'licence', 'tax', 'money'];
 
-  // The ledger has no line under its title (user, 17 Nov 2026, of "15 ties with 14 spaces. At 7 it got something back: ...":
-  // "do not add this explanation"). The rows below say what it got, kind by kind.
+  // The ledger has no line under its title. The rows below say what it got, kind by kind.
 
   // A tie's year, from a date like "2023-12" or "2019"; a date the record could not give is null.
   const yearOf = t => { const m = String(t.date || '').match(/\b(1[89]|20)\d\d\b/); return m ? +m[0] : null; };
@@ -138,8 +130,7 @@
     followRecord();   // a record opened from a link before the funding maps were in
     if (window.scheduleRender) window.scheduleRender();
   }
-  // MoMA's funders from the MoMA Influence Map study join as dots (user, 17 Nov 2026: "show moma funders as dots on
-  // the influence map"; "show government funders too"; "add the other public bodies too"; "add the other MoMA trustees as dots too"; the list and the offices are in tools/build_moma_influence.mjs). One the map already draws gains
+  // MoMA's funders from the MoMA Influence Map study join as dots. One the map already draws gains
   // MoMA among its museums; the rest are new dots at their offices, with MoMA as their one museum. Run once, after the
   // funding maps have joined, so a funder they name is never drawn twice.
   let studyMerged = false;
@@ -176,8 +167,7 @@
   // ---- The map: the funders, not the spaces ----
   // No space is drawn while the mode is on, except the spaces of the funder picked, which come back joined to its office.
   let picked = null;   // the funder whose spaces are on the map
-  // Every space a funder reaches on the map, from its ledger and, under Culture, from the funding maps (user, 17 Nov 2026:
-  // "Influence mode is now money map. Combine the research"): id -> { name, open }. A space every ledger tie of which ended
+  // Every space a funder reaches on the map, from its ledger and, under Culture, from the funding maps: id -> { name, open }. A space every ledger tie of which ended
   // is not open, so its line is dashed. Kept per funder and measure; mergeMoney clears it.
   function mapSpaces(f, m = MEASURE) {
     const c = f._ms || (f._ms = {}); if (c[m]) return c[m];
@@ -199,11 +189,10 @@
   }
   const spacesOf = f => new Set(mapSpaces(f, 'culture').keys());
   // The museums of a picked funder that stay on the map. Under Propaganda or Cancelled art only the museums that filter is
-  // about stay (user, 21 Dec 2026: "canceled art filter is not working": Arts Council England, picked under Cancelled art,
-  // kept every museum it funds on the map, not the three where a work was cancelled or changed).
+  // about stay.
   const keptSpaces = f => (COUNTED[MEASURE] ? new Set(mapSpaces(f).keys()) : spacesOf(f));
   let pickedSpaces = null;
-  // The lens the picked funder is read through (assets/influence-lenses.js, user, 6 Dec 2026: "then five dimensions"):
+  // The lens the picked funder is read through (assets/influence-lenses.js):
   // under Reach every museum of the funder's is in ink; under the other four only the museums that lens is about.
   let LENS = 'reach', lensIds = null;
   const pickedMap = () => {
@@ -214,7 +203,7 @@
   // A space opened some other way (the search, the chat, a record) stays on the map too, so its pin has somewhere to be.
   // The spaces are hidden from the moment the mode is on, while its entries are still loading too: until 7 Dec 2026 they
   // were hidden only once the 2.6 MB ledger was in, so the atlas opened on the museums' map, which went when the funders
-  // came (user, 7 Dec 2026: "map on load shows museum map and is flickering"). If the ledger fails to load (`loading` is
+  // came. If the ledger fails to load (`loading` is
   // cleared), the map shows the spaces again.
   // While a funder's record is in front of that space's in the Details tab (funderInFront, below), the space stays only if
   // it is one of the funder's: the map shows what the tab shows.
@@ -252,7 +241,7 @@
   }
   // A city's spiral, in pixels, at a globe radius of r. Its natural spacing (18px out, then 6 times the root of the place)
   // took New York's several hundred funders some 120px out over the Atlantic at world zoom, a cloud of dots at sea that
-  // read as places (user, 18 Nov 2026: "keep working on it", then "there are dots in the ocean"). A cap in pixels (a
+  // read as places. A cap in pixels (a
   // twenty-fourth of the globe's radius, never under 10px) cleared the Atlantic but not a narrow coast: Wellington's few
   // funders still sat in the sea round New Zealand ("i still couls see some dots in the waterr"). So the cap is now a
   // distance on the ground: the spiral's outer edge is held to SPIRAL_RAD of arc, about 19km, which is r * SPIRAL_RAD in
@@ -285,7 +274,7 @@
     const seamAt = i => flat && Math.abs(pts[i].lam - pts[i - 1].lam) > Math.PI;
     ctx.beginPath();
     // On the flat map a route that wanders far out of its way, as Munich to Tokyo does over the top of the map, where the
-    // pole is a line (user, 17 Nov 2026: "Shorten the Tokyo line so it doesn't run along the top edge"), is drawn as a
+    // pole is a line, is drawn as a
     // gentle bow between its two ends instead, bent the way the true route goes. "Far out of its way" is a path more than a
     // tenth longer than the straight line between its ends; the bow is at most 15% of that line. A route that crosses the
     // edge is bowed only when every crossing comes back in nearer than its two ends are to each other, as one over the pole
@@ -316,22 +305,20 @@
     });
     ctx.stroke();
   }
-  // Every funder is a dot (user, 17 Nov 2026: "just do dots dont do different figure"); its size says how many spaces it
+  // Every funder is a dot; its size says how many spaces it
   // reaches. Company or family is said in its record and in the chat, not by the shape.
-  // Every dot is 6px across whatever the measure (user, 17 Nov 2026: "these dots are way too big, make all dots same size
-  // and like 4px", then "make the dots a bit bigger"); the measure is said by the figure in the label, not by the size.
+  // Every dot is 6px across whatever the measure; the measure is said by the figure in the label, not by the size.
   const DOT = 3;
   function mark(ctx, f, x, y) {
     ctx.beginPath();
     ctx.arc(x, y, DOT, 0, Math.PI * 2);
     ctx.closePath();
   }
-  // Each dot is coloured by what kind of funder it is (user, 8 Dec 2026: "color code them"): a public body, a company, a
+  // Each dot is coloured by what kind of funder it is: a public body, a company, a
   // foundation, or a family or private donor ('fund' in the funding maps). The colours keep clear of the link blue the
   // picked funder's museums are named in, and each is a separate hue for the common kinds of colour blindness.
-  // Since 14 Dec 2026 the eight values are colours of the Displaay type foundry's typefaces page (user: "change these
-  // colors to the other ones, too obvious choice", then "use colors from here https://displaay.net/typefaces"): violet,
-  // red-orange, aqua and pink, in place of green, orange, amber and purple. The four differ in lightness as well as hue,
+  // The eight values are violet,
+  // red-orange, aqua and pink, a light and a dark of each. The four differ in lightness as well as hue,
   // so they stay apart for protan, deutan and tritan sight; black text on each `dark` measures 5.8:1 or better, and `on`,
   // the pill's type on `light`, 4.5:1 or better.
   const KINDS = [
@@ -342,12 +329,11 @@
   ];
   const kindOf = f => f.kind === 'gov' || f.kind === 'corp' || f.kind === 'found' ? f.kind : 'family';
   const colourOf = f => { if (MEASURE_DOTS[MEASURE]) return MEASURE_DOTS[MEASURE]; const k = KINDS.find(q => q.key === kindOf(f)); return isDark() ? k.dark : k.light; };
-  // The kinds are filters too (user, 8 Dec 2026: "make this all into filters and fill in pills with colors for last 4
-  // filters instead of dots"): the key's four rows became buttons in the filter row, each filled with its dot's colour.
+  // The kinds are filters too: the key's four rows became buttons in the filter row, each filled with its dot's colour.
   // One kind at a time, on top of the measure: pressed, the map keeps only that kind's funders; pressed again, all kinds.
   let KIND = null;
   const kindOk = f => !KIND || kindOf(f) === KIND;
-  // Dots never overlap (user, 8 Dec 2026: "they overlap ... make them into proper dots"). Every frame each dot looks for a
+  // Dots never overlap. Every frame each dot looks for a
   // free place round its office, the widest-reaching first, on a sunflower spiral of trial places; the place it had last
   // frame is tried first, so a dot does not hop as the globe turns. How far a dot may stand from its office is a distance
   // on the ground (four times the old spiral's, SPIRAL_RAD), so at world zoom a city keeps a small tight cluster and its
@@ -356,9 +342,7 @@
   let SPOT = new Map();
   let OFF = new Map();
   let REACH_OF = { key: null, by: new Map() };
-  // ---- The measures: cultural giving next to lobbying and political giving ----
-  // (user, 17 Nov 2026: "Set cultural giving next to their public lobbying, political donation and sponsorship filings
-  // (filters on influence map) ... This is the part that actually answers 'who is at fault?'"). One measure at a time
+  // ---- The measures: cultural giving next to lobbying and political giving ----. One measure at a time
   // sizes the dots and labels each with its figure. Every figure is in data/influence_senders.json under `figures`, with
   // its own source: culture from the atlas entries, US lobbying from the Lobbying Disclosure Act reports (lda.gov), EU
   // lobbying from the EU Transparency Register, political giving from corporate PAC reports to the Federal Election
@@ -373,17 +357,17 @@
   };
   const fig = f => (f.sender && f.sender.figures) || {};
   const cultureSpaces = f => Math.max((fig(f).culture || {}).spaces || 0, mapSpaces(f, 'culture').size);
-  // The two sides of the money (user, 6 Dec 2026: "Public funders too"). A public funder is kind 'gov': a government, a
+  // The two sides of the money. A public funder is kind 'gov': a government, a
   // ministry, an arts council, a city. WHOLE names the measures that count every space a funder is named on, the funding
   // maps' as well as the ledger's; the rest count only the ties that fit them.
   const isPublic = f => f.kind === 'gov';
   const WHOLE = { culture: 1, private: 1, public: 1 };
   const inSide = (f, m) => m === 'public' ? isPublic(f) : m === 'private' ? !isPublic(f) : true;
-  // What a funder got (user, 6 Dec 2026: "What each funder got"): four of the ledger's kinds as filters of their own. Under
+  // What a funder got: four of the ledger's kinds as filters of their own. Under
   // one, the map keeps only the funders the records say got that, each labelled with how many museums gave it. The count is
   // of ledger ties, which are read by hand and only for private funders, so no public funder shows under them.
   const GOT = { name: 1, seat: 1, building: 1, programme: 1 };
-  // Propaganda (user, 6 Dec 2026: "Add propaganda filter on influence map"): the map keeps only the funders of museums the
+  // Propaganda: the map keeps only the funders of museums the
   // records say a state or regime has used for propaganda, today or in the past (a record's `propaganda`, the same list as the
   // Propaganda filter over the museums, assets/layers.js), each labelled with how many such museums it funds. It counts the
   // funding maps' spaces as well as the ledger's, as Culture does. Null until the records are in, so nothing is cached empty.
@@ -394,8 +378,7 @@
     PROP = new Map(insts.filter(i => i && i.propaganda && i.propaganda.length).map(i => [i.id, i]));
     return PROP;
   }
-  // Altered or removed (user, 19 Dec 2026: "i still do not see it on atlas", of the Altered or removed filter, which was on
-  // the museums' filter row only and so not on the map the atlas opens on): the map keeps only the funders of museums where
+  // Altered or removed: the map keeps only the funders of museums where
   // a work was altered, taken off display or cancelled before opening (a record's `changed_works`, the same list as the
   // Altered or removed filter over the museums, assets/layers.js), each labelled with how many such museums it funds.
   let CHANGED = null;
@@ -406,12 +389,12 @@
     return CHANGED;
   }
   const COUNTED = { propaganda: 1, changed: 1 };
-  // The figure beside a funder's name is the number alone (user, 6 Dec 2026: "Do not say 1 museum, just say number"). It
+  // The figure beside a funder's name is the number alone. It
   // read "1 museum" or "14 museums" until then, on every name on the map. What the number counts is said once, by the
   // sentence over the map (LINE) and by the chat's line for each filter.
   const museums = n => (n ? String(n) : '');
   const got = (k, label, what) => ({ label, noun: label.toLowerCase(), what, value: f => mapSpaces(f, k).size || null, text: f => museums(mapSpaces(f, k).size) });
-  // A funder known only from the MoMA study names MoMA instead of "1 museum" (user, 17 Nov 2026: "keep working on this"),
+  // A funder known only from the MoMA study names MoMA instead of "1 museum",
   // so the CIA or a trustee does not read as a museum funder at large.
   const cultureText = f => { const n = cultureSpaces(f); if (n === 1 && f.study) return 'MoMA'; return museums(n); };
   // The government a link says was lobbied: its own `gov`, or the United States or the EU for a link filed under those.
@@ -419,7 +402,7 @@
   const MEASURES = {
     // A funder with no hand-sourced figures yet (the private fortunes added 17 Nov 2026) counts the spaces its kept entries
     // name, which is how the sourced figure is counted too; culture is never a missing filing, so never a hollow dot.
-    // Its button is Clear all (user, 8 Dec 2026: "Make it into button clean all", of the Culture button), so the chat calls
+    // Its button is Clear all, so the chat calls
     // it All funders.
     culture: { label: 'All funders', what: 'how many museums it gives to',
       value: f => cultureSpaces(f) || null, text: cultureText },
@@ -432,11 +415,9 @@
     building: got('building', 'Building or endowment', 'how many museums got a building or an endowment from it'),
     programme: got('programme', 'Show or programme', 'how many museums ran a show or a programme on its money'),
     propaganda: got('propaganda', 'Propaganda', 'how many museums it funds that a government has used for propaganda'),
-    // Named Cancelled art on 19 Dec 2026 (user: "not clear naming", of Altered or removed).
+    // Named Cancelled art on 19 Dec 2026.
     changed: got('changed', 'Cancelled art', 'how many museums it funds that cancelled a show or took down or changed a work'),
-    // One Lobbying filter (user, 6 Dec 2026: "just add filter lobbying", naming Philip Morris's calls through New York arts
-    // groups, Chevron's and Amazon's Kennedy Center gifts on their lobbying reports and Sony's briefing for LACMA, "and check
-    // other sponsors on that too"). Earlier that day the US, EU, Political giving and Other lobbying filters had gone. A
+    // One Lobbying filter. Earlier that day the US, EU, Political giving and Other lobbying filters had gone. A
     // funder counts at a space where a link says it lobbied a government through that space or a show it paid for:
     // getting the space to call officials, a gift reported as lobbying, a briefing for the museum's ask, a sponsored festival
     // used to court a government it wanted licences from. Hospitality, openings, board seats and leases are not lobbying
@@ -444,12 +425,11 @@
     lobbying: { label: 'Lobbying', noun: 'lobbying', what: 'which governments it lobbied through a museum',
       value: () => null,
       text: f => { const g = [...new Set(tiesFor(f, 'lobbying').flatMap(t => (t.links || []).map(govOf)).filter(Boolean))]; return g.length ? `lobbying ${g.length > 1 ? g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1] : g[0]}` : ''; } },
-    // Self-funded left the Influence map (user, 6 Dec 2026: "It shows cultural space rather sponsors"): every filter here is
+    // Self-funded left the Influence map: every filter here is
     // about funders. It is a filter over the museums now (assets/layers.js, SPACE_TEST.self).
   };
   let MEASURE = 'culture';
-  // A money measure shows only where a record ties it to a space (user, 17 Nov 2026: "the lobbying need to appear only if it
-  // was shown at that particular cultural space not that the company does lobbying in general, same for other filters").
+  // A money measure shows only where a record ties it to a space.
   // A company's lobbying or political giving in general says nothing about a museum; a tie's `links` (from
   // data/influence_review.json, each { measure: 'us' | 'eu' | 'politics', text, source }) is a record that it reached that
   // space: a filing that names the museum, a lobbying event held there, a candidate's fundraiser in its hall. Culture is
@@ -459,10 +439,7 @@
   const tiesFor = (f, m = MEASURE) => WHOLE[m] ? f.ties : GOT[m] ? f.ties.filter(t => (t.kinds || []).includes(m)) : f.ties.filter(t => (t.links || []).some(l => m === 'lobbying' ? l.measure !== 'politics' : l.measure === m));
   const shown = f => kindOk(f) && mapSpaces(f).size > 0;
   // ---- The field: the money as presence, its absence as fading ----
-  // (user, 18 Nov 2026: "Maybe it's a little bit about fading out where the money doesn't go? And not using the lines as
-  // much?", after Walid Raad, whose colours and lines withdraw from the artworks; then "do this": "Every space stays on the
-  // map, set faint. The spaces a funder pays come up in full ink. Picking a funder no longer draws a starburst ... Lines
-  // would become the exception: one appears only when you point at a space, or for an ended tie".) Before this the mode
+  // Before this the mode
   // took every space off the map, so where the money did not go was not drawn at all, and the lines did all the telling.
   // Now the page still hides the spaces (atlasModeKeep) and this layer draws all of them itself as small ink dots: with no
   // funder picked, a space's ink follows how many funders on the map reach it under the measure (FAINT for none, then up
@@ -491,9 +468,7 @@
     insts.forEach(i => {
       if (typeof i.lat !== 'number' || i === sel || (pickedSpaces && pickedSpaces.has(i.id))) return;
       const pt = project(i.lon, i.lat, r, cx, cy); if (!pt.front) return;
-      // From 8 to 14 Dec 2026 the same ink whatever was picked (user, 8 Dec 2026: "dots still change on selection, do not
-      // change them"), and then a click on a funder showed nothing (user, 14 Dec 2026: "if i click on sponsor it need to
-      // show on map what it is sponsoring right now it doesnt do anything", "the rest needs to fade"). So with a funder
+      // From 8 to 14 Dec 2026 the same ink whatever was picked, and then a click on a funder showed nothing. So with a funder
       // picked every space that is not its own is FAINT again; a space opened on its own still changes nothing here.
       const k = picked ? 0 : inkStep(R.by.get(i.id) || 0, R.max);
       (paths[k] || (paths[k] = [])).push(pt);
@@ -549,23 +524,21 @@
   // The buttons sit in the map's filter row (#gmdChips on a desktop, #gmChips on a phone) and take its place while the mode is
   // on: the space filters have nothing to filter when the map shows funders. assets/layers.js rebuilds that row, so the
   // buttons are put back whenever they go.
-  // Since 27 Dec 2026 both tables are inks sampled from the books and posters on Joris Kritis's site, joriskritis.com (user:
-  // "change these colors to colors you can find at joris kritis web"): the bright one fills the button, a deeper one of the
+  // Both tables are printing-ink colours: the bright one fills the button, a deeper one of the
   // same family is the dots on the map and the pressed button's ring. Black type reads 4.5:1 or better on all of them.
   const MEASURE_COLOURS = { culture: '#ffb066', lobbying: '#f3dd57',
     // The two sides and the four things a funder got (6 Dec 2026). Black text on each fill measures 6.7:1 or better.
     private: '#f9981d', public: '#55b447', name: '#6dcbdc', seat: '#5799d2', building: '#d3c979', programme: '#f8c595',
     propaganda: '#f67599',
     changed: '#fe5854' };
-  // Under a filter every dot is that filter's own colour (user, 25 Dec 2026: "filters are not properly color coded", of a
-  // green Public money over violet dots). The pressed button is outlined in this same value (filled with it until
+  // Under a filter every dot is that filter's own colour. The pressed button is outlined in this same value (filled with it until
   // 28 Dec 2026), so the button is the key to the map: a deeper ink of its fill's family, 3:1 or better on the map.
   // With no filter on, the dots are coloured by kind, and the four kind buttons are the key.
   const MEASURE_DOTS = { lobbying: '#9a7833', private: '#cd5821', public: '#189743', name: '#018a89', seat: '#488bc9', building: '#767a16', programme: '#b57a56', propaganda: '#e43775', changed: '#e94646' };
   function measureButtons() {
     [['gmdChips', 'gmd-chip'], ['gmChips', 'gm-filter-chip']].forEach(([id, cls]) => {
       const host = document.getElementById(id); if (!host || host.querySelector('[data-influence-measure]')) return;
-      // Clear all (user, 8 Dec 2026: "Make it into button clean all", then "put clear all at the start of the row"): it was
+      // Clear all: it was
       // the Culture filter, which shows every funder and so was what the map shows with no filter on. Pressed, the measure
       // and the kind go back to none; it is faint while there is nothing to clear.
       const c = document.createElement('button');
@@ -577,18 +550,16 @@
         if (k === 'culture') return;   // the Clear all button, above
         const b = document.createElement('button');
         b.type = 'button'; b.className = cls; b.dataset.influenceMeasure = k; b.textContent = M.label;
-        // Each measure wears its own colour (user, 18 Nov 2026: "color code"), through the coloured-filters rules in
+        // Each measure wears its own colour, through the coloured-filters rules in
         // atlas.css (.has-color + --layer-color): the full fill off, text and outline on (sheet.css). Black text on every fill measures 6.7:1 or better.
         b.style.setProperty('--layer-color', MEASURE_COLOURS[k]); b.style.setProperty('--ik-dot', MEASURE_DOTS[k]); b.classList.add('has-color');
         b.title = WHOLE[k] || GOT[k] || COUNTED[k] ? `Label each funder with ${M.what}` : `${M.label} at a museum`;
-        // A chip leaves one-space mode (user, 20 Nov 2026: "when i click filter map need to show spaces back and get out of
-        // one space mode"): the space opened by its Money map button, or a funder picked, lets go, so the measure is read
+        // A chip leaves one-space mode: the space opened by its Money map button, or a funder picked, lets go, so the measure is read
         // across every space on the map rather than round the one.
         b.addEventListener('click', () => { understood(); leaveFocus(); setMeasure(k); });
         host.appendChild(b);
       });
-      // On a phone the row is one line that scrolls sideways, and Cancelled art came eighth, three screens to the right
-      // (user, 19 Dec 2026: "show it on the phone too"). There it comes first after Clear all; a desktop row wraps whole.
+      // On a phone the row is one line that scrolls sideways, and Cancelled art came eighth, three screens to the right. There it comes first after Clear all; a desktop row wraps whole.
       if (id === 'gmChips') { const ca = host.querySelector('[data-influence-measure="changed"]'); if (ca) host.insertBefore(ca, c.nextSibling); }
       // The four kinds, each filled with the colour of its dots on the map (setKind, above), on a row of their own.
       const br = document.createElement('span'); br.className = 'ik-break'; br.setAttribute('aria-hidden', 'true'); host.appendChild(br);
@@ -636,22 +607,19 @@
   let HITS = [], SPACE_HITS = [], hover = null, hoverSpace = null, FOCUS = null;
   // The names set in the last frame, each with the place it took round its dot. The names were placed afresh every frame,
   // so while the globe turned a name that lost its place to a neighbour for one frame came back the next: in a 40-frame
-  // drag the set of names changed in 35 frames and 31 names blinked off and on (user, 7 Dec 2026: "the map is flickering
-  // when rotating"). A name set last frame now tries first, in the place it had, so it stays unless its place is really gone.
+  // drag the set of names changed in 35 frames and 31 names blinked off and on. A name set last frame now tries first, in the place it had, so it stays unless its place is really gone.
   let SHOWN = new Map();
   // A name not set last frame appears once it has had a free place three frames running, so a place that opens for one
   // frame as the globe turns does not flash a name on and off.
   let PEND = new Map();
   // A name no longer jumps to the other side of its dot when its place is lost: it fades out where it stood, and a new name
   // fades in. On a phone a name that reached the map's edge or a neighbour hopped 100 to 280px across its dot, and the
-  // name whose place it took hopped in turn, several a second while the globe turned (user, 8 Dec 2026: "still
-  // flickering on my phone", "on desctop too"). ALPHA is each name's ink last frame, FADE the names going out (their
+  // name whose place it took hopped in turn, several a second while the globe turned. ALPHA is each name's ink last frame, FADE the names going out (their
   // text, their place beside the dot, their ink), COOL how many frames a name that went out waits before it may come back.
   let ALPHA = new Map(), FADE = new Map(), COOL = new Map(), LAST = new Map();
   const FADE_STEP = 0.2, COOL_FRAMES = 24;
   // A name keeps its place over a dot only while the map moves. Zooming in spreads a city's dots out from the office, and
-  // the names set before the zoom stayed where they were, over the dots that moved under them (user, 16 Dec 2026: "fix
-  // zoom in, the items largelly overlap", then "Names over the dots"). VIEW is the last frame's view, STILL how many
+  // the names set before the zoom stayed where they were, over the dots that moved under them. VIEW is the last frame's view, STILL how many
   // frames it has not changed; once it is still a name over a dot goes out and comes back in a place clear of the dots,
   // after a shorter wait (COOL_DOT) than a name that lost its place while the globe turned.
   let VIEW = '', STILL = 0;
@@ -691,8 +659,7 @@
       });
       ctx.setLineDash([]);
     }
-    // The funder pointed at shows its ties before any click (user, 27 Dec 2026: "with the hover, I could see the connections
-    // between funder and other places, museums"): a line from its dot to each of its museums, a small dot at each end. The
+    // The funder pointed at shows its ties before any click: a line from its dot to each of its museums, a small dot at each end. The
     // same marks as a picked funder's: dashed where every tie has ended. Until then only a click showed the museums.
     if (hover && hover !== picked && hover.hq) {
       const byId = new Map(insts.map(i => [i.id, i])), ends = [];
@@ -717,10 +684,8 @@
     }
     // A funder that is not the one in question (the picked funder, or a funder of the space in focus) was drawn pale, name
     // and dot, unless it was pointed at.
-    // From 8 Dec 2026 no funder went pale for a selection, dot or name (user: "dots still change on selection, do not
-    // change them", then "names should not go pale either"). With nothing pale a picked funder's museums could not be told
-    // from the rest of the map, so since 14 Dec 2026 a picked funder sends every other funder pale again, dot and name
-    // (user: "the rest needs to fade"). The dots still keep their places and get no patch or ring; only their ink changes.
+    // From 8 Dec 2026 no funder went pale for a selection, dot or name. With nothing pale a picked funder's museums could not be told
+    // from the rest of the map, so since 14 Dec 2026 a picked funder sends every other funder pale again, dot and name. The dots still keep their places and get no patch or ring; only their ink changes.
     // A space opened on its own (FOCUS) still sends nothing pale.
     const dim = f => !LINES && !!picked && picked !== f && f !== hover;
     // Marks first, then names, the funders that reach most spaces first, so their names get the best place.
@@ -747,8 +712,7 @@
       const grid = new Map(), cell = GAP, key = (ix, iy) => ix * 65536 + iy;
       // A dot keeps the place it had last frame while it still clears its neighbours by a hair (gap - 2: touching, never
       // overlapping); only a fresh place needs the full gap. Without that slack a dot lost its place to a neighbour the
-      // projection pulled a pixel closer, moved, and pushed the name beside it off for a frame (user, 8 Dec 2026: "the map
-      // titles are flickering").
+      // projection pulled a pixel closer, moved, and pushed the name beside it off for a frame.
       const free = (x, y, gap = GAP) => {
         const ix = Math.floor(x / cell), iy = Math.floor(y / cell);
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
@@ -758,8 +722,7 @@
         return true;
       };
       const put = m => { const k = key(Math.floor(m.x / cell), Math.floor(m.y / cell)); (grid.get(k) || grid.set(k, []).get(k)).push(m); };
-      // Placed in the same order whatever is picked, opened or pointed at, so no dot moves on a selection (user, 8 Dec
-      // 2026: "dots still change on selection, do not change them").
+      // Placed in the same order whatever is picked, opened or pointed at, so no dot moves on a selection.
       const rank = () => 0;
       // A home whose every trial place was taken stays full for the rest of the frame (the grid only fills), so a city's
       // other funders, most of them at the same office, skip the search.
@@ -802,24 +765,21 @@
     const placed = marks.map(m => ({ x: m.x - m.s - 2, y: m.y - m.s - 2, w: 2 * m.s + 4, h: 2 * m.s + 4 }));
     // At rest (nothing picked, no space in focus) the field is what the map says, so the funders step back: every dot is
     // drawn pale here, and only the funders whose names find a place are set again in full ink once the names are down
-    // (below). With 1,216 solid dots the field could not be seen (user, 18 Nov 2026: "keep working", on the question of
-    // whether the funder dots should give way); the dots keep their one size, as the user asked on 17 Nov 2026.
+    // (below). With 1,216 solid dots the field could not be seen; the dots keep their one size.
     const resting = !LINES && !picked && !FOCUS;
     const dot = (m, a) => {
       const hov = hover === m.f;
       // The picked funder's dot stands on a clear patch of paper: its office can sit on one of its own museums (Jeff Bezos
       // and Amazon on the Seattle Art Museum), and that museum's pin in its grade colour showed round the dot and its ring
-      // as a purple bracket (user, 7 Dec 2026: "whats this weird icon??").
-      // No patch of paper round the picked dot since 8 Dec 2026: it hid the dots beside it (user: "dots still change on
-      // selection, do not change them").
+      // as a purple bracket.
+      // No patch of paper round the picked dot since 8 Dec 2026: it hid the dots beside it.
       mark(ctx, m.f, m.x, m.y, m.s);
       ctx.globalAlpha = a;
       // Solid ink; a funder with no figure for the measure is hollow. The picked one had a ring round its dot too, which read
-      // as one of its museums' rings beside it (ANZ in Melbourne, two rings side by side; user, 7 Dec 2026: "whats happening
-      // with icons"): a ring is a museum, a solid dot a funder, and the picked funder is told by every other one going pale.
+      // as one of its museums' rings beside it (ANZ in Melbourne, two rings side by side): a ring is a museum, a solid dot a funder, and the picked funder is told by every other one going pale.
       // A dot in its kind's colour on a thin ring of paper, so it stands clear of the coast and the museums under it; one
       // with no figure for the measure is a ring in its colour. The one pointed at is ringed in ink.
-      // Plain dots since 8 Dec 2026 (user: "why do the dots have these white fills and outlines??"): no ring of paper round
+      // Plain dots since 8 Dec 2026: no ring of paper round
       // a dot and no ring of ink round the one pointed at, which read as white rings on the dark map; the one pointed at
       // grows instead, and one with no figure for the measure is its colour, pale, rather than a paper-filled ring.
       const col = colourOf(m.f);
@@ -830,13 +790,12 @@
     };
     // The pale dots are drawn as one shape and filled once, so where they overlap the ink does not add up: drawn one by one,
     // a few hundred funders in one city at 0.15 each stacked into solid black, which on a phone, where a city's spiral is
-    // 10px across, made the US and Europe black blots over the field again (user, 18 Nov 2026: "keep working on this").
+    // 10px across, made the US and Europe black blots over the field again.
     // The dots no longer overlap, so each is drawn whole in its colour; a funder that is not the one in question goes pale
     // (DIM_DOT), the one picked and its museums' funders stay full.
     // The plain ones are filled a colour at a time, on one path of paper rings, so a few hundred dots are a handful of
     // fills a frame; the picked one, the one pointed at and the hollow ones are drawn one by one.
-    // From 8 to 14 Dec 2026 no dot went pale for a selection (user, 8 Dec: "dots still change on selection, do not change
-    // them"); since 14 Dec the dots of the funders that are not the one picked go pale again (see dim, above).
+    // From 8 to 14 Dec 2026 no dot went pale for a selection; since 14 Dec the dots of the funders that are not the one picked go pale again (see dim, above).
     const pale = marks.filter(m => dim(m.f) && !m.none);
     const plain = marks.filter(m => !dim(m.f) && !m.none && hover !== m.f);
     const fillBy = (list, alpha, ring) => {
@@ -856,15 +815,14 @@
     // A place that runs off the map's edge counts as taken, so a long label turns inward.
     const off = b => b.x < 2 || b.y < 2 || b.x + b.w > W - 2 || b.y + b.h > H - 2;
     // The names set so far, kept apart from the dots: a museum's name may lie over another funder's dot (the halo keeps
-    // it readable), never over another name (user, 17 Nov 2026: the picked funder's name, its museums' names and the
-    // names round them were drawn over each other in Europe).
+    // it readable), never over another name.
     const names = [];
     // The measure buttons sit over the map (#gmdChips on a desktop, #gmChips on a phone), so their places count as taken: a
     // name was set under them ("Samsung (Lee family)" under Other lobbying on a phone, a name cut by Political giving on
     // a desktop). A hidden row measures nothing and takes no place. The phone's top buttons (#gmTopBtns) count as well: a
     // name ran under Gossip mode and Museums (16 Dec 2026).
     const cr = ctx.canvas.getBoundingClientRect();
-    ['gmdChips', 'gmChips', 'gmTopBtns'].forEach(id => {
+    ['gmdChips', 'gmChips', 'gmTopBtns', ...(window.innerWidth < 768 ? ['gmdMapCtl'] : [])].forEach(id => {
       const h = document.getElementById(id); if (!h) return;
       h.querySelectorAll('button').forEach(b => { const q = b.getBoundingClientRect(); if (q.width && q.height) names.push({ x: q.left - cr.left - 4, y: q.top - cr.top - 4, w: q.width + 8, h: q.height + 8 }); });
     });
@@ -876,7 +834,7 @@
     });
     // The picked space's mark (index.html sets atlasSelMarkAt, with a little air, as it draws it) is drawn over this layer, so no
     // name may lie under them. A funder whose office is in that space's city sat its name on the ring: Kamehameha Schools
-    // beside Bishop Museum in Honolulu (user, 22 Nov 2026: "i still see it"). A dot under the mark sets its name past it.
+    // beside Bishop Museum in Honolulu. A dot under the mark sets its name past it.
     const selMark = g('window.atlasSelMarkAt');
     const selBox = selMark ? { x: selMark.x - selMark.r, y: selMark.y - selMark.r, w: 2 * selMark.r, h: 2 * selMark.r } : null;
     if (selBox) names.push(selBox);
@@ -903,8 +861,7 @@
       });
       // A place clear of the other funders' dots too, where there is one; over them only where there is none.
       // Where its museums crowd round its office, as the Weston family's dozen do round London, every place within 30px
-      // lay on a pin and the name was set over them (user, 21 Dec 2026: "fix", of "Weston family (Garfield Weston
-      // Foundation, Loblaw)" across its London pins). It now looks further out, in rows above and below, before it would
+      // lay on a pin and the name was set over them. It now looks further out, in rows above and below, before it would
       // lie on a pin, and a hairline joins it to its dot when it stands off.
       const far = [];
       for (let d = 45; d <= 135; d += 15) [d, -d].forEach(dy => far.push([gap, dy], [-gap - w, dy], [-w / 2, dy]));
@@ -913,8 +870,7 @@
       names.push(b);
       pickedDone = { label, lx: x + spot[0], ly: y + spot[1], b, lead: Math.abs(spot[1]) > 30 };
     }
-    // The picked funder's spaces are named on the map (user, 17 Nov 2026: "show names of the museums when i click on dots
-    // in influence mode"). They are placed before the other funders' names, so those give way to them; a space whose
+    // The picked funder's spaces are named on the map. They are placed before the other funders' names, so those give way to them; a space whose
     // every place is taken by another name waits for the map to be zoomed in, as a funder's name does.
     const museumDots = [];
     const NEXT_SPACE = new Map();
@@ -954,8 +910,7 @@
         if (held && hits(boxAt(held), placed)) unsettled = true;
         NEXT_SPACE.set(id, spots.indexOf(spot));
         const box = boxAt(spot); names.push(box);
-        // The name is a link, as it is in the chat, and is set in the link blue (user, 6 Dec 2026: "Make the highlighted
-        // museums blue color font"); pointed at it goes a deeper blue, clicked it opens the space.
+        // The name is a link, as it is in the chat, and is set in the link blue; pointed at it goes a deeper blue, clicked it opens the space.
         SPACE_HITS.push({ id, box });
         ctx.lineWidth = 4; ctx.strokeStyle = paper; ctx.strokeText(label, x + spot[0], y + spot[1]);
         ctx.fillStyle = hoverSpace === id ? (isDark() ? '#b9d8fa' : '#143f80') : (isDark() ? '#8bbdf5' : '#1f5fbf'); ctx.fillText(label, x + spot[0], y + spot[1]);
@@ -977,7 +932,7 @@
     }
     const first = f => picked === f ? 2 : FOCUS && FOCUS.has(f) ? 1 : 0;
     let tried = 0;
-    // More funders are named at world zoom (user, 6 Dec 2026: "More funder names"). Until 8 Dec 2026 every dot at rest was
+    // More funders are named at world zoom. Until 8 Dec 2026 every dot at rest was
     // pale and a name could lie over one; now every dot is drawn in its kind's colour and none overlap, so a name keeps
     // clear of all of them, and of the other names. A funder whose own dot already lies under a name goes without one.
     const inked = [];
@@ -1072,15 +1027,14 @@
     });
     SHOWN = NEXT; PEND = NEXT_PEND; ALPHA = NEXT_ALPHA; COOL = NEXT_COOL; LAST = NEXT_LAST;
     if (waiting && typeof window.scheduleRender === 'function') window.scheduleRender();
-    // The picked funder's museums get their own dots, drawn last (user, 17 Nov 2026: "museums lost its dots"). The page's
+    // The picked funder's museums get their own dots, drawn last. The page's
     // own dot for a space is a 3.5px ring 0.8px thick in its grade's colour, drawn before this layer, so the lines and the
     // paper halos of the names covered it (Anchorage, Banff) and an Unverified ring, olive on paper, barely showed (MALBA).
     // Here each is an ink ring 8px across on paper, 1.5px thick: hollow, so it is told from a funder's solid 6px dot.
-    // On 14 Dec 2026 each became the museum's sign (user: "this dot still has weird outline and it have to be a museum sign"),
+    // On 14 Dec 2026 each became the museum's sign,
     // first as the tile the museums map gives a space a filter keeps: its glyph in black on a square of its grade's colour.
     // On grey (no grade) and on the darker grades the black glyph could not be seen, so a museum read as a filled box that
-    // looked like nothing on the museums map (user, the same day: "the museum tag need to be always the same, what are these
-    // filled sqwares??"). Each is now the museum's own mark: the glyph in its grade's colour with an edge of the ground, as
+    // looked like nothing on the museums map. Each is now the museum's own mark: the glyph in its grade's colour with an edge of the ground, as
     // on the museums map. The page drew that mark for the space before this layer and keeps its painter for the frame
     // (atlasRepaintSpaceMark, index.html); it is called again here, over the lines and the names' halos, so the mark is the
     // same one in every state. A space the page did not draw this frame (one folded into its city's count, or on the
@@ -1112,8 +1066,7 @@
   // A ZOOM ON A DOT HOLDS THE DOT. A dot is not drawn at its office: it stands wherever it found room beside it, up to
   // 96px off (above). The wheel and the pinch hold still the ground under the pointer (index.html, zoomAnchor), and the
   // ground under a dot is not its office, so as the map closed in the office ran away from the pointer by that distance
-  // times the zoom and took the dot with it: 160 to 200px by the closest view, measured, often off the pane (user, 17 Dec
-  // 2026: "its really hard to zoom in on funding dot it slipps of map"). The zoom now asks which dot is under the pointer
+  // times the zoom and took the dot with it: 160 to 200px by the closest view, measured, often off the pane. The zoom now asks which dot is under the pointer
   // (atlasInfluenceDotAt, the nearest within `reach` px) and each frame where its office is and how far the dot stands
   // from it (atlasInfluenceDot), and turns the map so the dot itself stays put.
   window.atlasInfluenceDotAt = (mx, my, reach) => {
@@ -1147,15 +1100,20 @@
     // A funder opens its ledger and its spaces come onto the map; picking it again puts it away.
     click(mx, my) {
       if (!on) return false;
-      // A space's name opens that space, as its name in the chat does (user, 17 Nov 2026: "make the museum names in chat
-      // clickable on the map too").
+      // A space's name opens that space, as its name in the chat does.
       const sp = spaceAt(mx, my);
-      if (sp) { if (typeof window.selectInstitution === 'function') window.selectInstitution(sp, false); return true; }
+      if (sp) { (window.atlasTapSpace || window.selectInstitution)(sp); return true; }
       const f = hitAt(mx, my); if (!f) return false;
       // A click goes to the funder's building, where that is known (assets/offices.js). A finger has no hover, so its first
       // tap shows the lines and the record and the second goes in.
       const touch = window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen', OF = window.atlasOffices;
       const goIn = () => !!(OF && OF.zoom({ key: f.key, keys: f.keys, name: f.name, hq: f.hq }));
+      // On a phone, as in a maps app, one tap brings up the record as the half sheet and zooms in on the funder.
+      if (window.innerWidth < 768 && window.atlasZoomToFunder) {
+        openFunder(f.key, true);
+        if (!goIn() && f.hq) window.atlasZoomToFunder(f.hq.lon, f.hq.lat, f.hq.c);
+        return true;
+      }
       if (picked === f && goIn()) return true;
       if (picked === f) { pick(null); if (typeof window.atlasHqClose === 'function') window.atlasHqClose(); return true; }
       openFunder(f.key, true);
@@ -1165,7 +1123,7 @@
   };
 
   // ---- The toggle ----
-  // The atlas opens on this map (user, 6 Dec 2026: "Switch influence map and museums", "So it lands on influence map"), so
+  // The atlas opens on this map, so
   // its button is the way across to the other view and is named for it: Museums while the map shows the funders,
   // Influence map while it shows the museums. It is not a switch that is on or off, so it carries no pressed state, and
   // the museums' view is as it was before the change, button and all. Until then the button read Influence map in both
@@ -1212,7 +1170,7 @@
   window.toggleInfluenceMode = toggle;
 
   // ---- One sentence over the map ----
-  // (user, 6 Dec 2026: "A line that explains it".) The atlas opens on dots and names with nothing that says what they are:
+  // The atlas opens on dots and names with nothing that says what they are:
   // the chat keeps its own opening lines, and on a phone it is closed. So one sentence stands over the map until the
   // visitor has picked a funder or pressed a filter, which is when it has been understood. That is remembered in this
   // browser, so it is said to a first visit and not to every one; without storage it is said on each visit until then.
@@ -1274,10 +1232,8 @@
   }
   function greet() {
     if (!DATA) { say('<p class="no-indent">Influence map is on, but it could not load. Try again in a moment.</p>'); return; }
-    // One short paragraph (user, 17 Nov 2026: "influence mode intro in chat is a slop, shorten it ... no need to list all
-    // spaces"; then, of "351 entries on 25 private funders, read by hand from the spaces' records": "this is a slop, delete
-    // all the jargon"). The funders are on the map and each record says what it got, so the chat does not list them again.
-    // Its last sentence says what the field's ink means (user, 18 Nov 2026: "fading out where the money doesn't go"),
+    // One short paragraph. The funders are on the map and each record says what it got, so the chat does not list them again.
+    // Its last sentence says what the field's ink means,
     // since nothing else on the page does. Since 6 Dec 2026 it is said when a visitor switches back to the map, not when
     // the page opens on it, and it names the public bodies, which are on the map from that day.
     say(`<div class="influence-chat">
@@ -1316,8 +1272,7 @@
     };
     if (window.atlasHq && window.atlasHq.ready && !window.atlasHq.loaded()) window.atlasHq.ready(go); else go();
   }
-  // The picked funder's spaces in the chat as well as on the map (user, 17 Nov 2026: "show the museum names in the chat
-  // too"): one line each, the name a link to its record, the city after it, and "ended" where every tie there ended.
+  // The picked funder's spaces in the chat as well as on the map: one line each, the name a link to its record, the city after it, and "ended" where every tie there ended.
   function sayFunderSpaces(f) {
     const city = new Map(f.ties.map(t => [t.space, t.city]));
     const list = [...mapSpaces(f, 'culture')].map(([id, x]) => ({ id, name: x.name, city: city.get(id) || '', open: x.open })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
@@ -1403,8 +1358,7 @@ ${body}
   }
   let openFor = null;   // the funder whose record the ledger was asked for, so the ledger finds it even under another spelling
   // A funder's record opened some other way than a click on its dot (the search, a link to it, its name in a museum's
-  // record or in the chat) is picked on the map as well, so its museums come up and the rest fades (user, 14 Dec 2026: "if
-  // i click on sponsor it need to show on map what it is sponsoring right now it doesnt do anything"). Until then only
+  // record or in the chat) is picked on the map as well, so its museums come up and the rest fades. Until then only
   // openFunder picked, so those records opened beside a map that did not change. The record's key is looked up as it is,
   // then under the other keys the funding maps hold for the same funder, then by the record's exact name. When the visitor
   // closes the record (its close button or Escape, assets/hq-detail.js; on a phone the sheet's cross or a pull down,
@@ -1423,8 +1377,7 @@ ${body}
     const ttl = document.getElementById('hqPanelTitle'), name = ttl ? norm(ttl.textContent) : '';
     return (name && DATA.funders.find(f => norm(f.name) === name)) || null;
   }
-  // THE MAP SHOWS WHAT THE DETAILS TAB SHOWS (user, 15 Dec 2026, of Stonehage Fleming's record open beside a map of
-  // Chisenhale Gallery and its funders: "looks like a map is not showing whats in details"). A museum stays selected under a
+  // THE MAP SHOWS WHAT THE DETAILS TAB SHOWS. A museum stays selected under a
   // funder's record, so that closing the record gives the museum's back. While it did, the museum's own funders map
   // (assets/layers.js, the money map: the museum and its funders' names on a clean map) was set over the whole canvas,
   // picked funder and all, and the map was still close in on the museum. So, while the picked funder's record is the one
@@ -1486,15 +1439,13 @@ ${body}
   });
 
   // ---- The records ----
-  // Each line was checked against its source pages (user, 17 Nov 2026: "check the entries against their source pages"); the
+  // Each line was checked against its source pages; the
   // result stays in the data (check, checked_source) and is not printed: "Source checked" and "Not found on its sources yet"
-  // were notes on the research, not facts about the funder (user, 18 Nov 2026: "notes like founded not founded ... gone").
+  // were notes on the research, not facts about the funder.
   // The link is the page that bears it out where there is one.
   const lineFor = (t, withSpace, withFunder) => {
-    // No line of date, Ended/Protested and source under a tie (user, 7 Dec 2026: "remove the influence-meta lines with
-    // sources too"): the sources stay in the data (sources, checked_source) and are not printed anywhere on the record.
-    // No label opens the line (user, 19 Nov 2026: "keep it simple by saying what actually he put the name on, and skipping
-    // the title"): the sentence says what the money paid for or what carries the name.
+    // No line of date, Ended/Protested and source under a tie: the sources stay in the data (sources, checked_source) and are not printed anywhere on the record.
+    // No label opens the line: the sentence says what the money paid for or what carries the name.
     const kinds = '';
     const who = withFunder ? `<a href="#" class="influence-funder-link" data-influence-funder="${esc(withFunder.key)}">${esc(withFunder.name)}</a>` : '';
     // A full stop ends the name and the city, so the sentence after them does not run on ("Mexico City Its logo is ...").
@@ -1518,11 +1469,10 @@ ${body}
       if (gr.amount_type === 'awarded') bits.push('amount awarded, not paid');
       if (gr.grantee_legal_name && t.space_name && gr.grantee_legal_name !== t.space_name && !gr.via) bits.push('grantee ' + gr.grantee_legal_name);
     }
-    // No ", with no onward payment documented" after the body (user, 19 Dec 2026, slop check of the funder card).
+    // No ", with no onward payment documented" after the body.
     if (t.via) bits.push('through ' + t.via);
     // No "Not known: ..." line and no checker's note: what a source leaves out (unknown) and what the page checked does not
-    // say (checked_missing) stay in the data and are not printed (user, 7 Dec 2026: "this is slop get rid of these";
-    // "remove the Not known lines too").
+    // say (checked_missing) stay in the data and are not printed.
     return bits.length ? `<p class="no-indent influence-meta">${esc(bits.join('; '))}.</p>` : '';
   }
   // The limits of a funder's records, and the totals its grant entries add up to (Ford audit): each grant once, money
@@ -1537,14 +1487,13 @@ ${body}
     const places = new Set(gs.map(x => x.space)).size;
     const lines = [
       // The grants with no amount are not counted out loud, and the line on older money that a museum "may still have"
-      // received is gone (user, 19 Dec 2026, slop check: an absence and a hedge).
+      // received is gone.
       `${plural(gs.length, 'grant')} to ${plural(places, 'museum')} in the foundation's own database, made since 2006${known.length ? `: ${usd(sum)} across the ${plural(known.length, 'grant')} with an amount${known.length > 1 ? `, a median of ${usd(mid)}` : ''}` : ''}.`
     ];
     if (f.ties.some(x => x.via)) lines.push('A dotted line on the map is money that went through another body before it reached the museum.');
     return row('What the records cover', '', lines.map(x => `<p class="no-indent">${esc(x)}</p>`).join(''));
   }
-  // A long list shows its first few lines and folds the rest behind "N more" (user, 20 Nov 2026: "no toggle through
-  // content and scroll gets stuck"): a funder like BP ran to sixty entries in one unbroken column on a phone.
+  // A long list shows its first few lines and folds the rest behind "N more": a funder like BP ran to sixty entries in one unbroken column on a phone.
   const LIST_KEEP = 3;
   const foldList = lines => {
     const shown = lines.slice(0, LIST_KEEP).join(''), rest = lines.slice(LIST_KEEP).join('');
@@ -1557,8 +1506,7 @@ ${body}
     ? `<section class="d-row" role="group"><div class="d-row-head"><h3 class="d-row-title">${titleHtml || esc(title)}</h3>${sub ? `<p class="d-row-sub no-indent">${esc(sub)}</p>` : ''}</div>${inner}</section>`
     : `<section class="d-row d-row-plain">${inner}</section>`;
 
-  // What the MoMA Influence Map study says (user, 17 Nov 2026: "add moma money map to moma on our influence map ... just
-  // add info ... skip visualisation"): its entries group by group, each with its role, money, note and first source, as the
+  // What the MoMA Influence Map study says: its entries group by group, each with its role, money, note and first source, as the
   // study states them. A group shows three and folds the rest, as a record's long lists do.
   const STUDY_KEEP = 3;
   function studyRows(inst) {
@@ -1587,9 +1535,9 @@ ${body}
     el.className = 'prose-part d-rows influence-part';
     el.setAttribute('role', 'region');
     el.dataset.influenceSpace = inst.id;   // whose ledger this is, so decorate() can drop it when another space opens
-    // One section, its funders inside it, so the title never stands alone (user, 27 Nov 2026). A funder whose gifts here are
+    // One section, its funders inside it, so the title never stands alone. A funder whose gifts here are
     // money alone is listed after, not under "What influence the sponsorship buys". That list was titled "Money only" until
-    // 19 Dec 2026 (user: the title is redundant, "do museums"): its lines say what the money was. Alone
+    // 19 Dec 2026: its lines say what the money was. Alone
     // it has no title; after the influence section it is "Other funders".
     const fLine = ([f, ties]) => `<p class="no-indent influence-kind"><a href="#" class="influence-funder-link" data-influence-funder="${esc(f.key)}">${esc(f.name)}</a></p><ul class="d-row-list influence-list">${ties.map(t => lineFor(t, false, null)).join('')}</ul>`;
     const all = [...byF.entries()];
@@ -1603,11 +1551,10 @@ ${body}
 
   // The sender's side, from data/influence_senders.json: what the money is made from, what else it pays for, and what the
   // sources say happened to the money after a space said no. Each fact carries its own source, read on its page.
-  // Lobbying and politics facts are no longer drawn in the record (user, 17 Nov 2026: "only keep relevant info to cultural
-  // spaces"); they stay in the data.
+  // Lobbying and politics facts are no longer drawn in the record; they stay in the data.
   const factLine = x => `<li class="influence-entry"><p class="no-indent">${esc(x.text)}</p></li>`;
   const MONEY_TITLE = 'Where the money comes from';
-  // Words that say where the money comes from themselves need no title over them (user, 19 Dec 2026). A line such as "Car
+  // Words that say where the money comes from themselves need no title over them. A line such as "Car
   // sales: revenue of KRW 186.3 trillion ..." (a funder profile, assets/hq-detail.js) does not, and keeps it.
   const saysMoney = t => /\b(?:money|fortune|endowment|income|wealth|budget)\b(?: [\w’']+){0,2} (?:comes|came)(?: \w+)? from\b|\b(?:makes|made|draws|drew|earns|earned) (?:its|his|her|their) money\b/i.test(t);
   // What the money is made from, the harm the sources tie to that business, and the size of the business, as one block that
@@ -1624,14 +1571,13 @@ ${body}
     return (s.made_from && saysMoney(s.made_from) ? row('', '', inner) : row(MONEY_TITLE, '', inner)).replace('<section ', '<section data-influence-row="money" ');
   }
   // The section is drawn only when the records hold something on what came after a refusal: a tie dated after it, or what a
-  // source says happened next (user, 17 Nov 2026: "do not publish sections that lack the info, only add section if there is
-  // an info"). A refusal alone is not enough: the ended ties are already in the ledger, marked Ended, and a section that could
+  // source says happened next. A refusal alone is not enough: the ended ties are already in the ledger, marked Ended, and a section that could
   // only say the records do not say where the money went (Chevron) is not drawn.
   function afterRows(f) {
     const a = afterNo(f), told = ((f.sender && f.sender.facts) || []).filter(x => x.kind === 'after');
     if (!a.kept.length && !told.length) return '';
     // The ties themselves are in the ledger above, each with its sentence and source, so here they are named, not printed
-    // again (user, 20 Nov 2026: "content repetition"): the museum, and the year the record gives.
+    // again: the museum, and the year the record gives.
     const names = (ties, yr) => {
       const seen = new Set();
       return ties.filter(x => !seen.has(x.space) && seen.add(x.space)).map(x => `<a href="#" class="influence-space-link" data-influence-space="${esc(x.space)}">${esc(x.space_name)}</a>${yr(x) ? `<span class="influence-meta"> ${esc(yr(x))}</span>` : ''}`).join(', ');
@@ -1644,9 +1590,8 @@ ${body}
   }
 
   // What it gives culture, with the largest gift the atlas entries state. The lobbying and political
-  // giving lines that stood beside it were taken out of the record (user, 17 Nov 2026: "delete these, only keep relevant
-  // info to cultural spaces"); the figures stay in data/influence_senders.json for the map's measures.
-  // One untitled line (user, 19 Dec 2026: "Giving to museums / Gives to 1 museum" is redundant): the count where there is
+  // giving lines that stood beside it were taken out of the record; the figures stay in data/influence_senders.json for the map's measures.
+  // One untitled line: the count where there is
   // more than one museum, which the lines below do not add up for the reader. A funder of one museum gets no line: its one
   // gift is printed below, and its largest gift is that gift.
   function givingRow(f) {
@@ -1666,7 +1611,7 @@ ${body}
     return row('Lobbying through a museum', '', foldList(lis));
   }
   // ---- What art the money pays for ----
-  // Reader feedback (user, 19 Nov 2026): "see what kind of influence they're buying. I.e. are they funding modern art,
+  // Reader feedback: "see what kind of influence they're buying. I.e. are they funding modern art,
   // contemporary, or old masters?" assets/art-periods.json, from tools/build_art_periods.py, reads each space from its own
   // description in the atlas and keeps the sentence that decided it; where a tie's own line names the art the gift paid for
   // ("Major partner of the contemporary galleries"), that wins for that space. A space whose words name no period is
@@ -1696,8 +1641,7 @@ ${body}
     return x ? x.label : k;
   };
   const artSpan = k => { const x = ART && ART.periods.find(q => q.key === k); return x ? x.span : ''; };
-  // One line for the chat: the periods first, then each other art by its name (user, 28 Nov 2026: "why it called not visual
-  // art?? name art instead").
+  // One line for the chat: the periods first, then each other art by its name.
   function artLine(f) {
     const g = artGroups(f); if (!g || !g.size) return '';
     const parts = ART_KEYS.filter(k => g.has(k)).map(k => `${artLabel(k).toLowerCase()} ${g.get(k).length}`);
@@ -1715,18 +1659,17 @@ ${body}
     // Not drawn when no museum of the funder's says what it shows.
     if (!g || !g.size || (g.size === 1 && g.has('none'))) return '';
     // Every art under its own name: books, music, design and the rest each get a line, as the periods do. A museum the
-    // atlas has not read for its art gets no line (user, 7 Dec 2026, on "Not stated. 1 museum: ACMI / the atlas does not
-    // yet say what these show": "looks like slop or undeveloped feature"). tools/art_periods_by_hand.py reads the ones the
+    // atlas has not read for its art gets no line. tools/art_periods_by_hand.py reads the ones the
     // rules could not, so four spaces of 2,116 are left out here.
     const keys = [...ART_KEYS, ...NOT_ART].filter(k => g.has(k));
     if (!keys.length) return '';
     // The years follow a period's name in brackets, except where the name says them ("The 1800s", 1800 to 1900). A line
-    // gives no count ("1 museum:"): the names and the "N more" under them say it (user, 19 Dec 2026, "delete repetition").
+    // gives no count ("1 museum:"): the names and the "N more" under them say it.
     const span = k => { const s = k === 'c19' ? '' : artSpan(k); return s ? ` (${s})` : ''; };
     const ids = new Set(keys.flatMap(k => g.get(k).map(x => x.id)));
     // One museum is named once, in a sentence of all it shows ("Museo Nacional de Arte shows art of the 1800s and modern
     // art"), not on a line of each period. A label lowercased into that sentence does not always name an art ("the 1800s",
-    // "every period", "period not stated": user, 19 Dec 2026, slop check), so those three are worded for it.
+    // "every period", "period not stated"), so those three are worded for it.
     if (ids.size === 1) {
       const inLine = { c19: 'art of the 1800s', all: 'art of every period', art: 'art' };
       const what = keys.map(k => (inLine[k] || artLabel(k).toLowerCase()) + span(k));
@@ -1736,7 +1679,7 @@ ${body}
     const line = k => `<li class="influence-entry"><p class="no-indent"><span class="lead-in">${esc(artLabel(k) + span(k))}.</span> ${artNames(g.get(k))}</p></li>`;
     return row('What art it backs', '', `<ul class="d-row-list influence-list">${keys.map(line).join('')}</ul>`);
   }
-  // Cancelled art (user, 21 Dec 2026: "add the cancelled art section to the funder page"): each museum the funder gives to
+  // Cancelled art: each museum the funder gives to
   // where a show was cancelled or a work taken down or changed (a record's `changed_works`, the Cancelled art filter's
   // list), with the work, what was done to it and the decision in one sentence. The steps, the documents and the sources
   // are on the museum's own record, which the name opens; the funder's record prints no sources (7 Dec 2026).
@@ -1763,12 +1706,11 @@ ${body}
     el.innerHTML = html;
     return el;
   }
-  // What came with the money is one section whose kinds sit inside it (user, 27 Nov 2026: "what came with the money
-  // question do not have content under ... if there is none keep title out"). The title used to be a row of its own with
+  // What came with the money is one section whose kinds sit inside it. The title used to be a row of its own with
   // nothing under it, its kinds drawn as separate rows after the giving and art rows. A gift with money alone is not
   // something that came with the money: it gets a row of its own after, and a funder with only those has no such section.
   function cameRows(f) {
-    // Each gift once, under the first thing it bought in ORDER (user, 20 Nov 2026: "content repetition"): a gift that paid
+    // Each gift once, under the first thing it bought in ORDER: a gift that paid
     // for a programme and a building (Lentos, Raiffeisen) was printed in full under both, and BP's 64 lines held 46 gifts.
     // Its own sentence says the rest of what it bought.
     const firstKind = x => ORDER.find(k => x.kinds.includes(k));
@@ -1778,7 +1720,7 @@ ${body}
     };
     const came = ORDER.filter(k => k !== 'money').map(block).filter(Boolean);
     const money = block('money');
-    // The money-only gifts had the title "Money only" (user, 19 Dec 2026: redundant). With nothing else on the record they
+    // The money-only gifts had the title "Money only". With nothing else on the record they
     // need none: they are the funder's gifts, listed under the lines that open it. After the influence section they are
     // "Other gifts", the gifts that bought nothing the records state.
     return {
@@ -1787,7 +1729,7 @@ ${body}
     };
   }
   // The record reads from the funder to its gifts: where its money comes from and how many museums it gives to, then what
-  // the gifts bought, then what art they back (user, 19 Dec 2026: "organise the text for each entry"). Untitled rows come
+  // the gifts bought, then what art they back. Untitled rows come
   // first, as a titled row's head would otherwise seem to hold the untitled row after it.
   function funderPart(f) {
     const el = document.createElement('div');
@@ -1804,15 +1746,13 @@ ${body}
     if (c.came) html += c.money;
     html += cancelledRow(f);
     html += artRow(f);
-    // No lobbying or political giving totals and no lobbying around a museum (user, 6 Dec 2026: "fix this ... the records
-    // keep each funder's lobbying and political giving totals"; "funders need to directly lobby through sponsoring art pieces
-    // that do lobbying"): the record keeps only lobbying done through a space or a show it paid for (linkRows).
+    // No lobbying or political giving totals and no lobbying around a museum: the record keeps only lobbying done through a space or a show it paid for (linkRows).
     html += linkRows(f);
     html += coverRow(f);
     html += afterRows(f);
     const pushback = f.ties.filter(x => !x.kinds.length);
     if (pushback.length) html += row('Protests and resignations', '', foldList(pushback.map(x => lineFor(x, true, null))));
-    // No "1 deal ended; 1 deal drew protest." under the protests (user, 7 Dec 2026: "this is slop get rid of these"): the
+    // No "1 deal ended; 1 deal drew protest." under the protests: the
     // lines above already say which deals ended and which drew protest.
     el.innerHTML = html;
     return el;
@@ -1829,8 +1769,7 @@ ${body}
   }
 
   let busy = false;
-  // A MoMA-study funder's record: what the study says about it at MoMA, entry by entry, each with its source (user, 17 Nov
-  // 2026: "show moma funders as dots on the influence map"; "show government funders too").
+  // A MoMA-study funder's record: what the study says about it at MoMA, entry by entry, each with its source.
   function studyFunderPart(f) {
     if (!STUDY) return null;
     // In the order the funder's list gives them, so its own entry leads.
@@ -1848,8 +1787,7 @@ ${body}
     return el;
   }
   // The funder's own record (assets/hq-detail.js) has a "Where the money comes from" of its own, from its profile; the
-  // ledger's row of that name says it from the sender facts. Two sections of one title (user, 20 Nov 2026: "content
-  // repetition"): the record's words join the ledger's row, unless they say the same, and its own section goes.
+  // ledger's row of that name says it from the sender facts. Two sections of one title: the record's words join the ledger's row, unless they say the same, and its own section goes.
   // Since 19 Dec 2026 either row may be untitled (saysMoney), so the two are found by their marks, not by their titles.
   function oneMoneyRow(panel, part) {
     const sec = panel.querySelector('section.hq-money');
@@ -1888,7 +1826,7 @@ ${body}
     }
   }
   // The record's "Funds" list (assets/hq-detail.js) names every museum whose funding line names the funder, with that line;
-  // the ledger above already gives most of them with a sentence of its own (user, 19 Dec 2026: "delete repetition"). A
+  // the ledger above already gives most of them with a sentence of its own. A
   // museum the ledger has a gift at leaves the list, which keeps the ones the ledger does not have, as "Also funds", and
   // goes when none is left.
   function oneFundsRow(panel, part, f) {
@@ -1908,7 +1846,7 @@ ${body}
     const more = sec.querySelector('.hq-more'); if (more) more.remove();
   }
   // The profile's "What it is" (or "Who this is") came after every ledger row, below the protests. It opens the record
-  // instead, and the untitled lines on the money and the museums read under it (user, 19 Dec 2026: "organise the text").
+  // instead, and the untitled lines on the money and the museums read under it.
   function oneWhatRow(panel, part) {
     const own = panel.querySelector('#hqWhatT'), sec = own && own.closest('section');
     if (sec && !part.contains(sec)) part.prepend(sec);
@@ -2000,7 +1938,7 @@ ${body}
     watch();
     let n = 0;
     const t = setInterval(() => { watch(); measureButtons(); if ((phoneButton() && document.querySelector('[data-influence-measure]')) || ++n > 50) clearInterval(t); }, 200);
-    // The atlas opens on this map (user, 6 Dec 2026: "So it lands on influence map") unless the address names something
+    // The atlas opens on this map unless the address names something
     // of the museums': a museum's record, the museums by name, Gossip mode or the Share information form
     // (assets/landing.js). The mode is entered at once, before the entries are in, so the museums' map is not drawn first
     // and then taken away. On the museums the entries are still loaded early, so the first switch is instant.

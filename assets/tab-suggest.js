@@ -1,4 +1,4 @@
-// Tab suggestions in the chat box (user, 17 Nov 2026: "add tab suggestions to chat window"). While a question is typed, the
+// Tab suggestions in the chat box. While a question is typed, the
 // rest of a likely question or of a space's name is shown in grey after the caret; Tab (or the right arrow at the end of the
 // text) takes it, Escape puts it away for what is typed, and on a phone a tap on the grey words takes it. Nothing is sent
 // anywhere to make a suggestion: it comes from the questions below and the names, aliases and cities already on the page.

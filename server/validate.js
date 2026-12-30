@@ -68,7 +68,7 @@ export function validateReview(body, place) {
   return { data: { kind: 'review', content, authorLabel, placeId: place.id, institution: place.name, city: place.city || 'Unspecified' } };
 }
 
-// Keyboard mash is not a new place (user, 19 Nov 2026): a Latin word of five letters or more with no vowel (a word
+// Keyboard mash is not a new place: a Latin word of five letters or more with no vowel (a word
 // with two capitals or more, an acronym such as VDNKh, is let through), or a letter four times in a row. Other scripts are not judged. Same rule as
 // looksLikeName in index.html.
 export function looksLikeName(name) {
@@ -80,7 +80,7 @@ function oneLine(value) {
   return cleanText(typeof value === 'string' ? value.slice(0, 1000) : '').replace(/\s+/g, ' ');
 }
 
-// A place the atlas is missing (user, 18 Nov 2026). The sender names it and its city; the note says what they know.
+// A place the atlas is missing. The sender names it and its city; the note says what they know.
 // A name the atlas already has is refused with that record's id, so the note goes on the record instead.
 // Returns { error, status?, placeId? } or { data }.
 export function validateNewPlace(body, institutions) {
@@ -92,7 +92,7 @@ export function validateNewPlace(body, institutions) {
   const city = oneLine(source.city);
   if (!city) return { error: 'Write the city or town the place is in.' };
   if (city.length > LIMITS.city) return { error: `The city cannot be longer than ${LIMITS.city} characters.` };
-  // The street address is optional (user, 19 Nov 2026), so the editor can find the place.
+  // The street address is optional, so the editor can find the place.
   const address = oneLine(source.address);
   if (address.length > LIMITS.address) return { error: `The address cannot be longer than ${LIMITS.address} characters.` };
   const known = institutions.byName && institutions.byName.get(nameKey(name));

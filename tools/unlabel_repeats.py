@@ -2,8 +2,7 @@
 """No label that its own line says again: the label check for the text of institutions.json.
 
 The researched lines often open on a label, "Building: since 2011 it occupies a 4,000 m2 building designed by Shigeru Ban", and
-the sentence then says the label's words itself, so the reader meets them twice in six words (user, 21 Nov 2026: "Fix the labels
-in the record text too"). The page drops a label it draws itself when the line opens on it (leadUnsaid in index.html); this tool
+the sentence then says the label's words itself, so the reader meets them twice in six words. The page drops a label it draws itself when the line opens on it (leadUnsaid in index.html); this tool
 does the same for labels written into the text, at the source, so the chat model is not fed them either.
 
 A label goes only when nothing is lost with it:

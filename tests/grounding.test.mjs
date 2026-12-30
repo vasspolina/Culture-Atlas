@@ -50,8 +50,7 @@ test('a place summary counts and tallies the place itself', () => {
   assert.equal(placeSummary('Nowhere', [], GRADE), '');
 });
 
-// What funders got in return (user, 20 Nov 2026: the chat "did not answer the second half of the question (what funders get in
-// return), although the influence data holds it"). The ledger here is the test's own, so the rule is tested and not the research.
+// What funders got in return. The ledger here is the test's own, so the rule is tested and not the research.
 const { returnsFor, returnsMarkdown, UNGRADED_WHY } = ctx.AtlasGrounding;
 const ledger = { funders: [
   { key: 'oilco', name: 'OilCo', ties: [

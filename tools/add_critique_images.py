@@ -2,8 +2,7 @@
 """Add artists' critiques of art spaces to the images page, beside the cultural space critique collection.
 
 The collection (references 1801-2000) is built by tools/build_critique_gallery.py from its own gallery.html. Works found
-later (user, 15 Nov 2026: "find more images of critisizm of art spaces by artists and add to the archive, like andrea
-frzer, hito sterl etc") are kept in data/critique_additions.json, one entry per image, each with the page it was taken
+later are kept in data/critique_additions.json, one entry per image, each with the page it was taken
 from, the credit that page gives and the date of the work, and this writes them out the same way:
 
     python3 -I tools/add_critique_images.py <dir of the downloaded files named as in the manifest>
@@ -12,8 +11,7 @@ Writes assets/critique_additions/<id>.jpg (at most 2400px on the long side, neve
 <id>_m.jpg (1200px) and assets/critique-additions-data.js, which artists-images.html sorts in with the collection by
 date. Re-running replaces every picture whose downloaded file is in the folder given; a picture already written, whose
 download is no longer at hand, is kept as it is, and one the manifest no longer names is removed. A file under MIN_LONG
-pixels on its long side stops the run: nothing low-resolution goes in (user, 15 Nov 2026: "do not add low res or blurry
-images"); sharpness and cropping were checked by eye, file by file.
+pixels on its long side stops the run: nothing low-resolution goes in; sharpness and cropping were checked by eye, file by file.
 
 A work that names spaces on the atlas lists them under `spaces` on its first entry, each with the record id and the
 tie in words ("Hans Haacke, MoMA Poll, in the exhibition Information, 1970"). They are written out as `spaces` (one

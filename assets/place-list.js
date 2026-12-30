@@ -1,4 +1,4 @@
-/* The place list of the note form (user, 19 Nov 2026: "design this using atlas typography", text in dark green).
+/* The place list of the note form.
    The browser's own drop-down for a datalist is drawn by the system in its own sans and cannot be styled, so the box no
    longer points at the datalist. This script reads the same options (filled by fillNoteInstitutions in index.html, with
    each place's city) and draws a list of its own under the box, set in the sheet's serif (assets/sheet.css, #notePlaceList).
@@ -124,8 +124,7 @@
     box.setAttribute('aria-controls', 'notePlaceList');
     box.setAttribute('aria-expanded', 'false');
 
-    // No list on focus or when the form opens (user, 19 Nov 2026: "do not offer to choose on load, because they may type
-    // unexisting place"): it opens once the visitor types, or with the down arrow. The datalist is filled on first focus.
+    // No list on focus or when the form opens: it opens once the visitor types, or with the down arrow. The datalist is filled on first focus.
     box.addEventListener('input', function (e) { if (e.isTrusted) render(); });
     box.addEventListener('blur', function () { setTimeout(close, 120); });
     box.addEventListener('keydown', function (e) {

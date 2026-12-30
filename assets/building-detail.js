@@ -1,6 +1,5 @@
-// THE BUILDINGS UP CLOSE (user, 29 Dec 2026, with three architects' drawings: "add details like this to buildings from above
-// when on Zoom"). From afar a museum is its volumes and their edges; close in, its roof was one flat field of colour. Here the
-// drawing gets what those sheets have: a parapet and a structural grid ruled over each flat roof, seams down each pitched
+// THE BUILDINGS UP CLOSE. From afar a museum is its volumes and their edges; close in, its roof was one flat field of colour. Here the
+// drawing gets what an architect's sheet has: a parapet and a structural grid ruled over each flat roof, seams down each pitched
 // one, joints on the walls, a fine dash hatch at the last zoom, and people around it for scale.
 // All of it is drawing convention worked out from the shape of the building, as the trees are from the green. Nothing is
 // drawn that would state a fact about the place: no windows, rooflights, doors, stairs or rooms. Those come from

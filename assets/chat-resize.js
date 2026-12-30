@@ -1,16 +1,15 @@
 /* The index column, the chat, the map and the reports panel can each be set wider or narrower by dragging the lines between them (COLUMN and REPORTS below).
-   The desktop chat and record column can be dragged wider, up to the whole screen (user, 4 Nov 2026).
+   The desktop chat and record column can be dragged wider, up to the whole screen.
    A handle on the column's right edge (between the chat and the map; sheet.css, PLACES | CHAT | MAP) sets --gmd-w on the root, which the map pane, the column, the chips and the map
    controls all read (atlas.css, DESKTOP MAPS). Drag it, or focus it and use the arrow keys (Shift for bigger steps), Home
    for the narrowest and End for full screen; a double-click goes between the usual width and full screen. The width is
    kept for the next visit. While the map is left narrower than 240px its own controls are hidden, so none sit over the chat. */
 (function () {
   // The usual width is 48% of the screen, 420 to 860px, as --gmd-w in atlas.css says: wide enough for the reported items' two
-  // columns (user, 4 Nov 2026). The CSS value is a clamp(), which reads back unresolved, so the same sum is done here.
-  // The page loads as index a quarter, chat about half, map the rest (user, 13 Nov 2026: "make it load like this", a screenshot
-  // at 25 / 48.5 / 26.5 of the window), so the usual chat width is 48.5% of the window, at least 360px.
-  // Since 15 Nov 2026 the page loads as chat and map alone, the index column closed (assets/desktop-maps.js), and the same
-  // words came with a screenshot of the chat at 45.5% of the window, so that is the usual width now, at least 360px.
+  // columns. The CSS value is a clamp(), which reads back unresolved, so the same sum is done here.
+  // The page loads as index a quarter, chat about half, map the rest, so the usual chat width is 48.5% of the window, at least 360px.
+  // Since 15 Nov 2026 the page loads as chat and map alone, the index column closed (assets/desktop-maps.js), and
+  // the usual chat width is 45.5% of the window, at least 360px.
   var MIN = 360, KEY = 'atlasChatWidth', userSet = false;
   function DEFW() { return Math.round(Math.max(360, window.innerWidth * 0.455)); }
   var mq = window.matchMedia('(min-width: 768px)');
@@ -49,7 +48,7 @@
     handle.setAttribute('aria-valuemin', String(MIN));
     handle.tabIndex = 0;
     // On the page, not in the column: the column clips what overhangs it, so the half of the handle over the map could not
-    // be caught (user, 13 Nov 2026: "make all windows adjustable"). sheet.css places it on the line between chat and map.
+    // be caught. sheet.css places it on the line between chat and map.
     document.body.appendChild(handle);
 
     var startX = 0, startW = 0, dragging = false;
@@ -73,8 +72,7 @@
     });
   }
 
-  // Back to the map from a chat that covers it (user, 10 Nov 2026: "i do not see the back to map button that will lead back
-  // to full mode map"): a button at the head of the panel's pages, shown while the map is covered (html.chat-wide), puts the
+  // Back to the map from a chat that covers it: a button at the head of the panel's pages, shown while the map is covered (html.chat-wide), puts the
   // column back to its usual width and lets that width follow the window again.
   function toMap() {
     userSet = false;
@@ -82,7 +80,7 @@
     apply(DEFW(), false);
   }
   window.atlasChatToMap = toMap;
-  // And the other way (user, 10 Nov 2026: "add button to expand the chat to full mode"): "Expand chat" in the same place
+  // And the other way: "Expand chat" in the same place
   // while the map is in sight takes the column to the whole window, and the width is kept for the next visit.
   function toFull() { apply(maxW(), true); }
   window.atlasChatToFull = toFull;
@@ -107,7 +105,7 @@
     bar.insertBefore(b, bar.firstChild);
   }
 
-  // ---- COLUMN: the index column can be dragged wider or narrower too (user, 13 Nov 2026: "make all windows adjustable").
+  // ---- COLUMN: the index column can be dragged wider or narrower too.
   // A handle on its right edge, between the places and the chat, sets --sh-col on the root. The chat gives or takes the
   // difference, so the map keeps its width: dragging a line moves only the two panes either side of it. The column is 260px
   // at the least (what the head bar's left part needs) and leaves the chat its 360px. Arrow keys as on the chat's handle;
@@ -170,8 +168,7 @@
     colApply(saved || colDef(), false);
   }
 
-  // ---- REPORTS: the reports panel (#gmFeed) can be dragged too (user, 25 Dec 2026: "I need to be able to adjust and drag any
-  // window"). Where the index column is open the panel fills it, and the column's own handle moves both. Where there is no
+  // ---- REPORTS: the reports panel (#gmFeed) can be dragged too. Where the index column is open the panel fills it, and the column's own handle moves both. Where there is no
   // column (a window under 1080px, the column closed, or the chat over the map) the panel lies over the chat, and had no
   // handle: it has one now, on its right edge, setting --sh-feed-w. From 260px to the whole window; arrow keys, Home, End and
   // double-click as on the others. The width is kept for the next visit.
@@ -230,8 +227,7 @@
     if (Math.round(indexW()) !== want && !root.classList.contains('sh-col-closed')) colApply(want, false);
   });
 
-  // The head bar is one line: the panel's pages at the left, then Gossip mode, Dark and Images at the right (user, 15 Nov 2026:
-  // "put these buttons on the right on desktop"; before that they were at the left, "fix top menu"). The group is as wide as
+  // The head bar is one line: the panel's pages at the left, then Gossip mode, Dark and Images at the right. The group is as wide as
   // its words, which CSS cannot tell the pages' bar, so the room it takes from the window's right edge is measured here and
   // given to sheet.css as --sh-top-r: the pages' bar stops short of it.
   var topSeen = false;

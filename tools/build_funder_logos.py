@@ -15,13 +15,13 @@ label and description: read it after a run. WRONG lists the names that must not 
 whose logo on Commons is not its own); PICK names the item for a name the search gets wrong.
 The logos are trade marks of their owners, shown to identify the funder; the source file of each is in the sources file.
 
-On 17 Dec 2026 (user: "look for more logos for the other companies") the 489 companies still without a logo were looked
+On 17 Dec 2026 the 489 companies still without a logo were looked
 up again with more spellings (more legal forms cut off, "The" and "PJSC" dropped from the front, "&" for "and") in twenty
 languages. Every match was read by hand; the ones that are the right company are in data/funder_logos_picks.json (name ->
 Wikidata item), which PICK takes in, so a run finds them again by their item and not by their name. The rest have no
 logo on Wikidata: Danone, ING, DBS, Wesfarmers and Gagosian among them.
 
-On 20 Dec 2026 (user: "find logos for the remaining companies on Commons") those were looked for on Commons itself.
+On 20 Dec 2026 those were looked for on Commons itself.
 Its full-text search refused the requests as too busy, so the files came from two lookups that do not use it: the files
 on each company's Wikipedia article (English, German, French and the language of its country) whose name says "logo",
 and Commons file names that begin with the company's name. Every candidate was read by hand; 35 are the company's own
