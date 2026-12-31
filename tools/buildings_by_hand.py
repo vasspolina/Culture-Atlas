@@ -8,7 +8,7 @@ dimensions: one file each, tools/by_hand/<record id>.py, with a function draw(h)
     {'o': outline rings, 'p': parts, 'v': bearing the camera looks along when the building opens, 'g': its mark}
 in the form of the mapped ones (assets/buildings/<record id>.json). `h` gives the file what it needs:
     h.pin                    (lat, lon) the drawing was measured from: the record's pin when it was drawn (by_hand/pins.json)
-    h.site(bearing)          a frame in metres at the pin (or h.site(bearing, lat, lon)): .at .ring .box .circle .arc
+    h.site(bearing)          a frame in metres at the pin (or h.site(bearing, lat, lon)): .at .ring .box .circle .arc .inset .slope
     h.part(ring, base, top, roof=0, shape='')    one part; roof is the roof's height, inside base..top
     h.mapped                 what OpenStreetMap maps (tools/by_hand/mapped/<id>.json: {'o', 'p'}), or None
     h.load(name)             a JSON file kept beside it in tools/by_hand/mapped/
@@ -60,6 +60,31 @@ class Site:
 
     def box(self, a0, a1, o0, o1):
         return self.ring([(a0, o0), (a1, o0), (a1, o1), (a0, o1)])
+
+    def inset(self, pts, d):
+        """The corners drawn in by d metres, corner by corner, as (along, out)."""
+        n, turn = len(pts), 1 if sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(len(pts))) > 0 else -1
+        def inward(p, q):
+            size = math.hypot(q[0] - p[0], q[1] - p[1])
+            return -(q[1] - p[1]) / size * turn, (q[0] - p[0]) / size * turn
+        out = []
+        for i in range(n):
+            a, b = inward(pts[i - 1], pts[i]), inward(pts[i], pts[(i + 1) % n])
+            f = d / (1 + a[0] * b[0] + a[1] * b[1])
+            out.append((pts[i][0] + (a[0] + b[0]) * f, pts[i][1] + (a[1] + b[1]) * f))
+        return out
+
+    def slope(self, edge, line, low, high):
+        """A roof plane over the ground between two level lines: `low` metres high along `edge`, `high` along `line`."""
+        (a, b), (c, d) = edge, line
+        q = part(self.ring([a, b, d, c]), low, high, round(high - low, 2), 'skillion')
+        size = math.hypot(b[0] - a[0], b[1] - a[1])
+        n = ((b[1] - a[1]) / size, -(b[0] - a[0]) / size)
+        if n[0] * (c[0] - a[0]) + n[1] * (c[1] - a[1]) > 0:
+            n = (-n[0], -n[1])
+        east, north = n[0] * self.u[0] + n[1] * self.v[0], n[0] * self.u[1] + n[1] * self.v[1]
+        q[5] = round(math.degrees(math.atan2(east, north)) % 360, 1)      # the bearing it falls towards
+        return q
 
     def circle(self, a, o, radius, n=36):
         return self.ring([(a + radius * math.cos(2 * math.pi * i / n), o + radius * math.sin(2 * math.pi * i / n)) for i in range(n)])
