@@ -190,6 +190,10 @@ In Gossip mode the content itself is told in the mode's voice. An item can carry
 
 ## Pages for search engines
 
-The globe draws its records from JavaScript, so `tools/build_space_pages.py` writes plain pages at every deploy: one per space (`spaces/`), one per organisation that funds two or more spaces and has a researched profile (`funders/`), one per country with five or more spaces (`countries/`), a `404.html` and the sitemap. They link to each other and to the globe. Nothing on them is written for them: the text is the records' own. People who give in their own name get no funder page. The script also writes the current number of spaces into the front page's description and structured data. `tests/search-pages.test.mjs` checks the links, the sitemap and who gets a page.
+The globe draws its records from JavaScript, so `tools/build_space_pages.py` writes plain pages at every deploy: one per space (`spaces/`), one per organisation that funds two or more spaces and has a researched profile (`funders/`), one per country and one per city with five or more spaces (`countries/`, `cities/`), one per flag (`topics/`: fossil fuels, tobacco, sanctions, protests and so on), an index for each, a `404.html`, `llms.txt` for AI assistants and the sitemap. They link to each other and to the globe. Nothing on them is written for them: the text is the records' own. People who give in their own name get no funder page. The script also writes the current number of spaces into the front page's description and structured data. `tests/search-pages.test.mjs` checks the links, the sitemap and who gets a page.
+
+A topic page lists a space only when a sentence in its own record names the subject, and shows that sentence with the one before it. A flagged record with no such sentence is left off. There is no page for "Epstein-linked" (some links are to the venue only; `studies.html` tells them case by case) or "Campaigned name".
+
+After each deploy `tools/indexnow.py` tells Bing, Yandex and the other engines that take IndexNow which pages changed. It compares `page-hashes.json` from before and after the push and sends only public addresses. Google reads the sitemap instead.
 
 The site's structured data in `index.html` gives "Leaving it on a table" and "Culture Atlas" as other names for the site, for people who search for it that way.
