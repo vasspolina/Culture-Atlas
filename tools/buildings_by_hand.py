@@ -86,6 +86,20 @@ class Site:
         q[5] = round(math.degrees(math.atan2(east, north)) % 360, 1)      # the bearing it falls towards
         return q
 
+    def front(self, p, q, inside):
+        """Boxes along the wall from p to q: give metres from p, and metres out from the wall, away from the point `inside`."""
+        size = math.hypot(q[0] - p[0], q[1] - p[1])
+        u = ((q[0] - p[0]) / size, (q[1] - p[1]) / size)
+        n = (u[1], -u[0])
+        if n[0] * (inside[0] - p[0]) + n[1] * (inside[1] - p[1]) > 0:
+            n = (-n[0], -n[1])
+        def at(t, d):
+            return (p[0] + u[0] * t + n[0] * d, p[1] + u[1] * t + n[1] * d)
+        def box(a, b, d0, d1):
+            return self.ring([at(a, d0), at(b, d0), at(b, d1), at(a, d1)])
+        box.at, box.long = at, size
+        return box
+
     def circle(self, a, o, radius, n=36):
         return self.ring([(a + radius * math.cos(2 * math.pi * i / n), o + radius * math.sin(2 * math.pi * i / n)) for i in range(n)])
 
