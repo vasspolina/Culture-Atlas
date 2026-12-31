@@ -323253,8 +323253,8 @@
     "sources": [
       "https://startjournal.org/?p=9513"
     ],
-    "lat": 0.3201155,
-    "lon": 32.5800498,
+    "lat": 0.31962,
+    "lon": 32.58048,
     "country": "Uganda",
     "city": "Kampala",
     "id": "nommo-gallery-kampala",
@@ -323263,10 +323263,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Nommo%20Gallery%2C%20Kampala"
+          "https://www.openstreetmap.org/#map=19/0.31962/32.58048"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "address": {
         "urls": [
@@ -323298,8 +323298,8 @@
       "https://arc.aarpinternational.org/the-journal/current-edition/artisans-unite",
       "https://www.thecitizen.co.tz/tanzania/magazines/the-beat/tingatinga-legacy-lives-on-in-art-2574810"
     ],
-    "lat": -6.7683561,
-    "lon": 39.2741278,
+    "lat": -6.7684,
+    "lon": 39.27356,
     "country": "Tanzania",
     "city": "Dar es Salaam",
     "id": "tingatinga-arts-cooperative-dar-es-salaam",
@@ -323310,10 +323310,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Tingatinga%2C%20Dar%20es%20Salaam"
+          "https://www.openstreetmap.org/#map=19/-6.7684/39.27356"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -325892,8 +325892,8 @@
       "https://www.acted.org/wp-content/uploads/2018/01/acted-tajikistan-country-factsheet-2022.pdf",
       "https://www.eeas.europa.eu/node/10914_en"
     ],
-    "lat": 38.5713434,
-    "lon": 68.7961015,
+    "lat": 38.57138,
+    "lon": 68.79576,
     "country": "Tajikistan",
     "city": "Dushanbe",
     "id": "bactria-cultural-centre-dushanbe",
@@ -325906,10 +325906,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Bactria%20Cultural%20Centre%2C%20Dushanbe"
+          "https://www.openstreetmap.org/#map=19/38.57138/68.79576"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "address": {
         "urls": [
@@ -326621,7 +326621,7 @@
     "country": "India",
     "city": "Bhopal",
     "id": "remember-bhopal-museum",
-    "address": "Housing Board Colony, Berasia Road, Karond, Bhopal",
+    "address": "44, Sant Kanwar Ram Nagar, Berasia Road, Bhopal 462001",
     "year_founded": 2014,
     "field_sources": {
       "coordinates": {
@@ -326633,9 +326633,10 @@
       },
       "address": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Remember_Bhopal_Museum"
+          "https://rememberbhopal.net/visit/"
         ],
-        "retrieved": "2026-12-25"
+        "basis": "the space's own site",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -377270,8 +377271,8 @@
       "https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=33534&pid=188110",
       "https://www.ly.gov.tw/Pages/List.aspx?nodeid=56859"
     ],
-    "lat": 22.046485,
-    "lon": 120.697678,
+    "lat": 22.0465,
+    "lon": 120.697,
     "country": "Taiwan",
     "city": "Checheng",
     "website": "https://www.nmmba.gov.tw/",
@@ -377283,10 +377284,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q697507"
+          "https://www.openstreetmap.org/#map=19/22.0465/120.697"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       }
     },
     "flags": null,
@@ -415269,8 +415270,8 @@
       "https://www.thaiholidayguide.com/attraction/silpa-bhirasri-memorial-national-museum/",
       "https://www.timeout.com/bangkok/th/news/silpa-bhirasri-national-museum-081826"
     ],
-    "lat": 13.75277778,
-    "lon": 100.49083333,
+    "lat": 13.75269,
+    "lon": 100.49095,
     "country": "Thailand",
     "city": "Bangkok",
     "id": "silpa-bhirasri-national-museum-bangkok",
@@ -415282,10 +415283,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q11308728"
+          "https://www.openstreetmap.org/#map=19/13.75269/100.49095"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -417038,8 +417039,8 @@
       "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=2707",
       "https://vlex.com.mx/vid/manual-organizacion-instituto-cultural-1098362052"
     ],
-    "lat": 21.880895,
-    "lon": -102.298777,
+    "lat": 21.8806,
+    "lon": -102.29882,
     "country": "Mexico",
     "city": "Aguascalientes",
     "id": "centro-de-artes-visuales-aguascalientes",
@@ -417049,10 +417050,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=2707"
+          "https://www.openstreetmap.org/#map=19/21.8806/-102.29882"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       }
     },
     "flags": null,
