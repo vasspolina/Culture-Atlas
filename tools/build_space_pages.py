@@ -12,11 +12,14 @@ This writes, under the output folder:
     cities/<slug>.html     one page per city with five or more spaces, and cities/index.html
     topics/<slug>.html     one page per flag in TOPICS (fossil fuels, tobacco, protests, ...), each space with the sentence of its
                            own record that names the subject; a record with no such sentence is left off the page
+    studies/<slug>.html    one page per study in assets/studies.json (studies.html draws them all from JavaScript); the MoMA study
+                           has moma-money-map.html already
     llms.txt               the site in brief for AI assistants that read it
     page-hashes.json       a hash per page, so tools/indexnow.py can tell which pages a deploy changed
     404.html               the page GitHub Pages serves for an address that does not exist
     sitemap.xml            the static pages listed in the repository's sitemap.xml, then every page above
-It also writes the number of spaces into the copied static pages, where they state it (COUNT below).
+It also writes the number of spaces into the copied static pages, where they state it (COUNT below), and the list of studies
+into the copied studies.html.
 
 Funders come from assets/hq.json (names), assets/funder-profiles.json (who they are, with sources) and
 assets/money-maps.json (which records name them), the same files the globe's funder pages read. A person who gives in
@@ -94,6 +97,21 @@ TOPICS = {
                                        r'censor\w*|banned|dismissed|cancel\w+|arrest\w*|jail\w*|prosecut\w*'
                                        r'|removed(?=.*\b(?:director|president|works?|paintings?|exhibit\w*|show|film|mention|reference|statement)\b)'),
 }
+# Study key -> (address, heading of its page). A study not listed here takes its key and its own title.
+STUDIES = {
+    'epstein': ('epstein', "Jeffrey Epstein's ties to museums and the arts"),
+    'dn': ('democracy-now', 'What Democracy Now! reported about museums and their funders'),
+    'bellingcat': ('bellingcat', 'What Bellingcat found about museums and their funders'),
+    'rouanet': ('rouanet-law', "Brazil's Rouanet Law: how tax breaks shape art sponsorship"),
+    'network': ('shared-funders', 'Who connects the museums: funders and trustees they share'),
+    'community': ('community-museums', 'How small, community-led museums are funded'),
+    'records': ('published-accounts', 'Do museums publish their accounts and funders?'),
+    'critique': ('artists-on-museum-money', 'What artists and critics say about museum funding'),
+    'teargas': ('kanders-whitney-biennial', 'Warren Kanders, tear gas and the 2019 Whitney Biennial'),
+    'wikileaks': ('wikileaks', 'What WikiLeaks shows about museums and their funders'),
+    'cronyism': ('cronyism', 'Cronyism and favouritism in who runs museums'),
+}
+STUDY_PAGE = {'moma': 'moma-money-map.html'}   # studies whose page is somewhere else
 FIGURES = [('income', 'Income'), ('expenditure', 'Spending'), ('public', 'Public money'), ('private', 'Private gifts and grants'),
            ('sponsorship', 'Sponsorship'), ('earned', 'Earned income'), ('net_assets', 'Net assets, what it owns less what it owes')]
 # A full stop that ends an abbreviation or an initial, not a sentence: "Chr. Augustinus", "Hermann F. Reemtsma".
@@ -127,6 +145,23 @@ STYLE = """
     p+ul.records{margin-top:var(--L)}
     .records li{break-inside:avoid;font-size:var(--fs-s);max-width:none;padding:2px 0}
 """
+STUDY_STYLE = """  <style>
+    .scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+    table{border-collapse:collapse;width:100%;min-width:48em;font-size:var(--fs-s);line-height:var(--lh)}
+    th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+    th{font-weight:400;border-bottom:1px solid var(--ink)}
+    td:first-child{min-width:10em}td:last-child{min-width:9em}td a[rel]{overflow-wrap:anywhere}
+    ol.plain{margin:0;padding:0 0 0 1.2em}ol.plain li+li{margin-top:4px}
+    /* On a phone each row is a block, its cells one under another with their column's name. */
+    @media (max-width:48em){
+      table,td:last-child{min-width:0}table,tbody,tr,td{display:block}thead{display:none}
+      tr{padding:var(--H) 0;border-bottom:1px solid var(--line)}
+      td{padding:2px 0;border:0}td:empty{display:none}
+      td:not(:first-child)::before{content:attr(data-h) ": ";color:var(--meta,inherit)}
+    }
+  </style>
+"""
+STUDY_LIST = '<ol id="toc"></ol>'   # studies.html's empty list
 THEME = ('<script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}'
          'if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";'
          'document.documentElement.setAttribute("data-theme",t)})()</script>')
@@ -237,7 +272,7 @@ def ld(obj):
     return f'  <script type="application/ld+json">{s}</script>\n'
 
 
-def space_page(x, sl, funders=(), near=(), country=None, city=None):
+def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
     d = x.get('details') or {}
     name = x['name']
     where = place(x)
@@ -346,6 +381,10 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None):
     if funders:
         o.append('    <h2>Funders with a page</h2>\n')
         o.append('    <ul class="plain">' + ''.join(f'<li><a href="../funders/{f["slug"]}.html">{escape(f["name"])}</a></li>' for f in funders) + '</ul>\n')
+
+    if studies:
+        o.append('    <h2>Studies that name it</h2>\n')
+        o.append('    <ul class="plain">' + ''.join(f'<li><a href="../{u}">{escape(t)}</a></li>' for u, t in studies) + '</ul>\n')
 
     rfs = [r for r in d.get('red_flags') or [] if isinstance(r, dict) and r.get('heading')]
     if rfs:
@@ -635,13 +674,93 @@ def split_words(pattern):
     return out
 
 
-def llms(n, counts):
+def study_head(s):
+    return STUDIES[s['key']][1] if s['key'] in STUDIES else s['title']
+
+
+def study_file(s):
+    return STUDY_PAGE.get(s['key']) or f'studies/{STUDIES[s["key"]][0] if s["key"] in STUDIES else slug_of(s["key"])}.html'
+
+
+URL = re.compile(r'https?://[^\s\'"\]<>]+')
+
+
+def cell(text, to, by_name):
+    """A table cell of a study: a record, a list of records, or text whose addresses are links (as studies.html draws it)."""
+    def record(name, label):
+        return f'<a href="../spaces/{by_name[name]}.html">{escape(label)}</a>' if name in by_name else escape(label)
+    if isinstance(to, str):
+        return record(to, text)
+    if isinstance(to, list):
+        return ', '.join(record(name, label) for label, name in to)
+    out, last, text = [], 0, str(text or '')
+    found = [u.rstrip('.,;') for u in URL.findall(text)]
+    if found and not re.search(r'\w', URL.sub('', text)):       # nothing but addresses: each is named by its site
+        return ', '.join(link(u, re.sub(r'^https?://(?:www\.)?([^/?#]+).*', r'\1', u)) for u in dict.fromkeys(found))
+    for m in URL.finditer(text):
+        u = m.group(0).rstrip('.,;')
+        out += [escape(text[last:m.start()]), link(u)]
+        last = m.start() + len(u)
+    return ''.join(out) + escape(text[last:])
+
+
+def study_page(s, by_name, others):
+    h1, canon = study_head(s), f'{SITE}/{study_file(s)}'
+    title, desc = titled(h1), clip(s['summary'][0])
+    o = [head(title, desc, canon, 1, STUDY_STYLE + ld({
+        '@context': 'https://schema.org', '@type': 'Article', 'headline': h1, 'name': title, 'description': desc, 'url': canon,
+        'mainEntityOfPage': canon, 'inLanguage': 'en', 'isAccessibleForFree': True, 'image': f'{SITE}/assets/icons/share-card.png',
+        'author': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'},
+        'publisher': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'},
+        'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'},
+        'breadcrumb': crumbs(('Studies', f'{SITE}/studies.html'), (h1, canon))}))]
+    o.append('<body>\n  <a class="skip" href="#main">Skip to the study</a>\n')
+    o.append(bar(('Studies', '../studies.html'), ('Spaces', '../spaces/'), ('Funders', '../funders/')))
+    o.append(f'  <main id="main">\n    <h1>{escape(h1)}</h1>\n')
+    if s.get('kick'):
+        o.append(f'    <p class="meta">{escape(s["kick"])}</p>\n')
+    o += [f'    <p>{escape(p)}</p>\n' for p in s['summary']]
+    if s.get('stats'):
+        o.append('    <h2>In numbers</h2>\n    <ul class="plain">' + ''.join(f'<li>{escape(n)} {escape(t)}</li>' for n, t in s['stats']) + '</ul>\n')
+    if s.get('bullets'):
+        o.append('    <h2>Findings</h2>\n    <ul class="plain">' + ''.join(f'<li>{escape(b)}</li>' for b in s['bullets']) + '</ul>\n')
+    if s.get('timeline'):
+        o.append('    <h2>Timeline</h2>\n    <ol class="plain">'
+                 + ''.join(f'<li>{escape(t["date"])}: {escape(t["event"])}</li>' for t in s['timeline']) + '</ol>\n')
+    for t in s.get('tables') or []:
+        o.append(f'    <h2>{escape(t["title"])}</h2>\n    <div class="scroll" tabindex="0" role="region" aria-label="{escape(t["title"])}"><table><thead><tr>'
+                 + ''.join(f'<th scope="col">{escape(h)}</th>' for h in t['head']) + '</tr></thead><tbody>\n')
+        o += ['<tr>' + ''.join(
+            f'<td data-h="{escape(h)}">{cell(c, to, by_name)}</td>' for h, c, to in zip(t['head'], r['cells'], r['links'])) + '</tr>\n' for r in t['rows']]
+        o.append('</tbody></table></div>\n')
+    named = [n for n in s.get('records') or [] if n in by_name]
+    if named:
+        o.append(f'    <h2>Museums and art spaces it names</h2>\n    <ul class="records">'
+                 + ''.join(f'<li><a href="../spaces/{by_name[n]}.html">{escape(n)}</a></li>' for n in named) + '</ul>\n')
+    if s.get('sources'):
+        o.append(f'    <h2>Sources</h2>\n    <p class="src">{escape(s["sources"])}</p>\n')
+    o.append(f'    <a class="open" href="../studies.html#{escape(s["key"])}">Open it among all the studies</a>\n')
+    o.append('    <h2>Other studies</h2>\n    <ul class="plain">'
+             + ''.join(f'<li><a href="../{study_file(p)}">{escape(study_head(p))}</a></li>' for p in others) + '</ul>\n')
+    o.append('  </main>\n</body>\n</html>\n')
+    return ''.join(o)
+
+
+def moved(name, to, canon):
+    """A page that sends the visitor on to the one that stays."""
+    return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>{escape(name)}</title>\n'
+            f'<meta http-equiv="refresh" content="0; url={to}">\n<link rel="canonical" href="{canon}">\n'
+            f'</head>\n<body><p><a href="{to}">{escape(name)}</a></p></body>\n</html>\n')
+
+
+def llms(n, counts, studies):
     lines = [f'# {NAME}', '', f'> Who funds {n:,} museums, galleries and art spaces, the concerns raised about those funders, and the sources.', '',
              'Every page is plain HTML and gives its sources. When you use a record, link to its page.', '', '## Lists', '']
     for label, folder in SECTIONS:
         lines.append(f'- [{label}]({SITE}/{folder}/): {counts[folder]:,} pages')
     lines += ['', '## Topics', ''] + [f'- [{h1}]({SITE}/topics/{sl}.html)' for sl, h1, *_ in TOPICS.values()]
     lines += ['', '## Studies', '', f'- [Studies across the atlas]({SITE}/studies.html)', f'- [Who funds MoMA?]({SITE}/moma-money-map.html)',
+              *(f'- [{study_head(s)}]({SITE}/{study_file(s)})' for s in studies if s['key'] not in STUDY_PAGE), '', '## About', '',
               f'- [Legal, corrections and removals]({SITE}/legal.html)', '', f'Full list of pages: {SITE}/sitemap.xml', '']
     return '\n'.join(lines)
 
@@ -716,6 +835,7 @@ def main():
         rows.append((x, sl))
 
     recs = {x['id']: (x, sl) for x, sl in rows}
+    recs_by_slug = {sl: x for x, sl in rows}
     by_country, by_city = defaultdict(list), defaultdict(list)
     for r in rows:
         by_country[r[0].get('country')].append(r)
@@ -737,6 +857,17 @@ def main():
         for i in f['spaces']:
             funders_of[i].append(f)
 
+    studies = json.loads((ROOT / 'assets/studies.json').read_text())
+    by_name = {}
+    for x, sl in rows:
+        by_name.setdefault(x['name'], sl)
+    studies_of = defaultdict(list)
+    for s in studies:
+        for n in s.get('records') or []:
+            # The Epstein study also lists links that did not hold up as a flag; those records' pages do not point to it.
+            if n in by_name and (s['key'] != 'epstein' or 'Epstein-linked' in flags_of(recs_by_slug[by_name[n]])):
+                studies_of[by_name[n]].append((study_file(s), 'Who funds MoMA? The map' if s['key'] == 'moma' else study_head(s)))
+
     def neighbours(r, n=6):
         """The next spaces in the same city, else in the country, going round, so every page is linked from others."""
         for group in (by_city[(r[0].get('city'), r[0].get('country'))], by_country[r[0].get('country')]):
@@ -747,11 +878,11 @@ def main():
 
     for x, sl in rows:
         html, mod = space_page(x, sl, funders_of[x['id']], neighbours((x, sl)), countries.get(x.get('country')),
-                               cities.get((x.get('city'), x.get('country'))))
+                               cities.get((x.get('city'), x.get('country'))), studies_of[sl])
         (sp / f'{sl}.html').write_text(html)
         urls.append((f'{SITE}/spaces/{sl}.html', mod))
     (sp / 'index.html').write_text(index_page(rows, countries))
-    for name in ('funders', 'countries', 'cities', 'topics'):
+    for name in ('funders', 'countries', 'cities', 'topics', 'studies'):
         (out / name).mkdir(exist_ok=True)
     for f in funders:
         (out / 'funders' / f'{f["slug"]}.html').write_text(funder_page(f, recs))
@@ -769,6 +900,21 @@ def main():
     for f, rs in by_topic.items():
         (out / 'topics' / f'{TOPICS[f][0]}.html').write_text(topic_page(f, rs))
         pages.append((f'{SITE}/topics/{TOPICS[f][0]}.html', newest(x['id'] for x, _ in rs)))
+    for s in studies:
+        if s['key'] not in STUDY_PAGE:
+            (out / study_file(s)).write_text(study_page(s, by_name, [p for p in studies if p is not s]))
+            pages.append((f'{SITE}/{study_file(s)}', None))
+    (out / 'studies' / 'index.html').write_text(moved('Studies', '../studies.html', f'{SITE}/studies.html'))
+    # studies.html draws the studies from JavaScript; its list of them is written here, so it can be read without. Its script
+    # takes each study's own page from the list.
+    page = out / 'studies.html'
+    if page.is_file():
+        t = page.read_text()
+        if STUDY_LIST not in t:
+            sys.exit('studies.html has no empty list to write the studies into')
+        page.write_text(t.replace(STUDY_LIST, STUDY_LIST.replace('></ol>', '>') + ''.join(
+            f'<li><a href="{study_file(s)}" data-study="{escape(s["key"])}">{escape(study_head(s))}</a>'
+            f'<span class="meta">{escape(s["kick"])}</span></li>' for s in studies) + '</ol>'))
     (out / 'countries' / 'index.html').write_text(list_page(
         'countries', 'Countries', titled('Who funds museums, country by country'), 'Who funds museums, country by country',
         f'{len(countries)} countries with {MIN_COUNTRY} or more museums and art spaces on record, each space with who funds it.',
@@ -793,10 +939,7 @@ def main():
             if old in seen:
                 continue
             seen.add(old)
-            (sp / f'{old}.html').write_text(
-                f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>{escape(x["name"])}</title>\n'
-                f'<meta http-equiv="refresh" content="0; url={sl}.html">\n<link rel="canonical" href="{SITE}/spaces/{sl}.html">\n'
-                f'</head>\n<body><p><a href="{sl}.html">{escape(x["name"])}</a></p></body>\n</html>\n')
+            (sp / f'{old}.html').write_text(moved(x['name'], f'{sl}.html', f'{SITE}/spaces/{sl}.html'))
 
     base = re.findall(r'<loc>([^<]+)</loc>', BASE_SITEMAP.read_text())
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -808,7 +951,7 @@ def main():
     lines.append('</urlset>')
     (out / 'sitemap.xml').write_text('\n'.join(lines) + '\n')
     (out / 'llms.txt').write_text(llms(len(rows), {'spaces': len(rows), 'funders': len(funders), 'countries': len(countries),
-                                                   'cities': len(cities), 'topics': len(by_topic)}))
+                                                   'cities': len(cities), 'topics': len(by_topic)}, studies))
     # The release number on the CSS links changes at every release; a page that differs only there has not changed.
     hashes = {}
     for u in base + [u for u, _ in pages + urls]:
@@ -816,7 +959,7 @@ def main():
         if f.is_file():
             hashes[u] = hashlib.sha256(re.sub(r'\?v=\d+', '', f.read_text()).encode()).hexdigest()[:12]
     (out / 'page-hashes.json').write_text(json.dumps(hashes, indent=0))
-    print(f'{len(rows)} space, {len(funders)} funder, {len(countries)} country, {len(cities)} city and {len(by_topic)} topic pages, and sitemap.xml '
+    print(f'{len(rows)} space, {len(funders)} funder, {len(countries)} country, {len(cities)} city, {len(by_topic)} topic and {len(studies) - len(STUDY_PAGE)} study pages, and sitemap.xml '
           f'({len(base) + len(pages) + len(urls)} URLs) in {out}')
 
 

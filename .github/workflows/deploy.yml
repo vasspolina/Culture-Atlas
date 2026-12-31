@@ -58,7 +58,7 @@ jobs:
           echo leavingitonthetable.com > _site/CNAME
           test -s _site/index.html
 
-      # One static page per space (spaces/), funder (funders/), country (countries/), city (cities/) and topic (topics/), their indexes, llms.txt, the 404 page
+      # One static page per space (spaces/), funder (funders/), country (countries/), city (cities/), topic (topics/) and study (studies/), their indexes, llms.txt, the 404 page
       # and the full sitemap, so search engines see every record; the globe draws them from JavaScript, which they read poorly. Overwrites the copied
       # sitemap.xml, which lists the static pages the generated one starts with.
       - name: Build a page for every space, funder, country, city and topic, and the sitemap
@@ -68,9 +68,24 @@ jobs:
           test -s _site/funders/index.html
           test -s _site/cities/index.html
           test -s _site/topics/index.html
+          test -s _site/studies/epstein.html
           python3 tools/indexnow.py --key-file _site
           cp _site/page-hashes.json new-hashes.json
-          curl -fsS --max-time 60 https://leavingitonthetable.com/page-hashes.json -o old-hashes.json || echo '{}' > old-hashes.json
+
+      # The pages as they were when the search engines last took a notice. A deploy that is cancelled, or whose notice is
+      # refused, leaves this as it was, so the next one sends its pages too. Without one (the first run, or none for a week),
+      # the live site's own file stands in.
+      - name: Find the pages search engines were last told about
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: told-hashes.json
+          key: told-hashes-${{ github.run_id }}
+          restore-keys: told-hashes-
+
+      - name: Fall back to the live site's pages
+        run: |
+          test -s told-hashes.json || curl -fsS --max-time 60 https://leavingitonthetable.com/page-hashes.json -o told-hashes.json || echo '{}' > told-hashes.json
 
       - name: Push _site to gh-pages
         run: |
@@ -86,5 +101,16 @@ jobs:
       # Bing, DuckDuckGo, Yandex and others take word of changed pages (tools/indexnow.py). The site is already published
       # here, so a failure never fails the deploy.
       - name: Tell search engines which pages changed
+        id: tell
         continue-on-error: true
-        run: python3 tools/indexnow.py old-hashes.json new-hashes.json
+        run: |
+          python3 tools/indexnow.py told-hashes.json new-hashes.json
+          cp new-hashes.json told-hashes.json
+
+      - name: Remember what they were told
+        if: steps.tell.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: told-hashes.json
+          key: told-hashes-${{ github.run_id }}-${{ github.run_attempt }}
