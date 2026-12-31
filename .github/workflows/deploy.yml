@@ -63,14 +63,19 @@ jobs:
           echo leavingitonthetable.com > _site/CNAME
           test -s _site/index.html
 
-      # One static page per space (spaces/), per funder (funders/) and per country (countries/), their indexes, the 404 page
+      # One static page per space (spaces/), funder (funders/), country (countries/), city (cities/) and topic (topics/), their indexes, llms.txt, the 404 page
       # and the full sitemap, so search engines see every record; the globe draws them from JavaScript, which they read poorly. Overwrites the copied
       # sitemap.xml, which lists the static pages the generated one starts with.
-      - name: Build a page for every space, funder and country, and the sitemap
+      - name: Build a page for every space, funder, country, city and topic, and the sitemap
         run: |
           python3 tools/build_space_pages.py _site
           test -s _site/spaces/index.html
           test -s _site/funders/index.html
+          test -s _site/cities/index.html
+          test -s _site/topics/index.html
+          python3 tools/indexnow.py --key-file _site
+          cp _site/page-hashes.json new-hashes.json
+          curl -fsS --max-time 60 https://leavingitonthetable.com/page-hashes.json -o old-hashes.json || echo '{}' > old-hashes.json
 
       - name: Push _site to gh-pages
         run: |
@@ -82,3 +87,9 @@ jobs:
           git add -A
           git commit -q -m "Deploy ${GITHUB_SHA::7}: ${SUBJECT}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+
+      # Bing, DuckDuckGo, Yandex and others take word of changed pages (tools/indexnow.py). The site is already published
+      # here, so a failure never fails the deploy.
+      - name: Tell search engines which pages changed
+        continue-on-error: true
+        run: python3 tools/indexnow.py old-hashes.json new-hashes.json

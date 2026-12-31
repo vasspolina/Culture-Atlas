@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static pages search engines read: one per space, per funder and per country, and the full sitemap.
+"""Build the static pages search engines read: one per space, funder, country, city and topic, and the full sitemap.
 
 The globe (index.html) draws every space from JavaScript, so a search engine sees one page and none of the records.
 This writes, under the output folder:
@@ -8,6 +8,12 @@ This writes, under the output folder:
     funders/<slug>.html    one page per funder with a researched profile and two or more spaces: "<name>: which museums does it fund?"
     funders/index.html     those funders by kind
     countries/<slug>.html  one page per country with five or more spaces, each space with its funding line
+    countries/index.html   those countries by the number of spaces
+    cities/<slug>.html     one page per city with five or more spaces, and cities/index.html
+    topics/<slug>.html     one page per flag in TOPICS (fossil fuels, tobacco, protests, ...), each space with the sentence of its
+                           own record that names the subject; a record with no such sentence is left off the page
+    llms.txt               the site in brief for AI assistants that read it
+    page-hashes.json       a hash per page, so tools/indexnow.py can tell which pages a deploy changed
     404.html               the page GitHub Pages serves for an address that does not exist
     sitemap.xml            the static pages listed in the repository's sitemap.xml, then every page above
 It also writes the number of spaces into the copied static pages, where they state it (COUNT below).
@@ -22,11 +28,13 @@ The deploy runs it into _site after the other files are copied. To look at the p
     python3 tools/build_space_pages.py preview-site     (then serve preview-site/ next to a copy of assets/)
 Usage: python3 tools/build_space_pages.py [out_dir]       (default: _site)
 """
+import hashlib
 import json
 import re
 import sys
 import unicodedata
 from collections import defaultdict
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -38,7 +46,7 @@ SITE = 'https://leavingitonthetable.com'
 NAME = 'Leaving it on the table'
 FLAG_SAME = {'sponsor dropped': 'Sponsor dropped under pressure', 'forced labour': 'Forced or exploited labour'}
 DATE = re.compile(r'^(\d{4}-\d{2}-\d{2})[a-z]?$')   # a second batch of one day is written 2026-12-26b
-MIN_COUNTRY, MIN_FUNDER = 5, 2
+MIN_COUNTRY, MIN_FUNDER, MIN_CITY = 5, 2, 5
 KINDS = [('gov', 'Public funders'), ('found', 'Foundations'), ('corp', 'Companies and sponsors'), ('priv', 'Private funders')]
 # "Who funds museums in the UK?"
 THE = {'UK': 'the UK', 'USA': 'the USA', 'UAE': 'the UAE', 'Netherlands': 'the Netherlands', 'Philippines': 'the Philippines',
@@ -56,10 +64,41 @@ SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9"“$£€])')
 # The static pages' own statement of how many spaces there are, written again at every deploy.
 COUNT = re.compile(r'\b\d,\d{3}(?= (?:museums, galleries and art spaces|cultural institutions in the atlas))')
 # The atlas's favicon, as index.html has it.
+SECTIONS = [('Spaces', 'spaces'), ('Funders', 'funders'), ('Countries', 'countries'), ('Cities', 'cities'), ('Topics', 'topics')]
 ICON = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', (ROOT / 'index.html').read_text()).group(1)
 # The release number on the atlas's own CSS links (index.html), so a visitor never keeps an old copy of the CSS.
 VER = re.search(r'assets/sheet\.css\?v=(\d+)', (ROOT / 'index.html').read_text()).group(1)
 
+# The flags that get a page: flag -> (address, heading, what the flag says, the words that show a sentence is about it).
+# What a flag says follows FLAG_SAYS in index.html. Left out on purpose: "Epstein-linked" (some links are to the venue
+# only; studies.html tells them case by case), "Campaigned name" (says too little alone) and flags with a handful of records.
+TOPICS = {
+    'Fossil fuels': ('fossil-fuels', 'Museums and fossil fuel sponsorship', 'a funder or sponsor in the fossil fuel industry',
+                     r'oil|gas|fossil|petrol\w*|petroleum|coal|BP|Shell|Chevron|Exxon\w*|TotalEnergies|Equinor|Eni|Repsol|Petrobras|Gazprom|fuels?|refin\w+'),
+    'Tobacco': ('tobacco', 'Museums and tobacco money', 'a funder or sponsor in the tobacco industry', r'tobacco|cigar\w*|smok\w+'),
+    'Gambling': ('gambling', 'Museums and gambling money', 'a funder or sponsor in gambling', r'gambling|casinos?|(?<!National )(?<!national )lotter\w+|betting|gaming'),
+    'Arms and defence': ('arms-and-defence', 'Museums and arms industry money', 'a funder or sponsor in the arms and defence industry',
+                         r'arms|defen[cs]e|weapons?|missiles?|military|munitions?'),
+    'Opioids': ('opioids', 'Museums and opioid money', 'a funder tied to opioid makers', r'opioids?|Sacklers?|Purdue|OxyContin'),
+    'Sanctions': ('sanctions', 'Museums and sanctions', 'a link to sanctions', r'sanction\w*'),
+    'Gulf state body': ('gulf-states', 'Museums and Gulf state money', 'funding or patronage from a Gulf state body',
+                        r'Qatar\w*|Saudi\w*|Emirat\w*|Abu Dhabi|Dubai|Sharjah|Gulf|UAE|Kuwait\w*|Bahrain\w*|Oman\w*'),
+    'Forced or exploited labour': ('forced-labour', 'Museums and forced labour', 'a funder tied to forced or exploited labour',
+                                   r'labou?r|forced|slave\w*'),
+    'Mining disaster': ('mining-disasters', 'Museums and mining disasters', 'a funder tied to a mining disaster', r'dams?|Samarco|Vale|BHP|mining'),
+    'Protest or boycott': ('protests-and-boycotts', 'Museum protests and boycotts', 'a protest or boycott',
+                           r'protest\w*|boycott\w*|petition\w*|open letter|strikes?|occupied|occupation'),
+    'Sponsor dropped under pressure': ('dropped-sponsors', 'Museums pressed to drop a sponsor', 'pressure to drop a sponsor',
+                                       r'dropped|(?:ended|refused|removed)(?=.*\b(?:sponsor\w*|BP|Shell|Sackler|partner\w*|gifts?|name)\b)'),
+    'State censorship or punishment': ('censorship', 'Censorship, cancelled shows and dismissals at museums', 'censorship, a cancelled show or a dismissal',
+                                       r'censor\w*|banned|dismissed|cancel\w+|arrest\w*|jail\w*|prosecut\w*'
+                                       r'|removed(?=.*\b(?:director|president|works?|paintings?|exhibit\w*|show|film|mention|reference|statement)\b)'),
+}
+FIGURES = [('income', 'Income'), ('expenditure', 'Spending'), ('public', 'Public money'), ('private', 'Private gifts and grants'),
+           ('sponsorship', 'Sponsorship'), ('earned', 'Earned income'), ('net_assets', 'Net assets, what it owns less what it owes')]
+# A full stop that ends an abbreviation or an initial, not a sentence: "Chr. Augustinus", "Hermann F. Reemtsma".
+ABBR = re.compile(r'(?:\b(?:Chr|Dr|Mr|Mrs|Ms|St|Sr|Jr|No|Inc|Ltd|Co|vs|Prof)|\b[A-Z])\.$')
+MUSEUM = re.compile(r'mus[eé]|muze|müze|pinaco|博物|美術館|美术馆', re.I)
 STYLE = """
     body{height:auto;overflow:auto;font:400 var(--fs-m)/var(--lh) var(--sans);font-feature-settings:"ss04","tnum"}
     .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--paper);padding:4px 8px;outline:2px solid var(--focus)}
@@ -85,6 +124,7 @@ STYLE = """
     ul.list{margin-top:var(--L)}.list li{max-width:52em}
     .country{margin-top:var(--L)}
     .records{columns:16em;column-gap:24px;margin:0;padding:0;list-style:none}
+    p+ul.records{margin-top:var(--L)}
     .records li{break-inside:avoid;font-size:var(--fs-s);max-width:none;padding:2px 0}
 """
 THEME = ('<script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}'
@@ -144,15 +184,34 @@ def link(u, text=None):
     return f'<a href="{escape(u)}" rel="nofollow noopener">{escape(text or u)}</a>'
 
 
+def sentences(text):
+    out = []
+    for s in SENTENCE.split(text or ''):
+        if out and ABBR.search(out[-1]):
+            out[-1] += ' ' + s
+        else:
+            out.append(s)
+    return [s.strip() for s in out if s.strip()]
+
+
+def figure(n):
+    return f'{round(n):,}'
+
+
 # A "Unverified:" label before a claim is not shown: the words after it stay, opening with a capital.
-# The same rule as proseUnlabel in index.html, so a space's static page and its record on the globe read alike;
-# tests/record-rules.test.mjs holds both to it.
+# The same rule as proseUnlabel in index.html, applied once to the records as they are read, so every page built
+# from them follows it; tests/record-rules.test.mjs holds the atlas and these pages to it.
 UNVERIFIED = re.compile(r'(^|[.!?…:]["”’\')\]]?\s+)Unverified:\s*(\S)')
 
 
-def shown(s):
-    """Record text as the page shows it: escaped, without the "Unverified:" label."""
-    return escape(UNVERIFIED.sub(lambda m: m.group(1) + m.group(2).upper(), s or ''))
+def unlabel(v):
+    if isinstance(v, str):
+        return UNVERIFIED.sub(lambda m: m.group(1) + m.group(2).upper(), v)
+    if isinstance(v, list):
+        return [unlabel(i) for i in v]
+    if isinstance(v, dict):
+        return {k: unlabel(i) for k, i in v.items()}
+    return v
 
 
 def strings(v):
@@ -194,37 +253,48 @@ def ld(obj):
     return f'  <script type="application/ld+json">{s}</script>\n'
 
 
-def space_page(x, sl, funders=(), near=(), country=None):
+def space_page(x, sl, funders=(), near=(), country=None, city=None):
     d = x.get('details') or {}
     name = x['name']
     where = place(x)
     canon = f'{SITE}/spaces/{sl}.html'
     verdict = d.get('funding_verdict') or ''
     bottom = d.get('bottom_line') or ''
-    title = titled(f'Who funds {name}?', ' Funding and sources')
-    desc = clip(UNVERIFIED.sub(lambda m: m.group(1) + m.group(2).upper(), bottom or verdict or x.get('funding') or '')
-                or f'Who funds {name}, {where}, with the sources.')
+    # "moma donors", "tate sponsors": the title says so where the record does.
+    told = ' '.join([x.get('funding') or '', verdict, *strings(d.get('funding'))])
+    donors, sponsors = re.search(r'\bdon(?:ors?|ations?)\b', told, re.I), re.search(r'\bsponsor', told, re.I)
+    title = titled(f'Who funds {name}?', ' Donors and sponsors' if donors and sponsors else ' Donors and funding' if donors
+                   else ' Sponsors and funding' if sponsors else ' Funding and sources')
+    desc = clip(bottom or verdict or x.get('funding') or f'Who funds {name}, {where}, with the sources.')
     flags = []
     for f in x.get('flags') or []:
         f = FLAG_SAME.get(f, f)
         if f not in flags:
             flags.append(f)
 
-    org = {'@type': 'Organization', 'name': name}
+    org = {'@type': 'Museum' if MUSEUM.search(name) else 'Organization', 'name': name}
     if url_ok(x.get('website')):
         org['url'] = x['website']
     if x.get('aliases'):
-        org['alternateName'] = [a for a in x['aliases'] if isinstance(a, str)][:5]
+        org['alternateName'] = [a for a in x['aliases'] if isinstance(a, str)][:8]
     if x.get('address') or where:
         org['address'] = {'@type': 'PostalAddress', 'streetAddress': x.get('address') or None,
                           'addressLocality': x.get('city') or None, 'addressCountry': x.get('country') or None}
         org['address'] = {k: v for k, v in org['address'].items() if v}
-    if x.get('year_founded'):
+    if x.get('lat') and x.get('lon'):
+        geo = {'@type': 'GeoCoordinates', 'latitude': x['lat'], 'longitude': x['lon']}
+        if org['@type'] == 'Museum':
+            org['geo'] = geo
+        else:
+            org['location'] = {'@type': 'Place', 'name': name, 'geo': geo}
+    # A museum is a place in schema.org, and a place has no founding date.
+    if x.get('year_founded') and org['@type'] == 'Organization':
         org['foundingDate'] = str(x['year_founded'])
     page_ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'description': desc,
                'url': canon, 'about': org, 'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'},
                'breadcrumb': crumbs(('Spaces', f'{SITE}/spaces/'),
-                                    *([(x['country'], f'{SITE}/countries/{country}.html')] if country else []), (name, canon))}
+                                    *([(x['country'], f'{SITE}/countries/{country}.html')] if country else []),
+                                    *([(x['city'], f'{SITE}/cities/{city}.html')] if city else []), (name, canon))}
     # The later of the two: a record can be added to after its details were researched.
     retrieved = max(filter(None, (day(d.get('retrieved')), day(x.get('research_retrieved')))), default=None)
     if retrieved:
@@ -232,7 +302,8 @@ def space_page(x, sl, funders=(), near=(), country=None):
 
     o = [head(title, desc, canon, 1, ld(page_ld))]
     o.append('<body>\n  <a class="skip" href="#main">Skip to the record</a>\n')
-    o.append(bar(('Spaces', './'), ('Funders', '../funders/'), *([(x['country'], f'../countries/{country}.html')] if country else [])))
+    o.append(bar(('Spaces', './'), ('Funders', '../funders/'), *([(x['country'], f'../countries/{country}.html')] if country else []),
+                 *([(x['city'], f'../cities/{city}.html')] if city else [])))
     o.append('  <main id="main">\n')
     o.append(f'    <h1>Who funds {escape(name)}?</h1>\n')
     meta = [where]
@@ -246,29 +317,47 @@ def space_page(x, sl, funders=(), near=(), country=None):
         if al:
             o.append(f'    <p class="meta">Also known as {escape(", ".join(al[:6]))}</p>\n')
     if verdict:
-        o.append(f'    <p class="lead">{shown(verdict)}</p>\n')
+        o.append(f'    <p class="lead">{escape(verdict)}</p>\n')
     if flags:
-        o.append('    <ul class="flags" aria-label="Flags">' + ''.join(f'<li>{escape(f)}</li>' for f in flags) + '</ul>\n')
+        o.append('    <ul class="flags" aria-label="Flags">' + ''.join(
+            f'<li><a href="../topics/{TOPICS[f][0]}.html">{escape(f)}</a></li>' if f in TOPICS and on_topic(x, f) else f'<li>{escape(f)}</li>' for f in flags) + '</ul>\n')
     o.append(f'    <a class="open" href="../?space={quote(x["id"])}">Open {escape(name)} on the globe</a>\n')
 
     if bottom:
         o.append('    <h2>In short</h2>\n')
-        o.append(f'    <p>{shown(bottom)}</p>\n')
+        o.append(f'    <p>{escape(bottom)}</p>\n')
 
     about = strings(d.get('overview'))
     if about:
         o.append('    <h2>About</h2>\n')
-        o.append('    <ul class="plain">' + ''.join(f'<li>{shown(s)}</li>' for s in about) + '</ul>\n')
+        o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in about) + '</ul>\n')
 
     fund = strings(d.get('funding'))
     if fund or x.get('funding'):
         o.append('    <h2>Funding</h2>\n')
         if fund:
-            o.append('    <ul class="plain">' + ''.join(f'<li>{shown(s)}</li>' for s in fund) + '</ul>\n')
+            o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in fund) + '</ul>\n')
         else:
-            o.append(f'    <p>{shown(x["funding"])}</p>\n')
+            o.append(f'    <p>{escape(x["funding"])}</p>\n')
     if x.get('finances_note'):
-        o.append(f'    <p>{shown(x["finances_note"])}</p>\n')
+        o.append(f'    <p>{escape(x["finances_note"])}</p>\n')
+
+    fin, sc = x.get('finance') or {}, x.get('scale') or {}
+    rows = [(label, fin[k]) for k, label in FIGURES if isinstance(fin.get(k), (int, float)) and fin[k]]
+    if rows and fin.get('currency'):
+        o.append(f'    <h2>Finances, {escape(str(fin["fy"]))}</h2>\n    <ul class="plain">')
+        o.append(''.join(f'<li>{label}: {escape(fin["currency"])} {figure(v)}</li>' for label, v in rows))
+        if url_ok(fin.get('url')):
+            o.append(f'<li>From {link(fin["url"], "the " + fin["source_kind"] if fin["source_kind"][:1].islower() else fin["source_kind"])}</li>')
+        o.append('</ul>\n')
+    size = []
+    if sc.get('visitors'):
+        size.append(f'Visitors in {sc["visitors_year"]}: {figure(sc["visitors"])}')
+    if sc.get('staff'):
+        size.append(f'Staff in {sc["staff_year"]}: {figure(sc["staff"])}' + (f' ({sc["staff_kind"]})' if sc.get('staff_kind') else ''))
+    if size:
+        o.append('    <h2>Visitors and staff</h2>\n    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in size))
+        o.append(''.join(f'<li>{link(u, "Source")}</li>' for u in sc.get('sources') or [] if url_ok(u)) + '</ul>\n')
 
     if funders:
         o.append('    <h2>Funders with a page</h2>\n')
@@ -279,24 +368,26 @@ def space_page(x, sl, funders=(), near=(), country=None):
     if rfs:
         o.append('    <h2>Concerns</h2>\n')
         for r in rfs:
-            o.append(f'    <h3>{shown(r["heading"])}</h3>\n')
-            o.append('    <ul class="plain">' + ''.join(f'<li>{shown(s)}</li>' for s in strings(r.get('points'))) + '</ul>\n')
+            o.append(f'    <h3>{escape(r["heading"])}</h3>\n')
+            pts = strings(r.get('points'))
+            if pts:
+                o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in pts) + '</ul>\n')
 
     elif x.get('why_flagged') and x['why_flagged'].strip() != (x.get('funding') or '').strip():
         o.append('    <h2>Concerns</h2>\n')
-        o.append(f'    <p>{shown(x["why_flagged"])}</p>\n')
+        o.append(f'    <p>{escape(x["why_flagged"])}</p>\n')
 
     wc = strings(d.get('wider_context'))
     if wc:
         o.append('    <h2>Wider context</h2>\n')
-        o.append('    <ul class="plain">' + ''.join(f'<li>{shown(s)}</li>' for s in wc) + '</ul>\n')
+        o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in wc) + '</ul>\n')
 
     press = d.get('press') if isinstance(d.get('press'), dict) else {}
     items = [i for i in press.get('items') or [] if isinstance(i, dict) and i.get('title')]
     if items or press.get('overall'):
         o.append('    <h2>Press</h2>\n')
         if press.get('overall'):
-            o.append(f'    <p>{shown(press["overall"])}</p>\n')
+            o.append(f'    <p>{escape(press["overall"])}</p>\n')
         if items:
             li = []
             for i in items:
@@ -311,7 +402,17 @@ def space_page(x, sl, funders=(), near=(), country=None):
         o.append('    <h2>Records and affiliations</h2>\n')
         for k in ('records_note', 'affiliations_note'):
             if x.get(k):
-                o.append(f'    <p>{shown(x[k])}</p>\n')
+                o.append(f'    <p>{escape(x[k])}</p>\n')
+
+    visit = [(label, x[k]) for k, label in (('address', 'Address'), ('opening_hours', 'Opening hours'), ('admission_fee', 'Admission'))
+             if isinstance(x.get(k), str) and x[k].strip()]
+    if visit and not x.get('year_closed'):
+        o.append('    <h2>Visit</h2>\n    <ul class="plain">')
+        for label, v in visit:
+            o.append(f'<li>{label}: {escape(v)}</li>')
+        if url_ok(x.get('visit_url')):
+            o.append(f'<li>{link(x["visit_url"], "Its own page for visitors")}</li>')
+        o.append('</ul>\n')
 
     srcs = []
     for s in (d.get('sources') or []) + (x.get('sources') or []):
@@ -331,6 +432,8 @@ def space_page(x, sl, funders=(), near=(), country=None):
         o.append('    <ul class="plain">' + ''.join(f'<li><a href="{s}.html">Who funds {escape(y["name"])}?</a></li>' for y, s in near) + '</ul>\n')
     if country:
         o.append(f'    <p class="meta"><a href="../countries/{country}.html">Every space in {escape(THE.get(x["country"], x["country"]))}</a></p>\n')
+    if city:
+        o.append(f'    <p class="meta"><a href="../cities/{city}.html">Every space in {escape(x["city"])}</a></p>\n')
     o.append('  </main>\n</body>\n</html>\n')
     return ''.join(o), retrieved
 
@@ -372,7 +475,7 @@ def read_funders(data):
 def gift(x, names):
     """The sentence of the space's own funding line that names the funder."""
     low = [n.lower() for n in names if len(n) > 2]
-    for s in SENTENCE.split(x.get('funding') or ''):
+    for s in sentences(x.get('funding')):
         if any(re.search(r'(?<!\w)' + re.escape(n) + r'(?!\w)', s.lower()) for n in low):
             return s.strip()
     return ''
@@ -408,7 +511,7 @@ def funder_page(f, recs):
     o.append(f'    <h2>{n} museums and art spaces whose records name it as a funder</h2>\n    <ul class="plain">')
     for x, sl in sorted((recs[i] for i in f['spaces']), key=lambda r: r[0]['name'].lower()):
         g = gift(x, [name, f['spaces'][x['id']]])
-        o.append(f'<li><a href="../spaces/{sl}.html">{escape(x["name"])}</a>, {escape(place(x))}{". " + shown(g) if g else ""}</li>')
+        o.append(f'<li><a href="../spaces/{sl}.html">{escape(x["name"])}</a>, {escape(place(x))}{". " + escape(g) if g else ""}</li>')
     o.append('</ul>\n')
     facts = [a for a in pr.get('facts') or [] if isinstance(a, dict) and a.get('t') and url_ok(a.get('s'))]
     if facts:
@@ -430,7 +533,7 @@ def funder_index(funders):
     o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': desc,
                                           'url': canon, 'breadcrumb': crumbs(('Funders', canon))}))]
     o.append('<body>\n  <a class="skip" href="#main">Skip to the list</a>\n')
-    o.append(bar(('Spaces', '../spaces/'), ('Funders', None)))
+    o.append(bar(*[(t, None if f == 'funders' else f'../{f}/') for t, f in SECTIONS]))
     o.append(f'  <main id="main">\n    <h1>Who funds museums and art spaces: the funders</h1>\n    <p>{escape(desc)}</p>\n')
     for k, label in KINDS:
         fs = [f for f in funders if f['kind'] == k]
@@ -442,20 +545,141 @@ def funder_index(funders):
     return ''.join(o)
 
 
-def country_page(c, sl, rows):
+def shared_funders(rows, funders_of, up='../'):
+    """The funders named by two or more of these spaces, most first."""
+    n, by = defaultdict(int), {}
+    for x, _ in rows:
+        for f in funders_of.get(x['id'], ()):
+            n[f['slug']] += 1
+            by[f['slug']] = f
+    top = sorted((k for k in n if n[k] > 1), key=lambda k: (-n[k], by[k]['name'].lower()))[:15]
+    if not top:
+        return ''
+    return ('    <h2>Funders named by more than one of them</h2>\n    <ul class="plain">'
+            + ''.join(f'<li><a href="{up}funders/{k}.html">{escape(by[k]["name"])}</a>, {n[k]} spaces</li>' for k in top) + '</ul>\n')
+
+
+def place_line(x, s, town=False):
+    city = f', {escape(x["city"])}' if town and x.get('city') else ''
+    return f'<li><a href="../spaces/{s}.html">{escape(x["name"])}</a>{city}. {escape(x.get("funding") or "")}</li>\n'
+
+
+def list_page(folder, label, title, h1, desc, rows):
+    """An index: rows of (address, name, count), linking to the pages of one folder."""
+    canon = f'{SITE}/{folder}/'
+    o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': desc,
+                                          'url': canon, 'breadcrumb': crumbs((label, canon))}))]
+    o.append('<body>\n  <a class="skip" href="#main">Skip to the list</a>\n')
+    o.append(bar(*[(t, None if f == folder else f'../{f}/') for t, f in SECTIONS]))
+    o.append(f'  <main id="main">\n    <h1>{escape(h1)}</h1>\n    <p>{escape(desc)}</p>\n    <ul class="records country">')
+    o.append(''.join(f'<li><a href="{sl}.html">{escape(n)}</a> <span class="meta">{k}</span></li>' for sl, n, k in rows))
+    o.append('</ul>\n  </main>\n</body>\n</html>\n')
+    return ''.join(o)
+
+
+def city_page(c, country, sl, rows, funders_of, csl=None):
+    canon = f'{SITE}/cities/{sl}.html'
+    title = titled(f'Who funds museums in {c}, {country}?')
+    desc = f'{len(rows)} museums, galleries and art spaces in {c}, {country}, each with who funds it and the sources.'
+    up = [(country, f'countries/{csl}.html')] if csl else []
+    o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': desc,
+                                          'url': canon, 'about': {'@type': 'City', 'name': c, 'containedInPlace': {'@type': 'Country', 'name': country}},
+                                          'breadcrumb': crumbs(('Cities', f'{SITE}/cities/'), *[(n, f'{SITE}/{u}') for n, u in up], (c, canon))}))]
+    o.append('<body>\n  <a class="skip" href="#main">Skip to the list</a>\n')
+    o.append(bar(('Spaces', '../spaces/'), ('Funders', '../funders/'), ('Cities', './'), *[(n, f'../{u}') for n, u in up], (c, None)))
+    o.append(f'  <main id="main">\n    <h1>Who funds museums in {escape(c)}?</h1>\n    <p>{escape(desc)}</p>\n')
+    o.append(shared_funders(rows, funders_of))
+    o.append('    <h2>Every space</h2>\n    <ul class="plain">'
+             + ''.join(place_line(x, s) for x, s in sorted(rows, key=lambda r: r[0]['name'].lower())))
+    o.append('</ul>\n  </main>\n</body>\n</html>\n')
+    return ''.join(o)
+
+
+def flags_of(x):
+    return {FLAG_SAME.get(f, f) for f in x.get('flags') or []}
+
+
+def on_topic(x, flag):
+    """The first sentence of the record that names the subject, with the one before it (or the heading it stands under), so
+    "He is on the UK sanctions list" is never left without its "he". The words are the record's own."""
+    words, d = topic_words(flag), x.get('details') or {}
+    texts = [('', x.get(k)) for k in ('why_flagged', 'watch', 'funding')]
+    for r in d.get('red_flags') or []:
+        if isinstance(r, dict):
+            texts += [((r.get('heading') or '').strip(), t) for t in strings(r.get('points'))]
+    for heading, t in texts:
+        ss = sentences(t)
+        for i, one in enumerate(ss):
+            if words.search(one):
+                before = ss[i - 1] if i else f'{heading.rstrip(".:")}:' if heading else ''
+                return f'{before} {one}'.strip()
+    return ''
+
+
+@lru_cache(None)
+def topic_words(flag):
+    # Names are matched as written (the company Shell, not a shell), other words in either case.
+    return re.compile(r'\b(?:' + '|'.join(w if w[:1].isupper() else f'(?i:{w})' for w in split_words(TOPICS[flag][3])) + r')(?!\w)')
+
+
+def topic_page(flag, rows):
+    sl, h1, says, _ = TOPICS[flag]
+    canon = f'{SITE}/topics/{sl}.html'
+    title = titled(h1, f': {len(rows)} on record')
+    desc = f'{len(rows)} museums and art spaces whose records show {says}, now or in the past, with the sources.'
+    o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': desc,
+                                          'url': canon, 'breadcrumb': crumbs(('Topics', f'{SITE}/topics/'), (h1, canon))}))]
+    o.append('<body>\n  <a class="skip" href="#main">Skip to the list</a>\n')
+    o.append(bar(('Spaces', '../spaces/'), ('Funders', '../funders/'), ('Topics', './'), (flag, None)))
+    o.append(f'  <main id="main">\n    <h1>{escape(h1)}</h1>\n    <p>{escape(desc)}</p>\n')
+    o.append('    <h2>What the records say</h2>\n    <ul class="plain">')
+    for x, s in sorted(rows, key=lambda r: r[0]['name'].lower()):
+        o.append(f'<li><a href="../spaces/{s}.html">{escape(x["name"])}</a>, {escape(place(x))}. {escape(on_topic(x, flag))}</li>\n')
+    o.append('</ul>\n')
+    o.append('  </main>\n</body>\n</html>\n')
+    return ''.join(o)
+
+
+def split_words(pattern):
+    """The alternatives of a pattern, split at the bars outside brackets."""
+    out, depth = [''], 0
+    for ch in pattern:
+        depth += (ch in '([') - (ch in ')]')
+        if ch == '|' and not depth:
+            out.append('')
+        else:
+            out[-1] += ch
+    return out
+
+
+def llms(n, counts):
+    lines = [f'# {NAME}', '', f'> Who funds {n:,} museums, galleries and art spaces, the concerns raised about those funders, and the sources.', '',
+             'Every page is plain HTML and gives its sources. When you use a record, link to its page.', '', '## Lists', '']
+    for label, folder in SECTIONS:
+        lines.append(f'- [{label}]({SITE}/{folder}/): {counts[folder]:,} pages')
+    lines += ['', '## Topics', ''] + [f'- [{h1}]({SITE}/topics/{sl}.html)' for sl, h1, *_ in TOPICS.values()]
+    lines += ['', '## Studies', '', f'- [Studies across the atlas]({SITE}/studies.html)', f'- [Who funds MoMA?]({SITE}/moma-money-map.html)',
+              f'- [Legal, corrections and removals]({SITE}/legal.html)', '', f'Full list of pages: {SITE}/sitemap.xml', '']
+    return '\n'.join(lines)
+
+
+def country_page(c, sl, rows, funders_of, cities=()):
     of = THE.get(c, c)
     canon = f'{SITE}/countries/{sl}.html'
     title = titled(f'Who funds museums in {of}?')
     desc = f'{len(rows)} museums, galleries and art spaces in {of}, each with who funds it and the sources.'
     o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': desc,
                                           'url': canon, 'about': {'@type': 'Country', 'name': c},
-                                          'breadcrumb': crumbs(('Spaces', f'{SITE}/spaces/'), (c, canon))}))]
+                                          'breadcrumb': crumbs(('Countries', f'{SITE}/countries/'), (c, canon))}))]
     o.append('<body>\n  <a class="skip" href="#main">Skip to the list</a>\n')
-    o.append(bar(('Spaces', '../spaces/'), ('Funders', '../funders/'), (c, None)))
-    o.append(f'  <main id="main">\n    <h1>Who funds museums in {escape(of)}?</h1>\n    <p>{escape(desc)}</p>\n    <ul class="plain list">')
-    for x, s in sorted(rows, key=lambda r: r[0]['name'].lower()):
-        city = f', {escape(x["city"])}' if x.get('city') else ''
-        o.append(f'<li><a href="../spaces/{s}.html">{escape(x["name"])}</a>{city}. {shown(x.get("funding") or "")}</li>\n')
+    o.append(bar(('Spaces', '../spaces/'), ('Funders', '../funders/'), ('Countries', './'), (c, None)))
+    o.append(f'  <main id="main">\n    <h1>Who funds museums in {escape(of)}?</h1>\n    <p>{escape(desc)}</p>\n')
+    if cities:
+        o.append('    <h2>By city</h2>\n    <ul class="records">' + ''.join(
+            f'<li><a href="../cities/{s}.html">{escape(n)}</a> <span class="meta">{k}</span></li>' for s, n, k in cities) + '</ul>\n')
+    o.append(shared_funders(rows, funders_of))
+    o.append('    <h2>Every space</h2>\n    <ul class="plain">'
+             + ''.join(place_line(x, s, True) for x, s in sorted(rows, key=lambda r: r[0]['name'].lower())))
     o.append('</ul>\n  </main>\n</body>\n</html>\n')
     return ''.join(o)
 
@@ -465,7 +689,7 @@ def missing_page():
     # Served at any depth, so its own addresses start at the root.
     page = page.replace('="assets/', '="/assets/').replace(f'  <link rel="canonical" href="{SITE}/404.html">\n', '')
     return (page + f'<body>\n  <nav class="bar" aria-label="Atlas"><a href="/">{NAME}</a><a href="/spaces/">Spaces</a><a href="/funders/">Funders</a></nav>\n'
-            '  <main id="main">\n    <h1>Page not found</h1>\n    <p>The list of <a href="/spaces/">spaces</a> has every record.</p>\n  </main>\n</body>\n</html>\n')
+            '  <main id="main">\n    <h1>Page not found</h1>\n    <p>The list of <a href="/spaces/">spaces</a> has every record, and there are lists by <a href="/countries/">country</a>, <a href="/cities/">city</a>, <a href="/funders/">funder</a> and <a href="/topics/">topic</a>.</p>\n  </main>\n</body>\n</html>\n')
 
 
 def index_page(rows, countries=()):
@@ -479,7 +703,7 @@ def index_page(rows, countries=()):
     o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage',
                                           'name': title, 'description': desc, 'url': canon}))]
     o.append('<body>\n  <a class="skip" href="#main">Skip to the list</a>\n')
-    o.append(bar(('Spaces', None), ('Funders', '../funders/')))
+    o.append(bar(*[(t, None if f == 'spaces' else f'../{f}/') for t, f in SECTIONS]))
     o.append('  <main id="main">\n')
     o.append(f'    <h1>Who funds museums and art spaces</h1>\n')
     o.append(f'    <p>{escape(desc)}</p>\n')
@@ -496,7 +720,7 @@ def index_page(rows, countries=()):
 
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / '_site')
-    data = json.loads(SRC.read_text())
+    data = unlabel(json.loads(SRC.read_text()))
     sp = out / 'spaces'
     sp.mkdir(parents=True, exist_ok=True)
     seen, rows, urls, pages = set(), [], [], []
@@ -516,6 +740,14 @@ def main():
     countries = {c: slug_of(c) for c, rs in by_country.items() if c and len(rs) >= MIN_COUNTRY}
     if len(set(countries.values())) != len(countries):
         sys.exit('two countries share an address in countries/')
+    # A city that is its own country (Singapore, Monaco) has the country page already.
+    cities = {k: slug_of(' '.join(k)) for k, rs in by_city.items() if all(k) and len(rs) >= MIN_CITY and k[0] != k[1]}
+    if len(set(cities.values())) != len(cities):
+        sys.exit('two cities share an address in cities/')
+    by_topic = {f: [r for r in rows if f in flags_of(r[0]) and on_topic(r[0], f)] for f in TOPICS}
+    by_topic = {f: rs for f, rs in by_topic.items() if rs}
+    dates = {x['id']: max(filter(None, (day((x.get('details') or {}).get('retrieved')), day(x.get('research_retrieved')))), default=None) for x in data}
+    newest = lambda ids: max(filter(None, (dates[i] for i in ids)), default=None)
     funders = read_funders(data)
     funders_of = defaultdict(list)
     for f in sorted(funders, key=lambda f: -len(f['spaces'])):
@@ -531,19 +763,41 @@ def main():
         return []
 
     for x, sl in rows:
-        html, mod = space_page(x, sl, funders_of[x['id']], neighbours((x, sl)), countries.get(x.get('country')))
+        html, mod = space_page(x, sl, funders_of[x['id']], neighbours((x, sl)), countries.get(x.get('country')),
+                               cities.get((x.get('city'), x.get('country'))))
         (sp / f'{sl}.html').write_text(html)
         urls.append((f'{SITE}/spaces/{sl}.html', mod))
     (sp / 'index.html').write_text(index_page(rows, countries))
-    for name in ('funders', 'countries'):
+    for name in ('funders', 'countries', 'cities', 'topics'):
         (out / name).mkdir(exist_ok=True)
     for f in funders:
         (out / 'funders' / f'{f["slug"]}.html').write_text(funder_page(f, recs))
-        pages.append(f'{SITE}/funders/{f["slug"]}.html')
+        pages.append((f'{SITE}/funders/{f["slug"]}.html', newest(f['spaces'])))
     (out / 'funders' / 'index.html').write_text(funder_index(funders))
     for c, csl in sorted(countries.items()):
-        (out / 'countries' / f'{csl}.html').write_text(country_page(c, csl, by_country[c]))
-        pages.append(f'{SITE}/countries/{csl}.html')
+        (out / 'countries' / f'{csl}.html').write_text(country_page(
+            c, csl, by_country[c], funders_of,
+            sorted(((s, k[0], len(by_city[k])) for k, s in cities.items() if k[1] == c), key=lambda r: (-r[2], r[1]))))
+        pages.append((f'{SITE}/countries/{csl}.html', newest(x['id'] for x, _ in by_country[c])))
+    for (c, land), sl in sorted(cities.items()):
+        rs = by_city[(c, land)]
+        (out / 'cities' / f'{sl}.html').write_text(city_page(c, land, sl, rs, funders_of, countries.get(land)))
+        pages.append((f'{SITE}/cities/{sl}.html', newest(x['id'] for x, _ in rs)))
+    for f, rs in by_topic.items():
+        (out / 'topics' / f'{TOPICS[f][0]}.html').write_text(topic_page(f, rs))
+        pages.append((f'{SITE}/topics/{TOPICS[f][0]}.html', newest(x['id'] for x, _ in rs)))
+    (out / 'countries' / 'index.html').write_text(list_page(
+        'countries', 'Countries', titled('Who funds museums, country by country'), 'Who funds museums, country by country',
+        f'{len(countries)} countries with {MIN_COUNTRY} or more museums and art spaces on record, each space with who funds it.',
+        sorted(((s, c, len(by_country[c])) for c, s in countries.items()), key=lambda r: r[1])))
+    (out / 'cities' / 'index.html').write_text(list_page(
+        'cities', 'Cities', titled('Who funds museums, city by city'), 'Who funds museums, city by city',
+        f'{len(cities)} cities with {MIN_CITY} or more museums and art spaces on record, each space with who funds it.',
+        sorted(((s, ', '.join(k), len(by_city[k])) for k, s in cities.items()), key=lambda r: r[1])))
+    (out / 'topics' / 'index.html').write_text(list_page(
+        'topics', 'Topics', titled('Museum funding controversies by topic'), 'Museum funding controversies by topic',
+        'Museums and art spaces by the concern on record: fossil fuels, tobacco, arms, sanctions, protests, censorship and more, with the sources.',
+        [(TOPICS[f][0], TOPICS[f][1], len(rs)) for f, rs in by_topic.items()]))
     (out / '404.html').write_text(missing_page())
     for page in out.glob('*.html'):
         t = page.read_text()
@@ -564,15 +818,23 @@ def main():
     base = re.findall(r'<loc>([^<]+)</loc>', BASE_SITEMAP.read_text())
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in base + [f'{SITE}/spaces/', f'{SITE}/funders/'] + pages:
-        lines.append(f'  <url><loc>{escape(u)}</loc></url>')
-    for u, mod in urls:
+    base += [f'{SITE}/{f}/' for _, f in SECTIONS]
+    for u, mod in [(u, None) for u in base] + pages + urls:
         lm = f'<lastmod>{mod}</lastmod>' if mod else ''
         lines.append(f'  <url><loc>{escape(u)}</loc>{lm}</url>')
     lines.append('</urlset>')
     (out / 'sitemap.xml').write_text('\n'.join(lines) + '\n')
-    print(f'{len(rows)} space, {len(funders)} funder and {len(countries)} country pages, and sitemap.xml '
-          f'({len(base) + 2 + len(pages) + len(urls)} URLs) in {out}')
+    (out / 'llms.txt').write_text(llms(len(rows), {'spaces': len(rows), 'funders': len(funders), 'countries': len(countries),
+                                                   'cities': len(cities), 'topics': len(by_topic)}))
+    # The release number on the CSS links changes at every release; a page that differs only there has not changed.
+    hashes = {}
+    for u in base + [u for u, _ in pages + urls]:
+        f = out / (u[len(SITE) + 1:] + ('index.html' if u.endswith('/') else ''))
+        if f.is_file():
+            hashes[u] = hashlib.sha256(re.sub(r'\?v=\d+', '', f.read_text()).encode()).hexdigest()[:12]
+    (out / 'page-hashes.json').write_text(json.dumps(hashes, indent=0))
+    print(f'{len(rows)} space, {len(funders)} funder, {len(countries)} country, {len(cities)} city and {len(by_topic)} topic pages, and sitemap.xml '
+          f'({len(base) + len(pages) + len(urls)} URLs) in {out}')
 
 
 if __name__ == '__main__':
