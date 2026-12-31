@@ -16,13 +16,13 @@ before(() => {
   execFileSync('python3', [join(root, 'tools/build_space_pages.py'), out]);
 });
 after(() => rmSync(out, { recursive: true, force: true }));
-const FOLDERS = ['spaces', 'funders', 'countries', 'cities', 'topics'];
+const FOLDERS = ['spaces', 'funders', 'countries', 'cities', 'topics', 'studies'];
 const pages = (d) => readdirSync(join(out, d)).filter((f) => f.endsWith('.html')).map((f) => `${d}/${f}`);
 
 test('every link between the pages leads to a page', () => {
   const broken = new Set();
   for (const p of FOLDERS.flatMap(pages)) {
-    for (const [, href] of readFileSync(join(out, p), 'utf8').matchAll(/<a href="((?:\.\.\/(?:spaces|funders|countries|cities|topics)\/)?[\w-]+\.html)"/g)) {
+    for (const [, href] of readFileSync(join(out, p), 'utf8').matchAll(/<a href="((?:\.\.\/(?:spaces|funders|countries|cities|topics|studies)\/)?[\w-]+\.html)"/g)) {
       if (!existsSync(join(out, p, '..', href))) broken.add(`${p} -> ${href}`);
     }
   }
@@ -88,4 +88,30 @@ test('every page has its own title and a description', () => {
 test('the page hashes cover the sitemap\'s generated pages', () => {
   const hashes = JSON.parse(readFileSync(join(out, 'page-hashes.json'), 'utf8'));
   for (const u of ['spaces/', 'cities/london-uk.html', 'topics/tobacco.html']) assert.match(hashes[`https://leavingitonthetable.com/${u}`], /^[0-9a-f]{12}$/);
+});
+
+test('every study can be read without JavaScript, on its own page and from the list', () => {
+  const list = readFileSync(join(out, 'studies.html'), 'utf8');
+  for (const s of JSON.parse(readFileSync(join(root, 'assets/studies.json'), 'utf8'))) {
+    const href = new RegExp(`<a href="([^"]+)" data-study="${s.key}"`).exec(list)?.[1];
+    assert.ok(href, `studies.html lists ${s.key}`);
+    if (href === 'moma-money-map.html') continue;
+    const html = readFileSync(join(out, href), 'utf8');
+    const rows = s.tables.reduce((n, t) => n + t.rows.length, 0);
+    assert.equal((html.match(/<tr><td data-h/g) || []).length, rows, `${s.key} has all its rows`);
+    assert.ok(!/\[&#x27;|\[<a|\['/.test(html), `${s.key} shows its sources as links, not as code`);
+  }
+});
+
+test('only records with the Epstein flag point to the Epstein study', () => {
+  const flagged = new Set(JSON.parse(readFileSync(join(root, 'institutions.json'), 'utf8'))
+    .filter((x) => (x.flags || []).includes('Epstein-linked')).map((x) => x.name.replace(/&/g, '&amp;').replace(/'/g, '&#x27;')));
+  let n = 0;
+  for (const p of pages('spaces')) {
+    const html = readFileSync(join(out, p), 'utf8');
+    if (!html.includes('href="../studies/epstein.html"')) continue;
+    n++;
+    assert.ok(flagged.has(/<h1>Who funds (.+)\?<\/h1>/.exec(html)[1]), p);
+  }
+  assert.ok(n > 20, `${n} pages`);
 });
