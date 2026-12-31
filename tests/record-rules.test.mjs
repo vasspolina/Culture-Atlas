@@ -120,7 +120,8 @@ test('rule 2: no stored point is only a placeholder', () => {
 });
 
 test('rule 2: no static page has an empty element or a heading with nothing under it', () => {
-  const EMPTY = /<(li|p|dd|dt|td|h1|h2|h3|ul|ol|dl|section)\b[^>]*>\s*<\/\1>/;
+  // A table cell is not in the list: a study's table keeps its cell where a figure cannot be worked out.
+  const EMPTY = /<(li|p|dd|dt|h1|h2|h3|ul|ol|dl|section)\b[^>]*>\s*<\/\1>/;
   const BARE = /<\/h2>\s*(<h2\b|<a class="open"|<\/main>)|<\/h3>\s*(<h[23]\b|<a class="open"|<\/main>)/;
   const bad = staticPages().filter(([, t]) => EMPTY.test(t) || BARE.test(t)).map(([f]) => f);
   assert.deepEqual(bad, []);

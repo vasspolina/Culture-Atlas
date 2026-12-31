@@ -2,12 +2,13 @@
 """Tell the search engines that take IndexNow (Bing, which also feeds DuckDuckGo and others, Yandex, Seznam, Naver) which
 pages a deploy changed. Google does not take it; Google reads sitemap.xml.
 
-tools/build_space_pages.py writes page-hashes.json, a hash per page. Before the push the deploy saves the live copy of that
-file; after the push this waits until the new one is live, and sends the addresses whose hash is new or different.
+tools/build_space_pages.py writes page-hashes.json, a hash per page. The deploy keeps the copy
+of that file the search engines last took a notice for; after the push this waits until the new one is live, and sends the
+addresses whose hash is new or different, so a notice that was cancelled or refused is made up for by the next.
 Only public page addresses are sent. The key is public by design: it is served at /<key>.txt to show the site is ours.
 
 Usage: python3 tools/indexnow.py --key-file <site_dir>          write the key file into the site
-       python3 tools/indexnow.py <old_hashes.json> <new_hashes.json>   wait for the new pages, then send what changed
+       python3 tools/indexnow.py <told_hashes.json> <new_hashes.json>  wait for the new pages, then send what changed
 """
 import json
 import sys

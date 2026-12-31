@@ -6631,12 +6631,12 @@
     "lon": -3.203661,
     "country": "UK",
     "city": "Cardiff",
-    "website": "https://www.chapter.org",
+    "website": "https://www.chapter.cymru/",
     "id": "chapter",
     "aliases": [
       "chapter cardiff"
     ],
-    "visit_url": "https://www.chapter.org/visit",
+    "visit_url": "https://www.chapter.cymru/visit",
     "audit_dossier_url": "https://register-of-charities.charitycommission.gov.uk/charity-search?p_p_id=uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet&p_p_lifecycle=0&_uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet_keywords=Chapter",
     "statutory_filings_url": "https://register-of-charities.charitycommission.gov.uk/charity-search?p_p_id=uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet&p_p_lifecycle=0&_uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet_keywords=Chapter",
     "field_sources": {
@@ -51697,7 +51697,6 @@
       "Centro de Residencias de Arte Contempor\u00e1neo"
     ],
     "address": "Cerro Alegre, Calle Urriola 495, Valpara\u00edso, Chile",
-    "visit_url": "http://www.cracvalparaiso.org",
     "details": {
       "overview": [
         "Collaborative non-profit platform for socio-artistic productions across the city of Valpara\u00edso, with offices at Avenida Prat 798, oficina 574 (stated by the space in its TransArtists listing).",
@@ -52598,14 +52597,14 @@
       "https://www.vrt.be/vrtnws/nl/2023/11/17/kunstencentrum-jester-opent-in-genk/",
       "https://clubparadis.prezly.com/jester-in-genk-presents-a-duo-show-with-julie-bena-and-kamil-bouzoubaa-grivel"
     ],
-    "website": "https://ciap.be",
+    "website": "https://www.jester.be/",
     "year_founded": 1976,
     "aliases": [
       "CIAP Genk",
       "CIAP Kunstverein"
     ],
     "address": "C-mine 10, 3600 Genk, Belgium",
-    "visit_url": "https://ciap.be/en/contact",
+    "visit_url": "https://www.jester.be/en/organisatie",
     "field_sources": {
       "address": {
         "urls": [
@@ -78364,9 +78363,9 @@
     "lon": 121.077222,
     "country": "Philippines",
     "city": "Quezon City",
-    "website": "https://ateneoartgallery.com/",
+    "website": "https://www.ateneo.edu/aag",
     "id": "ateneo-art-gallery-quezon-city",
-    "visit_url": "https://ateneoartgallery.com/visit",
+    "visit_url": "https://www.ateneo.edu/aag/visit-ateneo-art-gallery",
     "field_sources": {
       "year_founded": {
         "urls": [
@@ -78437,7 +78436,7 @@
           "url": "https://en.wikipedia.org/wiki/Fernando_Z%C3%B3bel_de_Ayala_y_Montojo"
         }
       ],
-      "website": "https://ateneoartgallery.com/",
+      "website": "https://www.ateneo.edu/aag",
       "retrieved": "2026-10-24"
     },
     "affiliations_note": "A unit of Ateneo de Manila University, housed in the Arts Wing of its Aret\u00e9 arts centre."
@@ -102438,9 +102437,9 @@
     "lon": -3.190214,
     "country": "UK",
     "city": "Edinburgh",
-    "website": "https://stills.info/",
+    "website": "https://stills.org/",
     "id": "stills-edinburgh",
-    "visit_url": "https://stills.info/visit/",
+    "visit_url": "https://stills.org/about/visit/",
     "flags": [
       "Campaigned name",
       "Sponsor dropped under pressure"
@@ -139565,9 +139564,7 @@
     "lon": 116.4898547,
     "country": "China",
     "city": "Beijing",
-    "website": "https://798artdistrict.com",
     "id": "mansudae-art-museum-mansudae-art-studio-gallery-798-beijing",
-    "visit_url": "https://798artdistrict.com",
     "flags": [
       "Sanctions"
     ],
@@ -139727,7 +139724,6 @@
           "url": "https://globaltimes.cn/page/202310/1299689.shtml"
         }
       ],
-      "website": "https://798artdistrict.com",
       "retrieved": "2026-10-24"
     },
     "funding": "Owned by Beijingyuan Mansudae Cultural Company, a joint venture with North Korea that China says became wholly Chinese-owned in 2018. It sells works from the Mansudae Art Studio.",
@@ -156161,15 +156157,15 @@
       "website": "https://mcd.gob.gt",
       "retrieved": "2026-10-25"
     },
-    "website": "https://museocarlosmerida.org/",
+    "website": "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/",
     "year_founded": 1934,
     "field_sources": {
       "website": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1403356"
+          "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/"
         ],
-        "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
-        "retrieved": "2026-11-20"
+        "basis": "the museum's page on the culture ministry's site, which gives its name and address; the old domain now carries gambling pages",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -156191,7 +156187,8 @@
     ],
     "why_flagged": "The Culture Ministry dismissed director Rudy Cotton after he opposed its roof project. In August 2022 he said ministry staff had tried to silence him.",
     "grade": 3,
-    "grade_basis": "The record holds state censorship."
+    "grade_basis": "The record holds state censorship.",
+    "visit_url": "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/"
   },
   {
     "id": "fundaci-n-casa-de-los-tres-mundos-granada",
@@ -224424,14 +224421,14 @@
     "id": "joseph-stalin-museum",
     "funding": "A Georgian public-law body under the culture ministry, paid for from public funds and its own income. In January 2025 it set aside 109,500 lari to restore Stalin's house.",
     "watch": "The 1957 complex holds about 40,000 items. A room on repressions was added in 2010.",
-    "website": "https://www.stalinmuseum.ge/",
+    "website": "http://stalinmuseumi.ge/eng/",
     "field_sources": {
       "website": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2563760"
+          "http://stalinmuseumi.ge/eng/contact/"
         ],
-        "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
-        "retrieved": "2026-11-20"
+        "basis": "the museum's own site, which gives its name and address; the old domain now carries a copied text with a casino link",
+        "retrieved": "2026-12-31"
       },
       "coordinates": {
         "urls": [
@@ -224511,7 +224508,7 @@
           "url": "https://en.wikipedia.org/wiki/Joseph_Stalin_Museum,_Gori"
         }
       ],
-      "website": "https://www.stalinmuseum.ge",
+      "website": "http://stalinmuseumi.ge/eng/",
       "retrieved": "2026-11-20"
     },
     "propaganda": [
@@ -224528,7 +224525,8 @@
       }
     ],
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "visit_url": "http://stalinmuseumi.ge/eng/about/working-hours/"
   },
   {
     "name": "Museum of Yugoslavia",
@@ -323253,8 +323251,8 @@
     "sources": [
       "https://startjournal.org/?p=9513"
     ],
-    "lat": 0.3201155,
-    "lon": 32.5800498,
+    "lat": 0.31962,
+    "lon": 32.58048,
     "country": "Uganda",
     "city": "Kampala",
     "id": "nommo-gallery-kampala",
@@ -323263,10 +323261,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Nommo%20Gallery%2C%20Kampala"
+          "https://www.openstreetmap.org/#map=19/0.31962/32.58048"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "address": {
         "urls": [
@@ -323298,8 +323296,8 @@
       "https://arc.aarpinternational.org/the-journal/current-edition/artisans-unite",
       "https://www.thecitizen.co.tz/tanzania/magazines/the-beat/tingatinga-legacy-lives-on-in-art-2574810"
     ],
-    "lat": -6.7683561,
-    "lon": 39.2741278,
+    "lat": -6.7684,
+    "lon": 39.27356,
     "country": "Tanzania",
     "city": "Dar es Salaam",
     "id": "tingatinga-arts-cooperative-dar-es-salaam",
@@ -323310,10 +323308,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Tingatinga%2C%20Dar%20es%20Salaam"
+          "https://www.openstreetmap.org/#map=19/-6.7684/39.27356"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -325892,8 +325890,8 @@
       "https://www.acted.org/wp-content/uploads/2018/01/acted-tajikistan-country-factsheet-2022.pdf",
       "https://www.eeas.europa.eu/node/10914_en"
     ],
-    "lat": 38.5713434,
-    "lon": 68.7961015,
+    "lat": 38.57138,
+    "lon": 68.79576,
     "country": "Tajikistan",
     "city": "Dushanbe",
     "id": "bactria-cultural-centre-dushanbe",
@@ -325906,10 +325904,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Bactria%20Cultural%20Centre%2C%20Dushanbe"
+          "https://www.openstreetmap.org/#map=19/38.57138/68.79576"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "address": {
         "urls": [
@@ -326621,7 +326619,7 @@
     "country": "India",
     "city": "Bhopal",
     "id": "remember-bhopal-museum",
-    "address": "Housing Board Colony, Berasia Road, Karond, Bhopal",
+    "address": "44, Sant Kanwar Ram Nagar, Berasia Road, Bhopal 462001",
     "year_founded": 2014,
     "field_sources": {
       "coordinates": {
@@ -326633,9 +326631,10 @@
       },
       "address": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Remember_Bhopal_Museum"
+          "https://rememberbhopal.net/visit/"
         ],
-        "retrieved": "2026-12-25"
+        "basis": "the space's own site",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -373129,7 +373128,7 @@
       "https://www.angus.gov.uk/sites/default/files/2025-02/Report%2057_25_AngusAlive%20Charges%20Review%20%26%20Budget%20Settlement%202025-26_Annexe2.pdf"
     ],
     "lat": 56.6441,
-    "lon": -2.8891,
+    "lon": -2.8895,
     "country": "UK",
     "city": "Forfar",
     "website": "https://angusalive.scot/museums-galleries/visit-a-museum-gallery/meffan-museum-and-art-gallery/",
@@ -373143,10 +373142,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6807940"
+          "https://www.openstreetmap.org/#map=19/56.6441/-2.8895"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-30"
       },
       "address": {
         "urls": [
@@ -373880,8 +373879,8 @@
       "https://www.gov.scot/publications/foi-202500454293/",
       "https://www.museumsassociation.org/museums-journal/news/2025/05/national-mining-museum-scotland-launches-fundraising-appeal/"
     ],
-    "lat": 55.861,
-    "lon": -3.066,
+    "lat": 55.8624,
+    "lon": -3.0666,
     "country": "UK",
     "city": "Newtongrange",
     "website": "https://nationalminingmuseum.com",
@@ -373895,10 +373894,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7437860"
+          "https://www.openstreetmap.org/#map=19/55.8624/-3.0666"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-30"
       },
       "address": {
         "urls": [
@@ -377270,8 +377269,8 @@
       "https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=33534&pid=188110",
       "https://www.ly.gov.tw/Pages/List.aspx?nodeid=56859"
     ],
-    "lat": 22.046485,
-    "lon": 120.697678,
+    "lat": 22.0465,
+    "lon": 120.697,
     "country": "Taiwan",
     "city": "Checheng",
     "website": "https://www.nmmba.gov.tw/",
@@ -377283,10 +377282,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q697507"
+          "https://www.openstreetmap.org/#map=19/22.0465/120.697"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       }
     },
     "flags": null,
@@ -391990,8 +391989,8 @@
       "https://audit.scot/uploads/2025-10/aar_2425_national_museum.pdf",
       "https://en.wikipedia.org/wiki/National_Museum_of_Flight"
     ],
-    "lat": 56.0,
-    "lon": -2.716666666,
+    "lat": 55.9963,
+    "lon": -2.7173,
     "country": "UK",
     "city": "East Fortune",
     "website": "https://www.nms.ac.uk/national-museum-of-flight/",
@@ -392002,10 +392001,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q11839325"
+          "https://www.openstreetmap.org/#map=19/55.9963/-2.7173"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-30"
       },
       "address": {
         "urls": [
@@ -402727,8 +402726,8 @@
     "sources": [
       "https://opencharities.uk/sc/SC037732/files/2025-12-31-accounts.md"
     ],
-    "lat": 55.9068,
-    "lon": -3.4228,
+    "lat": 55.90701,
+    "lon": -3.42467,
     "country": "UK",
     "city": "Wilkieston",
     "website": "https://www.jupiterartland.org/",
@@ -402739,10 +402738,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q24197278"
+          "https://www.openstreetmap.org/#map=19/55.90701/-3.42467"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-30"
       },
       "address": {
         "urls": [
@@ -415269,8 +415268,8 @@
       "https://www.thaiholidayguide.com/attraction/silpa-bhirasri-memorial-national-museum/",
       "https://www.timeout.com/bangkok/th/news/silpa-bhirasri-national-museum-081826"
     ],
-    "lat": 13.75277778,
-    "lon": 100.49083333,
+    "lat": 13.75269,
+    "lon": 100.49095,
     "country": "Thailand",
     "city": "Bangkok",
     "id": "silpa-bhirasri-national-museum-bangkok",
@@ -415282,10 +415281,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q11308728"
+          "https://www.openstreetmap.org/#map=19/13.75269/100.49095"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -417038,8 +417037,8 @@
       "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=2707",
       "https://vlex.com.mx/vid/manual-organizacion-instituto-cultural-1098362052"
     ],
-    "lat": 21.880895,
-    "lon": -102.298777,
+    "lat": 21.8806,
+    "lon": -102.29882,
     "country": "Mexico",
     "city": "Aguascalientes",
     "id": "centro-de-artes-visuales-aguascalientes",
@@ -417049,10 +417048,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=2707"
+          "https://www.openstreetmap.org/#map=19/21.8806/-102.29882"
         ],
-        "basis": "Mexico's culture register",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-31"
       }
     },
     "flags": null,
@@ -422206,8 +422205,8 @@
       "https://en.wikipedia.org/wiki/Gracefield_Arts_Centre",
       "https://www.dgculture.co.uk/venue/gracefield-arts-centre/"
     ],
-    "lat": 55.074,
-    "lon": -3.60772,
+    "lat": 55.0741,
+    "lon": -3.6076,
     "country": "UK",
     "city": "Dumfries",
     "website": "https://www.dgculture.co.uk/venue/gracefield-arts-centre/",
@@ -422217,10 +422216,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q16982435"
+          "https://www.openstreetmap.org/#map=19/55.0741/-3.6076"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-30"
       },
       "address": {
         "urls": [
@@ -422586,8 +422585,8 @@
       "https://www.eastdunbarton.gov.uk/about/our-council/performance-reports/business-improvement-plans-2026-2029/east-dunbartonshire-leisure-and-culture-trust-business-improvement-plan-2026-2029/",
       "https://www.edlc.co.uk/venues/lillie-art-gallery"
     ],
-    "lat": 55.942005,
-    "lon": -4.312775,
+    "lat": 55.942164,
+    "lon": -4.312379,
     "country": "UK",
     "city": "Milngavie",
     "website": "https://www.edlc.co.uk/venues/lillie-art-gallery",
@@ -422598,10 +422597,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q56033706"
+          "https://www.openstreetmap.org/#map=19/55.942164/-4.312379"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-30"
       },
       "year_founded": {
         "urls": [
@@ -423071,8 +423070,8 @@
       "https://opencharities.uk/sc/SC041392",
       "https://www.dunoonburghhall.org.uk/support-us/"
     ],
-    "lat": 55.9505,
-    "lon": -4.92807,
+    "lat": 55.9504,
+    "lon": -4.9278,
     "country": "UK",
     "city": "Dunoon",
     "website": "https://www.dunoonburghhall.org.uk/",
@@ -423082,10 +423081,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q17775721"
+          "https://www.openstreetmap.org/#map=19/55.9504/-4.9278"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2026-12-30"
       },
       "address": {
         "urls": [

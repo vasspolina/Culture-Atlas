@@ -1,0 +1,110 @@
+[
+ {
+  "id": "chapter",
+  "field": "website",
+  "old": "https://www.chapter.org",
+  "new": "https://www.chapter.cymru/"
+ },
+ {
+  "id": "chapter",
+  "field": "visit_url",
+  "old": "https://www.chapter.org/visit",
+  "new": "https://www.chapter.cymru/visit"
+ },
+ {
+  "id": "crac-valparaiso",
+  "field": "visit_url",
+  "old": "http://www.cracvalparaiso.org",
+  "new": null
+ },
+ {
+  "id": "ciap-genk",
+  "field": "website",
+  "old": "https://ciap.be",
+  "new": "https://www.jester.be/"
+ },
+ {
+  "id": "ciap-genk",
+  "field": "visit_url",
+  "old": "https://ciap.be/en/contact",
+  "new": "https://www.jester.be/en/organisatie"
+ },
+ {
+  "id": "ateneo-art-gallery-quezon-city",
+  "field": "website",
+  "old": "https://ateneoartgallery.com/",
+  "new": "https://www.ateneo.edu/aag"
+ },
+ {
+  "id": "ateneo-art-gallery-quezon-city",
+  "field": "visit_url",
+  "old": "https://ateneoartgallery.com/visit",
+  "new": "https://www.ateneo.edu/aag/visit-ateneo-art-gallery"
+ },
+ {
+  "id": "ateneo-art-gallery-quezon-city",
+  "field": "details.website",
+  "old": "https://ateneoartgallery.com/",
+  "new": "https://www.ateneo.edu/aag"
+ },
+ {
+  "id": "stills-edinburgh",
+  "field": "website",
+  "old": "https://stills.info/",
+  "new": "https://stills.org/"
+ },
+ {
+  "id": "stills-edinburgh",
+  "field": "visit_url",
+  "old": "https://stills.info/visit/",
+  "new": "https://stills.org/about/visit/"
+ },
+ {
+  "id": "mansudae-art-museum-mansudae-art-studio-gallery-798-beijing",
+  "field": "website",
+  "old": "https://798artdistrict.com",
+  "new": null
+ },
+ {
+  "id": "mansudae-art-museum-mansudae-art-studio-gallery-798-beijing",
+  "field": "visit_url",
+  "old": "https://798artdistrict.com",
+  "new": null
+ },
+ {
+  "id": "mansudae-art-museum-mansudae-art-studio-gallery-798-beijing",
+  "field": "details.website",
+  "old": "https://798artdistrict.com",
+  "new": null
+ },
+ {
+  "id": "museo-nacional-de-arte-moderno-carlos-m-rida-munam-guatemala-city",
+  "field": "website",
+  "old": "https://museocarlosmerida.org/",
+  "new": "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/"
+ },
+ {
+  "id": "museo-nacional-de-arte-moderno-carlos-m-rida-munam-guatemala-city",
+  "field": "visit_url",
+  "old": null,
+  "new": "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/"
+ },
+ {
+  "id": "joseph-stalin-museum",
+  "field": "website",
+  "old": "https://www.stalinmuseum.ge/",
+  "new": "http://stalinmuseumi.ge/eng/"
+ },
+ {
+  "id": "joseph-stalin-museum",
+  "field": "visit_url",
+  "old": null,
+  "new": "http://stalinmuseumi.ge/eng/about/working-hours/"
+ },
+ {
+  "id": "joseph-stalin-museum",
+  "field": "details.website",
+  "old": "https://www.stalinmuseum.ge",
+  "new": "http://stalinmuseumi.ge/eng/"
+ }
+]
