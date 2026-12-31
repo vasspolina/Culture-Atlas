@@ -6631,12 +6631,12 @@
     "lon": -3.203661,
     "country": "UK",
     "city": "Cardiff",
-    "website": "https://www.chapter.org",
+    "website": "https://www.chapter.cymru/",
     "id": "chapter",
     "aliases": [
       "chapter cardiff"
     ],
-    "visit_url": "https://www.chapter.org/visit",
+    "visit_url": "https://www.chapter.cymru/visit",
     "audit_dossier_url": "https://register-of-charities.charitycommission.gov.uk/charity-search?p_p_id=uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet&p_p_lifecycle=0&_uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet_keywords=Chapter",
     "statutory_filings_url": "https://register-of-charities.charitycommission.gov.uk/charity-search?p_p_id=uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet&p_p_lifecycle=0&_uk_gov_ccew_onereg_charitysearch_web_portlet_CharitySearchPortlet_keywords=Chapter",
     "field_sources": {
@@ -51697,7 +51697,6 @@
       "Centro de Residencias de Arte Contempor\u00e1neo"
     ],
     "address": "Cerro Alegre, Calle Urriola 495, Valpara\u00edso, Chile",
-    "visit_url": "http://www.cracvalparaiso.org",
     "details": {
       "overview": [
         "Collaborative non-profit platform for socio-artistic productions across the city of Valpara\u00edso, with offices at Avenida Prat 798, oficina 574 (stated by the space in its TransArtists listing).",
@@ -52598,14 +52597,14 @@
       "https://www.vrt.be/vrtnws/nl/2023/11/17/kunstencentrum-jester-opent-in-genk/",
       "https://clubparadis.prezly.com/jester-in-genk-presents-a-duo-show-with-julie-bena-and-kamil-bouzoubaa-grivel"
     ],
-    "website": "https://ciap.be",
+    "website": "https://www.jester.be/",
     "year_founded": 1976,
     "aliases": [
       "CIAP Genk",
       "CIAP Kunstverein"
     ],
     "address": "C-mine 10, 3600 Genk, Belgium",
-    "visit_url": "https://ciap.be/en/contact",
+    "visit_url": "https://www.jester.be/en/organisatie",
     "field_sources": {
       "address": {
         "urls": [
@@ -78364,9 +78363,9 @@
     "lon": 121.077222,
     "country": "Philippines",
     "city": "Quezon City",
-    "website": "https://ateneoartgallery.com/",
+    "website": "https://www.ateneo.edu/aag",
     "id": "ateneo-art-gallery-quezon-city",
-    "visit_url": "https://ateneoartgallery.com/visit",
+    "visit_url": "https://www.ateneo.edu/aag/visit-ateneo-art-gallery",
     "field_sources": {
       "year_founded": {
         "urls": [
@@ -78437,7 +78436,7 @@
           "url": "https://en.wikipedia.org/wiki/Fernando_Z%C3%B3bel_de_Ayala_y_Montojo"
         }
       ],
-      "website": "https://ateneoartgallery.com/",
+      "website": "https://www.ateneo.edu/aag",
       "retrieved": "2026-10-24"
     },
     "affiliations_note": "A unit of Ateneo de Manila University, housed in the Arts Wing of its Aret\u00e9 arts centre."
@@ -102438,9 +102437,9 @@
     "lon": -3.190214,
     "country": "UK",
     "city": "Edinburgh",
-    "website": "https://stills.info/",
+    "website": "https://stills.org/",
     "id": "stills-edinburgh",
-    "visit_url": "https://stills.info/visit/",
+    "visit_url": "https://stills.org/about/visit/",
     "flags": [
       "Campaigned name",
       "Sponsor dropped under pressure"
@@ -139565,9 +139564,7 @@
     "lon": 116.4898547,
     "country": "China",
     "city": "Beijing",
-    "website": "https://798artdistrict.com",
     "id": "mansudae-art-museum-mansudae-art-studio-gallery-798-beijing",
-    "visit_url": "https://798artdistrict.com",
     "flags": [
       "Sanctions"
     ],
@@ -139727,7 +139724,6 @@
           "url": "https://globaltimes.cn/page/202310/1299689.shtml"
         }
       ],
-      "website": "https://798artdistrict.com",
       "retrieved": "2026-10-24"
     },
     "funding": "Owned by Beijingyuan Mansudae Cultural Company, a joint venture with North Korea that China says became wholly Chinese-owned in 2018. It sells works from the Mansudae Art Studio.",
@@ -156161,15 +156157,15 @@
       "website": "https://mcd.gob.gt",
       "retrieved": "2026-10-25"
     },
-    "website": "https://museocarlosmerida.org/",
+    "website": "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/",
     "year_founded": 1934,
     "field_sources": {
       "website": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1403356"
+          "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/"
         ],
-        "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
-        "retrieved": "2026-11-20"
+        "basis": "the museum's page on the culture ministry's site, which gives its name and address; the old domain now carries gambling pages",
+        "retrieved": "2026-12-31"
       },
       "year_founded": {
         "urls": [
@@ -156191,7 +156187,8 @@
     ],
     "why_flagged": "The Culture Ministry dismissed director Rudy Cotton after he opposed its roof project. In August 2022 he said ministry staff had tried to silence him.",
     "grade": 3,
-    "grade_basis": "The record holds state censorship."
+    "grade_basis": "The record holds state censorship.",
+    "visit_url": "https://mcd.gob.gt/museo-nacional-de-arte-moderno-carlos-merida/"
   },
   {
     "id": "fundaci-n-casa-de-los-tres-mundos-granada",
@@ -224424,14 +224421,14 @@
     "id": "joseph-stalin-museum",
     "funding": "A Georgian public-law body under the culture ministry, paid for from public funds and its own income. In January 2025 it set aside 109,500 lari to restore Stalin's house.",
     "watch": "The 1957 complex holds about 40,000 items. A room on repressions was added in 2010.",
-    "website": "https://www.stalinmuseum.ge/",
+    "website": "http://stalinmuseumi.ge/eng/",
     "field_sources": {
       "website": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2563760"
+          "http://stalinmuseumi.ge/eng/contact/"
         ],
-        "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
-        "retrieved": "2026-11-20"
+        "basis": "the museum's own site, which gives its name and address; the old domain now carries a copied text with a casino link",
+        "retrieved": "2026-12-31"
       },
       "coordinates": {
         "urls": [
@@ -224511,7 +224508,7 @@
           "url": "https://en.wikipedia.org/wiki/Joseph_Stalin_Museum,_Gori"
         }
       ],
-      "website": "https://www.stalinmuseum.ge",
+      "website": "http://stalinmuseumi.ge/eng/",
       "retrieved": "2026-11-20"
     },
     "propaganda": [
@@ -224528,7 +224525,8 @@
       }
     ],
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "visit_url": "http://stalinmuseumi.ge/eng/about/working-hours/"
   },
   {
     "name": "Museum of Yugoslavia",
