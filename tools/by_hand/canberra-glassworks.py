@@ -7,7 +7,7 @@ Plan: OpenStreetMap (way 253410377), at the foot of the walls; roofs from the Es
 No height is published. Those of the boiler house and its annexes come from fitting a camera to a photograph from the west
 (Wikimedia Commons), good to about 1 m: eaves 11.8 m, ridges 17.6 m, parapet 11 m, end annexes 6.3 and 6.7 m. The engine room
 (eaves 6.3 m, ridge 10.6 m) and the hoist are judged by eye against them; the flat-roofed wing (4 m) is a guess.
-Left out: the round foot of the old chimney with the glass light sculpture on it, whose height no photograph settles.
+Left out: the cornice; the round foot of the old chimney with the glass light sculpture on it, whose height no photograph settles.
 `along` runs north-east with the ridges (bearing 46.3), `out` runs south-east.
 """
 
@@ -20,9 +20,8 @@ def draw(h):
     def gable(a0, a1, o0, o1, base, top, rise):
         p.append([[box(a0, a1, o0, o1)], base, top, rise, 'gabled', None, 0])
 
-    # The boiler house: walls with a cornice, two roofs, two ventilators.
+    # The boiler house: walls, two roofs, two ventilators.
     p.append(part(box(-14.5, 25.4, -19, 11.5), 0, 11.8))
-    p.append(part(box(-15, 25.9, -19.5, 12), 9.4, 10))
     for o in (-11.4, 3.9):
         gable(-15.5, 26.4, o - 8.2 if o < 0 else -3.75, -3.75 if o < 0 else o + 8.2, 11.8, 17.6, 5.8)
         gable(-10, 20, o - 3.6, o + 3.6, 13.6, 18.1, 1.5)
