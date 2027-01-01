@@ -11,7 +11,7 @@ Plan: OpenStreetMap's front (8.7 m wide); no satellite picture shows this roof c
 found. Three pictures give cornices of 5.4, 5.7 and 6.6 m and roof tops of 8.6, 8.9 and 10.0 m; people standing at the
 front in one of them give about 5.7 m for the cornice. Used: 5.8 and 9.1 m, good to about a metre. The inset of the
 roof's flat top (2 m) comes from the same fits; that it is flat is inferred.
-Left out: the chimney, the ornament, and the low ranges in the yard behind, which no photograph shows clearly.
+Left out: the chimney, the cornice and other ornament, and the low ranges in the yard behind, which no photograph shows clearly.
 
 `along` runs east-south-east with the street front from its west corner, `out` south towards the street.
 """
@@ -23,8 +23,7 @@ def draw(h):
     s = h.site(b, lat, lon)
     part, p = h.part, []
     wide, deep, eave, top = 8.7, 8.0, 5.8, 9.1
-    p.append(part(s.box(0, wide, -deep, 0), 0, eave - .5))
-    p.append(part(s.box(-.35, wide + .35, -deep - .35, .35), eave - .5, eave))      # the cornice
+    p.append(part(s.box(0, wide, -deep, 0), 0, eave))
     i = 2.0                                                                         # the steep roof: four slopes
     A, B, C, D = (0, 0), (wide, 0), (wide, -deep), (0, -deep)
     a, c, d, e = (i, -i), (wide - i, -i), (wide - i, -deep + i), (i, -deep + i)
@@ -33,7 +32,7 @@ def draw(h):
         q[5] = down % 360
         p.append(q)
     p.append(part(s.ring([a, c, d, e]), eave, top))
-    q = part(s.box(1.8, 6.1, -1.6, .35), eave, eave + 1.1, 1.1, 'round')            # the arched pediment
+    q = part(s.box(1.8, 6.1, -1.6, 0), eave, eave + 1.1, 1.1, 'round')            # the arched pediment
     q[5] = b
     p.append(q)
     outer = s.ring([(0, -deep), (wide, -deep), (wide, 0), (0, 0)])
