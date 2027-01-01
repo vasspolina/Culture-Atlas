@@ -42,7 +42,6 @@
     const at = e.hq || e, city = at.c && Number.isFinite(at.lat) && Number.isFinite(at.lon) ? at : null;
     const go = () => zoom(e) || !!(city && typeof window.zoomToFunderCity === 'function' && window.zoomToFunderCity(city, spaces));
     if (LIST.length) return go();
-    if (!city) return false;
     load().then(go);
     return true;
   }
