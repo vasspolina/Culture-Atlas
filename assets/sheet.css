@@ -283,11 +283,11 @@ details.chat-info[open]>summary{background:var(--sh-stone)!important}
 :root:root button.grade-filter.grade-word:hover{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:var(--ul-off)!important}
 :root:root button.grade-filter.grade-word[aria-pressed="true"]{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:var(--ul-off)!important}
 :root:root button.grade-filter.grade-word:focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}
-:root:root .grade-scale li:has(.grade-word-1),:root:root .grade-scale li:has(.grade-word-1) *{color:var(--g1)!important;-webkit-text-fill-color:var(--g1)!important}
-:root:root .grade-scale li:has(.grade-word-2),:root:root .grade-scale li:has(.grade-word-2) *{color:var(--g2)!important;-webkit-text-fill-color:var(--g2)!important}
-:root:root .grade-scale li:has(.grade-word-3),:root:root .grade-scale li:has(.grade-word-3) *{color:var(--g3)!important;-webkit-text-fill-color:var(--g3)!important}
-:root:root .grade-scale li:has(.grade-word-4),:root:root .grade-scale li:has(.grade-word-4) *{color:var(--g4)!important;-webkit-text-fill-color:var(--g4)!important}
-:root:root .grade-scale li:has(.grade-word-5),:root:root .grade-scale li:has(.grade-word-5) *{color:var(--g5)!important;-webkit-text-fill-color:var(--g5)!important}
+:root:root .grade-scale li:has(.grade-word-1),:root:root .grade-scale li:has(.grade-word-1) :where(.grade-word,.grade-scale-text){color:var(--g1)!important;-webkit-text-fill-color:var(--g1)!important}
+:root:root .grade-scale li:has(.grade-word-2),:root:root .grade-scale li:has(.grade-word-2) :where(.grade-word,.grade-scale-text){color:var(--g2)!important;-webkit-text-fill-color:var(--g2)!important}
+:root:root .grade-scale li:has(.grade-word-3),:root:root .grade-scale li:has(.grade-word-3) :where(.grade-word,.grade-scale-text){color:var(--g3)!important;-webkit-text-fill-color:var(--g3)!important}
+:root:root .grade-scale li:has(.grade-word-4),:root:root .grade-scale li:has(.grade-word-4) :where(.grade-word,.grade-scale-text){color:var(--g4)!important;-webkit-text-fill-color:var(--g4)!important}
+:root:root .grade-scale li:has(.grade-word-5),:root:root .grade-scale li:has(.grade-word-5) :where(.grade-word,.grade-scale-text){color:var(--g5)!important;-webkit-text-fill-color:var(--g5)!important}
 
 :root:root .grade-scale li:has(> button.grade-filter){position:relative!important;cursor:pointer!important}
 
@@ -566,7 +566,7 @@ main#main .study{border:0!important}
 #mapColourKey [data-tier="B"],#mapColourKey .mck-row[data-grade="B"],#mapColourKey .mck-row[data-grade="B"] *{color:var(--tier-b,#b000b0)!important}
 #mapColourKey [data-tier="U"],#mapColourKey .mck-row[data-grade="U"],#mapColourKey .mck-row[data-grade="U"] *{color:var(--tier-u,#7a7000)!important}
 #mapColourKey:has(.mck-row[aria-pressed="true"]) .mck-row[aria-pressed="false"],
-#mapColourKey:has(.mck-row[aria-pressed="true"]) .mck-row[aria-pressed="false"] *{color:#808080!important}
+#mapColourKey:has(.mck-row[aria-pressed="true"]) .mck-row[aria-pressed="false"] :where(.mck-pill){color:#808080!important}
 #mapColourKey .mck-row:hover,#mapColourKey .mck-row:hover *{color:var(--sh-hover)!important}
 
 #mapColourKey .mck-row:focus:not(:focus-visible){outline:0!important}
@@ -999,7 +999,7 @@ details.chat-info[open]>summary::before{content:"– "!important}
   background:var(--sh-pill-hover)!important;color:var(--sh-ink)!important}
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) #workSendBtn:not(.is-on){grid-area:send!important;justify-self:end!important}
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) #curatorVoiceToggleBtn{grid-area:voice!important;justify-self:start!important}
-#workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) #curatorVoiceToggleBtn *{color:inherit!important;font-size:inherit!important;line-height:inherit!important}
+#workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) #curatorVoiceToggleBtn :where(#curatorVoiceToggleIcon,#curatorVoiceToggleLabel){color:inherit!important;font-size:inherit!important;line-height:inherit!important}
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) :is(#workSendBtn:not(.is-on),#curatorVoiceToggleBtn):is(:hover,:focus-visible){background:color-mix(in srgb,var(--sh-pill-hover) 80%,var(--sh-ink))!important;border:0!important;color:var(--sh-ink)!important}
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) :is(#workSendBtn:not(.is-on),#curatorVoiceToggleBtn):focus-visible{outline:2px solid var(--sh-hover)!important;outline-offset:2px!important}
 #workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) #curatorVoiceToggleBtn[aria-pressed="true"],#workBottomDock #workInputCard:has(#workSendBtn:not(.is-on)) #curatorVoiceToggleBtn[aria-pressed="true"]:hover{background:var(--sh-hover)!important;color:var(--sh-paper)!important}
