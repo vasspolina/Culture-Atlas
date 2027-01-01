@@ -441556,8 +441556,8 @@
     "sources": [
       "https://en.yementv.tv/a-member-of-the-leadership-council-al-khanbashi-reviews-the-progress-of-the-restoration-project-for-the-western-wing-of-mukalla-museum/amp/"
     ],
-    "lat": 14.5315041,
-    "lon": 49.1273715,
+    "lat": 14.531418,
+    "lon": 49.127755,
     "country": "Yemen",
     "city": "Mukalla",
     "id": "mukalla-museum",
@@ -441568,10 +441568,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/"
+          "https://www.openstreetmap.org/#map=19/14.531418/49.127755"
         ],
-        "basis": "Nominatim, one lookup for the building",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the palace itself (way 173342348)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
