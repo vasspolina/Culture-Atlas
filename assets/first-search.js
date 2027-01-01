@@ -26,7 +26,7 @@
     if (funderWait.loading) return;
     funderWait.loading = true;
     hq().ready(function () {
-      funders = hq().funderList().map(function (f) { return { f: f, n: norm(f.name) }; });
+      funders = hq().funderList().map(function (f) { return { f: f, n: norm(f.name), a: f.sn ? norm(f.sn) : '' }; });
       funderWait.splice(0).forEach(function (cb) { cb(); });
     });
   }
@@ -47,10 +47,10 @@
       if (s >= 0) out.push({ kind: 'space', s: s, x: x.i, label: x.i.name, sub: [x.i.city, x.i.country].filter(Boolean).join(', '), w: 0 });
     });
     (funders || []).forEach(function (x) {
-      var s = score(x.n, '', q);
+      var s = score(x.n, x.a, q);
       if (s < 0) return;
       var kind = hq().kindLabel({ kind: 'org', k: x.f.k }) || 'Funder';
-      out.push({ kind: 'funder', s: s, x: x.f, label: x.f.name, sub: kind + ', ' + x.f.n + (x.f.n === 1 ? ' museum' : ' museums'), w: x.f.n });
+      out.push({ kind: 'funder', s: s, x: x.f, label: x.f.name, sub: x.f.n ? kind + ', ' + x.f.n + (x.f.n === 1 ? ' museum' : ' museums') : kind, w: x.f.n });
     });
     out.sort(function (a, b) { return a.s - b.s || b.w - a.w || a.label.localeCompare(b.label); });
     return out.slice(0, MAX);

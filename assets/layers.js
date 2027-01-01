@@ -1357,7 +1357,10 @@
       if (!x) { x = { key: head, name: f.office ? f.office.n : f.name, k: f.office ? f.office.k : f.kind, ids: new Set() }; byKey.set(head, x); }
       (keyIndex.get(key) || []).forEach(id => x.ids.add(id));
     });
-    FUNDER_LIST = [...byKey.values()].filter(x => x.name).map(x => ({ key: x.key, name: x.name, k: x.k, n: x.ids.size }));
+    // An office no funding line names (tools/hq_keep.json: state media, friendship institutes) is found by name too, with no museums.
+    if (HQ) HQ.orgs.forEach(o => { if (!byKey.has(o.key) && ![...(o.also || [])].some(k => byKey.has(k))) byKey.set(o.key, { key: o.key, name: o.n, k: o.k, ids: new Set() }); });
+    const shortOf = new Map(HQ ? HQ.orgs.filter(o => o.sn).map(o => [o.key, o.sn]) : []);
+    FUNDER_LIST = [...byKey.values()].filter(x => x.name).map(x => ({ key: x.key, name: x.name, k: x.k, n: x.ids.size, sn: shortOf.get(x.key) || '' }));
     return FUNDER_LIST;
   };
   // THE MONEY MAP IS INFLUENCE MODE. The mode (assets/influence-mode.js) draws every private funder with a head office on record,
