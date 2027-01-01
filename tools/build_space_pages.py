@@ -47,6 +47,10 @@ SRC = ROOT / 'institutions.json'
 BASE_SITEMAP = ROOT / 'sitemap.xml'
 SITE = 'https://leavingitonthetable.com'
 NAME = 'Leaving it on the table'
+# Who publishes the pages, as index.html states it (the node with this @id); every page's structured data points at it.
+PUBLISHER = {'@type': 'Organization', '@id': SITE + '/#publisher', 'name': NAME, 'url': SITE + '/',
+             'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icons/icon-512.png', 'width': 512, 'height': 512}}
+WEBSITE = {'@type': 'WebSite', '@id': SITE + '/#site', 'name': NAME, 'url': SITE + '/', 'publisher': {'@id': SITE + '/#publisher'}}
 FLAG_SAME = {'sponsor dropped': 'Sponsor dropped under pressure', 'forced labour': 'Forced or exploited labour'}
 DATE = re.compile(r'^(\d{4}-\d{2}-\d{2})[a-z]?$')   # a second batch of one day is written 2026-12-26b
 MIN_COUNTRY, MIN_FUNDER, MIN_CITY = 5, 2, 5
@@ -74,6 +78,8 @@ COUNT = re.compile(r'\b\d,\d{3}(?= (?:museums, galleries and art spaces|cultural
 SECTIONS = [('Spaces', 'spaces'), ('Funders', 'funders'), ('Countries', 'countries'), ('Cities', 'cities'), ('Topics', 'topics')]
 ICON = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', (ROOT / 'index.html').read_text()).group(1)
 # The release number on the atlas's own CSS links (index.html), so a visitor never keeps an old copy of the CSS.
+# What the share card shows.
+CARD_ALT = 'A world map with a dot for each cultural institution in the atlas'
 VER = re.search(r'assets/sheet\.css\?v=(\d+)', (ROOT / 'index.html').read_text()).group(1)
 
 # The flags that get a page: flag -> (address, heading, what the flag says, the words that show a sentence is about it).
@@ -121,6 +127,10 @@ FIGURES = [('income', 'Income'), ('expenditure', 'Spending'), ('public', 'Public
 # A full stop that ends an abbreviation or an initial, not a sentence: "Chr. Augustinus", "Hermann F. Reemtsma".
 ABBR = re.compile(r'(?:\b(?:Chr|Dr|Mr|Mrs|Ms|St|Sr|Jr|No|Inc|Ltd|Co|vs|Prof)|\b[A-Z])\.$')
 MUSEUM = re.compile(r'mus[eé]|muze|müze|pinaco|博物|美術館|美术馆', re.I)
+# Under every page: who publishes it and where a correction goes (legal.html has both).
+FOOT = (f'  <footer class="foot"><p>Published by {NAME}, an independent, non-commercial research project. '
+        '<a href="../legal.html#who">Who runs the site</a>. '
+        '<a href="../legal.html#corrections">Corrections and removals</a>.</p></footer>\n')
 STYLE = """
     body{height:auto;overflow:auto;font:400 var(--fs-m)/var(--lh) var(--sans);font-feature-settings:"ss04","tnum"}
     .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--paper);padding:4px 8px;outline:2px solid var(--focus)}
@@ -136,6 +146,7 @@ STYLE = """
     h2{font:400 var(--fs-s)/var(--lh) var(--sans);margin:var(--L) 0 var(--H);padding-bottom:4px;border-bottom:1px solid var(--line);max-width:34em}
     h3{font:400 var(--fs-m)/var(--lh) var(--sans);margin:var(--H) 0 4px}
     p,li{max-width:34em;text-wrap:pretty}
+    .foot{border-top:1px solid var(--line);padding:var(--H) 16px var(--L);font-size:var(--fs-s)}
     p+p{margin-top:var(--H)}
     .meta,.src{font-size:var(--fs-s);line-height:var(--lh)}
     .lead{font-size:var(--fs-l);line-height:1.3;max-width:28em;margin:var(--H) 0 0}
@@ -278,7 +289,9 @@ def head(title, desc, canon, depth, extra=''):
   <meta property="og:image" content="{SITE}/assets/icons/share-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{CARD_ALT}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
   <link rel="icon" type="image/svg+xml" href="{ICON}">
   <link rel="stylesheet" href="{up}assets/atlas.css?v={VER}">
   <link rel="stylesheet" href="{up}assets/sheet.css?v={VER}">
@@ -339,7 +352,7 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
     if x.get('year_founded') and org['@type'] == 'Organization':
         org['foundingDate'] = str(x['year_founded'])
     page_ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'description': desc,
-               'url': canon, 'about': org, 'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'},
+               'url': canon, 'about': org, 'isPartOf': WEBSITE,
                'breadcrumb': crumbs(('Spaces', f'{SITE}/spaces/'),
                                     *([(x['country'], f'{SITE}/countries/{country}.html')] if country else []),
                                     *([(x['city'], f'{SITE}/cities/{city}.html')] if city else []), (name, canon))}
@@ -486,7 +499,7 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
         o.append(f'    <p class="meta"><a href="../countries/{country}.html">Every space in {escape(THE.get(x["country"], x["country"]))}</a></p>\n')
     if city:
         o.append(f'    <p class="meta"><a href="../cities/{city}.html">Every space in {escape(x["city"])}</a></p>\n')
-    o.append('  </main>\n</body>\n</html>\n')
+    o.append('  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o), retrieved
 
 
@@ -546,7 +559,7 @@ def funder_page(f, recs):
     if where:
         org['address'] = {k: v for k, v in (('@type', 'PostalAddress'), ('addressLocality', o_.get('c')), ('addressCountry', o_.get('co'))) if v}
     o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'description': desc,
-                                          'url': canon, 'about': org, 'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'},
+                                          'url': canon, 'about': org, 'isPartOf': WEBSITE,
                                           'breadcrumb': crumbs(('Funders', f'{SITE}/funders/'), (name, canon))}))]
     o.append('<body>\n  <a class="skip" href="#main">Skip to the funder</a>\n')
     o.append(bar(('Spaces', '../spaces/'), ('Funders', './')))
@@ -574,7 +587,7 @@ def funder_page(f, recs):
         o.append('    <h2>Sources</h2>\n    <ul class="src">' + ''.join(f'<li>{link(u)}</li>' for u in srcs) + '</ul>\n')
     if url_ok(pr.get('site')):
         o.append(f'    <p class="meta">Website: {link(pr["site"])}</p>\n')
-    o.append('  </main>\n</body>\n</html>\n')
+    o.append('  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -593,7 +606,7 @@ def funder_index(funders):
             o.append(f'    <section class="country"><h2>{label}</h2><ul class="records">'
                      + ''.join(f'<li><a href="{f["slug"]}.html">{escape(f["name"])}</a> <span class="meta">{len(f["spaces"])}</span></li>' for f in fs)
                      + '</ul></section>\n')
-    o.append('  </main>\n</body>\n</html>\n')
+    o.append('  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -625,7 +638,7 @@ def list_page(folder, label, title, h1, desc, rows):
     o.append(bar(*[(t, None if f == folder else f'../{f}/') for t, f in SECTIONS]))
     o.append(f'  <main id="main">\n    <h1>{escape(h1)}</h1>\n    <p>{escape(desc)}</p>\n    <ul class="records country">')
     o.append(''.join(f'<li><a href="{sl}.html">{escape(n)}</a> <span class="meta">{k}</span></li>' for sl, n, k in rows))
-    o.append('</ul>\n  </main>\n</body>\n</html>\n')
+    o.append('</ul>\n  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -643,7 +656,7 @@ def city_page(c, country, sl, rows, funders_of, csl=None):
     o.append(shared_funders(rows, funders_of))
     o.append('    <h2>Every space</h2>\n    <ul class="plain">'
              + ''.join(place_line(x, s) for x, s in sorted(rows, key=lambda r: r[0]['name'].lower())))
-    o.append('</ul>\n  </main>\n</body>\n</html>\n')
+    o.append('</ul>\n  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -688,7 +701,7 @@ def topic_page(flag, rows):
     for x, s in sorted(rows, key=lambda r: r[0]['name'].lower()):
         o.append(f'<li><a href="../spaces/{s}.html">{escape(x["name"])}</a>, {escape(place(x))}. {escape(on_topic(x, flag))}</li>\n')
     o.append('</ul>\n')
-    o.append('  </main>\n</body>\n</html>\n')
+    o.append('  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -740,9 +753,9 @@ def study_page(s, by_name, others):
     o = [head(title, desc, canon, 1, STUDY_STYLE + ld({
         '@context': 'https://schema.org', '@type': 'Article', 'headline': h1, 'name': title, 'description': desc, 'url': canon,
         'mainEntityOfPage': canon, 'inLanguage': 'en', 'isAccessibleForFree': True, 'image': f'{SITE}/assets/icons/share-card.png',
-        'author': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'},
-        'publisher': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'},
-        'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'},
+        'author': PUBLISHER,
+        'publisher': PUBLISHER,
+        'isPartOf': WEBSITE,
         'breadcrumb': crumbs(('Studies', f'{SITE}/studies.html'), (h1, canon))}))]
     o.append('<body>\n  <a class="skip" href="#main">Skip to the study</a>\n')
     o.append(bar(('Studies', '../studies.html'), ('Spaces', '../spaces/'), ('Funders', '../funders/')))
@@ -772,7 +785,7 @@ def study_page(s, by_name, others):
     o.append(f'    <a class="open" href="../studies.html#{escape(s["key"])}">Open it among all the studies</a>\n')
     o.append('    <h2>Other studies</h2>\n    <ul class="plain">'
              + ''.join(f'<li><a href="../{study_file(p)}">{escape(study_head(p))}</a></li>' for p in others) + '</ul>\n')
-    o.append('  </main>\n</body>\n</html>\n')
+    o.append('  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -812,7 +825,7 @@ def country_page(c, sl, rows, funders_of, cities=()):
     o.append(shared_funders(rows, funders_of))
     o.append('    <h2>Every space</h2>\n    <ul class="plain">'
              + ''.join(place_line(x, s, True) for x, s in sorted(rows, key=lambda r: r[0]['name'].lower())))
-    o.append('</ul>\n  </main>\n</body>\n</html>\n')
+    o.append('</ul>\n  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -821,7 +834,7 @@ def missing_page():
     # Served at any depth, so its own addresses start at the root.
     page = page.replace('="assets/', '="/assets/').replace(f'  <link rel="canonical" href="{SITE}/404.html">\n', '')
     return (page + f'<body>\n  <nav class="bar" aria-label="Atlas"><a href="/">{NAME}</a><a href="/spaces/">Spaces</a><a href="/funders/">Funders</a></nav>\n'
-            '  <main id="main">\n    <h1>Page not found</h1>\n    <p>The list of <a href="/spaces/">spaces</a> has every record, and there are lists by <a href="/countries/">country</a>, <a href="/cities/">city</a>, <a href="/funders/">funder</a> and <a href="/topics/">topic</a>.</p>\n  </main>\n</body>\n</html>\n')
+            '  <main id="main">\n    <h1>Page not found</h1>\n    <p>The list of <a href="/spaces/">spaces</a> has every record, and there are lists by <a href="/countries/">country</a>, <a href="/cities/">city</a>, <a href="/funders/">funder</a> and <a href="/topics/">topic</a>.</p>\n  </main>\n' + FOOT + '</body>\n</html>\n')
 
 
 def index_page(rows, countries=()):
@@ -830,7 +843,7 @@ def index_page(rows, countries=()):
         by[x.get('country') or 'Elsewhere'].append((x, sl))
     title = f'Who funds {len(rows):,} museums and art spaces – {NAME}'
     desc = (f'Space by space: {len(rows):,} museums, galleries and art spaces in '
-            f'{len(by)} countries, each with who funds it and the sources.')
+            f'{len(by)} countries and territories, each with who funds it and the sources.')
     canon = f'{SITE}/spaces/'
     o = [head(title, desc, canon, 1, ld({'@context': 'https://schema.org', '@type': 'CollectionPage',
                                           'name': title, 'description': desc, 'url': canon}))]
@@ -846,7 +859,7 @@ def index_page(rows, countries=()):
             city = f' <span class="meta">{escape(x["city"])}</span>' if x.get('city') else ''
             o.append(f'<li><a href="{sl}.html">{escape(x["name"])}</a>{city}</li>')
         o.append('</ul></section>\n')
-    o.append('  </main>\n</body>\n</html>\n')
+    o.append('  </main>\n' + FOOT + '</body>\n</html>\n')
     return ''.join(o)
 
 
@@ -974,8 +987,12 @@ def main():
     base = re.findall(r'<loc>([^<]+)</loc>', BASE_SITEMAP.read_text())
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    base += [f'{SITE}/{f}/' for _, f in SECTIONS]
-    for u, mod in [(u, None) for u in base] + pages + urls:
+    # A list page changed when the newest page under it did.
+    hubs = []
+    for _, f in SECTIONS:
+        mods = [m for u, m in pages + urls if m and u.startswith(f'{SITE}/{f}/')]
+        hubs.append((f'{SITE}/{f}/', max(mods) if mods else None))
+    for u, mod in [(u, None) for u in base] + hubs + pages + urls:
         lm = f'<lastmod>{mod}</lastmod>' if mod else ''
         lines.append(f'  <url><loc>{escape(u)}</loc>{lm}</url>')
     lines.append('</urlset>')
@@ -984,13 +1001,13 @@ def main():
                                                    'cities': len(cities), 'topics': len(by_topic)}, studies))
     # The release number on the CSS links changes at every release; a page that differs only there has not changed.
     hashes = {}
-    for u in base + [u for u, _ in pages + urls]:
+    for u in base + [u for u, _ in hubs + pages + urls]:
         f = out / (u[len(SITE) + 1:] + ('index.html' if u.endswith('/') else ''))
         if f.is_file():
             hashes[u] = hashlib.sha256(re.sub(r'\?v=\d+', '', f.read_text()).encode()).hexdigest()[:12]
     (out / 'page-hashes.json').write_text(json.dumps(hashes, indent=0))
     print(f'{len(rows)} space, {len(funders)} funder, {len(countries)} country, {len(cities)} city, {len(by_topic)} topic and {len(studies) - len(STUDY_PAGE)} study pages, and sitemap.xml '
-          f'({len(base) + len(pages) + len(urls)} URLs) in {out}')
+          f'({len(base) + len(hubs) + len(pages) + len(urls)} URLs) in {out}')
 
 
 if __name__ == '__main__':
