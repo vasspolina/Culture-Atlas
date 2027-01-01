@@ -55,6 +55,10 @@ KINDS = [('gov', 'Public funders'), ('found', 'Foundations'), ('corp', 'Companie
 THE = {'UK': 'the UK', 'USA': 'the USA', 'UAE': 'the UAE', 'Netherlands': 'the Netherlands', 'Philippines': 'the Philippines',
        'Bahamas': 'the Bahamas', 'Maldives': 'the Maldives', 'Gambia': 'the Gambia', 'Czech Republic': 'the Czech Republic',
        'Dominican Republic': 'the Dominican Republic', 'United Arab Emirates': 'the United Arab Emirates'}
+# "Who funds the National Museum of Denmark?": an English name built on a common noun takes the article. One that opens on
+# an acronym or a number (MGLC, GES-2) does not, nor does one in another language (Statens Museum for Kunst).
+ARTICLE = re.compile(r"(?!The |Statens )(?!\S*(?:[A-Z]{2}|\d))(?:[^\W\d_][\w.&'-]* )*(?:Museums?|Gallery|Institute|Academy|Library|Cent(?:re|er)) (?:of|for) "
+                     r'|(?:National|Royal) (?:Gallery|Museum|Library|Academy|Theatre|Portrait Gallery)(?: \(|$)')
 # A profile that opens on a person ("A Canadian home builder and art collector, ...") rather than on a body.
 PERSON = re.compile(r'\b(collectors?|businessman|businesswoman|philanthropists?|investors?|heir|heiress|artist|couple|billionaire'
                     r'|entrepreneur|banker|financier|actor|actress|singer|gallerist|dealer|lawyer|politician|writer|architect|industrialist'
@@ -121,7 +125,11 @@ STYLE = """
     body{height:auto;overflow:auto;font:400 var(--fs-m)/var(--lh) var(--sans);font-feature-settings:"ss04","tnum"}
     .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--paper);padding:4px 8px;outline:2px solid var(--focus)}
     .bar{display:flex;align-items:stretch;flex-wrap:wrap;border-bottom:1px solid var(--line);min-height:var(--bar)}
-    .bar a,.bar span{display:inline-flex;align-items:center;padding:0 16px;font:400 var(--fs-l)/1 var(--sans);border-right:1px solid var(--line);text-decoration:none}
+    .bar a,.bar span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:400 var(--fs-l)/1 var(--sans);border-right:1px solid var(--line)}
+    /* The box or the rule already shows these are links. */
+    .bar a,.flags a,.open{text-decoration:none!important}
+    /* On a phone the steps wrap: each row fills the width, with a rule under it. */
+    @media (max-width:48em){.bar{overflow:hidden;border-bottom:0}.bar a,.bar span{flex:1 0 auto;margin-right:-1px;border-bottom:1px solid var(--line)}}
     .bar a:hover{background:var(--ink);color:var(--paper)}
     main{padding:var(--L) 16px calc(var(--L) * 3);max-width:72em}
     h1{font:400 var(--fs-l)/1.15 var(--sans);margin:0 0 var(--H);text-wrap:balance}
@@ -136,6 +144,7 @@ STYLE = """
     ul.src{margin:0;padding:0 0 0 1.2em;overflow-wrap:anywhere}
     .flags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:var(--H) 0 0;padding:0}
     .flags li{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:var(--fs-s)}
+    .flags+p{margin-top:var(--H)}
     .open{display:inline-block;margin-top:var(--L);padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
     .open:hover{background:var(--ink);color:var(--paper)}
     a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -169,6 +178,20 @@ THEME = ('<script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme
 
 def slug(x):
     return slug_of(x['id']) or 'space'
+
+
+def the(name):
+    return f'the {name}' if ARTICLE.match(name) else name
+
+
+def plain_verdict(x, verdict):
+    """The verdict without the space's own name in front, which the heading above it has just said."""
+    head_, sep, rest = verdict.partition(': ')
+    names = [x['name'], *strings(x.get('aliases'))]
+    names += [re.sub(r'\s*\([^)]*\)', '', n) for n in names] + re.findall(r'\(([^)]+)\)', x['name'])
+    if not sep or not rest.strip() or head_.strip().lower() not in {n.strip().lower() for n in names}:
+        return verdict
+    return rest[0].upper() + rest[1:]
 
 
 def place(x):
@@ -282,7 +305,7 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
     # "moma donors", "tate sponsors": the title says so where the record does.
     told = ' '.join([x.get('funding') or '', verdict, *strings(d.get('funding'))])
     donors, sponsors = re.search(r'\bdon(?:ors?|ations?)\b', told, re.I), re.search(r'\bsponsor', told, re.I)
-    title = titled(f'Who funds {name}?', ' Donors and sponsors' if donors and sponsors else ' Donors and funding' if donors
+    title = titled(f'Who funds {the(name)}?', ' Donors and sponsors' if donors and sponsors else ' Donors and funding' if donors
                    else ' Sponsors and funding' if sponsors else ' Funding and sources')
     desc = clip(bottom or verdict or x.get('funding') or f'Who funds {name}, {where}, with the sources.')
     flags = []
@@ -290,6 +313,12 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
         f = FLAG_SAME.get(f, f)
         if f not in flags:
             flags.append(f)
+
+    rfs = [r for r in d.get('red_flags') or [] if isinstance(r, dict) and r.get('heading')]
+    # Why the record is flagged, where no concern further down tells it: said under the flags, or on its own without any.
+    why = (x.get('why_flagged') or '').strip()
+    if rfs or why == (x.get('funding') or '').strip():
+        why = ''
 
     org = {'@type': 'Museum' if MUSEUM.search(name) else 'Organization', 'name': name}
     if url_ok(x.get('website')):
@@ -324,7 +353,7 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
     o.append(bar(('Spaces', './'), ('Funders', '../funders/'), *([(x['country'], f'../countries/{country}.html')] if country else []),
                  *([(x['city'], f'../cities/{city}.html')] if city else [])))
     o.append('  <main id="main">\n')
-    o.append(f'    <h1>Who funds {escape(name)}?</h1>\n')
+    o.append(f'    <h1>Who funds {escape(the(name))}?</h1>\n')
     meta = [where]
     if x.get('year_founded'):
         meta.append(f'founded {escape(str(x["year_founded"]))}')
@@ -336,11 +365,13 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
         if al:
             o.append(f'    <p class="meta">Also known as {escape(", ".join(al[:6]))}</p>\n')
     if verdict:
-        o.append(f'    <p class="lead">{escape(verdict)}</p>\n')
+        o.append(f'    <p class="lead">{escape(plain_verdict(x, verdict))}</p>\n')
     if flags:
         o.append('    <ul class="flags" aria-label="Flags">' + ''.join(
             f'<li><a href="../topics/{TOPICS[f][0]}.html">{escape(f)}</a></li>' if f in TOPICS and on_topic(x, f) else f'<li>{escape(f)}</li>' for f in flags) + '</ul>\n')
-    o.append(f'    <a class="open" href="../?space={quote(x["id"])}">Open {escape(name)} on the globe</a>\n')
+        if why:
+            o.append(f'    <p>{escape(why)}</p>\n')
+    o.append(f'    <a class="open" href="../?space={quote(x["id"])}">Open on the globe</a>\n')
 
     if bottom:
         o.append('    <h2>In short</h2>\n')
@@ -386,7 +417,6 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
         o.append('    <h2>Studies that name it</h2>\n')
         o.append('    <ul class="plain">' + ''.join(f'<li><a href="../{u}">{escape(t)}</a></li>' for u, t in studies) + '</ul>\n')
 
-    rfs = [r for r in d.get('red_flags') or [] if isinstance(r, dict) and r.get('heading')]
     if rfs:
         o.append('    <h2>Concerns</h2>\n')
         for r in rfs:
@@ -395,9 +425,9 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
             if pts:
                 o.append('    <ul class="plain">' + ''.join(f'<li>{escape(s)}</li>' for s in pts) + '</ul>\n')
 
-    elif x.get('why_flagged') and x['why_flagged'].strip() != (x.get('funding') or '').strip():
+    elif why and not flags:
         o.append('    <h2>Concerns</h2>\n')
-        o.append(f'    <p>{escape(x["why_flagged"])}</p>\n')
+        o.append(f'    <p>{escape(why)}</p>\n')
 
     wc = strings(d.get('wider_context'))
     if wc:
@@ -448,10 +478,10 @@ def space_page(x, sl, funders=(), near=(), country=None, city=None, studies=()):
         o.append(f'    <p class="meta">Research retrieved {escape(retrieved)}.</p>\n')
     if url_ok(x.get('website')):
         o.append(f'    <p class="meta">Website: {link(x["website"])}</p>\n')
-    o.append(f'    <a class="open" href="../?space={quote(x["id"])}">Open {escape(name)} on the globe</a>\n')
+    o.append(f'    <a class="open" href="../?space={quote(x["id"])}">Open on the globe</a>\n')
     if near:
         o.append(f'    <h2>More in {escape(x["city"] if near[0][0].get("city") == x.get("city") else x["country"])}</h2>\n')
-        o.append('    <ul class="plain">' + ''.join(f'<li><a href="{s}.html">Who funds {escape(y["name"])}?</a></li>' for y, s in near) + '</ul>\n')
+        o.append('    <ul class="plain">' + ''.join(f'<li><a href="{s}.html">Who funds {escape(the(y["name"]))}?</a></li>' for y, s in near) + '</ul>\n')
     if country:
         o.append(f'    <p class="meta"><a href="../countries/{country}.html">Every space in {escape(THE.get(x["country"], x["country"]))}</a></p>\n')
     if city:
@@ -525,7 +555,7 @@ def funder_page(f, recs):
     if where:
         o.append(f'    <p class="meta">{escape(where)}</p>\n')
     o.append(f'    <p class="lead">{escape(pr["what"])}</p>\n')
-    o.append(f'    <a class="open" href="../?funder={quote(f["key"], safe="")}">Open {escape(name)} on the globe</a>\n')
+    o.append(f'    <a class="open" href="../?funder={quote(f["key"], safe="")}">Open on the globe</a>\n')
     if pr.get('money'):
         o.append(f'    <h2>Where its money comes from</h2>\n    <p>{escape(pr["money"])}</p>\n')
     if pr.get('arts'):
