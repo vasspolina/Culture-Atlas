@@ -707,6 +707,8 @@
         if (animate === false) requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.remove('gm-still')));
         sheet.style.setProperty('--gm-h', heightOf(d) + 'px');
         if (d !== 'full') sheet.scrollTop = 0;
+        // The map is fitted and centred in the room over the card (index.html, measureWtBand), so it is told the card's new height.
+        if (typeof window.atlasMeasurePhoneRoom === 'function') window.atlasMeasurePhoneRoom();
         if (moveReady) placeMove();
         if (sizeBtn) {
           sizeBtn.setAttribute('aria-expanded', String(d === 'full'));
