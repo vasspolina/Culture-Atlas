@@ -156,7 +156,7 @@ STYLE = """
     .flags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:var(--H) 0 0;padding:0}
     .flags li{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:var(--fs-s)}
     .flags+p{margin-top:var(--H)}
-    /* The sheet squares every corner with !important inside its layer; the pill's radius is set in a layer declared before it (head()). */
+    /* The sheet squares every corner with !important inside its layer; the pills' radius (.open, .flags li) is set in a layer declared before it (head()). */
     .open{display:inline-block;margin-top:var(--L);padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
     .open:hover{background:var(--ink);color:var(--paper)}
     a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -294,7 +294,7 @@ def head(title, desc, canon, depth, extra=''):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="max-image-preview:large, max-snippet:-1">
   <link rel="icon" type="image/svg+xml" href="{ICON}">
-  <style>@layer first{{.open{{border-radius:999px!important}}}}</style>
+  <style>@layer first{{.open,.flags li{{border-radius:999px!important}}}}</style>
   <link rel="stylesheet" href="{up}assets/atlas.css?v={VER}">
   <link rel="stylesheet" href="{up}assets/sheet.css?v={VER}">
   {THEME}
