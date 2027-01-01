@@ -7,7 +7,7 @@
       . assets/load-image.js shows the same pick.
        Shown once only, on the first visit; the localStorage key atlasLoadImageSeen marks it seen, and
        later visits get no loading screen at all. -->
-  <script src="assets/load-image-data.js?v=1388"></script>
+  <script src="assets/load-image-data.js?v=1389"></script>
   <script>(function(){try{if(localStorage.getItem('atlasLoadImageSeen')){window.LOAD_SKIP=true;return;}}catch(e){}var l=window.LOAD_IMAGES;if(!l||!l.length)return;var p=l[Math.floor(Math.random()*l.length)];var i=new Image();try{i.fetchPriority='high';}catch(e){}i.decoding='async';i.src=p.src;window.LOAD_PICK=p;window.LOAD_PICK_IMG=i;})();</script>
   <script>/* iOS zooms into any field under 16px on focus; the phone type is 14px. Safari still allows pinch zoom with this set. */(function(){if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content',m.getAttribute('content')+', maximum-scale=1')}})()</script>
   <meta name="theme-color" content="#ffffff" />
@@ -97,20 +97,20 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/atlas.css?v=1388">
-  <link rel="stylesheet" href="assets/sheet.css?v=1388">
-  <script src="assets/config.js?v=1388"></script>
-  <script src="assets/analytics.js?v=1388"></script>
-  <script src="assets/subtopic.js?v=1388"></script>
-  <script src="assets/record-questions.js?v=1388"></script>
-  <script src="assets/landing.js?v=1388"></script>
-  <script src="assets/names.js?v=1388"></script>
-  <script src="assets/grounding.js?v=1388"></script>
-  <script src="assets/repeats.js?v=1388"></script>
-  <script src="assets/plain-words.js?v=1388"></script>
-  <script src="assets/critic-answer.js?v=1388"></script>
-  <script src="assets/intro-narration.js?v=1388"></script>
-  <script src="assets/first-search.js?v=1388"></script>
+  <link rel="stylesheet" href="assets/atlas.css?v=1389">
+  <link rel="stylesheet" href="assets/sheet.css?v=1389">
+  <script src="assets/config.js?v=1389"></script>
+  <script src="assets/analytics.js?v=1389"></script>
+  <script src="assets/subtopic.js?v=1389"></script>
+  <script src="assets/record-questions.js?v=1389"></script>
+  <script src="assets/landing.js?v=1389"></script>
+  <script src="assets/names.js?v=1389"></script>
+  <script src="assets/grounding.js?v=1389"></script>
+  <script src="assets/repeats.js?v=1389"></script>
+  <script src="assets/plain-words.js?v=1389"></script>
+  <script src="assets/critic-answer.js?v=1389"></script>
+  <script src="assets/intro-narration.js?v=1389"></script>
+  <script src="assets/first-search.js?v=1389"></script>
   <script>
 /**
  * MapLibre GL JS
@@ -176,7 +176,7 @@ return maplibregl$1;
 </head>
 <body>
   <a id="skipToSearch" href="#workInput" onclick="var c=Array.prototype.slice.call(document.querySelectorAll('input[type=search],[role=search] input,#workInput,#chat-input')).find(function(e){return e.offsetParent});if(c){c.focus();event.preventDefault()}">Skip to search</a>
-  <script src="assets/load-image.js?v=1388"></script>
+  <script src="assets/load-image.js?v=1389"></script>
   <script>
     // Debug mode: add ?debug to the address and every error, and every tap with the state the page was in, is written on screen.
     // Without ?debug nothing is shown. atlasDebugLog is also called by guarded steps that would otherwise fail silently.
@@ -1221,7 +1221,7 @@ return maplibregl$1;
   <div id="statutoryFilingsModal" class="hidden"></div><div id="closeFilingsModalBtn" class="hidden"></div><div id="filingInstitutionSelect" class="hidden"></div><div id="filingTabOverview" class="hidden"></div><div id="filingTabScheduleL" class="hidden"></div><div id="filingTabExecComp" class="hidden"></div><div id="statutoryFilingsBody" class="hidden"></div><div id="closeFilingsModalFooterBtn" class="hidden"></div>
 
   <script src="assets/institutions.js?h=753c3a414542b7ed"></script>
-  <script src="assets/money-ids.js?v=1388"></script>
+  <script src="assets/money-ids.js?v=1389"></script>
   <script>
 
     // Embedded Data Sources (Enriched by Researcher Pipeline)
@@ -12472,14 +12472,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
     window.atlasGradeKey = gradeKey;
     window.atlasSpaceInk = spaceInk;
     // The release this copy of the page belongs to: the same number as CACHE_NAME in sw.js.
-    const ATLAS_RELEASE = 'culture-atlas-v1388';
+    const ATLAS_RELEASE = 'culture-atlas-v1389';
     const ATLAS_SETTLE_MS = 20000;
     // Only a newer release replaces this page. An older name (a cached sw.js, a worker still installing) never reloads it.
     const atlasReleaseNum = (name) => { const m = /v(\d+)$/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 0; };
     function atlasReleaseNewer(name) { return atlasReleaseNum(name) > atlasReleaseNum(ATLAS_RELEASE); }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=1388').then((reg) => {
+        navigator.serviceWorker.register('sw.js?v=1389').then((reg) => {
           reg.update();
         }).catch((err) => {
           console.warn('SW registration bypassed:', err);
@@ -12770,8 +12770,14 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         if (Math.abs(dx) >= 0.5) head.style.setProperty('translate', dx.toFixed(1) + 'px 0');
       }
     }
+    // Where the compass stands. On a wide screen, the canvas's top right corner. On a phone that corner is under the row
+    // of top buttons and the filters, so the compass showed as a sliver behind them and could not be tapped: a map turned
+    // with two fingers had no way back to north (1 Jan 2027). There it stands at the right, over the location button
+    // (or over the foot of the free band when that button is away).
+    let wtPhoneCompassY = 0;       // the compass's middle on a phone, in canvas px; 0 = not a phone, or no room
+    const compassSpot = () => (wtPhoneCompassY > 0 ? { x: width - 36, y: wtPhoneCompassY } : { x: width - 38, y: 38 });
     function measureWtBand() {
-      wtPhoneHalfH = 0; wtOffsetY = 0;
+      wtPhoneHalfH = 0; wtOffsetY = 0; wtPhoneCompassY = 0;
       const cRect = canvas.getBoundingClientRect();
       if (window.innerWidth >= 768) {
         // Wide screen: when the filter row sits over the map pane (under it in a narrow
@@ -12807,6 +12813,12 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
       // 12px clear of the filters above and of the things at the bottom below.
       top += 12;
       const bottom = Math.min(cRect.bottom, db && db.height ? db.top : cRect.bottom) - 12;
+      {
+        const loc = document.getElementById('gmLocateBtn');
+        const lb = loc && loc.getClientRects().length ? loc.getBoundingClientRect() : null;
+        const y = (lb && lb.height ? Math.min(lb.top, bottom) : bottom) - cRect.top - 8 - 30;
+        if (y >= top - cRect.top + 30) wtPhoneCompassY = y;
+      }
       if (bottom - top < 60) return;   // a short screen still fits the map into what room there is
       wtPhoneHalfH = (bottom - top) / 2;
       wtOffsetY = (top + bottom) / 2 - (cRect.top + cRect.height / 2);
@@ -14627,8 +14639,7 @@ Rules: use only the facts in the ITEMS, in your own words. Name who says each th
         drawGlobeLabel(coordTxt, coordX + coordW / 2, hudY - 6, G_LINE);
 
         // North Compass Rose (Interactive)
-        const compassX = width - 38;
-        const compassY = 38;
+        const { x: compassX, y: compassY } = compassSpot();
         // Ring, then a needle: the north half filled, the south half outlined, all in the globe's line colour.
         const compassInk = G_LINE;
         ctx.fillStyle = G_GROUND;
@@ -24191,7 +24202,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     window.getVisibleDots = () => visibleDots;
     window.getSelectedCountryFilter = () => selectedCountryFilter;
 
-    function onGlobeCompass(mx, my) { return currentRadius > baseRadius * 1.3 && Math.hypot(mx - (width - 38), my - 38) < 22; }
+    function onGlobeCompass(mx, my) { return currentRadius > baseRadius * 1.3 && Math.hypot(mx - compassSpot().x, my - compassSpot().y) < 22; }
 
     function handleGlobeClick(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
@@ -24517,7 +24528,7 @@ FORMATTING & DOSSIER PRESENTATION RULES:
       }
 
       // Check Compass Rose hover
-      if (Math.hypot(mx - (width - 38), my - 38) < 22) {
+      if (Math.hypot(mx - compassSpot().x, my - compassSpot().y) < 22) {
         canvas.style.cursor = 'pointer';
         return;
       }
@@ -25419,29 +25430,29 @@ FORMATTING & DOSSIER PRESENTATION RULES:
     }
   
   </script>
-<script src="assets/typeset.js?v=1388"></script>
-<script src="assets/note-aids.js?v=1388" defer></script>
-<script src="assets/place-list.js?v=1388" defer></script>
-<script src="assets/chat-share.js?v=1388" defer></script>
-<script src="assets/note-files.js?v=1388" defer></script>
-<script src="assets/funding-views.js?v=1388"></script>
-<script src="assets/years.js?v=1388"></script>
-<script src="assets/layers.js?v=1388"></script>
-<script src="assets/critique-gallery-data.js?v=1388"></script>
-<script src="assets/critique-captions.js?v=1388"></script>
-<script src="assets/critique-gallery.js?v=1388"></script>
-<script src="assets/building-detail.js?v=1388"></script>
-<script src="assets/offices.js?v=1388"></script>
-<script src="assets/hq-detail.js?v=1388"></script>
-<script src="assets/influence-lenses.js?v=1388"></script>
-<script src="assets/influence-mode.js?v=1388"></script>
-<script src="assets/bubbles.js?v=1388" defer></script>
-<script src="assets/phone-maps.js?v=1388"></script>
-<script src="assets/desktop-maps.js?v=1388"></script>
-<script src="assets/chat-resize.js?v=1388"></script>
-<script src="assets/frame-refusers.js?v=1388"></script>
-<script src="assets/link-pane.js?v=1388"></script>
-<script src="assets/tab-suggest.js?v=1388"></script>
-<script src="assets/permalinks.js?v=1388"></script>
+<script src="assets/typeset.js?v=1389"></script>
+<script src="assets/note-aids.js?v=1389" defer></script>
+<script src="assets/place-list.js?v=1389" defer></script>
+<script src="assets/chat-share.js?v=1389" defer></script>
+<script src="assets/note-files.js?v=1389" defer></script>
+<script src="assets/funding-views.js?v=1389"></script>
+<script src="assets/years.js?v=1389"></script>
+<script src="assets/layers.js?v=1389"></script>
+<script src="assets/critique-gallery-data.js?v=1389"></script>
+<script src="assets/critique-captions.js?v=1389"></script>
+<script src="assets/critique-gallery.js?v=1389"></script>
+<script src="assets/building-detail.js?v=1389"></script>
+<script src="assets/offices.js?v=1389"></script>
+<script src="assets/hq-detail.js?v=1389"></script>
+<script src="assets/influence-lenses.js?v=1389"></script>
+<script src="assets/influence-mode.js?v=1389"></script>
+<script src="assets/bubbles.js?v=1389" defer></script>
+<script src="assets/phone-maps.js?v=1389"></script>
+<script src="assets/desktop-maps.js?v=1389"></script>
+<script src="assets/chat-resize.js?v=1389"></script>
+<script src="assets/frame-refusers.js?v=1389"></script>
+<script src="assets/link-pane.js?v=1389"></script>
+<script src="assets/tab-suggest.js?v=1389"></script>
+<script src="assets/permalinks.js?v=1389"></script>
 </body>
 </html>
