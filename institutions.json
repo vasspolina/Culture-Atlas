@@ -432851,8 +432851,8 @@
       "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202612969349301951_public.xml",
       "https://artisnaples.org/baker-museum"
     ],
-    "lat": 26.2161,
-    "lon": -81.804,
+    "lat": 26.21574,
+    "lon": -81.80437,
     "country": "USA",
     "city": "Naples",
     "website": "https://artisnaples.org/baker-museum",
@@ -432863,10 +432863,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6964980"
+          "https://www.openstreetmap.org/#map=19/26.21574/-81.80437"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself (way 523329027)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -433029,8 +433029,8 @@
       "https://thebluepaper.com/tdc-funded-work-underway-to-restore-countys-historic-east-martello-civil-war-fort-museum/",
       "https://www.kwahs.org/about-us/"
     ],
-    "lat": 24.551944,
-    "lon": -81.755,
+    "lat": 24.5523,
+    "lon": -81.75483,
     "country": "USA",
     "city": "Key West",
     "website": "https://www.kwahs.org/fort-east-martello-museum/",
@@ -433044,10 +433044,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6774235"
+          "https://www.openstreetmap.org/#map=19/24.5523/-81.75483"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the fort itself (relation 4759288)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -433485,8 +433485,8 @@
       "https://www.uvic.ca/legacygalleries/about-us/history/index.php",
       "https://uvic.ca/legacygalleries/exhibitions/index.php"
     ],
-    "lat": 48.426666666,
-    "lon": -123.366111111,
+    "lat": 48.42668,
+    "lon": -123.36639,
     "country": "Canada",
     "city": "Victoria",
     "website": "https://www.uvic.ca/legacygalleries/",
@@ -433500,10 +433500,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q6744938"
+          "https://www.openstreetmap.org/#map=19/48.42668/-123.36639"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself (way 95035836)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -433590,8 +433590,8 @@
       "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202643209349326279_public.xml",
       "https://www.arkellmuseum.org/"
     ],
-    "lat": 42.9075,
-    "lon": -74.5719,
+    "lat": 42.90754,
+    "lon": -74.57217,
     "country": "USA",
     "city": "Canajoharie",
     "website": "https://www.arkellmuseum.org/",
@@ -433604,10 +433604,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4791956"
+          "https://www.openstreetmap.org/#map=19/42.90754/-74.57217"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "USGS laser survey, the museum wing",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -433770,8 +433770,8 @@
       "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202622259349302247_public.xml",
       "https://web.archive.org/web/20251028041219/https://amset.org/wp-content/uploads/2025/03/2024-Summer-Newsletter.pdf"
     ],
-    "lat": 30.0838,
-    "lon": -94.0976,
+    "lat": 30.08313,
+    "lon": -94.09744,
     "country": "USA",
     "city": "Beaumont",
     "website": "https://www.amset.org/",
@@ -433784,10 +433784,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4796987"
+          "https://www.openstreetmap.org/#map=19/30.08313/-94.09744"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself (ways 606510262 and 606510263)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -435451,18 +435451,18 @@
       "https://parliament.ky/wp-content/uploads/2025/11/Hon-G.-Rutty-Tourism-Budget-Statement-2026-27-18-Nov-2025.pdf",
       "https://en.wikipedia.org/wiki/Pedro_St._James_Castle"
     ],
-    "lat": 19.2671,
-    "lon": -81.2918,
+    "lat": 19.26706,
+    "lon": -81.29192,
     "country": "Cayman Islands",
     "city": "Savannah",
     "id": "pedro-st-james-savannah",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Pedro_St._James_Castle"
+          "https://www.openstreetmap.org/#map=19/19.26706/-81.29192"
         ],
-        "basis": "Wikipedia",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the great house (way 460897195)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -435877,8 +435877,8 @@
       "https://hetcuracaosch.museum/",
       "https://en.wikipedia.org/wiki/Cura%C3%A7ao_Museum"
     ],
-    "lat": 12.11188,
-    "lon": -68.9473,
+    "lat": 12.11206,
+    "lon": -68.9472,
     "country": "Cura\u00e7ao",
     "city": "Willemstad",
     "website": "https://hetcuracaosch.museum/",
@@ -435893,10 +435893,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Cura%C3%A7ao_Museum"
+          "https://www.openstreetmap.org/#map=19/12.11206/-68.9472"
         ],
-        "basis": "Wikipedia",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself (way 370274666)",
+        "retrieved": "2027-01-01"
       },
       "year_founded": {
         "urls": [
@@ -435995,8 +435995,8 @@
       "https://www.stcroixlandmarks.org/wp-content/uploads/2024/04/NTHP-Restoration-and-Resources-for-Estate-Whim-Museum-press-release.pdf",
       "https://www.usviodr.com/signature-project/whim-museum-buildings-contents/"
     ],
-    "lat": 17.7001452,
-    "lon": -64.8605911,
+    "lat": 17.70014,
+    "lon": -64.86273,
     "country": "US Virgin Islands",
     "city": "Frederiksted, St. Croix",
     "website": "https://www.stcroixlandmarks.org/",
@@ -436006,10 +436006,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/"
+          "https://www.openstreetmap.org/#map=19/17.70014/-64.86273"
         ],
-        "basis": "Nominatim, one lookup for the building",
-        "retrieved": "2026-12-25"
+        "basis": "USGS laser survey and Esri aerial imagery, the great house",
+        "retrieved": "2027-01-01"
       },
       "address": {
         "urls": [
