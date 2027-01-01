@@ -111,7 +111,15 @@ test('only records with the Epstein flag point to the Epstein study', () => {
     const html = readFileSync(join(out, p), 'utf8');
     if (!html.includes('href="../studies/epstein.html"')) continue;
     n++;
-    assert.ok(flagged.has(/<h1>Who funds (.+)\?<\/h1>/.exec(html)[1]), p);
+    assert.ok(flagged.has(/<h1>Who funds (?:the )?(.+)\?<\/h1>/.exec(html)[1]), p);
   }
   assert.ok(n > 20, `${n} pages`);
+});
+
+test('the head of a space page reads as a sentence, and a flag says why it is there', () => {
+  const html = readFileSync(join(out, 'spaces/national-museum-of-denmark.html'), 'utf8');
+  assert.ok(html.includes('<h1>Who funds the National Museum of Denmark?</h1>'));
+  assert.ok(html.includes('<p class="lead">Half public: '), 'the verdict does not repeat the name');
+  assert.match(html, /aria-label="Flags">.*<\/ul>\n    <p>Augustinus Fonden/);
+  for (const p of pages('spaces')) assert.ok(!/<h1>Who funds the (?:The |[A-Z]{2})/.test(readFileSync(join(out, p), 'utf8')), p);
 });
