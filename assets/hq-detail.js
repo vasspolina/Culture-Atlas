@@ -94,12 +94,12 @@
     ask(e.kind === 'org' ? `Which institutions does ${e.n} fund?` : `Tell me about ${e.n} and museum board conflicts`);
   }
 
-  // A mark picked on the map opens its record and goes to its building, where that is known (assets/offices.js). A finger has
+  // A mark picked on the map opens its record and goes to its building, or its city's streets (assets/offices.js). A finger has
   // no hover to show the lines first, so its first tap opens the record and the second goes in; on a phone one tap does both.
   function openFromMap(e, from) {
     const touch = window.__lastPointerType === 'touch' || window.__lastPointerType === 'pen', again = openFor === e && panel && !panel.hidden;
     if (!again) openRecord(e, from);
-    if (window.atlasOffices && (!touch || again || window.innerWidth < 768)) window.atlasOffices.zoom(e);
+    if (window.atlasOffices && (!touch || again || window.innerWidth < 768)) window.atlasOffices.goIn(e);
   }
 
   // ---- Pointer: the globe's own handlers ask these first ----
