@@ -1,7 +1,7 @@
 // The funders' head offices as places on the map.
 // assets/offices/index.json (tools/office_buildings.py) lists the offices whose building is known, found from the address on
-// record; assets/offices/<slug>.json draws one. An office with no such address is not here, and its funder's dot opens the
-// record as before. Private people's and families' offices are never here.
+// record; assets/offices/<slug>.json draws one. An office with no such address is not here, and its funder's dot goes
+// to the streets of its city (goIn). Private people's and families' offices are never here.
 //   on the globe    pointing at a funder shows its lines to its museums; a click opens its record and goes to its building
 //   on the streets  every office in view stands as a building with its name; pointing at it shows its lines, a click opens it
 //   on a phone      one tap opens the record and goes to the building
@@ -35,6 +35,17 @@
     const o = e && e.office ? e : of(e);
     return !!(o && typeof window.zoomToOffice === 'function' && window.zoomToOffice(o));
   }
+  // A click on any funder ends among buildings: its own where that is known, else its city's streets (index.html,
+  // zoomToFunderCity). `spaces`: the ids of the museums it funds. The list is waited for, so an early click finds the office too.
+  function goIn(e, spaces) {
+    if (!e || e.kind === 'person') return false;
+    const at = e.hq || e, city = at.c && Number.isFinite(at.lat) && Number.isFinite(at.lon) ? at : null;
+    const go = () => zoom(e) || !!(city && typeof window.zoomToFunderCity === 'function' && window.zoomToFunderCity(city, spaces));
+    if (LIST.length) return go();
+    if (!city) return false;
+    load().then(go);
+    return true;
+  }
   // The funder's own record, as a click on its dot opens it.
   function openRecord(o) {
     const hq = window.atlasHq; if (!hq || typeof window.atlasHqOpen !== 'function') return;
@@ -67,7 +78,7 @@
     return el;
   }
   window.atlasOffices = {
-    load, of, zoom, pin, hold,
+    load, of, zoom, goIn, pin, hold,
     byId: id => byIdMap.get(String(id)) || null,
     within: (w, s, e, n) => LIST.filter(o => o.lat >= s && o.lat <= n && (w <= e ? o.lon >= w && o.lon <= e : o.lon >= w || o.lon <= e)),
     all: () => LIST
