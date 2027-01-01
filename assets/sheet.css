@@ -2389,7 +2389,11 @@ body.chat-input-mode-active #noteFormHead>#noteFormCloseBtn{grid-column:3!import
   :is(#desktopDossierRecordBody,#detailBody,#dossier-sheet-scrollable-body,#dossier-bottom-sheet,#globeViewport,body) .record-action-row .record-action:not(#sh-x):not(#sh-y):focus-visible,
   #gmFeed .ts .ts-share:not(#sh-x):not(#sh-y):focus-visible{outline-width:2px!important;outline-style:solid!important}
   .sh-shown-count{align-self:center!important;white-space:nowrap!important;color:var(--sh-ink)!important;font:inherit!important;padding:0 4px!important}
+  /* On the phone the count lies over the street map: it has the paper under it, so streets do not run through the words. */
+  @media (max-width:767px){ #gmChips .sh-shown-count:not(#sh-x):not(#sh-y):not(#sh-z){padding:0 6px 0 0!important;background:var(--paper)!important} }
   .sh-shown-count[hidden]{display:none!important}
+  /* A place's or an office's first row ("Israel, 5 museums on the atlas") is short, so its centred title stood indented over it: set flush left. */
+  :is(#detailBody,#dossier-sheet-scrollable-body,#desktopDossierRecordBody,#desktopDossierInside) #hqInfoT:not(#sh-x):not(#sh-y):not(#sh-z){text-align:left!important;padding-left:0!important}
   #skipToSearch{position:fixed!important;left:8px!important;top:-80px!important;z-index:1000!important;padding:8px 12px!important;background:var(--sh-paper)!important;color:var(--sh-ink)!important;border:1px solid var(--sh-ink)!important;font:inherit!important;text-decoration:none!important}
   #skipToSearch:focus{top:8px!important;outline:2px solid var(--sh-ink)!important;outline-offset:2px!important}
 }
