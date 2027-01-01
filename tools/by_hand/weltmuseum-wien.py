@@ -3,16 +3,16 @@ revised by Gottfried Semper from 1869; built 1902 to 1907, interior finished 192
 
 OpenStreetMap outlines the Corps de Logis well (relation "Weltmuseum" / "Corps de Logis": the square block with its
 light wells, the porch on Heldenplatz, and at its north-east end the first stretch of the Neue Burg's curved range),
-but stands it all on one block 35.5 m high. Here the outline is kept and the block rebuilt from photographs: the
-Heldenplatz front head-on (Wikimedia Commons, "Weltmuseum Wien.jpg" and "Weltmuseum, Wien 1.jpg") and from above
-(the Burghauptmannschaft's balloon photograph of the Corps de Logis, 2006). The front is 67 m long between two corner
-pavilions with pediments, the middle recessed behind a balustrade, a one-storey porch of three arches before it;
-behind the balustrade a tall dark roof with a raised glazed middle (over the Lichthof) and a small pyramidal lantern.
-Measured from the outline: front 67 m, depth 61 m, pavilions 14 m wide and 4 m forward, porch 17 by 6.6 m.
-Measured from the head-on photographs at the front's 67 m: balustrade 26.3 m, pavilion cornice 27 m, pediments 30 m,
-porch 9 m (OpenStreetMap also gives 9). OpenStreetMap's 35.5 m (roof) and 41 m (lantern) set the roof heights.
-Estimated: the roof's shape and the size of the glazed middle and lantern (balloon photo only); the pavilion at the
-Burggarten corner (no photograph of that side seen), drawn at the cornice; the curved range of the Neue Burg at 25 m, flat (its roof left off).
+but stands it all on one block 35.5 m high. Here the outline is kept and the heights are measured: Austria's open laser
+survey (BEV, 1 m surface model), above the pavement of Heldenplatz. Walls to the balustrade 30.3 m; the two long side ranges
+under hipped roofs with ridges at 34.8 m; the roofs of the front and back ranges rising inwards to 35.1 m; the glazed
+pyramid over the Lichthof from there to 40.5 m; the porch 11 m; the square bay beside the front 30.7 m, its roof 33 m; the
+curved range 30.5 m at the eaves and 33.3 m at the ridge. The surface model and basemap.at's aerial give the roof shapes.
+Photographs: the Heldenplatz front straight on (the museum's press page), from the south-west beside the Burgtor
+(Pexels), and from above over the Burgring (Deutschlandfunk Kultur): a front of 67 m between two corner pavilions 14 m wide
+and 4 m forward, each with a pediment, and a porch of three arches. Scaled from the first: the pediments' tips at 34.5 m.
+The four small light wells are in the outline only. The curved range is drawn as far as the mapped outline of the first
+stretch goes, and the garden wing of the Neue Burg, which the east range runs on into, is not drawn.
 `along` runs north-east along the Heldenplatz front, towards the Neue Burg; `out` runs south-east, away from the
 square: the front wall stands at out = -38.3, the Burggarten side at out = 23, the Burgring side at along = -43.2.
 """
@@ -38,25 +38,36 @@ OUTLINE = [[[16.364425, 48.205278], [16.364559, 48.205165], [16.36438, 48.205146
 def draw(h):
     s = h.site(48.5, 48.2049, 16.36389)
     part = h.part
+    wall = 30.3
     p = []
     # The square block, to the top of the balustrade.
-    p.append(part(s.box(-43.2, 23.5, -38.3, 23.0), 0, 26.3))
-    # The two pavilions of the Heldenplatz front, 4 m forward, each under a pediment whose roof runs back.
+    p.append(part(s.box(-43.2, 23.5, -38.3, 23.0), 0, wall))
+    # The two pavilions of the Heldenplatz front, 4 m forward, each with its pediment.
     for a0, a1 in ((-42.9, -28.9), (10.3, 24.2)):
-        p.append(part(s.box(a0, a1, -42.2, -22.0), 0, 27.0))
-        p.append(part(s.box(a0, a1, -42.2, -22.0), 27.0, 30.0, 3.0, 'gabled'))
+        m = (a0 + a1) / 2
+        p.append(part(s.box(a0, a1, -42.2, -38.0), 0, wall + 0.5))
+        p.append(s.slope(((a0, -42.2), (a0, -40.6)), ((m, -42.2), (m, -40.6)), wall + 0.5, 34.5))
+        p.append(s.slope(((a1, -42.2), (a1, -40.6)), ((m, -42.2), (m, -40.6)), wall + 0.5, 34.5))
     # The pavilion at the corner of the Burgring and the Burggarten, 4 m forward on the garden side.
-    p.append(part(s.box(-43.0, -28.8, 8.0, 27.0), 0, 27.0))
+    p.append(part(s.box(-43.0, -28.8, 22.0, 27.0), 0, wall))
+    # The long roofs over the two side ranges, front to back.
+    p.append(part(s.box(-42.9, -29.0, -40.6, 26.7), wall, 34.8, 4.5, 'hipped'))
+    p.append(part(s.box(10.3, 23.5, -40.6, 23.0), wall, 34.8, 4.5, 'hipped'))
+    # Between them: the roofs of the front and back ranges rising inwards, the middle, and the glazed pyramid.
+    p.append(s.slope(((-29.0, -37.3), (10.3, -37.3)), ((-29.0, -20.0), (10.3, -20.0)), wall, 35.1))
+    p.append(part(s.box(-29.0, 10.3, -20.0, 5.5), wall, 35.1))
+    p.append(s.slope(((-29.0, 22.0), (10.3, 22.0)), ((-29.0, 5.5), (10.3, 5.5)), wall, 35.1))
+    p.append(part(s.box(-20.0, 1.0, -18.5, 2.5), 35.1, 40.5, 5.4, 'pyramidal'))
     # The porch of three arches before the entrance.
-    p.append(part(s.box(-17.8, -0.7, -45.0, -38.3), 0, 9.0))
-    # The roof behind the balustrade, its raised glazed middle over the Lichthof, and the lantern.
-    p.append(part(s.box(-41.5, 22.0, -36.5, 21.5), 26.3, 33.5, 7.2, 'mansard'))
-    p.append(part(s.box(-21.0, 2.5, -18.0, 6.0), 33.5, 36.5, 3.0, 'hipped'))
-    p.append(part(s.box(-12.8, -5.8, -9.5, -2.5), 36.5, 41.0, 2.5, 'pyramidal'))
-    # The first stretch of the Neue Burg's curved range, where it meets the Corps de Logis.
-    wing = s.ring([(23.5, -42.2), (24.2, -42.2), (24.5, -26.8), (30.5, -27.3), (38.2, -18.9), (43.7, -14.1),
-                   (49.5, -10.0), (57.6, -5.2), (56.7, 10.8), (45.4, 3.6), (23.1, -13.7)])
-    p.append(part(wing, 0, 25.0))
+    p.append(part(s.box(-17.8, -0.7, -45.0, -38.3), 0, 11.0))
+    # The square bay beside the front, and the first stretch of the Neue Burg's curved range.
+    p.append(part(s.box(23.5, 32.0, -37.9, -27.3), 0, 33.0, 2.3, 'pyramidal'))
+    outer = [(30.5, -27.3), (38.2, -18.9), (43.7, -14.1), (49.5, -10.0), (57.6, -5.2)]
+    inner = [(23.5, -13.4), (33.9, -5.1), (39.6, -0.7), (45.4, 3.6), (56.7, 10.8)]
+    p.append(part(s.ring([(23.5, -27.3)] + outer + inner[::-1]), 0, 30.5))
+    p.append(s.slope(((23.5, -27.3), outer[0]), (inner[0], (23.6, -13.3)), 30.5, 33.3))
+    for n in range(4):
+        p.append(s.slope((outer[n], outer[n + 1]), (inner[n], inner[n + 1]), 30.5, 33.3))
     # Its mark: the Heldenplatz front, the two pediments, the balustraded middle and the porch of three arches.
     mark = ['.#.......#.',
             '###.....###',

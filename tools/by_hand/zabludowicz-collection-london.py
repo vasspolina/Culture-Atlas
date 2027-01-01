@@ -13,7 +13,7 @@ geograph.org.uk - 5148624.jpg") and of the front and east side from the south-ea
 21.5 m front: column tops at 12.2 m, the cornice at 14 m, the pediment apex at about 19.4 m; the brick body's eaves at
 about 13 m with its ridge at about 18.5 m. The portico is about 3.5 m deep and 9.6 m wide between the end bays, the
 columns about 1.1 m across. The L-shaped building mapped behind the chapel to the north is not drawn: no photograph
-seen shows it. `along` runs east along the street front from the south-west corner; `out` runs south, to the road,
+seen shows it. The flat brick strips between the bays of the sides are left out. `along` runs east along the street front from the south-west corner; `out` runs south, to the road,
 so the building lies at negative `out`.
 """
 
@@ -27,12 +27,6 @@ def draw(h):
     P = 3.5                  # depth of the portico and the stone front
     # The brick body behind the stone front, under its pitched roof running back from the pediment.
     p.append(part(s.box(0.4, W - 0.4, -D, -P), 0, 18.5, 5.5, 'gabled'))
-    # The pilaster strips between the six bays of each brick side, up to the cornice.
-    bay = (D - P) / 6
-    for i in range(1, 6):
-        o = -P - i * bay
-        p.append(part(s.box(0.1, 0.4, o - 0.35, o + 0.35), 0, 13.0))
-        p.append(part(s.box(W - 0.4, W - 0.1, o - 0.35, o + 0.35), 0, 13.0))
     # The solid end bays of the temple front, each side of the portico.
     p.append(part(s.box(0, 5.95, -P, 0), 0, 12.2))
     p.append(part(s.box(15.55, W, -P, 0), 0, 12.2))

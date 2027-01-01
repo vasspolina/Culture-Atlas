@@ -5,43 +5,53 @@ building north-west of the tower, on the Flora Street side of its plaza, rebuilt
 opening in December 1998. It holds the whole pavilion (galleries on both floors, a mezzanine and a skybridge under the
 glass roof), not part of the tower, so it is drawn on its own; the tower and its podium are not drawn here.
 
-Sources: OpenStreetMap (way 450893357, tagged with the museum's name, address and Wikidata Q7833157; it shares only a
-wall with the tower's podium, way 1052121998), Esri World Imagery at zoom 19 (one long glazed hipped roof over the
-whole building, hipped at both ends, inside a stone-coloured parapet frame, crossed by a bar about 30 m from the
-Flora Street end), and Wikipedia (two floors, mezzanine, skybridge). The footprint is OpenStreetMap's, which agrees
-with the aerial: a rectangle 68.5 by 18.2 m. No heights are published: walls about 9 m (two gallery floors), glass
-roof rising to about 14 m, both estimated.
+It is a closed box of red-brown granite round a low glazed roof. In the middle of each long side an open frame in the
+shape of a gable stands on the parapet, and a beam joins the two points across the roof. The museum's newer second
+site, by Morphosis in Richardson, is another building.
 
-Frame: `along` runs with the long side, bearing 44.4 (from the south-west end towards Flora Street, NE), from the
-west corner; `out` runs square to it, positive to the south-east (towards the tower).
+Sources: OpenStreetMap (way 450893357, tagged with the museum's name, address and Wikidata Q7833157) for the place and the
+width, 18.2 m. Its length, 68.5 m, takes in the steps at the ends: on the Esri World Imagery aerial (zoom 19) the building
+is 59 to 60 m long, which is used here; the aerial also shows the glazed hipped roof, the beam and the two frames, about
+15 m long. Photographs by Mary Ann Sullivan (Bluffton University) of the Flora Street side, the corner with the
+museum's name and the plaza side; whichmuseum.com for the same corner.
+Estimated: the parapet 10 m above Flora Street, scaled from the street door (the plaza side is a storey higher, and looks
+about 6.5 m high); the frame's point 4.2 m above it, scaled from the plaza photograph; the glass roof 2 m, low because
+the photograph shows only sky through the frame.
+
+Frame: `along` runs with the long side, bearing 44.4, `out` square to it, positive to the south-east (towards the
+tower); both from the west corner of the mapped outline.
 """
 
 
 def draw(h):
     s = h.site(44.4, 32.7877468, -96.7999622)
     P = h.part
-    L, W = 68.5, 18.2
+    A, B, W, c, top = 5.0, 64.5, 18.2, 34.8, 10.0      # the two ends, the width, the middle, the parapet
     parts = [
-        # two-storey stone box with its parapet frame
-        P(s.box(0, L, 0, W), 0, 9.0),
-        # the long glazed hipped roof inside the parapet
-        P(s.box(1.6, L - 1.6, 1.6, W - 1.6), 9.0, 14.0, 5.0, 'hipped'),
-        # the cross bar over the roof, about 30 m from the Flora Street end
-        P(s.box(37.6, 39.0, 1.0, W - 1.0), 9.0, 11.5),
-        # low entrance block at the south-west corner
-        P(s.box(-2.5, 0, 12.0, 18.2), 0, 4.0),
+        P(s.box(A, B, 0, W), 0, top),
+        # the low glazed roof inside the parapet
+        P(s.box(A + 1.6, B - 1.6, 1.6, W - 1.6), top, top + 2, 2.0, 'hipped'),
+        # the beam between the points of the two frames
+        P(s.box(c - .6, c + .6, 1, W - 1), top + 3, top + 4.2),
     ]
-    o = [s.ring([(0, 0), (L, 0), (L, W), (0, W)])]
+    # the open gable frames on the two long parapets: a low block at each end, the rafters in steps
+    for o0, o1 in ((0, 1.1), (W - 1.1, W)):
+        for side in (-1, 1):
+            parts.append(P(s.box(*sorted((c + side * 7.5, c + side * 4.2)), o0, o1), top, top + 1.5))
+            for k in range(6):
+                a0, a1, z = 4.2 - .7 * k, 3.5 - .7 * k, top + .45 * (k + 1)
+                parts.append(P(s.box(*sorted((c + side * a0, c + side * a1)), o0, o1), z, z + 1.5))
+    o = [s.box(A, B, 0, W)]
     g = [
-        '...........',
-        '..#######..',
-        '.#########.',
+        '.....#.....',
+        '....#.#....',
+        '..##...##..',
         '###########',
-        '#.#.#.#.#.#',
-        '#.#.#.#.#.#',
         '###########',
-        '#.#.#.#.#.#',
-        '#.#.#.#.#.#',
+        '#...###...#',
+        '#...###...#',
         '###########',
+        '###########',
+        '#.#.###.#.#',
     ]
     return {'o': o, 'p': parts, 'v': 134, 'g': g}

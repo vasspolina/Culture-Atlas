@@ -1,11 +1,11 @@
 """Zuzeum, Riga: the old cork factory (Edmund von Trompowsky, 1910) rebuilt as an art centre by Annvil in 2020, as the
 project's published notes give it: low brick halls under roof lights, the factory chimney rising out of them, and a roof
-terrace that carries the name in big letters.
+terrace (the name in big letters on it is left out).
 
-The plan is OpenStreetMap's outline. The roof lights, chimney, stair house, terrace and sign are placed from the aerial
+The plan is OpenStreetMap's outline. The roof lights, chimney, stair house and terrace are placed from the aerial
 picture (Esri) and the architects' own aerial views and drawing (ArchDaily). No height is published. Brick walls of about
-7 to 8 m are scaled from the window bays in a street view (Flickr); the chimney (about 30 m) and the sign (13 m at its
-top) are in proportion to them in the aerial view, so all are estimates.
+7 to 8 m are scaled from the window bays in a street view (Flickr); the chimney (about 30 m)
+is in proportion to them in the aerial view, so all are estimates.
 `along` runs east-north-east, away from Lacplesa iela (bearing 75), `out` runs south-south-east, to the car park.
 """
 
@@ -46,22 +46,14 @@ def draw(h):
         p.append(roof(box(a, a + 6.0, o, o + 7.0), 6.8, 10.0, 2.4, 'skillion', 165))
     for a in (-19.5, -10.5, 3.0, 13.5):
         p.append(roof(box(a, a + 5.5, -5.6, 0.6), 6.8, 9.6, 2.2, 'skillion', 345))
-    # The sign: four steel posts, two rails, six letters.
-    for a in (-23.0, -18.2, -13.4, -8.6):
-        p.append(part(box(a - 0.2, a + 0.2, 10.4, 10.8), 6.9, 13.0))
-    p.append(part(box(-23.0, -8.6, 10.5, 10.7), 8.4, 8.7))
-    p.append(part(box(-23.0, -8.6, 10.5, 10.7), 12.2, 12.5))
-    for i in range(6):
-        a = -22.4 + i * 2.3
-        p.append(part(box(a, a + 1.7, 10.8, 11.0), 9.1, 11.9))
     outline = ring([(1.2, -31.1), (28.1, -32.4), (28.6, -22.1), (27.3, -14.1), (27.4, 15.6), (3.5, 16.7), (4.1, 34.9), (-7.3, 35.4), (-8.0, 17.2),
                     (-34.3, 18.1), (-29.7, 6.9), (-25.9, -15.2), (1.8, -16.2)])
-    # The chimney, the sign on the roof, the arched windows of the street corner.
+    # The chimney over the roofs, the arched windows of the street corner.
     mark = ['.#.........',
             '.#.........',
-            '.#.#######.',
-            '.#.#.#.#.#.',
-            '.#.#######.',
+            '.#.........',
+            '.#.........',
+            '.#.........',
             '.#..#...#..',
             '###########',
             '##.##.##.##',

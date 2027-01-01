@@ -1,51 +1,53 @@
 """San Carlos Institute, 516 Duval Street, Key West, Florida (Francisco Centurion, opened 10 October 1924; the facade
 partly collapsed in 1981, restored and reopened in January 1992).
 
-A two-storey Cuban baroque block on Duval Street: a three-bay front with three arches on the ground floor, a wrought
-iron balcony across the first floor, a deep cornice, and over the middle bay a scrolled pediment carrying the Cuban arms,
-flanked by two pedestals with urns, with plain pedestals at the corners. The 375-seat auditorium lies behind the front.
+A two-storey Cuban baroque block on Duval Street: the upper floor stands over an open arcade of three arches along the
+pavement, with the doors in a wall behind it. The front block has a flat roof, higher in the middle; the auditorium
+behind it is as wide as the front and has one long gabled roof.
 
-Sources: OpenStreetMap way 495116921 "San Carlos Institute" (wikidata Q22058823), a clean rectangle 16.2 m along Duval
-by 28.5 m deep, taken as the outline. Photographs seen: Wikimedia Commons "San Carlos Institute Exterior 1.jpg" (the
-whole Duval front, straight on) and "San Carlos Institute Exterior 2.jpg" (the pediment and urns). Published: two
-storeys, the dates, the 375 seats (Wikipedia, institutosancarlos.org, hmdb.org). Estimated: every height, scaled from
-the front photograph on the 16.2 m frontage: cornice 12.5 m, corner pedestals 13.8 m, pediment 14.3 m, urns 14.6 m,
-balcony at 7 m. No photograph of the back or an aerial with shadows was seen: the depth of the two-storey front range
-(9 m) and the auditorium roof behind it (flat, 11 m) are guesses.
+Place: OpenStreetMap puts the name "San Carlos Institute" on way 495116921, which is the plain white one-storey shop
+beside it. The Institute is the next building to the north-west, ways 495116917 (front) and 495116920 (auditorium). The
+photographs of the front show the white shop on its left and a narrow passage and a grey gabled shop on its right, as the
+aerial does; and the laser survey finds the building of the photographs' height there, and only 4.5 m at the other.
 
-Frame: h.site(145.5) at the north corner of the front, -81.8025606, 24.555386: `along` runs south-east down Duval
-Street along the front, `out` runs south-west into the building, in metres.
+Sources: those two ways for the outline, 15.2 m along Duval by 48.5 m deep. Heights measured: USGS 3DEP laser survey (Florida
+Keys, NOAA 2019), above the pavement: front wall 12.9 m, terrace behind it 11.9 m, middle roof 13.9 m, the link to the
+auditorium 12.2 m, auditorium eaves 12.0 m and ridge 15.8 m. Photographs of the front straight on and from both sides
+(imaginoso.com, TripAdvisor, placestogobuildingstosee.blogspot.com, Alamy), scaled on the 15.2 m front: piers, arch heights
+4.7 m (drawn with straight heads), upper floor from 5.6 m. Estimated: the depth of the arcade, 3 m. The balcony, urns, scrolled pediment and roof
+machinery are left out.
+
+Frame: h.site(145.5) at the east corner of the front, -81.8025606, 24.555386: `along` runs south-east down Duval Street,
+so the building lies at along -15.2 to 0; `out` runs south-west into the building, in metres.
 """
 
 LAT, LON = 24.555386, -81.8025606
-W, D = 16.2, 28.5
+W, D = -15.2, 48.5
+ARCADE = 3.0
 
 
 def draw(h):
     s = h.site(145.5, LAT, LON)
     part = h.part
     p = [
-        part(s.box(0, W, 0, 9), 0, 12.5),                # two-storey front range to the top of the cornice
-        part(s.box(0.2, W - 0.2, 9, D), 0, 11.0),        # auditorium behind (height estimated)
-        part(s.box(-0.3, W + 0.3, -0.6, 1.0), 11.8, 12.6),   # the deep cornice
-        part(s.box(0.2, W - 0.2, -1.0, 0), 7.0, 7.3),    # balcony slab across the first floor
-        part(s.box(0.2, W - 0.2, -1.0, -0.9), 7.3, 8.3),  # its railing
-        part(s.box(6.2, 10.0, -0.3, 0.8), 12.5, 13.7),   # scrolled pediment over the middle bay
-        part(s.box(7.0, 9.2, -0.3, 0.8), 13.7, 14.3, 0.6, 'gabled'),  # its crest with the arms
+        part(s.box(W, 0, ARCADE, 19.5), 0, 5.6),           # ground floor behind the arcade
+        part(s.box(W, 0, 0.9, 19.5), 5.6, 11.9),           # upper floor, out over the arcade
+        part(s.box(W, 0, 0, 0.9), 4.6, 12.9),              # the front wall, from the arches to above the terrace
+        part(s.box(-11.6, 0, 3.6, 19.5), 11.9, 13.9),      # the higher middle roof
+        part(s.box(-12.4, -2.6, 19.5, 22.5), 0, 12.2),     # the link
+        part(s.box(W, 0, 22.5, D), 0, 15.8, 3.8, 'gabled'),  # the auditorium
+        part(s.box(W, W + 0.5, 0.9, ARCADE), 0, 5.6),      # end walls of the arcade
+        part(s.box(-0.5, 0, 0.9, ARCADE), 0, 5.6),
     ]
-    for a in (5.1, 11.1):                                 # pedestals flanking the pediment, with urns
-        p.append(part(s.box(a - 0.5, a + 0.5, -0.4, 0.6), 12.5, 13.8))
-        p.append(part(s.circle(a, 0.1, 0.35, 16), 13.8, 14.6, 0.5, 'dome'))
-    for a in (0.6, W - 0.6):                              # plain corner pedestals
-        p.append(part(s.box(a - 0.6, a + 0.6, -0.4, 0.8), 12.5, 13.8))
+    for a0, a1 in ((W, -13.7), (-10.8, -9.0), (-6.2, -4.4), (-1.5, 0)):    # the four piers
+        p.append(part(s.box(a0, a1, 0, 0.9), 0, 4.6))
     return {
-        'o': [s.box(0, W, 0, D)],
+        'o': [s.box(W, 0, 0, D)],
         'p': p,
         'v': 235.5,
         'g': [
-            '....#.#....',
-            '...#####...',
-            '#.#######.#',
+            '....###....',
+            '###########',
             '###########',
             '#.#..#..#.#',
             '#.#..#..#.#',
