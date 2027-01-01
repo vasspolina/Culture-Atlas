@@ -3,12 +3,12 @@ an arts centre since 2002 with a new entrance by Arata Isozaki.
 
 Three rows of long brick halls of one storey with a higher block at each end, streets between them, low lodges at the
 four corners, two stair towers and two tall towers: a square one on Carrer de Mexic and a slender one with a loggia, a
-round balcony and a blue cone. In front stand Isozaki's white stone wall and his glass roof on two branching steel trunks.
+round balcony and a blue cone. In front stands Isozaki's glass roof on two branching steel trunks.
 Measured: the plan (Spanish cadastre); the heights of the front row, the towers, the stair towers and the glass roof,
 and the plan of that roof, read off the scaled sections and plan of the project (archdaily.com, 912598); the state
 lidar agrees on the halls. Estimated: the rear lodges, the glass roofs over the streets and the exact spread of the
 branches. The ground falls about 2 m to the north-west, which the model levels. The court of the entrance lies below
-the ground and is not drawn, nor are the brick pinnacles and stepped battlements on every wall.
+the ground and is not drawn, nor are the garden walls, the corner gates, the brick pinnacles and stepped battlements on every wall.
 
 `along` runs north-east with the entrance front and `out` south-east from it, in metres from 41.3715, 2.1494.
 """
@@ -44,15 +44,11 @@ def draw(h):
     hall(-39.0, -23.7, 7.6, 27.6, *HIGH)
     hall(-23.7, 15.0, 7.5, 27.5, *LOW)
     hall(15.0, 30.3, 7.3, 27.5, *HIGH)
-    # The four corner lodges and the walls with the gates across the corners.
+    # The four corner lodges.
     hall(-45.7, -40.3, 7.8, 20.6, 6.0, 7.1, .4)
     hall(31.5, 37.2, 7.3, 20.3, 4.3, 5.1, .4)
     hall(31.8, 37.4, -39.6, -27.0, 4.3, 5.1, .4)
     hall(-45.8, -40.3, -39.5, -26.7, 4.3, 5.1, .4)
-    for (a, b), (c, d) in (((-45.7, 20.6), (-39.0, 27.6)), ((37.2, 20.3), (30.3, 27.5)),
-                           ((37.4, -39.6), (30.6, -46.9)), ((-45.8, -39.5), (-39.0, -46.8))):
-        k = .35 if d > 0 else -.35
-        poly([(a, b), (c, d), (c, d - k), (a, b - k)], 0, 2.8)
     # The two stair towers, and the three-sided porches of the halls.
     hall(-36.8, -31.0, 0.7, 7.6, 13.2, 14.5, .5)
     hall(-36.5, -30.9, -26.7, -19.6, 13.2, 14.5, .5)
@@ -89,11 +85,7 @@ def draw(h):
     p.append(part(s.circle(a, o, .75, 16), 23.2, 25.6, .7, 'dome'))
     p.append(part(s.circle(a, o, .55, 8), 25.6, 30.4, 4.4, 'cone'))
 
-    # Isozaki's wall along the avenue, the walled garden, and the glass roof on its two trunks.
-    box(-38.6, 29.0, 44.8, 45.2, 0, 1.2)
-    garden = part(s.box(-31.4, -13.7, 34.1, 39.7), 0, 1.3)
-    garden[0].append(s.box(-31.0, -14.1, 34.5, 39.3))
-    p.append(garden)
+    # Isozaki's glass roof on its two trunks.
     GLASS = [(18.8, 29.8), (33.2, 34.6), (28.4, 49.1), (13.9, 44.2)]
     poly(GLASS, 7.7, 7.9)
     for (a, o), ends in (((24.8, 35.9), ((19.4, 32.6), (25.2, 32.4), (31.2, 36.0), (28.0, 40.2))),

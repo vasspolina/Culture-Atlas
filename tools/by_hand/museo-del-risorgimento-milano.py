@@ -7,9 +7,10 @@ court to the south. Under one skin of red tiles.
 Measured: the plan, both courts and the eaves (15.5 m on the street, 14.9 m on the garden) from the Lombardy region's town
 map, which OpenStreetMap does not have; the stair and lift head between the courts, 18.4 m. The roofs' ridges are read off the
 region's aerials of 2015 and 2021, which lean opposite ways.
-Estimated: the roofs' rise (about 22 degrees), and the porch of columns with its balcony, scaled from photographs. The
+Estimated: the roofs' rise (about 22 degrees). The
 south-west corner's roof has more hips than the plain one drawn.
-Left out: the small wings in the garden behind, which no photograph shows, and the court's arcade.
+Left out: the small wings in the garden behind, which no photograph shows, the court's arcade, and the columns
+and balcony round the street door.
 
 Frame: `along` runs south-south-east (146.7 degrees) down Via Borgonuovo; `out` runs west-south-west, away from the street.
 """
@@ -35,10 +36,6 @@ def draw(h):
         [[s.ring([(16.3, -9.0), (21.5, -9.0), (20.4, 7.6), (15.9, 7.4)])], 15.3, 17.2, 1.7, 'skillion', (b + 180) % 360, 0],
         ridge([(-0.4, 12.4), (20.0, 12.9), (19.8, 22.0), (-0.6, 20.3)], 14.9, 1.8, 90, 'hipped'),
         h.part(s.ring([(6.1, -7.6), (10.1, -7.3), (9.7, -3.7), (5.8, -4.0)]), 15.0, 18.4),                                                # stair head
-        # the porch over the street door
-        h.part(s.box(-8.0, -1.2, -14.2, -12.8), 6.0, 7.2),
-        h.part(s.box(-7.6, -6.6, -14.0, -12.8), 0, 6.0),
-        h.part(s.box(-2.6, -1.6, -14.0, -12.8), 0, 6.0),
     ]
     o = [s.ring([(-20.4, -12.9), (21.7, -12.8), (20.4, 7.6), (16.2, 7.4), (15.9, 13.0), (19.9, 13.1), (19.6, 21.3), (-0.1, 19.5), (0.4, 13.1),
                  (-23.4, 10.1), (-22.3, 1.0), (-21.2, -1.0), (-20.8, -6.4)]),
