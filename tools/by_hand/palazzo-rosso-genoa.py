@@ -5,8 +5,7 @@ Plan: OpenStreetMap's outline and light court: a block 26 m wide and 29 m deep, 
 court near the south end, closed there by a lower screen of loggias between two wings. The roof is from the
 straight-down aerial (Esri World Imagery): one broad hipped roof over the street range, two narrower ones over the
 wings. No published height was found: the heights are estimated from the front, scaled by its width, as seen level from
-the hill in "Palazzo Rosso - veduta con città.jpg" (Wikimedia Commons): eaves about 28 m, the balconies of the two
-main floors at about 8.5 and 18 m. The south side (two wings an attic taller than the loggias between them) is from
+the hill in "Palazzo Rosso - veduta con città.jpg" (Wikimedia Commons): eaves about 28 m. The south side (two wings an attic taller than the loggias between them) is from
 "Palazzo Rosso - facciata interna - foto 1.jpg" there. The neighbours (Palazzetto Rosso, Palazzo delle Torrette) and
 the small bridge to the west are left out.
 
@@ -26,15 +25,9 @@ def draw(h):
         part(s.box(7.6, a1, 5.5, back), 0, eave),            # east wing
         part(s.box(-1.4, 7.6, 14.2, 17.9), 0, 25.0),         # the loggias between the wings
         part(s.box(-1.7, 7.9, 14.0, 18.5), 25.0, 25.5),      # and their eaves
-        part(s.box(-2.2, 8.4, 17.9, 19.2), 9.0, 10.0),       # the lower loggia's balcony
-        part(s.box(-1.6, 7.8, 17.9, 19.0), 18.4, 19.4),      # the upper one's
     ]
-    # The street front: the plinth course, the two long balconies and the cornice.
+    # The eaves.
     p += [
-        part(s.box(a0 - 0.3, a1 + 0.3, front - 0.4, front), 7.6, 8.4),
-        part(s.box(-2.0, 8.3, front - 1.1, front), 8.4, 9.4),
-        part(s.box(a0 - 0.3, a1 + 0.3, front - 0.4, front), 17.2, 17.8),
-        part(s.box(-2.8, 9.1, front - 1.1, front), 17.8, 18.8),
         part(s.box(a0 - 0.7, a1 + 0.7, front - 0.9, 5.8), eave, eave + 0.7),
         part(s.box(a0 - 0.7, -0.9, 5.5, back + 0.6), eave, eave + 0.7),
         part(s.box(7.1, a1 + 0.7, 5.5, back + 0.6), eave, eave + 0.7),

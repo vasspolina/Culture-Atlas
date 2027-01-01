@@ -7,8 +7,9 @@ a slightly wider cross wing.
 Measured: the plan, from OpenStreetMap (way 86952796), which agrees with Esri's aerial view. The architect and the dates
 are from published accounts and Wikipedia.
 Estimated: the heights, scaled from the straight-on photograph of the front (23 m wide): cornice 14.8 m, pediment 17.6 m;
-the roofs and the lantern from the aerial view. The rear part is given the height of the front; no photograph of the
-sides or back was found. Seen: the front (day and night) and the aerial view.
+the roofs and the lantern from the aerial view, an old oblique air photograph from the front and a distant view of the front with the
+lantern above the pediment (about 6 m wide, its top near 20 m). The rear part is given the height of the front. The centre
+projects only about a metre: its upper columns stand against the wall, so it is drawn as one plain block.
 
 `along` runs north-north-east with the front (bearing 20.6), `out` runs from the front into the square.
 """
@@ -30,14 +31,11 @@ def draw(h):
         p.append(part(box(a0, a1, o0, o1), 0, 14.8))
         roof(box(*((a0, -4) if a0 < 0 else (2, a1)), o0, o1), 14.8, 16.8, 2, 'hipped')
     roof(box(-13, 10.7, -4.7, 18.7), 14.8, 18.6, 3.8, 'hipped')
-    p.append(part(box(-3.8, 1.2, 4, 9), 17, 19.4))
-    roof(box(-3.8, 1.2, 4, 9), 19.4, 20.4, 1, 'pyramidal')
-    # The centre of the front: rusticated ground floor with the balcony, columns above, the pediment.
+    p.append(part(box(-4.3, 1.9, 3, 9.2), 17, 18.6))
+    roof(box(-4.3, 1.9, 3, 9.2), 18.6, 20.2, 1.6, 'pyramidal')
+    # The centre of the front, a shallow projection, and its pediment.
     m = -1.3
-    p.append(part(box(m - 5.4, m + 5.4, 18.3, 19.7), 0, 8.2))
-    p.append(part(box(m - 5.4, m + 5.4, 18.3, 18.8), 8.2, 13.6))
-    for d in (-4.8, -1.6, 1.6, 4.8):
-        p.append(part(box(m + d - .4, m + d + .4, 18.8, 19.5), 8.2, 13.6))
+    p.append(part(box(m - 5.4, m + 5.4, 18.3, 19.7), 0, 13.6))
     p.append(part(box(m - 5.7, m + 5.7, 17.8, 19.9), 13.6, 15.2))
     roof(box(m - 5.9, m + 5.9, 12, 20), 15.2, 17.6, 2.4, 'gabled', None, 1)
     p.append(part(box(m - 3, m + 3, 19.7, 21.6), 0, .8))

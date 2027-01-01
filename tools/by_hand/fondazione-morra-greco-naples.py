@@ -15,18 +15,19 @@ Palazzo Caracciolo di Avellino (way 271236135), with no height, and maps Strada 
 passes the wing's north end.
 
 Published: the plan, taken from the mapped outline (about 41.7 m by 10.2 m), and the four floors above ground.
-Estimated from the photograph: the eaves at 18 m, a hipped roof rising 2 m, and the passage under the north end
-about 5 m high. The pilasters, blind arches and balcony are left out as facade ornament. The palace blocks on the
+The foundation's own straight-on photographs of the front (history page) show a plain bay at the south end, then arches, the
+last of them, at the north end, open over the street. Taking the bays as about 5.75 m (the front's length), the eaves come to
+about 22 m, and the open arch to 4.8 m wide and 9 m high, drawn square at 8.5 m. The roof's rise of 2 m is estimated. The pilasters, blind arches and balcony are left out as facade ornament. The palace blocks on the
 other sides of the largo are not drawn: no photograph or source here fixes their massing.
 
 `along` runs north-north-west (bearing 336.3) along the wing, from its south-west corner; `out` runs east-north-east,
 across the wing towards the largo, so the arcaded front is at out = 10.2 and the largo spans out = 11 to 25. Strada
-dell'Anticaglia passes under the wing at along = 40 to 41.7. The pin stands in the largo, about 8 m east of the front.
+dell'Anticaglia passes under the wing at along = 36.4 to 41.2. The pin stands in the largo, about 8 m east of the front.
 """
 
-EAVES = 18.0     # estimated
+EAVES = 22.0     # from the bays in the photograph
 ROOF = 2.0       # estimated
-PASSAGE = 5.0    # estimated, the arch over Strada dell'Anticaglia
+PASSAGE = 8.5    # from the photograph, the arch over Strada dell'Anticaglia
 
 
 def draw(h):
@@ -35,9 +36,10 @@ def draw(h):
     outline = s.ring([(0.0, 0.0), (39.9, 0.0), (41.7, 0.0), (41.7, 10.1), (39.8, 10.2), (-1.0, 10.2)])
     p = [
         # The wing south of the street, to the eaves.
-        part(s.ring([(0.0, 0.0), (39.9, 0.0), (39.8, 10.2), (-1.0, 10.2)]), 0, EAVES),
+        part(s.ring([(0.0, 0.0), (36.4, 0.0), (36.4, 10.2), (-1.0, 10.2)]), 0, EAVES),
         # The north end, carried on the arch over Strada dell'Anticaglia.
-        part(s.ring([(39.9, 0.0), (41.7, 0.0), (41.7, 10.1), (39.8, 10.2)]), PASSAGE, EAVES),
+        part(s.ring([(36.4, 0.0), (41.7, 0.0), (41.7, 10.1), (36.4, 10.2)]), PASSAGE, EAVES),
+        part(s.ring([(41.2, 0.0), (41.7, 0.0), (41.7, 10.1), (41.2, 10.1)]), 0, PASSAGE),
         # The tiled roof over the whole wing.
         part(outline, EAVES, EAVES + ROOF, ROOF, 'hipped'),
     ]

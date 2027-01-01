@@ -4,7 +4,7 @@ Turner, built 1932 to 1933; restored and opened as a museum by David Chipperfiel
 From the photograph on Huqiu Road (Wikimedia Commons, "RAM_building.jpg", taken from the south-west), the building's
 Wikipedia article, and OpenStreetMap's footprint (way 446934758, "亚洲文会大楼", 20 虎丘路, 6 levels): a narrow, deep
 brick block, its short front of 12.6 m on Huqiu Road facing west and its long flank of 33 m running east along a lane.
-The front is stepped: a stone ground storey with three arched doors, a stone balcony above them, a tall central bay
+The front is stepped: a stone ground storey with three arched doors (the balcony above them is left out), a tall central bay
 with the arched window, crowned by a gable carrying the society's initials, a lower pier at its north side, and a
 stair and lift block that stands up behind the front at its south corner. The footprint and storey count are mapped;
 the heights are estimated from the photograph (the main cornice about 25 m, the crest about 28 m, the north pier
@@ -27,8 +27,6 @@ def draw(h):
     p.append(part(s.box(0, 3.0, 9.8, W), 0, 25.0))
     # The crest over the central bay, with the society's initials.
     p.append(part(s.box(0, 2.0, 4.6, 8.6), 26.0, 28.0))
-    # The stone balcony over the three arched doors.
-    p.append(part(s.box(-1.2, 0, 3.2, 9.4), 5.0, 7.0))
     # The stair and lift block standing up behind the front at the south corner.
     p.append(part(s.box(3.0, 10.0, 8.4, W), 25.0, 29.5))
     # The rooftop room at the east end, by the terrace.

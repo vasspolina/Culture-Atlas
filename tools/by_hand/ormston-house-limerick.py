@@ -15,8 +15,9 @@ corner shows the seven-bay front and a shorter return of three bays, a flat top 
 course, and no roof visible from the street. The seven-bay front is taken to be the one on Patrick Street, since
 three house plots (9-11) and seven bays need the full 20 m; the two OSM ways are joined so the whole front is drawn.
 
-Estimated from the photograph: the arcade 5.2 m (with its entablature to 5.8 m), first floor to 10.4 m, second
-floor to 14.0 m, cornice and blocking course to 15.4 m. Comerford mentions a flat-roofed recessed top floor of the
+Estimated from the photograph: the arcade with its entablature to 5.8 m, first floor to 10.4 m, second floor to 14.0 m,
+cornice and blocking course to 15.4 m, which is where the walls end. They are drawn plain: the shopfront's slight
+projection, the pilasters, the courses and the cornice are left out. Comerford mentions a flat-roofed recessed top floor of the
 early 1990s; no photograph or aerial view seen shows it, so it is not drawn.
 
 `along` runs south-west down Patrick Street (bearing 218.9) from the corner with Ellen Street; `out` runs square to
@@ -31,21 +32,8 @@ def draw(h):
     part = h.part
     L, D = 20.0, -17.7
     p = []
-    # The limestone shopfront arcade, a little proud of the upper walls on both street fronts.
-    p.append(part(s.box(-0.3, L, D, 0.3), 0, 5.2))
-    # Its entablature, the band between the arcade and the first floor.
-    p.append(part(s.box(-0.45, L, D, 0.45), 5.2, 5.8))
-    # The upper body: the first and second floors.
-    p.append(part(s.box(0, L, D, 0), 5.8, 14.0))
-    # The pilasters on the Patrick Street front: at the ends and either side of the three central bays.
-    for a in (0.0, 5.6, 14.4, 19.4):
-        p.append(part(s.box(a, a + 0.6, -0.25, 0.25), 5.8, 14.0))
-    # The pilasters on the Ellen Street return.
-    for o in (-0.6, -6.0, -11.4, -17.1):
-        p.append(part(s.box(-0.25, 0.25, o, o + 0.6), 5.8, 14.0))
-    # Cornice, then the blocking course over the flat top.
-    p.append(part(s.box(-0.5, L, D, 0.5), 14.0, 14.6))
-    p.append(part(s.box(0, L, D, 0), 14.6, 15.4))
+    # Three storeys, plain walls up to the top of the blocking course, flat on top.
+    p.append(part(s.box(0, L, D, 0), 0, 15.4))
     return {
         'o': [s.box(0, L, D, 0)],
         'p': p,

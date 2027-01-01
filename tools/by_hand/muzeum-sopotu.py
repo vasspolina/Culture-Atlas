@@ -4,7 +4,7 @@ for the museum, opened 2001).
 
 A romantic villa a few steps from the beach: a three-storey rendered house on a red-brick base under a red tiled
 hipped roof with a small octagonal lantern on the ridge; at its west end a half-timbered gabled wing whose corner
-carries an octagonal oriel turret with an onion cap and spire; a one-storey glazed bay with a balustraded terrace on
+carries an octagonal oriel turret with an onion cap; a one-storey glazed bay with a balustraded terrace on
 the garden front (south-south-east); on the street side (Poniatowskiego, north-north-west) a stepped curved gable over
 the stair hall, with the entrance stair and porch beside it.
 
@@ -16,9 +16,10 @@ Sopot 4" and "Muzeum Sopotu, Sopot 2" (street side, curved gable and entrance st
 (hipped main roof, gabled west wing, white terrace at the east corner, a dark flat roof on the low block south-west).
 Published: nothing in metres. Estimated from the photographs, scaled by the one-storey glazed bay (about 4.5 m above
 the terrace floor): terrace and brick base 2.9 m, main eaves 11 m, ridge 16 m, gable wing eaves 12.5 m and apex 15 m,
-turret oriel 10 to 14 m with its spire to 19 m, ridge lantern to 19.5 m. Where the wings divide inside the outline is
+turret oriel 10 to 14 m with its cap to 17 m, ridge lantern to 19.5 m. Where the wings divide inside the outline is
 read from the photographs and the aerial, not mapped. The low flat block on the cadastre outline in front of the west
 wing (south-west corner) is drawn one storey high, as its dark flat roof on the aerial suggests; no photograph shows it.
+The chimneys and the thin spike on the turret's cap are left out.
 
 Frame: h.site(66, 54.44, 18.576): `along` runs east-north-east with the long walls (towards the promenade, al. Wojska
 Polskiego), `out` runs south-south-east, towards the garden; the street is on the -out side. In metres.
@@ -48,16 +49,13 @@ def draw(h):
     p.append(part(s.box(-3.4, 3.4, -4.5, 7.4), 0, 15.0, 2.5, 'gabled'))
     # Little two-storey bay on the west end.
     p.append(part(s.box(-5.0, -3.4, -1.0, 2.0), 0, 7.0, 1.0, 'hipped'))
-    # Octagonal oriel turret at the wing's garden corner: corbelled out from about 10 m, onion cap and spire.
+    # Octagonal oriel turret at the wing's garden corner: corbelled out from about 10 m, onion cap.
     tur = s.circle(3.5, 6.6, 1.2, 8)
     p.append(part(tur, 10.0, 14.0))
     p.append(part(s.circle(3.5, 6.6, 1.1, 8), 14.0, 17.0, 3.0, 'onion'))
-    p.append(part(s.circle(3.5, 6.6, 0.25, 8), 17.0, 19.0, 2.0, 'cone'))
     # Octagonal lantern on the main roof's ridge, onion cap.
     p.append(part(s.circle(5.0, 1.0, 0.9, 8), 14.0, 16.8))
     p.append(part(s.circle(5.0, 1.0, 0.85, 8), 16.8, 19.5, 2.7, 'onion'))
-    # Chimney.
-    p.append(part(s.box(1.0, 1.9, -1.6, -0.7), 13.0, 17.5))
     # Garden front: one-storey glazed bay on the brick base, flat roof at 7.4 m (terrace floor 2.9 m).
     p.append(part(s.ring([(6.7, 6.4), (7.3, 6.4), (8.0, 7.4), (9.4, 7.5), (10.3, 6.4)]), 0, 7.4))
     # Street side: stair hall under the stepped curved gable, projecting to the street; gable top about 15.5 m.

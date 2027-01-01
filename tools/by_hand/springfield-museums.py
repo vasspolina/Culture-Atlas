@@ -8,16 +8,18 @@ Springfield History and the Pynchon building. The pin falls on the Pynchon build
 "The Amazing World of Dr. Seuss Museum"), so that is the one drawn. It stands apart: the brick arcade beside the
 Welcome Center is a covered walk, and OpenStreetMap maps a gap of about 4 m between the two. Nothing else is drawn.
 
-The building is Georgian Colonial Revival: two storeys of grey ashlar on a raised basement, a slate hipped roof with
-three dormers on the front (the middle one arched) and brick chimneys. Each end bay of the front is an open two-storey
-loggia of columns under the main roof and its entablature. The rear wing at the back of the middle is narrower.
+The building is Georgian Colonial Revival: two storeys of grey ashlar on a raised basement. The middle has a slate
+hipped roof with three dormers on the front; the two ends have a lower pitched roof. Each end bay of the front is an
+open two-storey loggia of columns under the roof and its entablature. The rear wing at the back of the middle is narrower.
 
-Sources: OpenStreetMap way 118861656 (outline, 2 levels, no heights), which matches the Esri World Imagery aerial (a
-hipped main block running north-east, a wing behind it to the north-west); a 2023 photograph of the front from the
-Quadrangle lawn (blog "jaxstumpes", 23 Sep 2023); Wikipedia for the architect and date. Published: architect and date
-only. From the outline: the main block, 32.0 by 13.5 m, and the rear wing, 7.9 by 7.3 m. Estimated from the
-photograph, scaled by the 32 m front: the basement 1.2 m, the eaves at 10 m, the ridge at 15 m, the loggias 6.5 m wide
-and 3 m deep, the dormers and chimneys. The rear wing's height is estimated, as no photograph of the back was seen.
+Sources: OpenStreetMap way 118861656 (outline, 2 levels, no heights); the Esri World Imagery aerial, which shows the
+higher hipped roof over the middle 17 m, the lower ridge running out to both ends, and the wing behind; photographs of
+the front from the Quadrangle lawn (Springfield Museums' own site, Boston Magazine, WBUR, Dreamstime 408954412, and a
+postcard titled with the building's name); Wikipedia for the architect and date. From the outline: the main block,
+32.0 by 13.5 m, and the rear wing, 7.9 by 7.3 m. Scaled from the head-on photograph by the 32 m front: the basement
+1.2 m, the eaves 9.2 m, the loggias 6.5 to 7 m wide. Estimated from it, as the ridges lie farther back: the middle ridge
+13.2 m, the end ridges 11.7 m. The loggias' depth and the rear wing's height are estimated. Chimneys and the door
+surround are left out.
 
 Frame: h.site(37.7) at the south-west corner of the front: `along` runs north-east along the front, `out` runs
 south-east, towards the Quadrangle lawn, so the building lies at negative `out`; in metres.
@@ -33,7 +35,7 @@ RING = [[-72.5863083, 42.1043469], [-72.5864024, 42.1042581], [-72.5864716, 42.1
 
 L, D = 32.0, 13.5          # main block: length along the front, depth
 LOG, LOGD = 6.5, 3.0       # end loggias: width, depth
-BASE, EAVE, RIDGE = 1.2, 10.0, 15.0
+BASE, EAVE, RIDGE, SIDE = 1.2, 9.2, 13.2, 11.7
 
 
 def draw(h):
@@ -46,11 +48,14 @@ def draw(h):
         P(s.box(L - LOG, L, -D, -LOGD), BASE, EAVE),                      # wall behind the north-east loggia
         P(s.box(0, LOG, -LOGD, 0), EAVE - 1.2, EAVE),                     # entablature over the loggias
         P(s.box(L - LOG, L, -LOGD, 0), EAVE - 1.2, EAVE),
-        P(s.box(-0.3, L + 0.3, -D - 0.3, 0.3), EAVE, RIDGE, RIDGE - EAVE, 'hipped'),   # slate roof over everything
-        P(s.box(14.9, 17.1, -0.6, 0.35), BASE, 4.6),                     # stone doorway surround
+        P(s.box(-0.3, L + 0.3, -D - 0.3, 0.3), EAVE, SIDE, SIDE - EAVE, 'gabled'),     # the lower roof over the ends
+        P(s.box(7.5, 24.5, -D - 0.3, 0.3), EAVE, RIDGE, RIDGE - EAVE, 'hipped'),       # the hipped roof over the middle
+        # the steps to the door
+        P(s.box(12.5, 20.0, 0, 2.5), 0, 1.1),
+        P(s.box(12.5, 20.0, 2.5, 3.6), 0, 0.5),
         # rear wing behind the middle
-        P(s.box(11.6, 19.5, -20.8, -D), 0, 9.0),
-        P(s.box(11.3, 19.8, -21.1, -D), 9.0, 12.5, 3.5, 'hipped'),
+        P(s.box(11.6, 19.5, -20.8, -D), 0, 8.5),
+        P(s.box(11.3, 19.8, -21.1, -D), 8.5, 11.2, 2.7, 'hipped'),
     ]
     # loggia columns: three across each end of the front, one on each return
     for a in (0.45, LOG / 2, LOG - 0.45):
@@ -58,15 +63,12 @@ def draw(h):
             parts.append(P(s.box(x - 0.35, x + 0.35, -0.8, -0.1), BASE, EAVE - 1.2))
     for x in (0.45, L - 0.45):
         parts.append(P(s.box(x - 0.35, x + 0.35, -LOGD + 0.1, -LOGD + 0.8), BASE, EAVE - 1.2))
-    # dormers on the front slope, the middle one larger
-    for a, w, top in ((12.0, 1.7, 12.6), (16.0, 2.2, 13.0), (20.0, 1.7, 12.6)):
-        parts.append(P(s.box(a - w / 2, a + w / 2, -4.0, -1.1), EAVE, top, 0.9, 'gabled'))
-    # brick chimneys standing above the ridge, behind it
-    for a in (10.5, 20.5):
-        parts.append(P(s.box(a - 0.9, a + 0.9, -8.6, -7.6), EAVE, RIDGE + 1.8))
+    # dormers on the front slope
+    for a in (12.4, 16.0, 19.6):
+        parts.append(P(s.box(a - 0.85, a + 0.85, -4.4, -1.5), EAVE, 12.2, 0.8, 'gabled'))
     g = [
-        '.....#.....',
-        '..#.###.#..',
+        '...#####...',
+        '..#.#.#.#..',
         '.#########.',
         '###########',
         '#.#.....#.#',

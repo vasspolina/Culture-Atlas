@@ -10,8 +10,9 @@ Belgium - DSC09125.jpg"); a schematic section of the house on Commons (attic ove
 terrace on the top floor); and Esri aerial imagery, which shows the house's grey attic roof edged in white at the front
 and lower roofs and light walls towards the garden. Heights are measured from the rectified photograph, scaled on the
 mapped frontage (12.4 m; doors about 2.6 m): the house's stone cornice at about 11.6 m, its slate mansard attic with two
-arched dormers to about 13.4 m, chimneys to about 14.5-14.9 m; the studio's top glazed storey under a low tiled roof
-with its eaves at about 11.2 m. The house front's two right-hand bays project slightly above the bel-etage balcony.
+arched dormers to about 13.4 m; the studio's top glazed storey under a low tiled roof
+with its eaves at about 11.2 m. The house front's two right-hand bays project slightly above the bel-etage. The balcony
+below them and the chimneys are left out.
 Published: the address, the dates, the floor uses. Estimated: every height, the frontage split (house 6.3 m, studio
 6.1 m, from the photograph), and the rear: the depth of the full-height front blocks and the heights of the rear parts
 (no photograph of the garden side was found; the aerial view only shows that the rear is lower and broken up).
@@ -39,12 +40,8 @@ def draw(h):
     # Its two arched dormers on the street.
     for d0, d1 in ((7.6, 9.0), (10.4, 11.8)):
         p.append(part(s.box(d0, d1, 0.2, 1.2), 11.6, 13.6, 0.6, 'round'))
-    # Chimneys: one by the east party wall, one by the studio.
-    p.append(part(s.box(11.0, 11.9, 0.6, 1.4), 13.4, 14.9))
-    p.append(part(s.box(am, 6.6, 1.0, 1.8), 13.4, 14.5))
-    # The house front's projecting bays over the bel-etage, and the balcony beneath them.
+    # The house front's projecting bays over the bel-etage.
     p.append(part(s.box(6.4, 10.4, -0.5, 0), 7.3, 11.6))
-    p.append(part(s.box(6.4, 10.4, -0.9, 0), 3.2, 4.2))
     # The ground both houses cover, as OpenStreetMap outlines it.
     o = [[4.3552731, 50.8241727], [4.3553647, 50.8242905], [4.3555238, 50.8242416], [4.3554083, 50.8240957],
          [4.3553528, 50.8241132], [4.3553489, 50.8241077], [4.3553073, 50.8241194], [4.3553065, 50.8241181],
