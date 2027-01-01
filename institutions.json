@@ -434123,8 +434123,8 @@
       "https://pressportal.co.za/stream/story/e1ccad70ee0dd653-20260611.html",
       "https://lepetitjournal.com/johannesburg/a-voir-a-faire/blessing-blaai-tableaux-qui-laissent-lespace-pour-nos-emotions-451719"
     ],
-    "lat": -26.145102,
-    "lon": 28.031043,
+    "lat": -26.14517,
+    "lon": 28.03082,
     "country": "South Africa",
     "city": "Johannesburg",
     "website": "http://www.gallerymomo.com",
@@ -434135,10 +434135,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q20981565"
+          "https://www.openstreetmap.org/#map=19/-26.14517/28.03082"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself (way 640375958)",
+        "retrieved": "2027-01-01"
       },
       "address": {
         "urls": [
@@ -434559,8 +434559,8 @@
       "https://en.wikipedia.org/wiki/Faisalabad_Arts_Council",
       "https://www.dawn.com/news/1974316"
     ],
-    "lat": 31.431768759,
-    "lon": 73.086144718,
+    "lat": 31.431472,
+    "lon": 73.086185,
     "country": "Pakistan",
     "city": "Faisalabad",
     "id": "faisalabad-arts-council",
@@ -434569,10 +434569,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q5431097"
+          "https://www.openstreetmap.org/#map=19/31.431472/73.086185"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "Esri aerial imagery, the building itself",
+        "retrieved": "2027-01-01"
       },
       "year_founded": {
         "urls": [
@@ -435642,8 +435642,8 @@
       "https://www.brimstonehillfortress.org/",
       "https://en.wikipedia.org/wiki/Brimstone_Hill_Fortress_National_Park"
     ],
-    "lat": 17.346944,
-    "lon": -62.837222,
+    "lat": 17.34768,
+    "lon": -62.83609,
     "country": "Saint Kitts and Nevis",
     "city": "Brimstone Hill, Saint Kitts",
     "website": "https://www.brimstonehillfortress.org/",
@@ -435652,10 +435652,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Brimstone_Hill_Fortress_National_Park"
+          "https://www.openstreetmap.org/#map=19/17.34768/-62.83609"
         ],
-        "basis": "Wikipedia",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the Fort George citadel (relation 9330515)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -435712,8 +435712,8 @@
       "https://kaieteurnewsonline.com/2026/05/17/cheddi-jagan-research-centre-launches-guyana-at-60-independence-exhibition-at-red-house/",
       "https://mola.gov.gy/post/cheddi-jagan-research-center-wins-red-house-case"
     ],
-    "lat": 6.82264,
-    "lon": -58.16261,
+    "lat": 6.82278,
+    "lon": -58.16236,
     "country": "Guyana",
     "city": "Georgetown",
     "website": "https://jagan.org/",
@@ -435727,10 +435727,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Red_House_(Guyana)"
+          "https://www.openstreetmap.org/#map=19/6.82278/-58.16236"
         ],
-        "basis": "Wikipedia",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2027-01-01"
       },
       "address": {
         "urls": [
@@ -436253,8 +436253,8 @@
     "sources": [
       "https://www.ttparliament.org/wp-content/uploads/2026/10/BG2027_86_MCCD.pdf"
     ],
-    "lat": 10.267203,
-    "lon": -61.464251,
+    "lat": 10.26745,
+    "lon": -61.46542,
     "country": "Trinidad and Tobago",
     "city": "San Fernando",
     "id": "southern-academy-performing-arts-san-fernando",
@@ -436262,9 +436262,9 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://photon.komoot.io/api/?q=Southern+Academy+for+the+Performing+Arts+San+Fernando"
+          "https://www.openstreetmap.org/#map=19/10.26745/-61.46542"
         ],
-        "basis": "Photon (OpenStreetMap theatre, Southern Academy for the Performing Arts - SAPA, Rienzi Kirton Highway)",
+        "basis": "Esri aerial imagery, the building itself",
         "retrieved": "2027-01-01"
       },
       "address": {
@@ -436360,18 +436360,18 @@
       "https://www.lanacion.com.py/politica/2025/09/19/autoridades-destacan-a-tekotopa-como-modelo-regional-de-conservacion-y-biodiversidad/",
       "https://www.ultimahora.com/sendero-del-jaguarete-un-nuevo-atractivo-se-convierte-en-parada-obligatoria-de-turistas"
     ],
-    "lat": -25.4456571,
-    "lon": -54.6338234,
+    "lat": -25.445788,
+    "lon": -54.634073,
     "country": "Paraguay",
     "city": "Hernandarias",
     "id": "museo-tierra-guarani-hernandarias",
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/"
+          "https://www.openstreetmap.org/#map=19/-25.445788/-54.634073"
         ],
-        "basis": "Nominatim, one lookup for the building",
-        "retrieved": "2026-12-25"
+        "basis": "Esri aerial imagery, the building itself",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -438561,8 +438561,8 @@
       "https://www.mayottehebdo.com/actualite/culture/le-cinema-du-pole-culturel-rouvre-ses-portes-les-films-a-laffiche",
       "https://www.mayottehebdo.com/actualite/breves/le-pole-culturel-de-chirongui-ouvre-sa-nouvelle-saison-samedi/"
     ],
-    "lat": -12.93555,
-    "lon": 45.149099,
+    "lat": -12.93561,
+    "lon": 45.14932,
     "country": "Mayotte",
     "city": "Chirongui",
     "id": "pole-culturel-chirongui",
@@ -438570,10 +438570,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.data.gouv.fr/datasets/base-des-lieux-et-equipements-culturels-basilic"
+          "https://www.openstreetmap.org/#map=19/-12.93561/45.14932"
         ],
-        "basis": "Register of the French culture ministry",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the arts centre itself (way 833662825)",
+        "retrieved": "2027-01-01"
       },
       "address": {
         "urls": [
@@ -438640,8 +438640,8 @@
       "https://audiala.com/en/reunion-france/sainte-suzanne/musee-de-villele-collection-record",
       "https://pop.culture.gouv.fr/notice/museo/M1070"
     ],
-    "lat": -21.05642,
-    "lon": 55.263593,
+    "lat": -21.055953,
+    "lon": 55.263734,
     "country": "R\u00e9union",
     "city": "Saint-Paul",
     "id": "musee-de-villele-saint-paul",
@@ -438649,9 +438649,9 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://photon.komoot.io/api/?q=Mus%C3%A9e+de+Vill%C3%A8le+Saint-Paul"
+          "https://www.openstreetmap.org/#map=19/-21.055953/55.263734"
         ],
-        "basis": "OpenStreetMap museum object, read through Photon",
+        "basis": "OpenStreetMap, the house itself (way 146867852)",
         "retrieved": "2027-01-01"
       }
     },
@@ -438765,8 +438765,8 @@
       "https://fsaseychelles.sc/regulated-entities/gambling",
       "https://nation.sc/articles/31102/young-creativity-takes-centre-stage-at-artists-on-the-rise-exhibition-"
     ],
-    "lat": -4.626321,
-    "lon": 55.453771,
+    "lat": -4.62623,
+    "lon": 55.453688,
     "country": "Seychelles",
     "city": "Victoria",
     "id": "kenwyn-house-victoria",
@@ -438774,10 +438774,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Kenwyn_House,_Mah%C3%A9"
+          "https://www.openstreetmap.org/#map=19/-4.62623/55.453688"
         ],
-        "basis": "Page opened",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the house itself (way 616378697)",
+        "retrieved": "2027-01-01"
       },
       "year_founded": {
         "urls": [
@@ -439529,8 +439529,8 @@
       "https://en.wikipedia.org/wiki/National_Museum_of_Tanzania",
       "https://ground.news/article/national-museum-adopts-digital-technology"
     ],
-    "lat": -6.8131,
-    "lon": 39.2938,
+    "lat": -6.813218,
+    "lon": 39.294539,
     "country": "Tanzania",
     "city": "Dar es Salaam",
     "id": "national-museum-tanzania-dar-es-salaam",
@@ -439542,10 +439542,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q1960827"
+          "https://www.openstreetmap.org/#map=19/-6.813218/39.294539"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the King George V Memorial Museum building (way 400056754)",
+        "retrieved": "2027-01-01"
       },
       "year_founded": {
         "urls": [
@@ -439615,8 +439615,8 @@
       "https://en.wikipedia.org/wiki/Olduvai_Gorge_Museum",
       "https://www.irishtimes.com/world/africa/2024/08/25/tanzanias-maasai-protest-eviction-in-the-name-of-conservation"
     ],
-    "lat": -2.99614,
-    "lon": 35.3523,
+    "lat": -2.996313,
+    "lon": 35.35207,
     "country": "Tanzania",
     "city": "Ngorongoro",
     "id": "olduvai-gorge-museum",
@@ -439626,10 +439626,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Olduvai_Gorge_Museum"
+          "https://www.openstreetmap.org/#map=19/-2.996313/35.35207"
         ],
-        "basis": "Page opened",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the new museum (way 478260214)",
+        "retrieved": "2027-01-01"
       }
     },
     "flags": null,
@@ -439847,8 +439847,8 @@
       "https://rlec.pt/index.php/rlec/article/download/6103/7338/40971",
       "https://www.lonelyplanet.com/points-of-interest/museu-nacional-de-etnografia/1283270"
     ],
-    "lat": -15.118314,
-    "lon": 39.266543,
+    "lat": -15.11803,
+    "lon": 39.26651,
     "country": "Mozambique",
     "city": "Nampula",
     "id": "museu-nacional-de-etnologia-nampula",
@@ -439859,10 +439859,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q2944162"
+          "https://www.openstreetmap.org/#map=19/-15.11803/39.26651"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself (way 511493693)",
+        "retrieved": "2027-01-01"
       },
       "year_founded": {
         "urls": [
