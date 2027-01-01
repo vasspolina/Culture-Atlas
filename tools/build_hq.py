@@ -223,7 +223,10 @@ for k, p in (json.load(open(prof_path)) if os.path.exists(prof_path) else {}).it
 priv = {n[5] for n in lines if n[1] == 'priv'}
 for k, o in out.items():
     if {k, *o.get('also', [])} & priv: o['k'] = 'priv'
-unused = sorted(k for k, o in out.items() if not ({k, *o.get('also', [])} & used))
+# tools/hq_keep.json: bodies the editor asked to see on the map though no museum's funding line names them (state media and
+# friendship institutes, 1 Jan 2027). Each has a researched profile, so its record is not empty.
+keep = set(json.load(open(os.path.join(here, 'hq_keep.json'))))
+unused = sorted(k for k, o in out.items() if k not in keep and not ({k, *o.get('also', [])} & used))
 for k in unused: del out[k]
 print(len(unused), 'offices no funding line names, left off')
 json.dump({'org': out, 'people': people}, open(os.path.join(here, '..', 'assets', 'hq.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
