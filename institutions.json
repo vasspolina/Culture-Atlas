@@ -13688,8 +13688,8 @@
       "https://findthatcharity.uk/orgid/GB-CHC-1107313",
       "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/4012805/accounts-and-annual-returns"
     ],
-    "lat": 50.843263,
-    "lon": 0.116469,
+    "lat": 50.842676,
+    "lon": 0.115617,
     "country": "UK",
     "city": "Lewes",
     "website": "https://www.charleston.org.uk",
@@ -13783,10 +13783,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/11920097204"
+          "https://www.openstreetmap.org/#map=19/50.842676/0.115617"
         ],
-        "basis": "OpenStreetMap, name lookup: Charleston, A27, Firle, Lewes, East Sussex, England, BN8 6LJ, United Kingdom",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     }
   },
@@ -18101,8 +18101,8 @@
       "https://warholfoundation.org/grants/archive/ballroom-margfa/",
       "https://ballroommarfa.org/about/support/"
     ],
-    "lat": 30.309467,
-    "lon": -104.02034,
+    "lat": 30.309538,
+    "lon": -104.019255,
     "country": "USA",
     "city": "Marfa",
     "website": "https://ballroommarfa.org",
@@ -18126,10 +18126,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/15372301"
+          "https://www.openstreetmap.org/#map=19/30.309538/-104.019255"
         ],
-        "basis": "OpenStreetMap, address lookup: 108, East San Antonio Street, Marfa, Presidio County, Texas, 79843, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "year_founded": 2003,
@@ -18844,8 +18844,8 @@
       "https://www.acnc.gov.au/charity/charities/0e608240-39af-e811-a960-000d3ad24282/profile",
       "https://www.heide.com.au/support/partners"
     ],
-    "lat": -37.757358,
-    "lon": 145.08298,
+    "lat": -37.75788,
+    "lon": 145.083583,
     "country": "Australia",
     "city": "Melbourne",
     "website": "https://www.heide.com.au",
@@ -19004,10 +19004,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/991822693"
+          "https://www.openstreetmap.org/#map=19/-37.75788/145.083583"
         ],
-        "basis": "OpenStreetMap, name lookup: Heide Museum of Modern Art, 7, Templestowe Road, Bulleen, Melbourne, Victoria, 3105, Australia",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "address": {
         "urls": [
@@ -28278,8 +28278,8 @@
       "https://pulitzerarts.org/about/",
       "https://projects.propublica.org/nonprofits/organizations/431752949"
     ],
-    "lat": 38.640275,
-    "lon": -90.233782,
+    "lat": 38.640249,
+    "lon": -90.23453,
     "country": "USA",
     "city": "St. Louis",
     "website": "https://pulitzerarts.org",
@@ -28309,10 +28309,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/125689972"
+          "https://www.openstreetmap.org/#map=19/38.640249/-90.23453"
         ],
-        "basis": "OpenStreetMap, address lookup: 3716, Washington Boulevard, Covenant Blu Grand Center, Saint Louis, Missouri, 63108, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "year_founded": 2001,
@@ -52597,8 +52597,8 @@
     "city": "Genk",
     "country": "Belgium",
     "location": "Genk, Belgium",
-    "lat": 50.982871,
-    "lon": 5.490536,
+    "lat": 50.981573,
+    "lon": 5.487317,
     "tier": "A",
     "size": "M",
     "sources": [
@@ -52612,23 +52612,22 @@
       "CIAP Genk",
       "CIAP Kunstverein"
     ],
-    "address": "C-mine 10, 3600 Genk, Belgium",
+    "address": "Schachtboklaan 11, 3600 Genk, Belgium",
     "visit_url": "https://www.jester.be/en/organisatie",
     "field_sources": {
       "address": {
         "urls": [
-          "https://archive.ciap.be/en/ciap/",
-          "https://archive.ciap.be/en/home/"
+          "https://www.jester.be/organisatie"
         ],
-        "basis": "address",
-        "retrieved": "2026-10-14"
+        "basis": "the space's own site",
+        "retrieved": "2027-01-02"
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/204609659"
+          "https://www.openstreetmap.org/#map=19/50.981573/5.487317"
         ],
-        "basis": "OpenStreetMap, address lookup: Energiegebouw, 10, C-mine, Winterslag, Genk, Hasselt, Limburg, Vlaanderen, 3600, Belgi\u00eb / Belgique / Belgien",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "funding": {
         "urls": [
@@ -57264,8 +57263,8 @@
     "city": "Zagreb",
     "country": "Croatia",
     "location": "Zagreb, Croatia",
-    "lat": 45.8119939,
-    "lon": 15.9761368,
+    "lat": 45.811017,
+    "lon": 15.97596,
     "tier": "A",
     "size": "S",
     "funding": "The City of Zagreb granted 48,000 euros for its 2026 exhibitions, 8,000 of it to open a new gallery at Dra\u0161kovi\u0107eva 31. Zaklada Kultura Nova gives 25,000 euros for 2026.",
@@ -57384,10 +57383,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/ui/search.html?q=Bogovi%C4%87eva+1%2C+Zagreb"
+          "https://www.openstreetmap.org/#map=19/45.811017/15.97596"
         ],
-        "basis": "OpenStreetMap, address lookup: Zgrada Napretkove zadruge, 1, Bogovi\u0107eva ulica, Zagreb",
-        "retrieved": "2026-12-24"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "address": {
         "urls": [
@@ -63125,8 +63124,8 @@
     "city": "Turin",
     "country": "Italy",
     "location": "Turin, Italy",
-    "lat": 45.043949,
-    "lon": 7.664382,
+    "lat": 45.043293,
+    "lon": 7.664493,
     "tier": "A",
     "size": "M",
     "funding": "The City of Turin gave \u20ac100,000 for 2024 and \u20ac100,000 for 2025; the Piedmont region gave \u20ac64,271 for 2025.",
@@ -63158,10 +63157,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/4735019528"
+          "https://www.openstreetmap.org/#map=19/45.043293/7.664493"
         ],
-        "basis": "OpenStreetMap, address lookup: 31a, Via Giordano Bruno, Filadelfia, Circoscrizione 8, Cavoretto, Torino, Piemonte, 10134, Italia",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -64929,8 +64928,8 @@
     "city": "New York",
     "country": "USA",
     "location": "Brooklyn, NY, USA",
-    "lat": 40.703929,
-    "lon": -73.989152,
+    "lat": 40.703751,
+    "lon": -73.98986,
     "tier": "A",
     "size": "M",
     "funding": "New York City's Department of Cultural Affairs lists it among its grantees for 2026. The Jerome Foundation gave $55,000 for 2024 to 2026 towards its studios for artists.",
@@ -64962,10 +64961,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1067440050"
+          "https://www.openstreetmap.org/#map=19/40.703751/-73.98986"
         ],
-        "basis": "OpenStreetMap, address lookup: 92, Plymouth Street, Dumbo, Brooklyn, Kings County, New York, 11201, United States",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -66993,8 +66992,8 @@
       "https://budget.qld.gov.au/files/2026-27-budget-bp3-budget-capital-statement.pdf",
       "https://www.nbcnews.com/news/world/carnival-ruled-negligent-cruise-662-passengers-got-covid-early-pandemi-rcna122067"
     ],
-    "lat": -27.471,
-    "lon": 153.018,
+    "lat": -27.47259,
+    "lon": 153.018537,
     "country": "Australia",
     "city": "Brisbane",
     "website": "https://www.qagoma.qld.gov.au/",
@@ -67093,7 +67092,16 @@
     },
     "why_flagged": "Carnival Cruise Line is a major partner of its Jim Henson exhibition, open from 12 September 2026. Australia's Federal Court found Carnival negligent in October 2023 over the Ruby Princess Covid outbreak, and in 2019 its parent admitted breaking its pollution probation and agreed to pay $20M.",
     "grade": 3,
-    "grade_basis": "A funder worth knowing about, outside the flagged categories."
+    "grade_basis": "A funder worth knowing about, outside the flagged categories.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/-27.47259/153.018537"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "Cairns Art Gallery",
@@ -84762,8 +84770,8 @@
       "https://www.npr.org/2025/06/06/nx-s1-5406351/quilt-conservation-berkeley",
       "https://en.wikipedia.org/wiki/Berkeley_Art_Museum_and_Pacific_Film_Archive"
     ],
-    "lat": 37.87,
-    "lon": -122.267,
+    "lat": 37.870914,
+    "lon": -122.266404,
     "country": "USA",
     "city": "Berkeley",
     "website": "https://bampfa.org/about",
@@ -84859,7 +84867,16 @@
       "level_basis": ""
     },
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/37.870914/-122.266404"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "Birmingham Museum of Art",
@@ -104343,8 +104360,8 @@
       "https://apollo-magazine.com/?p=1038700",
       "https://www.nationalgallery.org.uk/about-us/press-and-media/press-releases-archive/the-national-gallery-room-34-to-be-named-blavatnik-family-foundation-room"
     ],
-    "lat": 51.50742,
-    "lon": -0.128356,
+    "lat": 51.509002,
+    "lon": -0.12863,
     "country": "UK",
     "city": "London",
     "website": "https://www.nationalgallery.org.uk/",
@@ -104431,10 +104448,10 @@
       },
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/4369049"
+          "https://www.openstreetmap.org/#map=19/51.509002/-0.12863"
         ],
-        "basis": "OpenStreetMap, address lookup: Trafalgar Square, Westminster, Covent Garden, City of Westminster, Greater London, England, WC2N 5DX, United Kingdom",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "funding": {
         "urls": [
@@ -110792,8 +110809,8 @@
       "https://russianartarchive.net/en/catalogue/organization/OGCB",
       "https://daily.afisha.ru/culture/22323-gde-nayti-sovremennoe-iskusstvo-v-krasnodare/"
     ],
-    "lat": 45.0355,
-    "lon": 38.9753,
+    "lat": 45.036805,
+    "lon": 38.972778,
     "country": "Russia",
     "city": "Krasnodar",
     "website": "https://typography-online.ru",
@@ -110948,6 +110965,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/45.036805/38.972778"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "year_closed": 2022,
@@ -112205,8 +112229,8 @@
       "https://www.kcna.kp",
       "https://koryogroup.com/blog/travel-guide-korean-central-art-museum"
     ],
-    "lat": 39.019699,
-    "lon": 125.75339,
+    "lat": 39.018584,
+    "lon": 125.75408,
     "country": "North Korea",
     "city": "Pyongyang",
     "year_founded": 1954,
@@ -112353,10 +112377,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/473827539"
+          "https://www.openstreetmap.org/#map=19/39.018584/125.75408"
         ],
-        "basis": "OpenStreetMap, address lookup: \uae40\uc77c\uc131\uad11\uc7a5, \uc911\uc131\ub3d9, \uc911\uad6c\uc5ed, \ud3c9\uc591\uc2dc, \uc870\uc120\ubbfc\uc8fc\uc8fc\uc758\uc778\ubbfc\uacf5\ud654\uad6d",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     }
   },
@@ -112643,8 +112667,8 @@
     "city": "Adelaide",
     "country": "Australia",
     "location": "Adelaide, Australia",
-    "lat": -34.923847,
-    "lon": 138.60945,
+    "lat": -34.924116,
+    "lon": 138.61045,
     "tier": "A",
     "size": "M",
     "sources": [
@@ -112739,10 +112763,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1232162270"
+          "https://www.openstreetmap.org/#map=19/-34.924116/138.61045"
         ],
-        "basis": "OpenStreetMap, address lookup: Grenfell Street, Adelaide, South Australia, 5000, Australia",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "funding": {
         "urls": [
@@ -112786,8 +112810,8 @@
     "city": "Birzeit",
     "country": "Palestine",
     "location": "Birzeit, Palestine",
-    "lat": 31.963443,
-    "lon": 35.182792,
+    "lat": 31.963097,
+    "lon": 35.18352,
     "tier": "A",
     "size": "M",
     "funding": "Taawon founded it and pays for the Ruwat Palestine grants the museum runs to 2029. Palestinian families, the Masri and Qattan foundations and Bank of Palestine helped build it.",
@@ -112892,10 +112916,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/323231170"
+          "https://www.openstreetmap.org/#map=19/31.963097/35.18352"
         ],
-        "basis": "OpenStreetMap, name-short lookup: The Palestinian Museum, Sh Shaheen entrance, \u0627\u0628\u0648 \u0642\u0634, \u0628\u064a\u0631\u0632\u064a\u062a, \u0645\u0646\u0637\u0642\u0629 \u0628, \u0627\u0644\u0636\u0641\u0629 \u0627\u0644\u063a\u0631\u0628\u064a\u0629, 620, \u0627\u0644\u0623\u0631\u0627\u0636\u064a \u0627\u0644\u0641\u0644\u0633\u0637\u064a\u0646\u064a\u0629",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "gossip_data": {
@@ -119735,8 +119759,8 @@
       "https://www.montbeliard.fr/content/uploads/2025/12/19-CRAC.pdf",
       "https://www.montbeliard.fr/content/uploads/2024/11/Le_19-CRAC-Convention_pluriannuelle_objectifs_2024-2027-Convention_contributions_financieres_et_non_financieres.pdf"
     ],
-    "lat": 47.511,
-    "lon": 6.801,
+    "lat": 47.510499,
+    "lon": 6.8003,
     "country": "France",
     "city": "Montb\u00e9liard",
     "website": "https://le19crac.com/en/about",
@@ -119829,7 +119853,16 @@
       "level_basis": ""
     },
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/47.510499/6.8003"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "CEAAC",
@@ -133927,8 +133960,8 @@
       "https://www.delfinafoundation.com/about/partners/current/",
       "https://www.delfinafoundation.com/support/"
     ],
-    "lat": 51.499,
-    "lon": -0.141,
+    "lat": 51.499325,
+    "lon": -0.140576,
     "country": "UK",
     "city": "London",
     "website": "https://www.delfinafoundation.com/support/",
@@ -134046,6 +134079,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/51.499325/-0.140576"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     }
   },
@@ -137831,8 +137871,8 @@
       "https://skaryna.org/wp-content/uploads/2026/01/2025-FSL-report-.pdf",
       "https://skaryna.org/library-as-a-soft-power-tool/"
     ],
-    "lat": 51.616,
-    "lon": -0.184,
+    "lat": 51.616136,
+    "lon": -0.185028,
     "country": "UK",
     "city": "London",
     "website": "https://skaryna.org/support/",
@@ -137864,6 +137904,13 @@
         ],
         "basis": "written from the funding points of the Details card; checked against the pages cited",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/51.616136/-0.185028"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "year_founded": 1971,
@@ -141646,8 +141693,8 @@
       "https://koryogroup.com/blog/sinchon-museum-of-american-war-atrocities-north-korea-travel-guide",
       "https://adamcathcart.com/2015/07/19/occupying-north-korea-witnessing-massacre-military-sources-and-the-question-of-usuk-forces-in-sinchon/"
     ],
-    "lat": 38.353089,
-    "lon": 125.496588,
+    "lat": 38.35368,
+    "lon": 125.495708,
     "country": "North Korea",
     "city": "Sinchon",
     "id": "sinchon-museum-of-american-war-atrocities-sinchon",
@@ -141659,10 +141706,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/443999138"
+          "https://www.openstreetmap.org/#map=19/38.35368/125.495708"
         ],
-        "basis": "OpenStreetMap, name lookup: Sinchon Museum of American War Atrocities, 54, \uc2e0\ucc9c\uc74d, \uc2e0\ucc9c\uad70, \ud669\ud574\ub0a8\ub3c4, \uc870\uc120\ubbfc\uc8fc\uc8fc\uc758\uc778\ubbfc\uacf5\ud654\uad6d",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "funding": {
         "urls": [
@@ -158170,8 +158217,8 @@
       "https://www.mak.at/jart/prj3/mak-resp/images/img-db/1780036492474.pdf",
       "https://www.vienna.at/das-mak-in-wien-bei-freiem-eintritt-erkunden/9885917"
     ],
-    "lat": 48.208,
-    "lon": 16.381,
+    "lat": 48.207567,
+    "lon": 16.381597,
     "records_note": "The MAK posts annual reports for 2017 to 2025, audited accounts, a named 2024 sponsor thank-you list and its Kuratorium members.",
     "finances_note": "FY2024 income EUR 16.1M: about 73 percent federal base funding, 22 percent sales (admissions, rentals, sponsorship), 1 percent donations, 3 percent grants (annual report 2024, p. 44).",
     "affiliations_note": "Runs branches in Vienna (Geym\u00fcllerschl\u00f6ssel, MAK Tower), the MAK Center in Los Angeles, and the Josef Hoffmann Museum in Brtnice with the Moravian Gallery.",
@@ -158339,6 +158386,13 @@
         ],
         "basis": "Wikidata, street address (P6375); the record's own text gives the same street and number",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/48.207567/16.381597"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "flags": null,
@@ -166164,8 +166218,8 @@
       "https://theviolinchannel.com/banff-centre-for-arts-and-creativity-appoints-temporary-administrator/",
       "https://www.strathconaresources.com/about-us/"
     ],
-    "lat": 51.1718,
-    "lon": -115.562,
+    "lat": 51.171165,
+    "lon": -115.562513,
     "audit_dossier_url": "https://apps.cra-arc.gc.ca/ebci/hacc/srch/pub/dsplyBscSrch?q=Banff%20Centre%20for%20Arts%20and%20Creativity",
     "statutory_filings_url": "https://apps.cra-arc.gc.ca/ebci/hacc/srch/pub/dsplyBscSrch?q=Banff%20Centre%20for%20Arts%20and%20Creativity",
     "grade": 4,
@@ -166365,10 +166419,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q4854863"
+          "https://www.openstreetmap.org/#map=19/51.171165/-115.562513"
         ],
-        "basis": "Wikidata Q4854863 coordinate location (P625): Banff Centre for Arts and Creativity",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "website": {
         "urls": [
@@ -171248,8 +171302,8 @@
     "city": "Berlin",
     "country": "Germany",
     "location": "Berlin, Germany",
-    "lat": 52.482,
-    "lon": 13.4338,
+    "lat": 52.483834,
+    "lon": 13.422687,
     "tier": "B",
     "size": "M",
     "website": "https://oyoun.de",
@@ -171421,15 +171475,24 @@
     ],
     "why_flagged": "The Berlin Senate stopped its funding at the end of 2023, two years early, after it hosted an event by Jewish Voice for a Just Peace.",
     "grade": 3,
-    "grade_basis": "The record holds state censorship."
+    "grade_basis": "The record holds state censorship.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/52.483834/13.422687"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "Het Concertgebouw",
     "city": "Amsterdam",
     "country": "Netherlands",
     "location": "Amsterdam, Netherlands",
-    "lat": 52.355799,
-    "lon": 4.879911,
+    "lat": 52.356239,
+    "lon": 4.879026,
     "tier": "B",
     "size": "L",
     "website": "https://www.concertgebouw.nl",
@@ -171635,10 +171698,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/12548705813"
+          "https://www.openstreetmap.org/#map=19/52.356239/4.879026"
         ],
-        "basis": "OpenStreetMap, name lookup: De Bijbel: het woord van God, Concertgebouwplein, Museumkwartier, Oud-Zuid, Zuid, Amsterdam, Noord-Holland, Nederland, 1071 AP, Nederland",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "propaganda": [
@@ -177934,8 +177997,8 @@
       "https://www.themoscowtimes.com/2022/07/06/how-russia-removed-priceless-kuindzhi-artworks-from-ukraines-mariupol-a77765",
       "https://sanctions.blackseanews.net/en/entry/1216"
     ],
-    "lat": 47.093,
-    "lon": 37.551,
+    "lat": 47.093482,
+    "lon": 37.55082,
     "id": "kuindzhi-art-museum",
     "funding": "A Ukrainian city museum until 2022. Under Russian occupation it is run by the culture ministry of the so-called Donetsk People's Republic, which the US, EU and UK sanction.",
     "flags": [
@@ -178102,6 +178165,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/47.093482/37.55082"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "year_closed": 2022,
@@ -185324,8 +185394,8 @@
       "https://en.wikipedia.org/wiki/Bangladesh_Shilpakala_Academy",
       "https://en.wikipedia.org/wiki/Samdani_Art_Foundation"
     ],
-    "lat": 23.734394,
-    "lon": 90.405207,
+    "lat": 23.734594,
+    "lon": 90.404377,
     "id": "bangladesh-shilpakala-academy",
     "funding": "Statutory body under the Ministry of Cultural Affairs, founded in 1974, governed by a minister-led Executive Council. It runs district branches, scholarships and the National Art Gallery.",
     "watch": "Director General Syed Jamil Ahmed resigned in February 2025, citing interference from the cultural adviser. The ministry took over decisions.",
@@ -185436,10 +185506,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1187734440"
+          "https://www.openstreetmap.org/#map=19/23.734594/90.404377"
         ],
-        "basis": "OpenStreetMap, name lookup: \u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6 \u09b6\u09bf\u09b2\u09cd\u09aa\u0995\u09b2\u09be \u098f\u0995\u09be\u09a1\u09c7\u09ae\u09bf, Bhasani road, \u0995\u09be\u0995\u09b0\u09be\u0987\u09b2, \u09b8\u09c7\u0997\u09c1\u09a8\u09ac\u09be\u0997\u09bf\u099a\u09be, \u09a2\u09be\u0995\u09be, \u09a2\u09be\u0995\u09be \u09ae\u09b9\u09be\u09a8\u0997\u09b0, \u09a2\u09be\u0995\u09be \u099c\u09c7\u09b2\u09be, \u09a2\u09be\u0995\u09be \u09ac\u09bf\u09ad\u09be\u0997, 1000, \u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "gossip_data": {
@@ -193164,8 +193234,8 @@
       "https://patino.org/en/places/espacio-simon-i-patino-a-la-paz/",
       "https://www.lostiempos.com/node/441912"
     ],
-    "lat": -16.51,
-    "lon": -68.129,
+    "lat": -16.510503,
+    "lon": -68.129475,
     "id": "espacio-cultural-patino",
     "funding": "Financed by the Pati\u00f1o foundations: the Bolivian university foundation Sim\u00f3n I. Pati\u00f1o created in 1931 and the Geneva foundation his heirs set up in 1958.",
     "watch": "Opened in 1984. One of three Pati\u00f1o centres. La Paz bought two adjacent houses and opened new galleries in 2018. Over 35,000 visitors a year.",
@@ -193266,6 +193336,15 @@
       ],
       "level": 2,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/-16.510503/-68.129475"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
     }
   },
   {
@@ -197512,8 +197591,8 @@
       "https://yourbotswana.com/national-museum-multi-million-pula-facelift-project-commences/",
       "https://en.wikipedia.org/wiki/Botswana_National_Museum"
     ],
-    "lat": -24.657,
-    "lon": 25.919,
+    "lat": -24.656734,
+    "lon": 25.919638,
     "id": "botswana-national-museum-and-art-gallery",
     "funding": "Department of National Museum and Monuments, a government department, runs it. Parliament set it up in 1967. A P33 million refurbishment followed a design phase begun in April 2019.",
     "watch": "Includes the National Art Gallery and the Octagon Gallery. Opened to the public in 1968.",
@@ -197602,6 +197681,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/-24.656734/25.919638"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     }
   },
@@ -198772,8 +198858,8 @@
       "https://www.lejournaldesarts.fr/patrimoine/tanger-une-ancienne-prison-devient-un-musee-dart-contemporain-158400",
       "https://fnh.ma/article/actualite-culturelle/musee-de-la-kasbah-nouveau-espace-d-art-contemporain-a-tanger"
     ],
-    "lat": 35.789,
-    "lon": -5.813,
+    "lat": 35.788527,
+    "lon": -5.812315,
     "id": "contemporary-art-museum-of-the-kasbah",
     "funding": "Run by the National Foundation of Museums. Restoration and design cost 13 million dirhams; the Wilaya of Tangier supervised it, and the Ministry of Culture, APDN and the Foundation contributed.",
     "watch": "Opened in December 2021 in the former Kasbah prison to mark the Foundation's tenth anniversary. First show: The School of the North.",
@@ -198886,6 +198972,15 @@
       ],
       "level": 3,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/35.788527/-5.812315"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
     }
   },
   {
@@ -199168,8 +199263,8 @@
       "https://www.themoscowtimes.com/2014/10/26/red-square-exhibit-sheds-new-light-on-soviet-cult-of-lenin-40765-a40765",
       "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%92._%D0%98._%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0"
     ],
-    "lat": 55.75741,
-    "lon": 37.61995,
+    "lat": 55.756235,
+    "lon": 37.618688,
     "id": "central-lenin-museum",
     "funding": "Closed in 1993 by order of the Russian president. The State Historical Museum, a federal museum, took over the collection and the building on Revolution Square.",
     "watch": "Part of the building now holds the 1812 Patriotic War museum.",
@@ -199258,7 +199353,16 @@
           "https://www.themoscowtimes.com/2014/10/26/red-square-exhibit-sheds-new-light-on-soviet-cult-of-lenin-40765-a40765"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/55.756235/37.618688"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "State Museum of the History of Religion",
@@ -201510,8 +201614,8 @@
       "https://aefoundation.ca/governance",
       "https://aefoundation.ca/tours"
     ],
-    "lat": 49.26,
-    "lon": -123.2,
+    "lat": 49.26045,
+    "lon": -123.199792,
     "id": "arthur-erickson-house-and-garden",
     "funding": "Owned by the Arthur Erickson Foundation, a charity that takes donations and tour fees. Canadian Heritage gave CAD 17,800 in 2024. Patrons include Michael Audain and Yosef Wosk.",
     "watch": "Garden tours run April to October and the house interior is closed. Phyllis Lambert chairs a board of 16 directors.",
@@ -201598,6 +201702,15 @@
       "public": 101879,
       "source_kind": "CRA",
       "url": "https://open.canada.ca/data/dataset/80c00cdb-1358-415c-bb8b-0de7f12675b8/resource/e545170c-3689-4833-b2a8-e9e83100ab59"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/49.26045/-123.199792"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
     }
   },
   {
@@ -201989,8 +202102,8 @@
       "https://nl.wikipedia.org/wiki/Nationale_Loterij",
       "https://www.dekamer.be/FLWB/pdf/50/1339/50K1339001.pdf"
     ],
-    "lat": 50.809535,
-    "lon": 4.353281,
+    "lat": 50.810065,
+    "lon": 4.353791,
     "id": "van-buuren-museum-gardens",
     "funding": "Lombard Odier is the structural partner. urban.brussels, Loterie Nationale and Uccle are institutional partners. Friends pay EUR 150 a year, patrons from EUR 2,000.",
     "watch": "Belgium's National Lottery, a public-law company, has run Scooore sports betting since January 2013.",
@@ -202084,10 +202197,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/1065461158"
+          "https://www.openstreetmap.org/#map=19/50.810065/4.353791"
         ],
-        "basis": "OpenStreetMap, name lookup: Van Buuren Museum & Gardens, Avenue Adolphe Dupuich - Adolphe Dupuichlaan, Churchill, Uccle - Ukkel, Brussel-Hoofdstad - Bruxelles-Capitale, R\u00e9gion de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest, 1180, Belgi\u00eb / Belgique / Belgien",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "website": {
         "urls": [
@@ -204007,8 +204120,8 @@
       "https://fondationhartungbergman.fr/fondation-hartung-bergman-2/informations-pratiques/",
       "https://numero.com/?p=254793"
     ],
-    "lat": 43.604,
-    "lon": 7.098,
+    "lat": 43.603001,
+    "lon": 7.096989,
     "id": "fondation-hartung-bergman",
     "funding": "A public-utility foundation created by decree in 1994 runs it. Its subsidiary HB Projet hires the site out for events and film shoots.",
     "watch": "Home and studios of the painters Hans Hartung and Anna-Eva Bergman, open to the public since May 2022. Closed until the spring 2027 exhibition.",
@@ -204086,6 +204199,13 @@
         ],
         "basis": "Wikidata, official website (P856); the site answered on 2026-11-20",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/43.603001/7.096989"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     }
   },
@@ -204301,8 +204421,8 @@
       "https://www.fondationlecorbusier.fr/en/support-the-fondation/they-support-us/",
       "https://www.journal-officiel.gouv.fr/telechargements/ASSOCIATIONS/DCA/PDF/2019/3112/784671851_31122019.pdf"
     ],
-    "lat": 48.843,
-    "lon": 2.251,
+    "lat": 48.843394,
+    "lon": 2.251281,
     "id": "appartement-atelier-le-corbusier",
     "funding": "Patrons Cassina and Chanel and institutional partners DRAC \u00cele-de-France (Ministry of Culture) and R\u00e9gion \u00cele-de-France support the Fondation Le Corbusier, which runs it. Adult ticket EUR 10.",
     "watch": "Le Corbusier's home and studio in the Molitor building, 1931-34. A restoration campaign ran in 2017-18. Cassina supported the latest one.",
@@ -204429,6 +204549,15 @@
       "sources": [
         "https://www.fondationlecorbusier.fr/en/visit/appartement-le-corbusier-paris/"
       ]
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/48.843394/2.251281"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
     }
   },
   {
@@ -205521,8 +205650,8 @@
       "https://ernst-may-gesellschaft.de/mayhaus/musterhaus",
       "https://ernst-may-gesellschaft.de/maygesellschaft"
     ],
-    "lat": 50.152,
-    "lon": 8.631,
+    "lat": 50.151577,
+    "lon": 8.630975,
     "id": "mayhaus",
     "funding": "Funders include Frankfurt's culture, monuments and parks offices, Hessen's science and arts ministry and monuments office, the Hessian Museum Association, Deutsche Stiftung Denkmalschutz, W\u00fcstenrot Stiftung and Stiftung Polytechnische Gesellschaft.",
     "watch": "Ernst May and Carl-Hermann Rudloff's 1927 to 1928 house in the R\u00f6merstadt estate. ABG Frankfurt Holding, a City of Frankfurt company, owns it.",
@@ -205637,6 +205766,13 @@
         ],
         "basis": "Wikidata, street address (P6375); the record's own text gives the same street and number",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/50.151577/8.630975"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "grade": 2,
@@ -206717,8 +206853,8 @@
       "https://artmuseum.pl/en/partners-2",
       "https://bip.artmuseum.pl/26.html?file=272"
     ],
-    "lat": 52.605,
-    "lon": 21.635,
+    "lat": 52.604564,
+    "lon": 21.634573,
     "id": "zofia-and-oskar-hansen-house",
     "funding": "Branch of the Museum of Modern Art in Warsaw, run jointly by the City of Warsaw and the Ministry of Culture. Named supporters: Audi, EY, E.ON Polska, EFC Foundation.",
     "watch": "Partner E.ON Polska: the E.ON group sells gas and electricity; the Polish unit sells electricity. The museum has owned the house since 2017.",
@@ -206794,6 +206930,15 @@
       ],
       "level": 5,
       "level_basis": ""
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/52.604564/21.634573"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
     }
   },
   {
@@ -209533,8 +209678,8 @@
       "https://www.takaezustudio.com/visit",
       "https://projects.propublica.org/nonprofits/organizations/874280049"
     ],
-    "lat": 40.563,
-    "lon": -74.942,
+    "lat": 40.563338,
+    "lon": -74.941525,
     "id": "takaezu-studio",
     "funding": "Quakertown Studio Project, a New Jersey 501(c)(3) filing Form 990-PF, runs it on gifts of $166k in 2023 and $26k in 2024.",
     "watch": "Toshiko Takaezu's 1975 house and studio, now an active pottery studio with tours by appointment.",
@@ -209607,7 +209752,16 @@
       "url": "https://projects.propublica.org/nonprofits/organizations/874280049"
     },
     "grade": 1,
-    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/40.563338/-74.941525"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "The Frank Lloyd Wright House in Ebsworth Park",
@@ -212482,8 +212636,8 @@
       "https://en.wikipedia.org/wiki/USS_Pueblo_(AGER-2)",
       "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm"
     ],
-    "lat": 39.043872,
-    "lon": 125.737004,
+    "lat": 39.041568,
+    "lon": 125.737047,
     "id": "victorious-fatherland-liberation-war-museum",
     "funding": "State-funded: KCNA says the party and state rebuilt it in 2013 on Kim Jong Un's initiative. It shows the captured USS Pueblo.",
     "flags": [
@@ -212572,10 +212726,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/way/24898934"
+          "https://www.openstreetmap.org/#map=19/39.041568/125.737047"
         ],
-        "basis": "OpenStreetMap, name lookup: \uc870\uad6d\ud574\ubc29\uc804\uc7c1\uc2b9\ub9ac\uae30\ub150\uad00, \uc601\uc6c5\uac70\ub9ac, \uc0c1\uc2e0\ub3d9, \uc11c\uc131\uad6c\uc5ed, \ud3c9\uc591\uc2dc, \uc870\uc120\ubbfc\uc8fc\uc8fc\uc758\uc778\ubbfc\uacf5\ud654\uad6d",
-        "retrieved": "2026-11-03"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "year_founded": {
         "urls": [
@@ -212612,8 +212766,8 @@
       "https://web.archive.org/web/2013/http://korea-dpr.com/museums.html",
       "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm"
     ],
-    "lat": 39.081,
-    "lon": 125.756,
+    "lat": 39.08033,
+    "lon": 125.757669,
     "id": "three-revolutions-exhibition",
     "funding": "State exhibition of North Korea's economic and technical work in six halls, with a planetarium. It opened in 1946 as a non-permanent industrial and agricultural exhibition, renamed 1983.",
     "flags": [
@@ -212733,7 +212887,16 @@
           "https://en.wikipedia.org/wiki/Three_Revolutions_Exhibition"
         ]
       }
-    ]
+    ],
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/39.08033/125.757669"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "International Friendship Exhibition",
@@ -212915,8 +213078,8 @@
       "https://web.archive.org/web/2013/http://korea-dpr.com/museums.html",
       "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm"
     ],
-    "lat": 39.022,
-    "lon": 125.755,
+    "lat": 39.021501,
+    "lon": 125.754882,
     "id": "korean-folklore-museum",
     "funding": "State museum of Korean folk customs, opened February 1956 beside the Central History Museum. A 2014 reference book counts 7 rooms and 2,100 exhibits.",
     "flags": [
@@ -212992,6 +213155,13 @@
         ],
         "basis": "inception (Wikidata, P571); the record's own text names the same year",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/39.021501/125.754882"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     }
   },
@@ -214863,8 +215033,8 @@
       "https://ko.wikipedia.org/wiki/%ED%8F%89%EC%96%91%EC%9D%8C%EC%95%85%EB%AC%B4%EC%9A%A9%EB%8C%80%ED%95%99",
       "https://web.archive.org/web/20231229044419/http://www.korart.sca.kp/index.php/education/organ_detail?id=47&language=english"
     ],
-    "lat": 39.041,
-    "lon": 125.786,
+    "lat": 39.040213,
+    "lon": 125.784666,
     "id": "kim-won-gyun-pyongyang-university-of-music-and-dance",
     "funding": "State university financed by the Government of North Korea, whose education system has been state-financed since 1959. It has a Workers' Party committee (Daily NK).",
     "flags": [
@@ -214947,7 +215117,16 @@
     },
     "affiliations_note": "Runs a kindergarten course, a primary course and a preparatory course for young musicians and dancers (Wikipedia). Its Workers' Party committee sits inside the university.",
     "grade": 4,
-    "grade_basis": "A funder tied to a sanctioned person or company."
+    "grade_basis": "A funder tied to a sanctioned person or company.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/39.040213/125.784666"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "Pyongyang University of Fine Arts",
@@ -219416,8 +219595,8 @@
       "https://oncubanews.com/cultura/cine/cinemateca-de-cuba-estrena-sede/",
       "https://www.fiafnet.org/pages/Community/Members.html"
     ],
-    "lat": 23.135,
-    "lon": -82.4,
+    "lat": 23.135421,
+    "lon": -82.400442,
     "id": "cinemateca-de-cuba",
     "funding": "Film archive and cinema programme created in 1960 as a department of ICAIC, which sits in the Ministry of Culture. It moved into Alfredo Guevara's former house in October 2020.",
     "watch": "Member of the International Federation of Film Archives (FIAF). ICAIC, its parent, carries the censorship and protest flags.",
@@ -219500,7 +219679,16 @@
     },
     "records_note": "The archive's site posts film programmes by date range and a chronology of its history.",
     "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/23.135421/-82.400442"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "Instituto Cubano del Arte e Industria Cinematogr\u00e1ficos (ICAIC)",
@@ -240464,8 +240652,8 @@
       "https://gigazine.net/gsc_news/en/20241022-museum-3d-scans",
       "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/487950"
     ],
-    "lat": 48.85475,
-    "lon": 2.31587,
+    "lat": 48.855309,
+    "lon": 2.315856,
     "country": "France",
     "city": "Paris",
     "website": "https://www.musee-rodin.fr/",
@@ -240485,10 +240673,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Mus\u00e9e Rodin, Paris"
+          "https://www.openstreetmap.org/#map=19/48.855309/2.315856"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-14"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -259116,8 +259304,8 @@
       "https://malmo.se/Aktuellt/Artiklar-Malmo-stad/2025-09-11-Malmoborna-ett-steg-narmare-ett-nytt-konstmuseum-i-Malmo.html",
       "https://www.svt.se/nyheter/lokalt/skane/nytt-konstmuseum-i-malmo-vill-ha-oppet-dygnet-runt"
     ],
-    "lat": 55.6027,
-    "lon": 12.99227,
+    "lat": 55.604806,
+    "lon": 12.987347,
     "country": "Sweden",
     "city": "Malm\u00f6",
     "website": "https://malmo.se/Konstmuseum",
@@ -259135,10 +259323,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Malm\u00f6+konstmuseum&format=json"
+          "https://www.openstreetmap.org/#map=19/55.604806/12.987347"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-15"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -259631,8 +259819,8 @@
       "https://oopperabaletti.fi/app/uploads/2026/03/SKOB_hallituksen-toimintakertomus-ja-tilinpaatos-2025.pdf",
       "https://www.sttinfo.fi/tiedote/72249063/paatostiedote-kulttuuri-ja-kirjastojaosto-2082026?lang=fi"
     ],
-    "lat": 60.18135,
-    "lon": 24.92817,
+    "lat": 60.181535,
+    "lon": 24.9297,
     "country": "Finland",
     "city": "Helsinki",
     "website": "https://oopperabaletti.fi/en/",
@@ -259656,10 +259844,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Suomen+Kansallisooppera,+Helsinki&format=json"
+          "https://www.openstreetmap.org/#map=19/60.181535/24.9297"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-15"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -264350,8 +264538,8 @@
       "https://aapnews.aap.com.au/news/festival-season-begins-with-fossil-fuels-on-the-fringe",
       "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Perth-Festival's-2026-begins-thanks-to-record-support-20260205"
     ],
-    "lat": -31.9736,
-    "lon": 115.8236,
+    "lat": -31.974218,
+    "lon": 115.823117,
     "country": "Australia",
     "city": "Perth",
     "website": "https://www.perthfestival.com.au/",
@@ -264409,7 +264597,16 @@
       "retrieved": "2026-11-17"
     },
     "grade": 4,
-    "grade_basis": "A funder tied to fossil fuels."
+    "grade_basis": "A funder tied to fossil fuels.",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/-31.974218/115.823117"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
+    }
   },
   {
     "name": "WA Museum Boola Bardip",
@@ -265234,8 +265431,8 @@
       "https://virtualrm.spb.ru/ru/virtual/antarktida_b",
       "https://virtualrm.spb.ru/ru/about"
     ],
-    "lat": -62.19639,
-    "lon": -58.959806,
+    "lat": -62.196077,
+    "lon": -58.960613,
     "year_founded": 2004,
     "funding": "Built with donations collected across Russia by the charity Temple for Antarctica, approved by Patriarch Alexius II; priests from the Trinity Lavra of St Sergius staff it year round.",
     "watch": "Patriarch Kirill, who held a service here in 2016, has been under UK sanctions since June 2022 for his support of Russia's war on Ukraine.",
@@ -265311,6 +265508,15 @@
         }
       ],
       "retrieved": "2026-11-20"
+    },
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/-62.196077/-58.960613"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
+      }
     }
   },
   {
@@ -266853,8 +267059,8 @@
     "sources": [
       "https://www.museotilasto.fi/tiedostot/museovirasto/files/2025/taulukot/Museoiden%20toiminta%202025_p%C3%A4ivitetty28082026.csv"
     ],
-    "lat": 67.525189,
-    "lon": 24.980641,
+    "lat": 67.525735,
+    "lon": 24.98015,
     "website": "https://www.sarestoniemimuseo.com",
     "funding": "A foundation-owned museum. Of EUR 660,917 income in 2025, admissions gave EUR 295,853, sales EUR 166,929, state museum funding EUR 127,335 and sponsors EUR 70,800.",
     "watch": "Main partners of the 2025 centenary year: Kittil\u00e4 Municipality, Agnico Eagle Finland and Taideorganisaatio Hiljaisuus, an art organisation.",
@@ -266869,6 +267075,13 @@
         ],
         "basis": "OpenStreetMap, name search: S\u00e4rest\u00f6niemi museum",
         "retrieved": "2026-11-20"
+      },
+      "coordinates": {
+        "urls": [
+          "https://www.openstreetmap.org/#map=19/67.525735/24.98015"
+        ],
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -282753,8 +282966,8 @@
       "https://www.dailymaverick.co.za/article/2021-05-18-heritage-museums-need-funding-and-visitors-to-survive-or-we-risk-losing-our-history.md",
       "https://citizen.co.za/news/uncertainty-looms-as-apartheid-museum-temporarily-closes"
     ],
-    "lat": -26.23754,
-    "lon": 28.00847,
+    "lat": -26.23815,
+    "lon": 28.008681,
     "country": "South Africa",
     "city": "Johannesburg",
     "website": "https://www.apartheidmuseum.org",
@@ -282774,10 +282987,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=Apartheid+Museum+Johannesburg"
+          "https://www.openstreetmap.org/#map=19/-26.23815/28.008681"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -293894,8 +294107,8 @@
       "https://alserkal.online/press/alserkal-arts-foundation-and-alserkal-cultural-foundation-join-forces-to-expand-the-alserkal-familys-commitment-to-the-arts",
       "https://www.thenationalnews.com/arts-culture/art/abdelmonem-bin-eisa-alserkal-on-the-expansion-of-dubai-s-alserkal-avenue-1.580805"
     ],
-    "lat": 25.14187,
-    "lon": 55.22558,
+    "lat": 25.142237,
+    "lon": 55.225139,
     "country": "UAE",
     "city": "Dubai",
     "website": "https://www.alserkalavenue.ae",
@@ -293912,10 +294125,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?q=Alserkal+Avenue+Dubai&format=json"
+          "https://www.openstreetmap.org/#map=19/25.142237/55.225139"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -303660,8 +303873,8 @@
       "https://www.tribtoday.com/news/local-news/2025/03/butler-buys-americans-for-permanent-collection",
       "https://projects.propublica.org/nonprofits/organizations/340748495"
     ],
-    "lat": 41.10481,
-    "lon": -80.64578,
+    "lat": 41.10562,
+    "lon": -80.646163,
     "country": "USA",
     "city": "Youngstown",
     "website": "https://www.butlerart.com",
@@ -303678,10 +303891,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=json&q=524+Wick+Avenue+Youngstown+Ohio"
+          "https://www.openstreetmap.org/#map=19/41.10562/-80.646163"
         ],
-        "basis": "OpenStreetMap, name lookup",
-        "retrieved": "2026-11-18"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       }
     },
     "details": {
@@ -434514,8 +434727,8 @@
       "https://www.miragenews.com/city-budget-backs-local-economy-and-events-1692210/",
       "https://hota.com.au/support/our-partners"
     ],
-    "lat": -28.0015,
-    "lon": 153.416,
+    "lat": -28.00269,
+    "lon": 153.416283,
     "country": "Australia",
     "city": "Gold Coast",
     "website": "https://hota.com.au",
@@ -434529,10 +434742,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q7714606"
+          "https://www.openstreetmap.org/#map=19/-28.00269/153.416283"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "the building itself, on OpenStreetMap and the aerial picture",
+        "retrieved": "2027-01-02"
       },
       "address": {
         "urls": [
