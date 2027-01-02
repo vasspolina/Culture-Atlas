@@ -434184,8 +434184,8 @@
       "https://www.sa-venues.com/things-to-do/kwazulunatal/margate-art-museum/",
       "https://en.wikipedia.org/wiki/Margate_Art_Museum"
     ],
-    "lat": -30.8602221,
-    "lon": 30.3612904,
+    "lat": -30.85974,
+    "lon": 30.35923,
     "country": "South Africa",
     "city": "Margate",
     "id": "margate-art-museum",
@@ -434197,10 +434197,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Vikings+Road+Margate+South+Africa"
+          "https://www.openstreetmap.org/#map=19/-30.85974/30.35923"
         ],
-        "basis": "OpenStreetMap Nominatim, the street (Vikings Road), not the building",
-        "retrieved": "2027-01-01"
+        "basis": "OpenStreetMap, the civic block at the west end of Viking Road",
+        "retrieved": "2027-01-02"
       },
       "address": {
         "urls": [
@@ -437189,8 +437189,8 @@
       "https://www.bergmangallery.com/about",
       "https://www.cookislandsnews.com/internal/features/art/bergman-gallery-auckland-concludes-its-chapter/"
     ],
-    "lat": -21.20486,
-    "lon": -159.77275,
+    "lat": -21.20566,
+    "lon": -159.7727,
     "country": "Cook Islands",
     "city": "Avarua",
     "website": "https://www.bergmangallery.com/",
@@ -437203,10 +437203,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://en.wikipedia.org/wiki/Bergman_Gallery"
+          "https://www.openstreetmap.org/way/598059996"
         ],
-        "basis": "Page opened",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the gallery building in the Beachcomber courtyard",
+        "retrieved": "2027-01-02"
       },
       "address": {
         "urls": [
@@ -438563,8 +438563,8 @@
       "https://en.wikipedia.org/wiki/Nyakuron_Cultural_Centre",
       "https://theurbanactivist.com/culture/south-sudan-culture-nation-building/"
     ],
-    "lat": 4.8438,
-    "lon": 31.5853,
+    "lat": 4.84666,
+    "lon": 31.58454,
     "country": "South Sudan",
     "city": "Juba",
     "id": "nyakuron-cultural-centre-juba",
@@ -438572,10 +438572,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.takeyourbackpack.com/backpacking-in-south-sudan/visit-nyakuron-cultural-centre/"
+          "https://www.openstreetmap.org/#map=19/4.84666/31.58454"
         ],
-        "basis": "Page opened",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the hall itself",
+        "retrieved": "2027-01-02"
       },
       "year_founded": {
         "urls": [
@@ -439227,8 +439227,8 @@
       "https://www.wipo.int/wipolex/en/text/492674",
       "https://www.lonelyplanet.com/points-of-interest/national-museum/1122611"
     ],
-    "lat": -26.446509,
-    "lon": 31.20785,
+    "lat": -26.44673,
+    "lon": 31.20757,
     "country": "Eswatini",
     "city": "Lobamba",
     "id": "eswatini-national-museum-lobamba",
@@ -439238,10 +439238,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q137917063"
+          "https://www.openstreetmap.org/node/2117051950"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2027-01-02"
       }
     },
     "flags": null,
@@ -439978,8 +439978,8 @@
       "https://clubofmozambique.com/whatson/coleccao-crescente-2026-art-exhibition/",
       "https://clubofmozambique.com/whatson/portais-gineceu-iii-open-studio-exhibition/"
     ],
-    "lat": -25.969722,
-    "lon": 32.564722,
+    "lat": -25.97084,
+    "lon": 32.56408,
     "country": "Mozambique",
     "city": "Maputo",
     "website": "http://kulungwana.org.mz",
@@ -439993,10 +439993,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.wikidata.org/wiki/Q68244564"
+          "https://www.openstreetmap.org/way/248970809"
         ],
-        "basis": "Wikidata",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, Maputo central station, where the gallery is",
+        "retrieved": "2027-01-02"
       },
       "year_founded": {
         "urls": [
@@ -442947,8 +442947,8 @@
       "https://www.diplomatie.gouv.fr/fr/politique-etrangere-de-la-france/diplomatie-culturelle/le-reseau-culturel-francais-a-l-etranger/",
       "https://afrique.le360.ma/culture/nouakchott-a-travers-le-regard-des-jeunes-artistes-peintres-mauritaniens_XTPCG7LVNFE6BEXGU66QCZYYC4/"
     ],
-    "lat": 18.0931297,
-    "lon": -15.9835545,
+    "lat": 18.0936,
+    "lon": -15.98328,
     "country": "Mauritania",
     "city": "Nouakchott",
     "id": "institut-francais-de-mauritanie",
@@ -442958,10 +442958,10 @@
     "field_sources": {
       "coordinates": {
         "urls": [
-          "https://www.openstreetmap.org/node/7235773686"
+          "https://www.openstreetmap.org/node/8716436188"
         ],
-        "basis": "OpenStreetMap",
-        "retrieved": "2026-12-25"
+        "basis": "OpenStreetMap, the building itself",
+        "retrieved": "2027-01-02"
       }
     },
     "flags": null,
