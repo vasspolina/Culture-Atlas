@@ -1,6 +1,6 @@
 // THE BUILDINGS UP CLOSE. From afar a museum is its volumes and their edges; close in, its roof was one flat field of colour. Here the
 // drawing gets what an architect's sheet has: a parapet and a structural grid ruled over each flat roof, seams down each pitched
-// one, joints on the walls, a fine dash hatch at the last zoom, and people around it for scale.
+// one, joints on the walls, and a fine dash hatch at the last zoom. No people are drawn.
 // All of it is drawing convention worked out from the shape of the building, as the trees are from the green. Nothing is
 // drawn that would state a fact about the place: no windows, rooflights, doors, stairs or rooms. Those come from
 // photographs, in the drawing by hand (tools/by_hand/).
@@ -172,73 +172,5 @@
     }
   }
 
-  // PEOPLE, for scale: in ones, twos and threes near the walls, more of them on the side the building is looked at from.
-  // The same people every time: the place of each comes from the building's own first corner. `blocked(lon, lat)` says where
-  // nobody can stand (a house, a street, water).
-  function crowd(parts, view, blocked) {
-    const spots = [];
-    // Every part that stands on the ground has walls to stand by: a museum's largest block can be shut in by its others.
-    // Not a column: a colonnade is all wall and has nowhere to stand.
-    const low = parts.filter(q => q.base < 1 && open(q.rings[0]).length > 2), k0 = 111320 * 111320 * Math.cos((low.length ? low[0].rings[0][0][1] : 0) * Math.PI / 180);
-    const large = low.filter(q => q.eave - q.base >= 2.5 && Math.abs(signed(open(q.rings[0]).map(p => [p[0] - q.rings[0][0][0], p[1] - q.rings[0][0][1]]))) * k0 >= 15), ground = large.length ? large : low;
-    if (!ground.length) return spots;
-    const o = ground[0].rings[0][0], kx = 111320 * Math.cos(o[1] * Math.PI / 180), ky = 111320;
-    const solid = parts.filter(q => q.base < 2).map(q => q.rings.map(r => open(r).map(p => [(p[0] - o[0]) * kx, (p[1] - o[1]) * ky])));
-    let h = (Math.imul(Math.round(o[0] * 1e6), 374761393) + Math.imul(Math.round(o[1] * 1e6), 668265263)) | 0;
-    const rnd = () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 1013904223) | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-    const b = (view || 0) * Math.PI / 180, front = [-Math.sin(b), -Math.cos(b)];
-    const walls = [];
-    let total = 0, round = 0;
-    ground.forEach(g => { const pts = open(g.rings[0]).map(p => [(p[0] - o[0]) * kx, (p[1] - o[1]) * ky]), side = signed(pts) > 0 ? 1 : -1; pts.forEach((p, i) => {
-      const q = pts[(i + 1) % pts.length], len = Math.hypot(q[0] - p[0], q[1] - p[1]); if (len < 0.2) return;
-      const out = [(q[1] - p[1]) / len * side, -(q[0] - p[0]) / len * side], w = len * (out[0] * front[0] + out[1] * front[1] > 0.4 ? 5 : 1);
-      total += w; round += len; walls.push({ p, q, out, upto: total });
-    }); });
-    const want = Math.min(34, Math.round(12 + round / 20));
-    const clear = (x, y) => [[0, 0], [0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8]].every(d => !solid.some(r => inside(r, x + d[0], y + d[1]))) && !blocked(o[0] + x / kx, o[1] + y / ky);
-    for (let tries = 0; tries < want * 20 && spots.length < want; tries++) {
-      const pick = rnd() * total, w = walls.find(e => e.upto >= pick), f = rnd(), far = 2.5 + rnd() * rnd() * 24, n = 1 + Math.floor(rnd() * rnd() * 3.4);
-      const x = w.p[0] + (w.q[0] - w.p[0]) * f + w.out[0] * far, y = w.p[1] + (w.q[1] - w.p[1]) * f + w.out[1] * far, t = rnd() * Math.PI;
-      for (let k = 0; k < n && spots.length < want; k++) {
-        const px = x + Math.cos(t) * k * 0.85, py = y + Math.sin(t) * k * 0.85, tall = 0.9 + rnd() * 0.16, pose = Math.floor(rnd() * 3), flip = rnd() < 0.5 ? -1 : 1;
-        if (clear(px, py)) spots.push({ at: [o[0] + px / kx, o[1] + py / ky], tall: k === 2 ? tall * 0.65 : tall, pose, flip });
-      }
-    }
-    return spots;
-  }
-  // A figure, seen from the front, as half-outlines in metres: across, up. Standing, walking, and with a bag.
-  const POSES = [
-    [[[-0.2, 1.42], [0.2, 1.42], [0.27, 0.85], [0.17, 0.85], [0.15, 0.02], [0.03, 0.02], [0, 0.75], [-0.03, 0.02], [-0.15, 0.02], [-0.17, 0.85], [-0.27, 0.85]]],
-    [[[-0.16, 1.42], [0.18, 1.42], [0.32, 0.95], [0.16, 0.95], [0.34, 0.04], [0.2, 0.02], [0.02, 0.7], [-0.26, 0.06], [-0.36, 0.14], [-0.14, 0.9], [-0.26, 1]]],
-    [[[-0.2, 1.42], [0.2, 1.42], [0.25, 0.9], [0.15, 0.85], [0.13, 0.02], [0.02, 0.02], [0, 0.72], [-0.04, 0.02], [-0.16, 0.02], [-0.18, 0.85], [-0.25, 0.9]], [[0.22, 0.88], [0.5, 0.88], [0.5, 0.55], [0.22, 0.55]]]
-  ];
-  const HEAD = Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4) * 0.115, 1.6 + Math.sin(i * Math.PI / 4) * 0.14]);
-  const DRAWN = POSES.map(shapes => {   // each shape's outline, and its inside filled with level strokes
-    const segs = [];
-    shapes.concat([HEAD]).forEach(s => {
-      s.forEach((p, i) => segs.push([p, s[(i + 1) % s.length]]));
-      const [lo, hi] = span(s, [0, 1]);
-      for (let z = lo + 0.05; z < hi; z += 0.09) runs([s], [1, 0], [0, 1], z, 0).concat().forEach(([a, b]) => segs.push([[a, z], [b, z]]));
-    });
-    return segs;
-  });
-  // The people as lines, turned to face the camera; from straight above, each is a head and shoulders.
-  function people(spots, bearing, pitch) {
-    const out = [], b = bearing * Math.PI / 180;
-    spots.forEach(({ at, tall, pose, flip }) => {
-      const kx = 111320 * Math.cos(at[1] * Math.PI / 180), ky = 111320;
-      if (pitch < 25) {
-        const t = b + pose * 1.1 * flip, c = Math.cos(t), s = Math.sin(t), N = 10;
-        [[0.3, 0.15], [0.12, 0.12]].forEach(([rx, ry]) => {
-          for (let i = 0; i < N; i++) { const e = k => { const w = k / N * Math.PI * 2, x = Math.cos(w) * rx * tall, y = Math.sin(w) * ry * tall; return [at[0] + (x * c - y * s) / kx, at[1] + (x * s + y * c) / ky, 0.05]; }; out.push([e(i), e(i + 1)]); }
-        });
-        return;
-      }
-      const x = Math.cos(b) * flip * tall / kx, y = -Math.sin(b) * flip * tall / ky;
-      DRAWN[pose].forEach(([p, q]) => out.push([[at[0] + p[0] * x, at[1] + p[0] * y, p[1] * tall], [at[0] + q[0] * x, at[1] + q[0] * y, q[1] * tall]]));
-    });
-    return out;
-  }
-
-  root.AtlasBuildingDetail = { of, crowd, people, inside };
+  root.AtlasBuildingDetail = { of, inside };
 })(typeof window !== 'undefined' ? window : globalThis);
