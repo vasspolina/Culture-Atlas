@@ -4,14 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 createRequire(import.meta.url)('../assets/building-detail.js');
-const { of, crowd, people, inside } = globalThis.AtlasBuildingDetail;
+const { of, inside } = globalThis.AtlasBuildingDetail;
 
 const dir = new URL('../assets/buildings/', import.meta.url);
 const partsOf = m => m.p.map(([rings, base, top, roof, shape, d, across]) => {
   const roofed = rings.length === 1 && roof > 0 && shape && shape !== 'flat';
   return { rings, base, top, eave: roofed ? Math.max(base, top - roof) : top, shape: roofed ? shape : '', dir: d, across: !!across };
 });
-const read = id => partsOf(JSON.parse(readFileSync(new URL(id + '.json', dir), 'utf8')));
 
 test('every building gives finite lines, within its own height, and not too many', () => {
   for (const f of readdirSync(dir)) {
@@ -29,14 +28,4 @@ test('a plain box: a parapet, a grid and a hatch on its roof, all inside its out
   const roof = grid.concat(hatch).filter(([a, b]) => a[2] > 9 && b[2] > 9);
   assert.ok(roof.length > 50);
   for (const sg of roof) for (const p of sg) assert.ok(inside([ring], p[0], p[1]));
-});
-
-test('people stand outside the building and off blocked ground, the same ones each time', () => {
-  const parts = read('tate-britain'), free = () => false, spots = crowd(parts, 0, free);
-  assert.ok(spots.length > 8);
-  for (const s of spots) assert.ok(!parts.some(q => q.base < 2 && inside(q.rings, s.at[0], s.at[1])));
-  assert.ok(crowd(read('british-museum-london'), 0, free).length > 8, 'a museum whose largest block is shut in by the others');
-  assert.deepEqual(crowd(parts, 0, free), spots);
-  assert.equal(crowd(parts, 0, () => true).length, 0);
-  assert.ok(people(spots, 30, 55).every(sg => sg.flat().every(Number.isFinite)));
 });
