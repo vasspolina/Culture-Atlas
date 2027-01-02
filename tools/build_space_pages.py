@@ -268,6 +268,22 @@ def figure(n):
     return f'{round(n):,}'
 
 
+# A "Unverified:" label before a claim is not shown: the words after it stay, opening with a capital.
+# The same rule as proseUnlabel in index.html, applied once to the records as they are read, so every page built
+# from them follows it; tests/record-rules.test.mjs holds the atlas and these pages to it.
+UNVERIFIED = re.compile(r'(^|[.!?…:]["”’\')\]]?\s+)Unverified:\s*(\S)')
+
+
+def unlabel(v):
+    if isinstance(v, str):
+        return UNVERIFIED.sub(lambda m: m.group(1) + m.group(2).upper(), v)
+    if isinstance(v, list):
+        return [unlabel(i) for i in v]
+    if isinstance(v, dict):
+        return {k: unlabel(i) for k, i in v.items()}
+    return v
+
+
 def strings(v):
     return [s for s in (v or []) if isinstance(s, str) and s.strip()]
 
@@ -867,7 +883,7 @@ def index_page(rows, countries=()):
 
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / '_site')
-    data = json.loads(SRC.read_text())
+    data = unlabel(json.loads(SRC.read_text()))
     sp = out / 'spaces'
     sp.mkdir(parents=True, exist_ok=True)
     seen, rows, urls, pages = set(), [], [], []

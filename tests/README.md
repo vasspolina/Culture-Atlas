@@ -20,6 +20,7 @@ scripts, so most tests load them into a `vm` context and call what they set on t
 | `landing.test.mjs` | Where the atlas opens (`assets/landing.js`): the Influence map for a plain address, the museums for a museum's record, `?mode=museums`, Gossip mode and the Share information form. |
 | `live-feed.test.mjs` | `assets/live.json`: dated, sourced items only. |
 | `name-request.test.mjs`, `names.test.mjs` | Matching a typed space or city name to a record. |
+| `record-rules.test.mjs` | The record rules as contracts, on the atlas rows and on the static space pages: no "Unverified:" label, no empty row or placeholder, Bureaucracy only where an issue is reported, a title alone in the left column. Also run by the deploy workflow. |
 | `record-questions.test.mjs` | A record's open questions (`assets/record-questions.js`): none the record already answers, two or three for every record, worded by the text rules. |
 | `release.test.mjs` | The page reloads itself when its release differs from the live one. |
 | `critic-answer.test.mjs` | A question about critics is answered from the record's own press pieces (`assets/critic-answer.js`). |
