@@ -146,10 +146,11 @@ def entries():
     """The offices that have a point, one for each building a body has, with every funding key that leads to it."""
     points = json.load(open(op.OUT, encoding='utf-8'))
     points.update(json.load(open(op.FIXES, encoding='utf-8')))
+    keep = json.load(open(ROOT / 'tools' / 'hq_keep.json', encoding='utf-8'))     # bodies on the map that no museum names
     by, slugs = {}, {}
     for n, k, o, a in op.offices():
         pt = points.get(op.slot(o, a)) or {}
-        if 'lat' not in pt or not n or (o['co'] in ('USA', 'US', 'United States', 'Germany') and not op.same_postcode(a, pt.get('name'))):
+        if 'lat' not in pt or (not n and k not in keep) or (o['co'] in ('USA', 'US', 'United States', 'Germany') and not op.same_postcode(a, pt.get('name'))):
             continue
         o = {**o, 'key': k}
         s = slug(o)
@@ -171,6 +172,10 @@ def mapped(o, elements):
         if h and n and h / n < 2:
             del t['height']
     near = [el for el in elements if (el.get('tags') or {}).get('building')]
+    told = (json.load(open(STOREYS, encoding='utf-8')).get(o['s']) or {}).get('n')
+    for el in near if told else []:      # no height and no count on the map: the published count gives both
+        if not any(el['tags'].get(t) for t in ('height', 'building:levels')) and any(bm.inside(p[0], o['lon'], o['lat']) for p in bm.polygons(el)):
+            el['tags']['building:levels'] = str(told)
     for el in near:
         for poly in bm.polygons(el):
             if bm.inside(poly[0], o['lon'], o['lat']) and el['tags']['building'] in HOMES and not o['public']:

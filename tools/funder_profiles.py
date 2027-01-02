@@ -98,15 +98,20 @@ def build():
     truth = json.load(open(TRUTH)) if os.path.exists(TRUTH) else {}
     senders = json.load(open(SENDERS)) if os.path.exists(SENDERS) else {}
     # One body under several office keys (Arts Council England as 'artscouncilengland|UK', 'acenpo', 'artscouncilnpo|UK')
-    # reads the same on every page: each key takes the profile of the first batch that researched that name.
+    # reads the same on every page: each key takes the profile of the first batch that researched that name. The country
+    # has to agree where both are known: Egypt and Taiwan both have a 'Ministry of Culture'.
     order = lambda p: int(re.sub(r'\D', '', p.get('batch', '')) or 999)
     first = {}
     for k, p in sorted(truth.items(), key=lambda kv: (order(kv[1]), kv[0])):
         n = (p.get('name') or '').strip().lower()
-        if n and not p.get('wrong_match'): first.setdefault(n, p)
+        if n and not p.get('wrong_match'): first.setdefault(n, []).append(p)
+    land = lambda c: {'usa': 'united states', 'us': 'united states', 'uk': 'united kingdom', 'czechia': 'czech republic'}.get((c or '').strip().lower(), (c or '').strip().lower())
+    def named(name, country, other=None):
+        c = land(country)
+        return next((q for q in first.get((name or '').strip().lower(), []) if not c or land(q.get('country')) in ('', c)), other)
     out = {}
     for k, p in truth.items():
-        if not p.get('wrong_match'): p = first.get((p.get('name') or '').strip().lower(), p)
+        if not p.get('wrong_match'): p = named(p.get('name'), p.get('country'), p)
         if p.get('wrong_match'): continue
         e = {'what': p.get('what', ''), 'money': p.get('money', ''), 'arts': p.get('arts', ''), 'site': p.get('site', ''), 'src': p.get('sources', [])}
         out[k] = {f: v for f, v in e.items() if v}
@@ -115,7 +120,7 @@ def build():
     hq_path = os.path.join(ROOT, 'assets', 'hq.json')
     if os.path.exists(hq_path):
         for k, o in json.load(open(hq_path))['org'].items():
-            p = first.get((o.get('n') or '').strip().lower())
+            p = named(o.get('n'), o.get('co'))
             if p and k not in truth and not any(x in out for x in [k] + o.get('also', [])):
                 e = {'what': p.get('what', ''), 'money': p.get('money', ''), 'arts': p.get('arts', ''), 'site': p.get('site', ''), 'src': p.get('sources', [])}
                 out[k] = {f: v for f, v in e.items() if v}
