@@ -52,6 +52,21 @@ FIGURE = re.compile(r"(?:[$£€¥]|\bUS\$|\bUSD|\bEUR|\bGBP|\bCHF|\bDKK|\bSEK|\
                     r"|\b\d[\d,]*\sKM\b|\bKM\s\d"     # Bosnian convertible marks; kilometres are written km
                     r"|\b\d[\d.,]*\s?(?:M|bn|million|billion|mn|m)\b"
                     r"|\b\d{1,3}\s?%")
+# The same for currencies written as words or codes after the figure, and for codes missing above. A price a visitor,
+# student or exhibitor pays, a prize the space gives and a rent are not its funding: sentences about them are passed over.
+WRITTEN = re.compile(r"\b\d[\d.,]*\s(?:thousand\s)?(?:(?:[A-Z][a-z]+\s)?(?:euros?|dollars?|pounds?(?!\s+of\b)|francs?|pesos?|rupees?|kron(?:er|or)|dinars?|dirhams?|shillings?|riyals?)"
+                     r"|yen|yuan|won(?=\s(?:a|per|in|from|for|to)\b)|lei|leva|lev|lari|drams?|rupiah|colones|gourdes|guilders?|ouguiyas?|vatu|rufiyaa|hryvnias?|roubles|rubles|zloty|forints?|baht|ringgit|tenge|soles|reais|rand|naira|cedis?"
+                     r"|CZK|UAH|RON|BGN|EUR|USD|GBP|CHF|SEK|NOK|DKK|PLN|HUF|RSD|MKD|EGP|GHC|GHS)\b"
+                     r"|\b(?:UAH|RON|BGN|RSD|MKD|EGP|GHC|GHS|Rp)\s?\d")
+PRICE = re.compile(r"\b(?:tickets?\b[^.]*\b(?:cost|are)|admission is|entry costs|visitors? (?:\w+ )?pay|charges|exhibitors pay|tuition|guided tour|prize|in rent)\b", re.I)
+
+
+def shows_figure(text):
+    """Whether the funding text gives an amount or a share."""
+    return bool(FIGURE.search(text)) or any(WRITTEN.search(p) and not PRICE.search(p)
+                                            for p in re.split(r'(?<=[.;!?])\s+(?=[A-Z])', text))
+
+
 # Public registries and published accounts a source may point to.
 REGISTRY_HOSTS = ('projects.propublica.org', 'findthatcharity.uk', 'register-of-charities.charitycommission.gov.uk',
                   'charitycommission.gov.uk', 'find-and-update.company-information.service.gov.uk', 'bundesanzeiger.de',
@@ -72,7 +87,7 @@ def host_of(url):
 
 def disclosure(rec):
     """Where the record shows the money: a clause for the basis sentence, or '' when it shows names only."""
-    if FIGURE.search(rec.get('funding') or ''):
+    if shows_figure(rec.get('funding') or ''):
         return 'the amounts are given'
     for key, word in (('statutory_filings_url', 'filings are linked'), ('audit_dossier_url', 'a registry entry is linked')):
         if rec.get(key):
