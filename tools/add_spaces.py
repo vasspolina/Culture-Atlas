@@ -8,6 +8,8 @@ A row is refused, and named, when the atlas already holds the space:
   - its name or an alias equals the name, an alias or a former id of a record within 30 km, accents and case set
     aside (a namesake further away is no duplicate, but the row loses an alias another record already answers to);
   - a record's pin is within 150 m and the two names share a distinctive word (the city's own name is not one).
+    A checker who has confirmed that two neighbours are separate institutions lists the other one's id in the row's
+    "not_same_as"; only that record is then passed over.
 A row with no coordinates, no source or no name is refused too. Fields the pipeline does not keep on a record (the
 checker's working fields) are left behind. Then tools/clean_data.py and tools/embed_data.py run.
 With --reports <folder> the Details reports of the added records (<id>.txt, written to data/details_prompt.md) are
@@ -100,6 +102,8 @@ for row in rows:
     if not why:
         mine = set().union(*(words(n) for n in [row['name']] + (row.get('aliases') or [])))
         for r in records:
+            if r['id'] in (row.get('not_same_as') or []):
+                continue
             if abs(r['lat'] - row['lat']) < 0.01 and metres(r['lat'], r['lon'], row['lat'], row['lon']) < 150:
                 theirs = set().union(*(words(n) for n in [r['name']] + (r.get('aliases') or [])))
                 mine_only = mine - words(row.get('city')) - words(r.get('city')) - words(row.get('country'))        # two neighbours may both carry the city's or the country's name
