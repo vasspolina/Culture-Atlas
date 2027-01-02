@@ -49,6 +49,7 @@ LABEL = {1: 'Amounts published, no flagged funder',
 # Figures in the funding text: an amount with a currency, a figure in millions or billions, or a share.
 FIGURE = re.compile(r"(?:[$£€¥]|\bUS\$|\bUSD|\bEUR|\bGBP|\bCHF|\bDKK|\bSEK|\bNOK|\bCAD|\bAUD|\bNZD|\bBRL|\bMXN|\bINR|\bJPY|\bKRW|\bPLN"
                     r"|\bCZK|\bHUF|\bZAR|\bTRY|\bRUB|\bR\$|\bS/|\bFCFA|\bCFA)\s?\d"
+                    r"|\b\d[\d,]*\sKM\b|\bKM\s\d"     # Bosnian convertible marks; kilometres are written km
                     r"|\b\d[\d.,]*\s?(?:M|bn|million|billion|mn|m)\b"
                     r"|\b\d{1,3}\s?%")
 # Public registries and published accounts a source may point to.

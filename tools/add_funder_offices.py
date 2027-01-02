@@ -9,7 +9,7 @@ needs the office too, and this adds it from the same researched row:
 
   - a row with `wrong_match` (the name is not a funder of the museums that name it), marked thin, with no seat city,
     or that the profile lint stops, gets no office;
-  - a row whose official name is the name of an office already on the map gives its key to that office
+  - a row whose official name and country are those of an office already on the map gives its key to that office
     (tools/hq_aliases.json), so 'VTB' and 'VTB Bank' are one office; so does a row whose `same_as` names an office
     key, for a body the map has under another name (a brand, an older name, a translation: 'Maes' and 'Alken-Maes'),
     and that office keeps its profile;
@@ -40,14 +40,31 @@ extra = json.load(open(extra_path, encoding='utf-8'))
 aliases = json.load(open(alias_path, encoding='utf-8'))
 coords = json.load(open(coords_path, encoding='utf-8')) if coords_path.exists() else {}
 hq = json.load(open(ROOT / 'assets' / 'hq.json', encoding='utf-8'))['org']
+SAME = {'usa': 'united states', 'us': 'united states', 'uk': 'united kingdom', 'czechia': 'czech republic'}
+
+
+def who(name, country):
+    """Name and country: Angola and Brazil both have a 'Ministério da Cultura'."""
+    c = (country or '').strip().lower()
+    return name.strip().lower(), SAME.get(c, c)
+
+
 by_name = {}
 for k, o in list(hq.items()) + list(extra.items()):
-    by_name.setdefault(o['n'].strip().lower(), k)
+    by_name.setdefault(who(o['n'], o['co']), k)
 taken = set(hq) | set(extra) | {k for ks in aliases.values() for k in ks}
+
+
+in_city = {}
+for o in hq.values():
+    in_city.setdefault(who(o['c'], o['co']), (o['lat'], o['lon']))
 
 
 def city_point(city, country):
     key = f'{city}, {country}'
+    if key not in coords and who(city, country) in in_city:      # an office already stands in that city: the same city point
+        lat, lon = in_city[who(city, country)]
+        return {'lat': lat, 'lon': lon}
     if key not in coords:
         # The structured search first; a country OpenStreetMap names otherwise (Palestine) is searched as free text.
         hits = []
@@ -96,7 +113,7 @@ for p in paths:
         if not name or not (r.get('city') or '').strip() or not (r.get('country') or '').strip():
             left.append(f'{k}: no seat city')
             continue
-        same = by_name.get(name.lower())
+        same = by_name.get(who(name, r['country']))
         if same:
             aliases.setdefault(same, []).append(k)    # build_hq.py reads the list as the office's other keys
             taken.add(k)
@@ -113,7 +130,7 @@ for p in paths:
         src = [s for s in r.get('sources') or [] if isinstance(s, str) and s.startswith('http')]
         o['s'] = src[0]
         extra[k] = o
-        by_name[name.lower()] = k
+        by_name[who(name, r['country'])] = k
         taken.add(k)
         new.append(k)
 

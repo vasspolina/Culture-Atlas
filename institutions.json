@@ -363796,8 +363796,8 @@
     },
     "flags": null,
     "research_retrieved": "2026-12-25j",
-    "grade": 2,
-    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
   },
   {
     "name": "Artschul Gallery (formerly Robert Guttmann Gallery)",
@@ -443591,9 +443591,10 @@
     "tier": "U",
     "size": "S",
     "funding": "The culture minister opened a centenary show of 35 works from its collection there in August 2023, within the Sistema Nacional de Museos, EFE reported.",
-    "watch": "Opening after 2023 could not be confirmed.",
+    "watch": "It reopened on 27 November 2026 after repairs from the June earthquakes, when it sheltered residents whose homes were damaged.",
     "sources": [
-      "https://diariodelosandes.com/venezuela-celebra-el-centenario-del-artista-carlos-cruz-diez-con-dos-exposiciones"
+      "https://diariodelosandes.com/venezuela-celebra-el-centenario-del-artista-carlos-cruz-diez-con-dos-exposiciones",
+      "https://avn.info.ve/museo-carlos-cruz-diez-reanuda-actividades-tras-restauracion-por-sismos/"
     ],
     "lat": 10.5003356,
     "lon": -66.9077519,
@@ -443681,10 +443682,11 @@
     "tier": "U",
     "size": "S",
     "funding": "No funder was found. Alfredo Machado Hern\u00e1ndez founded it with the Asociaci\u00f3n Venezolana de Amigos del Arte Colonial. The Eraso family gave the house to the state in 1958.",
-    "watch": "The museum reopened in the restored house on 12 October 1961. A 2026 Universidad Central de Venezuela journal article describes its talks and concerts.",
+    "watch": "The museum reopened in the restored house on 12 October 1961. A choir concert with a guided tour was set for 13 December 2026.",
     "sources": [
       "https://en.wikipedia.org/wiki/Quinta_de_Anauco",
-      "https://saber.ucv.ve/ojs/index.php/cdh/article/view/33232"
+      "https://saber.ucv.ve/ojs/index.php/cdh/article/view/33232",
+      "https://agendaculturalccs.com/blog/2026/12/02/balulalow-aequalis-aurea-quinta-de-anauco"
     ],
     "lat": 10.5119907,
     "lon": -66.8992419,
@@ -444576,7 +444578,7 @@
     "tier": "B",
     "size": "S",
     "funding": "Home of the national symphony orchestra, a tour operator's guide states. The hall was renovated in 2006.",
-    "watch": "Built in spring 1946 at the foot of Moran Hill and rebuilt in 1954 after wartime bombing left two outer walls.",
+    "watch": "Built in 1946 and rebuilt in 1954 after bombing. Kim Jong Un met the National Symphony Orchestra here on its 80th anniversary in August 2026.",
     "flags": [
       "Sanctions"
     ],
@@ -444584,7 +444586,8 @@
     "sources": [
       "https://www.youngpioneertours.com/moranbong-theatre/",
       "https://en.wikipedia.org/wiki/Moranbong_Theatre",
-      "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm"
+      "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm",
+      "https://news.sbs.co.kr/english/article.do?news_id=N1008696633"
     ],
     "lat": 39.0356678,
     "lon": 125.7550235,
@@ -444629,7 +444632,7 @@
     "tier": "B",
     "size": "L",
     "funding": "A state science museum and electronic library on Ssuk Islet in the Taedong River. Kim Jong Un toured the finished building in October 2015, NK News reported from state media.",
-    "watch": "The atom-shaped building holds a full-size model of the Unha-3 rocket. Residents use it for self-study, Koryo Tours states.",
+    "watch": "The atom-shaped building holds a full-size model of the Unha-3 rocket. It hosted the national IT exhibition in October 2026.",
     "flags": [
       "Sanctions"
     ],
@@ -444637,7 +444640,8 @@
     "sources": [
       "https://nknews.org/?p=779322",
       "https://koryogroup.com/blog/science-technology-complex-north-korea-travel-guide",
-      "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm"
+      "https://www.govinfo.gov/content/pkg/FR-2016-03-18/html/2016-06355.htm",
+      "https://koreanewsservice.com/en-news/national-exhibition-of-it-successes-closes-in-dprk/"
     ],
     "lat": 38.9886893,
     "lon": 125.7121873,
@@ -460793,6 +460797,850 @@
     },
     "flags": null,
     "research_retrieved": "2027-01-01d",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Museum of Herzegovina, Mostar",
+    "location": "Mostar, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "City of Mostar planned 229,720 KM for the museum in its draft 2025 budget. The UK government paid to renew the permanent displays in 2023.",
+    "watch": "It also runs the D\u017eemal Bijedi\u0107 and Svetozar \u0106orovi\u0107 memorial houses and the Old Bridge displays in the Tara Tower.",
+    "sources": [
+      "https://bljesak.info/kultura/slikarstvo/kultura-u-mostaru-koliko-ce-grad-izdvojiti-novca-u-ovoj-godini/484446",
+      "https://www.muzejhercegovine.com/uredjenje-stalnih-postavki-muzeja-hercegovine-mostar/",
+      "https://www.muzejhercegovine.com/"
+    ],
+    "lat": 43.3390172,
+    "lon": 17.8160454,
+    "country": "Bosnia and Herzegovina",
+    "city": "Mostar",
+    "website": "https://www.muzejhercegovine.com/",
+    "id": "museum-of-herzegovina-mostar",
+    "aliases": [
+      "Muzej Hercegovine Mostar"
+    ],
+    "visit_url": "https://www.muzejhercegovine.com/",
+    "address": "Bajatova 4, Mostar",
+    "year_founded": 1950,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Muzej%20Hercegovine%2C%20Mostar",
+          "https://en.wikipedia.org/wiki/Herzegovina_Museum"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikipedia point 43.339028, 17.81611 is within 10 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://www.muzejhercegovine.com/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.muzejhercegovine.com/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "National Theatre Mostar",
+    "location": "Mostar, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "City of Mostar and Herzegovina-Neretva Canton each hold half of the founder rights and together cover 65 percent of minimum needs. The city's draft 2025 budget planned 450,110 KM.",
+    "watch": "A co-production with the Croatian National Theatre Mostar, with the working title Zdrav \u017eivot, is planned for 20 March 2027.",
+    "sources": [
+      "https://kultura-mostar.ba/en/ustanova/narodno-pozoriste-mostar/",
+      "https://bljesak.info/kultura/slikarstvo/kultura-u-mostaru-koliko-ce-grad-izdvojiti-novca-u-ovoj-godini/484446",
+      "https://federalna.ba/narodno-pozoriste-mostar-najavilo-niz-predstava-i-koncert-za-prosinac-nflva",
+      "https://www.hnkmostar.ba/hnk-mostar-priprema-niz-projekata-u-novoj-kazalisnoj-sezoni/"
+    ],
+    "lat": 43.3401717,
+    "lon": 17.8153764,
+    "country": "Bosnia and Herzegovina",
+    "city": "Mostar",
+    "website": "https://npm.ba/",
+    "id": "national-theatre-mostar",
+    "aliases": [
+      "Narodno pozori\u0161te Mostar"
+    ],
+    "visit_url": "https://npm.ba/",
+    "address": "Brki\u0107a 2, Mostar",
+    "year_founded": 1949,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Narodno%20pozori%C5%A1te%2C%20Mostar",
+          "https://en.wikipedia.org/wiki/National_Theatre_Mostar"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikipedia point 43.340139, 17.81528 is within 10 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://kultura-mostar.ba/en/ustanova/narodno-pozoriste-mostar/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://kultura-mostar.ba/en/ustanova/narodno-pozoriste-mostar/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Croatian National Theatre Mostar",
+    "location": "Mostar, Bosnia and Herzegovina",
+    "tier": "B",
+    "size": "S",
+    "funding": "City of Mostar planned 450,110 KM in its draft 2025 budget. Croatia supports its regular work and had paid \u20ac8.2 million towards the new building by September 2026.",
+    "watch": "It has had no home stage for three years and plays at the Croatian Home Herceg Stjepan Kosa\u010da, where a musical premiered in December 2026.",
+    "flags": [
+      "Protest or boycott"
+    ],
+    "why_flagged": "On 23 June 2023 the Islamic Community in Mostar held a protest against the theatre's new building, on the site of the former Laki\u0161i\u0107 harem, and about 300 people marched two days later. Criminal complaints filed in 2025 name city officials and the theatre's director. The director says the theatre has every permit, and courts refused to stop the works.",
+    "sources": [
+      "https://www.slobodnaevropa.org/a/mostar-protest-islamska-zajednica/32472561.html",
+      "https://bosna.hr/tender-po-tender-kazaliste-tri-decenije-spora-u-vezi-sa-lakisica-haremom-i-zgradom-hnk-u-mostaru/",
+      "https://www.klix.ba/biznis/investicije/hrvatsko-narodno-kazaliste-u-mostaru-trazi-izvodaca-za-novu-fazu-gradnje-vrijednu-135-miliona-km/261230090",
+      "https://bljesak.info/kultura/slikarstvo/kultura-u-mostaru-koliko-ce-grad-izdvojiti-novca-u-ovoj-godini/484446",
+      "https://stav.ba/vijest/vlada-fbih-dala-12-miliona-km-za-zgradu-hrvatskog-narodnog-kazalista-u-mostaru-uprkos-tome-sto-se-gradi-nelegalno/33805",
+      "https://hms.ba/ovacije-za-spektakularnu-premijeru-predstave-hnk-mostar-nitko-nije-savrsen/"
+    ],
+    "lat": 43.3443998,
+    "lon": 17.80707,
+    "country": "Bosnia and Herzegovina",
+    "city": "Mostar",
+    "website": "https://www.hnkmostar.ba/",
+    "id": "croatian-national-theatre-mostar",
+    "aliases": [
+      "Hrvatsko narodno kazali\u0161te Mostar",
+      "HNK Mostar"
+    ],
+    "visit_url": "https://www.hnkmostar.ba/",
+    "address": "Kneza Domagoja bb, Mostar",
+    "year_founded": 1994,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Narodno%20pozori%C5%A1te%2C%20Mostar",
+          "https://en.wikipedia.org/wiki/Croatian_National_Theatre,_Mostar"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikipedia point 43.34417, 17.80694 is within 30 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://kultura-mostar.ba/en/ustanova/hrvatsko-narodno-kazaliste/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://kultura-mostar.ba/en/ustanova/hrvatsko-narodno-kazaliste/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "research_retrieved": "2027-01-02a",
+    "grade": 3,
+    "grade_basis": "The record holds a public protest."
+  },
+  {
+    "name": "OKC Abra\u0161evi\u0107",
+    "location": "Mostar, Bosnia and Herzegovina",
+    "tier": "U",
+    "size": "S",
+    "funding": "No funder was found for its yearly costs. The UK paid for a three-year project from 2022. Bosnia's Council of Ministers gave 50,000 KM for a radio network in 2023.",
+    "watch": "The city turned down its request for a 2025 budget line. Workers founded the society in 1926, and the youth centre has run since 2003.",
+    "sources": [
+      "https://www.akta.ba/najave/dogadjaji/146901/predstavljanje-projekta-mostar-prostori-koji-pokrecu",
+      "https://kultura-mostar.ba/2026/01/07/pregled-dogadaja-u-posljednjoj-godini-okc-abrasevic/",
+      "https://www.hercegovina.info/zanimljivo/kultura/mostarski-abrasevic-slavi-100-godina-postojanja-izlozbe-koncerti-i-setnje-kroz-povijest-grada/267358/",
+      "https://cin.ba/en/?p=1054927"
+    ],
+    "lat": 43.3455223,
+    "lon": 17.808266,
+    "country": "Bosnia and Herzegovina",
+    "city": "Mostar",
+    "website": "https://okcabrasevic.org/",
+    "id": "okc-abrasevic-mostar",
+    "aliases": [
+      "Omladinski kulturni centar Abra\u0161evi\u0107"
+    ],
+    "visit_url": "https://okcabrasevic.org/",
+    "address": "Alekse \u0160anti\u0107a 25, Mostar",
+    "year_founded": 2003,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=OKC%20Abra%C5%A1evi%C4%87%2C%20Mostar",
+          "https://www.tourismbih.com/location/okc-abrasevic/"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Tourism BiH listing gives the same point and address",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://platforma-kooperativa.org/members/youth-cultural-centre-abrasevic/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.hercegovina.info/zanimljivo/kultura/mostarski-abrasevic-slavi-100-godina-postojanja-izlozbe-koncerti-i-setnje-kroz-povijest-grada/267358/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a"
+  },
+  {
+    "name": "Museum of Republika Srpska",
+    "location": "Banja Luka, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "Republika Srpska's education and culture ministry pays salaries, overheads and the yearly programme, staff told researchers in 2016. The state civil affairs ministry gives project grants.",
+    "watch": "The ministry's 2026 money includes rebuilding the permanent exhibition. A show on women in the Middle Ages opened in March 2026.",
+    "sources": [
+      "https://digilib.phil.muni.cz/sites/default/files/pdf/137006.pdf",
+      "https://aloonline.ba/politika/101335561/za-unapredjenje-infrastrukture-ustanova-kulture-983100-km.html",
+      "https://seesrpska.com/en/umjetnost/izlozba-posvecena-zenama-u-srednjem-vijeku-pred-banjaluckom-publikom-12-3-2026",
+      "https://museumsatlas.com/en/bosnia-and-herzegovina/museum/muzej-republike-srpske/"
+    ],
+    "lat": 44.7690033,
+    "lon": 17.1913156,
+    "country": "Bosnia and Herzegovina",
+    "city": "Banja Luka",
+    "website": "https://muzejrs.com/",
+    "id": "museum-of-republika-srpska",
+    "aliases": [
+      "Muzej Republike Srpske",
+      "\u041c\u0443\u0437\u0435\u0458 \u0420\u0435\u043f\u0443\u0431\u043b\u0438\u043a\u0435 \u0421\u0440\u043f\u0441\u043a\u0435"
+    ],
+    "visit_url": "https://muzejrs.com/",
+    "address": "\u0110ure Dani\u010di\u0107a 1, Banja Luka",
+    "year_founded": 1930,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Muzej%20Republike%20Srpske%2C%20Banja%20Luka",
+          "https://www.wikidata.org/wiki/Q3329959"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikidata point 44.76933, 17.19169 is within 50 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://museumsatlas.com/en/bosnia-and-herzegovina/museum/muzej-republike-srpske/",
+          "https://tourismbih.com/location/museum-of-the-republika-srpska/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://museumsatlas.com/en/bosnia-and-herzegovina/museum/muzej-republike-srpske/",
+          "https://www.wikidata.org/wiki/Q3329959"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 2,
+    "grade_basis": "No flagged funder or funding protest on record. Funders are named; amounts are not."
+  },
+  {
+    "name": "National Theatre of Republika Srpska",
+    "location": "Banja Luka, Bosnia and Herzegovina",
+    "tier": "B",
+    "size": "S",
+    "funding": "Republika Srpska's culture ministry and the president's office support the theatre, the director said in February 2026. The government gave 500,000 KM in August 2025 for building repairs.",
+    "watch": "The City of Banja Luka gave it nothing in 2025, for the first time, the director said. The 97th season opened in October 2026.",
+    "flags": [
+      "Protest or boycott"
+    ],
+    "why_flagged": "In June 2023 a fighters' families organisation and Veterans of Srpska demanded the director's resignation and threatened street protests because the theatre hosted the Sarajevo War Theatre. Public broadcaster RTRS cancelled its media sponsorship. The director refused to resign and called the attacks political.",
+    "sources": [
+      "https://faktor.ba/bosna-i-hercegovina/kultura/direktorica-banjaluckog-pozorista-nakon-gostovanja-kolega-iz-sarajeva-prijete-mi-sa-svih-strana/158793",
+      "https://www.paragraf.ba/dnevne-vijesti/22082025/22082025-vijest2.html",
+      "https://www.glassrpske.com/lat/kultura/pozoriste/pokondirena-tikva-otvorila-97-sezonu-narodnog-pozorista-srpske-dodjeljene-godisnje-nagrade-i-priznanja/657913",
+      "https://www.bl-portal.com/banjaluka/narodno-pozoriste-pretvoriti-u-gradsko-grbic-kultura-i-teatar-pripadaju-svim-gradjanima-srpske/",
+      "https://lat.rtrs.tv/vijesti/vijest.php?id=515824"
+    ],
+    "lat": 44.774013,
+    "lon": 17.1933341,
+    "country": "Bosnia and Herzegovina",
+    "city": "Banja Luka",
+    "website": "https://www.np.rs.ba/",
+    "id": "national-theatre-of-republika-srpska",
+    "aliases": [
+      "Narodno pozori\u0161te Republike Srpske",
+      "\u041d\u0430\u0440\u043e\u0434\u043d\u043e \u043f\u043e\u0437\u043e\u0440\u0438\u0448\u0442\u0435 \u0420\u0435\u043f\u0443\u0431\u043b\u0438\u043a\u0435 \u0421\u0440\u043f\u0441\u043a\u0435"
+    ],
+    "visit_url": "https://www.np.rs.ba/",
+    "address": "Kralja Petra I Kara\u0111or\u0111evi\u0107a 78, Banja Luka",
+    "year_founded": 1930,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Narodno%20pozori%C5%A1te%20Republike%20Srpske%2C%20Banja%20Luka",
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Kralja%20Petra%20I%20Kara%C4%91or%C4%91evi%C4%87a%2078%2C%20Banja%20Luka",
+          "https://www.tourismbih.com/location/national-theatre/"
+        ],
+        "basis": "OpenStreetMap, name and address lookup; the tourism site's point for the same address is about 6 metres away. Serbian Wikipedia and Wikidata are 300 and 470 metres off and were not used",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://www.tourismbih.com/location/national-theatre/",
+          "https://banjaluka.city/en/explore/place/narodno-pozoriste"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://sr.wikipedia.org/sr-ec/%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE_%D0%BF%D0%BE%D0%B7%D0%BE%D1%80%D0%B8%D1%88%D1%82%D0%B5_%D0%A0%D0%B5%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B5_%D0%A1%D1%80%D0%BF%D1%81%D0%BA%D0%B5"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "research_retrieved": "2027-01-02a",
+    "grade": 3,
+    "grade_basis": "The record holds a public protest."
+  },
+  {
+    "name": "Banski dvor Cultural Centre",
+    "location": "Banja Luka, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "City of Banja Luka carries the centre in its own budget: the draft for 2026 set 1,853,600 KM, more than half of it for pay.",
+    "watch": "Management said in April 2026 that the wiring is worn out and the building needs full renovation. It held over 300 events that year.",
+    "sources": [
+      "https://www.banjaluka.rs.ba/wp-content/uploads/2025/12/NACRT-BUDZETA-2026.pdf",
+      "https://www.bl-portal.com/banjaluka/fasada-divna-instalacije-propale-banski-dvor-upozorio-potrebna-potpuna-sanacija-zgrade/",
+      "https://www.glassrpske.com/lat/kultura/art/banski-dvor-sumirao-rezultate-rada-za-2026-godinu/668806"
+    ],
+    "lat": 44.7728986,
+    "lon": 17.192315,
+    "country": "Bosnia and Herzegovina",
+    "city": "Banja Luka",
+    "website": "https://banskidvor.org/",
+    "id": "banski-dvor-banja-luka",
+    "aliases": [
+      "Banski dvor Kulturni centar",
+      "\u0411\u0430\u043d\u0441\u043a\u0438 \u0434\u0432\u043e\u0440"
+    ],
+    "visit_url": "https://banskidvor.org/",
+    "address": "Trg srpskih vladara 2, Banja Luka",
+    "year_founded": 1998,
+    "opening_hours": "Mon to Sat 8:00 to 22:00, Sun 9:00 to 13:00",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Banski%20dvor%2C%20Banja%20Luka",
+          "https://en.wikipedia.org/wiki/Banski_dvor_(Banja_Luka)"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikipedia point 44.7731, 17.1924 is within 25 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://banskidvor.org/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://en.wikipedia.org/wiki/Banski_dvor_(Banja_Luka)"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://banskidvor.org/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Children's Theatre of Republika Srpska",
+    "location": "Banja Luka, Bosnia and Herzegovina",
+    "tier": "U",
+    "size": "S",
+    "funding": "No funder was found for its running costs. The president's office was general sponsor of its October 2026 festival, backed by two culture ministries and the City of Banja Luka.",
+    "watch": "Its first premiere, \u0160umski car, took place on 14 October 1956. The 2026 festival brought theatres from 11 countries.",
+    "sources": [
+      "https://aloonline.ba/drustvo/kultura/101324607/banjaluka-u-znaku-djecije-carolije-stizu-pozorista-iz-11-zemalja-svijeta-slavimo-i-70-godina-od-prve-premijere.html",
+      "https://www.glassrpske.com/cir/kultura/pozoriste/djecije-pozoriste-republike-srpske-zapocelo-obiljezavanje-velikog-jubileja/602588"
+    ],
+    "lat": 44.7689831,
+    "lon": 17.1908667,
+    "country": "Bosnia and Herzegovina",
+    "city": "Banja Luka",
+    "website": "https://www.djecijepozoristers.ba/",
+    "id": "childrens-theatre-of-republika-srpska",
+    "aliases": [
+      "Dje\u010dije pozori\u0161te Republike Srpske",
+      "\u0414\u0458\u0435\u0447\u0438\u0458\u0435 \u043f\u043e\u0437\u043e\u0440\u0438\u0448\u0442\u0435 \u0420\u0435\u043f\u0443\u0431\u043b\u0438\u043a\u0435 \u0421\u0440\u043f\u0441\u043a\u0435"
+    ],
+    "visit_url": "https://www.djecijepozoristers.ba/",
+    "address": "\u0110ure Dani\u010di\u0107a 1, Banja Luka",
+    "year_founded": 1955,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Dje%C4%8Dije%20pozori%C5%A1te%2C%20Banja%20Luka",
+          "https://tourismbih.com/location/childrens-theatre-of-rs/"
+        ],
+        "basis": "OpenStreetMap, name lookup; the tourism site's point for the same address is about 30 metres away. Serbian Wikipedia and Wikidata are wrong and were not used",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://www.djecijepozoristers.ba/",
+          "https://banjalukacity.info/en/profil/djecije-pozoriste-rs"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://aloonline.ba/drustvo/kultura/101324607/banjaluka-u-znaku-djecije-carolije-stizu-pozorista-iz-11-zemalja-svijeta-slavimo-i-70-godina-od-prve-premijere.html"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a"
+  },
+  {
+    "name": "Museum of Eastern Bosnia",
+    "location": "Tuzla, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "Tuzla Canton's 2026 budget gives the museum 745,783 KM: 540,783 KM of its own money, 200,000 KM from the City of Tuzla and other income.",
+    "watch": "The EU pays \u20ac547,781 of a \u20ac649,491 project to renew displays here and in Prijepolje. A national photography show opened on 10 September 2026.",
+    "sources": [
+      "https://minfintk.ba/file/budzet-tuzlanskog-kantona-za-2026-godinu/477",
+      "https://www.vijesti.ba/clanak/791523/u-tuzli-predstavljen-projekt-poduzetnicki-muzeji-za-unapredenje-muzejskih-postavki-i-turizma",
+      "https://mksmtk.gov.ba/view-more/muzej-istocne-bosne-tuzla/111"
+    ],
+    "lat": 44.5421356,
+    "lon": 18.6740652,
+    "country": "Bosnia and Herzegovina",
+    "city": "Tuzla",
+    "website": "https://muzejib.com/",
+    "id": "museum-of-eastern-bosnia-tuzla",
+    "aliases": [
+      "Muzej isto\u010dne Bosne"
+    ],
+    "visit_url": "https://muzejib.com/",
+    "address": "D\u017eindi\u0107 mahala 21, Tuzla",
+    "year_founded": 1947,
+    "opening_hours": "Mon to Fri 10:00 to 15:00",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=D%C5%BEindi%C4%87%20mahala%2021%2C%20Tuzla",
+          "https://museumsatlas.com/en/bosnia-and-herzegovina/museum/muzej-istocne-bosne-tuzla/"
+        ],
+        "basis": "OpenStreetMap, name lookup; a lookup of the address Museums Atlas prints returns the museum itself",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://museumsatlas.com/en/bosnia-and-herzegovina/museum/muzej-istocne-bosne-tuzla/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://mksmtk.gov.ba/view-more/muzej-istocne-bosne-tuzla/111"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://museumsatlas.com/en/bosnia-and-herzegovina/museum/muzej-istocne-bosne-tuzla/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "International Portrait Gallery",
+    "location": "Tuzla, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "City of Tuzla planned 1,738,960 KM in 2026 for its Centre for Culture, which runs the gallery, and spent 1,072,338 KM by September.",
+    "watch": "The collection holds over 5,000 works, and its Ismet Mujezinovi\u0107 paintings are a national monument. The 20th INTERBIFEP biennial closed in November 2026.",
+    "sources": [
+      "https://grad.tuzla.ba/wp-content/uploads/2025/10/Obrazlozenje-Izvjestaja-o-izvrsenju-Budzeta-Grada-Tuzle-za-period-01.01.-30.09.2026.godine.pdf",
+      "https://tztz.ba/en/cultural-center-tuzla/",
+      "https://www.times.ba/28/11/2026/237820/",
+      "https://radiokameleon.ba/20-interbifep-u-tuzli-okuplja-75-umjetnika-iz-26-zemalja-svijeta/"
+    ],
+    "lat": 44.5359371,
+    "lon": 18.6870998,
+    "country": "Bosnia and Herzegovina",
+    "city": "Tuzla",
+    "website": "https://centarzakulturutuzla.ba/",
+    "id": "international-portrait-gallery-tuzla",
+    "aliases": [
+      "Me\u0111unarodna galerija portreta Tuzla"
+    ],
+    "visit_url": "https://centarzakulturutuzla.ba/",
+    "address": "2. tuzlanske brigade 13, Tuzla",
+    "year_founded": 1964,
+    "opening_hours": "Mon to Fri 7:30 to 16:00",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Me%C4%91unarodna%20galerija%20portreta%2C%20Tuzla",
+          "https://museumsatlas.com/en/bosnia-and-herzegovina/museum/medunarodna-galerija-portreta-tuzla/"
+        ],
+        "basis": "OpenStreetMap, name lookup; the street Dragi\u0161e Trifkovi\u0107a matches the Museums Atlas address",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://tztz.ba/ba/medunarodna-galerija-tuzla/",
+          "https://tuzlalive.ba/info/servisne/umjetnost-i-kultura/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://tztz.ba/ba/medunarodna-galerija-tuzla/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://tztz.ba/ba/medunarodna-galerija-tuzla/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "National Theatre Tuzla",
+    "location": "Tuzla, Bosnia and Herzegovina",
+    "tier": "B",
+    "size": "S",
+    "funding": "City of Tuzla planned 843,000 KM for the theatre in 2026. Tuzla Canton put 964,049 KM of its own money into the same year's budget.",
+    "watch": "Repairs to the theatre and the Croatian Home were finished in 2026. Ten guest theatres played at its festival from 18 November to 1 December.",
+    "flags": [
+      "Protest or boycott"
+    ],
+    "why_flagged": "In November 2023 four actors who had applied for posts at the theatre sent an open letter asking for its hiring call to be annulled over political influence. The director denied political pressure, and the board rejected their objections as unfounded.",
+    "sources": [
+      "https://grad.tuzla.ba/wp-content/uploads/2025/10/Obrazlozenje-Izvjestaja-o-izvrsenju-Budzeta-Grada-Tuzle-za-period-01.01.-30.09.2026.godine.pdf",
+      "https://minfintk.ba/file/budzet-tuzlanskog-kantona-za-2026-godinu/477",
+      "https://www.federalna.ba/premijerom-predstave-nestajanje-veceras-pocinju-tuzlanski-pozorisni-dani-yi4zl",
+      "https://www.vijesti.ba/clanak/622061/politika-u-pozoristu-glumci-iz-tuzle-konkurs-namjesten",
+      "https://impulsportal.net/drustvene-teme/forum/daske-koje-zivot-znace-kako-je-politika-odigrala-glavnu-ulogu-u-tuzlanskom-pozoristu/"
+    ],
+    "lat": 44.5365724,
+    "lon": 18.6773011,
+    "country": "Bosnia and Herzegovina",
+    "city": "Tuzla",
+    "website": "https://nptz.ba/",
+    "id": "national-theatre-tuzla",
+    "aliases": [
+      "Narodno pozori\u0161te Tuzla"
+    ],
+    "visit_url": "https://nptz.ba/",
+    "address": "Pozori\u0161na 4, Tuzla",
+    "year_founded": 1949,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Narodno%20pozori%C5%A1te%2C%20Tuzla",
+          "https://mksmtk.gov.ba/view-more/narodno-pozoriste-tuzla/109"
+        ],
+        "basis": "OpenStreetMap, name lookup; the building there carries the number Pozori\u0161na 4, the address the canton's ministry prints",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://mksmtk.gov.ba/view-more/narodno-pozoriste-tuzla/109"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://mksmtk.gov.ba/view-more/narodno-pozoriste-tuzla/109"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "research_retrieved": "2027-01-02a",
+    "grade": 3,
+    "grade_basis": "The record holds a public protest."
+  },
+  {
+    "name": "Bosnian National Theatre Zenica",
+    "location": "Zenica, Bosnia and Herzegovina",
+    "tier": "B",
+    "size": "S",
+    "funding": "Zenica-Doboj Canton pays the theatre's wages in twelve instalments and a share of running costs in 2026. The City of Zenica, its founder, also contributes.",
+    "watch": "The September 2026 festival had seven plays. A children's premiere followed on 26 December.",
+    "flags": [
+      "Protest or boycott"
+    ],
+    "why_flagged": "In May 2026 fan groups of the football club \u010celik demanded that the play Za \u017eivot cijeli be dropped from the theatre's drama festival and threatened force. The organisers cancelled the show, which theatre people called censorship, and moved the festival to September, where it was played. One fan group denied making threats.",
+    "sources": [
+      "https://seestage.org/how-football-supporters-shut-down-a-festival-drama-bosnia/",
+      "https://www.klix.ba/magazin/kultura/festival-bh-drame-zenica-odgoden-iz-bnp-a-porucili-da-ne-pristaju-na-ucjene-niti-ogranicenja/260518169",
+      "https://zdk.ba/sjednicevlade/sjednice2026/120_sjednica_06032026/120_sj_vl_zdk-17_06-03-2026.pdf",
+      "https://www.oslobodjenje.ba/kun/kultura/nagrada-za-nagradom-tebe-ljubi-dusa-moja-obiljezila-festival-bh-drame/",
+      "https://bnp.ba/"
+    ],
+    "lat": 44.2017733,
+    "lon": 17.905893,
+    "country": "Bosnia and Herzegovina",
+    "city": "Zenica",
+    "website": "https://bnp.ba/",
+    "id": "bosnian-national-theatre-zenica",
+    "aliases": [
+      "Bosansko narodno pozori\u0161te Zenica",
+      "BNP Zenica"
+    ],
+    "visit_url": "https://bnp.ba/",
+    "address": "Trg Bosne i Hercegovine 3, Zenica",
+    "year_founded": 1950,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Bosansko%20narodno%20pozori%C5%A1te%2C%20Zenica",
+          "https://www.wikidata.org/wiki/Q17997300"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikidata point 44.20171, 17.90592 is within 10 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://bnp.ba/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://bnp.ba/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "research_retrieved": "2027-01-02a",
+    "grade": 3,
+    "grade_basis": "The record holds a public protest."
+  },
+  {
+    "name": "Srebrenica Memorial Center",
+    "location": "Srebrenica, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "L",
+    "funding": "Bosnia and Herzegovina's state budget approved 1,514,000 KM for 2025. Donors paid in a further 2,723,380 KM, over half of it from abroad. T\u00fcrkiye funded the Genocide Museum.",
+    "watch": "Republika Srpska police called in 26 current and former staff and associates in 2026 over its 2022 finances. The centre calls it political pressure.",
+    "sources": [
+      "https://www.revizija.gov.ba/app/uploads/2026/07/Memorijalni-centar-Srebrenica-Potocari-Spomen-obiljezje-i-mezarje-za-zrtve-genocida-iz-1995.pdf",
+      "https://n1info.ba/english/news/srebrenica-memorial-centre-director-rejects-allegations-after-prosecutors-launch-financial-probe/",
+      "https://en.yenisafak.com/world/turkiye-backed-srebrenica-museum-marks-first-anniversary-3720698",
+      "https://www.federalna.ba/23-godisnjica-otvaranja-memorijalnog-centra-u-potocarima-trajni-podsjetnik-na-genocid-wwwxc",
+      "https://www.rferl.org/a/srebrenica-memorial-bipartisan-warning-us-congress-bosnia-serbia/33830309.html",
+      "https://n1info.ba/english/news/netherlands-grants-one-million-euros-to-srebrenica-memorial-center/"
+    ],
+    "lat": 44.1571273,
+    "lon": 19.3033908,
+    "country": "Bosnia and Herzegovina",
+    "city": "Srebrenica",
+    "website": "https://srebrenicamemorial.org/",
+    "id": "srebrenica-memorial-center",
+    "aliases": [
+      "Memorijalni centar Srebrenica",
+      "Srebrenica Genocide Memorial",
+      "Poto\u010dari Memorial"
+    ],
+    "visit_url": "https://srebrenicamemorial.org/",
+    "address": "Poto\u010dari, Srebrenica",
+    "year_founded": 2003,
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Memorijalni%20centar%20Srebrenica",
+          "https://en.wikipedia.org/wiki/Srebrenica_Genocide_Memorial"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikipedia point 44.15806, 19.30167 is within 180 metres, across the road at the cemetery",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://en.wikipedia.org/wiki/Srebrenica_Genocide_Memorial"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.federalna.ba/23-godisnjica-otvaranja-memorijalnog-centra-u-potocarima-trajni-podsjetnik-na-genocid-wwwxc"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Museum of the Second Session of AVNOJ",
+    "location": "Jajce, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "Jajce Municipality founded the museum and paid 83,000 KM of its 120,158 KM budget in 2019. Central Bosnia Canton gave 35,000 KM for 2026.",
+    "watch": "The Federation's culture ministry paid most of a 450,000 KM renovation. Works by Bo\u017eidar Jakac taken in the war came back in November 2021.",
+    "sources": [
+      "https://www.opcina-jajce.ba/images/dokumenti/nacrtstrategijejajce2.pdf",
+      "https://www.sbk-ksb.gov.ba/media/documents/NOVINE%207-26.pdf",
+      "https://www.muzejavnoj.ba/imamovic-lokalna-podrska-kljucna-za-uspjeh-muzeja-u-pripremi-veliki-broj-projekata/",
+      "https://www.muzejavnoj.ba/en/?p=5494",
+      "https://n1info.si/novice/kultura/ukradene-umetnine-slovenskega-slikarja-se-vracajo-v-jajce/"
+    ],
+    "lat": 44.3381323,
+    "lon": 17.2680357,
+    "country": "Bosnia and Herzegovina",
+    "city": "Jajce",
+    "website": "https://www.muzejavnoj.ba/",
+    "id": "museum-of-the-second-session-of-avnoj-jajce",
+    "aliases": [
+      "Muzej II zasjedanja AVNOJ-a",
+      "AVNOJ Museum"
+    ],
+    "visit_url": "https://www.muzejavnoj.ba/",
+    "address": "II zasjedanja AVNOJ-a bb, Jajce",
+    "year_founded": 1953,
+    "opening_hours": "Daily 8:00 to 16:00",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Muzej%20AVNOJ%2C%20Jajce",
+          "https://en.wikipedia.org/wiki/Museum_of_the_National_Struggle_for_Liberation"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Wikipedia point 44.33806, 17.26806 is within 10 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://www.muzejavnoj.ba/en/contact/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://www.muzejavnoj.ba/en/?p=5494"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://www.muzejavnoj.ba/en/contact/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
+    "grade": 1,
+    "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
+  },
+  {
+    "name": "Museum of Herzegovina, Trebinje",
+    "location": "Trebinje, Bosnia and Herzegovina",
+    "tier": "A",
+    "size": "S",
+    "funding": "City of Trebinje's revised 2026 budget gives the museum 535,800 KM. Of that, 343,000 KM is for GIFTSnet, an EU project covering its courtyard, summer cinema and shop.",
+    "watch": "The city and the government of Vojvodina agreed in April 2025 to restore the museum. A December 2026 show covers Herzegovina's Serbs in 1941.",
+    "sources": [
+      "https://trebinje.rs.ba/wp-content/uploads/2026/07/Rebalans-2026.pdf",
+      "https://skolegijum.ba/istrazivanja/potrosilo-se-ne-spomenulo-se/",
+      "https://muzejhercegovine.org/?p=5606",
+      "https://trebinjelive.info/2026/05/08/evropski-milioni-stizu-u-hercegovinu-pogledajte-koji-veliki-projekti-mijenjaju-lice-trebinja/",
+      "https://trebinjelive.info/2025/04/14/curic-gojkovic-podrska-pokrajinske-vlade-obnovi-muzeja-hercegovine-i-izgradnji-fontane-u-starom-gradu/",
+      "https://www.zvornikdanas.com/2026/12/izlozba-stradanje-hercegovackih-srba-trebinje-muzej/"
+    ],
+    "lat": 42.7112693,
+    "lon": 18.3473851,
+    "country": "Bosnia and Herzegovina",
+    "city": "Trebinje",
+    "website": "https://muzejhercegovine.org/",
+    "id": "museum-of-herzegovina-trebinje",
+    "aliases": [
+      "Muzej Hercegovine Trebinje",
+      "\u041c\u0443\u0437\u0435\u0458 \u0425\u0435\u0440\u0446\u0435\u0433\u043e\u0432\u0438\u043d\u0435 \u0422\u0440\u0435\u0431\u0438\u045a\u0435"
+    ],
+    "visit_url": "https://muzejhercegovine.org/",
+    "address": "Stari grad 59, Trebinje",
+    "year_founded": 1952,
+    "opening_hours": "Mon to Fri 8:00 to 20:00, Sat 10:00 to 20:00, Sun 14:00 to 20:00",
+    "field_sources": {
+      "coordinates": {
+        "urls": [
+          "https://nominatim.openstreetmap.org/search?format=json&limit=3&q=Muzej%20Hercegovine%2C%20Trebinje",
+          "https://trail.viadinarica.com/en/point/museum/muzej-hercegovine-museum-of-herzegovina-/25042246/"
+        ],
+        "basis": "OpenStreetMap, name lookup; the Via Dinarica point 42.711283, 18.347317 is within 10 metres",
+        "retrieved": "2027-01-02"
+      },
+      "address": {
+        "urls": [
+          "https://gotrebinje.com/en/destinations/muzej/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "year_founded": {
+        "urls": [
+          "https://gotrebinje.com/en/destinations/muzej/"
+        ],
+        "retrieved": "2027-01-02"
+      },
+      "opening_hours": {
+        "urls": [
+          "https://gotrebinje.com/en/destinations/muzej/"
+        ],
+        "retrieved": "2027-01-02"
+      }
+    },
+    "flags": null,
+    "research_retrieved": "2027-01-02a",
     "grade": 1,
     "grade_basis": "No flagged funder or funding protest on record, and the amounts are given."
   }

@@ -414,7 +414,8 @@
  "sida": [
   "sida",
   "sidafunded",
-  "swedishinternationaldevelopmentcooperation"
+  "swedishinternationaldevelopmentcooperation",
+  "swedensdevelopmentagency|Guinea-Bissau"
  ],
  "sococimcement": [
   "sococim"
@@ -750,7 +751,10 @@
   "europeanunion|Tunisia",
   "europeanunion|Nigeria",
   "europeanunion|Republic of the Congo",
-  "europeanunion|Burkina Faso"
+  "europeanunion|Burkina Faso",
+  "europeanunion|Guinea-Bissau",
+  "europeanunion|São Tomé and Príncipe",
+  "europeanunion|Tanzania"
  ],
  "frittordprojects": [
   "frittord"
@@ -845,13 +849,15 @@
  ],
  "europeanregionaldevelopment": [
   "erdf",
-  "euserdf|Czechia"
+  "euserdf|Czechia",
+  "eusmargullarprojectforunderwaterarchaeology|Cape Verde"
  ],
  "finnishministryofeducation|Finland": [
   "finnishministryofeducationandculture|Finland",
   "finlandsministryofeducationandculture|Finland",
   "finnishstate|Finland",
-  "ministryofeducationandculture|Finland"
+  "ministryofeducationandculture|Finland",
+  "finlandsministryofeducationandculture|Benin"
  ],
  "fondazionebancadelmontedilombardia": [
   "fondazionemontedilombardia"
@@ -994,7 +1000,9 @@
  "federalgovernment|smithsonian-air-and-space-washington": [
   "congress|USA",
   "federalappropriationsof|USA",
-  "usgovernment|Cuba"
+  "usgovernment|Cuba",
+  "usgovernment|Angola",
+  "usgovernment|Cameroon"
  ],
  "corporateartcollectionoffemsa": [
   "femsa"
@@ -1077,7 +1085,9 @@
   "britishcouncilcpf|Palestine",
   "britishcouncilscotland|UK",
   "tatestivessupportersincludingbritishcouncil|UK",
-  "britishcouncil|Zimbabwe"
+  "britishcouncil|Zimbabwe",
+  "britishcouncil|Kenya",
+  "britishcouncilsculturalprotection"
  ],
  "britishcouncil|Ghana": [
   "britishcouncildigitalcollaboration"
@@ -1103,7 +1113,8 @@
  ],
  "aecid": [
   "centroculturaldeespaa",
-  "spainsaecid"
+  "spainsaecid",
+  "spainsdevelopmentagency|Equatorial Guinea"
  ],
  "chartwelltrust": [
   "chartwell"
@@ -1285,7 +1296,8 @@
  ],
  "unesco": [
   "unescosponsorforeverisnow",
-  "eufinancedunescotranscultura|Cuba"
+  "eufinancedunescotranscultura|Cuba",
+  "unescosemergency"
  ],
  "cityofparis|France": [
   "villedeparissubsidy|France"
@@ -1365,10 +1377,12 @@
  ],
  "abbara": [
   "cultureresourcemawred",
-  "woncultureresourcesabbaraprogramgrant"
+  "woncultureresourcesabbaraprogramgrant",
+  "woncultureresourcesabbara"
  ],
  "arab": [
-  "arabforeconomic"
+  "arabforeconomic",
+  "socialdevelopment"
  ],
  "cubanministryofculture|Cuba": [
   "ministrysponsored15thhavanabiennial|Cuba",
@@ -1548,7 +1562,8 @@
  ],
  "doen": [
   "stichtingdoen",
-  "corefundersstichtingdoen"
+  "corefundersstichtingdoen",
+  "doenofnetherlands"
  ],
  "nycarlsberg": [
   "newcarlsberg",
@@ -1693,7 +1708,9 @@
  "governmentofchina|Maldives": [
   "governmentofchina|Laos",
   "governmentofchina|Myanmar",
-  "china"
+  "china",
+  "chineseaid",
+  "chinesegovernment|Somalia"
  ],
  "republicofaustria|Austria": [
   "governmentofaustria|Nepal"
@@ -1782,7 +1799,8 @@
   "senegalesestate|Senegal"
  ],
  "zimbabwesgovernmentcommissionedit|Zimbabwe": [
-  "governmentofzimbabwe|Zimbabwe"
+  "governmentofzimbabwe|Zimbabwe",
+  "zimbabwesgovernment|Zimbabwe"
  ],
  "southafricasdepartmentofsportartsandculture|South Africa": [
   "departmentofsportartsandculture|South Africa"
@@ -1810,5 +1828,103 @@
  ],
  "ministryofcultureandtourism|China": [
   "chinasministryofcultureandtourism|China"
+ ],
+ "ministryofculture|museum-of-modern-egyptian-art-cairo": [
+  "egyptsministryofculture|Egypt"
+ ],
+ "usambassadorsforcultural": [
+  "usambassadors"
+ ],
+ "algerianstate|Algeria": [
+  "algeriasministryofcultureandarts|Algeria"
+ ],
+ "moudjahidine": [
+  "ministryofmujahideen|Algeria"
+ ],
+ "capeverdeangovernment|Cape Verde": [
+  "stateofcapeverde|Cape Verde"
+ ],
+ "institutodopatrimniocultural": [
+  "capeverdesnationalheritageinstitute"
+ ],
+ "stateofqatar|Bosnia and Herzegovina": [
+  "qataremirate"
+ ],
+ "japaneseloans": [
+  "jica",
+  "japansaidagency|Zambia"
+ ],
+ "aics": [
+  "italianagencyfordevelopmentcooperation|Ethiopia",
+  "italianagencyfordevelopmentcooperation|Mozambique",
+  "italianagencyfordevelopmentcooperation|Uganda"
+ ],
+ "ministryoffinanceofethiopia|Ethiopia": [
+  "ethiopiasministryoffinance|Ethiopia"
+ ],
+ "nationalcentreforarts": [
+  "ncac"
+ ],
+ "monumentsboard": [
+  "ghanamuseumsandmonumentsboard"
+ ],
+ "cames": [
+  "portugal"
+ ],
+ "nationalbankofmalawimk1million": [
+  "nationalbankofmalawi"
+ ],
+ "francesforeignministry|Guinea": [
+  "francesforeignministry|Mali",
+  "francesforeignministry|Togo"
+ ],
+ "mcbcallsmuseumitsculturalarm": [
+  "mcb"
+ ],
+ "ministryofculture|mus-e-mohammed-vi-d-art-moderne-et-contemporain-mmvi-rabat": [
+  "ministryofculture|contemporary-art-museum-of-the-kasbah"
+ ],
+ "nationalofmuseums": [
+  "nationaledesmuses",
+  "moroccosnationalmuseums"
+ ],
+ "jardinmajorelle": [
+  "majorelle"
+ ],
+ "namibiangovernment|Namibia": [
+  "namibia"
+ ],
+ "federalgovernment|national-museum-lagos-lagos": [
+  "nigeriasfederalgovernment|Nigeria"
+ ],
+ "belgianfederalgovernment|Belgium": [
+  "belgiangovernment|Rwanda",
+  "belgium"
+ ],
+ "cable": [
+  "wireless"
+ ],
+ "southafricannationalgovernment|South Africa": [
+  "southafricasgovernment|South Africa",
+  "nationalgovernment|South Africa"
+ ],
+ "nationalartscouncilsouthafrica|South Africa": [
+  "nationalartscouncil|South Africa"
+ ],
+ "sudansantiquitiesservice": [
+  "nationalforantiquitiesandmuseums"
+ ],
+ "ministerofheritage": [
+  "governmentofoman|Tanzania"
+ ],
+ "ugandasgovernment|Uganda": [
+  "governmentofuganda|Uganda"
+ ],
+ "nationalmuseumsboard": [
+  "zambiasnationalmuseumsboard"
+ ],
+ "nationalmuseums": [
+  "departmentofmuseums|Zimbabwe",
+  "nationalmonuments"
  ]
 }
