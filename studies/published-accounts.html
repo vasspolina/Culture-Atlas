@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Do museums publish their accounts and funders?</title>
+  <meta name="description" content="This study counts what each institution publishes about its own money: annual reports, accounts or statutory filings, a list of funders, and its board. The…" />
+  <link rel="canonical" href="https://leavingitonthetable.com/studies/published-accounts.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leaving it on the table">
+  <meta property="og:title" content="Do museums publish their accounts and funders?">
+  <meta property="og:description" content="This study counts what each institution publishes about its own money: annual reports, accounts or statutory filings, a list of funders, and its board. The…">
+  <meta property="og:url" content="https://leavingitonthetable.com/studies/published-accounts.html">
+  <meta property="og:image" content="https://leavingitonthetable.com/assets/icons/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A world map with a dot for each cultural institution in the atlas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfcfba'/%3E%3Ctext x='16' y='26' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='29' fill='%23000'%3EL%3C/text%3E%3C/svg%3E">
+  <style>@layer first{.open,.flags li{border-radius:999px!important}}</style>
+  <link rel="stylesheet" href="../assets/atlas.css?v=1407">
+  <link rel="stylesheet" href="../assets/sheet.css?v=1407">
+  <script>(function(){var t=null;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+  <style>
+    body{height:auto;overflow:auto;font:400 var(--fs-m)/var(--lh) var(--sans);font-feature-settings:"ss04","tnum"}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--paper);padding:4px 8px;outline:2px solid var(--focus)}
+    .bar{display:flex;align-items:stretch;flex-wrap:wrap;border-bottom:1px solid var(--line);min-height:var(--bar)}
+    .bar a,.bar span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:400 var(--fs-l)/1 var(--sans);border-right:1px solid var(--line)}
+    /* The box or the rule already shows these are links. */
+    .bar a,.flags a,.open{text-decoration:none!important}
+    /* On a phone the steps wrap: each row fills the width, with a rule under it. */
+    @media (max-width:48em){.bar{overflow:hidden;border-bottom:0}.bar a,.bar span{flex:1 0 auto;margin-right:-1px;border-bottom:1px solid var(--line)}}
+    .bar a:hover{background:var(--ink);color:var(--paper)}
+    main{padding:var(--L) 16px calc(var(--L) * 3);max-width:72em}
+    h1{font:400 var(--fs-l)/1.15 var(--sans);margin:0 0 var(--H);text-wrap:balance}
+    h2{font:400 var(--fs-s)/var(--lh) var(--sans);margin:var(--L) 0 var(--H);padding-bottom:4px;border-bottom:1px solid var(--line);max-width:34em}
+    h3{font:400 var(--fs-m)/var(--lh) var(--sans);margin:var(--H) 0 4px}
+    p,li{max-width:34em;text-wrap:pretty}
+    .foot{border-top:1px solid var(--line);padding:var(--H) 16px var(--L);font-size:var(--fs-s)}
+    p+p{margin-top:var(--H)}
+    .meta,.src{font-size:var(--fs-s);line-height:var(--lh)}
+    .lead{font-size:var(--fs-l);line-height:1.3;max-width:28em;margin:var(--H) 0 0}
+    ul.plain{margin:0;padding:0 0 0 1.2em}
+    ul.plain li+li{margin-top:4px}
+    ul.src{margin:0;padding:0 0 0 1.2em;overflow-wrap:anywhere}
+    .flags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:var(--H) 0 0;padding:0}
+    .flags li{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:var(--fs-s)}
+    .flags+p{margin-top:var(--H)}
+    /* The sheet squares every corner with !important inside its layer; the pills' radius (.open, .flags li) is set in a layer declared before it (head()). */
+    .open{display:inline-block;margin-top:var(--L);padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+    .open:hover{background:var(--ink);color:var(--paper)}
+    a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+    ul.list{margin-top:var(--L)}.list li{max-width:52em}
+    .country{margin-top:var(--L)}
+    .records{columns:16em;column-gap:24px;margin:0;padding:0;list-style:none}
+    p+ul.records{margin-top:var(--L)}
+    .records li{break-inside:avoid;font-size:var(--fs-s);max-width:none;padding:2px 0}
+  </style>
+  <script src="../assets/config.js" defer></script>
+  <script src="../assets/analytics.js" defer></script>
+  <style>
+    .scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+    table{border-collapse:collapse;width:100%;min-width:48em;font-size:var(--fs-s);line-height:var(--lh)}
+    th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+    th{font-weight:400;border-bottom:1px solid var(--ink)}
+    td:first-child{min-width:10em}td:last-child{min-width:9em}td a[rel]{overflow-wrap:anywhere}
+    ol.plain{margin:0;padding:0 0 0 1.2em}ol.plain li+li{margin-top:4px}
+    /* On a phone each row is a block, its cells one under another with their column's name. */
+    @media (max-width:48em){
+      table,td:last-child{min-width:0}table,tbody,tr,td{display:block}thead{display:none}
+      tr{padding:var(--H) 0;border-bottom:1px solid var(--line)}
+      td{padding:2px 0;border:0}td:empty{display:none}
+      td:not(:first-child)::before{content:attr(data-h) ": ";color:var(--meta,inherit)}
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Do museums publish their accounts and funders?","name":"Do museums publish their accounts and funders?","description":"This study counts what each institution publishes about its own money: annual reports, accounts or statutory filings, a list of funders, and its board. The…","url":"https://leavingitonthetable.com/studies/published-accounts.html","mainEntityOfPage":"https://leavingitonthetable.com/studies/published-accounts.html","inLanguage":"en","isAccessibleForFree":true,"image":"https://leavingitonthetable.com/assets/icons/share-card.png","author":{"@type":"Organization","@id":"https://leavingitonthetable.com/#publisher","name":"Leaving it on the table","url":"https://leavingitonthetable.com/","logo":{"@type":"ImageObject","url":"https://leavingitonthetable.com/assets/icons/icon-512.png","width":512,"height":512}},"publisher":{"@type":"Organization","@id":"https://leavingitonthetable.com/#publisher","name":"Leaving it on the table","url":"https://leavingitonthetable.com/","logo":{"@type":"ImageObject","url":"https://leavingitonthetable.com/assets/icons/icon-512.png","width":512,"height":512}},"isPartOf":{"@type":"WebSite","@id":"https://leavingitonthetable.com/#site","name":"Leaving it on the table","url":"https://leavingitonthetable.com/","publisher":{"@id":"https://leavingitonthetable.com/#publisher"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leaving it on the table","item":"https://leavingitonthetable.com/"},{"@type":"ListItem","position":2,"name":"Studies","item":"https://leavingitonthetable.com/studies.html"},{"@type":"ListItem","position":3,"name":"Do museums publish their accounts and funders?","item":"https://leavingitonthetable.com/studies/published-accounts.html"}]}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the study</a>
+  <nav class="bar" aria-label="Atlas"><a href="../">Leaving it on the table</a><a href="../studies.html">Studies</a><a href="../spaces/">Spaces</a><a href="../funders/">Funders</a></nav>
+  <main id="main">
+    <h1>Do museums publish their accounts and funders?</h1>
+    <p class="meta">Case study. What 1,013 institutions publish about their own money, by grade and by country, from the records survey and filed accounts.</p>
+    <p>This study counts what each institution publishes about its own money: annual reports, accounts or statutory filings, a list of funders, and its board. The records survey covered 1,013 institutions on the map; 1,007 of their sites could be read, the rest were down or blocked.</p>
+    <p>Of the 1,007 readable sites, 460 publish no accounts of any kind, and 371 show no funders at all; another 157 show sponsors only as logos, with no names. 415 publish annual reports and 578 list their boards. 314 publish nothing dated about their money: no report, no accounts and no named funder.</p>
+    <p>Openness does not follow the grade. 179 of the 331 flagged institutions name their funders, against 153 of the 392 Verified ones. Most flags come from funders the institutions name themselves, so an institution that names no one is harder to grade.</p>
+    <p>Filed accounts give income figures for 410 institutions; 351 of them show the public share, and 138 take half or more of their income from public bodies. The country table gives the median public share where at least one filing shows it.</p>
+    <h2>In numbers</h2>
+    <ul class="plain"><li>460 institutions publishing no accounts, of 1,007 readable</li><li>371 showing no funders at all</li><li>314 publishing nothing dated about their money</li></ul>
+    <h2>By grade</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="By grade"><table><thead><tr><th scope="col">Grade</th><th scope="col">Readable sites</th><th scope="col">Annual reports</th><th scope="col">Accounts</th><th scope="col">Named funders</th><th scope="col">Board listed</th><th scope="col">Nothing dated</th></tr></thead><tbody>
+<tr><td data-h="Grade">Verified</td><td data-h="Readable sites">392</td><td data-h="Annual reports">140</td><td data-h="Accounts">174</td><td data-h="Named funders">153</td><td data-h="Board listed">209</td><td data-h="Nothing dated">147</td></tr>
+<tr><td data-h="Grade">One name to know</td><td data-h="Readable sites">198</td><td data-h="Annual reports">96</td><td data-h="Accounts">115</td><td data-h="Named funders">96</td><td data-h="Board listed">123</td><td data-h="Nothing dated">52</td></tr>
+<tr><td data-h="Grade">Roster unverified</td><td data-h="Readable sites">86</td><td data-h="Annual reports">11</td><td data-h="Accounts">19</td><td data-h="Named funders">24</td><td data-h="Board listed">27</td><td data-h="Nothing dated">50</td></tr>
+<tr><td data-h="Grade">One flag</td><td data-h="Readable sites">227</td><td data-h="Annual reports">106</td><td data-h="Accounts">130</td><td data-h="Named funders">113</td><td data-h="Board listed">141</td><td data-h="Nothing dated">53</td></tr>
+<tr><td data-h="Grade">Several flags</td><td data-h="Readable sites">104</td><td data-h="Annual reports">62</td><td data-h="Accounts">74</td><td data-h="Named funders">66</td><td data-h="Board listed">78</td><td data-h="Nothing dated">12</td></tr>
+</tbody></table></div>
+    <h2>By country, ten or more readable sites</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="By country, ten or more readable sites"><table><thead><tr><th scope="col">Country</th><th scope="col">Readable sites</th><th scope="col">Accounts</th><th scope="col">Named funders</th><th scope="col">Nothing dated</th><th scope="col">Filings with a public share</th><th scope="col">Median public share, percent</th></tr></thead><tbody>
+<tr><td data-h="Country">USA</td><td data-h="Readable sites">136</td><td data-h="Accounts">133</td><td data-h="Named funders">92</td><td data-h="Nothing dated">2</td><td data-h="Filings with a public share">111</td><td data-h="Median public share, percent">4</td></tr>
+<tr><td data-h="Country">UK</td><td data-h="Readable sites">83</td><td data-h="Accounts">82</td><td data-h="Named funders">60</td><td data-h="Nothing dated">0</td><td data-h="Filings with a public share">65</td><td data-h="Median public share, percent">35</td></tr>
+<tr><td data-h="Country">Russia</td><td data-h="Readable sites">34</td><td data-h="Accounts">17</td><td data-h="Named funders">9</td><td data-h="Nothing dated">13</td><td data-h="Filings with a public share">9</td><td data-h="Median public share, percent">79</td></tr>
+<tr><td data-h="Country">Germany</td><td data-h="Readable sites">31</td><td data-h="Accounts">5</td><td data-h="Named funders">12</td><td data-h="Nothing dated">16</td><td data-h="Filings with a public share">2</td><td data-h="Median public share, percent">76</td></tr>
+<tr><td data-h="Country">Canada</td><td data-h="Readable sites">30</td><td data-h="Accounts">17</td><td data-h="Named funders">23</td><td data-h="Nothing dated">3</td><td data-h="Filings with a public share">14</td><td data-h="Median public share, percent">59</td></tr>
+<tr><td data-h="Country">Australia</td><td data-h="Readable sites">28</td><td data-h="Accounts">22</td><td data-h="Named funders">18</td><td data-h="Nothing dated">3</td><td data-h="Filings with a public share">14</td><td data-h="Median public share, percent">58</td></tr>
+<tr><td data-h="Country">Japan</td><td data-h="Readable sites">27</td><td data-h="Accounts">16</td><td data-h="Named funders">15</td><td data-h="Nothing dated">2</td><td data-h="Filings with a public share">10</td><td data-h="Median public share, percent">70</td></tr>
+<tr><td data-h="Country">Netherlands</td><td data-h="Readable sites">25</td><td data-h="Accounts">21</td><td data-h="Named funders">24</td><td data-h="Nothing dated">1</td><td data-h="Filings with a public share">18</td><td data-h="Median public share, percent">62</td></tr>
+<tr><td data-h="Country">France</td><td data-h="Readable sites">22</td><td data-h="Accounts">2</td><td data-h="Named funders">12</td><td data-h="Nothing dated">7</td><td data-h="Filings with a public share">1</td><td data-h="Median public share, percent">32</td></tr>
+<tr><td data-h="Country">Italy</td><td data-h="Readable sites">20</td><td data-h="Accounts">16</td><td data-h="Named funders">11</td><td data-h="Nothing dated">2</td><td data-h="Filings with a public share">11</td><td data-h="Median public share, percent">56</td></tr>
+<tr><td data-h="Country">China</td><td data-h="Readable sites">19</td><td data-h="Accounts">3</td><td data-h="Named funders">6</td><td data-h="Nothing dated">9</td><td data-h="Filings with a public share">0</td><td data-h="Median public share, percent"></td></tr>
+<tr><td data-h="Country">South Korea</td><td data-h="Readable sites">18</td><td data-h="Accounts">8</td><td data-h="Named funders">4</td><td data-h="Nothing dated">6</td><td data-h="Filings with a public share">2</td><td data-h="Median public share, percent">42</td></tr>
+<tr><td data-h="Country">Spain</td><td data-h="Readable sites">17</td><td data-h="Accounts">13</td><td data-h="Named funders">6</td><td data-h="Nothing dated">3</td><td data-h="Filings with a public share">9</td><td data-h="Median public share, percent">69</td></tr>
+<tr><td data-h="Country">Switzerland</td><td data-h="Readable sites">15</td><td data-h="Accounts">11</td><td data-h="Named funders">9</td><td data-h="Nothing dated">2</td><td data-h="Filings with a public share">9</td><td data-h="Median public share, percent">57</td></tr>
+<tr><td data-h="Country">Brazil</td><td data-h="Readable sites">14</td><td data-h="Accounts">8</td><td data-h="Named funders">2</td><td data-h="Nothing dated">4</td><td data-h="Filings with a public share">3</td><td data-h="Median public share, percent">5</td></tr>
+<tr><td data-h="Country">Cuba</td><td data-h="Readable sites">14</td><td data-h="Accounts">0</td><td data-h="Named funders">0</td><td data-h="Nothing dated">14</td><td data-h="Filings with a public share">0</td><td data-h="Median public share, percent"></td></tr>
+<tr><td data-h="Country">Mexico</td><td data-h="Readable sites">13</td><td data-h="Accounts">5</td><td data-h="Named funders">3</td><td data-h="Nothing dated">5</td><td data-h="Filings with a public share">0</td><td data-h="Median public share, percent"></td></tr>
+<tr><td data-h="Country">Norway</td><td data-h="Readable sites">13</td><td data-h="Accounts">12</td><td data-h="Named funders">8</td><td data-h="Nothing dated">0</td><td data-h="Filings with a public share">4</td><td data-h="Median public share, percent">73</td></tr>
+<tr><td data-h="Country">Belgium</td><td data-h="Readable sites">11</td><td data-h="Accounts">2</td><td data-h="Named funders">6</td><td data-h="Nothing dated">5</td><td data-h="Filings with a public share">1</td><td data-h="Median public share, percent">80</td></tr>
+<tr><td data-h="Country">New Zealand</td><td data-h="Readable sites">11</td><td data-h="Accounts">7</td><td data-h="Named funders">8</td><td data-h="Nothing dated">1</td><td data-h="Filings with a public share">3</td><td data-h="Median public share, percent">73</td></tr>
+<tr><td data-h="Country">Austria</td><td data-h="Readable sites">11</td><td data-h="Accounts">5</td><td data-h="Named funders">3</td><td data-h="Nothing dated">4</td><td data-h="Filings with a public share">3</td><td data-h="Median public share, percent">73</td></tr>
+<tr><td data-h="Country">Denmark</td><td data-h="Readable sites">10</td><td data-h="Accounts">10</td><td data-h="Named funders">9</td><td data-h="Nothing dated">0</td><td data-h="Filings with a public share">8</td><td data-h="Median public share, percent">28</td></tr>
+</tbody></table></div>
+    <h2>Sources</h2>
+    <p class="src">The map&#x27;s records survey (records.json) and filed accounts (finances.json); each institution&#x27;s panel names its own sources.</p>
+    <a class="open" href="../studies.html#records">Open it among all the studies</a>
+    <h2>Other studies</h2>
+    <ul class="plain"><li><a href="../moma-money-map.html">MoMA Influence Map</a></li><li><a href="../studies/epstein.html">Jeffrey Epstein&#x27;s ties to museums and the arts</a></li><li><a href="../studies/democracy-now.html">What Democracy Now! reported about museums and their funders</a></li><li><a href="../studies/bellingcat.html">What Bellingcat found about museums and their funders</a></li><li><a href="../studies/rouanet-law.html">Brazil&#x27;s Rouanet Law: how tax breaks shape art sponsorship</a></li><li><a href="../studies/shared-funders.html">Who connects the museums: funders and trustees they share</a></li><li><a href="../studies/community-museums.html">How small, community-led museums are funded</a></li><li><a href="../studies/artists-on-museum-money.html">What artists and critics say about museum funding</a></li><li><a href="../studies/kanders-whitney-biennial.html">Warren Kanders, tear gas and the 2019 Whitney Biennial</a></li><li><a href="../studies/wikileaks.html">What WikiLeaks shows about museums and their funders</a></li><li><a href="../studies/cronyism.html">Cronyism and favouritism in who runs museums</a></li></ul>
+  </main>
+  <footer class="foot"><p>Published by Leaving it on the table, an independent, non-commercial research project. <a href="../legal.html#who">Who runs the site</a>. <a href="../legal.html#corrections">Corrections and removals</a>.</p></footer>
+</body>
+</html>
